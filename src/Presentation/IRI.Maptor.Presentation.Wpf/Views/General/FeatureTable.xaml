@@ -18,10 +18,24 @@
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/FeatureTableFilters.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
+
+            <!--The footer's buttons: the round buttons of the app at 24 px instead of 32 (2026-11-28, so the
+                footer costs the table as little height as it can). Scaled as a whole, so the glyph keeps
+                its share of the circle.-->
+            <ScaleTransform x:Key="FeatureTable.ButtonScale" ScaleX="0.75" ScaleY="0.75"/>
+            <Style x:Key="FeatureTable.Button" TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}">
+                <Setter Property="LayoutTransform" Value="{StaticResource FeatureTable.ButtonScale}"/>
+            </Style>
+            <Style x:Key="FeatureTable.ToggleButton" TargetType="ToggleButton" BasedOn="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}">
+                <Setter Property="LayoutTransform" Value="{StaticResource FeatureTable.ButtonScale}"/>
+            </Style>
+            <Style x:Key="FeatureTable.DangerButton" TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat}">
+                <Setter Property="LayoutTransform" Value="{StaticResource FeatureTable.ButtonScale}"/>
+            </Style>
             <DataTemplate DataType="{x:Type model:FeatureTableToggleCommand}">
                 <ToggleButton Focusable="False" ToolTip="{Binding ToolTip}"
                                 IsChecked="{Binding IsSelected, Mode=TwoWay}" IsEnabled="{Binding IsEnabled}"
-                                Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}"
+                                Style="{StaticResource FeatureTable.ToggleButton}"
                                 Visibility="{Binding IsCommandVisible, Converter={StaticResource boolToVisibilityConverter}}">
                     <!--<ToggleButton.Style>
                         <Style TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
@@ -72,7 +86,7 @@
                 </ToggleButton>
             </DataTemplate>
             <DataTemplate DataType="{x:Type model:FeatureTableCommand}">
-                <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" 
+                <Button Style="{StaticResource FeatureTable.Button}" 
                         Command="{Binding Command}" IsEnabled="{Binding IsEnabled}" 
                         CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource AncestorType=UserControl, Mode=FindAncestor} }" 
                         ToolTip="{Binding ToolTip}"
@@ -182,7 +196,7 @@
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
                 <TextBlock MinWidth="50"
                            VerticalAlignment="Center" FontFamily="{StaticResource iranSans}"
-                           Margin="4">
+                           Margin="4,0">
                     <TextBlock.Text>
                         <MultiBinding StringFormat="{}{1} - {0}">
                             <Binding Path="CountOfFilteredFeatures" Converter="{StaticResource localizedNumberConverter}"/>
@@ -191,7 +205,7 @@
                     </TextBlock.Text>
                 </TextBlock>
                 <TextBlock VerticalAlignment="Center" FontFamily="{StaticResource iranSans}"
-                           Margin="0,4,4,4"
+                           Margin="0,0,4,0"
                            Visibility="{Binding FilterManager.HasActiveFilter, Converter={StaticResource boolToVisibilityConverter}}">
                     <TextBlock.Text>
                         <MultiBinding StringFormat="{}/ {0}">
@@ -199,7 +213,7 @@
                         </MultiBinding>
                     </TextBlock.Text>
                 </TextBlock>
-                <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+                <Button Style="{StaticResource FeatureTable.Button}"
                         Command="{Binding FilterManager.ClearAllFiltersCommand}"
                         ToolTip="{Binding [featureTable_filter_clearAll], Source={StaticResource Localization}}"
                         Visibility="{Binding FilterManager.HasActiveFilter, Converter={StaticResource boolToVisibilityConverter}}">
@@ -207,7 +221,7 @@
                 </Button>
 
                 <!-- Live layers (server paging): the server's totals do not count unsaved edits; the toggle lists only those -->
-                <ToggleButton Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}"
+                <ToggleButton Style="{StaticResource FeatureTable.ToggleButton}"
                               Margin="4,0,0,0"
                               IsChecked="{Binding ShowUnsavedChangesOnly, Mode=TwoWay}"
                               ToolTip="{Binding [featureTable_showUnsavedChanges], Source={StaticResource Localization}}"
@@ -215,7 +229,7 @@
                     <iconPacks:PackIconMaterial Kind="PencilOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
                 </ToggleButton>
                 <TextBlock VerticalAlignment="Center" FontFamily="{StaticResource iranSans}"
-                           Margin="4"
+                           Margin="4,0"
                            Text="{Binding UnsavedChangesNote}"
                            Visibility="{Binding ShowUnsavedChangesNote, Converter={StaticResource boolToVisibilityConverter}}"/>
                 <ProgressBar IsIndeterminate="True" Width="48" Height="4" Margin="4,0" VerticalAlignment="Center"
@@ -223,12 +237,12 @@
             </StackPanel>
 
             <!--navigation (page counter, then page size) | layer commands (zoom, pan, export, ...) | edit | delete-->
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource FeatureTable.Button}"
                    Command="{Binding GoToFirstPageCommand}"
                    ToolTip="{Binding [featureTable_goToFirstPage], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronDoublePrevious}"/>
             </Button>
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource FeatureTable.Button}"
                    Command="{Binding GoToPreviousPageCommand}"
                    ToolTip="{Binding [geometryDetails_currentPoint_goToPreviousPage], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronPrevious}"/>
@@ -241,22 +255,22 @@
                     </MultiBinding>
                 </TextBlock.Text>
             </TextBlock>
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource FeatureTable.Button}"
                     Command="{Binding GoToNextPageCommand}"
                     ToolTip="{Binding [geometryDetails_currentPoint_goToNextPage], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronNext}"/>
             </Button>
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource FeatureTable.Button}"
                     Command="{Binding GoToLastPageCommand}"
                     ToolTip="{Binding [featureTable_goToLastPage], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronDoubleNext}"/>
             </Button>
             <ComboBox ItemsSource="{Binding AvailablePageSizes}"
                       SelectedItem="{Binding SelectedPageSize, Mode=TwoWay}"
-                      Width="60" Margin="4,0" VerticalAlignment="Center"
-                      FlowDirection="LeftToRight"/>
+                      Style="{StaticResource IRI.Maptor.Styles.ComboBox.Small.Latin}"
+                      MinWidth="0" Width="60" Margin="4,0"/>
 
-            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
 
             <ItemsControl ItemsSource="{Binding AssociatedLayer.FeatureTableCommands}">
                 <ItemsControl.ItemsPanel>
@@ -266,17 +280,17 @@
                 </ItemsControl.ItemsPanel>
             </ItemsControl>
 
-            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"
                        Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}"/>
 
             <Button Command="{Binding AddCommand}"
-                    Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+                    Style="{StaticResource FeatureTable.Button}"
                     ToolTip="{Binding [featureTable_addNew], Source={StaticResource Localization}}"
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}">
                 <iconPacks:PackIconMaterial Kind="Plus" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
             </Button>
             <Button Command="{Binding EditCommand}"
-                    Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+                    Style="{StaticResource FeatureTable.Button}"
                     ToolTip="{Binding [featureTable_editGeometry], Source={StaticResource Localization}}"
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}"
                     Padding="0">
@@ -284,29 +298,29 @@
                 <iconPacks:PackIconMaterial Kind="VectorSquareEdit" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
             </Button>
             <Button Command="{Binding UndoChangesCommand}"
-                    Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+                    Style="{StaticResource FeatureTable.Button}"
                     ToolTip="{Binding [featureTable_undo], Source={StaticResource Localization}}"
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}">
                 <iconPacks:PackIconMaterial Kind="UndoVariant" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
             </Button>
             <Button Command="{Binding SaveChangesCommand}"
-                    Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+                    Style="{StaticResource FeatureTable.Button}"
                     ToolTip="{Binding [featureTable_saveChanges], Source={StaticResource Localization}}"
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}">
                 <iconPacks:PackIconMaterial Kind="ContentSave" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
             </Button>
             <Button Command="{Binding ViewChangesCommand}"
-                    Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+                    Style="{StaticResource FeatureTable.Button}"
                     ToolTip="{Binding [featureChanges_viewChanges], Source={StaticResource Localization}}"
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}">
                 <iconPacks:PackIconMaterial Kind="History" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
             </Button>
 
-            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"
                        Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}"/>
 
             <Button Command="{Binding DeleteCommand}"
-                    Style="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat}"
+                    Style="{StaticResource FeatureTable.DangerButton}"
                     ToolTip="{Binding [featureTable_delete], Source={StaticResource Localization}}"
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}">
                 <iconPacks:PackIconMaterial Kind="TrashCanOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>

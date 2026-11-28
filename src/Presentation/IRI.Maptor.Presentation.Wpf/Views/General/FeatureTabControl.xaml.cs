@@ -64,4 +64,16 @@ public partial class FeatureTabControl : UserControl
     public static readonly DependencyProperty UseMultiRowTabsProperty =
         DependencyProperty.Register(nameof(UseMultiRowTabs), typeof(bool), typeof(FeatureTabControl), new PropertyMetadata(false));
 
+    /// <summary>
+    /// True (default): the tabs are shown above the table. False: the host shows them itself with a
+    /// <see cref="FeatureTabStrip"/> (in its card header, say), and the table gets the row.
+    /// </summary>
+    public bool ShowTabStrip
+    {
+        get { return (bool)GetValue(ShowTabStripProperty); }
+        set { SetValue(ShowTabStripProperty, value); }
+    }
+    public static readonly DependencyProperty ShowTabStripProperty =
+        DependencyProperty.Register(nameof(ShowTabStrip), typeof(bool), typeof(FeatureTabControl), new PropertyMetadata(true));
+
 }

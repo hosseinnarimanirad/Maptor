@@ -1,0 +1,57 @@
+<UserControl x:Class="IRI.Maptor.Presentation.Wpf.Controls.FeatureTabStrip"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             x:Name="root">
+    <!-- The tabs of the open attribute tables, without the tables: one pill per entry of the map view
+         model's SelectedLayers, the chosen one being CurrentLayer. FeatureTabControl shows it above its
+         table; a host can instead put it in its card header (FeatureTabControl.ShowTabStrip="False") so the
+         tabs cost no row of their own. -->
+    <UserControl.Resources>
+        <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource IRI.Maptor.Styles.TabItem}" />
+    </UserControl.Resources>
+    <TabControl ItemsSource="{Binding SelectedLayers}" Margin="0" Padding="0"
+                SelectedItem="{Binding CurrentLayer, Mode=TwoWay}" SelectedIndex="0"
+                Background="{Binding TrackBackground, ElementName=root}">
+        <!-- One scrolling row by default; UseMultiRowTabs wraps the headers onto further rows. The template
+             must stay a Style setter (not a local value) so the DataTrigger can swap it. -->
+        <TabControl.Style>
+            <Style TargetType="{x:Type TabControl}" BasedOn="{StaticResource IRI.Maptor.Styles.TabControl}">
+                <Setter Property="Template" Value="{StaticResource IRI.Maptor.Styles.TabControl.Template.Scroll.HeaderOnly}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding UseMultiRowTabs, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabStrip}}" Value="True">
+                        <Setter Property="Template" Value="{StaticResource IRI.Maptor.Styles.TabControl.Template.HeaderOnly}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </TabControl.Style>
+        <TabControl.ItemTemplate>
+            <DataTemplate>
+                <StackPanel Orientation="Horizontal" Margin="0">
+                    <!--Foreground follows the owning TabItem so the header picks up the shared
+                        style's selected/hover/disabled colours; the font comes from the style's
+                        IsPersian trigger.-->
+                    <TextBlock Margin="0" VerticalAlignment="Center"
+                               Foreground="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TabItem}}, Path=Foreground}">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} ({1})">
+                                <Binding Path="LayerName"/>
+                                <Binding Path="Features.Count" Converter="{StaticResource localizedNumberConverter}" ConverterParameter="N0"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <Button Command="{Binding RemoveSelectedLayerCommand}"
+                            Style="{StaticResource IRI.Maptor.Styles.Button.TabClose}">
+                        <Viewbox>
+                            <!--follows the button, which follows the pill: dark on an unselected
+                                tab, light on the selected accent fill, red on hover-->
+                            <iconPacks:PackIconMaterial Kind="CloseThick"
+                                Foreground="{Binding RelativeSource={RelativeSource AncestorType={x:Type Button}}, Path=Foreground}"/>
+                        </Viewbox>
+                    </Button>
+                </StackPanel>
+            </DataTemplate>
+        </TabControl.ItemTemplate>
+    </TabControl>
+</UserControl>

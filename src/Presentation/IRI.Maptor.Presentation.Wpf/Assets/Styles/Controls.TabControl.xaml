@@ -201,6 +201,70 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
+    <!--The strip alone, no content area: for a tab strip that lives apart from what it switches
+        (FeatureTabStrip in a card header, with the table in the card's body). The track takes the
+        control's Background, so a host can make it transparent on a tinted header. No margin: the
+        host decides the gap.-->
+    <ControlTemplate x:Key="IRI.Maptor.Styles.TabControl.Template.HeaderOnly" TargetType="{x:Type TabControl}">
+        <Border HorizontalAlignment="Left" SnapsToDevicePixels="True"
+                KeyboardNavigation.TabNavigation="Local"
+                Background="{TemplateBinding Background}"
+                CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.TabTrack}"
+                Padding="{StaticResource IRI.Maptor.Styles.Thickness.TabTrackPadding}">
+            <WrapPanel IsItemsHost="True" Orientation="Horizontal"/>
+        </Border>
+    </ControlTemplate>
+
+    <!--the same, one scrolling row (see Template.Scroll for the chevrons and the drag)-->
+    <ControlTemplate x:Key="IRI.Maptor.Styles.TabControl.Template.Scroll.HeaderOnly" TargetType="{x:Type TabControl}">
+        <Border SnapsToDevicePixels="True"
+                KeyboardNavigation.TabNavigation="Local"
+                Background="{TemplateBinding Background}"
+                CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.TabTrack}"
+                Padding="{StaticResource IRI.Maptor.Styles.Thickness.TabTrackPadding}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <RepeatButton x:Name="PART_ScrollLeft" Grid.Column="0"
+                              Style="{StaticResource IRI.Maptor.Styles.RepeatButton.TabScroll}"
+                              Command="{x:Static ScrollBar.LineLeftCommand}"
+                              CommandTarget="{Binding ElementName=PART_HeaderScroll}">
+                    <Viewbox Width="12">
+                        <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronPrevious}"/>
+                    </Viewbox>
+                </RepeatButton>
+
+                <ScrollViewer x:Name="PART_HeaderScroll" Grid.Column="1"
+                              HorizontalScrollBarVisibility="Hidden"
+                              VerticalScrollBarVisibility="Disabled"
+                              Focusable="False"
+                              helpers:TabStripDragScrollHelper.IsEnabled="True">
+                    <StackPanel IsItemsHost="True" Orientation="Horizontal"/>
+                </ScrollViewer>
+
+                <RepeatButton x:Name="PART_ScrollRight" Grid.Column="2"
+                              Style="{StaticResource IRI.Maptor.Styles.RepeatButton.TabScroll}"
+                              Command="{x:Static ScrollBar.LineRightCommand}"
+                              CommandTarget="{Binding ElementName=PART_HeaderScroll}">
+                    <Viewbox Width="12">
+                        <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronNext}"/>
+                    </Viewbox>
+                </RepeatButton>
+            </Grid>
+        </Border>
+
+        <ControlTemplate.Triggers>
+            <Trigger SourceName="PART_HeaderScroll" Property="ScrollViewer.ScrollableWidth" Value="0">
+                <Setter TargetName="PART_ScrollLeft" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="PART_ScrollRight" Property="Visibility" Value="Collapsed"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
     <!--default: wrapping track over a borderless content area, so the track is the only chrome-->
     <Style x:Key="IRI.Maptor.Styles.TabControl" TargetType="{x:Type TabControl}">
         <Setter Property="Template" Value="{StaticResource IRI.Maptor.Styles.TabControl.Template}"/>

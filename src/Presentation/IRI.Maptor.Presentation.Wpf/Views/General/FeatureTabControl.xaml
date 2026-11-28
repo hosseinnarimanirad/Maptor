@@ -9,61 +9,61 @@
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              x:Name="root">
     <UserControl.Resources>
-        <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource IRI.Maptor.Styles.TabItem}" />
         <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
     </UserControl.Resources>
-    <TabControl ItemsSource="{Binding SelectedLayers}" VerticalAlignment="Stretch" Margin="0"
-                SelectedItem="{Binding CurrentLayer, Mode=TwoWay}" Padding="0" SelectedIndex="0">
-        <!-- Pick the header layout based on FeatureTabControl.UseMultiRowTabs: default is the
-             shared single-line scrolling track, True swaps in the shared wrapping one. Both
-             templates live in Controls.TabControl.xaml — this control used to carry private copies,
-             which is how its strip drifted away from the rest of the app in the first place.
-             The template must stay a Style setter (not a local TabControl.Template value) so the
-             DataTrigger can swap it. -->
-        <TabControl.Style>
-            <Style TargetType="{x:Type TabControl}" BasedOn="{StaticResource IRI.Maptor.Styles.TabControl.Scroll}">
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding UseMultiRowTabs, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabControl}}" Value="True">
-                        <Setter Property="Template" Value="{StaticResource IRI.Maptor.Styles.TabControl.Template}" />
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-        </TabControl.Style>
-        <TabControl.ItemTemplate>
-            <DataTemplate>
-                <StackPanel Orientation="Horizontal" Margin="0">
-                    <!--Foreground follows the owning TabItem so the header picks up the shared
-                        style's selected/hover/disabled colours. It used to be hard-coded to Black,
-                        which pinned it to one theme; the font likewise now comes from the style's
-                        IsPersian trigger rather than always being iranSans.-->
-                    <TextBlock Margin="0" VerticalAlignment="Center"
-                               Foreground="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TabItem}}, Path=Foreground}">
-                        <TextBlock.Text>
-                            <MultiBinding StringFormat="{}{0} ({1})">
-                                <Binding Path="LayerName"/>
-                                <Binding Path="Features.Count" Converter="{StaticResource localizedNumberConverter}" ConverterParameter="N0"/>
-                            </MultiBinding>
-                        </TextBlock.Text>
-                    </TextBlock>
-                    <Button Command="{Binding RemoveSelectedLayerCommand}"
-                            Style="{StaticResource IRI.Maptor.Styles.Button.TabClose}">
-                        <Viewbox>
-                            <!--follows the button, which follows the pill: dark on an unselected
-                                tab, light on the selected accent fill, red on hover-->
-                            <iconPacks:PackIconMaterial Kind="CloseThick"
-                                Foreground="{Binding RelativeSource={RelativeSource AncestorType={x:Type Button}}, Path=Foreground}"/>
-                        </Viewbox>
-                    </Button>
-                </StackPanel>
-            </DataTemplate>
-        </TabControl.ItemTemplate>
-        <TabControl.ContentTemplate>
-            <DataTemplate>
-                <maptor:FeatureTable    DataContext="{Binding }"
-                                        IsZoomToGeometryEnabled="{Binding IsZoomToGeometryEnabled, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabControl}}"
-                                        CanUserEditGeometry="{Binding CanUserEditGeometry, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabControl}}"
-                                        CanUserEditAttribute="{Binding CanUserEditAttribute, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabControl}}" />
-            </DataTemplate>
-        </TabControl.ContentTemplate>
-    </TabControl>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- The tabs. A host that shows a FeatureTabStrip of its own (in its card header, say) sets
+             ShowTabStrip="False", and the table gets this row too. The strip is then not built at all, not
+             just hidden: when a table is closed it is the strip that moves CurrentLayer to the neighbouring
+             table, and a second, hidden strip would set it to nothing at the same moment. -->
+        <ContentControl Grid.Row="0" Content="{Binding}" Focusable="False">
+            <ContentControl.Style>
+                <Style TargetType="{x:Type ContentControl}">
+                    <Setter Property="ContentTemplate" Value="{x:Null}"/>
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ShowTabStrip, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabControl}}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <Setter Property="ContentTemplate">
+                                <Setter.Value>
+                                    <DataTemplate>
+                                        <maptor:FeatureTabStrip Margin="0,0,0,6"
+                                                                UseMultiRowTabs="{Binding UseMultiRowTabs, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabControl}}"/>
+                                    </DataTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Style>
+        </ContentControl>
+
+        <!-- The table of the chosen tab. One FeatureTable serves every tab: only its DataContext changes,
+             as it did when a TabControl hosted it. Nothing is built while no table is open. -->
+        <ContentControl Grid.Row="1" Content="{Binding CurrentLayer}" Focusable="False"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <ContentControl.Style>
+                <Style TargetType="{x:Type ContentControl}">
+                    <Style.Triggers>
+                        <Trigger Property="Content" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Style>
+            <ContentControl.ContentTemplate>
+                <DataTemplate>
+                    <maptor:FeatureTable    DataContext="{Binding }"
+                                            IsZoomToGeometryEnabled="{Binding IsZoomToGeometryEnabled, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabControl}}"
+                                            CanUserEditGeometry="{Binding CanUserEditGeometry, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabControl}}"
+                                            CanUserEditAttribute="{Binding CanUserEditAttribute, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabControl}}" />
+                </DataTemplate>
+            </ContentControl.ContentTemplate>
+        </ContentControl>
+    </Grid>
 </UserControl>
