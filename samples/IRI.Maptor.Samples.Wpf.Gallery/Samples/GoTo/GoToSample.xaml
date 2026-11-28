@@ -1,14 +1,25 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.GoTo.GoToSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
     <DockPanel>
-        <Border DockPanel.Dock="Top" Style="{StaticResource SampleToolbarHost}">
-            <StackPanel Style="{StaticResource SampleToolbar}">
+        <Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <StackPanel Orientation="Horizontal">
                 <!-- GoToCommand opens GoToMetroWindow (the default action wired by MapInitializationHelper) -->
-                <Button Content="Go to… (dialog)" Command="{Binding GoToCommand}" Style="{StaticResource SampleToolbarButton}" />
-                <Button Content="Full extent" Command="{Binding FullExtentCommand}" Style="{StaticResource SampleToolbarButton}" />
+                <Button Command="{Binding GoToCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Open the Go To dialog">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="CrosshairsGps" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Go to… (dialog)" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding FullExtentCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Zoom to the whole map">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="ArrowExpandAll" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Full extent" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </Border>
 

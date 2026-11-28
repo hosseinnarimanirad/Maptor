@@ -51,8 +51,9 @@ reaches them all. They sit on the Maptor design-system tokens (`IRI.Maptor.Style
 
 | Style | For |
 |---|---|
-| `SampleToolbarHost` (Border) + `SampleToolbar` (StackPanel) | The command strip at the top of a page, divided from the map by a hairline |
-| `SampleToolbarButton` | Its buttons: outlined, default height |
+| `SampleToolCard` (Border) | The tool strip at the top of a page: a light card, 6 px above the rest |
+| `SampleToolButton` + `SampleToolIcon` | Its tools: an icon and a short label, flat until hovered; accent tint while it is the active tool (`Tag` bound to the mode, e.g. `IsDrawPolygonMode`) |
+| `SampleToolGroupLabel`, `SampleToolSeparator` | The small grey name in front of a group of tools, and the line between groups |
 | `SampleSidePanel` | A panel docked beside the map |
 | `SampleHint` | Secondary text: usage hints and status lines |
 
@@ -71,7 +72,7 @@ dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery
 
 1. Create `Samples/<Name>/<Name>Sample.xaml` (+ `.xaml.cs`) and `Samples/<Name>/README.md`.
 2. Add one `new(...)` line to `Shell/SampleCatalog.cs` with the category, title, description, folder and a `PackIconMaterialKind` icon.
-3. Put commands in `<Border Style="{StaticResource SampleToolbarHost}"><StackPanel Style="{StaticResource SampleToolbar}">…`.
+3. Put commands in `<Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}"><StackPanel Orientation="Horizontal">…`, each a `Button` with `Style="{StaticResource SampleToolButton}"` holding a `PackIconMaterial` (`SampleToolIcon`) and a `TextBlock` (the Edit geometry page shows the pattern). Combo boxes use `IRI.Maptor.Styles.ComboBox.Small.Latin` in a tool strip and `IRI.Maptor.Styles.ComboBox.Normal` elsewhere.
 
 ---
 [Back to the samples index](../README.md)

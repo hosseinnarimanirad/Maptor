@@ -13,20 +13,44 @@
 
     <!-- Bind FlowDirection once at the root; right-to-left cultures flip the whole layout. -->
     <DockPanel FlowDirection="{Binding CurrentFlowDirection, Source={StaticResource Localization}}">
-        <Border DockPanel.Dock="Top" Style="{StaticResource SampleToolbarHost}">
-            <StackPanel Style="{StaticResource SampleToolbar}">
-                <StackPanel.Resources>
-                    <Style TargetType="Button" BasedOn="{StaticResource SampleToolbarButton}" />
-                </StackPanel.Resources>
+        <Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <StackPanel Orientation="Horizontal">
                 <!-- Language picker with flags and native names; switching applies to the whole process -->
-                <maptor:LanguageCombo x:Name="languageCombo" MinWidth="180" Margin="2,2,12,2" VerticalAlignment="Center" />
+                <maptor:LanguageCombo x:Name="languageCombo" MinWidth="180" Margin="2,0,0,0" VerticalAlignment="Center" />
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
 
                 <!-- Resource keys come from IRI.Maptor.Presentation.Core/Properties/Resources.resx -->
-                <Button Content="{Binding [cmd_general_fullExtent], Source={StaticResource Localization}}" Command="{Binding FullExtentCommand}" />
-                <Button Content="{Binding [cmd_general_goTo], Source={StaticResource Localization}}" Command="{Binding GoToCommand}" />
-                <Button Content="{Binding [cmd_general_measureLength], Source={StaticResource Localization}}" Command="{Binding MeasureLengthCommand}" />
-                <Button Content="{Binding [cmd_general_measureArea], Source={StaticResource Localization}}" Command="{Binding MeasureAreaCommand}" />
-                <Button Content="{Binding [cmd_general_drawPolygon], Source={StaticResource Localization}}" Command="{Binding DrawPolygonCommand}" />
+                <Button Command="{Binding FullExtentCommand}" Style="{StaticResource SampleToolButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="ArrowExpandAll" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="{Binding [cmd_general_fullExtent], Source={StaticResource Localization}}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding GoToCommand}" Style="{StaticResource SampleToolButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="CrosshairsGps" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="{Binding [cmd_general_goTo], Source={StaticResource Localization}}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding MeasureLengthCommand}" Style="{StaticResource SampleToolButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Ruler" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="{Binding [cmd_general_measureLength], Source={StaticResource Localization}}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding MeasureAreaCommand}" Style="{StaticResource SampleToolButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="RulerSquare" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="{Binding [cmd_general_measureArea], Source={StaticResource Localization}}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding DrawPolygonCommand}" Tag="{Binding IsDrawPolygonMode}" Style="{StaticResource SampleToolButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="VectorPolygon" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="{Binding [cmd_general_drawPolygon], Source={StaticResource Localization}}" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </Border>
 
@@ -40,7 +64,9 @@
                             <TextBlock Text="{Binding [ui_header_baseMaps], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderTitle}" />
                         </StackPanel>
                     </Expander.Header>
-                    <ComboBox ItemsSource="{Binding MapProviders}" SelectedItem="{Binding SelectedMapProvider, Mode=TwoWay}" DisplayMemberPath="Title" Margin="8" />
+                    <!-- ComboBox.Normal switches to the Persian font when the language is Persian -->
+                    <ComboBox ItemsSource="{Binding MapProviders}" SelectedItem="{Binding SelectedMapProvider, Mode=TwoWay}" DisplayMemberPath="Title" Margin="8"
+                              Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" />
                 </Expander>
                 <Expander IsExpanded="True" Style="{StaticResource IRI.Maptor.Styles.Expander.Card}" Margin="{StaticResource IRI.Maptor.Styles.Thickness.StackGap}">
                     <Expander.Header>

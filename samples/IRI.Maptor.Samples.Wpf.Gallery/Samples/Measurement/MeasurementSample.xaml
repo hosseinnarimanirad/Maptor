@@ -1,14 +1,36 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.Measurement.MeasurementSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
     <DockPanel>
-        <Border DockPanel.Dock="Top" Style="{StaticResource SampleToolbarHost}">
-            <StackPanel Style="{StaticResource SampleToolbar}">
-                <Button Content="Measure length" Command="{Binding MeasureLengthCommand}" Style="{StaticResource SampleToolbarButton}" />
-                <Button Content="Measure area" Command="{Binding MeasureAreaCommand}" Style="{StaticResource SampleToolbarButton}" />
-                <Button Content="Pan" Command="{Binding PanCommand}" Style="{StaticResource SampleToolbarButton}" />
+        <Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Measure" Style="{StaticResource SampleToolGroupLabel}" />
+                <Button Command="{Binding MeasureLengthCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Measure a length">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Ruler" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Length" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding MeasureAreaCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Measure an area">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="RulerSquare" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Area" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
+
+                <Button Command="{Binding PanCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Leave the measuring tool and move the map">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="HandBackRight" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Pan" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
                 <TextBlock Style="{StaticResource SampleHint}" VerticalAlignment="Center"
                            Text="Click to add vertices; the running length or area is drawn on the map. Double-click or use the sketch bar to finish." />
             </StackPanel>

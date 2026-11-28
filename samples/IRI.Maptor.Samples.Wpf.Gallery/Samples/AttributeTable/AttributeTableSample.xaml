@@ -5,11 +5,19 @@
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
     <DockPanel>
-        <Border DockPanel.Dock="Top" Style="{StaticResource SampleToolbarHost}">
-            <StackPanel Style="{StaticResource SampleToolbar}">
-                <Button Content="Add shapefile…" Command="{Binding AddShapefileCommand}" Style="{StaticResource SampleToolbarButton}" />
+        <Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <StackPanel Orientation="Horizontal">
+                <Button Command="{Binding AddShapefileCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Add a shapefile from disk">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="FileImportOutline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Add shapefile…" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
+
                 <TextBlock Style="{StaticResource SampleHint}" VerticalAlignment="Center"
-                           Text="Right-click a layer in the legend and choose its attribute table; a tab opens below. Select a row to highlight the feature; double-click to zoom to it." />
+                           Text="Click a layer in Layers, then the table button among the tools under it; a tab opens below. Select a row to highlight the feature; double-click to zoom to it." />
             </StackPanel>
         </Border>
 

@@ -1,13 +1,26 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.MapMarkers.MapMarkersSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
     <DockPanel>
-        <Border DockPanel.Dock="Top" Style="{StaticResource SampleToolbarHost}">
-            <StackPanel Style="{StaticResource SampleToolbar}">
-                <Button Content="Add markers" Command="{Binding AddMarkersCommand}" Style="{StaticResource SampleToolbarButton}" />
-                <Button Content="Clear all" Command="{Binding ClearAllCommand}" Style="{StaticResource SampleToolbarButton}" />
+        <Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <StackPanel Orientation="Horizontal">
+                <Button Command="{Binding AddMarkersCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Add a few sample markers">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="MapMarkerPlus" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Add markers" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding ClearAllCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Remove all markers">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="TrashCanOutline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Clear all" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
                 <TextBlock Style="{StaticResource SampleHint}" VerticalAlignment="Center"
                            Text="Markers are ordinary WPF elements anchored to a WGS 84 position; they keep their pixel size while the map zooms." />
             </StackPanel>

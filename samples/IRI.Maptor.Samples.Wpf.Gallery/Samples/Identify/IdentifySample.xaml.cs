@@ -86,7 +86,11 @@ public partial class IdentifySample : UserControl
 
         var parameters = new VisualParameters(fill: color, stroke: Colors.Black, strokeThickness: 1, opacity: 0.5);
 
+        // Identify only asks searchable layers, and a new layer is not searchable until it is told so
         return new VectorLayer(name, new MemoryDataSource(features), parameters,
-            LayerType.VectorLayer, RenderMode.Default, RasterizationMethod.DrawingVisual, ScaleInterval.All);
+            LayerType.VectorLayer, RenderMode.Default, RasterizationMethod.DrawingVisual, ScaleInterval.All)
+        {
+            IsSearchable = true,
+        };
     }
 }

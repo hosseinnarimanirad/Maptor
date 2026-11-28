@@ -5,13 +5,24 @@
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
     <DockPanel>
-        <Border DockPanel.Dock="Top" Style="{StaticResource SampleToolbarHost}">
-            <StackPanel Style="{StaticResource SampleToolbar}">
-                <!-- IdentifyModeCommand toggles MapAction between Identify and Pan -->
-                <ToggleButton Content="Identify" MinWidth="110" Margin="2"
-                              Command="{Binding IdentifyModeCommand}"
-                              IsChecked="{Binding IsIdentifyMode, Mode=OneWay}" />
-                <Button Content="Pan" Command="{Binding PanCommand}" Style="{StaticResource SampleToolbarButton}" />
+        <Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <StackPanel Orientation="Horizontal">
+                <!-- IdentifyModeCommand toggles MapAction between Identify and Pan; the tint shows it is on -->
+                <Button Command="{Binding IdentifyModeCommand}" Tag="{Binding IsIdentifyMode}" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Turn Identify on or off; while on, a click on the map lists what is under it">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="InformationOutline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Identify" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding PanCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Leave Identify and move the map">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="HandBackRight" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Pan" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
                 <TextBlock Style="{StaticResource SampleHint}" VerticalAlignment="Center"
                            Text="Turn Identify on and click a coloured area. Every hit layer and feature appears in the Identify results window, with its attributes." />
             </StackPanel>

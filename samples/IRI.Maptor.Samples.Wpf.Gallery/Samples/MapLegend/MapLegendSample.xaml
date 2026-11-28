@@ -5,15 +5,36 @@
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
     <DockPanel>
-        <Border DockPanel.Dock="Top" Style="{StaticResource SampleToolbarHost}">
-            <StackPanel Style="{StaticResource SampleToolbar}">
-                <StackPanel.Resources>
-                    <Style TargetType="Button" BasedOn="{StaticResource SampleToolbarButton}" />
-                </StackPanel.Resources>
-                <Button Content="Add shapefile…" Command="{Binding AddShapefileCommand}" />
-                <Button Content="Add GeoJSON…" Command="{Binding AddGeoJSONfileCommand}" />
-                <Button Content="Add sample layer" Click="OnAddSampleLayer" />
-                <Button Content="Clear all" Command="{Binding ClearAllCommand}" />
+        <Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Add" Style="{StaticResource SampleToolGroupLabel}" />
+                <Button Command="{Binding AddShapefileCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Add a shapefile from disk">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="FileImportOutline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Shapefile…" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding AddGeoJSONfileCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Add a GeoJSON file from disk">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="CodeJson" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="GeoJSON…" />
+                    </StackPanel>
+                </Button>
+                <Button Click="OnAddSampleLayer" Style="{StaticResource SampleToolButton}" ToolTip="Add a generated layer">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="LayersPlus" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Sample layer" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
+
+                <Button Command="{Binding ClearAllCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Remove every layer">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="TrashCanOutline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Clear all" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </Border>
 
@@ -29,7 +50,7 @@
                 </Expander.Header>
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top" Style="{StaticResource SampleHint}"
-                               Text="Right-click a layer for its commands (zoom to, attribute table, symbology, settings, remove). Drag to reorder." />
+                               Text="Click a layer to show its tools under it (zoom to, attribute table, remove, save as picture, select by drawing, clear selection). The ⋮ button on its row opens its settings and symbology. Drag a layer, or use the arrows on its row, to reorder." />
                     <!-- The table of contents. LegendViewModel is owned by the map view model. -->
                     <maptor:MapLegendView LegendViewModel="{Binding LegendViewModel}" />
                 </DockPanel>

@@ -5,17 +5,53 @@
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
     <DockPanel>
-        <Border DockPanel.Dock="Top" Style="{StaticResource SampleToolbarHost}">
-            <StackPanel Style="{StaticResource SampleToolbar}">
-                <StackPanel.Resources>
-                    <Style TargetType="Button" BasedOn="{StaticResource SampleToolbarButton}" />
-                </StackPanel.Resources>
-                <Button Content="Draw point" Command="{Binding DrawPointCommand}" />
-                <Button Content="Draw polyline" Command="{Binding DrawPolylineCommand}" />
-                <Button Content="Draw polygon" Command="{Binding DrawPolygonCommand}" />
-                <Button Content="Draw rectangle" Command="{Binding DrawRectangleCommand}" />
-                <Button Content="Add text" Command="{Binding AddTextToMapCommand}" />
-                <Button Content="Remove all" Command="{Binding RemoveAllDrawingItemsCommand}" />
+        <Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Draw" Style="{StaticResource SampleToolGroupLabel}" />
+                <Button Command="{Binding DrawPointCommand}" Tag="{Binding IsDrawPointMode}" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Draw a point: click on the map">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="VectorPoint" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Point" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding DrawPolylineCommand}" Tag="{Binding IsDrawPolylineMode}" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Draw a line: click to place points; Enter or a double click finishes">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="VectorPolyline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Line" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding DrawPolygonCommand}" Tag="{Binding IsDrawPolygonMode}" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Draw a polygon: click to place its corners; Enter or a double click finishes">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="VectorPolygon" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Polygon" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding DrawRectangleCommand}" Tag="{Binding IsDrawRectangleMode}" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Draw a rectangle: press, drag, release">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="VectorRectangle" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Rectangle" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding AddTextToMapCommand}" Tag="{Binding IsDrawTextMode}" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Put a text on the map">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="FormatText" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Text" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
+
+                <Button Command="{Binding RemoveAllDrawingItemsCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Remove all drawings">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="TrashCanOutline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Remove all" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </Border>
 

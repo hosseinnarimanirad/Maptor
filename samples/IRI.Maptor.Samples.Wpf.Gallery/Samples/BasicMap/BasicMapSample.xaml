@@ -1,25 +1,71 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.BasicMap.BasicMapSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
     <DockPanel>
-        <Border DockPanel.Dock="Top" Style="{StaticResource SampleToolbarHost}">
-            <StackPanel Style="{StaticResource SampleToolbar}">
-                <StackPanel.Resources>
-                    <Style TargetType="Button" BasedOn="{StaticResource SampleToolbarButton}" />
-                </StackPanel.Resources>
-                <Button Content="Full extent" Command="{Binding FullExtentCommand}" />
-                <Button Content="Zoom in" Command="{Binding ZoomInAtCenterCommand}" />
-                <Button Content="Zoom out" Command="{Binding ZoomOutAtCenterCommand}" />
-                <Button Content="Rectangle zoom" Command="{Binding RectangleZoomCommand}" />
-                <Button Content="Pan" Command="{Binding PanCommand}" />
-                <Button Content="Previous extent" Command="{Binding PreviousExtentCommand}" />
-                <Button Content="Next extent" Command="{Binding NextExtentCommand}" />
-                <ComboBox MinWidth="180" Margin="12,2,2,2" VerticalAlignment="Center"
+        <Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Zoom" Style="{StaticResource SampleToolGroupLabel}" />
+                <Button Command="{Binding FullExtentCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Zoom to the whole map">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="ArrowExpandAll" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Full extent" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding ZoomInAtCenterCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Zoom in one level at the centre">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="MagnifyPlusOutline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="In" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding ZoomOutAtCenterCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Zoom out one level at the centre">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="MagnifyMinusOutline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Out" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding RectangleZoomCommand}" Tag="{Binding IsZoomInRectangleMode}" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Drag a rectangle to zoom to it">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="MagnifyScan" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Rectangle" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
+
+                <Button Command="{Binding PanCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Move the map">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="HandBackRight" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Pan" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
+
+                <TextBlock Text="Extent" Style="{StaticResource SampleToolGroupLabel}" />
+                <Button Command="{Binding PreviousExtentCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Back to the previous extent">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="ArrowULeftTop" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Previous" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding NextExtentCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Forward to the next extent">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="ArrowURightTop" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Next" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
+
+                <TextBlock Text="Base map" Style="{StaticResource SampleToolGroupLabel}" />
+                <ComboBox MinWidth="180" Margin="0" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Small.Latin}"
                           ItemsSource="{Binding MapProviders}"
                           SelectedItem="{Binding SelectedMapProvider, Mode=TwoWay}"
-                          DisplayMemberPath="Title" />
+                          DisplayMemberPath="Title" AutomationProperties.Name="Base map" />
             </StackPanel>
         </Border>
 
