@@ -83,6 +83,24 @@ public class BoxGridTest
     }
 
     [Fact]
+    public void HugeBoxOverTinyCells_ReturnsAtOnce_InColumnThenRowOrder()
+    {
+        // a single-vertex snap index has 1-unit cells; zoomed out, the tolerance box spans millions of them
+        var grid = new BoxGrid<string>(1);
+
+        grid.Add("b", 5, -3, 5, -3);
+        grid.Add("a", -7, 9, -7, 9);
+        grid.Add("c", 5, 2, 5, 2);
+        grid.Add("out", 2e7, 0, 2e7, 0);
+
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var found = grid.Query(-1e7, -1e7, 1e7, 1e7).ToArray();
+
+        Assert.Equal(new[] { "a", "b", "c" }, found);
+        Assert.True(watch.ElapsedMilliseconds < 1000);
+    }
+
+    [Fact]
     public void WorksThroughTheInterface()
     {
         ISpatialIndex<string> index = new BoxGrid<string>(10);

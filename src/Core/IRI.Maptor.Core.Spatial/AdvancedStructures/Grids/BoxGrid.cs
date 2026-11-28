@@ -62,6 +62,34 @@ public sealed class BoxGrid<TItem> : ISpatialIndex<TItem>
 
         var seen = new HashSet<TItem>(_comparer);
 
+        // A box much larger than the cells (a wide snap tolerance over a grid of tiny cells) would mean walking
+        // billions of empty cells: then go through the filled cells instead, in the same column-then-row order.
+        var boxCells = ((double)toX - fromX + 1) * ((double)toY - fromY + 1);
+
+        if (boxCells > _cells.Count)
+        {
+            var keys = new List<(long X, long Y)>();
+
+            foreach (var key in _cells.Keys)
+            {
+                if (key.Item1 >= fromX && key.Item1 <= toX && key.Item2 >= fromY && key.Item2 <= toY)
+                    keys.Add(key);
+            }
+
+            keys.Sort();
+
+            foreach (var key in keys)
+            {
+                foreach (var item in _cells[key])
+                {
+                    if (seen.Add(item))
+                        yield return item;
+                }
+            }
+
+            yield break;
+        }
+
         for (long x = fromX; x <= toX; x++)
         {
             for (long y = fromY; y <= toY; y++)
