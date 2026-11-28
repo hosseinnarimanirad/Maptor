@@ -8,7 +8,7 @@ namespace IRI.Maptor.Presentation.Wpf.Controls;
 
 /// <summary>
 /// The sketch bar over the map while drawing, measuring or editing. Its place is the top centre of the map; its header is
-/// a handle to drag it anywhere on the map (kept inside the map's edges). A moved bar stays where it was left for as long
+/// a handle to drag it anywhere on the map (kept inside the map's edges, i.e. the first ancestor that is not a StackPanel). A moved bar stays where it was left for as long
 /// as this view lives, and goes back with the header's button or a double click on the header. Moving is a matter of
 /// the view only, so it is kept here, not in a view model.
 /// </summary>
@@ -18,6 +18,9 @@ public partial class SketchBarView : UserControl
 
     private Vector _offsetAtDragStart;
 
+    // the area the bar may move in: the first ancestor that is not a StackPanel (see FindArea)
+    private FrameworkElement? _area;
+
     public SketchBarView()
     {
         InitializeComponent();
@@ -25,6 +28,37 @@ public partial class SketchBarView : UserControl
         // the map or the bar changed size (a window resized, the details opened): keep the moved bar on the map
         SizeChanged += (_, _) => MoveBarTo(CurrentOffset);
         bar.SizeChanged += (_, _) => MoveBarTo(CurrentOffset);
+
+        Loaded += (_, _) =>
+        {
+            _area = FindArea();
+            if (_area is not null)
+                _area.SizeChanged += Area_SizeChanged;
+        };
+        Unloaded += (_, _) =>
+        {
+            if (_area is not null)
+                _area.SizeChanged -= Area_SizeChanged;
+            _area = null;
+        };
+    }
+
+    private void Area_SizeChanged(object sender, SizeChangedEventArgs e) => MoveBarTo(CurrentOffset);
+
+    /// <summary>
+    /// The view is often put in a StackPanel at the top of the map, under other overlays; a StackPanel is only as big as
+    /// what it holds, so the bar could not leave it (2026-11-29: the bar did not move in Saba and Gas). The area is the
+    /// first ancestor that is not a StackPanel, i.e. the map's grid; the view itself when it has no such ancestor.
+    /// </summary>
+    private FrameworkElement? FindArea()
+    {
+        for (var e = VisualTreeHelper.GetParent(this); e is not null; e = VisualTreeHelper.GetParent(e))
+        {
+            if (e is FrameworkElement element and not StackPanel)
+                return element;
+        }
+
+        return null;
     }
 
     private Vector CurrentOffset => new Vector(barOffset.X, barOffset.Y);
@@ -75,13 +109,19 @@ public partial class SketchBarView : UserControl
     /// <summary>Moves the bar by <paramref name="offset"/> from its place, as far as the map's edges allow.</summary>
     private void MoveBarTo(Vector offset)
     {
-        if (bar.ActualWidth > 0 && ActualWidth > 0)
+        var area = _area ?? this;
+
+        if (bar.ActualWidth > 0 && area.ActualWidth > 0 && (area == this || area.IsAncestorOf(this)))
         {
-            // where the bar sits with no offset, in this view's coordinates
+            // the area and where the bar sits with no offset, both in this view's coordinates (they are mirrored when
+            // the view is right-to-left, and so is the offset)
+            var bounds = area == this
+                ? new Rect(RenderSize)
+                : area.TransformToDescendant(this).TransformBounds(new Rect(area.RenderSize));
             var place = bar.TranslatePoint(new Point(), this) - CurrentOffset;
 
-            offset.X = Clamp(offset.X, -place.X, ActualWidth - bar.ActualWidth - place.X);
-            offset.Y = Clamp(offset.Y, -place.Y, ActualHeight - bar.ActualHeight - place.Y);
+            offset.X = Clamp(offset.X, bounds.Left - place.X, bounds.Right - bar.ActualWidth - place.X);
+            offset.Y = Clamp(offset.Y, bounds.Top - place.Y, bounds.Bottom - bar.ActualHeight - place.Y);
         }
 
         barOffset.X = offset.X;
