@@ -47,6 +47,44 @@ public class FeatureTabStripTest
         });
     }
 
+    /// <summary>
+    /// The attribute table's card: CardHeader.IsCompact makes the header row 24 px instead of 32, and the compact
+    /// strip in it must not push it higher.
+    /// </summary>
+    [Theory]
+    [InlineData(false, 32)]
+    [InlineData(true, 24)]
+    public void CompactStrip_InACompactCardHeader_KeepsTheRowAt24(bool isCompact, double expectedHeaderHeight)
+    {
+        WpfTestHost.Run(() =>
+        {
+            EnsureMaptorResources();
+
+            var header = new DockPanel();
+            header.Children.Add(new FeatureTabStrip { IsCompact = isCompact, TrackBackground = Brushes.Transparent });
+
+            var card = new Expander
+            {
+                Style = (Style)Application.Current.FindResource("IRI.Maptor.Styles.Expander.Card"),
+                ExpandDirection = ExpandDirection.Up,
+                IsExpanded = true,
+                Header = header,
+                Content = new Border(),
+                DataContext = new FakeMap("Towers", "Lines"),
+            };
+
+            IRI.Maptor.Presentation.Wpf.Helpers.CardHeader.SetIsCompact(card, isCompact);
+
+            Layout(card, 800, 220);
+
+            var toggle = (FrameworkElement)card.Template.FindName("headerToggle", card);
+            var strip = Descendants<FeatureTabStrip>(card).Single();
+
+            Assert.Equal(2, Descendants<TabItem>(strip).Count());
+            Assert.InRange(toggle.ActualHeight, expectedHeaderHeight - 0.5, expectedHeaderHeight + 0.5);
+        });
+    }
+
     [Fact]
     public void Strip_NarrowerThanItsTabs_KeepsItsWidthAndScrolls()
     {

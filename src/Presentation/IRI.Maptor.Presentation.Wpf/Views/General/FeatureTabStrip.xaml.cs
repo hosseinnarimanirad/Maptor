@@ -33,6 +33,18 @@ public partial class FeatureTabStrip : UserControl
     public static readonly DependencyProperty UseMultiRowTabsProperty =
         DependencyProperty.Register(nameof(UseMultiRowTabs), typeof(bool), typeof(FeatureTabStrip), new PropertyMetadata(false));
 
+    /// <summary>
+    /// True: smaller text, lower pills and no padding around them, so the strip fits a 24 px card header
+    /// (<see cref="Helpers.CardHeader.IsCompactProperty"/>). False (default): the tab strip of the rest of the app.
+    /// </summary>
+    public bool IsCompact
+    {
+        get { return (bool)GetValue(IsCompactProperty); }
+        set { SetValue(IsCompactProperty, value); }
+    }
+    public static readonly DependencyProperty IsCompactProperty =
+        DependencyProperty.Register(nameof(IsCompact), typeof(bool), typeof(FeatureTabStrip), new PropertyMetadata(false));
+
     /// <summary>The fill of the track behind the tabs; Transparent suits a tinted card header.</summary>
     public Brush? TrackBackground
     {

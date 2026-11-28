@@ -203,14 +203,14 @@
 
     <!--The strip alone, no content area: for a tab strip that lives apart from what it switches
         (FeatureTabStrip in a card header, with the table in the card's body). The track takes the
-        control's Background, so a host can make it transparent on a tinted header. No margin: the
-        host decides the gap.-->
+        control's Background and its padding the control's Padding, so a host can make it transparent
+        and flush on a tinted header. No margin: the host decides the gap.-->
     <ControlTemplate x:Key="IRI.Maptor.Styles.TabControl.Template.HeaderOnly" TargetType="{x:Type TabControl}">
         <Border HorizontalAlignment="Left" SnapsToDevicePixels="True"
                 KeyboardNavigation.TabNavigation="Local"
                 Background="{TemplateBinding Background}"
                 CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.TabTrack}"
-                Padding="{StaticResource IRI.Maptor.Styles.Thickness.TabTrackPadding}">
+                Padding="{TemplateBinding Padding}">
             <WrapPanel IsItemsHost="True" Orientation="Horizontal"/>
         </Border>
     </ControlTemplate>
@@ -221,7 +221,7 @@
                 KeyboardNavigation.TabNavigation="Local"
                 Background="{TemplateBinding Background}"
                 CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.TabTrack}"
-                Padding="{StaticResource IRI.Maptor.Styles.Thickness.TabTrackPadding}">
+                Padding="{TemplateBinding Padding}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>

@@ -9,9 +9,17 @@
          table; a host can instead put it in its card header (FeatureTabControl.ShowTabStrip="False") so the
          tabs cost no row of their own. -->
     <UserControl.Resources>
-        <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource IRI.Maptor.Styles.TabItem}" />
+        <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource IRI.Maptor.Styles.TabItem}">
+            <Style.Triggers>
+                <!--IsCompact: smaller text and a lower pill, for a 24 px card header-->
+                <DataTrigger Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabStrip}}" Value="True">
+                    <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"/>
+                    <Setter Property="Padding" Value="8,1"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </UserControl.Resources>
-    <TabControl ItemsSource="{Binding SelectedLayers}" Margin="0" Padding="0"
+    <TabControl ItemsSource="{Binding SelectedLayers}" Margin="0"
                 SelectedItem="{Binding CurrentLayer, Mode=TwoWay}" SelectedIndex="0"
                 Background="{Binding TrackBackground, ElementName=root}">
         <!-- One scrolling row by default; UseMultiRowTabs wraps the headers onto further rows. The template
@@ -19,7 +27,12 @@
         <TabControl.Style>
             <Style TargetType="{x:Type TabControl}" BasedOn="{StaticResource IRI.Maptor.Styles.TabControl}">
                 <Setter Property="Template" Value="{StaticResource IRI.Maptor.Styles.TabControl.Template.Scroll.HeaderOnly}" />
+                <!--the track's padding around the pills; none when compact-->
+                <Setter Property="Padding" Value="{StaticResource IRI.Maptor.Styles.Thickness.TabTrackPadding}" />
                 <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabStrip}}" Value="True">
+                        <Setter Property="Padding" Value="0" />
+                    </DataTrigger>
                     <DataTrigger Binding="{Binding UseMultiRowTabs, RelativeSource={RelativeSource AncestorType=maptor:FeatureTabStrip}}" Value="True">
                         <Setter Property="Template" Value="{StaticResource IRI.Maptor.Styles.TabControl.Template.HeaderOnly}" />
                     </DataTrigger>

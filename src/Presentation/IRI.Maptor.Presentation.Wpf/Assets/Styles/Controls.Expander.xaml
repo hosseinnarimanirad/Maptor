@@ -1,7 +1,8 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
-                    xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls">
+                    xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
+                    xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers">
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Common.Metrics.xaml"/>
@@ -218,6 +219,15 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <!--helpers:CardHeader.IsCompact on the Expander: a 24 px row for a header that holds controls
+                (the attribute table's tabs), so the body gets the height-->
+            <DataTrigger Binding="{Binding Path=(helpers:CardHeader.IsCompact), RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="True">
+                <Setter Property="MinHeight" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Compact}"/>
+                <Setter Property="Padding" Value="8,0,6,0"/>
+                <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"/>
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="IRI.Maptor.Styles.Expander.Card" TargetType="{x:Type Expander}">
