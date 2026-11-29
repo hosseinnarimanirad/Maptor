@@ -11,7 +11,7 @@ The implementation targets `netstandard2.1` and is compatible with serverless (r
 | Write | Yes — `PmTilesWriter` (`AddTile`, `WriteAsync`, `BuildAsync`) |
 | Gzip / Brotli compression | Yes |
 | Zstandard compression | No — throws `NotSupportedException` |
-| Leaf directories | Read only — the writer emits a single root directory |
+| Leaf directories | Yes — the writer adds them when the root directory would pass the 16 KB limit |
 
 ## Features
 
@@ -49,7 +49,8 @@ string? metadata = reader.MetadataJson;
 ## Limitations
 
 - Zstandard compression is not implemented; `PmTilesCompression.Zstandard` throws `NotSupportedException`.
-- The writer stores every entry in the root directory and never generates leaf directories (the header's leaf-directory section is written empty). The reader, however, can follow leaf directories in archives produced by other tools.
+- The writer keeps every tile in memory until `WriteAsync`, so it suits tile sets that fit in RAM (and an archive under 2 GB). For a large basemap, build the archive with the `pmtiles` command-line tool.
+- The writer uses one level of leaf directories, which the specification recommends: the header and root directory stay within the first 16 KB.
 - The writer stores tiles sequentially without deduplication (every entry has run length 1).
 - No `IPmTilesStreamSource` implementation ships with the library — implement it over your storage (see the test suite's in-memory source for an example). The `IPmTilesRangeReader` types (`FilePmTilesRangeReader`, `InMemoryPmTilesRangeReader`) are not consumed by `PmTilesReader`.
 

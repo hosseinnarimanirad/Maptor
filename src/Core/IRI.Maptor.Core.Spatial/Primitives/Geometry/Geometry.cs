@@ -4822,19 +4822,65 @@ public class Geometry<T> : IGeometry where T : IPoint, new()
 
     #region Ogc Wkb & Wkt
 
+    /// <summary>Parses WKT. Z and M values the point type <typeparamref name="T"/> cannot hold are dropped.</summary>
     public static Geometry<T> FromWkt(string wktString, int srid)
     {
-        var result = WktReader.Parse(wktString, srid) as Geometry<T>;
-
-        return result ?? Geometry<T>.Empty;
+        return ConvertFrom(WktReader.Parse(wktString, srid));
     }
 
-    /// <summary>Parses ISO/OGC WKB or PostGIS EWKB; an SRID embedded in EWKB takes precedence over <paramref name="srid"/>.</summary>
+    /// <summary>
+    /// Parses ISO/OGC WKB or PostGIS EWKB; an SRID embedded in EWKB takes precedence over <paramref name="srid"/>.
+    /// Z and M values the point type <typeparamref name="T"/> cannot hold are dropped.
+    /// </summary>
     public static Geometry<T> FromWkb(byte[] bytes, int srid)
     {
-        var result = WkbReader.Parse(bytes, srid) as Geometry<T>;
+        return ConvertFrom(WkbReader.Parse(bytes, srid));
+    }
 
-        return result ?? Geometry<T>.Empty;
+    /// <summary>
+    /// Returns <paramref name="geometry"/> as a <see cref="Geometry{T}"/>: as is when it already is one, otherwise
+    /// copied point by point. X and Y are always copied; Z and M only when both point types have them.
+    /// </summary>
+    public static Geometry<T> ConvertFrom(IGeometry? geometry)
+    {
+        return geometry switch
+        {
+            null => Geometry<T>.Empty,
+            Geometry<T> same => same,
+            Geometry<Point> g => Copy(g),
+            Geometry<PointZ> g => Copy(g),
+            Geometry<PointM> g => Copy(g),
+            Geometry<PointZM> g => Copy(g),
+            _ => throw new NotSupportedException($"Geometry<T>.ConvertFrom: unsupported geometry type {geometry.GetType().Name}")
+        };
+    }
+
+    private static Geometry<T> Copy<TSource>(Geometry<TSource> geometry) where TSource : IPoint, new()
+    {
+        if (geometry.Geometries is not null)
+            return Geometry<T>.Create(geometry.Geometries.Select(Copy).ToList(), geometry.Type, geometry.Srid);
+
+        // Create(null, ...) yields an empty geometry of the same type
+        return Geometry<T>.Create(geometry.Points?.Select(CopyPoint).ToList()!, geometry.Type, geometry.Srid);
+    }
+
+    private static T CopyPoint<TSource>(TSource source) where TSource : IPoint
+    {
+        var result = new T { X = source.X, Y = source.Y };
+
+        if (source is IHasZ hasZ)
+        {
+            if (result is PointZ pz) pz.Z = hasZ.Z;
+            else if (result is PointZM pzm) pzm.Z = hasZ.Z;
+        }
+
+        if (source is IHasM hasM)
+        {
+            if (result is PointM pm) pm.M = hasM.M;
+            else if (result is PointZM pzm) pzm.M = hasM.M;
+        }
+
+        return result;
     }
 
     public string AsWkt() => WktWriter.AsWkt(this);

@@ -138,8 +138,9 @@ are kept as-is, and every other attribute is stored as `data-{key}`.
 
 - Only `circle`, `polyline`, `polygon`, `path`, and `g` elements are parsed; `rect`, `ellipse`,
   `line`, `text`, and transforms are ignored.
-- The path parser handles `M`/`L`/`Z` commands; curve and arc commands are approximated as line
-  segments.
+- The path parser handles every command, absolute and relative. Bézier curves (`C`/`S`/`Q`/`T`) become
+  16 line segments each, and elliptical arcs (`A`) 64 segments per full turn. A subpath closed with `Z`
+  becomes a polygon; malformed path data keeps what was read before the error.
 - Round-trip fidelity is bounded by `CoordinatePrecision` (default 6 decimal places).
 - Styling applies on write only; stroke/fill attributes are not read back into options.
 - Empty geometries produce an empty SVG document.

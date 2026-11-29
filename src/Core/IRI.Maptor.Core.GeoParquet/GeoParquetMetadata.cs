@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace IRI.Maptor.Core.GeoParquet;
@@ -23,17 +24,31 @@ public class GeoParquetMetadata
             PrimaryColumn = primaryColumn
         };
 
-        var crs = srid > 0 ? $"EPSG:{srid}" : null;
-
         metadata.Columns[primaryColumn] = new GeometryColumnMetadata
         {
             Encoding = "WKB",
             GeometryTypes = geometryTypes ?? Array.Empty<string>(),
-            Crs = crs,
+            Crs = CrsFor(srid),
             Bbox = bbox
         };
 
         return metadata;
+    }
+
+    /// <summary>
+    /// The <c>crs</c> value for an SRID. WGS 84 (4326) leaves it out, which the specification reads as
+    /// OGC:CRS84 (longitude, latitude), the axis order Maptor uses. An unknown SRID (0 or less) writes an
+    /// explicit <c>null</c>, the specification's "no CRS". Other SRIDs write <c>"EPSG:n"</c>: the specification
+    /// asks for a full PROJJSON definition, which Maptor cannot produce, and GDAL and pyproj both read the code.
+    /// </summary>
+    private static JsonElement? CrsFor(int srid)
+    {
+        if (srid == 4326)
+            return null;
+
+        using var document = JsonDocument.Parse(srid > 0 ? $"\"EPSG:{srid}\"" : "null");
+
+        return document.RootElement.Clone();
     }
 }
 
@@ -49,9 +64,13 @@ public class GeometryColumnMetadata
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string[]? GeometryTypes { get; set; }
 
+    /// <summary>
+    /// PROJJSON object, <c>null</c> (unknown CRS), or a string such as <c>"EPSG:32639"</c> (accepted on read);
+    /// left out means OGC:CRS84.
+    /// </summary>
     [JsonPropertyName("crs")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Crs { get; set; }
+    public JsonElement? Crs { get; set; }
 
     [JsonPropertyName("bbox")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

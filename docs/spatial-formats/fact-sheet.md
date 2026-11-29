@@ -52,7 +52,7 @@ Legend: ✓ yes · ✗ no · ◐ partly · — does not apply
 | GML 2 / 3 | ✓ | ✓ | Single geometries only (no features, no attributes); GML 3 without curves or surfaces |
 | DXF | ✓ | ✓ | Layer and colour per feature; curves densified; reader 2D; writer Z = 0, one layer "0", no attributes |
 | ESRI JSON | ✓ | ✓ | Z/M read into geometry, dropped when converted to features; no curves |
-| SVG | ✓ | ✓ | One geometry per file; curve commands not approximated (wrong for arcs) |
+| SVG | ✓ | ✓ | All path commands; Béziers and arcs flattened into segments; no SRS |
 | EPS | ✓ | ✓ | One geometry per file; Béziers become 10 segments |
 
 ## 2. Containers
@@ -77,7 +77,7 @@ Legend: ✓ yes · ✗ no · ◐ partly · — does not apply
 
 | | Read | Write | Notes and gaps |
 |---|---|---|---|
-| GeoPackage | ✓ vector + tiles | ✗ | Several layers, R-tree bbox queries; **geometries with Z or M come back empty**; no curves or collections |
+| GeoPackage | ✓ vector + tiles | ✗ | Several layers, R-tree bbox queries; Z/M dropped; no curves or collections |
 | File Geodatabase | ✓ | ✗ (by design) | Domains, subtypes, relationships, new field types; Z/M dropped; curves become straight chords; MultiPatch not supported; no rasters |
 | Personal Geodatabase | ✓ | ✓ | Windows only; 2D; point, multipoint, line and polygon |
 
@@ -103,7 +103,7 @@ Legend: ✓ yes · ✗ no · ◐ partly · — does not apply
 | | Read | Write | Notes and gaps |
 |---|---|---|---|
 | MBTiles | ✓ raster + vector | ✗ | TMS rows converted to z/x/y |
-| PMTiles | ✓ | ◐ | Reader handles leaf directories. Writer keeps everything in memory, does not de-duplicate, writes no leaf directories and does not check the 16 KB root-directory limit, so it suits small tile sets only. **No map layer uses PMTiles yet.** |
+| PMTiles | ✓ | ◐ | Reader and writer handle leaf directories (root stays within 16 KB). Writer keeps everything in memory and does not de-duplicate, so it suits tile sets that fit in RAM. **No map layer uses PMTiles yet.** |
 | Mapbox Vector Tiles | ✓ | ✗ | Several layers per tile, typed values |
 | Cesium terrain | ✓ | ✗ | Quantized-mesh with extensions, heightmap |
 

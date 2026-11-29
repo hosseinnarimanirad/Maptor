@@ -46,6 +46,7 @@
     <ProjectReference Include="..\..\src\Core\IRI.Maptor.Core.Topology\IRI.Maptor.Core.Topology.csproj" />
     <ProjectReference Include="..\..\src\Core\IRI.Maptor.Core.Common\IRI.Maptor.Core.Common.csproj" />
     <ProjectReference Include="..\..\src\Core\IRI.Maptor.Core.FileGdb\IRI.Maptor.Core.FileGdb.csproj" />
+    <ProjectReference Include="..\..\src\Core\IRI.Maptor.Core.GeoParquet\IRI.Maptor.Core.GeoParquet.csproj" />
     <ProjectReference Include="..\..\src\Core\IRI.Maptor.Core.Graph\IRI.Maptor.Core.Graph.csproj" />
     <ProjectReference Include="..\..\src\Core\IRI.Maptor.Core.MachineLearning\IRI.Maptor.Core.MachineLearning.csproj" />
     <ProjectReference Include="..\..\src\Core\IRI.Maptor.Core.Ogc\IRI.Maptor.Core.Ogc.csproj" />

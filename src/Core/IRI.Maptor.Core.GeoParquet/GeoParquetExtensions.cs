@@ -26,11 +26,11 @@ public static class GeoParquetExtensions
     }
 
     /// <summary>
-    /// Converts WKB bytes to a Geometry
+    /// Converts WKB bytes to a Geometry; Z and M values are dropped
     /// </summary>
     public static Geometry<Point>? FromGeoParquetWkb(this byte[] wkbBytes, int srid)
     {
-        return WkbReader.Parse(wkbBytes, srid) as Geometry<Point>;
+        return wkbBytes == null || wkbBytes.Length == 0 ? null : Geometry<Point>.FromWkb(wkbBytes, srid);
     }
 
     /// <summary>

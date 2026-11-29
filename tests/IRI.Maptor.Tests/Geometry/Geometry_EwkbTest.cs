@@ -59,6 +59,43 @@ public class Geometry_EwkbTest
         Assert.Equal(ewkbNdrHex, Convert.ToHexString(geometry.AsEwkb()!), ignoreCase: true);
     }
 
+    // Geometry<Point>.FromWkb used to return an empty geometry for Z, M and ZM input (the cast failed)
+    [Theory]
+    [MemberData(nameof(PostGisTestData))]
+    public void TestFromWkb_GeometryOfPoint_KeepsXyOfZAndMInput(string label, int srid, string isoWkbHex, string ewkbNdrHex, string ewkbXdrHex)
+    {
+        var parsed = WkbReader.Parse(Convert.FromHexString(ewkbNdrHex), srid: 0)!;
+
+        var geometry = Geometry<Point>.FromWkb(Convert.FromHexString(ewkbNdrHex), srid: 0);
+
+        Assert.False(geometry.IsEmpty(), label);
+        Assert.Equal(parsed.Type, geometry.Type);
+        Assert.Equal(parsed.TotalNumberOfPoints, geometry.TotalNumberOfPoints);
+        Assert.Equal(srid, geometry.Srid);
+        Assert.Equal(parsed.GetBoundingBox().XMin, geometry.GetBoundingBox().XMin);
+        Assert.Equal(parsed.GetBoundingBox().YMax, geometry.GetBoundingBox().YMax);
+        Assert.False(geometry.HasZ());
+    }
+
+    [Fact]
+    public void TestFromWkb_GeometryOfPointZ_KeepsZOfZmInput()
+    {
+        // SRID=4326;POINT ZM(1 2 3 100)
+        var geometry = Geometry<PointZ>.FromWkb(Convert.FromHexString("01010000e0e6100000000000000000f03f000000000000004000000000000008400000000000005940"), srid: 0);
+
+        Assert.Equal(3, geometry.Points![0].Z);
+        Assert.Equal(2, geometry.Points[0].Y);
+    }
+
+    [Fact]
+    public void TestFromWkt_GeometryOfPoint_KeepsXyOfZInput()
+    {
+        var geometry = Geometry<Point>.FromWkt("LINESTRING Z (0 0 5, 10 10 15)", 4326);
+
+        Assert.Equal(2, geometry.NumberOfPoints);
+        Assert.Equal(10, geometry.Points![1].X);
+    }
+
     [Fact]
     public void TestEwkbRoundTrip_GeometryOfPoint_KeepsSrid()
     {

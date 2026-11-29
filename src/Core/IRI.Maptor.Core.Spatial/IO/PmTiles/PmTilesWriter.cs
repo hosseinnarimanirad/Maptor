@@ -80,9 +80,7 @@ public sealed class PmTilesWriter
             tileOffset += (ulong)payload.Length;
         }
 
-        var rootDirectory = new PmTilesDirectory(tileEntries);
-        var rootBytes = rootDirectory.Encode();
-        var rootCompressed = PmTilesCompressionHelper.Compress(rootBytes, options.InternalCompression);
+        var (rootCompressed, leafDirectoriesBytes) = BuildDirectories(tileEntries, options.InternalCompression);
 
         byte[] metadataCompressed = Array.Empty<byte>();
         if (!string.IsNullOrWhiteSpace(options.MetadataJson))
@@ -105,7 +103,12 @@ public sealed class PmTilesWriter
         }
 
         var leafDirectoriesOffset = 0UL;
-        var leafDirectoriesLength = 0UL;
+        var leafDirectoriesLength = (ulong)leafDirectoriesBytes.Length;
+        if (leafDirectoriesBytes.Length > 0)
+        {
+            leafDirectoriesOffset = (ulong)archive.Position;
+            archive.Write(leafDirectoriesBytes, 0, leafDirectoriesBytes.Length);
+        }
 
         var tileDataOffset = (ulong)archive.Position;
         var tileDataBytes = tileDataStream.ToArray();
@@ -157,6 +160,51 @@ public sealed class PmTilesWriter
         await WriteAsync(buffer, options, cancellationToken).ConfigureAwait(false);
         return buffer.ToArray();
     }
+
+    /// <summary>
+    /// Builds the compressed root directory and, when all entries do not fit in it, the leaf directories.
+    /// The header plus the compressed root directory must fit in the first 16 384 bytes (spec, chapter 4), so
+    /// entries are split into leaf directories of <c>leafSize</c> entries, growing by 20% until the root of
+    /// leaf pointers fits (the approach of the reference writer). Leaves are compressed one by one.
+    /// </summary>
+    private static (byte[] root, byte[] leaves) BuildDirectories(List<PmTilesDirectoryEntry> entries, PmTilesCompression compression)
+    {
+        var root = PmTilesCompressionHelper.Compress(new PmTilesDirectory(entries).Encode(), compression);
+
+        if (root.Length <= MaxRootDirectoryLength)
+        {
+            return (root, Array.Empty<byte>());
+        }
+
+        var leafSize = 4096;
+
+        while (true)
+        {
+            var rootEntries = new List<PmTilesDirectoryEntry>();
+            using var leaves = new MemoryStream();
+
+            for (var start = 0; start < entries.Count; start += leafSize)
+            {
+                var chunk = entries.GetRange(start, Math.Min(leafSize, entries.Count - start));
+                var leaf = PmTilesCompressionHelper.Compress(new PmTilesDirectory(chunk).Encode(), compression);
+
+                rootEntries.Add(new PmTilesDirectoryEntry(chunk[0].TileId, (ulong)leaves.Position, (ulong)leaf.Length, runLength: 0));
+                leaves.Write(leaf, 0, leaf.Length);
+            }
+
+            root = PmTilesCompressionHelper.Compress(new PmTilesDirectory(rootEntries).Encode(), compression);
+
+            if (root.Length <= MaxRootDirectoryLength)
+            {
+                return (root, leaves.ToArray());
+            }
+
+            leafSize = (int)(leafSize * 1.2);
+        }
+    }
+
+    /// <summary>16 384 bytes for the header and the root directory together, minus the 127-byte header.</summary>
+    internal const int MaxRootDirectoryLength = 16384 - PmTilesConstants.HeaderLength;
 
     private static (byte minZoom, byte maxZoom, byte centerZoom) ComputeZoomStatistics(IEnumerable<TileRecord> tiles)
     {

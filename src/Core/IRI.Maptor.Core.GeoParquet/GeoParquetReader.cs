@@ -1,4 +1,5 @@
 using System.Text.Json;
+using IRI.Maptor.Extensions;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.IO.OgcSFA;
 using IRI.Maptor.Core.Spatial.Primitives;
@@ -70,8 +71,9 @@ public static class GeoParquetReader
                 if (geometryBytes == null || geometryBytes.Length == 0)
                     continue;
 
-                var geometry = WkbReader.Parse(geometryBytes, srid) as Geometry<Point>;
-                if (geometry == null)
+                // Z and M are dropped: features are 2D
+                var geometry = Geometry<Point>.FromWkb(geometryBytes, srid);
+                if (geometry.IsNullOrEmpty())
                     continue;
 
                 // Build attributes dictionary
@@ -152,25 +154,61 @@ public static class GeoParquetReader
         return metadata;
     }
 
-    private static int GetSridFromMetadata(GeoParquetMetadata metadata, string geometryColumnName, int defaultSrid)
+    internal static int GetSridFromMetadata(GeoParquetMetadata metadata, string geometryColumnName, int defaultSrid)
     {
-        if (metadata.Columns.TryGetValue(geometryColumnName, out var columnMetadata))
+        if (metadata.Columns.TryGetValue(geometryColumnName, out var columnMetadata) && columnMetadata.Crs is JsonElement crs)
         {
-            if (!string.IsNullOrEmpty(columnMetadata.Crs))
+            var srid = crs.ValueKind switch
             {
-                // Parse EPSG:4326 format
-                if (columnMetadata.Crs.StartsWith("EPSG:", StringComparison.OrdinalIgnoreCase))
-                {
-                    var epsgCode = columnMetadata.Crs.Substring(5);
-                    if (int.TryParse(epsgCode, out var srid))
-                    {
-                        return srid;
-                    }
-                }
-            }
+                // "EPSG:32639" or "OGC:CRS84"
+                JsonValueKind.String => SridFromCode(crs.GetString()),
+                // PROJJSON: identifier in "id" or in the "ids" array
+                JsonValueKind.Object => SridFromProjJson(crs),
+                _ => null
+            };
+
+            if (srid.HasValue)
+                return srid.Value;
         }
 
         return defaultSrid;
+    }
+
+    private static int? SridFromProjJson(JsonElement crs)
+    {
+        if (crs.TryGetProperty("id", out var id))
+            return SridFromProjJsonId(id);
+
+        if (crs.TryGetProperty("ids", out var ids) && ids.ValueKind == JsonValueKind.Array)
+            return ids.EnumerateArray().Select(SridFromProjJsonId).FirstOrDefault(s => s.HasValue);
+
+        return null;
+    }
+
+    private static int? SridFromProjJsonId(JsonElement id)
+    {
+        if (id.ValueKind != JsonValueKind.Object
+            || !id.TryGetProperty("authority", out var authority)
+            || !id.TryGetProperty("code", out var code))
+            return null;
+
+        var codeText = code.ValueKind == JsonValueKind.Number ? code.GetRawText() : code.GetString();
+
+        return SridFromCode($"{authority.GetString()}:{codeText}");
+    }
+
+    private static int? SridFromCode(string? code)
+    {
+        if (string.IsNullOrEmpty(code))
+            return null;
+
+        if (string.Equals(code, "OGC:CRS84", StringComparison.OrdinalIgnoreCase))
+            return 4326;
+
+        if (code!.StartsWith("EPSG:", StringComparison.OrdinalIgnoreCase) && int.TryParse(code.Substring(5), out var srid))
+            return srid;
+
+        return null;
     }
 
     private static object? GetValueFromColumn(DataColumn column, int rowIndex)

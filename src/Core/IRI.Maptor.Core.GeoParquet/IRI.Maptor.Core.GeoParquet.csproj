@@ -17,5 +17,9 @@
     <PackageReference Include="Parquet.Net" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="IRI.Maptor.Tests" />
+  </ItemGroup>
+
 </Project>
 
