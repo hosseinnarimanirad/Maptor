@@ -3,6 +3,11 @@
 The `PmTilesReader` and `PmTilesWriter` classes provide PMTiles v3 archive support for both vector and raster tiles.
 The implementation targets `netstandard2.1` and is compatible with serverless (range-based) hosting scenarios.
 
+A PMTiles file suits a finished tile set; tiles that keep arriving, such as a cache filled while browsing,
+belong in a folder or an MBTiles file:
+
+![A folder of tiles or one PMTiles file](../../images/pmtiles-vs-tile-folder.png)
+
 ## Supported capabilities
 
 | Capability | Supported |

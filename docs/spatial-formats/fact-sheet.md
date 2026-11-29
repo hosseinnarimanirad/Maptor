@@ -2,8 +2,9 @@
 
 Working source for the format-comparison images: one table per group, plus a summary that compares
 the groups. Each table has two parts: **what the format allows** (the specification) and **what
-Maptor does with it** (checked against the code on 2026-11-29). Cells marked *(check)* still need a
-look at the specification before they go into an image.
+Maptor does with it** (checked against the code on 2026-11-29). Images:
+[`images/formats-summary.png`](images/formats-summary.png),
+[`images/formats-vector.png`](images/formats-vector.png).
 
 Legend: ✓ yes · ✗ no · ◐ partly · — does not apply
 
@@ -22,23 +23,25 @@ Legend: ✓ yes · ✗ no · ◐ partly · — does not apply
 
 ### What the format allows
 
-| | Shapefile | GeoJSON | TopoJSON | KML / KMZ | GPX | GML | DXF | ESRI JSON | SVG | EPS |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Encoding | binary (+ dBASE) | text JSON | text JSON | text XML / ZIP | text XML | text XML | text or binary | text JSON | text XML | text PostScript |
-| Owner | Esri (open spec) | IETF RFC 7946 | community | OGC | Topografix | OGC / ISO 19136 | Autodesk | Esri | W3C | Adobe |
-| Files | 3+ (`.shp .shx .dbf .prj …`) | 1 | 1 | 1 | 1 | 1 (+ XSD) | 1 | 1 | 1 | 1 |
-| Geometry types in one layer | one | mixed | mixed | mixed | points + lines | mixed | mixed (CAD entities) | one | shapes | shapes |
-| Multi-geometries | ✓ (parts) | ✓ | ✓ | ✓ MultiGeometry | ✗ | ✓ | ◐ (blocks) | ✓ (parts) | — | — |
-| Geometry collection | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | — | ✗ | — | — |
-| Z | ✓ | ✓ | *(check)* | ✓ altitude | ✓ `ele` | ✓ | ✓ | ✓ | ✗ | ✗ |
-| M | ✓ | ✗ | ✗ | ✗ | time per point | ✗ | ✗ | ✓ | ✗ | ✗ |
-| True curves | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ arcs, splines | ✓ (newer) | ✓ Bézier, arcs | ✓ Bézier |
-| Outer ring order | clockwise | counter-clockwise | *(check)* | *(check)* | — | any | — | clockwise | — | — |
-| Attributes | typed (dBASE), 10-char names, no null | JSON values | JSON values | strings (typed via Schema) | fixed set + extensions | typed (XSD) | layer, colour, XDATA | typed fields | ✗ | ✗ |
-| SRS | any (`.prj`) | WGS 84 only | any (unstated) | WGS 84 only | WGS 84 only | any (`srsName`) | none | any (wkid / WKT) | none | none |
-| Several layers | ✗ | ✗ | ✓ named objects | ✓ folders | — | ✓ | ✓ CAD layers | ✗ | ◐ groups | ✗ |
-| Styling | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ (SLD apart) | ✓ | ◐ renderer in service JSON | ✓ | ✓ |
-| Size limit | 2 GB per `.shp` / `.dbf` | none | none | none | none | none | none | none | none | none |
+| | Shapefile | GeoJSON | TopoJSON | KML / KMZ | GPX | GML | DXF | Esri JSON | GeoParquet | CSV | SVG | EPS |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Encoding | binary (+ dBASE) | text JSON | text JSON | text XML / ZIP | text XML | text XML | text or binary | text JSON | columnar binary (Parquet) | text | text XML | text PostScript |
+| Owner | Esri (open spec) | IETF RFC 7946 | community | OGC | Topografix | OGC / ISO 19136 | Autodesk | Esri | OGC | RFC 4180 | W3C | Adobe |
+| Files | 3+ (`.shp .shx .dbf .prj …`) | 1 | 1 | 1 | 1 | 1 (+ XSD) | 1 | 1 | 1 | 1 | 1 | 1 |
+| Geometry types in one layer | one | mixed | mixed | mixed | points + lines | mixed | mixed (CAD entities) | one | mixed | points (x, y columns) | shapes | shapes |
+| Multi-geometries | ✓ (parts) | ✓ | ✓ | ✓ MultiGeometry | ✗ | ✓ | ◐ (blocks) | ✓ (parts) | ✓ | ✗ | — | — |
+| Geometry collection | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | — | ✗ | ✓ | ✗ | — | — |
+| Z | ✓ | ✓ | ◐ allowed (extra position elements), rarely used | ✓ altitude | ✓ `ele` | ✓ | ✓ | ✓ | ✓ (" Z" types) | ◐ a column | ✗ | ✗ |
+| M | ✓ | ✗ | ✗ | ✗ | time per point | ✗ | ✗ | ✓ | ✗ (not in 1.x) | ✗ | ✗ | ✗ |
+| True curves | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ arcs, splines | ✓ (newer) | ✗ | ✗ | ✓ Bézier, arcs | ✓ Bézier |
+| Outer ring order | clockwise | counter-clockwise | clockwise recommended | not specified | — | any | — | clockwise | any (`orientation` may declare counter-clockwise) | — | — | — |
+| Attributes | typed (dBASE), 10-char names, no null | JSON values | JSON values | strings (typed via Schema) | fixed set + extensions | typed (XSD) | layer, colour, XDATA | typed fields | typed columns | untyped text | ✗ | ✗ |
+| SRS | any (`.prj`) | WGS 84 only | any (unstated) | WGS 84 only | WGS 84 only | any (`srsName`) | none | any (wkid / WKT) | any (PROJJSON) | none | none | none |
+| Several layers | ✗ | ✗ | ✓ named objects | ✓ folders | ◐ waypoints, routes, tracks | ✓ | ✓ CAD layers | ✗ | ✗ | ✗ | ◐ groups | ✗ |
+| Styling | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ (SLD apart) | ✓ | ◐ renderer in service JSON | ✗ | ✗ | ✓ | ✓ |
+| Size limit | 2 GB per `.shp` / `.dbf` | none | none | none | none | none | none | none | none | none | none | none |
+
+MVT (tiles section): outer rings are clockwise with the y axis pointing down (specification 2.1, 4.3.4.4).
 
 ### What Maptor does
 
@@ -51,9 +54,11 @@ Legend: ✓ yes · ✗ no · ◐ partly · — does not apply
 | GPX | ✓ | ✓ | Model keeps `ele` and time; the map import keeps only waypoint elevation; writer: points and lines, no elevation or time |
 | GML 2 / 3 | ✓ | ✓ | Single geometries only (no features, no attributes); GML 3 without curves or surfaces |
 | DXF | ✓ | ✓ | Layer and colour per feature; curves densified; reader 2D; writer Z = 0, one layer "0", no attributes |
-| ESRI JSON | ✓ | ✓ | Z/M read into geometry, dropped when converted to features; no curves |
+| Esri JSON | ✓ | ✓ | Z/M read into geometry, dropped when converted to features; no curves |
 | SVG | ✓ | ✓ | All path commands; Béziers and arcs flattened into segments; no SRS |
 | EPS | ✓ | ✓ | One geometry per file; Béziers become 10 segments |
+| GeoParquet | ✓ | ✓ | Z/M dropped; one row group, all in memory; CRS other than WGS 84 written as `"EPSG:n"`; not wired to the map |
+| CSV / TSV | ✓ | ✓ | Points from x/y columns, with a source SRID |
 
 ## 2. Containers
 
@@ -96,7 +101,7 @@ Legend: ✓ yes · ✗ no · ◐ partly · — does not apply
 | Repeated tiles stored once | ◐ (by schema) | ✓ | — | — |
 | Attributes | — | — | typed values per layer | — |
 | Z / M | — | — | ✗ | elevation is the data |
-| Outer ring order | — | — | clockwise (y down) *(check)* | — |
+| Outer ring order | — | — | clockwise (y down) | — |
 
 ### What Maptor does
 
@@ -153,6 +158,4 @@ Legend: ✓ yes · ✗ no · ◐ partly · — does not apply
 
 ## Not in the images
 
-- **GeoParquet** (read and write, not wired to the map) and **CSV/TSV** (points) are also supported.
-  Should they join the vector group?
 - **WMS, WFS, SLD** are services and styling, not file formats.

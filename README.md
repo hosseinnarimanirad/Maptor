@@ -129,6 +129,7 @@ dotnet run --project samples/IRI.Maptor.Samples.Core -- all
 - [README style guide](docs/readme-style-guide.md) — conventions for documentation in this repo
 - [Tutorial PDFs](docs/) — step-by-step guides
 - Tier guides: [Sta core libraries](src/Core/README.md) · [Ket adapters](src/Infrastructure/README.md) · [Jab UI libraries](src/Presentation/README.md)
+- [Spatial formats](docs/spatial-formats/README.md) — the formats Maptor reads and writes, compared family by family
 - Format deep-dives: each format folder under [`src/Core/IRI.Maptor.Core.Spatial/IO/`](src/Core/IRI.Maptor.Core.Spatial/IO/) has its own README
 - [Samples](samples/README.md) — one folder per sample, each with its own README
 

@@ -45,7 +45,7 @@ dotnet add package IRI.Maptor.Core.Spatial
 | ESRI JSON | Yes | No | ArcGIS REST JSON geometry |
 | PRJ | Yes | No | ESRI projection WKT |
 
-Shapefiles are handled by the companion package `IRI.Maptor.Core.ShapefileFormat`; KML/KMZ by `IRI.Maptor.Core.Ogc`; MBTiles/GeoPackage by `IRI.Maptor.Infrastructure.Sqlite`.
+Shapefiles are handled by the companion package `IRI.Maptor.Core.ShapefileFormat`; KML/KMZ by `IRI.Maptor.Core.Ogc`; MBTiles/GeoPackage by `IRI.Maptor.Infrastructure.Sqlite`. For how the formats differ, see [Spatial formats](https://github.com/hosseinnarimanirad/Maptor/blob/master/docs/spatial-formats/README.md).
 
 ## Usage
 
