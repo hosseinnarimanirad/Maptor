@@ -74,9 +74,9 @@ public static class CoordinateSystemExtensions
 
         var standardParallel2 = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._standardParallel2, lcc.StandardParallel2.AsExactString());
 
-        var scaleFactor = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._scaleFactor, lcc.StandardParallel2.AsExactString());
+        var scaleFactor = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._scaleFactor, lcc.ScaleFactor.AsExactString());
 
-        var latitudeOfOrigin = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._latitudeOfOrigin, lcc.StandardParallel2.AsExactString());
+        var latitudeOfOrigin = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._latitudeOfOrigin, lcc.LatitudeOfOrigin.AsExactString());
 
         var unit = EsriPrjTreeNode.MeterUnit;
 
@@ -109,7 +109,7 @@ public static class CoordinateSystemExtensions
 
         var scaleFactor = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._scaleFactor, utm.ScaleFactor.AsExactString());
 
-        var latitudeOfOrigin = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._latitudeOfOrigin, utm.StandardParallel2.AsExactString());
+        var latitudeOfOrigin = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._latitudeOfOrigin, utm.LatitudeOfOrigin.AsExactString());
 
         var unit = EsriPrjTreeNode.MeterUnit;
 
@@ -221,7 +221,7 @@ public static class CoordinateSystemExtensions
 
         var scaleFactor = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._scaleFactor, transverseMercator.ScaleFactor.AsExactString());
 
-        var latitudeOfOrigin = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._latitudeOfOrigin, transverseMercator.StandardParallel2.AsExactString());
+        var latitudeOfOrigin = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._latitudeOfOrigin, transverseMercator.LatitudeOfOrigin.AsExactString());
 
         var unit = EsriPrjTreeNode.MeterUnit;
 

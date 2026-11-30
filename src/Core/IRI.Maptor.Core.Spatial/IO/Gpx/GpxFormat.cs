@@ -482,12 +482,12 @@ public static class GpxFormat
             var geom = f.TheGeometry;
             var attrs = f.Attributes ?? new Dictionary<string, object>();
 
-            if (geom.Type == GeometryType.Point)
+            // a multi-point: one waypoint per point, each with the feature's name and description
+            if (geom.Type is GeometryType.Point or GeometryType.MultiPoint)
             {
-                var pts = geom.GetAllPoints();
-                if (pts != null && pts.Count > 0)
+                foreach (var point in geom.GetAllPoints() ?? [])
                 {
-                    var p = toWgs84(pts[0]);
+                    var p = toWgs84(point);
                     waypoints.Add(new GpxWaypoint
                     {
                         Latitude = p.Y,
@@ -498,20 +498,27 @@ public static class GpxFormat
                     });
                 }
             }
-            else if (geom.Type == GeometryType.LineString)
+            // a multi-line: one track with one segment per part (the map reads each segment back as a line)
+            else if (geom.Type is GeometryType.LineString or GeometryType.MultiLineString)
             {
-                var pts = geom.GetAllPoints();
-                if (pts != null && pts.Count >= 2)
-                {
-                    var trackPts = pts.Select(p =>
+                var parts = geom.Type == GeometryType.LineString ? [geom] : geom.Geometries ?? [];
+
+                var segments = parts
+                    .Select(part => part.GetAllPoints())
+                    .Where(pts => pts != null && pts.Count >= 2)
+                    .Select(pts => new GpxTrackSegment(pts.Select(p =>
                     {
                         var w = toWgs84(p);
                         return new GpxTrackPoint { Latitude = w.Y, Longitude = w.X };
-                }).ToList();
+                    }).ToList()))
+                    .ToList();
+
+                if (segments.Count > 0)
+                {
                     tracks.Add(new GpxTrack
                     {
                         Name = GetAttrString(attrs, "name") ?? "Track",
-                        Segments = [new GpxTrackSegment(trackPts)]
+                        Segments = segments
                     });
                 }
             }

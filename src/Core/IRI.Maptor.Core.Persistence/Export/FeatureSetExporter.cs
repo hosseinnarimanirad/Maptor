@@ -38,6 +38,10 @@ public static class FeatureSetExporter
         if (featureSet is null)
             return;
 
+        // KML and KMZ write the features' style and region objects; every other format writes plain values only
+        if (kind is not (DataSourceKind.Kml or DataSourceKind.Kmz))
+            featureSet = ExportAttributes.WithPlainValues(featureSet);
+
         if (!IsHandledHere(kind))
         {
             await featureSet.Export(filePath, kind, targetSrs, isLongitudeFirst);

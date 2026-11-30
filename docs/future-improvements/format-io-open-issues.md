@@ -171,12 +171,12 @@ parts. Polygons and multi-geometries with Z are read as 2D features, like points
 Listed in the report, not described here: CSV quoted fields (A11), `.wld` world files (A13), PRJ projections
 (A14, B8), PMTiles de-duplication (B9), and geometry collections and `EMPTY` in WKT and WKB.
 
-Found by the map-level check (report, step 9), not changed:
+Found by the map-level check (report, step 9), not changed. Plan: [`format-export-fixes.md`](format-export-fixes.md).
 
 | # | Issue | Where | Suggested fix |
 |---|---|---|---|
-| E1 | Shapefile export throws when features have different attribute names. | `DbfFile.MakeDbfFieldsAndMaps` | Take the union of the names; write empty values where a feature has none. Shapefile code: on your word. |
-| E2 | GeoJSON, TopoJSON and Esri JSON export of features read from KML throw "object cycle". | KML features' attribute values | Turn attribute values into plain values (text, number) when a KML feature is read, or when a feature is written. |
-| E3 | GeoJSON and TopoJSON export of features read from DXF throw: infinite numbers. | DXF attributes | Leave out (or write as null) values that are not finite. |
-| E4 | The GPX writer leaves out multi-part lines. | `GpxFormat.WriteFromFeatures` | Write one track with one segment per part. |
-| E5 | The ESRI `.prj` writer puts `StandardParallel2` where Transverse Mercator and Lambert expect the latitude of origin (and, for Lambert, the scale factor). Zero for UTM, so UTM files are right. | `CoordinateSystemExtensions.AsEsriPrjFile` | Use `LatitudeOfOrigin` and `ScaleFactor`. Seen while writing PROJJSON, which uses the right ones. |
+| ~~E1~~ | Shapefile export throws when features have different attribute names. | `DbfFile.MakeDbfFieldsAndMaps` | Dropped: features must have the same attributes to be exported to a shapefile. |
+| ~~E2~~ | Fixed 2026-11-30: every format except KML/KMZ gets copies of the features with plain attribute values only (`ExportAttributes`); NaN and infinity become empty. | `FeatureSetExporter` | — |
+| ~~E3~~ | Withdrawn: the check gave the UTM DXF samples the wrong CRS; the infinite numbers were its own. | — | A NaN or infinite value still makes the JSON writers throw: folded into E2. |
+| ~~E4~~ | Fixed 2026-11-30: a multi-part line is one track with a segment per part (read back as one line per segment); a multi-point is one waypoint per point. | `GpxFormat.WriteFromFeatures` | — |
+| ~~E5~~ | Fixed 2026-11-30: the `.prj` writer writes the latitude of origin and (Lambert) the scale factor; UTM files are unchanged. | `CoordinateSystemExtensions.AsEsriPrjFile` | — |
