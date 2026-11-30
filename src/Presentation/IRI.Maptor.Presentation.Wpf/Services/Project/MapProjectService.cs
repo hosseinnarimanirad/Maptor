@@ -210,7 +210,9 @@ public class MapProjectService
         // pasted KML only: a KML file needs no options (always WGS84)
         KmlDataSource { RawKml: not null } kml => new ImportOptions { RawText = kml.RawKml },
         _ when dataSource.DataSourceKind == DataSourceKind.Dxf => new ImportOptions { SourceSrid = dataSource.OriginalSrid },
-        _ when dataSource.DataSourceKind is DataSourceKind.Worldfile or DataSourceKind.GeoTiff => new ImportOptions { SourceSrid = dataSource.Srid },
+        _ when dataSource.DataSourceKind is DataSourceKind.Worldfile or DataSourceKind.GeoTiff or DataSourceKind.Grd => new ImportOptions { SourceSrid = dataSource.Srid },
+        // a fallback on replay: the file's own srsName wins when it names one
+        GmlDataSource gml => new ImportOptions { SourceSrid = gml.OriginalSrid },
         _ => null,
     };
 
@@ -469,6 +471,18 @@ public class MapProjectService
 
             case DataSourceKind.TopoJson:
                 await _map.AddTopoJson(path, options?.RawText, options?.SourceSrid ?? SridHelper.GeodeticWGS84);
+                break;
+
+            case DataSourceKind.GML:
+                await _map.AddGmlFile(path!, options?.SourceSrid ?? 0);
+                break;
+
+            case DataSourceKind.GeoParquet:
+                await _map.AddGeoParquet(path!);
+                break;
+
+            case DataSourceKind.Grd:
+                await _map.AddElevationGrid(path!, options?.SourceSrid ?? SridHelper.GeodeticWGS84);
                 break;
 
             default:

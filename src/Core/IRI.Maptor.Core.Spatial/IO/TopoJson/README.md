@@ -8,7 +8,7 @@ A .NET Standard implementation of TopoJSON — a GeoJSON extension that encodes 
 |---|---|
 | Read | Yes — `TopoJson.Parse` / `ReadFromFileAsync`, `TopoJson.ToFeature` |
 | Write | Yes — `TopoJson.WriteToFileAsync` / `Serialize`, `TopoJsonConverter.FromFeatures` |
-| Quantization | Yes — optional, on write (`quantize`, `quantizationFactor`) |
+| Quantization | Yes — read with or without; optional on write (`quantize`, `quantizationFactor`) |
 | Z / M coordinates | No — 2D only |
 
 Geometry types: `Point`, `MultiPoint`, `LineString`, `MultiLineString`, `Polygon`, `MultiPolygon`, and `GeometryCollection`. Feature properties are preserved and read back as .NET values. Writing a list of features produces a single `GeometryCollection` object (the shape Power BI's Shape Map visual expects).
@@ -68,7 +68,7 @@ string json = TopoJson.Serialize(topology, indented: false);
 
 ### Quantization
 
-Quantization snaps coordinates to an integer grid before delta-encoding arcs, trading precision for size. A higher factor keeps more precision; `quantize: false` writes exact (rounded to integer) coordinates.
+Quantization snaps coordinates to an integer grid and writes each arc position as the difference from the one before (with a `transform`), trading precision for size. A higher factor keeps more precision; `quantize: false` writes the coordinates themselves, decimals included, as the specification says for a topology without a `transform`. Both kinds are read.
 
 ```csharp
 var high = TopoJsonConverter.FromFeatures(features, quantize: true, quantizationFactor: 1_000_000);
@@ -103,7 +103,8 @@ if (topology.BBox != null)
 ## Limitations
 
 - Arcs use delta encoding; negative arc indices indicate a reversed direction. Points and MultiPoints are stored as absolute coordinates (no arcs).
-- Quantization is lossy; without quantization, coordinates are rounded to integers when no transform is applied.
+- Quantization is lossy (within one grid step); without quantization the coordinates are kept as they are.
+- `TopoJsonTopology.Arcs` is `List<List<double[]>>` (it was `int[]`, which could not hold a topology without quantization).
 - Only 2D coordinates are handled — `Z` and `M` are ignored.
 - Encoding accepts `Feature<Point>` collections; encoding a top-level `GeometryCollection` geometry is not supported.
 - Arc deduplication matches arcs by endpoints and point count rather than performing full topological shared-arc extraction.

@@ -170,6 +170,9 @@ public class ImportOptionsDialogViewModel : DialogViewModelBase
         DataSourceKind.Kmz => "KMZ",
         DataSourceKind.Gpx => "GPX",
         DataSourceKind.GeoPackage => "GeoPackage",
+        DataSourceKind.GML => "GML",
+        DataSourceKind.GeoParquet => "GeoParquet",
+        DataSourceKind.Grd => "Esri ASCII grid",
         _ => kind.ToString(),
     };
 
@@ -521,6 +524,24 @@ public class ImportOptionsDialogViewModel : DialogViewModelBase
                     var box = await Task.Run(() => IRI.Maptor.Core.ShapefileFormat.Shapefile.GetFileHeader(path).MinimumBoundingBox);
                     _filePoints = new[] { new Point(box.XMin, box.YMin), new Point(box.XMax, box.YMax) };
                     break;
+
+                // the dialog only opens for a GML file that names no CRS: its points help to guess one
+                case DataSourceKind.GML:
+                    _filePoints = await Task.Run(() => IRI.Maptor.Core.Ogc.GML.GmlFeatureReader.ReadFile(path)
+                        .SelectMany(f => f.TheGeometry.GetAllPoints())
+                        .Take(PreviewPointCount)
+                        .ToList());
+                    break;
+
+                // the corners, from the header only
+                case DataSourceKind.Grd:
+                    var grid = await Task.Run(() => IRI.Maptor.Core.Spatial.IO.GRDFileFormat.ReadHeaderOnly(path));
+                    _filePoints = new[]
+                    {
+                        new Point(grid.LowerLeftX, grid.LowerLeftY),
+                        new Point(grid.LowerLeftX + grid.NumberOfColumns * grid.CellSize, grid.LowerLeftY + grid.NumberOfRows * grid.CellSize),
+                    };
+                    break;
             }
 
             _previewError = null;
@@ -644,6 +665,8 @@ public class ImportOptionsDialogViewModel : DialogViewModelBase
                 return _filePoints;
 
             case DataSourceKind.Shapefile:
+            case DataSourceKind.GML:
+            case DataSourceKind.Grd:
                 return _filePoints;
 
             default:

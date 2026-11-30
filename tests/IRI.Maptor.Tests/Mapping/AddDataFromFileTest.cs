@@ -135,6 +135,8 @@ public sealed class AddDataFromFileTest : IDisposable
     [InlineData("roads.json", """{"geometryType":"esriGeometryPoint","features":[]}""", DataSourceKind.EsriJson)]
     [InlineData("drawing.dxf", "0\nEOF\n", DataSourceKind.Dxf)]
     [InlineData("roads.shp", "not read: only its .prj is looked for", DataSourceKind.Shapefile)]
+    [InlineData("dem.asc", "ncols 1\nnrows 1\nxllcorner 0\nyllcorner 0\ncellsize 1\n5\n", DataSourceKind.Grd)]
+    [InlineData("wells.gml", """<c xmlns:gml="http://www.opengis.net/gml"><gml:featureMember><w><g><gml:Point><gml:coordinates>1,2</gml:coordinates></gml:Point></g></w></gml:featureMember></c>""", DataSourceKind.GML)]
     public void FormatsWithoutEnoughInformationOpenTheOptionsDialog(string fileName, string content, DataSourceKind kind)
     {
         var path = Write(fileName, content);

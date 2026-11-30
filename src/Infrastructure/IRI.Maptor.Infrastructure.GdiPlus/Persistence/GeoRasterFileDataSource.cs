@@ -2,6 +2,7 @@ using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Common.Model;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
+using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;
 using IRI.Maptor.Core.Persistence.DataSources;
 using IRI.Maptor.Core.Persistence.Abstractions;
 using IRI.Maptor.Core.Persistence.Model;
@@ -117,6 +118,33 @@ public class GeoRasterFileDataSource : RasterDataSource
         var loaded = await result.LoadAsync();
 
         return loaded ? result : null;
+    }
+
+    /// <summary>
+    /// An elevation grid (Esri ASCII grid, <c>.asc</c>/<c>.grd</c>) as a shaded picture
+    /// (<see cref="Core.Spatial.IO.ElevationGridPicture"/>). <paramref name="srid"/> is the grid's CRS, which the
+    /// file does not name; the source keeps it and the file name, so a project can add it again.
+    /// </summary>
+    public static Task<GeoRasterFileDataSource> CreateFromElevationGridAsync(string gridFileName, int srid)
+    {
+        return Task.Run(() =>
+        {
+            var srs = SrsBase.Create(srid) ?? throw new NotSupportedException($"EPSG:{srid} is not supported.");
+
+            var grid = new Core.Spatial.IO.GRDFileFormat(gridFileName);
+
+            var picture = Core.Spatial.IO.ElevationGridPicture.Create(grid, srs);
+
+            var png = Helpers.BgraPng.Encode(picture.Width, picture.Height, picture.Bgra);
+
+            var wgs84Extent = picture.WebMercatorExtent.Transform(MapProjects.WebMercatorToGeodeticWgs84);
+
+            return new GeoRasterFileDataSource(new GeoReferencedImage(png, wgs84Extent), DataSourceKind.Grd)
+            {
+                _imageFileName = gridFileName,
+                _srid = srid,
+            };
+        });
     }
 
     public GeoReferencedImage Get(BoundingBox boundingBox)//, Func<string, GeoReferencedImage> func)

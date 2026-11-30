@@ -98,6 +98,69 @@ public static class EpsWriter
     }
 
     /// <summary>
+    /// One picture of many features (a whole layer), <paramref name="width"/> points wide (540 pt fits an A4 or
+    /// Letter page): the features are scaled to fit (<see cref="PictureFrame"/>), north up, all drawn with the
+    /// style in <paramref name="options"/> (line width and point radius in points). Empty geometries are skipped.
+    /// </summary>
+    public static string WriteFeatures(IEnumerable<Feature<Point>> features, EpsOptions? options = null, double width = 540, double margin = 18)
+    {
+        if (features == null)
+            throw new ArgumentNullException(nameof(features));
+
+        options ??= new EpsOptions();
+
+        var list = features.Where(f => f?.TheGeometry != null && !f.TheGeometry.IsNullOrEmpty()).ToList();
+
+        var sb = new StringBuilder();
+
+        PictureFrame? frame = null;
+
+        if (list.Count > 0)
+        {
+            var extent = BoundingBox.GetMergedBoundingBox(list.Select(f => f.TheGeometry.GetBoundingBox()));
+
+            frame = PictureFrame.Fit(extent, width, margin, yDown: false);
+        }
+
+        var pictureWidth = frame?.Width ?? width;
+        var pictureHeight = frame?.Height ?? width;
+
+        sb.AppendLine($"%!PS-Adobe-{EPS_VERSION} EPSF-{EPS_VERSION}");
+        sb.AppendLine($"%%Creator: {options.Creator}");
+
+        if (!string.IsNullOrEmpty(options.Title))
+            sb.AppendLine($"%%Title: {options.Title}");
+
+        // the DSC bounding box is in whole points; the exact one follows
+        sb.AppendLine(FormattableString.Invariant($"%%BoundingBox: 0 0 {(int)Math.Ceiling(pictureWidth)} {(int)Math.Ceiling(pictureHeight)}"));
+        sb.AppendLine($"%%HiResBoundingBox: 0 0 {FormatCoordinate(pictureWidth, options)} {FormatCoordinate(pictureHeight, options)}");
+        sb.AppendLine("%%EndComments");
+
+        WriteProlog(options, sb);
+
+        sb.AppendLine("1 setlinejoin 1 setlinecap");
+
+        if (frame != null)
+        {
+            foreach (var feature in list)
+                WriteGeometry(frame.ToPicture(feature.TheGeometry), options, sb);
+        }
+
+        sb.AppendLine("grestore");
+        sb.AppendLine("saveobj restore");
+        sb.AppendLine("%%EOF");
+
+        return sb.ToString();
+    }
+
+    /// <inheritdoc cref="WriteFeatures(IEnumerable{Feature{Point}}, EpsOptions?, double, double)"/>
+    public static string WriteFeaturesToFile(IEnumerable<Feature<Point>> features, string filePath, EpsOptions? options = null, double width = 540, double margin = 18)
+    {
+        File.WriteAllText(filePath, WriteFeatures(features, options, width, margin));
+        return filePath;
+    }
+
+    /// <summary>
     /// Writes EPS header with bounding box
     /// </summary>
     private static void WriteEpsHeader(Geometry<Point> geometry, EpsOptions options, StringBuilder sb)
@@ -197,13 +260,12 @@ public static class EpsWriter
         if (geometry.Points == null || geometry.Points.Count == 0)
             throw new ArgumentException("Point geometry must have at least one point");
 
+        // a circle: a path from a point to itself has no length and draws nothing
         var point = geometry.Points[0];
         sb.AppendLine("newpath");
-        sb.AppendLine($"{FormatCoordinate(point.X, options)} {FormatCoordinate(point.Y, options)} moveto");
-        sb.AppendLine($"{FormatCoordinate(point.X, options)} {FormatCoordinate(point.Y, options)} lineto");
+        sb.AppendLine($"{FormatCoordinate(point.X, options)} {FormatCoordinate(point.Y, options)} {FormatCoordinate(options.PointRadius, options)} 0 360 arc closepath");
 
-        ApplyStyling(options, sb);
-        sb.AppendLine("stroke");
+        FillAndStroke(options, sb, evenOdd: false);
     }
 
     /// <summary>
@@ -251,6 +313,9 @@ public static class EpsWriter
             sb.AppendLine($"{FormatCoordinate(point.X, options)} {FormatCoordinate(point.Y, options)} lineto");
         }
 
+        // every ring is closed on its own: closepath only closes the subpath it ends
+        sb.AppendLine("closepath");
+
         // Write interior rings (holes) if any
         for (int ringIndex = 1; ringIndex < geometry.Geometries.Count; ringIndex++)
         {
@@ -264,28 +329,29 @@ public static class EpsWriter
                     var point = ring.Points[i];
                     sb.AppendLine($"{FormatCoordinate(point.X, options)} {FormatCoordinate(point.Y, options)} lineto");
                 }
+                sb.AppendLine("closepath");
             }
         }
 
-        sb.AppendLine("closepath");
-        
-        // Set fill color and fill
+        // holes are cut whatever the direction of their rings
+        FillAndStroke(options, sb, evenOdd: true);
+    }
+
+    /// <summary>
+    /// Fills the current path with the fill colour (if any) and then strokes it. The fill runs inside
+    /// gsave/grestore because fill consumes the path, which would leave nothing to stroke.
+    /// </summary>
+    private static void FillAndStroke(EpsOptions options, StringBuilder sb, bool evenOdd)
+    {
         if (options.FillColor.HasValue)
         {
+            sb.AppendLine("gsave");
             sb.AppendLine($"{options.GetFillColorString()} setrgbcolor");
-            sb.AppendLine("fill");
+            sb.AppendLine(evenOdd ? "eofill" : "fill");
+            sb.AppendLine("grestore");
         }
-        
-        // Set stroke color and stroke
-        if (options.StrokeColor.HasValue)
-        {
-            sb.AppendLine($"{options.GetStrokeColorString()} setrgbcolor");
-        }
-        else
-        {
-            sb.AppendLine("0 0 0 setrgbcolor"); // Default black
-        }
-        sb.AppendLine($"{FormatCoordinate(options.StrokeWidth, options)} setlinewidth");
+
+        ApplyStyling(options, sb);
         sb.AppendLine("stroke");
     }
 

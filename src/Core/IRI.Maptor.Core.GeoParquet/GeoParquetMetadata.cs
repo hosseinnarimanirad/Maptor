@@ -1,5 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using IRI.Maptor.Core.Spatial.IO.ProjJson;
+using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;
 
 namespace IRI.Maptor.Core.GeoParquet;
 
@@ -36,19 +38,37 @@ public class GeoParquetMetadata
     }
 
     /// <summary>
-    /// The <c>crs</c> value for an SRID. WGS 84 (4326) leaves it out, which the specification reads as
-    /// OGC:CRS84 (longitude, latitude), the axis order Maptor uses. An unknown SRID (0 or less) writes an
-    /// explicit <c>null</c>, the specification's "no CRS". Other SRIDs write <c>"EPSG:n"</c>: the specification
-    /// asks for a full PROJJSON definition, which Maptor cannot produce, and GDAL and pyproj both read the code.
+    /// The <c>crs</c> value for an SRID, in the form the specification asks for. WGS 84 (4326) leaves it out,
+    /// which the specification reads as OGC:CRS84 (longitude, latitude), the axis order Maptor uses. An
+    /// unknown SRID (0 or less) writes an explicit <c>null</c>, the specification's "no CRS". Other SRIDs write
+    /// a PROJJSON object (<see cref="ProjJsonWriter"/>) with the EPSG code as its <c>id</c>. Only an SRS that
+    /// Maptor cannot describe falls back to the text <c>"EPSG:n"</c>, which GDAL and pyproj still read.
     /// </summary>
-    private static JsonElement? CrsFor(int srid)
+    internal static JsonElement? CrsFor(int srid)
     {
         if (srid == 4326)
             return null;
 
-        using var document = JsonDocument.Parse(srid > 0 ? $"\"EPSG:{srid}\"" : "null");
+        var projJson = srid > 0 ? WriteProjJson(srid) : null;
+
+        using var document = JsonDocument.Parse(projJson ?? (srid > 0 ? $"\"EPSG:{srid}\"" : "null"));
 
         return document.RootElement.Clone();
+    }
+
+    private static string? WriteProjJson(int srid)
+    {
+        try
+        {
+            var srs = SrsBase.Create(srid);
+
+            return srs is null ? null : ProjJsonWriter.Write(srs);
+        }
+        catch (Exception)
+        {
+            // an SRID Maptor knows by number but cannot build: keep the code
+            return null;
+        }
     }
 }
 

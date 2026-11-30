@@ -34,6 +34,9 @@ public static class ImportFormatDetector
         DataSourceKind.EsriJson,
         DataSourceKind.Csv,
         DataSourceKind.Tsv,
+        DataSourceKind.GML,
+        DataSourceKind.GeoParquet,
+        DataSourceKind.Grd,
     };
 
     /// <summary>The formats that can be pasted as text.</summary>
@@ -80,6 +83,11 @@ public static class ImportFormatDetector
             case ".dxf": return DataSourceKind.Dxf;
             case ".csv": return DataSourceKind.Csv;
             case ".tsv": return DataSourceKind.Tsv;
+            case ".gml": return DataSourceKind.GML;
+            case ".parquet":
+            case ".geoparquet": return DataSourceKind.GeoParquet;
+            case ".asc":
+            case ".grd": return DataSourceKind.Grd;
 
             case ".txt":
                 return HasTabInFirstLines(ReadStartAsText(filePath)) ? DataSourceKind.Tsv : DataSourceKind.Csv;
@@ -237,8 +245,9 @@ public static class ImportFormatDetector
     }
 
     /// <summary>
-    /// True when the file holds everything needed to add it (KML, KMZ, GPX, GeoPackage, and a shapefile whose
-    /// .prj can be read); false when the import options dialog has to ask for something, mainly the CRS.
+    /// True when the file holds everything needed to add it (KML, KMZ, GPX, GeoPackage, GeoParquet, a shapefile
+    /// whose .prj can be read and a GML file that names its CRS); false when the import options dialog has to
+    /// ask for something, mainly the CRS (a GRD grid never names one).
     /// </summary>
     public static bool CanAddWithoutOptions(DataSourceKind kind, string? filePath)
     {
@@ -248,10 +257,15 @@ public static class ImportFormatDetector
             case DataSourceKind.Kmz:
             case DataSourceKind.Gpx:
             case DataSourceKind.GeoPackage:
+            // the CRS is in the file's metadata, or WGS 84 when it is left out
+            case DataSourceKind.GeoParquet:
                 return true;
 
             case DataSourceKind.Shapefile:
                 return !string.IsNullOrWhiteSpace(filePath) && ShapefileFormat.Shapefile.TryGetSrs(filePath!) is not null;
+
+            case DataSourceKind.GML:
+                return !string.IsNullOrWhiteSpace(filePath) && TryFindGmlSrid(filePath!) > 0;
 
             default:
                 return false;
@@ -291,6 +305,19 @@ public static class ImportFormatDetector
         var all = string.Join(";", allPatterns);
 
         return string.Join("|", new[] { $"{label}|{all}" }.Concat(entries.Select(e => $"{e.Name}|{e.Patterns}")));
+    }
+
+    private static int TryFindGmlSrid(string filePath)
+    {
+        try
+        {
+            return Ogc.GML.GmlFeatureReader.FindSrid(filePath);
+        }
+        catch (Exception)
+        {
+            // not readable XML: the options dialog and then the reader report it
+            return 0;
+        }
     }
 
     private static byte[] ReadStart(string filePath, int maxBytes)

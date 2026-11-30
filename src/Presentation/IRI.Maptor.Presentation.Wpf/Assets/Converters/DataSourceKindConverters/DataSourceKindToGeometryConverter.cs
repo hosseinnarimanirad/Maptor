@@ -70,6 +70,8 @@ public class DataSourceKindToGeometryConverter : IValueConverter
             DataSourceKind.MBTiles => "MBT",
             DataSourceKind.GeoPackage => "GPKG",
             DataSourceKind.FileGdb => "GDB",
+            DataSourceKind.GeoParquet => "PQ",
+            DataSourceKind.Grd => "GRD",
             _ => string.Empty
         };
 

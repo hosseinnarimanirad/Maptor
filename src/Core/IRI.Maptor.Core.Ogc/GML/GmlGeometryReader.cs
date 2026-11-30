@@ -30,22 +30,45 @@ internal static class GmlGeometryReader
             if (root is null)
                 return Geometry<Point>.Empty;
 
-            var srsName = (string?)root.Attribute("srsName");
-
-            if (srid == 0)
-                srid = ParseSrid(srsName);
-
-            var shape = ReadShape(root);
-
-            if (IsLatitudeFirst(srsName, srid))
-                SwapXY(shape);
-
-            return shape.ToGeometry(srid);
+            return ReadElement(root, srid, fallbackSrsName: null);
         }
         catch (Exception ex) when (ex is not FormatException)
         {
             throw new FormatException($"Failed to parse {dialectName} string: {ex.Message}", ex);
         }
+    }
+
+    /// <summary>
+    /// One geometry element. Its own <c>srsName</c> decides the SRID and the axis order; without one,
+    /// <paramref name="fallbackSrsName"/> (e.g. the srsName of the feature collection's envelope) does, and
+    /// without either <paramref name="srid"/> is used as given. A non-zero <paramref name="srid"/> always wins
+    /// for the SRID itself.
+    /// </summary>
+    public static IGeometry ReadElement(XElement element, int srid, string? fallbackSrsName)
+    {
+        var srsName = (string?)element.Attribute("srsName") ?? fallbackSrsName;
+
+        if (srid == 0)
+            srid = ParseSrid(srsName);
+
+        var shape = ReadShape(element);
+
+        if (IsLatitudeFirst(srsName, srid))
+            SwapXY(shape);
+
+        return shape.ToGeometry(srid);
+    }
+
+    /// <summary>True for the elements <see cref="ReadElement"/> reads, when they are in a GML namespace (or none).</summary>
+    public static bool IsGeometryElement(XElement element)
+    {
+        var ns = element.Name.NamespaceName;
+
+        if (ns.Length > 0 && !ns.StartsWith("http://www.opengis.net/gml", StringComparison.Ordinal))
+            return false;
+
+        return element.Name.LocalName is "Point" or "LineString" or "LinearRing" or "Polygon" or "MultiPoint"
+            or "MultiLineString" or "MultiCurve" or "MultiPolygon" or "MultiSurface" or "MultiGeometry";
     }
 
     /// <summary>

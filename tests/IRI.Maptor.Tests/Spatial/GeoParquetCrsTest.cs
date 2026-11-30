@@ -37,7 +37,6 @@ public class GeoParquetCrsTest
 
     [Theory]
     [InlineData(4326, null)]
-    [InlineData(32639, "\"EPSG:32639\"")]
     [InlineData(0, "null")]
     public void Create_WritesCrsBySpecification(int srid, string? expectedCrsJson)
     {
@@ -50,6 +49,26 @@ public class GeoParquetCrsTest
             Assert.False(column.TryGetProperty("crs", out _));
         else
             Assert.Equal(expectedCrsJson, column.GetProperty("crs").GetRawText());
+    }
+
+    [Theory]
+    [InlineData(32639, "ProjectedCRS")]
+    [InlineData(3857, "ProjectedCRS")]
+    public void Create_WritesProjJsonForOtherSrids(int srid, string expectedType)
+    {
+        // the specification asks for PROJJSON; it used to be the text "EPSG:n"
+        var json = JsonSerializer.Serialize(GeoParquetMetadata.Create("geometry", srid));
+
+        using var document = JsonDocument.Parse(json);
+        var crs = document.RootElement.GetProperty("columns").GetProperty("geometry").GetProperty("crs");
+
+        Assert.Equal(JsonValueKind.Object, crs.ValueKind);
+        Assert.Equal(expectedType, crs.GetProperty("type").GetString());
+        Assert.Equal(srid, crs.GetProperty("id").GetProperty("code").GetInt32());
+
+        // and it reads back as the same SRID
+        var metadata = JsonSerializer.Deserialize<GeoParquetMetadata>(json)!;
+        Assert.Equal(srid, GeoParquetReader.GetSridFromMetadata(metadata, "geometry", defaultSrid: 4326));
     }
 
     [Theory]

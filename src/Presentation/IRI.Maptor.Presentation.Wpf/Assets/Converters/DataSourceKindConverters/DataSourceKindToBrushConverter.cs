@@ -43,8 +43,9 @@ public class DataSourceKindToBrushConverter : IValueConverter
             DataSourceKind.MBTiles => ModernUIColors.MauveBrush,
             DataSourceKind.GeoPackage => ModernUIColors.OliveBrush,
             DataSourceKind.FileGdb => ModernUIColors.YellowBrush,
-            //DataSourceKind.SVG => ModernUIColors.BrownBrush,
-            //DataSourceKind.GRD => ModernUIColors.OliveBrush,
+            // every ModernUIColors brush is taken
+            DataSourceKind.GeoParquet => MapAppColors.EmeraldBrush,
+            DataSourceKind.Grd => MapAppColors.SiennaBrush,
 
             DataSourceKind.Other => ModernUIColors.SteelBrush,
             //?? => ModernUIColors.MauveColor,

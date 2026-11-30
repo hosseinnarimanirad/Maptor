@@ -7054,6 +7054,84 @@ public abstract class MapViewModelBase : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// A GML feature collection. Each geometry's own srsName (or the collection's) decides its CRS;
+    /// <paramref name="fallbackSrid"/> is for a file that names none.
+    /// </summary>
+    public Task AddGmlFile(string filePath, int fallbackSrid)
+        => AddVectorFileAsync(filePath, async () => await GmlDataSource.CreateFromFileAsync(filePath, fallbackSrid));
+
+    /// <summary>A GeoParquet file; its CRS comes from the file (WGS 84 when it names none).</summary>
+    public Task AddGeoParquet(string filePath)
+        => AddVectorFileAsync(filePath, async () => await GeoParquetDataSource.CreateFromFileAsync(filePath));
+
+    /// <summary>An Esri ASCII grid (elevation) as a shaded picture; <paramref name="srid"/> is its CRS, which the file does not name.</summary>
+    public async Task AddElevationGrid(string filePath, int srid)
+    {
+        try
+        {
+            IsBusy = true;
+
+            if (!File.Exists(filePath))
+                throw new MaptorFileNotFoundException(filePath);
+
+            var dataSource = await GeoRasterFileDataSource.CreateFromElevationGridAsync(filePath, srid);
+
+            AddLayer(new RasterLayer(
+                dataSource,
+                Path.GetFileNameWithoutExtension(filePath),
+                LayerType.Raster,
+                .9,
+                System.Windows.Visibility.Visible,
+                ScaleInterval.All));
+        }
+        catch (Exception ex)
+        {
+            await ShowExceptionMessageAsync(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    // a file-backed vector layer as AddTopoJson adds one: named after the file, geometries checked on open
+    private async Task AddVectorFileAsync(string filePath, Func<Task<MemoryDataSource>> createDataSource)
+    {
+        try
+        {
+            IsBusy = true;
+
+            if (!File.Exists(filePath))
+                throw new MaptorFileNotFoundException(filePath);
+
+            var dataSource = await createDataSource();
+
+            var layerName = Path.GetFileNameWithoutExtension(filePath);
+
+            await CheckGeometriesOnOpenAsync(dataSource, layerName);
+
+            AddLayer(new VectorLayer(layerName, dataSource,
+                [SimpleSymbolizer.Create(null, BrushHelper.PickBrush(), 3, 1)],
+                LayerType.VectorLayer,
+                RenderMode.Default,
+                RasterizationMethod.GdiPlus,
+                ScaleInterval.All,
+                LegendViewModel.DefaultTocGroup)
+            {
+                IsSearchable = true
+            });
+        }
+        catch (Exception ex)
+        {
+            await ShowExceptionMessageAsync(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
     public virtual async Task AddEsriJson(object owner, int? maxSizeInKB)
     {
         IsBusy = true;
@@ -7273,6 +7351,15 @@ public abstract class MapViewModelBase : ViewModelBase
 
                 case DataSourceKind.GeoPackage:
                     await AddGeoPackage(fileName);
+                    break;
+
+                case DataSourceKind.GeoParquet:
+                    await AddGeoParquet(fileName);
+                    break;
+
+                // the file names its CRS (CanAddWithoutOptions checked it): no fallback needed
+                case DataSourceKind.GML:
+                    await AddGmlFile(fileName, 0);
                     break;
 
                 default:
@@ -7548,6 +7635,14 @@ public abstract class MapViewModelBase : ViewModelBase
 
             case DataSourceKind.Shapefile when options.FilePath is not null:
                 await AddShapefile(options.FilePath, owner, options.SourceSrid);
+                break;
+
+            case DataSourceKind.GML when options.FilePath is not null:
+                await AddGmlFile(options.FilePath, options.SourceSrid);
+                break;
+
+            case DataSourceKind.Grd when options.FilePath is not null:
+                await AddElevationGrid(options.FilePath, options.SourceSrid);
                 break;
 
             default:

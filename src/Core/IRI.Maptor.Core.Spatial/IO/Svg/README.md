@@ -132,7 +132,15 @@ var options = new SvgOptions
 | GeometryCollection | `<g>` + mixed | group of the above |
 
 Feature attributes map to SVG attributes: `id` → `id`, `class` → `class`, existing `data-*` keys
-are kept as-is, and every other attribute is stored as `data-{key}`.
+are kept as-is, and every other attribute is stored as `data-{key}` (a field name that is not a valid XML
+name, such as one with a space, is left out). A polygon with holes is written with `fill-rule="evenodd"`, and
+a colour that is not opaque as `#RRGGBB` plus `fill-opacity` / `stroke-opacity`.
+
+## A whole layer as one picture
+
+`SvgWriter.WriteFeatures(features, options, width: 1000, margin: 10)` draws many features in one document,
+fitted to the given width with the proportions kept, north up (`PictureFrame`), so a layer in metres or degrees
+gives a picture of a usable size. Stroke width and point radius are then in pixels. The layer export uses it.
 
 ## Limitations
 

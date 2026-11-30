@@ -32,7 +32,8 @@
 
         <!--export format type-->
         <Border Grid.Row="0" Style="{StaticResource IRI.Maptor.Styles.Border.Card}">
-            <StackPanel Orientation="Horizontal">
+            <!--wraps: ten formats do not fit on one line of a narrow window-->
+            <WrapPanel Orientation="Horizontal">
                 <iconPacks:PackIconMaterial Kind="File" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}"/>
                 <TextBlock Text="{Binding [dialog_export_outputFileFormat], Source={StaticResource Localization}}" FontWeight="Bold" VerticalAlignment="Center" Margin="4"/>
                 <RadioButton GroupName="A" Content="SHP" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form.Latin}"
@@ -49,8 +50,13 @@
                              IsChecked="{Binding SelectedDataSourceKind, Converter={StaticResource enumToBoolConverter}, ConverterParameter={x:Static maptorDsKind:DataSourceKind.EsriJson}}" />
                 <RadioButton GroupName="A" Content="TopoJson" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form.Latin}"
                             IsChecked="{Binding SelectedDataSourceKind, Converter={StaticResource enumToBoolConverter}, ConverterParameter={x:Static maptorDsKind:DataSourceKind.TopoJson}}" />
-                <!--<RadioButton GroupName="A" IsChecked="{Binding SelectedDataSourceKind, Converter={StaticResource enumToBoolConverter}, ConverterParameter={x:Static maptorDsKind:DataSourceKind.TopoJson}}" Content="TopoJson"/>-->
-            </StackPanel>
+                <RadioButton GroupName="A" Content="GeoParquet" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form.Latin}"
+                            IsChecked="{Binding SelectedDataSourceKind, Converter={StaticResource enumToBoolConverter}, ConverterParameter={x:Static maptorDsKind:DataSourceKind.GeoParquet}}" />
+                <RadioButton GroupName="A" Content="SVG" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form.Latin}"
+                            IsChecked="{Binding SelectedDataSourceKind, Converter={StaticResource enumToBoolConverter}, ConverterParameter={x:Static maptorDsKind:DataSourceKind.Svg}}" />
+                <RadioButton GroupName="A" Content="EPS" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form.Latin}"
+                            IsChecked="{Binding SelectedDataSourceKind, Converter={StaticResource enumToBoolConverter}, ConverterParameter={x:Static maptorDsKind:DataSourceKind.Eps}}" />
+            </WrapPanel>
         </Border>
 
         <!--what to export-->

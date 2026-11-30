@@ -34,6 +34,10 @@ public class DataSourceKindToDisplayNameConverter : IValueConverter
             DataSourceKind.FileGdb => "File Geodatabase",
             DataSourceKind.GeoTiff => "GeoTIFF",
             DataSourceKind.MBTiles => "MBTiles",
+            DataSourceKind.GeoParquet => "GeoParquet",
+            DataSourceKind.Grd => "Esri ASCII grid",
+            DataSourceKind.Svg => "SVG",
+            DataSourceKind.Eps => "EPS",
             _ => string.Empty
         };
     }

@@ -22,6 +22,23 @@ var g2 = Gml2Reader.Parse(gml2Xml, srid: 4326);   // IGeometry — e.g. Type: Po
 var g3 = Gml3Reader.Parse(gml3Xml, srid: 4326);   // same model, 3.1.1 dialect
 ```
 
+## Reading feature collections
+
+`GmlFeatureReader` reads the features of a GML document as GDAL, GeoServer and other WFS servers write it, in
+GML 2, 3.1 or 3.2: the children of `featureMember`, `featureMembers` or (WFS 2.0) `member`. In each feature the
+first property that holds a GML geometry is the geometry and every property with plain text is an attribute, as
+text (the types are in the application schema, which is not read). A feature without a geometry is left out.
+
+```csharp
+var features = GmlFeatureReader.ReadFile("parcels.gml");             // List<Feature<Point>>, 2D
+var others   = GmlFeatureReader.Parse(gmlText, fallbackSrid: 32639); // for files that name no CRS
+int srid     = GmlFeatureReader.FindSrid("parcels.gml");             // the first srsName, 0 if none
+```
+
+Each geometry takes its SRID from its own `srsName`, else from the collection's envelope, else the fallback, and
+the axis order follows the same rules as the geometry readers. The map adds GML files through `GmlDataSource`
+(no writer for feature collections: edits stay in memory).
+
 ## Writing GML
 
 `Gml2Writer.AsGml2` and `Gml3Writer.AsGml3` serialize a geometry back out; `includeSrid` adds the `srsName` attribute.
@@ -34,7 +51,8 @@ string gml3 = Gml3Writer.AsGml3(geometry, includeSrid: true);   // <gml:Polygon 
 What the readers and writers handle:
 
 - **Types**: Point, LineString, Polygon (with holes), MultiPoint, MultiLineString / MultiCurve, MultiPolygon / MultiSurface.
-  One geometry element per call: a feature collection is not a geometry and gives a `FormatException`.
+  One geometry element per call: a feature collection is not a geometry and gives a `FormatException` (read it
+  with `GmlFeatureReader`).
 - **Z**: a geometry whose positions all have a Z value is read as `Geometry<PointZ>`, otherwise `Geometry<Point>`.
   A 3D position list is written with `srsDimension="3"`.
 - **Namespaces and spellings**: elements are matched by local name, so GML 2, 3.1 and 3.2 are read, with either

@@ -67,6 +67,21 @@ public enum DataSourceKind
     [Description("FileGdb"), DataSourceKindInfo(Category = Vector, FileFilter = "")]
     FileGdb = 19,
 
+    [Description("GeoParquet"), DataSourceKindInfo(Category = Vector, FileFilter = "GeoParquet (*.parquet;*.geoparquet)|*.parquet;*.geoparquet")]
+    GeoParquet = 20,
+
+    // Esri ASCII grid (an elevation grid); shown as a shaded picture
+    [Description("Grd"), DataSourceKindInfo(Category = Raster, FileFilter = "Esri ASCII grid (*.asc;*.grd)|*.asc;*.grd")]
+    Grd = 21,
+
+    // export only
+    [Description("Svg"), DataSourceKindInfo(Category = Vector, FileFilter = "Scalable Vector Graphics (SVG)|*.svg")]
+    Svg = 22,
+
+    // export only
+    [Description("Eps"), DataSourceKindInfo(Category = Vector, FileFilter = "Encapsulated PostScript (EPS)|*.eps")]
+    Eps = 23,
+
 
     [Description("..."), DataSourceKindInfo(Category = None, FileFilter = "All files (*.*)|*.*")]
     Other = 100,

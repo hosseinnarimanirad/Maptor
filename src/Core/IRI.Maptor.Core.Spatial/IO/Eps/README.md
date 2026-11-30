@@ -146,10 +146,14 @@ Generated files follow the EPSF-3.0 document structuring conventions:
 
 | Geometry type | PostScript representation |
 |---|---|
-| Point | `newpath {x} {y} moveto {x} {y} lineto stroke` (degenerate path) |
+| Point | `newpath {x} {y} {r} 0 360 arc closepath`, filled and stroked (`EpsOptions.PointRadius`) |
 | LineString | `newpath` + `moveto`/`lineto` commands + `stroke` |
-| Polygon | `newpath` + `moveto`/`lineto` commands + `closepath fill stroke` |
+| Polygon | `newpath`, each ring `moveto`/`lineto` … `closepath`, then `gsave … eofill grestore` (holes cut) and `stroke` |
 | Multi*/GeometryCollection | one path group per member |
+
+`EpsWriter.WriteFeatures(features, options, width: 540, margin: 18)` draws many features in one document fitted
+to the width (540 pt fits an A4 or Letter page), with a whole-point `%%BoundingBox` and a `%%HiResBoundingBox`.
+The layer export uses it. Colours are written with a dot as the decimal separator whatever the Windows language.
 
 The reader parses `moveto`, `lineto`, `curveto`, `closepath`, `stroke`, and `fill` (long and
 single-letter forms). The writer emits `newpath`, `moveto`, `lineto`, `closepath`, `setrgbcolor`,
@@ -164,7 +168,9 @@ range.
 - Styling applies on write only; colors and line widths are not read back.
 - All feature attributes are written as `%%{key}: {value}` comments, but only `%%Title` and
   `%%Creator` are read back as attributes.
-- EPS uses a bottom-left origin; no axis flip is applied.
+- EPS uses a bottom-left origin; no axis flip is applied. The single-geometry writers write coordinates as they
+  are (a layer in degrees is a tiny drawing); use `WriteFeatures` for a picture of a usable size.
+- PostScript has no transparency: the layer export mixes a see-through colour with white.
 - Empty geometries produce a file with the default `%%BoundingBox: 0 0 100 100`.
 - `EpsOptions.IncludePreview` exists but TIFF preview generation is not performed.
 

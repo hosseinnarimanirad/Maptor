@@ -5,6 +5,7 @@ using IRI.Maptor.Extensions;
 using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Primitives;
+using IRI.Maptor.Core.Spatial.IO.Dxf;
 
 namespace IRI.Maptor.Core.Spatial.IO.Svg;
 
@@ -82,6 +83,60 @@ public static class SvgWriter
     {
         var svgContent = Write(feature, options);
         File.WriteAllText(filePath, svgContent);
+        return filePath;
+    }
+
+    /// <summary>
+    /// One picture of many features (a whole layer), <paramref name="width"/> pixels wide: the features are
+    /// scaled to fit (<see cref="PictureFrame"/>), north up, all drawn with the style in
+    /// <paramref name="options"/> (stroke width and point radius in pixels). Empty geometries are skipped.
+    /// </summary>
+    public static string WriteFeatures(IEnumerable<Feature<Point>> features, SvgOptions? options = null, double width = 1000, double margin = 10)
+    {
+        if (features == null)
+            throw new ArgumentNullException(nameof(features));
+
+        options ??= new SvgOptions();
+
+        var list = features.Where(f => f?.TheGeometry != null && !f.TheGeometry.IsNullOrEmpty()).ToList();
+
+        var root = new XElement(XName.Get("svg", SvgNamespace));
+
+        if (list.Count == 0)
+        {
+            root.SetAttributeValue("width", FormatCoordinate(width, options));
+            root.SetAttributeValue("height", FormatCoordinate(width, options));
+            return new XDocument(root).ToString();
+        }
+
+        var extent = BoundingBox.GetMergedBoundingBox(list.Select(f => f.TheGeometry.GetBoundingBox()));
+
+        var frame = PictureFrame.Fit(extent, width, margin, yDown: true);
+
+        root.SetAttributeValue("width", FormatCoordinate(frame.Width, options));
+        root.SetAttributeValue("height", FormatCoordinate(frame.Height, options));
+        root.SetAttributeValue("viewBox", $"0 0 {FormatCoordinate(frame.Width, options)} {FormatCoordinate(frame.Height, options)}");
+
+        foreach (var feature in list)
+        {
+            var element = WriteGeometry(frame.ToPicture(feature.TheGeometry), options);
+
+            if (element == null)
+                continue;
+
+            if (options.PreserveFeatureAttributes && feature.Attributes != null)
+                ApplyFeatureAttributes(element, feature, options);
+
+            root.Add(element);
+        }
+
+        return new XDocument(root).ToString();
+    }
+
+    /// <inheritdoc cref="WriteFeatures(IEnumerable{Feature{Point}}, SvgOptions?, double, double)"/>
+    public static string WriteFeaturesToFile(IEnumerable<Feature<Point>> features, string filePath, SvgOptions? options = null, double width = 1000, double margin = 10)
+    {
+        File.WriteAllText(filePath, WriteFeatures(features, options, width, margin));
         return filePath;
     }
 
@@ -265,6 +320,8 @@ public static class SvgWriter
         }
 
         path.SetAttributeValue("d", pathData.ToString());
+        // holes are cut whatever the direction of their rings
+        path.SetAttributeValue("fill-rule", "evenodd");
         ApplyDefaultStyling(path, options);
         return path;
     }
@@ -340,13 +397,13 @@ public static class SvgWriter
     {
         if (options.StrokeColor.HasValue)
         {
-            element.SetAttributeValue("stroke", options.GetStrokeColorString());
+            SetColor(element, "stroke", options.StrokeColor.Value, options);
             element.SetAttributeValue("stroke-width", FormatCoordinate(options.StrokeWidth, options));
         }
 
         if (options.FillColor.HasValue)
         {
-            element.SetAttributeValue("fill", options.GetFillColorString());
+            SetColor(element, "fill", options.FillColor.Value, options);
         }
         else
         {
@@ -356,6 +413,20 @@ public static class SvgWriter
                 element.SetAttributeValue("fill", "none");
             }
         }
+    }
+
+    /// <summary>
+    /// The colour as #RRGGBB and, when it is not opaque, its alpha (times <see cref="SvgOptions.Opacity"/>) as
+    /// <c>fill-opacity</c> / <c>stroke-opacity</c>: SVG 1.1 has no colour with alpha.
+    /// </summary>
+    private static void SetColor(XElement element, string property, RgbColor color, SvgOptions options)
+    {
+        element.SetAttributeValue(property, options.ToSvgColor(color));
+
+        var alpha = color.A / 255.0 * options.Opacity;
+
+        if (alpha < 1)
+            element.SetAttributeValue($"{property}-opacity", alpha.ToString("0.###", CultureInfo.InvariantCulture));
     }
 
     private static void ApplyFeatureAttributes(XElement element, Feature<Point> feature, SvgOptions options)
@@ -389,9 +460,26 @@ public static class SvgWriter
             }
             else
             {
-                // Store as data attribute
-                element.SetAttributeValue($"data-{key.ToLowerInvariant()}", value);
+                // Store as data attribute; a field name that cannot be an XML name (a space, a leading digit
+                // after "data-" is fine, but "a b" is not) is left out rather than failing the whole picture
+                var name = $"data-{key.ToLowerInvariant()}";
+
+                if (IsXmlName(name))
+                    element.SetAttributeValue(name, value);
             }
+        }
+    }
+
+    private static bool IsXmlName(string name)
+    {
+        try
+        {
+            System.Xml.XmlConvert.VerifyNCName(name);
+            return true;
+        }
+        catch (System.Xml.XmlException)
+        {
+            return false;
         }
     }
 

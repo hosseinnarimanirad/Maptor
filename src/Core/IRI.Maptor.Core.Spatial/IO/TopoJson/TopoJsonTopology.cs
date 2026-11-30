@@ -17,10 +17,12 @@ public class TopoJsonTopology
     public Dictionary<string, TopoJsonGeometry> Objects { get; set; } = new();
 
     /// <summary>
-    /// Array of arcs (line segments)
+    /// Array of arcs (line segments). With a <see cref="Transform"/> (a quantized topology) the positions are
+    /// whole numbers, each one the difference from the position before it; without one they are the
+    /// coordinates themselves, decimals included.
     /// </summary>
     [JsonPropertyName("arcs")]
-    public List<List<int[]>> Arcs { get; set; } = new();
+    public List<List<double[]>> Arcs { get; set; } = new();
 
     /// <summary>
     /// Optional transform for quantized coordinates

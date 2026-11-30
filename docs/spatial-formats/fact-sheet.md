@@ -54,15 +54,15 @@ MVT (tiles section): outer rings are clockwise with the y axis pointing down (sp
 |---|---|---|---|
 | Shapefile | ✓ | ✓ | PointZ records without M are not read (A6); exported UTF-8 text is cut (B2). Reads 2D/Z/M/ZM into the Esri shape classes; converting to Maptor geometry drops Z/M; writes 2D only, one type per file; MultiPatch not supported; `.cpg` read, feature writers use code page 1256 |
 | GeoJSON | ✓ | ✓ | Z is read but features are 2D; `crs` member ignored (SRID given by caller); no GeometryCollection |
-| TopoJSON | ◐ | ✓ | Only quantized topologies are read (A7); 2D; writer shares only identical whole arcs (no split at junctions) |
+| TopoJSON | ✓ | ✓ | Topologies with and without quantization are read and written (without it, decimal coordinates are kept as they are); the map export quantizes to 10 000 steps; 2D; writer shares only identical whole arcs (no split at junctions) |
 | KML / KMZ | ✓ | ✓ | Attributes written with a `Schema` (all text) and read from `SimpleData` and `Data`; a KMZ with linked documents inside it is read. Styles read and written; feature read drops Z and flattens folders; only `SimpleData` attributes |
 | GPX | ✓ | ✓ | Model keeps `ele` and time; the map import keeps only waypoint elevation; writer: points and lines, no elevation or time |
-| GML 2 / 3 | ✓ | ✓ | Single geometries only (no features, no attributes), with Z; reads GML 2, 3.1 and 3.2, also latitude-first files; GML 3 output is the same as SQL Server's; no curves or surfaces |
+| GML 2 / 3 | ✓ | ✓ | Feature collections are read (`featureMember`, `featureMembers`, WFS 2.0 `member`) with their simple properties as text attributes, and can be added to the map; single geometries read and written with Z; GML 2, 3.1 and 3.2, also latitude-first files; GML 3 output is the same as SQL Server's; no writer for feature collections; no curves or surfaces |
 | DXF | ✓ | ✓ | Layer and colour per feature; curves densified; reader 2D, old-style `POLYLINE`/`VERTEX` included; writer: one closed polyline per ring, Z = 0, one layer "0", no attributes |
 | Esri JSON | ✓ | ✓ | Z and M read and written at the geometry level (features are 2D); rings written closed, outer ring clockwise; no curves |
-| SVG | ✓ | ✓ | All path commands; Béziers and arcs flattened into segments; no SRS |
-| EPS | ✓ | ✓ | One geometry per file; Béziers become 10 segments; coordinates written as they are, so a layer in degrees is a tiny drawing (B10, SVG too) |
-| GeoParquet | ✓ | ✓ | WKB encoding only (a GeoArrow-encoded file gets a clear error); files that use the new native geometry type of Parquet are not read. Z/M dropped; one row group, all in memory; CRS other than WGS 84 written as `"EPSG:n"`; not wired to the map |
+| SVG | ✓ | ✓ | All path commands; Béziers and arcs flattened into segments; no SRS. A whole layer is written as one picture fitted to 1000 px, north up, in the layer's own colours (layer export) |
+| EPS | ✓ | ✓ | A whole layer is written as one picture fitted to 540 pt (layer export), see-through colours mixed with white; polygons filled and outlined, holes cut, points drawn as circles; the single-geometry writer still writes coordinates as they are; Béziers become 10 segments |
+| GeoParquet | ✓ | ✓ | WKB encoding only (a GeoArrow-encoded file gets a clear error); files that use the new native geometry type of Parquet are not read. Z/M dropped; one row group, all in memory; CRS other than WGS 84 written as PROJJSON with its EPSG code (`"EPSG:n"` text only for an SRS Maptor cannot describe); added to and exported from the map |
 | CSV / TSV | ✓ | ✓ | Points from x/y columns, with a source SRID; quoted fields are not unquoted (A11); layer export not implemented (drawing items only) |
 
 ## 2. Containers
@@ -135,7 +135,7 @@ MVT (tiles section): outer rings are clockwise with the y axis pointing down (sp
 | | Read | Write | Notes and gaps |
 |---|---|---|---|
 | GeoTIFF | ◐ | ✗ | Reads only 32-bit float, uncompressed, one band, and only when the file names its datum `GCS_WGS_1984` (Esri style): no GDAL file is read (A5). GDAL cannot open the files it writes (B6) |
-| GRD | ◐ | ✓ | Esri ASCII grid only, and the header must have a `NODATA_value` line (A12); no SRS |
+| GRD | ✓ | ✓ | Esri ASCII grid only (Golden Software `.grd` is a different format); header keywords in any order, `NODATA_value` optional, `xllcenter`/`yllcenter`, `dx`/`dy` when equal; numbers read the same in every Windows language; no SRS in the file. Added to the map as a shaded picture (colour ramp and hillshade, resampled to Web Mercator) |
 | World file | ✓ | ✗ | No writer; `.wld` is not found by the map (A13) |
 | PRJ | ◐ | ◐ | Geographic, UTM, Web Mercator, Mercator and Lambert conformal conic (2SP) agree with PROJ; others throw or are wrong (A14); a southern UTM zone is written as the northern one (B8) |
 

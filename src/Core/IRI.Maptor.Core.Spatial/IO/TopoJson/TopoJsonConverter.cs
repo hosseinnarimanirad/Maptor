@@ -292,7 +292,7 @@ public static class TopoJsonConverter
     /// </summary>
     private class ArcBuilder
     {
-        private readonly List<List<int[]>> _arcs = new();
+        private readonly List<List<double[]>> _arcs = new();
         private readonly Dictionary<string, int> _arcMap = new();
 
         public int AddArc(List<Point> points, TopoJsonTransform? transform)
@@ -306,31 +306,28 @@ public static class TopoJsonConverter
                 return existingIndex;
             }
 
-            // Convert points to quantized delta-encoded coordinates
-            var arc = new List<int[]>();
-            var prevX = 0;
-            var prevY = 0;
+            var arc = new List<double[]>();
 
-            foreach (var point in points)
+            if (transform != null)
             {
-                int x, y;
+                // quantized topology: whole numbers, each the difference from the position before it
+                var prevX = 0;
+                var prevY = 0;
 
-                if (transform != null)
+                foreach (var point in points)
                 {
                     var quantized = transform.Inverse(point.X, point.Y);
-                    x = quantized[0];
-                    y = quantized[1];
-                }
-                else
-                {
-                    x = (int)Math.Round(point.X);
-                    y = (int)Math.Round(point.Y);
-                }
 
-                // Delta encoding
-                arc.Add(new[] { x - prevX, y - prevY });
-                prevX = x;
-                prevY = y;
+                    arc.Add(new double[] { quantized[0] - prevX, quantized[1] - prevY });
+                    prevX = quantized[0];
+                    prevY = quantized[1];
+                }
+            }
+            else
+            {
+                // no quantization: the coordinates themselves
+                foreach (var point in points)
+                    arc.Add(new[] { point.X, point.Y });
             }
 
             var index = _arcs.Count;
@@ -340,7 +337,7 @@ public static class TopoJsonConverter
             return index;
         }
 
-        public List<List<int[]>> BuildArcs()
+        public List<List<double[]>> BuildArcs()
         {
             return _arcs;
         }
@@ -403,7 +400,7 @@ public static class TopoJsonConverter
     }
 
 
-    private static Geometry<Point>? ConvertToGeometry(TopoJsonGeometry topoGeometry, List<List<int[]>> arcs, TopoJsonTransform? transform, int srid)
+    private static Geometry<Point>? ConvertToGeometry(TopoJsonGeometry topoGeometry, List<List<double[]>> arcs, TopoJsonTransform? transform, int srid)
     {
         return topoGeometry switch
         {
@@ -464,13 +461,13 @@ public static class TopoJsonConverter
         return Geometry<Point>.Create(points, GeometryType.MultiPoint, srid);
     }
 
-    private static Geometry<Point> ConvertToLineString(TopoJsonLineString lineString, List<List<int[]>> arcs, TopoJsonTransform? transform, int srid)
+    private static Geometry<Point> ConvertToLineString(TopoJsonLineString lineString, List<List<double[]>> arcs, TopoJsonTransform? transform, int srid)
     {
         var points = ResolveArcs(lineString.Arcs, arcs, transform);
         return Geometry<Point>.Create(points, GeometryType.LineString, srid);
     }
 
-    private static Geometry<Point> ConvertToMultiLineString(TopoJsonMultiLineString multiLineString, List<List<int[]>> arcs, TopoJsonTransform? transform, int srid)
+    private static Geometry<Point> ConvertToMultiLineString(TopoJsonMultiLineString multiLineString, List<List<double[]>> arcs, TopoJsonTransform? transform, int srid)
     {
         var lineStrings = new List<Geometry<Point>>();
 
@@ -483,7 +480,7 @@ public static class TopoJsonConverter
         return Geometry<Point>.Create(lineStrings, GeometryType.MultiLineString, srid);
     }
 
-    private static Geometry<Point> ConvertToPolygon(TopoJsonPolygon polygon, List<List<int[]>> arcs, TopoJsonTransform? transform, int srid)
+    private static Geometry<Point> ConvertToPolygon(TopoJsonPolygon polygon, List<List<double[]>> arcs, TopoJsonTransform? transform, int srid)
     {
         var rings = new List<Geometry<Point>>();
 
@@ -501,7 +498,7 @@ public static class TopoJsonConverter
         return Geometry<Point>.Create(rings, GeometryType.Polygon, srid);
     }
 
-    private static Geometry<Point> ConvertToMultiPolygon(TopoJsonMultiPolygon multiPolygon, List<List<int[]>> arcs, TopoJsonTransform? transform, int srid)
+    private static Geometry<Point> ConvertToMultiPolygon(TopoJsonMultiPolygon multiPolygon, List<List<double[]>> arcs, TopoJsonTransform? transform, int srid)
     {
         var polygons = new List<Geometry<Point>>();
 
@@ -529,7 +526,7 @@ public static class TopoJsonConverter
     /// <summary>
     /// Resolve arc indices to actual coordinates
     /// </summary>
-    private static List<Point> ResolveArcs(List<int> arcIndices, List<List<int[]>> arcs, TopoJsonTransform? transform)
+    private static List<Point> ResolveArcs(List<int> arcIndices, List<List<double[]>> arcs, TopoJsonTransform? transform)
     {
         var points = new List<Point>();
         bool isFirstArc = true;
@@ -543,39 +540,42 @@ public static class TopoJsonConverter
             var deltaArc = arcs[actualIndex];
             if (deltaArc == null || deltaArc.Count == 0) continue;
 
-            // 1. Build absolute quantized points for this arc (start from 0,0)
-            var quantizedPoints = new List<int[]>();
-            int x = 0, y = 0;
-            foreach (var delta in deltaArc)
+            // 1. The coordinates of this arc: in a quantized topology the positions are differences from the
+            //    position before them (starting from 0,0) and go through the transform; otherwise they are the
+            //    coordinates themselves
+            var arcPoints = new List<Point>(deltaArc.Count);
+
+            if (transform != null)
             {
-                x += delta[0];
-                y += delta[1];
-                quantizedPoints.Add(new[] { x, y });
+                long x = 0, y = 0;
+
+                foreach (var delta in deltaArc)
+                {
+                    x += (long)Math.Round(delta[0]);
+                    y += (long)Math.Round(delta[1]);
+
+                    var transformed = transform.Apply(new[] { (int)x, (int)y });
+                    arcPoints.Add(new Point(transformed[0], transformed[1]));
+                }
+            }
+            else
+            {
+                foreach (var position in deltaArc)
+                    arcPoints.Add(new Point(position[0], position[1]));
             }
 
             // 2. Reverse if needed
             if (isReversed)
-                quantizedPoints.Reverse();
+                arcPoints.Reverse();
 
-            // 3. Convert to real coordinates and add to result
-            for (int i = 0; i < quantizedPoints.Count; i++)
+            // 3. Add to result, skipping the first point of subsequent arcs (it duplicates the last point of the
+            //    previous arc)
+            for (int i = 0; i < arcPoints.Count; i++)
             {
-                // Skip the first point of subsequent arcs (it duplicates the last point of previous arc)
                 if (!isFirstArc && i == 0)
                     continue;
 
-                var q = quantizedPoints[i];
-                double lon = q[0];
-                double lat = q[1];
-
-                if (transform != null)
-                {
-                    var transformed = transform.Apply(q);
-                    lon = transformed[0];
-                    lat = transformed[1];
-                }
-
-                points.Add(new Point(lon, lat));
+                points.Add(arcPoints[i]);
             }
 
             isFirstArc = false;
@@ -593,7 +593,7 @@ public static class TopoJsonConverter
     private static Dictionary<string, Feature<Point>> FlattenGeometryCollection(
     TopoJsonGeometryCollection collection,
     string parentName,
-    List<List<int[]>> arcs,
+    List<List<double[]>> arcs,
     TopoJsonTransform? transform,
     int srid)
     {

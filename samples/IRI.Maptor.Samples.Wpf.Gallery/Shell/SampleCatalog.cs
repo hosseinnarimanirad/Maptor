@@ -2,6 +2,9 @@
 using MahApps.Metro.IconPacks;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.AttributeTable;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.BasicMap;
+using IRI.Maptor.Samples.Wpf.Gallery.Samples.ConvertExport;
+using IRI.Maptor.Samples.Wpf.Gallery.Samples.OpenFile;
+using IRI.Maptor.Samples.Wpf.Gallery.Samples.Rasters;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.DayNight;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.DelaunayVoronoi;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.DrawingLegend;
@@ -44,6 +47,18 @@ public static class SampleCatalog
         new("Layers and legend", "Map markers",
             "SpecialPointLayer places WPF elements (location pins, labels, shapes, your own controls) at geographic positions.",
             "MapMarkers", () => new MapMarkersSample(), PackIconMaterialKind.MapMarkerMultipleOutline),
+
+        new("Files", "Open a file",
+            "The sample town written in every format the map can add (shapefile, GeoJSON, TopoJSON, Esri JSON, KML, KMZ, DXF, GeoParquet, GML, GPX, CSV, an elevation grid), added through the shared Add data command, with what each layer holds.",
+            "OpenFile", () => new OpenFileSample(), PackIconMaterialKind.FileImportOutline),
+
+        new("Files", "Convert and export",
+            "Write a layer to any export format, from shapefile to GeoParquet, SVG and EPS, see what the format could not carry, and add the file back beside the original.",
+            "ConvertExport", () => new ConvertExportSample(), PackIconMaterialKind.FileExportOutline),
+
+        new("Files", "Rasters",
+            "An elevation grid drawn as a shaded relief, and your own MBTiles tile sets and images with a world file.",
+            "Rasters", () => new RastersSample(), PackIconMaterialKind.Terrain),
 
         new("Tools", "Drawing and drawing legend",
             "Draw points, polylines, polygons and text on the map; MapDrawingLegendView lists, styles, reorders and removes them.",

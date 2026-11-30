@@ -160,8 +160,23 @@ parts. Polygons and multi-geometries with Z are read as 2D features, like points
 | Esri JSON, Z and M | A feature set with Z or M threw `NotImplementedException`. The ArcGIS REST API "Geometry objects" reference allows both: a point has `z` and `m` values; the other types set `hasZ` / `hasM` and write positions as `[x, y, z]`, `[x, y, m]` or `[x, y, z, m]`. | `EsriJsonGeometry.Parse` returns `Geometry<PointZ>`, `Geometry<PointM>` or `Geometry<PointZM>` accordingly (it now uses the point factories it was already given but never called). Writing sets the flags. Features stay 2D, as everywhere in the library. |
 | GeoParquet, Cesium terrain | See sections 3 and 5. | |
 
+| TopoJSON (A7) | A topology without quantization threw (arcs read as whole numbers), and the writer, with quantization off, rounded every coordinate to a whole number and delta-encoded it. | Arcs are decimals. With a `transform`, positions are differences from the one before; without one they are the coordinates themselves, as the specification says, both ways. |
+| GRD header (A12) | Six header lines in a fixed order were assumed; numbers were read with the Windows language. | Keywords in any order until the first value; `NODATA_value` optional; `xllcenter`/`yllcenter`; `dx`/`dy` when equal (unequal cells are refused with that reason); invariant culture for reading and writing; a row may span lines. |
+| EPS writer | Fill used up the path, so polygons lost their outlines; only the last ring was closed; points were invisible (a line of no length); colours were written with the Windows language. | Fill inside `gsave`/`grestore`, then stroke; every ring closed and holes cut (`eofill`); points as circles; invariant numbers. |
+| SVG and EPS scale (B10) | Coordinates were written as they are. | For a whole layer (`WriteFeatures`, used by the layer export) the drawing is fitted to a fixed width, north up (`PictureFrame`). The single-geometry writers are unchanged. |
+| GeoParquet CRS | A projected CRS was written as the text `"EPSG:n"`, which the specification does not allow. | PROJJSON (`ProjJsonWriter`): geographic, UTM, Transverse Mercator, Mercator, Web Mercator, Lambert Conformal Conic and Cylindrical Equal Area, with the EPSG code as `id`. |
+
 ## Still open in other formats
 
-Listed in the report, not described here: TopoJSON without quantization (A7), CSV quoted fields (A11), GRD headers (A12), `.wld`
-world files (A13), PRJ projections (A14, B8), PMTiles de-duplication (B9), SVG and EPS scale (B10),
-a GeoJSON polygon with Z, and geometry collections and `EMPTY` in WKT and WKB.
+Listed in the report, not described here: CSV quoted fields (A11), `.wld` world files (A13), PRJ projections
+(A14, B8), PMTiles de-duplication (B9), and geometry collections and `EMPTY` in WKT and WKB.
+
+Found by the map-level check (report, step 9), not changed:
+
+| # | Issue | Where | Suggested fix |
+|---|---|---|---|
+| E1 | Shapefile export throws when features have different attribute names. | `DbfFile.MakeDbfFieldsAndMaps` | Take the union of the names; write empty values where a feature has none. Shapefile code: on your word. |
+| E2 | GeoJSON, TopoJSON and Esri JSON export of features read from KML throw "object cycle". | KML features' attribute values | Turn attribute values into plain values (text, number) when a KML feature is read, or when a feature is written. |
+| E3 | GeoJSON and TopoJSON export of features read from DXF throw: infinite numbers. | DXF attributes | Leave out (or write as null) values that are not finite. |
+| E4 | The GPX writer leaves out multi-part lines. | `GpxFormat.WriteFromFeatures` | Write one track with one segment per part. |
+| E5 | The ESRI `.prj` writer puts `StandardParallel2` where Transverse Mercator and Lambert expect the latitude of origin (and, for Lambert, the scale factor). Zero for UTM, so UTM files are right. | `CoordinateSystemExtensions.AsEsriPrjFile` | Use `LatitudeOfOrigin` and `ScaleFactor`. Seen while writing PROJJSON, which uses the right ones. |

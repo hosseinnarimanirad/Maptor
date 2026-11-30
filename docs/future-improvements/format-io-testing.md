@@ -3,7 +3,9 @@
 Status: steps 1–5 done on 2026-11-30 (report: [`../spatial-formats/io-check-2026-11-30.md`](../spatial-formats/io-check-2026-11-30.md)).
 Step 6, first round, also done that day: GML, the GeoJSON and Esri JSON export and the DXF export are fixed;
 shapefile, KML, GeoParquet, GeoTIFF and Cesium terrain are left as they are and written up in
-[`format-io-open-issues.md`](format-io-open-issues.md). Steps 7–11 are not started. Related:
+[`format-io-open-issues.md`](format-io-open-issues.md). Later rounds the same day fixed GeoParquet, Cesium
+terrain, Esri JSON Z/M, KML/KMZ, DXF `POLYLINE` and GeoJSON with Z. **Steps 7–11 done 2026-11-30**, together
+with TopoJSON with and without quantization; the map-level check is in the report. Related:
 [`pmtiles-basemap.md`](pmtiles-basemap.md),
 [`../spatial-formats/fact-sheet.md`](../spatial-formats/fact-sheet.md) (the list of known gaps).
 
@@ -43,9 +45,9 @@ From the code on 2026-11-30. Layer export goes through `FeatureSet.Export` (laye
 | Esri JSON | R W | ✓ | ✓ | ✓ |
 | GPX | R W | ✓ | — (import only) | ✓ |
 | CSV / TSV | R W | ✓ | drawing items only | ✓ |
-| GML | R W (single geometries) | ✗ → **add** | ✗ | ✗ |
-| GeoParquet | R W | ✗ → **add** | ✗ → **add** | ✗ |
-| SVG, EPS | R W | — (export only) | ✗ → **add** | — |
+| GML | R W (feature collections read) | ✓ (step 7) | ✗ | ✓ |
+| GeoParquet | R W | ✓ (step 7) | ✓ (step 8) | ✓ |
+| SVG, EPS | R W | — (export only) | ✓ (step 8) | — |
 | GeoPackage | R | ✓ | ✗ (no writer) | ✓ |
 | File Geodatabase | R | ✓ | — | ✓ |
 | Personal Geodatabase | R W | own dialog | ✗ | ✗ |
@@ -54,7 +56,7 @@ From the code on 2026-11-30. Layer export goes through `FeatureSet.Export` (laye
 | Mapbox Vector Tiles | R | through MBTiles | — | — |
 | Cesium terrain | R | ✗ | — | ✗ |
 | GeoTIFF | R (narrow) W | ✓ | ✗ | ✓ |
-| GRD | R W | ✗ → **add** | ✗ | ✗ |
+| GRD | R W | ✓ (step 7, shaded picture) | ✗ | ✓ |
 | World file | R W | ✓ | ✗ | ✓ |
 | PRJ | R W | with shapefile | with shapefile | — |
 | WKT, WKB/EWKB, SQL Server binary | R W | — | — | — |
@@ -132,8 +134,27 @@ files to a temporary folder at run time.
 | **Convert and export** | Exports the set to a chosen format, shows the size and what the format could not carry, and reopens the result beside the original where the format can be read |
 | **Tiles and rasters** | MBTiles, PMTiles (file and `http://localhost`), GeoTIFF and GRD as layers; also the sample page of the PMTiles plan |
 
+## Decisions of the second half
+
+| Topic | Decision |
+|---|---|
+| CSV in the layer export | Not needed |
+| TopoJSON | Read and write with and without quantization; the map export stays quantized (10 000) |
+| SVG, EPS look | The layer's own fill, line colour and width; one picture fitted to a fixed width |
+| GRD on the map | Colour ramp and hillshade, NoData transparent; CRS from the import options dialog |
+| GeoParquet CRS | As the specification says: WGS 84 left out, other CRSs as PROJJSON |
+
+## What was built in steps 7–11
+
+| Step | Result |
+|---|---|
+| 7 | `GmlFeatureReader` and `GmlDataSource`; `GeoParquetDataSource` (saves edits back); GRD through `ElevationGridPicture` and `GeoRasterFileDataSource.CreateFromElevationGridAsync`; `ImportFormatDetector` knows `.gml`, `.parquet`, `.geoparquet`, `.asc`, `.grd` (GeoParquet and GML with a CRS need no dialog); the import options dialog previews GML and GRD; projects save and replay all three. |
+| 8 | `FeatureSetExporter` (GeoParquet, SVG, EPS here; every other format through `FeatureSet.Export`), `PictureStyle` from the layer's symbology, three new choices in the export tab. |
+| 9 | Throwaway run, 181 cases: see the report's "map-level check". |
+| 10 | Gallery pages "Open a file", "Convert and export" and "Rasters", built on a made-up town written at run time (`Samples/FormatData`). PMTiles is not on the rasters page: opening a `.pmtiles` file as a layer is its own plan. |
+| 11 | Fact sheet, the raster and summary images, the report, this plan and the READMEs. |
+
 ## Open questions
 
-- CSV export exists for drawing items but `FeatureSet.Export` throws for CSV and TSV: add it to the
-  layer export tab?
 - Cesium terrain and Personal Geodatabase stay library-only (checked in steps 4 and 5, not wired).
+- The export problems the map-level check found (E1–E5 in [`format-io-open-issues.md`](format-io-open-issues.md)).

@@ -33,6 +33,11 @@ public class EpsOptions
     public double StrokeWidth { get; set; } = 1.0;
 
     /// <summary>
+    /// Radius of the circle drawn for a point
+    /// </summary>
+    public double PointRadius { get; set; } = 3.0;
+
+    /// <summary>
     /// Whether to include TIFF preview (default: false)
     /// </summary>
     public bool IncludePreview { get; set; } = false;
@@ -74,7 +79,8 @@ public class EpsOptions
     /// </summary>
     public string ToPostScriptColor(RgbColor color)
     {
-        return $"{color.R / 255.0:F6} {color.G / 255.0:F6} {color.B / 255.0:F6}";
+        // invariant culture: PostScript needs a dot as the decimal separator
+        return FormattableString.Invariant($"{color.R / 255.0:F6} {color.G / 255.0:F6} {color.B / 255.0:F6}");
     }
 
     /// <summary>

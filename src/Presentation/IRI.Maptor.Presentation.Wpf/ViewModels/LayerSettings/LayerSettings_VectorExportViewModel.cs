@@ -11,6 +11,8 @@ using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Presentation.Wpf.Models.DxfOpenDialog;
 using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;
 using IRI.Maptor.Presentation.Core;
+using IRI.Maptor.Presentation.Wpf.Helpers;
+using IRI.Maptor.Core.Persistence.Export;
 
 namespace IRI.Maptor.Presentation.Wpf.ViewModels.LayerSettings;
 
@@ -50,8 +52,15 @@ public class LayerSettings_VectorExportViewModel : ViewModelBase
     public bool ShowSrsOptions =>
         SelectedDataSourceKind == DataSourceKind.Shapefile ||
         SelectedDataSourceKind == DataSourceKind.Dxf ||
-        SelectedDataSourceKind == DataSourceKind.EsriJson;//||
+        SelectedDataSourceKind == DataSourceKind.EsriJson ||
+        UsesSelectedSrs(SelectedDataSourceKind);//||
         //SelectedDataSourceKind == DataSourceKind.TopoJson;
+
+    /// <summary>
+    /// The new formats written in the chosen CRS: GeoParquet records it in its metadata, and a picture (SVG, EPS)
+    /// is drawn in it (Web Mercator looks like the map).
+    /// </summary>
+    private static bool UsesSelectedSrs(DataSourceKind kind) => kind is DataSourceKind.GeoParquet or DataSourceKind.Svg or DataSourceKind.Eps;
 
     private readonly SrsOption _utmOption;
     private readonly MapViewModelBase viewModel;
@@ -285,6 +294,7 @@ public class LayerSettings_VectorExportViewModel : ViewModelBase
             //DataSourceKind.TopoJson => SrsBases.GeodeticWgs84,
             DataSourceKind.Shapefile => SrsBase.Create(this.EffectiveSelectedSrid),
             DataSourceKind.Dxf => SrsBase.Create(this.EffectiveSelectedSrid),
+            _ when UsesSelectedSrs(SelectedDataSourceKind) => SrsBase.Create(this.EffectiveSelectedSrid),
             _ => SrsBases.GeodeticWgs84
         };
 
@@ -293,7 +303,14 @@ public class LayerSettings_VectorExportViewModel : ViewModelBase
 
         var targetFeatureSet = features.Project(targetSrs);
 
-        await targetFeatureSet.Export(fileName, SelectedDataSourceKind, targetSrs, IsLongitudeFirst);
+        // GeoParquet, SVG and EPS are written by the exporter, the other formats by FeatureSet.Export through it
+        await FeatureSetExporter.ExportAsync(
+            targetFeatureSet,
+            fileName,
+            SelectedDataSourceKind,
+            targetSrs,
+            IsLongitudeFirst,
+            PictureStyleFactory.FromSymbology(layer.GetMainOrDefaultSymbology()));
 
         await viewModel.DialogService.ShowMessage_DoneSuccessfully();
     }
