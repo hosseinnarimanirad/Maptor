@@ -41,14 +41,16 @@ public class EsriJsonFeatureSet
     {
         var options = new JsonSerializerOptions()
         {
-            WriteIndented = indented,
+            // compact JSON has no space outside text values, so nothing is stripped afterwards:
+            // removing spaces from the finished text would also remove them inside attribute values
+            WriteIndented = indented && !removeSpaces,
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
             DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
         };
 
         var result = JsonHelper.Serialize(this, options);
 
-        await System.IO.File.WriteAllTextAsync(fileName, removeSpaces ? result.Replace(" ", string.Empty) : result);
+        await System.IO.File.WriteAllTextAsync(fileName, result);
     }
 
     public FeatureSet<Point> AsFeatureSet()
@@ -119,7 +121,7 @@ public class EsriJsonFeatureSet
             Features = esriFeatures,
             FieldAliases = fields.ToDictionary(f => f.Name, f => f.Alias ?? string.Empty),
             Fields = fields.Select(EsriJsonField.Parse).ToList(),
-            SpatialReference = new EsriJsonSpatialReference() { LatestWkid = featureSet.Srid },
+            SpatialReference = new EsriJsonSpatialReference() { Wkid = featureSet.Srid, LatestWkid = featureSet.Srid },
         };
 
         esriFeatureSet.GeometryType = featureSet.GeometryType switch

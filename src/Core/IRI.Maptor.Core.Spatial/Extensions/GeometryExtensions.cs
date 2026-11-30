@@ -400,6 +400,44 @@ public static class Sta_GeometryExtensions
         return result;
     }
 
+    /// <summary>
+    /// One ring of a polygon the way Esri JSON wants it: the first point repeated at the end, the outer
+    /// ring clockwise and a hole counter-clockwise, whatever direction the ring has in the geometry.
+    /// </summary>
+    private static double?[][] GetEsriJsonRing<T>(Geometry<T> ring, bool isOuterRing) where T : IPoint, new()
+    {
+        if (ring.IsNullOrEmpty() || ring.Points is null || ring.Points.Count < 3)
+            return [];
+
+        var points = new List<T>(ring.Points);
+
+        // rings never repeat their first point in Geometry<T>; drop it if this one does
+        if (points.Count > 3 && points[0].X == points[^1].X && points[0].Y == points[^1].Y)
+            points.RemoveAt(points.Count - 1);
+
+        if (SpatialUtility.IsClockwise(points) != isOuterRing)
+            points.Reverse();
+
+        points.Add(points[0]);
+
+        return points.Select(GetEsriJsonObjectPoint).ToArray();
+    }
+
+    /// <summary>All rings of a polygon, outer ring first.</summary>
+    private static IEnumerable<double?[][]> GetEsriJsonRings<T>(Geometry<T> polygon) where T : IPoint, new()
+    {
+        if (polygon?.Geometries is null)
+            yield break;
+
+        for (int i = 0; i < polygon.Geometries.Count; i++)
+        {
+            var ring = GetEsriJsonRing(polygon.Geometries[i], isOuterRing: i == 0);
+
+            if (ring.Length > 0)
+                yield return ring;
+        }
+    }
+
     private static EsriJsonGeometry PointToEsriJsonPoint<T>(this Geometry<T> geometry) where T : IPoint, new()
     {
         //This check is required
@@ -517,15 +555,7 @@ public static class Sta_GeometryExtensions
         //    Rings = [],
         //};
 
-        int numberOfParts = geometry.NumberOfGeometries;
-
-        //double?[][][] rings = new double?[1][][] { GetLineStringOrRing(geometry) };
-        double?[][][] rings = new double?[numberOfParts][][];
-
-        for (int i = 0; i < numberOfParts; i++)
-        {
-            rings[i] = GetLineStringOrRing(geometry.Geometries[i], isRing: true);
-        }
+        double?[][][] rings = GetEsriJsonRings(geometry).ToArray();
 
         return new EsriJsonGeometry()
         {
@@ -546,14 +576,8 @@ public static class Sta_GeometryExtensions
         //    Rings = new double?[0][][],
         //};
 
-        int numberOfParts = geometry.NumberOfGeometries;
-
-        double?[][][] rings = new double?[numberOfParts][][];
-
-        for (int i = 0; i < numberOfParts; i++)
-        {
-            rings[i] = GetLineStringOrRing(geometry.Geometries[i], isRing: true);
-        }
+        // an Esri JSON polygon is a flat list of rings: every ring of every part, each part's outer ring clockwise
+        double?[][][] rings = geometry.Geometries.SelectMany(GetEsriJsonRings).ToArray();
 
         return new EsriJsonGeometry()
         {

@@ -52,12 +52,14 @@ public class GeoJsonFeatureSet
     /// </summary>
     /// <param name="fileName">The path where the file will be saved.</param>
     /// <param name="indented">If true, the JSON output will be indented.</param>
-    /// <param name="removeSpaces">If true, all spaces will be removed from the output.</param>
+    /// <param name="removeSpaces">If true, the JSON is written compact (no indentation or spaces between tokens). Text values keep their spaces.</param>
     public async Task SaveAsync(string fileName, bool indented, bool removeSpaces = false)
     {
-        var result = JsonHelper.Serialize(this, indented);
+        // compact JSON has no space outside text values, so nothing is stripped afterwards:
+        // removing spaces from the finished text would also remove them inside attribute values
+        var result = JsonHelper.Serialize(this, indented && !removeSpaces);
 
-        await System.IO.File.WriteAllTextAsync(fileName, removeSpaces ? result.Replace(" ", string.Empty) : result);
+        await System.IO.File.WriteAllTextAsync(fileName, result);
     }
 
     /// <summary>

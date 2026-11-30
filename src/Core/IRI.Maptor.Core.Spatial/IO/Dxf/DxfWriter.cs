@@ -128,8 +128,10 @@ public class DxfWriter
         int? srid = geometries.FirstOrDefault(g => g != null)?.Srid;
         string? wkt = srid.HasValue ? SridHelper.AsSrsBase(srid.Value)?.AsEsriCrsWkt() : null;
 
-        WriteObjects(sb, wkt);
+        // section order of the DXF reference: HEADER, TABLES, BLOCKS, ENTITIES, OBJECTS.
+        // GDAL (and so QGIS) refuses a file that has OBJECTS before ENTITIES.
         WriteEntities(sb, geometries, colorInfo);
+        WriteObjects(sb, wkt);
         WriteEndOfFile(sb);
 
         return sb.ToString();
@@ -155,8 +157,10 @@ public class DxfWriter
         int? srid = geometries.FirstOrDefault(g => g != null)?.Srid;
         string? wkt = srid.HasValue ? SridHelper.AsSrsBase(srid.Value)?.AsEsriCrsWkt() : null;
 
-        WriteObjects(sb, wkt);
+        // section order of the DXF reference: HEADER, TABLES, BLOCKS, ENTITIES, OBJECTS.
+        // GDAL (and so QGIS) refuses a file that has OBJECTS before ENTITIES.
         WriteEntities(sb, geometries, getColorInfo);
+        WriteObjects(sb, wkt);
         WriteEndOfFile(sb);
 
         return sb.ToString();

@@ -1,7 +1,9 @@
 # Format I/O: check with sample data, map wiring and gallery pages
 
 Status: steps 1–5 done on 2026-11-30 (report: [`../spatial-formats/io-check-2026-11-30.md`](../spatial-formats/io-check-2026-11-30.md)).
-Next is step 6: choosing which of the problems found are fixed. Steps 7–11 are not started. Related:
+Step 6, first round, also done that day: GML, the GeoJSON and Esri JSON export and the DXF export are fixed;
+shapefile, KML, GeoParquet, GeoTIFF and Cesium terrain are left as they are and written up in
+[`format-io-open-issues.md`](format-io-open-issues.md). Steps 7–11 are not started. Related:
 [`pmtiles-basemap.md`](pmtiles-basemap.md),
 [`../spatial-formats/fact-sheet.md`](../spatial-formats/fact-sheet.md) (the list of known gaps).
 

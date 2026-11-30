@@ -4,7 +4,9 @@ Working source for the format-comparison images: one table per group, plus a sum
 the groups. Each table has two parts: **what the format allows** (the specification) and **what
 Maptor does with it** (checked against the code on 2026-11-29, and against sample files
 from other software on 2026-11-30: see the [I/O check](io-check-2026-11-30.md), whose problem numbers
-A1–A14 and B1–B11 are used below). Images:
+A1–A14 and B1–B11 are used below). GML, the GeoJSON and Esri JSON export and the DXF export were fixed the
+same day; the open issues of shapefile, KML, GeoParquet, GeoTIFF and Cesium terrain are described in
+[`../future-improvements/format-io-open-issues.md`](../future-improvements/format-io-open-issues.md). Images:
 [`images/formats-summary.png`](images/formats-summary.png),
 [`images/formats-vector.png`](images/formats-vector.png).
 
@@ -50,13 +52,13 @@ MVT (tiles section): outer rings are clockwise with the y axis pointing down (sp
 | | Read | Write | Notes and gaps |
 |---|---|---|---|
 | Shapefile | ✓ | ✓ | PointZ records without M are not read (A6); exported UTF-8 text is cut (B2). Reads 2D/Z/M/ZM into the Esri shape classes; converting to Maptor geometry drops Z/M; writes 2D only, one type per file; MultiPatch not supported; `.cpg` read, feature writers use code page 1256 |
-| GeoJSON | ✓ | ✓ | Layer export removes the spaces inside text values (B1); a polygon with Z throws; `crs` member ignored (SRID given by caller); no GeometryCollection |
+| GeoJSON | ✓ | ✓ | A polygon with Z throws; `crs` member ignored (SRID given by caller); no GeometryCollection |
 | TopoJSON | ◐ | ✓ | Only quantized topologies are read (A7); 2D; writer shares only identical whole arcs (no split at junctions) |
 | KML / KMZ | ✓ | ✓ | Written attributes have no `Schema`, so other tools do not see them (B4); a KMZ with linked files is not read (A9). Styles read and written; feature read drops Z and flattens folders; only `SimpleData` attributes |
 | GPX | ✓ | ✓ | Model keeps `ele` and time; the map import keeps only waypoint elevation; writer: points and lines, no elevation or time |
-| GML 2 / 3 | ✗ | ◐ | The readers throw for every geometry (A1); the writers give invalid polygons and multi-geometries (B7). Single geometries only (no features, no attributes) |
-| DXF | ✓ | ✓ | Layer and colour per feature; curves densified; reader 2D; release 12 `POLYLINE` files give nothing (A8); writer: one closed polyline per ring, Z = 0, one layer "0", no attributes, `OBJECTS` before `ENTITIES` so GDAL refuses the file (B5) |
-| Esri JSON | ◐ | ◐ | A feature set with Z or M throws (A10); export removes spaces in text (B1) and writes open, counter-clockwise rings (B3); no curves |
+| GML 2 / 3 | ✓ | ✓ | Single geometries only (no features, no attributes), with Z; reads GML 2, 3.1 and 3.2, also latitude-first files; GML 3 output is the same as SQL Server's; no curves or surfaces |
+| DXF | ✓ | ✓ | Layer and colour per feature; curves densified; reader 2D; release 12 `POLYLINE` files give nothing (A8); writer: one closed polyline per ring, Z = 0, one layer "0", no attributes |
+| Esri JSON | ◐ | ✓ | A feature set with Z or M throws (A10); rings written closed, outer ring clockwise; no curves |
 | SVG | ✓ | ✓ | All path commands; Béziers and arcs flattened into segments; no SRS |
 | EPS | ✓ | ✓ | One geometry per file; Béziers become 10 segments; coordinates written as they are, so a layer in degrees is a tiny drawing (B10, SVG too) |
 | GeoParquet | ◐ | ✓ | Files from current pyarrow are not read: the Parquet.Net package is too old (A2). Z/M dropped; one row group, all in memory; CRS other than WGS 84 written as `"EPSG:n"`; not wired to the map |

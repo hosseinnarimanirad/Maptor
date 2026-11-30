@@ -28,8 +28,23 @@ var g3 = Gml3Reader.Parse(gml3Xml, srid: 4326);   // same model, 3.1.1 dialect
 
 ```csharp
 string gml2 = Gml2Writer.AsGml2(geometry);                      // <gml:Polygon><gml:outerBoundaryIs>…
-string gml3 = Gml3Writer.AsGml3(geometry, includeSrid: true);   // <gml:Polygon srsName="EPSG:4326"><gml:exterior>…
+string gml3 = Gml3Writer.AsGml3(geometry, includeSrid: true);   // <gml:Polygon srsName="http://www.opengis.net/gml/srs/epsg.xml#4326"><gml:exterior>…
 ```
+
+What the readers and writers handle:
+
+- **Types**: Point, LineString, Polygon (with holes), MultiPoint, MultiLineString / MultiCurve, MultiPolygon / MultiSurface.
+  One geometry element per call: a feature collection is not a geometry and gives a `FormatException`.
+- **Z**: a geometry whose positions all have a Z value is read as `Geometry<PointZ>`, otherwise `Geometry<Point>`.
+  A 3D position list is written with `srsDimension="3"`.
+- **Namespaces and spellings**: elements are matched by local name, so GML 2, 3.1 and 3.2 are read, with either
+  spelling of rings, members and coordinates. Each reader therefore also reads the other dialect.
+- **Axis order**: an `srsName` in URN or URL form (`urn:ogc:def:crs:EPSG::4326`) means latitude first for a geographic
+  system, and the reader swaps to x, y. The older forms (`EPSG:4326`, `…/epsg.xml#4326`) are x, y. The writers always
+  write x, y with the `…/epsg.xml#` form.
+- **GML 3 output** has the same shape as SQL Server's `AsGml()` (`pointMembers`, `MultiCurve`/`curveMembers`,
+  `MultiSurface`/`surfaceMembers`).
+- **Rings**: GML repeats the first position at the end; the library's rings do not. The writers add it and the readers drop it.
 
 Because both readers produce the same `IGeometry`, cross-grading between dialects is a read in one and a write in the other:
 
