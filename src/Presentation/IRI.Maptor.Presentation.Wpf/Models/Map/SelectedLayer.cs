@@ -123,6 +123,28 @@ public class SelectedLayer : Notifier
     // wired by FeatureTable so the view can drop the DataGrid row selection
     public Action? RequestClearRowSelection { get; set; }
 
+    // wired by FeatureTable so a cell still in edit mode is committed (and so tracked) before a command runs
+    public Action? RequestCommitEdit { get; set; }
+
+    private bool _isEditingCell;
+    /// <summary>
+    /// Set by the view while a cell is in edit mode. The typed value is tracked as a change only when the
+    /// cell commits, so Save must be reachable meanwhile; it commits the cell first.
+    /// </summary>
+    public bool IsEditingCell
+    {
+        get => _isEditingCell;
+        set
+        {
+            if (_isEditingCell == value)
+                return;
+
+            _isEditingCell = value;
+            RaisePropertyChanged();
+            CommandManager.InvalidateRequerySuggested();
+        }
+    }
+
     // wired by FeatureTable so the view can scroll a row into sight (ShowAndSelect)
     public Action<Feature<Point>>? RequestScrollIntoView { get; set; }
 
@@ -144,7 +166,12 @@ public class SelectedLayer : Notifier
         // the field initializer bypasses the property setter, so subscribe here
         _highlightedFeatures.CollectionChanged += highlightedFeatures_CollectionChanged;
 
-        FilterManager = new FeatureTableFilterManager(fields, () => Features ?? Enumerable.Empty<Feature<Point>>());
+        // The buttons read the layer's IsBusy, which also changes when nobody touches the mouse or keyboard
+        // (an edit, a save or a load ends): ask WPF to re-read them then. Weak, as the layer outlives the tab.
+        if (layer is INotifyPropertyChanged notifyingLayer)
+            PropertyChangedEventManager.AddHandler(notifyingLayer, OnLayerIsBusyChanged, nameof(ILayer.IsBusy));
+
+        FilterManager =new FeatureTableFilterManager(fields, () => Features ?? Enumerable.Empty<Feature<Point>>());
 
         FilterManager.FilterChanged += OnFilterOrSortChanged;
 
@@ -152,6 +179,8 @@ public class SelectedLayer : Notifier
     }
 
     public FeatureTableFilterManager FilterManager { get; }
+
+    private void OnLayerIsBusyChanged(object? sender, PropertyChangedEventArgs e) => CommandManager.InvalidateRequerySuggested();
 
     private void OnFilterOrSortChanged()
     {
@@ -442,7 +471,9 @@ public class SelectedLayer : Notifier
             AssociatedLayer.NumberOfSelectedFeatures = enumerable.Count();
         }
 
-        if (RequestFeaturesChangedAsync is null)
+        // a tab that does not show its rows on the map (the layer's full table) draws no selection:
+        // otherwise a delete or an undo would paint every remaining row as selected
+        if (!ShowSelectedOnMap || RequestFeaturesChangedAsync is null)
             return;
 
         await RequestFeaturesChangedAsync.Invoke(enumerable.Where(i => i.Status != FeatureStatus.Removed && i.Status != FeatureStatus.CanceledNew), strokeThickness);
@@ -785,7 +816,12 @@ public class SelectedLayer : Notifier
         if (this.AssociatedLayer.IsBusy)
             return false;
 
-        return IsSingleValueHighlighted;
+        if (AssociatedLayer.DataSource is not IEditableVectorDataSource)
+            return false;
+
+        // a removed row has no geometry to edit: the result would be thrown away
+        return IsSingleValueHighlighted &&
+               HighlightedFeatures!.First().Status is not (FeatureStatus.Removed or FeatureStatus.CanceledNew);
     }
 
     private bool CanExecuteUndoEditFeature()
@@ -808,7 +844,7 @@ public class SelectedLayer : Notifier
         if (this.AssociatedLayer.IsBusy)
             return false;
 
-        return HasPendingChanges;
+        return HasPendingChanges || IsEditingCell;
     }
 
 
@@ -820,6 +856,8 @@ public class SelectedLayer : Notifier
 
             if (dataSource is null || RequestDrawAsync is null)
                 return;
+
+            RequestCommitEdit?.Invoke();
 
             var vectorDataSource = AssociatedLayer?.DataSource as VectorDataSource;
             var geometryType = vectorDataSource?.GeometryType ?? GeometryType.Point;
@@ -880,8 +918,7 @@ public class SelectedLayer : Notifier
 
             NotifyAll();
 
-            if (ShowSelectedOnMap)
-                await RefreshSelectedFeaturesOnMap(GetSelectedFeatures(), AssociatedLayer?.DefaultSymbology?.StrokeThickness);
+            await RefreshSelectedFeaturesOnMap(GetSelectedFeatures(), AssociatedLayer?.DefaultSymbology?.StrokeThickness);
 
             RequestRefreshLayer?.Invoke(AssociatedLayer);
 
@@ -900,12 +937,15 @@ public class SelectedLayer : Notifier
             if (this.AssociatedLayer != null)
                 this.AssociatedLayer.IsBusy = false;
         }
+        // IsBusy = false makes the buttons re-read their state (OnLayerIsBusyChanged)
     }
 
     private async Task DeleteAsync()
     {
         try
         {
+            RequestCommitEdit?.Invoke();
+
             var message = IRI.Maptor.Presentation.Core.Properties.Resources.dialog_msg_confirmDeleteFeatures;
 
             if (await _dialogService.ShowYesNoDialogAsync(message) == false)
@@ -958,6 +998,8 @@ public class SelectedLayer : Notifier
 
     private async Task EditAsync()
     {
+        RequestCommitEdit?.Invoke();
+
         var feature = IsSingleValueHighlighted ? HighlightedFeatures!.First() : null;
 
         if (feature != null && RequestEditAsync != null)
@@ -986,6 +1028,8 @@ public class SelectedLayer : Notifier
 
     private async Task UndoChangesAsync()
     {
+        RequestCommitEdit?.Invoke();
+
         var message = IRI.Maptor.Presentation.Core.Properties.Resources.dialog_msg_discardPendingChanges;
 
         if (await _dialogService.ShowYesNoDialogAsync(message) == false)
@@ -1002,6 +1046,13 @@ public class SelectedLayer : Notifier
             var editableSource = AssociatedLayer.DataSource as IEditableVectorDataSource;
 
             if (editableSource is null)
+                return;
+
+            // a cell still in edit mode: its value becomes a tracked change now, so it is saved too
+            RequestCommitEdit?.Invoke();
+
+            // Save was pressed with only an open cell, and the cell held no change
+            if (!editableSource.HasPendingChanges)
                 return;
 
             await editableSource.SaveChangesAsync();

@@ -80,13 +80,29 @@ public partial class FeatureTable : UserControl
 
     private void grid_BeginningEdit(object sender, DataGridBeginningEditEventArgs e)
     {
-        _editingFeature = true;
+        // a removed row is not edited: the value would change in memory without being tracked or saved
+        if (e.Row?.Item is Feature<Point> { Status: FeatureStatus.Removed or FeatureStatus.CanceledNew })
+        {
+            e.Cancel = true;
+            return;
+        }
+
+        SetEditingCell(true);
 
         if (e.Row?.Item is Feature<Point> feature)
             _pendingAttributes = DictionaryHelper.Copy(feature.Attributes);// new Feature<Point>(feature.TheGeometry?.Clone(), attrsCopy) { Id = feature.Id };
 
         else
             _pendingAttributes = null;
+    }
+
+    // the view-model keeps Save reachable while a cell is open (the value is tracked only when it commits)
+    private void SetEditingCell(bool value)
+    {
+        _editingFeature = value;
+
+        if (_currentLayer is not null)
+            _currentLayer.IsEditingCell = value;
     }
 
     private void grid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
@@ -117,7 +133,7 @@ public partial class FeatureTable : UserControl
         }
         finally
         {
-            _editingFeature = false;
+            SetEditingCell(false);
             _pendingAttributes = null;
         }
     }
@@ -361,7 +377,11 @@ public partial class FeatureTable : UserControl
         {
             _currentLayer.RequestClearRowSelection = null;
             _currentLayer.RequestScrollIntoView = null;
+            _currentLayer.RequestCommitEdit = null;
+            _currentLayer.IsEditingCell = false;
         }
+
+        _editingFeature = false;
 
         UnsubscribeFromFeaturesCollection();
         _currentLayer = null;
@@ -377,6 +397,13 @@ public partial class FeatureTable : UserControl
 
         layer.RequestClearRowSelection = () => grid.UnselectAll();
 
+        // the cell, then its row: CellEditEnding runs and the change is tracked before the command goes on
+        layer.RequestCommitEdit = () =>
+        {
+            if (_editingFeature)
+                grid.CommitEdit(DataGridEditingUnit.Row, true);
+        };
+
         // after the page rebinds (Background priority), so the row exists in the grid
         layer.RequestScrollIntoView = feature =>
             grid.Dispatcher.BeginInvoke(new Action(() =>
@@ -388,8 +415,15 @@ public partial class FeatureTable : UserControl
         // a ShowAndSelect made before this view was bound: once the grid has its rows, select and scroll
         grid.Dispatcher.BeginInvoke(new Action(() =>
         {
-            if (ReferenceEquals(_currentLayer, layer) && layer.TakePendingShow() is { } pending)
+            if (!ReferenceEquals(_currentLayer, layer))
+                return;
+
+            if (layer.TakePendingShow() is { } pending)
                 layer.RequestScrollIntoView?.Invoke(pending);
+            else
+                // coming back to a tab: the grid shows the rows the tab still holds as selected, so the
+                // buttons (which follow those rows) never act on a selection the user cannot see
+                ApplyVmSelectionToGrid();
         }), System.Windows.Threading.DispatcherPriority.Background);
 
         // Subscribe to the current Features collection

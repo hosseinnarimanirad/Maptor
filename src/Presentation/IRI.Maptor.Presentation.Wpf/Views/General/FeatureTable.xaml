@@ -97,7 +97,8 @@
             </DataTemplate>
         </ResourceDictionary>
     </UserControl.Resources>
-    <Grid IsEnabled="{Binding AssociatedLayer.DataSource.IsProcessing, Converter={StaticResource notConverter}}">
+    <!--the layer, not its data source: only the layer tells the binding when IsProcessing changes-->
+    <Grid IsEnabled="{Binding AssociatedLayer.IsProcessing, Converter={StaticResource notConverter}}">
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>

@@ -54,7 +54,7 @@ public static class FeatureTableCommands
             var extent = BoundingBox.GetMergedBoundingBox(features.Select(f => f.TheGeometry.GetBoundingBox()));
 
             map.ZoomToExtent(extent, isExactExtent: false, isNewExtent: true, () => { TryFlashPoint(map, features); });
-        });
+        }, HasHighlightedRows);
 
         return result;
     }
@@ -85,10 +85,13 @@ public static class FeatureTableCommands
             var extent = BoundingBox.GetMergedBoundingBox(features.Select(f => f.TheGeometry.GetBoundingBox()));
 
             map.PanTo(extent.Center, () => { TryFlashPoint(map, features); });
-        });
+        }, HasHighlightedRows);
 
         return result;
     }
+
+    /// <summary>The commands that work on the selected rows (zoom, pan, to drawings) are off while no row is selected.</summary>
+    private static bool HasHighlightedRows(object? param) => (param as SelectedLayer)?.HighlightedFeatures?.Count > 0;
 
     private static void TryFlashPoint(MapViewModelBase map, IEnumerable<Feature<Point>> point)
     {
@@ -228,7 +231,7 @@ public static class FeatureTableCommands
                 map.AddDrawingItem(feature.TheGeometry);
             }
 
-        }, param => IsExportAllowed(param));
+        }, param => IsExportAllowed(param) && HasHighlightedRows(param));
 
         return result;
     }

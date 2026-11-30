@@ -1,0 +1,108 @@
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Threading.Tasks;
+
+using IRI.Maptor.Core.Common.Primitives;
+using IRI.Maptor.Core.Spatial.Primitives;
+using IRI.Maptor.Core.SpatialReferenceSystem;
+using IRI.Maptor.Presentation.Wpf.Layers;
+using IRI.Maptor.Presentation.Wpf.Models;
+using IRI.Maptor.Tests.Common;
+
+using Xunit;
+
+namespace IRI.Maptor.Tests.Mapping;
+
+/// <summary>
+/// What an attribute-table tab draws on the map and when its buttons are on: a tab that does not show its
+/// rows on the map draws no selection, a removed row is not edited, and Save is reachable while a cell is open.
+/// </summary>
+[Collection(WpfCollection.Name)]
+public class SelectedLayerStateTest
+{
+    private static Feature<Point> CreateFeature(int id)
+    {
+        var feature = Geometry<Point>.Create(id, id, SridHelper.WebMercator).AsFeature();
+
+        feature.Id = id;
+
+        return feature;
+    }
+
+    // any VectorLayer with an editable source serves; a drawing layer is the simplest one to build
+    private static SelectedLayer CreateTable(IEnumerable<Feature<Point>> rows, bool showSelectedOnMap)
+    {
+        var layer = DrawingItemLayer.Create("table", CreateFeature(-1), [])!;
+
+        return new SelectedLayer(null!, layer, new List<Field>())
+        {
+            ShowSelectedOnMap = showSelectedOnMap,
+            Features = new ObservableCollection<Feature<Point>>(rows),
+        };
+    }
+
+    [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 1)]
+    public async Task Selection_IsDrawn_OnlyByATabThatShowsItsRowsOnMap(bool showSelectedOnMap, int expectedDraws)
+    {
+        var table = CreateTable([CreateFeature(1), CreateFeature(2)], showSelectedOnMap);
+
+        var draws = 0;
+
+        table.RequestFeaturesChangedAsync = (_, _) => { draws++; return Task.CompletedTask; };
+
+        await table.RefreshSelectedFeaturesOnMap(table.GetSelectedFeatures(), null);
+
+        Assert.Equal(expectedDraws, draws);
+
+        // the legend's count follows the rows either way
+        Assert.Equal(2, table.AssociatedLayer.NumberOfSelectedFeatures);
+    }
+
+    [Fact]
+    public void EditGeometry_IsOff_ForARemovedRow()
+    {
+        var row = CreateFeature(1);
+        var table = CreateTable([row], showSelectedOnMap: false);
+
+        table.UpdateHighlightedFeatures([row]);
+
+        Assert.True(table.EditCommand.CanExecute(null));
+
+        row.MarkAsRemoved();
+
+        Assert.False(table.EditCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public void Save_IsReachable_WhileACellIsOpen()
+    {
+        var table = CreateTable([CreateFeature(1)], showSelectedOnMap: false);
+
+        Assert.False(table.SaveChangesCommand.CanExecute(null));
+
+        table.IsEditingCell = true;
+
+        Assert.True(table.SaveChangesCommand.CanExecute(null));
+
+        table.IsEditingCell = false;
+
+        Assert.False(table.SaveChangesCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public async Task Save_CommitsTheOpenCell_AndDoesNothingWhenItHeldNoChange()
+    {
+        var table = CreateTable([CreateFeature(1)], showSelectedOnMap: false);
+
+        var commits = 0;
+
+        table.RequestCommitEdit = () => commits++;
+
+        // no dialog service and no error handler: reaching either would throw
+        await table.SaveChangesAsync();
+
+        Assert.Equal(1, commits);
+    }
+}

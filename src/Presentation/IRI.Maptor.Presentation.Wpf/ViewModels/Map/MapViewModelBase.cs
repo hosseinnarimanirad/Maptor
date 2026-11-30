@@ -421,17 +421,30 @@ public abstract class MapViewModelBase : ViewModelBase
             _currentLayer = value;
             RaisePropertyChanged();
 
-            if (value?.ShowSelectedOnMap == true)
-            {
-                ShowSelectedFeatures(value?.GetSelectedFeatures(), value?.AssociatedLayer?.DefaultSymbology?.StrokeThickness);
-            }
-
-            if (_currentLayer is null)
-            {
-                ClearLayer("__$selection", true);
-                ClearLayer("__$highlight", true);
-            }
+            _ = ShowCurrentLayerOnMapAsync(value);
         }
+    }
+
+    /// <summary>
+    /// The map shows the selection and the highlighted rows of the current attribute-table tab only: what
+    /// the tab before drew is removed, also when the new tab draws no selection (a layer's full table).
+    /// </summary>
+    private async Task ShowCurrentLayerOnMapAsync(SelectedLayer? layer)
+    {
+        if (layer is null)
+        {
+            ClearLayer("__$selection", true);
+            ClearLayer("__$highlight", true);
+            return;
+        }
+
+        // clears the selection and the highlight, then draws the selection (nothing for an empty list)
+        await ShowSelectedFeatures(
+            layer.ShowSelectedOnMap ? layer.GetSelectedFeatures() : Enumerable.Empty<Feature<Point>>(),
+            layer.AssociatedLayer?.DefaultSymbology?.StrokeThickness);
+
+        if (ReferenceEquals(_currentLayer, layer))
+            await layer.RefreshHighlightedFeaturesOnMap(layer.HighlightedFeatures);
     }
 
 
@@ -1957,14 +1970,7 @@ public abstract class MapViewModelBase : ViewModelBase
         layer.NumberOfSelectedFeatures = 0;
 
         if (selectedLayer != null)
-        {
-            SelectedLayers.Remove(selectedLayer);
-
-            ClearLayer(LayerType.Selection, true);
-            ClearLayer(LayerType.Highlight, true);
-            //ClearLayer("__$selection", true);
-            //ClearLayer("__$highlight", true);
-        }
+            RemoveSelectedLayer(selectedLayer);
     }
 
     private void RemoveSelectedLayer(SelectedLayer selectedLayer)
@@ -1976,15 +1982,22 @@ public abstract class MapViewModelBase : ViewModelBase
 
         layer.NumberOfSelectedFeatures = 0;
 
-        if (selectedLayer != null)
-        {
-            SelectedLayers.Remove(selectedLayer);
+        // The map shows the current tab only. Closing another tab leaves it alone; closing the current one
+        // removes its drawings first, because removing the tab makes the next one current and that one
+        // then draws its own (CurrentLayer), which must not be cleared afterwards.
+        var wasCurrent = ReferenceEquals(CurrentLayer, selectedLayer);
 
+        if (wasCurrent)
+        {
             ClearLayer(LayerType.Selection, true);
             ClearLayer(LayerType.Highlight, true);
-            //ClearLayer("__$selection", true);
-            //ClearLayer("__$highlight", true);
         }
+
+        SelectedLayers.Remove(selectedLayer);
+
+        // no tab strip bound (it would already have moved on): move on here
+        if (wasCurrent && ReferenceEquals(CurrentLayer, selectedLayer))
+            CurrentLayer = SelectedLayers.LastOrDefault();
     }
 
     public void RemoveSelectedLayers(Predicate<ILayer> layersToBeRemoved)
