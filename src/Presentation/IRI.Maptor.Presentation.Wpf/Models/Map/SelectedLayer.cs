@@ -152,6 +152,9 @@ public class SelectedLayer : Notifier
 
     public Func<DomainException, Task>? RequestShowErrorMessageAsync { get; set; }
 
+    /// <summary>Asked before a save that has changes to send; false cancels it (a versioned layer's submission).</summary>
+    public Func<Task<bool>>? RequestConfirmSaveAsync { get; set; }
+
     #endregion
 
 
@@ -1245,6 +1248,11 @@ public class SelectedLayer : Notifier
 
             // Save was pressed with only an open cell, and the cell held no change
             if (!editableSource.HasPendingChanges)
+                return;
+
+            // a versioned layer sends its changes to review instead of saving them: the user is asked first, as
+            // from the legend
+            if (RequestConfirmSaveAsync is not null && !await RequestConfirmSaveAsync())
                 return;
 
             await editableSource.SaveChangesAsync();

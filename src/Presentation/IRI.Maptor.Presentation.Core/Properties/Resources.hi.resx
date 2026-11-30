@@ -4984,4 +4984,7 @@
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>परिवर्तन सहेजे नहीं जा सके:</value>
   </data>
+  <data name="message_error_noSaveAddress" xml:space="preserve">
+    <value>परिवर्तन सहेजे नहीं गए: इस लेयर का कोई सहेजने का पता नहीं है। व्यवस्थापक से लेयर का सहेजने (सिंक) का पता सेट करने को कहें।</value>
+  </data>
 </root>

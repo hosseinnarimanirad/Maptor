@@ -142,7 +142,8 @@ public class Feature<T> : IGeometryAware<T> where T : IPoint, new()
 
     public void MarkAsRemoved()
     {
-        this.OldVersion = null;
+        // OldVersion is kept: an edited feature that is deleted and then undone goes back to its saved state,
+        // not to its unsaved edits (it has no pending change after the undo, so it must show what is saved)
 
         this.LastAddOrUpdate = DateTime.UtcNow;
 

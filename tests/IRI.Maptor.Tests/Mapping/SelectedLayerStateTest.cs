@@ -164,4 +164,66 @@ public class SelectedLayerStateTest
 
         Assert.Equal(3, announced);
     }
+
+    // a tab over a layer whose own source holds the row, so the row's changes are the source's
+    private static (SelectedLayer Table, IRI.Maptor.Core.Persistence.DataSources.MemoryDataSource Source, Feature<Point> Row) CreateEditedTable()
+    {
+        var row = CreateFeature(1);
+
+        var source = new IRI.Maptor.Core.Persistence.DataSources.MemoryDataSource(new[] { row }, resetIds: false);
+
+        var layer = new VectorLayer("table", source, IRI.Maptor.Presentation.Wpf.VisualParameters.CreateNew(1),
+                                    IRI.Maptor.Presentation.Core.LayerType.VectorLayer, IRI.Maptor.Presentation.Core.RenderMode.Default,
+                                    IRI.Maptor.Presentation.Core.RasterizationMethod.GdiPlus, IRI.Maptor.Presentation.Core.Models.ScaleInterval.All);
+
+        var table = new SelectedLayer(null!, layer, new List<Field>())
+        {
+            Features = new ObservableCollection<Feature<Point>>([row]),
+
+            // no dialog service here: the "done" message fails and lands here, after the save
+            RequestShowErrorMessageAsync = _ => Task.CompletedTask,
+        };
+
+        source.Remove(row);
+
+        return (table, source, row);
+    }
+
+    [Fact]
+    public async Task TableSave_AsksFirst_AndANoKeepsTheChanges()
+    {
+        var (table, source, _) = CreateEditedTable();
+
+        var asked = 0;
+
+        table.RequestConfirmSaveAsync = () => { asked++; return Task.FromResult(false); };
+
+        await table.SaveChangesAsync();
+
+        Assert.Equal(1, asked);
+        Assert.True(source.HasPendingChanges);
+
+        table.RequestConfirmSaveAsync = () => { asked++; return Task.FromResult(true); };
+
+        await table.SaveChangesAsync();
+
+        Assert.Equal(2, asked);
+        Assert.False(source.HasPendingChanges);
+    }
+
+    [Fact]
+    public async Task TableSave_DoesNotAsk_WhenThereIsNothingToSave()
+    {
+        var (table, source, row) = CreateEditedTable();
+
+        source.UndoChanges(row);
+
+        var asked = 0;
+
+        table.RequestConfirmSaveAsync = () => { asked++; return Task.FromResult(true); };
+
+        await table.SaveChangesAsync();
+
+        Assert.Equal(0, asked);
+    }
 }

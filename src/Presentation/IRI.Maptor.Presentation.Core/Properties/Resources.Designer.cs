@@ -6865,6 +6865,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The changes were not saved: this layer has no address to save to. Ask the administrator to set the layer&apos;s save (sync) address..
+        /// </summary>
+        public static string message_error_noSaveAddress {
+            get {
+                return ResourceManager.GetString("message_error_noSaveAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Error.
         /// </summary>
         public static string message_error_title {

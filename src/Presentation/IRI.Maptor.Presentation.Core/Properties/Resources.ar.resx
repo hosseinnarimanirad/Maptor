@@ -4984,4 +4984,7 @@
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>تعذّر حفظ التغييرات:</value>
   </data>
+  <data name="message_error_noSaveAddress" xml:space="preserve">
+    <value>لم تُحفظ التغييرات: لا يوجد عنوان حفظ لهذه الطبقة. اطلب من المسؤول تعيين عنوان الحفظ (المزامنة) للطبقة.</value>
+  </data>
 </root>

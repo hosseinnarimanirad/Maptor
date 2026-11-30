@@ -1879,6 +1879,9 @@ public abstract class MapViewModelBase : ViewModelBase
 
             selectedLayer.RequestShowErrorMessageAsync = async (error) => await DialogService.ShowErrorMessage(error);
 
+            // every save through the table (its button, the legend, Layer Settings) asks what the legend asks
+            selectedLayer.RequestConfirmSaveAsync = () => ConfirmVersionedSubmissionAsync(selectedLayer.AssociatedLayer);
+
             //selectedLayer.PropertyChanged += (s, e) =>
             //{
             //    if (e.PropertyName == nameof(SelectedLayer.CanUndo))
@@ -2101,10 +2104,14 @@ public abstract class MapViewModelBase : ViewModelBase
 
         if (selectedLayer is not null)
         {
+            // the table asks the versioned-layer question itself (RequestConfirmSaveAsync)
             await selectedLayer.SaveChangesAsync();
         }
         else if (layer?.DataSource is IEditableVectorDataSource editable)
         {
+            if (!await ConfirmVersionedSubmissionAsync(layer))
+                return;
+
             await editable.SaveChangesAsync();
         }
 
@@ -3576,17 +3583,18 @@ public abstract class MapViewModelBase : ViewModelBase
     {
         try
         {
-            if (!await ConfirmVersionedSubmissionAsync(layer))
-                return;
-
             var selectedLayer = SelectedLayers?.SingleOrDefault(sl => sl.Id == layer.LayerId);
 
             if (selectedLayer != null)
             {
+                // the table asks the versioned-layer question itself (RequestConfirmSaveAsync)
                 await selectedLayer.SaveChangesAsync();
             }
             else
             {
+                if (!await ConfirmVersionedSubmissionAsync(layer))
+                    return;
+
                 var dataSource = layer.DataSource as IEditableVectorDataSource;
 
                 if (dataSource != null)
@@ -3594,6 +3602,11 @@ public abstract class MapViewModelBase : ViewModelBase
 
                 await DialogService.ShowMessage_DoneSuccessfully();
             }
+        }
+        catch (DomainException ex)
+        {
+            // kept as it is, so its own (localized) message is shown
+            await DialogService.ShowErrorMessage(ex);
         }
         catch (Exception ex)
         {

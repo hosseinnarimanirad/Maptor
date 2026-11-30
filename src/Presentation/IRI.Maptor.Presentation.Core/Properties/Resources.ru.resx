@@ -4984,4 +4984,7 @@
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>Не удалось сохранить изменения:</value>
   </data>
+  <data name="message_error_noSaveAddress" xml:space="preserve">
+    <value>Изменения не сохранены: у этого слоя нет адреса для сохранения. Попросите администратора задать адрес сохранения (синхронизации) слоя.</value>
+  </data>
 </root>

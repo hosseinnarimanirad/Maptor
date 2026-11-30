@@ -412,7 +412,14 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            ErrorMessage = $"{L("layerSettings_trackChanges_failed")} {ex.Message}";
+            // a known failure (no save address, a versioning rule) has a message in the user's language
+            // (a plain DomainException or an unknown error has a general text only: its own message says more)
+            var reason = ex is IRI.Maptor.Core.Common.Exceptions.DomainException { MessageResourceKey: var key } &&
+                         key is not ("message_error_domainException" or "message_error_unknown")
+                ? L(key)
+                : ex.Message;
+
+            ErrorMessage = $"{L("layerSettings_trackChanges_failed")} {reason}";
         }
         finally
         {

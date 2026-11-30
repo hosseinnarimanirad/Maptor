@@ -4984,4 +4984,7 @@
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>无法保存更改：</value>
   </data>
+  <data name="message_error_noSaveAddress" xml:space="preserve">
+    <value>更改未保存：此图层没有保存地址。请让管理员设置图层的保存（同步）地址。</value>
+  </data>
 </root>

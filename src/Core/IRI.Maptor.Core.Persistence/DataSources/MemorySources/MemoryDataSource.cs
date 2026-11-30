@@ -93,7 +93,11 @@ public class MemoryDataSource : VectorDataSource, IEditableVectorDataSource
 
     public override string ToString() => $"{nameof(MemoryDataSource)}";
 
-    public int GetNewId() => _uniqueId++;
+    /// <summary>
+    /// The id of a feature: of each loaded feature when the source numbers them (resetIds), and of a feature added
+    /// by the user. A source that saves to a server gives added features temporary ids instead.
+    /// </summary>
+    public virtual int GetNewId() => _uniqueId++;
 
     protected void UpdateExtent() => WebMercatorExtent = _webMercatorFeatureSet.Extent;
 

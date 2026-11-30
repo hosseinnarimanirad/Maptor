@@ -234,12 +234,23 @@ public partial class WebApiDataSource : MemoryDataSource
     }
 
 
+    private int _lastTemporaryId;
+
+    /// <summary>
+    /// A temporary id for a feature added by the user: -1, -2, ... The server gives it its real id when it is saved
+    /// (an id of 0 or less means "new" there). Counting up from 0 handed out ids of features the server already has,
+    /// and the server stored a new feature under the id it was sent.
+    /// </summary>
+    public override int GetNewId() => --_lastTemporaryId;
+
     public override async Task SaveChangesAsync()
     {
+        // nothing can be sent: say so, or the caller reports a save that did not happen (the changes stay pending)
         if (string.IsNullOrWhiteSpace(_parameters.SyncUrl))
         {
             HasError = true;
-            return;
+
+            throw new MaptorNoSaveAddressException("The layer has no sync address; its changes were not saved.");
         }
 
         IsProcessing = true;

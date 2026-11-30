@@ -302,7 +302,14 @@ public class FeatureSet<T> where T : IPoint, new()
         }
         else if (feature.Status == FeatureStatus.Removed)
         {
-            // Restore: MarkAsSaved reverts Status to Unchanged so feature reappears in Features.
+            // Restore: MarkAsSaved reverts Status to Unchanged so feature reappears in Features. A feature edited
+            // before it was deleted gets its saved state back: the edits are undone with the delete.
+            if (feature.OldVersion is { } saved)
+            {
+                feature.TheGeometry = saved.TheGeometry;
+
+                feature.Attributes = saved.Attributes;
+            }
         }
 
         feature.MarkAsSaved();

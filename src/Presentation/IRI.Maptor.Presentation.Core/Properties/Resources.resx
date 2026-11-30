@@ -5139,4 +5139,7 @@
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>The changes could not be saved:</value>
   </data>
+  <data name="message_error_noSaveAddress" xml:space="preserve">
+    <value>The changes were not saved: this layer has no address to save to. Ask the administrator to set the layer's save (sync) address.</value>
+  </data>
 </root>
