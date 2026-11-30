@@ -221,7 +221,7 @@ string dxfContent = geometry.AsDxf(visualParams);
 |---|---|---|---|---|
 | Point | POINT | Yes | – | Uses stroke color |
 | LineString | LWPOLYLINE | Yes | – | Open polyline |
-| Polygon | LWPOLYLINE + HATCH | Yes | Yes | Outline + solid fill |
+| Polygon | LWPOLYLINE (one closed polyline per ring) + HATCH | Yes | Yes | Outline of the outer ring and of every hole + solid fill; the reader puts the holes back |
 | MultiPoint | Multiple POINTs | Yes | – | Each point separately |
 | MultiLineString | Multiple LWPOLYLINEs | Yes | – | Each line separately |
 | MultiPolygon | Multiple entities | Yes | Yes | Each polygon with outline/fill |

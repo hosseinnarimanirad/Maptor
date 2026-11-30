@@ -1433,10 +1433,55 @@ public class DxfWriter
             return;
         }
 
+        if (geometry.Type == GeometryType.Polygon)
+        {
+            WritePolygon(sb, geometry, colorInfo);
+            return;
+        }
+
+        WriteEntityStart(sb, GetEntityTypeName(geometry), colorInfo);
+
+        if (geometry.Type == GeometryType.Point)
+            WritePointBody(sb, geometry, colorInfo);
+        else
+            WriteLineStringBody(sb, geometry, colorInfo);
+    }
+
+    /// <summary>
+    /// Writes a polygon as one closed LWPOLYLINE per ring (a DXF polyline has no holes; the reader puts
+    /// rings that lie inside another ring back as its holes), followed by one HATCH when it has a fill.
+    /// </summary>
+    private static void WritePolygon(StringBuilder sb, Geometry<Point> geometry, DxfColorInfo? colorInfo)
+    {
+        if (geometry.Geometries == null || geometry.Geometries.Count == 0)
+            return;
+
+        var exterior = geometry.Geometries[0];
+
+        if (exterior.Points == null || exterior.Points.Count < 3)
+            return;
+
+        foreach (var ring in geometry.Geometries)
+        {
+            if (ring.Points == null || ring.Points.Count < 3)
+                continue;
+
+            WriteEntityStart(sb, "LWPOLYLINE", colorInfo);
+
+            WriteRingBody(sb, ring, colorInfo);
+        }
+
+        if (colorInfo?.FillColor != null)
+            WriteHatchEntity(sb, geometry, colorInfo.FillColor.Value, colorInfo.Opacity);
+    }
+
+    /// <summary>The codes every entity starts with: type, handle, owner, layer and stroke colour.</summary>
+    private static void WriteEntityStart(StringBuilder sb, string entityTypeName, DxfColorInfo? colorInfo)
+    {
         string handle = GetNextHandle();
 
         sb.AppendLine("0");
-        sb.AppendLine(GetEntityTypeName(geometry));
+        sb.AppendLine(entityTypeName);
         sb.AppendLine("5");
         sb.AppendLine(handle);
         sb.AppendLine("330");
@@ -1448,22 +1493,6 @@ public class DxfWriter
 
         if (colorInfo?.StrokeColor != null)
             WriteColorCodes(sb, colorInfo.StrokeColor.Value, colorInfo.Opacity);
-
-        switch (geometry.Type)
-        {
-            case GeometryType.Point:
-                WritePointBody(sb, geometry, colorInfo);
-                break;
-            case GeometryType.LineString:
-                WriteLineStringBody(sb, geometry, colorInfo);
-                break;
-            case GeometryType.Polygon:
-                WritePolygonBody(sb, geometry, colorInfo);
-                break;
-            default:
-                WriteLineStringBody(sb, geometry, colorInfo);
-                break;
-        }
     }
 
     private static string GetEntityTypeName(Geometry<Point> geom)
@@ -1516,16 +1545,13 @@ public class DxfWriter
         }
     }
 
-    private static void WritePolygonBody(StringBuilder sb, Geometry<Point> geometry, DxfColorInfo? colorInfo)
+    private static void WriteRingBody(StringBuilder sb, Geometry<Point> ring, DxfColorInfo? colorInfo)
     {
-        if (geometry.Geometries == null || geometry.Geometries.Count == 0) return;
-        var exterior = geometry.Geometries[0];
-        if (exterior.Points == null || exterior.Points.Count < 3) return;
         var inv = CultureInfo.InvariantCulture;
         sb.AppendLine("100");
         sb.AppendLine("AcDbPolyline");
         sb.AppendLine("90");
-        sb.AppendLine(exterior.Points.Count.ToString());
+        sb.AppendLine(ring.Points.Count.ToString());
         sb.AppendLine("70");
         sb.AppendLine("1"); // closed
         if (colorInfo?.StrokeThickness > 0)
@@ -1533,15 +1559,13 @@ public class DxfWriter
             sb.AppendLine("43");
             sb.AppendLine(colorInfo.StrokeThickness.ToString("F14", inv));
         }
-        foreach (var point in exterior.Points)
+        foreach (var point in ring.Points)
         {
             sb.AppendLine("10");
             sb.AppendLine(point.X.ToString("F14", inv));
             sb.AppendLine("20");
             sb.AppendLine(point.Y.ToString("F14", inv));
         }
-        if (colorInfo?.FillColor != null)
-            WriteHatchEntity(sb, geometry, colorInfo.FillColor.Value, colorInfo.Opacity);
     }
 
     // ----------------------------------------------------------------------

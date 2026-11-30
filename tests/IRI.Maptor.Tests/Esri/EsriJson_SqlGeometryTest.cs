@@ -49,7 +49,7 @@ public class EsriJson_SqlGeometryTest
         }
         catch (Exception ex)
         {
-            throw new NotImplementedException();
+            throw;
             
         }
     }

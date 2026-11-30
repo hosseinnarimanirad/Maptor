@@ -56,7 +56,7 @@ public class EsriJson_AsWktTest
         }
         catch (Exception ex)
         {
-            throw new NotImplementedException();
+            throw;
         }
     }
 

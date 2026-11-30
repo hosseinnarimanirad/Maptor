@@ -38,6 +38,10 @@ public static class EsriJsonHelper
                 .Select(i => new IRI.Maptor.Core.Common.Primitives.Point(pointArray[i][0]!.Value, pointArray[i][1]!.Value))
                 .ToList();
 
+            // Esri JSON repeats the first point at the end of a ring; the area helpers expect it only once
+            if (pointsForOrientation.Count > 3 && pointsForOrientation[0].Equals(pointsForOrientation[^1]))
+                pointsForOrientation.RemoveAt(pointsForOrientation.Count - 1);
+
             bool isClockwise = SpatialUtility.IsClockwise(pointsForOrientation);
 
             if ((shouldBeClockwiseRing && !isClockwise) ||

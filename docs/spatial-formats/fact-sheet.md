@@ -2,7 +2,9 @@
 
 Working source for the format-comparison images: one table per group, plus a summary that compares
 the groups. Each table has two parts: **what the format allows** (the specification) and **what
-Maptor does with it** (checked against the code on 2026-11-29). Images:
+Maptor does with it** (checked against the code on 2026-11-29, and against sample files
+from other software on 2026-11-30: see the [I/O check](io-check-2026-11-30.md), whose problem numbers
+A1–A14 and B1–B11 are used below). Images:
 [`images/formats-summary.png`](images/formats-summary.png),
 [`images/formats-vector.png`](images/formats-vector.png).
 
@@ -47,18 +49,18 @@ MVT (tiles section): outer rings are clockwise with the y axis pointing down (sp
 
 | | Read | Write | Notes and gaps |
 |---|---|---|---|
-| Shapefile | ✓ | ✓ | Reads 2D/Z/M/ZM into the Esri shape classes; converting to Maptor geometry drops Z/M; writes 2D only, one type per file; MultiPatch not supported; `.cpg` read, feature writers use code page 1256 |
-| GeoJSON | ✓ | ✓ | Z read; `crs` member ignored (SRID given by caller); no GeometryCollection |
-| TopoJSON | ✓ | ✓ | 2D; quantization; writer shares only identical whole arcs (no split at junctions) |
-| KML / KMZ | ✓ | ✓ | Styles read and written; feature read drops Z and flattens folders; only `SimpleData` attributes |
+| Shapefile | ✓ | ✓ | PointZ records without M are not read (A6); exported UTF-8 text is cut (B2). Reads 2D/Z/M/ZM into the Esri shape classes; converting to Maptor geometry drops Z/M; writes 2D only, one type per file; MultiPatch not supported; `.cpg` read, feature writers use code page 1256 |
+| GeoJSON | ✓ | ✓ | Layer export removes the spaces inside text values (B1); a polygon with Z throws; `crs` member ignored (SRID given by caller); no GeometryCollection |
+| TopoJSON | ◐ | ✓ | Only quantized topologies are read (A7); 2D; writer shares only identical whole arcs (no split at junctions) |
+| KML / KMZ | ✓ | ✓ | Written attributes have no `Schema`, so other tools do not see them (B4); a KMZ with linked files is not read (A9). Styles read and written; feature read drops Z and flattens folders; only `SimpleData` attributes |
 | GPX | ✓ | ✓ | Model keeps `ele` and time; the map import keeps only waypoint elevation; writer: points and lines, no elevation or time |
-| GML 2 / 3 | ✓ | ✓ | Single geometries only (no features, no attributes); GML 3 without curves or surfaces |
-| DXF | ✓ | ✓ | Layer and colour per feature; curves densified; reader 2D; writer Z = 0, one layer "0", no attributes |
-| Esri JSON | ✓ | ✓ | Z/M read into geometry, dropped when converted to features; no curves |
+| GML 2 / 3 | ✗ | ◐ | The readers throw for every geometry (A1); the writers give invalid polygons and multi-geometries (B7). Single geometries only (no features, no attributes) |
+| DXF | ✓ | ✓ | Layer and colour per feature; curves densified; reader 2D; release 12 `POLYLINE` files give nothing (A8); writer: one closed polyline per ring, Z = 0, one layer "0", no attributes, `OBJECTS` before `ENTITIES` so GDAL refuses the file (B5) |
+| Esri JSON | ◐ | ◐ | A feature set with Z or M throws (A10); export removes spaces in text (B1) and writes open, counter-clockwise rings (B3); no curves |
 | SVG | ✓ | ✓ | All path commands; Béziers and arcs flattened into segments; no SRS |
-| EPS | ✓ | ✓ | One geometry per file; Béziers become 10 segments |
-| GeoParquet | ✓ | ✓ | Z/M dropped; one row group, all in memory; CRS other than WGS 84 written as `"EPSG:n"`; not wired to the map |
-| CSV / TSV | ✓ | ✓ | Points from x/y columns, with a source SRID |
+| EPS | ✓ | ✓ | One geometry per file; Béziers become 10 segments; coordinates written as they are, so a layer in degrees is a tiny drawing (B10, SVG too) |
+| GeoParquet | ◐ | ✓ | Files from current pyarrow are not read: the Parquet.Net package is too old (A2). Z/M dropped; one row group, all in memory; CRS other than WGS 84 written as `"EPSG:n"`; not wired to the map |
+| CSV / TSV | ✓ | ✓ | Points from x/y columns, with a source SRID; quoted fields are not unquoted (A11); layer export not implemented (drawing items only) |
 
 ## 2. Containers
 
@@ -110,7 +112,7 @@ MVT (tiles section): outer rings are clockwise with the y axis pointing down (sp
 | MBTiles | ✓ raster + vector | ✗ | TMS rows converted to z/x/y |
 | PMTiles | ✓ | ◐ | Reader and writer handle leaf directories (root stays within 16 KB). Writer keeps everything in memory and does not de-duplicate, so it suits tile sets that fit in RAM. **No map layer uses PMTiles yet.** |
 | Mapbox Vector Tiles | ✓ | ✗ | Several layers per tile, typed values |
-| Cesium terrain | ✓ | ✗ | Quantized-mesh with extensions, heightmap |
+| Cesium terrain | ✗ | ✗ | Neither reader follows the published format: no real tile is read (A3, A4) |
 
 ## 4. Raster / grid
 
@@ -129,10 +131,10 @@ MVT (tiles section): outer rings are clockwise with the y axis pointing down (sp
 
 | | Read | Write | Notes and gaps |
 |---|---|---|---|
-| GeoTIFF | ◐ | ✓ | Reads only 32-bit float, uncompressed, one band (elevation); writes uncompressed with GeoKeys |
-| GRD | ✓ | ✓ | No SRS |
-| World file | ✓ | ✓ | |
-| PRJ | ✓ | ✓ | Common projections (LCC, TM, Mercator, Web Mercator, …) |
+| GeoTIFF | ◐ | ✗ | Reads only 32-bit float, uncompressed, one band, and only when the file names its datum `GCS_WGS_1984` (Esri style): no GDAL file is read (A5). GDAL cannot open the files it writes (B6) |
+| GRD | ◐ | ✓ | Esri ASCII grid only, and the header must have a `NODATA_value` line (A12); no SRS |
+| World file | ✓ | ✗ | No writer; `.wld` is not found by the map (A13) |
+| PRJ | ◐ | ◐ | Geographic, UTM, Web Mercator, Mercator and Lambert conformal conic (2SP) agree with PROJ; others throw or are wrong (A14); a southern UTM zone is written as the northern one (B8) |
 
 ## 5. Encodings
 
@@ -152,9 +154,9 @@ MVT (tiles section): outer rings are clockwise with the y axis pointing down (sp
 
 | | Read | Write | Notes and gaps |
 |---|---|---|---|
-| WKT | ✓ | ✓ | Six simple types with Z/M/ZM; no collection, no curves |
+| WKT | ✓ | ✓ | Six simple types with Z/M/ZM; no collection, no curves, no `EMPTY`, no `SRID=` prefix |
 | WKB / EWKB | ✓ | ✓ | ISO and EWKB flags; no collection, no curves |
-| SQL Server binary | ✓ | ✓ | Version 1 only (no curves); geometry and geography |
+| SQL Server binary | ✓ | ✓ | Version 1 only (no curves); geometry and geography; geometry collections are read; agrees with `SqlGeometry` both ways |
 
 ## Not in the images
 

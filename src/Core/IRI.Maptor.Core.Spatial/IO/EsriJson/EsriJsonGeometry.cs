@@ -67,7 +67,8 @@ public class EsriJsonGeometry
         }
         else
         {
-            throw new NotImplementedException("EsriJsonGeometry > GetGeometryType");
+            // no points, rings or paths: an empty point, which Esri JSON writes as {"x" : null} or {"x" : "NaN"}
+            return EsriJsonGeometryType.esriGeometryPoint;
         }
 
     }
