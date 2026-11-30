@@ -654,6 +654,78 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         }
     }
 
+    /// <summary>Before a save is applied: the features it deleted leave the id index (they leave the set with the save).</summary>
+    protected void ForgetRemovedLiveFeatures()
+    {
+        if (!IsLive)
+            return;
+
+        lock (_liveSync)
+        {
+            foreach (var feature in _webMercatorFeatureSet.GetAllFeatures())
+            {
+                if (feature.Status == FeatureStatus.Removed && _liveById.TryGetValue(feature.Id, out var known) && ReferenceEquals(known, feature))
+                    _liveById.Remove(feature.Id);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Live mode holds only what was fetched so far, so a feature from elsewhere (a search hit in an area the
+    /// map has not shown) may be unknown: those are asked from the server by id and join the set exactly as
+    /// tile and table-page features do, which makes them the source's own. One the server does not answer
+    /// with (or a failed request) is returned as it came.
+    /// </summary>
+    public override async Task<IReadOnlyList<Feature<Point>>> GetOwnFeaturesAsync(IReadOnlyList<Feature<Point>> features)
+    {
+        if (!IsLive)
+            return await base.GetOwnFeaturesAsync(features);
+
+        List<Feature<Point>> own;
+        List<int> missingIds;
+
+        lock (_liveSync)
+        {
+            own = _webMercatorFeatureSet.GetOwnFeatures(features);
+
+            missingIds = own.Where(f => !_webMercatorFeatureSet.Contains(f)).Select(f => f.Id).Distinct().ToList();
+        }
+
+        if (missingIds.Count == 0)
+            return own;
+
+        var keyField = Fields?.FirstOrDefault(f => string.Equals(f.Name, "Id", StringComparison.OrdinalIgnoreCase))?.Name ?? "Id";
+
+        var fetched = new Dictionary<int, Feature<Point>>();
+
+        try
+        {
+            const int chunkSize = 200;
+
+            for (int i = 0; i < missingIds.Count; i += chunkSize)
+            {
+                var ids = missingIds.Skip(i).Take(chunkSize).ToList();
+
+                var page = await QueryPageAsync(new FeatureQueryDto
+                {
+                    Filters = new List<FeatureFilterDto> { new() { Field = keyField, Operator = FeatureFilterOperator.In, Values = ids.Cast<object?>().ToList() } },
+                    PageIndex = 0,
+                    PageSize = ids.Count,
+                });
+
+                foreach (var feature in page.Features)
+                    fetched[feature.Id] = feature;
+            }
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceWarning($"Features by id of '{_parameters.QueryUrl}' failed: {ex.Message}");
+        }
+
+        lock (_liveSync)
+            return own.Select(f => !_webMercatorFeatureSet.Contains(f) && fetched.TryGetValue(f.Id, out var known) ? known : f).ToList();
+    }
+
     private Task RunOnOwnerContextAsync(Action action)
     {
         if (_ownerContext is null || SynchronizationContext.Current == _ownerContext)

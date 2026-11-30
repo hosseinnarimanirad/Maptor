@@ -119,12 +119,14 @@ public partial class FeatureTable : UserControl
                 if (DictionaryHelper.AreAttributesEqual(_pendingAttributes, item.Attributes))
                     return;
 
-                Presenter?.UpdateAttributes(item, _pendingAttributes);
+                if (Presenter?.UpdateAttributes(item, _pendingAttributes) == true)
+                    return;
             }
-            else
+
             {
-                // the column bindings use UpdateSourceTrigger=PropertyChanged, so the
-                // dictionary already holds the typed value; put the old values back
+                // Cancelled, or the edit could not be tracked (it would never be saved). The column bindings
+                // use UpdateSourceTrigger=PropertyChanged, so the dictionary already holds the typed value;
+                // put the old values back
                 foreach (var kvp in _pendingAttributes)
                     item.Attributes[kvp.Key] = kvp.Value;
 

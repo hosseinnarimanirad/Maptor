@@ -127,6 +127,22 @@ public class MemoryDataSource : VectorDataSource, IEditableVectorDataSource
     {
         HasPendingChanges = _webMercatorFeatureSet?.HasPendingChanges() ?? false;
         //RaiseHasPendingChangesChanged();
+
+        // every tracked change ends here (add, remove, update, undo, save, load)
+        ChangesChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    public event EventHandler? ChangesChanged;
+
+    public bool Holds(Feature<Point> feature) => _webMercatorFeatureSet?.Contains(feature) ?? false;
+
+    public virtual Task<IReadOnlyList<Feature<Point>>> GetOwnFeaturesAsync(IReadOnlyList<Feature<Point>> features)
+    {
+        IReadOnlyList<Feature<Point>> own = _webMercatorFeatureSet is null
+            ? features?.ToList() ?? new List<Feature<Point>>()
+            : _webMercatorFeatureSet.GetOwnFeatures(features);
+
+        return Task.FromResult(own);
     }
 
     public virtual void Add(Feature<Point> feature)
@@ -160,7 +176,9 @@ public class MemoryDataSource : VectorDataSource, IEditableVectorDataSource
 
     public virtual bool UpdateAttributes(Feature<Point> feature, Dictionary<string, object> oldAttributes)
     {
-        _webMercatorFeatureSet.UpdateOldAttributes(feature, oldAttributes);
+        // false for a feature this source does not hold: nothing was tracked, so nothing would be saved
+        if (!_webMercatorFeatureSet.UpdateOldAttributes(feature, oldAttributes))
+            return false;
 
         UpdateHasPendingChanges();
         return true;

@@ -300,6 +300,10 @@ public partial class WebApiDataSource : MemoryDataSource
                 //_addedFeatures.Clear();
                 //_updatedFeatures.Clear();
                 //_deletedIds.Clear();
+
+                // Live mode: a deleted feature is no longer known, or its removed object would be handed out again
+                ForgetRemovedLiveFeatures();
+
                 _webMercatorFeatureSet.ApplyChanges();
                 UpdateHasPendingChanges();
 

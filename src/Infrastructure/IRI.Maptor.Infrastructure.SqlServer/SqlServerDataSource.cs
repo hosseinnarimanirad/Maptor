@@ -548,6 +548,13 @@ public class SqlServerDataSource : VectorDataSource, IEditableVectorDataSource
         throw new NotImplementedException();
     }
 
+    // this source tracks no changes (see the members above), so there is nothing to announce or to match
+    public event EventHandler? ChangesChanged { add { } remove { } }
+
+    public bool Holds(Feature<Point> feature) => false;
+
+    public Task<IReadOnlyList<Feature<Point>>> GetOwnFeaturesAsync(IReadOnlyList<Feature<Point>> features) => Task.FromResult(features);
+
     public List<Feature<Point>> GetCurrentChanges()
     {
         throw new NotImplementedException();

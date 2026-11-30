@@ -1841,6 +1841,19 @@ public abstract class MapViewModelBase : ViewModelBase
         if (selectedLayer is null)
             return;
 
+        // One source: the rows of a tab are the data source's own feature objects, whoever built the tab (a
+        // server search hands over new objects). Only those can be edited, deleted and saved, and only those
+        // are what the map draws. A server-paged tab gets its rows from the source already.
+        if (!selectedLayer.IsServerPaged &&
+            selectedLayer.Features is { Count: > 0 } rows &&
+            selectedLayer.AssociatedLayer?.DataSource is IEditableVectorDataSource rowSource)
+        {
+            var own = await rowSource.GetOwnFeaturesAsync(rows);
+
+            if (!own.SequenceEqual(rows))
+                selectedLayer.Features = new ObservableCollection<Feature<Point>>(own);
+        }
+
         selectedLayer.AssociatedLayer.NumberOfSelectedFeatures = selectedLayer.CountOfSelectedFeatures;
 
         var existingLayer = SelectedLayers?.SingleOrDefault(l => l.Id == selectedLayer?.Id);

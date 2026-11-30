@@ -105,4 +105,63 @@ public class SelectedLayerStateTest
 
         Assert.Equal(1, commits);
     }
+
+    [Fact]
+    public async Task OwnFeatures_AreMatchedById_AndUnknownOnesComeBackAsGiven()
+    {
+        var first = CreateFeature(10);
+        var second = CreateFeature(11);
+
+        var source = new IRI.Maptor.Core.Persistence.DataSources.MemoryDataSource(new[] { first, second }, resetIds: false);
+
+        // what a server search hands over: new objects with the same ids, and one the source has never seen
+        var copyOfSecond = CreateFeature(11);
+        var unknown = CreateFeature(99);
+
+        var own = await source.GetOwnFeaturesAsync([first, copyOfSecond, unknown]);
+
+        Assert.Same(first, own[0]);
+        Assert.Same(second, own[1]);
+        Assert.Same(unknown, own[2]);
+
+        Assert.True(source.Holds(second));
+        Assert.False(source.Holds(copyOfSecond));
+    }
+
+    [Fact]
+    public async Task OwnFeatures_NeverMatchAnUnsavedNewFeature_ByItsTemporaryId()
+    {
+        var existing = CreateFeature(10);
+
+        var source = new IRI.Maptor.Core.Persistence.DataSources.MemoryDataSource(new[] { existing }, resetIds: false);
+
+        var added = CreateFeature(7);
+
+        source.Add(added);
+
+        var fromServer = CreateFeature(7);
+
+        var own = await source.GetOwnFeaturesAsync([fromServer]);
+
+        Assert.Same(fromServer, Assert.Single(own));
+    }
+
+    [Fact]
+    public void EveryTrackedChange_IsAnnounced()
+    {
+        var first = CreateFeature(10);
+        var second = CreateFeature(11);
+
+        var source = new IRI.Maptor.Core.Persistence.DataSources.MemoryDataSource(new[] { first, second }, resetIds: false);
+
+        var announced = 0;
+
+        source.ChangesChanged += (_, _) => announced++;
+
+        source.Remove(first);
+        source.Remove(second);
+        source.UndoChanges(first);
+
+        Assert.Equal(3, announced);
+    }
 }

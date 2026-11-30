@@ -1,5 +1,6 @@
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Primitives;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Xml;
@@ -43,4 +44,23 @@ public interface IEditableVectorDataSource : IDataSource
     Task SaveChangesAsync();
 
     int GetNewId();
+
+    /// <summary>
+    /// Raised after every tracked change of the source: a feature added, removed, updated or undone, and
+    /// the changes saved or dropped. The source is the one place that holds the features and their state;
+    /// whatever shows them (the map, an attribute table, the legend's counts) follows this event instead of
+    /// being told by whoever made the change. It can be raised many times in a row and on any thread.
+    /// </summary>
+    event EventHandler? ChangesChanged;
+
+    /// <summary>True when <paramref name="feature"/> is one of this source's own feature objects.</summary>
+    bool Holds(Feature<Point> feature);
+
+    /// <summary>
+    /// The source's own feature objects for features that may have come from elsewhere (a server search
+    /// builds new objects), in the given order: one it holds already is returned as it is, another one is
+    /// matched by id. Only the source's own objects can be edited, removed and saved. A feature the source
+    /// cannot match is returned as it came.
+    /// </summary>
+    Task<IReadOnlyList<Feature<Point>>> GetOwnFeaturesAsync(IReadOnlyList<Feature<Point>> features);
 }

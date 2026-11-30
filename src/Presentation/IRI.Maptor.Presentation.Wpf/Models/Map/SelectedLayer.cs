@@ -171,7 +171,16 @@ public class SelectedLayer : Notifier
         if (layer is INotifyPropertyChanged notifyingLayer)
             PropertyChangedEventManager.AddHandler(notifyingLayer, OnLayerIsBusyChanged, nameof(ILayer.IsBusy));
 
-        FilterManager =new FeatureTableFilterManager(fields, () => Features ?? Enumerable.Empty<Feature<Point>>());
+        // The data source is the one holder of the features and their state; the table follows its changes
+        // whoever made them (this table, the legend, Layer Settings, a topology fix). Weak, as the source
+        // outlives the tab.
+        _dispatcher = System.Windows.Threading.Dispatcher.FromThread(System.Threading.Thread.CurrentThread)
+                      ?? System.Windows.Application.Current?.Dispatcher;
+
+        if (layer?.DataSource is IEditableVectorDataSource editable)
+            System.Windows.WeakEventManager<IEditableVectorDataSource, EventArgs>.AddHandler(editable, nameof(IEditableVectorDataSource.ChangesChanged), OnDataSourceChangesChanged);
+
+        FilterManager = new FeatureTableFilterManager(fields, () => Features ?? Enumerable.Empty<Feature<Point>>());
 
         FilterManager.FilterChanged += OnFilterOrSortChanged;
 
@@ -179,6 +188,71 @@ public class SelectedLayer : Notifier
     }
 
     public FeatureTableFilterManager FilterManager { get; }
+
+    private readonly System.Windows.Threading.Dispatcher? _dispatcher;
+
+    private bool _changesRefreshPending;
+
+    // Changes come in bursts (delete many, fix all) and possibly from another thread: one refresh per burst,
+    // on the UI thread, after any DataGrid edit transaction in progress.
+    private void OnDataSourceChangesChanged(object? sender, EventArgs e)
+    {
+        if (_dispatcher is null || _dispatcher.HasShutdownStarted || _dispatcher.HasShutdownFinished)
+        {
+            ApplyDataSourceChanges();
+            return;
+        }
+
+        if (_changesRefreshPending)
+            return;
+
+        _changesRefreshPending = true;
+
+        _dispatcher.BeginInvoke(new Action(() =>
+        {
+            _changesRefreshPending = false;
+            ApplyDataSourceChanges();
+        }), System.Windows.Threading.DispatcherPriority.Background);
+    }
+
+    private void ApplyDataSourceChanges()
+    {
+        DropRowsTheSourceNoLongerHolds();
+
+        // a page refresh already asked for (RefreshPageDeferred) runs right after this: no need for two
+        if (!_pageRefreshPending)
+            RefreshPagingView();
+
+        NotifyAll();
+    }
+
+    /// <summary>
+    /// A removed row the source no longer holds was deleted for good (its removal was saved, or a new feature
+    /// was cancelled): it leaves the table. A removed row the source still holds is a pending deletion and stays.
+    /// </summary>
+    private void DropRowsTheSourceNoLongerHolds()
+    {
+        if (Features is null || AssociatedLayer?.DataSource is not IEditableVectorDataSource source)
+            return;
+
+        var gone = Features.Where(f => f.Status is FeatureStatus.Removed or FeatureStatus.CanceledNew && !source.Holds(f)).ToList();
+
+        if (gone.Count == 0)
+            return;
+
+        foreach (var feature in gone)
+        {
+            Features.Remove(feature);
+
+            _serverPage.Remove(feature);
+
+            if (HighlightedFeatures?.Contains(feature) == true)
+                HighlightedFeatures.Remove(feature);
+        }
+
+        if (AssociatedLayer is not null)
+            AssociatedLayer.NumberOfSelectedFeatures = GetSelectedFeatures().Count();
+    }
 
     private void OnLayerIsBusyChanged(object? sender, PropertyChangedEventArgs e) => CommandManager.InvalidateRequerySuggested();
 
@@ -696,23 +770,30 @@ public class SelectedLayer : Notifier
         return true;
     }
 
-    public void UpdateAttributes(Feature<Point> feature, Dictionary<string, object> oldAttributes)
+    /// <summary>
+    /// Tracks an attribute edit the grid already wrote into <paramref name="feature"/>. False when it was not
+    /// tracked (the layer cannot be edited, or the row is not one of the layer's own features): the caller
+    /// then puts the old values back, as nothing would be saved.
+    /// </summary>
+    public bool UpdateAttributes(Feature<Point> feature, Dictionary<string, object> oldAttributes)
     {
         var dataSource = AssociatedLayer?.DataSource as IEditableVectorDataSource;
 
         if (dataSource is null)
-            return;
+            return false;
 
         if (Features is null)
-            return;
+            return false;
 
         if (!dataSource.UpdateAttributes(feature, oldAttributes))
-            return;
+            return false;
 
         // in order to update the RowHeader icon
         RefreshFeatureInView(feature);
 
         NotifyAll();
+
+        return true;
     }
 
 
@@ -1060,13 +1141,8 @@ public class SelectedLayer : Notifier
             // Marshal grid refresh to UI thread; HTTP completion may have resumed on a background thread
             await DispatcherInvokeAsync(() =>
             {
-                if (Features != null)
-                {
-                    var toBeRemoved = Features.Where(f => f.Status == FeatureStatus.Removed || f.Status == FeatureStatus.CanceledNew).ToList();
-
-                    foreach (var item in toBeRemoved)
-                        Features.Remove(item);
-                }
+                // only what was really saved: a removed row the source still holds stays (and stays red)
+                DropRowsTheSourceNoLongerHolds();
 
                 // rebind the visible page; features now have Status=Unchanged
                 RefreshPagingView();

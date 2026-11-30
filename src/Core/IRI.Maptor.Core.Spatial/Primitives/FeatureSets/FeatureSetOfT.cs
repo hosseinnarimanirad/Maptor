@@ -186,8 +186,15 @@ public class FeatureSet<T> where T : IPoint, new()
         GeometryType = geometryType,
     };
 
-    public void Remove(Feature<T> feature)
+    /// <summary>
+    /// Marks a feature of this set as removed (a new, unsaved one is dropped). A feature the set does not
+    /// hold is left as it is and false is returned: marking it would show a removed feature that no save sends.
+    /// </summary>
+    public bool Remove(Feature<T> feature)
     {
+        if (feature is null || !_allFeatures.Contains(feature))
+            return false;
+
         feature.MarkAsRemoved();
 
         if (feature.Status == Common.Enums.FeatureStatus.CanceledNew)
@@ -195,6 +202,39 @@ public class FeatureSet<T> where T : IPoint, new()
             this._allFeatures.Remove(feature);
         }
 
+        return true;
+    }
+
+    /// <summary>True when <paramref name="feature"/> is one of this set's own feature objects.</summary>
+    public bool Contains(Feature<T> feature) => feature is not null && _allFeatures.Contains(feature);
+
+    /// <summary>
+    /// This set's own feature objects for the given ones, in the given order: a feature of the set is
+    /// returned as it is, another one is matched by id (unsaved new features are left out of the match:
+    /// their ids are temporary). A feature with no match is returned as it came.
+    /// </summary>
+    public List<Feature<T>> GetOwnFeatures(IEnumerable<Feature<T>> features)
+    {
+        var given = features?.Where(f => f is not null).ToList() ?? new List<Feature<T>>();
+
+        if (given.Count == 0 || _allFeatures.Count == 0)
+            return given;
+
+        // Feature has no Equals of its own, so this is a set of object references
+        var held = new HashSet<Feature<T>>(_allFeatures);
+
+        if (given.All(held.Contains))
+            return given;
+
+        var byId = new Dictionary<int, Feature<T>>();
+
+        foreach (var feature in _allFeatures)
+        {
+            if (feature.Status != FeatureStatus.New && feature.Status != FeatureStatus.CanceledNew && !byId.ContainsKey(feature.Id))
+                byId.Add(feature.Id, feature);
+        }
+
+        return given.Select(f => held.Contains(f) ? f : byId.TryGetValue(f.Id, out var own) ? own : f).ToList();
     }
 
     public bool UpdateOldAttributes(Feature<T> feature, Dictionary<string, object> oldAttributes)

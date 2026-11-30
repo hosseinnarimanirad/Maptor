@@ -174,6 +174,9 @@ public abstract class BaseLayer : Notifier, ILayer
         dataSource.IsClientFilteredChanged -= DataSource_IsClientFilteredChanged;
         dataSource.HasErrorChanged -= DataSource_HasErrorChanged;
         dataSource.OnExtentChanged -= DataSource_ExtentChanged;
+
+        if (dataSource is IEditableVectorDataSource editable)
+            editable.ChangesChanged -= DataSource_ChangesChanged;
     }
 
     protected void SubscribeToDataSourceStatusEvents(IDataSource? dataSource)
@@ -188,6 +191,9 @@ public abstract class BaseLayer : Notifier, ILayer
         dataSource.IsClientFilteredChanged += DataSource_IsClientFilteredChanged;
         dataSource.HasErrorChanged += DataSource_HasErrorChanged;
         dataSource.OnExtentChanged += DataSource_ExtentChanged;
+
+        if (dataSource is IEditableVectorDataSource editable)
+            editable.ChangesChanged += DataSource_ChangesChanged;
     }
 
     private void DataSource_ExtentChanged(object? sender, BoundingBox e)
@@ -248,6 +254,36 @@ public abstract class BaseLayer : Notifier, ILayer
         RaisePropertyChanged(nameof(NumberOfDeletedFeatures));
         RaisePropertyChanged(nameof(NumberOfUpdatedFeatures));
     });
+
+    private int _changesNotificationPending;
+
+    // The counts of added, deleted and updated features change with every tracked change, not only when
+    // "has changes" flips. Changes can come in bursts (fix all, delete many), so they are told once per burst.
+    private void DataSource_ChangesChanged(object? sender, EventArgs e)
+    {
+        if (_uiSyncContext is null)
+        {
+            RaisePendingChangeCounts();
+            return;
+        }
+
+        if (Interlocked.Exchange(ref _changesNotificationPending, 1) == 1)
+            return;
+
+        _uiSyncContext.Post(_ =>
+        {
+            Interlocked.Exchange(ref _changesNotificationPending, 0);
+            RaisePendingChangeCounts();
+        }, null);
+    }
+
+    private void RaisePendingChangeCounts()
+    {
+        RaisePropertyChanged(nameof(HasPendingChanges));
+        RaisePropertyChanged(nameof(NumberOfAddedFeatures));
+        RaisePropertyChanged(nameof(NumberOfDeletedFeatures));
+        RaisePropertyChanged(nameof(NumberOfUpdatedFeatures));
+    }
 
     protected void DataSource_IsClientFilteredChanged(object? sender, bool e) => InvokeOnUiThread(() => RaisePropertyChanged(nameof(IsClientFiltered)));
 
