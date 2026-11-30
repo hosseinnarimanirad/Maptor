@@ -16,6 +16,7 @@ using IRI.Maptor.Samples.Wpf.Gallery.Samples.MapLegend;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.MapMarkers;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.Measurement;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.SatellitePosition;
+using IRI.Maptor.Samples.Wpf.Gallery.Samples.Snapping;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.ThemeAndControls;
 
 namespace IRI.Maptor.Samples.Wpf.Gallery.Shell;
@@ -67,6 +68,10 @@ public static class SampleCatalog
         new("Tools", "Edit geometry",
             "Draw and edit with snapping, guide lines, typed lengths and angles, and length labels you can move; parcels and a road are there to snap to.",
             "EditGeometry", () => new EditGeometrySample(), PackIconMaterialKind.VectorPolylineEdit),
+
+        new("Tools", "Snapping",
+            "Points jump onto line ends, vertices, intersections, midpoints and edges while you draw, measure or edit; a marker says which. A made-up neighbourhood has a clear spot for each.",
+            "Snapping", () => new SnappingSample(), PackIconMaterialKind.Magnet),
 
         new("Tools", "Measurement",
             "Measure lengths and areas interactively; SketchBarView offers finish/undo/cancel while a sketch is in progress.",

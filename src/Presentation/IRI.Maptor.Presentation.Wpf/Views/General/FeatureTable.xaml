@@ -108,7 +108,7 @@
                         x:Name="grid" telerik:StyleManager.Theme="Office2019" SelectionMode="Extended" SelectionChanged="grid_SelectionChanged"
                         RowEditEnded="grid_RowEditEnded" MouseDoubleClick="grid_MouseDoubleClick">-->
         <DataGrid x:Name="grid"
-                    ItemsSource="{Binding CurrentPageFeatures}"
+                    ItemsSource="{Binding CurrentPageRows}"
                     IsReadOnly="{Binding ElementName=root, Path=CanUserEditAttribute, Converter={StaticResource notConverter}}"
                     CanUserAddRows="False"
                     AutoGenerateColumns="False"

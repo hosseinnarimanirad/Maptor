@@ -81,7 +81,7 @@ public partial class FeatureTable : UserControl
     private void grid_BeginningEdit(object sender, DataGridBeginningEditEventArgs e)
     {
         // a removed row is not edited: the value would change in memory without being tracked or saved
-        if (e.Row?.Item is Feature<Point> { Status: FeatureStatus.Removed or FeatureStatus.CanceledNew })
+        if (e.Row?.Item is FeatureRow { Status: FeatureStatus.Removed or FeatureStatus.CanceledNew })
         {
             e.Cancel = true;
             return;
@@ -89,7 +89,7 @@ public partial class FeatureTable : UserControl
 
         SetEditingCell(true);
 
-        if (e.Row?.Item is Feature<Point> feature)
+        if (e.Row?.Item is FeatureRow { Feature: var feature })
             _pendingAttributes = DictionaryHelper.Copy(feature.Attributes);// new Feature<Point>(feature.TheGeometry?.Clone(), attrsCopy) { Id = feature.Id };
 
         else
@@ -109,7 +109,7 @@ public partial class FeatureTable : UserControl
     {
         try
         {
-            var item = e.Row?.Item as Feature<Point>;
+            var item = (e.Row?.Item as FeatureRow)?.Feature;
 
             if (item is null || _pendingAttributes is null)
                 return;
@@ -147,7 +147,7 @@ public partial class FeatureTable : UserControl
 
         if (IsZoomToGeometryEnabled)
         {
-            var selectedItems = grid.SelectedItems.Cast<Feature<Point>>();
+            var selectedItems = SelectedFeatures();
 
             var action = new Action(() =>
             {
@@ -166,9 +166,7 @@ public partial class FeatureTable : UserControl
         if (_syncingSelection)
             return;
 
-        var selected = grid.SelectedItems?.Count > 0
-            ? grid.SelectedItems.Cast<Feature<Point>>().ToList()
-            : Enumerable.Empty<Feature<Point>>();
+        var selected = SelectedFeatures();
 
         _updatingHighlightFromGrid = true;
 
@@ -181,6 +179,12 @@ public partial class FeatureTable : UserControl
             _updatingHighlightFromGrid = false;
         }
     }
+
+    // the grid lists FeatureRow objects; the view-model, the map and the commands work with their features
+    private List<Feature<Point>> SelectedFeatures() =>
+        grid.SelectedItems?.Count > 0
+            ? grid.SelectedItems.OfType<FeatureRow>().Select(r => r.Feature).ToList()
+            : new List<Feature<Point>>();
 
     //private void grid_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e) => DataGridDictionaryBehavior.Regenerate(sender);
      
@@ -410,8 +414,8 @@ public partial class FeatureTable : UserControl
         layer.RequestScrollIntoView = feature =>
             grid.Dispatcher.BeginInvoke(new Action(() =>
             {
-                if (grid.Items.Contains(feature))
-                    grid.ScrollIntoView(feature);
+                if (layer.FindRow(feature) is { } row)
+                    grid.ScrollIntoView(row);
             }), System.Windows.Threading.DispatcherPriority.Background);
 
         // a ShowAndSelect made before this view was bound: once the grid has its rows, select and scroll
@@ -477,8 +481,8 @@ public partial class FeatureTable : UserControl
 
             foreach (var feature in _currentLayer.HighlightedFeatures)
             {
-                if (grid.Items.Contains(feature))
-                    grid.SelectedItems.Add(feature);
+                if (_currentLayer.FindRow(feature) is { } row)
+                    grid.SelectedItems.Add(row);
             }
         }
         finally
@@ -500,7 +504,8 @@ public partial class FeatureTable : UserControl
                 // Scroll after the UI has updated the items control
                 grid.Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    grid.ScrollIntoView(newFeature);
+                    if (_currentLayer?.FindRow(newFeature) is { } row)
+                        grid.ScrollIntoView(row);
                 }), System.Windows.Threading.DispatcherPriority.Background);
             }
         }

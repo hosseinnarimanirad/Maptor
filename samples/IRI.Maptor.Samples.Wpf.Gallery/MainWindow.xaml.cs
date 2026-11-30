@@ -27,12 +27,33 @@ public partial class MainWindow : Window
         _samples.Filter = item => item is SampleInfo sample && Matches(sample, searchBox.Text);
 
         samplesList.ItemsSource = _samples;
-        samplesList.SelectedIndex = 0;
+        samplesList.SelectedItem = StartSample() ?? SampleCatalog.All[0];
 
         // ThemeChanged is static: subscribe while the window lives, and show the current mode
         ThemeHelper.ThemeChanged += OnThemeChanged;
         Closed += (_, _) => ThemeHelper.ThemeChanged -= OnThemeChanged;
         SyncTheme(ThemeHelper.Current);
+    }
+
+    /// <summary>The sample named on the command line (<c>--sample Snapping</c>: its folder or its title), or null.</summary>
+    private static SampleInfo? StartSample()
+    {
+        var arguments = Environment.GetCommandLineArgs();
+
+        var index = Array.FindIndex(arguments, a => string.Equals(a, "--sample", StringComparison.OrdinalIgnoreCase));
+
+        if (index < 0 || index + 1 >= arguments.Length)
+            return null;
+
+        var name = arguments[index + 1];
+
+        foreach (var sample in SampleCatalog.All)
+        {
+            if (string.Equals(sample.Folder, name, StringComparison.OrdinalIgnoreCase) || string.Equals(sample.Title, name, StringComparison.OrdinalIgnoreCase))
+                return sample;
+        }
+
+        return null;
     }
 
     private static bool Matches(SampleInfo sample, string? text)

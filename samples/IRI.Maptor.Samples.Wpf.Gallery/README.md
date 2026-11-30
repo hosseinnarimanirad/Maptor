@@ -17,6 +17,7 @@ with a README that explains it and links to the source.
 | Map markers | [Samples/MapMarkers](Samples/MapMarkers/README.md) | `SpecialPointLayer`, `Locateable`, built-in markers, a custom command |
 | Drawing and drawing legend | [Samples/DrawingLegend](Samples/DrawingLegend/README.md) | Draw commands, `MapDrawingLegendView`, `SketchBarView` |
 | Edit geometry | [Samples/EditGeometry](Samples/EditGeometry/README.md) | Editing, snapping, guides, cursor box, `MapDrawingLegendView` |
+| Snapping | [Samples/Snapping](Samples/Snapping/README.md) | The five snap kinds and their markers, choosing the layers, a map with no base map |
 | Measurement | [Samples/Measurement](Samples/Measurement/README.md) | `MeasureLengthCommand`, `MeasureAreaCommand` |
 | Identify | [Samples/Identify](Samples/Identify/README.md) | `IdentifyModeCommand`, Identify results window |
 | Delaunay and Voronoi | [Samples/DelaunayVoronoi](Samples/DelaunayVoronoi/README.md) | `DelaunayTriangulation`, `VoronoiDiagram`, clipping unbounded cells |
@@ -66,6 +67,9 @@ read-outs, and the theme surface when they hold inputs; see the Day and night pa
 
 ```bash
 dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery
+
+# open on one page: its folder name or its title
+dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery -- --sample Snapping
 ```
 
 ## Adding a page

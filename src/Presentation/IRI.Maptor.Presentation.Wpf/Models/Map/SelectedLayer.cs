@@ -677,6 +677,89 @@ public class SelectedLayer : Notifier
         }
     }
 
+    private readonly ObservableCollection<FeatureRow> _currentPageRows = new();
+
+    /// <summary>
+    /// The rows of the grid: one per feature of the current page. The collection is the same object for the
+    /// tab's whole life and is changed as little as possible, so the grid keeps its selection and its scroll
+    /// position when a row only changes state (deleted, undone, edited, saved).
+    /// </summary>
+    public ObservableCollection<FeatureRow> CurrentPageRows => _currentPageRows;
+
+    /// <summary>The grid row of a feature of the current page; null when it is not on this page.</summary>
+    public FeatureRow? FindRow(Feature<Point>? feature)
+    {
+        if (feature is null)
+            return null;
+
+        foreach (var row in _currentPageRows)
+        {
+            if (ReferenceEquals(row.Feature, feature))
+                return row;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Makes <see cref="CurrentPageRows"/> list <paramref name="page"/>. The same features: the rows are only
+    /// refreshed. Some of them gone, or some added at the end (a saved deletion, a cancelled or an added
+    /// feature): just those rows leave or join. Anything else (another page, a filter, a sort, another
+    /// selection) is a new list.
+    /// </summary>
+    private void SyncPageRows(IList<Feature<Point>> page)
+    {
+        var rows = _currentPageRows;
+
+        var common = Math.Min(rows.Count, page.Count);
+
+        var samePrefix = true;
+
+        for (int i = 0; i < common && samePrefix; i++)
+            samePrefix = ReferenceEquals(rows[i].Feature, page[i]);
+
+        // the same features, possibly with more at the end
+        if (samePrefix && page.Count >= rows.Count)
+        {
+            foreach (var row in rows)
+                row.Refresh();
+
+            for (int i = rows.Count; i < page.Count; i++)
+                rows.Add(new FeatureRow(page[i]));
+
+            return;
+        }
+
+        // some rows gone, the others in the same order
+        if (page.Count < rows.Count)
+        {
+            var kept = new HashSet<Feature<Point>>(page);
+
+            if (rows.Where(r => kept.Contains(r.Feature)).Select(r => r.Feature).SequenceEqual(page))
+            {
+                for (int i = rows.Count - 1; i >= 0; i--)
+                {
+                    if (!kept.Contains(rows[i].Feature))
+                        rows.RemoveAt(i);
+                }
+
+                foreach (var row in rows)
+                    row.Refresh();
+
+                return;
+            }
+        }
+
+        // another list: a cell still open belongs to a row that is about to leave
+        if (IsEditingCell)
+            RequestCommitEdit?.Invoke();
+
+        rows.Clear();
+
+        foreach (var feature in page)
+            rows.Add(new FeatureRow(feature));
+    }
+
     private bool _pageRefreshPending;
 
     // Coalesces refresh requests and defers them past any in-progress DataGrid edit
@@ -688,16 +771,18 @@ public class SelectedLayer : Notifier
 
         _pageRefreshPending = true;
 
-        var app = System.Windows.Application.Current;
+        // the same dispatcher as the data source's changes use (OnDataSourceChangesChanged), so the two
+        // deferred refreshes run in the order they were asked for
+        var dispatcher = _dispatcher ?? System.Windows.Application.Current?.Dispatcher;
 
-        if (app?.Dispatcher == null || app.Dispatcher.HasShutdownStarted || app.Dispatcher.HasShutdownFinished)
+        if (dispatcher == null || dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished)
         {
             _pageRefreshPending = false;
             RefreshPagingView();
             return;
         }
 
-        app.Dispatcher.BeginInvoke(new Action(() =>
+        dispatcher.BeginInvoke(new Action(() =>
         {
             _pageRefreshPending = false;
             RefreshPagingView();
@@ -729,6 +814,10 @@ public class SelectedLayer : Notifier
         RaisePropertyChanged(nameof(UnsavedChangesNote));
 
         var page = CurrentPageFeatures;
+
+        // the grid's rows follow; when the list is another one, the grid drops its selection, which flows
+        // back into HighlightedFeatures and is restored below
+        SyncPageRows(page);
 
         var restored = snapshot?.Where(f => page.Contains(f)).ToList() ?? new List<Feature<Point>>();
 

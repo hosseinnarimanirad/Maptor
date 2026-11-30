@@ -126,7 +126,7 @@ public class FeatureTableViewTest
         // selected before the view was bound to the tab (as when coming back to a tab)
         WithTable((table, row) => table.UpdateHighlightedFeatures([row]), (table, row, _, grid) =>
         {
-            Assert.Same(row, Assert.Single(grid.SelectedItems.Cast<Feature<Point>>()));
+            Assert.Same(row, Assert.Single(grid.SelectedItems.Cast<FeatureRow>()).Feature);
             Assert.Same(row, Assert.Single(table.HighlightedFeatures));
         });
     }
@@ -138,7 +138,7 @@ public class FeatureTableViewTest
         {
             Assert.Equal(FeatureStatus.Removed, row.Status);
 
-            grid.CurrentCell = new DataGridCellInfo(row, grid.Columns[0]);
+            grid.CurrentCell = new DataGridCellInfo(table.FindRow(row), grid.Columns[0]);
 
             Assert.False(grid.BeginEdit());
             Assert.False(table.IsEditingCell);
@@ -152,7 +152,7 @@ public class FeatureTableViewTest
         {
             Assert.False(table.SaveChangesCommand.CanExecute(null));
 
-            grid.CurrentCell = new DataGridCellInfo(row, grid.Columns[0]);
+            grid.CurrentCell = new DataGridCellInfo(table.FindRow(row), grid.Columns[0]);
 
             Assert.True(grid.BeginEdit());
             Assert.True(table.IsEditingCell);
@@ -180,7 +180,7 @@ public class FeatureTableViewTest
 
             Assert.False(edit.IsEnabled);
 
-            grid.SelectedItem = row;
+            grid.SelectedItem = table.FindRow(row);
 
             Pump(view);
 
@@ -206,7 +206,7 @@ public class FeatureTableViewTest
 
         WithTable((table, _) => table.Features = new ObservableCollection<Feature<Point>>([foreign]), (table, _, _, grid) =>
         {
-            grid.CurrentCell = new DataGridCellInfo(foreign, grid.Columns[0]);
+            grid.CurrentCell = new DataGridCellInfo(table.FindRow(foreign), grid.Columns[0]);
 
             Assert.True(grid.BeginEdit());
 
@@ -307,6 +307,88 @@ public class FeatureTableViewTest
 
             Assert.True(countNotifications > 0);
             Assert.Equal(1, layer.NumberOfDeletedFeatures);
+        });
+    }
+
+    [Fact]
+    public void StateChangeOfARow_ChangesThatRowOnly_AndKeepsTheSelection()
+    {
+        WithTable(null, (table, row, view, grid) =>
+        {
+            var gridRow = table.FindRow(row)!;
+
+            var rows = table.CurrentPageRows;
+
+            var listChanges = 0;
+
+            rows.CollectionChanged += (_, _) => listChanges++;
+
+            var told = new List<string?>();
+
+            gridRow.PropertyChanged += (_, e) => told.Add(e.PropertyName);
+
+            grid.SelectedItem = gridRow;
+
+            Pump(view);
+
+            // a delete, then its undo: the row turns red and back
+            var source = (IEditableVectorDataSource)table.AssociatedLayer.DataSource;
+
+            source.Remove(row);
+
+            Pump(view);
+
+            Assert.Contains(nameof(FeatureRow.Status), told);
+            Assert.Equal(FeatureStatus.Removed, gridRow.Status);
+
+            source.UndoChanges(row);
+
+            Pump(view);
+
+            Assert.Equal(FeatureStatus.Unchanged, gridRow.Status);
+
+            // the grid was not rebuilt: the same list, the same row object, still selected
+            Assert.Equal(0, listChanges);
+            Assert.Same(rows, table.CurrentPageRows);
+            Assert.Same(gridRow, Assert.Single(grid.Items.Cast<FeatureRow>()));
+            Assert.Same(gridRow, Assert.Single(grid.SelectedItems.Cast<FeatureRow>()));
+            Assert.Same(row, Assert.Single(table.HighlightedFeatures));
+        });
+    }
+
+    [Fact]
+    public void UndoOfAnEdit_ShowsTheOldValueInTheCell()
+    {
+        WithTable(null, (table, row, view, grid) =>
+        {
+            var gridRow = table.FindRow(row)!;
+
+            grid.CurrentCell = new DataGridCellInfo(gridRow, grid.Columns[0]);
+
+            Assert.True(grid.BeginEdit());
+
+            row.Attributes["name"] = "b";
+
+            table.RequestCommitEdit!.Invoke();
+
+            Pump(view);
+
+            Assert.Equal(FeatureStatus.Updated, gridRow.Status);
+
+            grid.SelectedItem = gridRow;
+
+            Pump(view);
+
+            table.UndoCurrentRowChangesAsync().GetAwaiter().GetResult();
+
+            Pump(view);
+
+            Assert.Equal(FeatureStatus.Unchanged, gridRow.Status);
+            Assert.Equal("a", gridRow.Attributes["name"]);
+
+            var cell = grid.Columns[0].GetCellContent(gridRow) as TextBlock;
+
+            Assert.Equal("a", cell?.Text);
         });
     }
 }
