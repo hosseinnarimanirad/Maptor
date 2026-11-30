@@ -3,26 +3,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
+             xmlns:models="clr-namespace:IRI.Maptor.Presentation.Wpf.Models;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
 
     <UserControl.Resources>
-        <!-- a row of the marker list: the marker as the map draws it, its name, and what it marks -->
+        <!-- a row of the marker key: the marker as the map draws it, and its name -->
         <Style x:Key="MarkerName" TargetType="TextBlock">
-            <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Small}" />
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}" />
-        </Style>
-        <Style x:Key="MarkerNote" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Small}" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray2}" />
         </Style>
     </UserControl.Resources>
 
-    <!-- The Maptor screen grammar: light cards on the grey canvas, 6 px apart; each card a 32 px accent-tint header
-         over its content. The toolbar is a card of compact icon-and-label tools in groups. -->
+    <!-- The Maptor screen grammar: light cards on the grey canvas, 6 px apart. The side column runs the whole height;
+         the tools sit above the map only. -->
     <Border>
         <Grid>
             <Grid.RowDefinitions>
@@ -30,14 +23,15 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="300" />
+                <ColumnDefinition Width="260" MinWidth="200" MaxWidth="520" />
                 <ColumnDefinition Width="6" />
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" MinWidth="300" />
             </Grid.ColumnDefinitions>
 
             <!-- ============================== tools ============================== -->
-            <Border Grid.ColumnSpan="3" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
-                <StackPanel Orientation="Horizontal">
+            <!-- a WrapPanel: in a narrow window the tools go to a second line instead of being cut off -->
+            <Border Grid.Column="2" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+                <WrapPanel>
                     <TextBlock Text="Draw" Style="{StaticResource SampleToolGroupLabel}" />
                     <Button Command="{Binding DrawPointCommand}" Tag="{Binding IsDrawPointMode}" Style="{StaticResource SampleToolButton}"
                             ToolTip="Draw a point: one click">
@@ -90,73 +84,11 @@
                             <TextBlock Text="Start over" />
                         </StackPanel>
                     </Button>
-                </StackPanel>
+                </WrapPanel>
             </Border>
 
             <!-- ============================== the side column ============================== -->
-            <DockPanel Grid.Row="1">
-
-                <!-- what the markers mean -->
-                <Expander DockPanel.Dock="Top" IsExpanded="True" Margin="{StaticResource IRI.Maptor.Styles.Thickness.StackGap}"
-                          Style="{StaticResource IRI.Maptor.Styles.Expander.Card}">
-                    <Expander.Header>
-                        <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="Magnet" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CardHeader}" />
-                            <TextBlock Text="Snapping" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderTitle}" />
-                        </StackPanel>
-                    </Expander.Header>
-                    <StackPanel Margin="10,8,10,10">
-                        <TextBlock Style="{StaticResource SampleHowTo}"
-                                   Text="Pick a tool and move over the map. Near a target the point jumps onto it, and a marker says what it found:" />
-
-                        <Grid Margin="0,2,0,8">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="22" />
-                                <ColumnDefinition Width="82" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="22" />
-                                <RowDefinition Height="22" />
-                                <RowDefinition Height="22" />
-                                <RowDefinition Height="22" />
-                                <RowDefinition Height="22" />
-                            </Grid.RowDefinitions>
-
-                            <Rectangle Width="11" Height="11" HorizontalAlignment="Left" VerticalAlignment="Center"
-                                       Fill="{DynamicResource MahApps.Brushes.Highlight}" />
-                            <TextBlock Grid.Column="1" Text="Line end" Style="{StaticResource MarkerName}" />
-                            <TextBlock Grid.Column="2" Text="where a line stops" Style="{StaticResource MarkerNote}" />
-
-                            <Rectangle Grid.Row="1" Width="11" Height="11" HorizontalAlignment="Left" VerticalAlignment="Center"
-                                       Fill="White" Stroke="{DynamicResource MahApps.Brushes.Highlight}" StrokeThickness="2" />
-                            <TextBlock Grid.Row="1" Grid.Column="1" Text="Vertex" Style="{StaticResource MarkerName}" />
-                            <TextBlock Grid.Row="1" Grid.Column="2" Text="a corner, a bend, a tower" Style="{StaticResource MarkerNote}" />
-
-                            <Path Grid.Row="2" Width="11" Height="11" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="Fill"
-                                  Data="M0,0 L10,10 M10,0 L0,10" Stroke="{DynamicResource MahApps.Brushes.Highlight}" StrokeThickness="2.5" />
-                            <TextBlock Grid.Row="2" Grid.Column="1" Text="Intersection" Style="{StaticResource MarkerName}" />
-                            <TextBlock Grid.Row="2" Grid.Column="2" Text="lines that cross or meet" Style="{StaticResource MarkerNote}" />
-
-                            <Path Grid.Row="3" Width="12" Height="11" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="Fill"
-                                  Data="M5,0 L10,9 L0,9 Z" Fill="White" Stroke="{DynamicResource MahApps.Brushes.Highlight}" StrokeThickness="2" />
-                            <TextBlock Grid.Row="3" Grid.Column="1" Text="Midpoint" Style="{StaticResource MarkerName}" />
-                            <TextBlock Grid.Row="3" Grid.Column="2" Text="the middle of an edge" Style="{StaticResource MarkerNote}" />
-
-                            <Ellipse Grid.Row="4" Width="11" Height="11" HorizontalAlignment="Left" VerticalAlignment="Center"
-                                     Fill="White" Stroke="{DynamicResource MahApps.Brushes.Highlight}" StrokeThickness="2" />
-                            <TextBlock Grid.Row="4" Grid.Column="1" Text="Edge" Style="{StaticResource MarkerName}" />
-                            <TextBlock Grid.Row="4" Grid.Column="2" Text="anywhere along a line" Style="{StaticResource MarkerNote}" />
-                        </Grid>
-
-                        <TextBlock Style="{StaticResource SampleHowTo}">
-                            <Run FontWeight="SemiBold" Text="Hold Ctrl" /><Run Text=" to place a point freely. The magnet on the sketch bar turns snapping off; the arrow beside it lists the kinds and the layers (Water and Park are unticked here)." />
-                        </TextBlock>
-                        <TextBlock Style="{StaticResource SampleHowTo}" Margin="0">
-                            <Run FontWeight="SemiBold" Text="Edit:" /><Run Text=" in Drawings, open the menu of New plot and choose Edit, then drag its corners onto the parcels and the street." />
-                        </TextBlock>
-                    </StackPanel>
-                </Expander>
+            <DockPanel Grid.RowSpan="2">
 
                 <!-- the drawings: each one can be edited, restyled or removed from its menu -->
                 <Expander DockPanel.Dock="Top" IsExpanded="{Binding IsDrawingLegendExpanded}" Margin="{StaticResource IRI.Maptor.Styles.Thickness.StackGap}"
@@ -168,7 +100,8 @@
                             <TextBlock Text="{Binding DrawingItems.Count, StringFormat='({0})'}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderCount}" />
                         </StackPanel>
                     </Expander.Header>
-                    <maptor:MapDrawingLegendView MaxHeight="150" />
+                    <!-- without its own tool strip: the draw tools are above the map, and the strip is wider than this column -->
+                    <maptor:MapDrawingLegendView MaxHeight="220" ShowTools="False" />
                 </Expander>
 
                 <!-- the layers, which are snapped to: fills the rest of the column -->
@@ -180,9 +113,15 @@
                             <TextBlock Text="{Binding LegendViewModel.TotalLayerCount, StringFormat='({0})'}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderCount}" />
                         </StackPanel>
                     </Expander.Header>
-                    <maptor:MapLegendView Margin="0" LegendViewModel="{Binding LegendViewModel}" />
+                    <!-- six layers need no search or import strip -->
+                    <maptor:MapLegendView Margin="0" LegendViewModel="{Binding LegendViewModel}" ShowTools="False" />
                 </Expander>
             </DockPanel>
+
+            <!-- the gap between the side column and the map is a grip: drag it to make the column wider or narrower -->
+            <GridSplitter Grid.RowSpan="2" Grid.Column="1" Width="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                          Background="Transparent" ResizeBehavior="PreviousAndNext" Focusable="False"
+                          ToolTip="Drag to resize" />
 
             <!-- ============================== the map ============================== -->
             <!-- no base map: the frame's colour is the land the scene is drawn on -->
@@ -191,6 +130,66 @@
                     <maptor:MapViewer x:Name="map" MapAction="{Binding MapAction, Mode=OneWay}" />
                     <!-- finish / cancel, the snapping switch with its kinds and layers, and the measures -->
                     <maptor:SketchBarView DataContext="{Binding}" />
+
+                    <!-- the marker key, over the water where nothing is snapped to: each marker as the map draws it. The
+                         lamp holds the rest: Ctrl, the switch and its list, and how to edit. -->
+                    <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8" Padding="10,6,8,8"
+                            Style="{StaticResource SampleMapReadout}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,4">
+                                <maptor:InfoTip DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0"
+                                                Title="Snapping"
+                                                Text="Pick a tool above and move over the map. Near a target the point jumps onto it, and a marker says what it found. When several are in reach, the first in this list wins."
+                                                Footer="To edit: in Drawings, open the menu of New plot and choose Edit, then drag its corners onto the parcels and the street.">
+                                    <maptor:InfoTip.Examples>
+                                        <models:InfoTipExampleCollection>
+                                            <models:InfoTipExample Label="Place a point freely" Value="hold Ctrl" />
+                                            <models:InfoTipExample Label="Snapping on or off" Value="the magnet on the sketch bar" />
+                                            <models:InfoTipExample Label="Kinds and layers" Value="the arrow beside the magnet" />
+                                            <models:InfoTipExample Label="Left out here" Value="Water, Park" />
+                                        </models:InfoTipExampleCollection>
+                                    </maptor:InfoTip.Examples>
+                                </maptor:InfoTip>
+                                <TextBlock Text="Snaps to" FontWeight="SemiBold" VerticalAlignment="Center"
+                                           FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}" />
+                            </DockPanel>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="20" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="20" />
+                                    <RowDefinition Height="20" />
+                                    <RowDefinition Height="20" />
+                                    <RowDefinition Height="20" />
+                                    <RowDefinition Height="20" />
+                                </Grid.RowDefinitions>
+
+                                <Rectangle Width="11" Height="11" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                           Fill="{DynamicResource MahApps.Brushes.Highlight}" />
+                                <TextBlock Grid.Column="1" Text="Line end" Style="{StaticResource MarkerName}" />
+
+                                <Rectangle Grid.Row="1" Width="11" Height="11" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                           Fill="White" Stroke="{DynamicResource MahApps.Brushes.Highlight}" StrokeThickness="2" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="Vertex" Style="{StaticResource MarkerName}" />
+
+                                <Path Grid.Row="2" Width="11" Height="11" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="Fill"
+                                      Data="M0,0 L10,10 M10,0 L0,10" Stroke="{DynamicResource MahApps.Brushes.Highlight}" StrokeThickness="2.5" />
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="Intersection" Style="{StaticResource MarkerName}" />
+
+                                <Path Grid.Row="3" Width="12" Height="11" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="Fill"
+                                      Data="M5,0 L10,9 L0,9 Z" Fill="White" Stroke="{DynamicResource MahApps.Brushes.Highlight}" StrokeThickness="2" />
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="Midpoint" Style="{StaticResource MarkerName}" />
+
+                                <Ellipse Grid.Row="4" Width="11" Height="11" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                         Fill="White" Stroke="{DynamicResource MahApps.Brushes.Highlight}" StrokeThickness="2" />
+                                <TextBlock Grid.Row="4" Grid.Column="1" Text="Edge" Style="{StaticResource MarkerName}" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
                     <maptor:Scalebar HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8"
                                      CurrentScale="{Binding MapScale_CurrentPoint}"
                                      ZoomLevel="{Binding NearestGoogleZoomLevel}"

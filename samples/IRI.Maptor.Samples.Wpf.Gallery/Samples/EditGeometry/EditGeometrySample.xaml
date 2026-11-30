@@ -14,14 +14,16 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="320" />
+                <ColumnDefinition Width="300" MinWidth="200" MaxWidth="520" />
                 <ColumnDefinition Width="6" />
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" MinWidth="300" />
             </Grid.ColumnDefinitions>
 
             <!-- ============================== tools ============================== -->
-            <Border Grid.ColumnSpan="3" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
-                <StackPanel Orientation="Horizontal">
+            <!-- above the map only, so the side column runs the whole height; a WrapPanel: in a narrow window the
+                 tools go to a second line instead of being cut off -->
+            <Border Grid.Column="2" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+                <WrapPanel>
                     <TextBlock Text="Draw" Style="{StaticResource SampleToolGroupLabel}" />
                     <Button Command="{Binding DrawPolylineCommand}" Tag="{Binding IsDrawPolylineMode}" Style="{StaticResource SampleToolButton}"
                             ToolTip="Draw a line: click to place points; Enter, a double click or a click on the last point finishes">
@@ -72,7 +74,6 @@
 
                     <Separator Style="{StaticResource SampleToolSeparator}" />
 
-                    <TextBlock Text="Sample" Style="{StaticResource SampleToolGroupLabel}" />
                     <Button Click="OnAddLongLine" Style="{StaticResource SampleToolButton}"
                             ToolTip="Adds a drawing of 2,500 vertices: edit it to see a big geometry. With all of it in view its handles are hidden (more than 2,000); zoom in to edit it">
                         <StackPanel Orientation="Horizontal">
@@ -86,11 +87,11 @@
                             <TextBlock Text="Clear drawings" />
                         </StackPanel>
                     </Button>
-                </StackPanel>
+                </WrapPanel>
             </Border>
 
             <!-- ============================== the legend column ============================== -->
-            <DockPanel Grid.Row="1">
+            <DockPanel Grid.RowSpan="2">
 
                 <!-- how to use the page: open at first, folds away -->
                 <Expander DockPanel.Dock="Top" IsExpanded="True" Margin="{StaticResource IRI.Maptor.Styles.Thickness.StackGap}"
@@ -130,7 +131,8 @@
                     <DockPanel>
                         <maptor:VerticalResizeGrip DockPanel.Dock="Bottom" Target="{Binding ElementName=drawingLegendView}"
                                                    MinTargetHeight="60" MaxTargetHeight="800" />
-                        <maptor:MapDrawingLegendView x:Name="drawingLegendView" MaxHeight="260" />
+                        <!-- without its own tool strip: the draw tools are above the map, and the strip is wider than this column -->
+                        <maptor:MapDrawingLegendView x:Name="drawingLegendView" MaxHeight="260" ShowTools="False" />
                     </DockPanel>
                 </Expander>
 
@@ -143,9 +145,15 @@
                             <TextBlock Text="{Binding LegendViewModel.TotalLayerCount, StringFormat='({0})'}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderCount}" />
                         </StackPanel>
                     </Expander.Header>
-                    <maptor:MapLegendView Margin="0" LegendViewModel="{Binding LegendViewModel}" />
+                    <!-- two layers need no search or import strip -->
+                    <maptor:MapLegendView Margin="0" LegendViewModel="{Binding LegendViewModel}" ShowTools="False" />
                 </Expander>
             </DockPanel>
+
+            <!-- the gap between the side column and the map is a grip: drag it to make the column wider or narrower -->
+            <GridSplitter Grid.RowSpan="2" Grid.Column="1" Width="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                          Background="Transparent" ResizeBehavior="PreviousAndNext" Focusable="False"
+                          ToolTip="Drag to resize" />
 
             <!-- ============================== the map and the feature table ============================== -->
             <Grid Grid.Row="1" Grid.Column="2">

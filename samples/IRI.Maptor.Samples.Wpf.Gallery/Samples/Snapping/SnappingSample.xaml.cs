@@ -1,5 +1,7 @@
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Presentation.Core;
@@ -7,6 +9,7 @@ using IRI.Maptor.Presentation.Core.Data;
 using IRI.Maptor.Presentation.Core.Models;
 using IRI.Maptor.Presentation.Wpf.Models;
 using IRI.Maptor.Presentation.Wpf;
+using IRI.Maptor.Presentation.Wpf.Layers;
 using IRI.Maptor.Presentation.Wpf.ViewModels;
 using IRI.Maptor.Samples.Wpf.Gallery.Shell;
 
@@ -54,10 +57,40 @@ public partial class SnappingSample : UserControl
         // the water and the park are there for the look: unticked in the snapping list, as a user would untick them
         presenter.SketchBar.Snapping.RestoreUncheckedLayerNames(SnappingScene.BackdropLayers);
 
+        presenter.AddLayer(LabelsLayer());
+
         AddSketch(presenter);
 
         // the exact extent, not the nearest tile level: there are no tiles to stay sharp for, and the whole scene fits
         presenter.ZoomToExtent(SnappingScene.Extent, isExactExtent: true, isNewExtent: true);
+    }
+
+    /// <summary>
+    /// The layer names written on the map. They are WPF elements at map positions, not features: nothing snaps to
+    /// them, the layer list does not show them, and the pointer goes through them to the map.
+    /// </summary>
+    private static SpecialPointLayer LabelsLayer()
+    {
+        var labels = SnappingScene.Labels
+            .Select(label => new Locateable(label.Position, AnchorFunctionHandlers.CenterCenter)
+            {
+                Element = new TextBlock
+                {
+                    Text = label.Text,
+                    FontSize = 12,
+                    FontStyle = FontStyles.Italic,
+                    FontWeight = FontWeights.SemiBold,
+                    Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(label.Color)),
+                    IsHitTestVisible = false,
+
+                    // the map places an element through a TransformGroup that starts with its scale; the built-in
+                    // markers come with one, a plain element has to bring it
+                    RenderTransform = new TransformGroup { Children = { new ScaleTransform(1, 1) } },
+                },
+            })
+            .ToList();
+
+        return new SpecialPointLayer("Labels", labels, opacity: 0.85, visibleRange: ScaleInterval.All, type: LayerType.Complex);
     }
 
     private static void AddSketch(MapViewModelBase presenter)

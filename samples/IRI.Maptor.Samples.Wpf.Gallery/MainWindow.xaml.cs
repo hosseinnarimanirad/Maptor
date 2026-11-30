@@ -77,7 +77,7 @@ public partial class MainWindow : Window
         _current = sample;
 
         sampleIcon.Kind = sample.Icon;
-        sampleCategory.Text = sample.Category;
+        sampleIcon.ToolTip = sample.Category;
         sampleTitle.Text = sample.Title;
         sampleDescription.Text = sample.Description;
         sampleHost.Content = sample.View;

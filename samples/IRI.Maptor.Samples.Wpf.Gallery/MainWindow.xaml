@@ -149,10 +149,12 @@
 
         <!-- ================= Selected sample ================= -->
         <DockPanel Grid.Column="1">
-            <Border DockPanel.Dock="Top" Padding="28,18,24,16" BorderThickness="0,0,0,1"
+            <!-- one row: icon, title, and the description cut to what fits (in full in its tooltip), so the sample
+                 keeps the height -->
+            <Border DockPanel.Dock="Top" Padding="16,7,12,7" BorderThickness="0,0,0,1"
                     BorderBrush="{DynamicResource MahApps.Brushes.Gray8}">
                 <DockPanel>
-                    <Button DockPanel.Dock="Right" VerticalAlignment="Top" Margin="16,0,0,0"
+                    <Button DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0"
                             Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
                             Click="OnOpenSource" ToolTip="Open this sample's code and README on GitHub">
                         <StackPanel Orientation="Horizontal">
@@ -162,18 +164,13 @@
                         </StackPanel>
                     </Button>
 
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial x:Name="sampleIcon" Width="15" Height="15" VerticalAlignment="Center"
-                                                        Foreground="{DynamicResource MahApps.Brushes.Accent}" Margin="0,0,8,0" />
-                            <TextBlock x:Name="sampleCategory" VerticalAlignment="Center" FontWeight="SemiBold"
-                                       FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"
-                                       Foreground="{DynamicResource MahApps.Brushes.Accent}" />
-                        </StackPanel>
-                        <TextBlock x:Name="sampleTitle" FontSize="22" FontWeight="SemiBold" Margin="0,4,0,0" />
-                        <TextBlock x:Name="sampleDescription" TextWrapping="Wrap" MaxWidth="920" HorizontalAlignment="Left"
-                                   Margin="0,4,0,0" LineHeight="20" Foreground="{DynamicResource MahApps.Brushes.Gray1}" />
-                    </StackPanel>
+                    <!-- the icon's tooltip is the category, which the navigation list shows as the group -->
+                    <iconPacks:PackIconMaterial x:Name="sampleIcon" DockPanel.Dock="Left" Width="16" Height="16" VerticalAlignment="Center"
+                                                Foreground="{DynamicResource MahApps.Brushes.Accent}" Margin="0,0,10,0" />
+                    <TextBlock x:Name="sampleTitle" DockPanel.Dock="Left" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock x:Name="sampleDescription" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="14,1,0,0"
+                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray1}" />
                 </DockPanel>
             </Border>
 

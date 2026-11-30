@@ -48,6 +48,11 @@ public partial class MapLegendView : NotifiableUserControl
                                                 await control.Dispatcher.InvokeAsync(() => cvs.View.Refresh(), DispatcherPriority.Normal);
                                             }
                                         };
+
+                                        // The filter rejects every layer while LegendViewModel is null. When the layers
+                                        // are added in the same turn as the DataContext, the view is built before this
+                                        // binding arrives, so they were all filtered out and the list stayed empty.
+                                        (control.Resources["collectionViewSource"] as CollectionViewSource)?.View?.Refresh();
                                     })));
 
 

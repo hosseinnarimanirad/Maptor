@@ -40,7 +40,7 @@ DataContext = presenter;
 presenter.SelectedMapProvider = TileMapProviderFactory.GoogleRoadMap;
 ```
 
-The shell (`MainWindow`, `Shell/`) lists the pages, grouped by category with an icon each. You can search them by title, category or description (Ctrl+F; Esc clears, Down moves into the list). The shell hosts the selected page under a header with its category, title, description and a *View source* link, and has a light/dark switch at the bottom of the navigation. It only lists and hosts pages; a page never
+The shell (`MainWindow`, `Shell/`) lists the pages, grouped by category with an icon each. You can search them by title, category or description (Ctrl+F; Esc clears, Down moves into the list). The shell hosts the selected page under a one-row header with its icon, title, description (cut to what fits; in full in its tooltip) and a *View source* link, and has a light/dark switch at the bottom of the navigation. It only lists and hosts pages; a page never
 references the shell, so a sample folder can be copied into your own application as is. The one
 shared file is `Shell/GalleryMapViewModel.cs` — three lines — used by the pages that need no
 commands of their own.

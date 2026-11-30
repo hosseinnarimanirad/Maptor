@@ -127,16 +127,30 @@ public static class SnappingScene
 
     // ---------------------------------------------------------------- the layers
 
+    private const string RoadColor = "#5E594F", ParcelColor = "#B15B34", PowerColor = "#2E5236";
+
     /// <summary>The layers in drawing order: the backdrop first, the towers on top.</summary>
     public static IReadOnlyList<VectorLayer> CreateLayers() =>
     [
         Layer(WaterLayer, [River()], new VisualParameters(Brush("#BDD7E5"), Brush("#9CC3D8"), 1, 1)),
         Layer(ParkLayer, [Park()], new VisualParameters(Brush("#CFE2C4"), Brush("#A9C99A"), 1, 1)),
-        Layer(ParcelsLayer, Parcels(), new VisualParameters(Brush("#EBD9C8"), Brush("#B15B34"), 1.5, 0.9)),
-        Layer(RoadsLayer, [Line(MainStreet), Line(CrossStreet), Line(Lane)], new VisualParameters(null, Brush("#6F6A60"), 4, 1)),
-        Layer(PowerLineLayer, [Line(PowerLine)], new VisualParameters(null, Brush("#2E5236"), 1.5, 1) { DashStyle = DashStyles.Dash }),
+        Layer(ParcelsLayer, Parcels(), new VisualParameters(Brush("#EBD9C8"), Brush(ParcelColor), 2, 1)),
+        Layer(RoadsLayer, [Line(MainStreet), Line(CrossStreet), Line(Lane)], new VisualParameters(null, Brush(RoadColor), 5, 1)),
+        Layer(PowerLineLayer, [Line(PowerLine)], new VisualParameters(null, Brush(PowerColor), 2, 1) { DashStyle = DashStyles.Dash }),
         Layer(TowersLayer, PowerLine.Select(p => Geometry<Point>.Create(At(p).X, At(p).Y, Srid)).ToList(),
-            new VisualParameters(Brush("#2E5236"), Brush("#F4F1EA"), 2, 1) { PointSymbol = new SimplePointSymbolizer(pointSize: 8) }),
+            new VisualParameters(Brush(PowerColor), Brush("#F4F1EA"), 2, 1) { PointSymbol = new SimplePointSymbolizer(pointSize: 10) }),
+    ];
+
+    /// <summary>
+    /// The names of the layers that are snapped to, each at a spot beside its features and in its colour, so the
+    /// label of a snap marker ("Vertex — Towers") can be matched to what is on the map. Positions are WGS 84.
+    /// </summary>
+    public static IReadOnlyList<(string Text, Point Position, string Color)> Labels { get; } =
+    [
+        (RoadsLayer, Geodetic(62, 143), RoadColor),
+        (ParcelsLayer, Geodetic(445, 348), ParcelColor),
+        (PowerLineLayer, Geodetic(245, 34), PowerColor),
+        (TowersLayer, Geodetic(30, 38), PowerColor),
     ];
 
     private static VectorLayer Layer(string name, IReadOnlyList<Geometry<Point>> geometries, VisualParameters parameters)
@@ -233,12 +247,15 @@ public static class SnappingScene
     private static Point At((double X, double Y) metres) => At(metres.X, metres.Y);
 
     /// <summary>Metres east and north of the origin as a Web Mercator point.</summary>
-    private static Point At(double east, double north)
+    private static Point At(double east, double north) => MapProjects.GeodeticWgs84ToWebMercator(Geodetic(east, north));
+
+    /// <summary>Metres east and north of the origin as longitude and latitude (WGS 84).</summary>
+    private static Point Geodetic(double east, double north)
     {
         var longitude = OriginLongitude + east / (MetresPerDegree * Math.Cos(OriginLatitude * Math.PI / 180));
         var latitude = OriginLatitude + north / MetresPerDegree;
 
-        return MapProjects.GeodeticWgs84ToWebMercator(new Point(longitude, latitude));
+        return new Point(longitude, latitude);
     }
 
     private static (double X, double Y) Along((double X, double Y) from, (double X, double Y) to, double fraction)

@@ -10,6 +10,8 @@ base map and no data file.
   counts as one), **intersection** (X; where two edges cross or meet with no vertex there), **midpoint** (triangle)
   and **edge** (circle). A small label beside the marker names the kind and the layer, for example
   "Vertex — Towers".
+- The marker key floats on the map (over the water, where nothing is snapped to); its lamp is an `InfoTip` with the
+  rest. The layer names on the map are WPF elements in a `SpecialPointLayer`, so nothing snaps to them.
 - **Ctrl** places a point freely. The magnet on `SketchBarView` turns snapping off; the arrow beside it lists the
   kinds, the drawings and the layers, each with a check box.
 - Layers are chosen, not all taken: Water and Park are there for the look and are unticked from code.
