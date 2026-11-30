@@ -291,8 +291,14 @@ public class FeatureSet<T> where T : IPoint, new()
         }
         else if (feature.Status == FeatureStatus.New)
         {
-            // for the featureSet itself there is nothing to change
-            // so it is handled outside of this class. 
+            // a feature that was never saved has no earlier state to go back to: undoing it cancels it,
+            // and it leaves the set (as Remove does). Marked saved instead, it would stay as an ordinary
+            // feature that no save ever sends.
+            feature.MarkAsRemoved();
+
+            _allFeatures.Remove(feature);
+
+            return;
         }
         else if (feature.Status == FeatureStatus.Removed)
         {
@@ -310,7 +316,8 @@ public class FeatureSet<T> where T : IPoint, new()
         if (_allFeatures.IsNullOrEmpty())
             return;
 
-        var toProcess = GetCurrentChanges();
+        // a copy: undoing a new feature takes it out of the list being walked
+        var toProcess = GetCurrentChanges().ToList();
 
         foreach (var feature in toProcess)
         {

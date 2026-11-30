@@ -219,6 +219,15 @@ public class SelectedLayer : Notifier
     {
         DropRowsTheSourceNoLongerHolds();
 
+        // the last unsaved change was saved or undone: "unsaved only" has nothing left to list
+        if (_showUnsavedChangesOnly && UnsavedChangesCount == 0)
+        {
+            SetShowUnsavedChangesOnly(false, refresh: false);
+
+            if (IsServerPaged)
+                _ = RequestServerPageAsync(includeCount: true);
+        }
+
         // a page refresh already asked for (RefreshPageDeferred) runs right after this: no need for two
         if (!_pageRefreshPending)
             RefreshPagingView();
@@ -326,12 +335,21 @@ public class SelectedLayer : Notifier
             RefreshPagingView(preserveSelection: false);
     }
 
-    public int UnsavedChangesCount => (AssociatedLayer?.DataSource as IEditableVectorDataSource)?.GetCurrentChanges().Count ?? 0;
+    /// <summary>
+    /// How many unsaved changes the "unsaved only" switch would list: all of the layer's for a server-paged
+    /// table, this table's own changed rows otherwise (a table of selected features has only some of them).
+    /// </summary>
+    public int UnsavedChangesCount => IsServerPaged
+        ? (AssociatedLayer?.DataSource as IEditableVectorDataSource)?.GetCurrentChanges().Count ?? 0
+        : Features?.Count(f => f.Status != FeatureStatus.Unchanged) ?? 0;
 
-    /// <summary>Shown under a server-paged table while edits are pending: the server's totals do not count them.</summary>
-    public bool ShowUnsavedChangesNote => IsServerPaged && (UnsavedChangesCount > 0 || ShowUnsavedChangesOnly);
+    /// <summary>The "unsaved only" switch and its count are shown while there is something unsaved to list.</summary>
+    public bool ShowUnsavedChangesNote => UnsavedChangesCount > 0 || ShowUnsavedChangesOnly;
 
-    public string UnsavedChangesNote => string.Format(LocalizationManager.Instance["featureTable_unsavedChangesNote"] ?? "{0}", UnsavedChangesCount);
+    // a server-paged table adds that the server's totals do not count the unsaved changes
+    public string UnsavedChangesNote => string.Format(
+        LocalizationManager.Instance[IsServerPaged ? "featureTable_unsavedChangesNote" : "featureTable_unsavedChangesCount"] ?? "{0}",
+        UnsavedChangesCount);
 
     /// <summary>Switches the table to server paging and loads the first page with the count.</summary>
     public void EnableServerPaging(IServerQueryableVectorDataSource server)
@@ -643,9 +661,13 @@ public class SelectedLayer : Notifier
         if (IsServerPaged && !ShowUnsavedChangesOnly)
             return _serverPage;
 
+        // unsaved only: a server-paged table lists the source's changes (they are on no server page), any
+        // other table its own rows that have one
         var source = IsServerPaged
             ? (AssociatedLayer?.DataSource as IEditableVectorDataSource)?.GetCurrentChanges() ?? new List<Feature<Point>>()
-            : (IList<Feature<Point>>?)Features;
+            : ShowUnsavedChangesOnly
+                ? Features?.Where(f => f.Status != FeatureStatus.Unchanged).ToList()
+                : (IList<Feature<Point>>?)Features;
 
         if (source is null || source.Count == 0)
             return Array.Empty<Feature<Point>>();

@@ -4998,4 +4998,49 @@
   <data name="guide_drawing_title" xml:space="preserve">
     <value>ترسیم، چسبیدن و ویرایش</value>
   </data>
+  <data name="featureTable_unsavedChangesCount" xml:space="preserve">
+    <value>{0} تغییر ذخیره نشده</value>
+  </data>
+  <data name="layerSettings_trackChanges_added" xml:space="preserve">
+    <value>اضافه شده</value>
+  </data>
+  <data name="layerSettings_trackChanges_updated" xml:space="preserve">
+    <value>ویرایش شده</value>
+  </data>
+  <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
+    <value>حذف شده</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
+    <value>عارضه</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
+    <value>تغییر</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnWhat" xml:space="preserve">
+    <value>چه چیزی تغییر کرده</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnTime" xml:space="preserve">
+    <value>زمان</value>
+  </data>
+  <data name="layerSettings_trackChanges_geometry" xml:space="preserve">
+    <value>هندسه</value>
+  </data>
+  <data name="layerSettings_trackChanges_empty" xml:space="preserve">
+    <value>این لایه تغییر ذخیره نشده‌ای ندارد.</value>
+  </data>
+  <data name="layerSettings_trackChanges_undoSelected" xml:space="preserve">
+    <value>بازگردانی موارد انتخابی</value>
+  </data>
+  <data name="layerSettings_trackChanges_undoAll" xml:space="preserve">
+    <value>بازگردانی همه</value>
+  </data>
+  <data name="layerSettings_trackChanges_undone" xml:space="preserve">
+    <value>{0} تغییر بازگردانی شد.</value>
+  </data>
+  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
+    <value>تغییرات ذخیره شد.</value>
+  </data>
+  <data name="layerSettings_trackChanges_failed" xml:space="preserve">
+    <value>ذخیرهٔ تغییرات انجام نشد:</value>
+  </data>
 </root>

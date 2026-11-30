@@ -4939,4 +4939,49 @@
   <data name="guide_drawing_title" xml:space="preserve">
     <value>Çəkmə, yapışdırma və redaktə</value>
   </data>
+  <data name="featureTable_unsavedChangesCount" xml:space="preserve">
+    <value>{0} yadda saxlanmamış dəyişiklik</value>
+  </data>
+  <data name="layerSettings_trackChanges_added" xml:space="preserve">
+    <value>Əlavə edilib</value>
+  </data>
+  <data name="layerSettings_trackChanges_updated" xml:space="preserve">
+    <value>Yenilənib</value>
+  </data>
+  <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
+    <value>Silinib</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
+    <value>Obyekt</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
+    <value>Dəyişiklik</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnWhat" xml:space="preserve">
+    <value>Nə dəyişib</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnTime" xml:space="preserve">
+    <value>Vaxt</value>
+  </data>
+  <data name="layerSettings_trackChanges_geometry" xml:space="preserve">
+    <value>həndəsə</value>
+  </data>
+  <data name="layerSettings_trackChanges_empty" xml:space="preserve">
+    <value>Bu layda yadda saxlanmamış dəyişiklik yoxdur.</value>
+  </data>
+  <data name="layerSettings_trackChanges_undoSelected" xml:space="preserve">
+    <value>Seçilənləri geri al</value>
+  </data>
+  <data name="layerSettings_trackChanges_undoAll" xml:space="preserve">
+    <value>Hamısını geri al</value>
+  </data>
+  <data name="layerSettings_trackChanges_undone" xml:space="preserve">
+    <value>{0} dəyişiklik geri alındı.</value>
+  </data>
+  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
+    <value>Dəyişikliklər yadda saxlanıldı.</value>
+  </data>
+  <data name="layerSettings_trackChanges_failed" xml:space="preserve">
+    <value>Dəyişiklikləri yadda saxlamaq mümkün olmadı:</value>
+  </data>
 </root>

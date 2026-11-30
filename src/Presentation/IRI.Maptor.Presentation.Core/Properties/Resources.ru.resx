@@ -4939,4 +4939,49 @@
   <data name="guide_drawing_title" xml:space="preserve">
     <value>Рисование, привязка и редактирование</value>
   </data>
+  <data name="featureTable_unsavedChangesCount" xml:space="preserve">
+    <value>Несохранённых изменений: {0}</value>
+  </data>
+  <data name="layerSettings_trackChanges_added" xml:space="preserve">
+    <value>Добавлен</value>
+  </data>
+  <data name="layerSettings_trackChanges_updated" xml:space="preserve">
+    <value>Обновлён</value>
+  </data>
+  <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
+    <value>Удалён</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
+    <value>Объект</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
+    <value>Изменение</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnWhat" xml:space="preserve">
+    <value>Что изменилось</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnTime" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="layerSettings_trackChanges_geometry" xml:space="preserve">
+    <value>геометрия</value>
+  </data>
+  <data name="layerSettings_trackChanges_empty" xml:space="preserve">
+    <value>В этом слое нет несохранённых изменений.</value>
+  </data>
+  <data name="layerSettings_trackChanges_undoSelected" xml:space="preserve">
+    <value>Отменить выбранные</value>
+  </data>
+  <data name="layerSettings_trackChanges_undoAll" xml:space="preserve">
+    <value>Отменить все</value>
+  </data>
+  <data name="layerSettings_trackChanges_undone" xml:space="preserve">
+    <value>Отменено изменений: {0}.</value>
+  </data>
+  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
+    <value>Изменения сохранены.</value>
+  </data>
+  <data name="layerSettings_trackChanges_failed" xml:space="preserve">
+    <value>Не удалось сохранить изменения:</value>
+  </data>
 </root>

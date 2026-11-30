@@ -391,4 +391,46 @@ public class FeatureTableViewTest
             Assert.Equal("a", cell?.Text);
         });
     }
+
+    [Fact]
+    public void UnsavedOnly_ListsTheChangedRows_OfAnyEditableLayer_AndSwitchesItselfOff()
+    {
+        WithTable(null, (table, row, view, grid) =>
+        {
+            var source = (IEditableVectorDataSource)table.AssociatedLayer.DataSource;
+
+            // nothing unsaved: no switch
+            Assert.False(table.ShowUnsavedChangesNote);
+
+            var added = Geometry<Point>.Create(2, 2, SridHelper.WebMercator).AsFeature();
+
+            added.Id = 2;
+            added.Attributes = new Dictionary<string, object> { ["name"] = "b" };
+
+            source.Add(added);
+            table.Features.Add(added);
+
+            Pump(view);
+
+            Assert.True(table.ShowUnsavedChangesNote);
+            Assert.Equal(1, table.UnsavedChangesCount);
+            Assert.Equal(2, grid.Items.Count);
+
+            table.ShowUnsavedChangesOnly = true;
+
+            Pump(view);
+
+            Assert.Same(added, Assert.Single(grid.Items.Cast<FeatureRow>()).Feature);
+
+            // the last change undone (from outside the table): the new row leaves, and the whole table is back
+            source.UndoChanges(added);
+
+            Pump(view);
+
+            Assert.False(table.ShowUnsavedChangesOnly);
+            Assert.False(table.ShowUnsavedChangesNote);
+            Assert.Same(row, Assert.Single(grid.Items.Cast<FeatureRow>()).Feature);
+            Assert.DoesNotContain(added, table.Features);
+        });
+    }
 }

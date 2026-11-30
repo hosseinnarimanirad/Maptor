@@ -4939,4 +4939,49 @@
   <data name="guide_drawing_title" xml:space="preserve">
     <value>Disegno, aggancio e modifica</value>
   </data>
+  <data name="featureTable_unsavedChangesCount" xml:space="preserve">
+    <value>{0} modifiche non salvate</value>
+  </data>
+  <data name="layerSettings_trackChanges_added" xml:space="preserve">
+    <value>Aggiunto</value>
+  </data>
+  <data name="layerSettings_trackChanges_updated" xml:space="preserve">
+    <value>Aggiornato</value>
+  </data>
+  <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
+    <value>Eliminato</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
+    <value>Elemento</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnWhat" xml:space="preserve">
+    <value>Cosa è cambiato</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnTime" xml:space="preserve">
+    <value>Ora</value>
+  </data>
+  <data name="layerSettings_trackChanges_geometry" xml:space="preserve">
+    <value>geometria</value>
+  </data>
+  <data name="layerSettings_trackChanges_empty" xml:space="preserve">
+    <value>Nessuna modifica non salvata in questo layer.</value>
+  </data>
+  <data name="layerSettings_trackChanges_undoSelected" xml:space="preserve">
+    <value>Annulla selezionate</value>
+  </data>
+  <data name="layerSettings_trackChanges_undoAll" xml:space="preserve">
+    <value>Annulla tutto</value>
+  </data>
+  <data name="layerSettings_trackChanges_undone" xml:space="preserve">
+    <value>{0} modifiche annullate.</value>
+  </data>
+  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
+    <value>Modifiche salvate.</value>
+  </data>
+  <data name="layerSettings_trackChanges_failed" xml:space="preserve">
+    <value>Impossibile salvare le modifiche:</value>
+  </data>
 </root>

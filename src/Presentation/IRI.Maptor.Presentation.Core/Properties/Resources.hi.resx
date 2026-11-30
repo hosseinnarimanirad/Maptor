@@ -4939,4 +4939,49 @@
   <data name="guide_drawing_title" xml:space="preserve">
     <value>ड्रॉइंग, स्नैपिंग और संपादन</value>
   </data>
+  <data name="featureTable_unsavedChangesCount" xml:space="preserve">
+    <value>{0} असहेजे परिवर्तन</value>
+  </data>
+  <data name="layerSettings_trackChanges_added" xml:space="preserve">
+    <value>जोड़ा गया</value>
+  </data>
+  <data name="layerSettings_trackChanges_updated" xml:space="preserve">
+    <value>अद्यतन</value>
+  </data>
+  <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
+    <value>हटाया गया</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
+    <value>फ़ीचर</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
+    <value>परिवर्तन</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnWhat" xml:space="preserve">
+    <value>क्या बदला</value>
+  </data>
+  <data name="layerSettings_trackChanges_columnTime" xml:space="preserve">
+    <value>समय</value>
+  </data>
+  <data name="layerSettings_trackChanges_geometry" xml:space="preserve">
+    <value>ज्यामिति</value>
+  </data>
+  <data name="layerSettings_trackChanges_empty" xml:space="preserve">
+    <value>इस लेयर में कोई असहेजा परिवर्तन नहीं है।</value>
+  </data>
+  <data name="layerSettings_trackChanges_undoSelected" xml:space="preserve">
+    <value>चयनित पूर्ववत करें</value>
+  </data>
+  <data name="layerSettings_trackChanges_undoAll" xml:space="preserve">
+    <value>सभी पूर्ववत करें</value>
+  </data>
+  <data name="layerSettings_trackChanges_undone" xml:space="preserve">
+    <value>{0} परिवर्तन पूर्ववत किए गए।</value>
+  </data>
+  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
+    <value>बदलाव सहेजे गए।</value>
+  </data>
+  <data name="layerSettings_trackChanges_failed" xml:space="preserve">
+    <value>परिवर्तन सहेजे नहीं जा सके:</value>
+  </data>
 </root>

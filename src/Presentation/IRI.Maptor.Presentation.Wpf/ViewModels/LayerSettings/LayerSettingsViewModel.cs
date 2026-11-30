@@ -47,6 +47,11 @@ public class LayerSettingsViewModel : DialogViewModelBase
 
     public bool HasGeometryTab => Geometry is not null;
 
+    /// <summary>The Track Changes tab: the layer's unsaved changes, with undo and save.</summary>
+    public LayerSettings_TrackChangesViewModel? TrackChanges { get; init; }
+
+    public bool HasTrackChangesTab => TrackChanges is not null;
+
     /// <summary>The read-only layer facts shown on the General tab.</summary>
     public LayerSettings_GeneralSummaryViewModel Summary { get; }
 

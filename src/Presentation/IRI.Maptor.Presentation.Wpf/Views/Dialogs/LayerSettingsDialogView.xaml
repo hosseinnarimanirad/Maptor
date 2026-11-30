@@ -66,8 +66,11 @@
                 <TabItem Header="{Binding [layerSettings_symbology_title], Source={StaticResource Localization}}">
                     <maptor:LayerSettings_SymbologyView DataContext="{Binding Symbology}"/>
                 </TabItem>
-                <TabItem IsEnabled="False" Header="{Binding [layerSettings_trackChanges_title], Source={StaticResource Localization}}"
-                         ToolTip="{Binding [layerSettings_notYetAvailable], Source={StaticResource Localization}}"/>
+                <!--layers with an editable source only: the others have no changes to track-->
+                <TabItem Header="{Binding [layerSettings_trackChanges_title], Source={StaticResource Localization}}"
+                         Visibility="{Binding HasTrackChangesTab, Converter={StaticResource boolToVisibilityConverter}}">
+                    <maptor:LayerSettings_TrackChangesView DataContext="{Binding TrackChanges}"/>
+                </TabItem>
                 <TabItem IsEnabled="False" Header="{Binding [layerSettings_fields_title], Source={StaticResource Localization}}"
                          ToolTip="{Binding [layerSettings_notYetAvailable], Source={StaticResource Localization}}"/>
                 <TabItem IsEnabled="False" Header="{Binding [layerSettings_filters_title], Source={StaticResource Localization}}"

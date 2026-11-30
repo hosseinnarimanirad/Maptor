@@ -262,10 +262,23 @@ public static class DefaultActions
             }
             : null;
 
+        // layers with an editable source only; it follows the source, so it needs no telling about edits made elsewhere
+        LayerSettings_TrackChangesViewModel? trackChangesViewModel = layer is VectorLayer { DataSource: IRI.Maptor.Core.Persistence.Abstractions.IEditableVectorDataSource } editableLayer
+            ? new LayerSettings_TrackChangesViewModel(editableLayer)
+            {
+                RequestShowOnMap = viewModel.ShowFeatureOnMapAsync,
+                RequestClearHighlight = viewModel.ClearFeatureHighlight,
+                RequestRefreshMap = () => viewModel.Refresh(isNewExtent: true),
+                RequestSaveAsync = () => viewModel.SaveLayerChangesAsync(layer),
+                RequestConfirmAsync = async question => await dialogService.ShowYesNoDialogAsync(question, view) == true,
+            }
+            : null;
+
         LayerSettingsViewModel layerSettingsViewModel = new LayerSettingsViewModel(layer, exportViewModel, statisticsViewModel)
         {
             Symbology = symbologyViewModel,
             Geometry = geometryViewModel,
+            TrackChanges = trackChangesViewModel,
         };
 
         view.DataContext = layerSettingsViewModel;
@@ -281,7 +294,7 @@ public static class DefaultActions
             _openLayerSettings.Remove(layer);
 
             // leave no highlight behind from the Geometry tab (other highlights are not touched)
-            if (geometryViewModel?.SelectedProblem is not null)
+            if (geometryViewModel?.SelectedProblem is not null || trackChangesViewModel?.HasHighlight == true)
                 viewModel.ClearFeatureHighlight();
         };
 

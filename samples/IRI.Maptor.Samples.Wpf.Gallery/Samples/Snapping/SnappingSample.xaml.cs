@@ -1,5 +1,7 @@
+using System;
 using System.Linq;
 using System.Windows;
+using System.Windows.Threading;
 using System.Windows.Controls;
 using System.Windows.Media;
 
@@ -24,6 +26,12 @@ public partial class SnappingSample : UserControl
     private const string SketchName = "New plot";
 
     private bool _initialized;
+
+    // true until the user moves the map or clicks on it; while true the scene is fitted again when the map's size changes
+    private bool _keepSceneInView = true;
+
+    // one fit after a burst of size changes (a window being dragged wider)
+    private readonly DispatcherTimer _fitTimer = new() { Interval = TimeSpan.FromMilliseconds(150) };
 
     public SnappingSample()
     {
@@ -61,8 +69,37 @@ public partial class SnappingSample : UserControl
 
         AddSketch(presenter);
 
-        // the exact extent, not the nearest tile level: there are no tiles to stay sharp for, and the whole scene fits
-        presenter.ZoomToExtent(SnappingScene.Extent, isExactExtent: true, isNewExtent: true);
+        // A zoom fits the scene to the size the map has at that moment. Until the user moves the map or starts to
+        // draw, fit again whenever that size changes (the window, the side column, a layout that settles late), so
+        // the whole scene stays in view.
+        _fitTimer.Tick += (_, _) =>
+        {
+            _fitTimer.Stop();
+            FitScene();
+        };
+
+        map.SizeChanged += (_, _) =>
+        {
+            if (_keepSceneInView)
+            {
+                _fitTimer.Stop();
+                _fitTimer.Start();
+            }
+        };
+
+        map.PreviewMouseDown += (_, _) => _keepSceneInView = false;
+        map.PreviewMouseWheel += (_, _) => _keepSceneInView = false;
+
+        FitScene();
+    }
+
+    /// <summary>
+    /// Shows the whole scene: the exact extent, not the nearest tile level, as there are no tiles to stay sharp for.
+    /// </summary>
+    private void FitScene()
+    {
+        if (DataContext is MapViewModelBase presenter && map.ActualWidth > 0 && map.ActualHeight > 0)
+            presenter.ZoomToExtent(SnappingScene.Extent, isExactExtent: true, isNewExtent: true);
     }
 
     /// <summary>
@@ -96,7 +133,7 @@ public partial class SnappingSample : UserControl
     private static void AddSketch(MapViewModelBase presenter)
         => presenter.AddDrawingItem(SnappingScene.SketchedPlot(), SketchName, SnappingScene.SketchedPlotStyle());
 
-    /// <summary>Removes every drawing and puts the sketched plot back.</summary>
+    /// <summary>Removes every drawing, puts the sketched plot back and shows the whole scene.</summary>
     private void OnStartOver(object sender, RoutedEventArgs e)
     {
         if (DataContext is not MapViewModelBase presenter)
@@ -105,5 +142,10 @@ public partial class SnappingSample : UserControl
         presenter.RemoveAllDrawingItems();
 
         AddSketch(presenter);
+
+        // back to the whole scene, and kept in view again
+        _keepSceneInView = true;
+
+        FitScene();
     }
 }

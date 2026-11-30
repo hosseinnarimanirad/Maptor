@@ -221,7 +221,7 @@
                     <iconPacks:PackIconMaterial Kind="FilterOff" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
                 </Button>
 
-                <!-- Live layers (server paging): the server's totals do not count unsaved edits; the toggle lists only those -->
+                <!-- while edits are pending: the toggle lists only the unsaved rows (a Live table's totals do not count them) -->
                 <ToggleButton Style="{StaticResource FeatureTable.ToggleButton}"
                               Margin="4,0,0,0"
                               IsChecked="{Binding ShowUnsavedChangesOnly, Mode=TwoWay}"

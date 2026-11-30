@@ -3364,6 +3364,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} unsaved changes.
+        /// </summary>
+        public static string featureTable_unsavedChangesCount {
+            get {
+                return ResourceManager.GetString("featureTable_unsavedChangesCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} unsaved changes (not included in the totals).
         /// </summary>
         public static string featureTable_unsavedChangesNote {
@@ -5439,6 +5448,132 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string layerSettings_symbology_title {
             get {
                 return ResourceManager.GetString("layerSettings_symbology_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Added.
+        /// </summary>
+        public static string layerSettings_trackChanges_added {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_added", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Updated.
+        /// </summary>
+        public static string layerSettings_trackChanges_updated {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_updated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deleted.
+        /// </summary>
+        public static string layerSettings_trackChanges_deleted {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_deleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Feature.
+        /// </summary>
+        public static string layerSettings_trackChanges_columnFeature {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_columnFeature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change.
+        /// </summary>
+        public static string layerSettings_trackChanges_columnChange {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_columnChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What changed.
+        /// </summary>
+        public static string layerSettings_trackChanges_columnWhat {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_columnWhat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time.
+        /// </summary>
+        public static string layerSettings_trackChanges_columnTime {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_columnTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to geometry.
+        /// </summary>
+        public static string layerSettings_trackChanges_geometry {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_geometry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No unsaved changes in this layer..
+        /// </summary>
+        public static string layerSettings_trackChanges_empty {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo selected.
+        /// </summary>
+        public static string layerSettings_trackChanges_undoSelected {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_undoSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo all.
+        /// </summary>
+        public static string layerSettings_trackChanges_undoAll {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_undoAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} changes undone..
+        /// </summary>
+        public static string layerSettings_trackChanges_undone {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_undone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes saved..
+        /// </summary>
+        public static string layerSettings_trackChanges_saved {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_saved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The changes could not be saved:.
+        /// </summary>
+        public static string layerSettings_trackChanges_failed {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_failed", resourceCulture);
             }
         }
         
