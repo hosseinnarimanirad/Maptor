@@ -333,23 +333,24 @@ public static class Sta_GeometryExtensions
     {
         switch (geometry.Type)
         {
+            // a point carries its z and m as values; the other types must say that their positions have them
             case GeometryType.Point:
                 return geometry.PointToEsriJsonPoint();
 
             case GeometryType.LineString:
-                return geometry.LineStringToEsriJsonPolyline();
+                return WithDimensionFlags<T>(geometry.LineStringToEsriJsonPolyline());
 
             case GeometryType.Polygon:
-                return geometry.PolygonToEsriJsonPolygon();
+                return WithDimensionFlags<T>(geometry.PolygonToEsriJsonPolygon());
 
             case GeometryType.MultiPoint:
-                return geometry.MultiPointToEsriJsonMultiPoint();
+                return WithDimensionFlags<T>(geometry.MultiPointToEsriJsonMultiPoint());
 
             case GeometryType.MultiLineString:
-                return geometry.MultiLineStringToEsriJsonPolyline();
+                return WithDimensionFlags<T>(geometry.MultiLineStringToEsriJsonPolyline());
 
             case GeometryType.MultiPolygon:
-                return geometry.MultiPolygonToEsriJsonMultiPolygon();
+                return WithDimensionFlags<T>(geometry.MultiPolygonToEsriJsonMultiPolygon());
 
             case GeometryType.GeometryCollection:
             case GeometryType.CircularString:
@@ -362,6 +363,15 @@ public static class Sta_GeometryExtensions
 
     }
 
+    /// <summary>Sets hasZ / hasM from the point type: without them a reader takes [x, y, z] for a 2D position.</summary>
+    private static EsriJsonGeometry WithDimensionFlags<T>(EsriJsonGeometry esriGeometry) where T : IPoint
+    {
+        esriGeometry.HasZ = typeof(IHasZ).IsAssignableFrom(typeof(T));
+        esriGeometry.HasM = typeof(IHasM).IsAssignableFrom(typeof(T));
+
+        return esriGeometry;
+    }
+
     private static double?[] GetEsriJsonObjectPoint<T>(T point) where T : IPoint, new()
     {
         if (point.IsNaN())
@@ -371,6 +381,7 @@ public static class Sta_GeometryExtensions
         {
             PointZM pzm => [pzm.X, pzm.Y, pzm.Z, pzm.M],
             PointZ pz => [pz.X, pz.Y, pz.Z],
+            PointM pm => [pm.X, pm.Y, pm.M],
             _ => [point.X, point.Y]
         };
 
@@ -462,6 +473,10 @@ public static class Sta_GeometryExtensions
         else if (point is PointZ pointZ)
         {
             result.Z = pointZ.Z;
+        }
+        else if (point is PointM pointM)
+        {
+            result.M = pointM.M;
         }
 
         return result;

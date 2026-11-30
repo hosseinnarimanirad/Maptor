@@ -391,6 +391,11 @@ public class DxfReader
                         features.Add(CreateFeature(geometry, entityType, meta, layerColors,
                             IsAnnotationEntityType(entityType) || IsAnnotationLayer(meta.Layer)));
                 }
+                else if (entityType == "SEQEND")
+                {
+                    // the end of the attributes of an INSERT
+                    SkipToNextEntity(lines, ref i_entity);
+                }
                 else
                 {
                     // Skip unknown entity
@@ -404,6 +409,20 @@ public class DxfReader
         }
 
         return features;
+    }
+
+    /// <summary>
+    /// Moves from the type line of an entity to the "0" group code that starts the next one, reading the
+    /// entity's own data as code/value pairs. SEQEND needs this: its last pair is usually its layer, and
+    /// the name of the default layer is "0". Looking for the next line that says "0" stops on that layer
+    /// name, and the real marker after it is then taken for an entity type, so the next entity is lost.
+    /// </summary>
+    private static void SkipToNextEntity(string[] lines, ref int index)
+    {
+        index++; // past the type line
+
+        while (index < lines.Length - 1 && lines[index].Trim() != "0")
+            index += 2;
     }
 
     /// <summary>
@@ -1296,7 +1315,10 @@ public class DxfReader
                 var nextEntity = lines[index].Trim();
                 if (nextEntity == "VERTEX")
                 {
-                    // Start parsing vertices
+                    // Start parsing vertices. Step back to the "0" before VERTEX: the vertex loop below
+                    // starts on that marker. Without it the first vertex was skipped, and a polyline on
+                    // layer "0" lost every vertex (the layer name was taken for the marker).
+                    index--;
                     break;
                 }
                 else if (nextEntity == "SEQEND" || nextEntity != "VERTEX")
@@ -1368,7 +1390,8 @@ public class DxfReader
                 }
                 else if (entityType == "SEQEND")
                 {
-                    index++;
+                    // leave the position on the marker of the entity after SEQEND, as every parser does
+                    SkipToNextEntity(lines, ref index);
                     break;
                 }
                 else
@@ -1725,6 +1748,10 @@ public class DxfReader
                 {
                     if (geometry != null)
                         block.LocalGeometries.Add(geometry);
+                }
+                else if (entityType == "SEQEND")
+                {
+                    SkipToNextEntity(lines, ref index);
                 }
                 else
                 {

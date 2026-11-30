@@ -4,8 +4,9 @@ Working source for the format-comparison images: one table per group, plus a sum
 the groups. Each table has two parts: **what the format allows** (the specification) and **what
 Maptor does with it** (checked against the code on 2026-11-29, and against sample files
 from other software on 2026-11-30: see the [I/O check](io-check-2026-11-30.md), whose problem numbers
-A1–A14 and B1–B11 are used below). GML, the GeoJSON and Esri JSON export and the DXF export were fixed the
-same day; the open issues of shapefile, KML, GeoParquet, GeoTIFF and Cesium terrain are described in
+A1–A14 and B1–B11 are used below). GML, Esri JSON, GeoJSON, DXF, KML and KMZ, GeoParquet and
+Cesium terrain were fixed the same day; the open issues of shapefile and GeoTIFF, and what is left in the
+others, are described in
 [`../future-improvements/format-io-open-issues.md`](../future-improvements/format-io-open-issues.md). Images:
 [`images/formats-summary.png`](images/formats-summary.png),
 [`images/formats-vector.png`](images/formats-vector.png).
@@ -52,16 +53,16 @@ MVT (tiles section): outer rings are clockwise with the y axis pointing down (sp
 | | Read | Write | Notes and gaps |
 |---|---|---|---|
 | Shapefile | ✓ | ✓ | PointZ records without M are not read (A6); exported UTF-8 text is cut (B2). Reads 2D/Z/M/ZM into the Esri shape classes; converting to Maptor geometry drops Z/M; writes 2D only, one type per file; MultiPatch not supported; `.cpg` read, feature writers use code page 1256 |
-| GeoJSON | ✓ | ✓ | A polygon with Z throws; `crs` member ignored (SRID given by caller); no GeometryCollection |
+| GeoJSON | ✓ | ✓ | Z is read but features are 2D; `crs` member ignored (SRID given by caller); no GeometryCollection |
 | TopoJSON | ◐ | ✓ | Only quantized topologies are read (A7); 2D; writer shares only identical whole arcs (no split at junctions) |
-| KML / KMZ | ✓ | ✓ | Written attributes have no `Schema`, so other tools do not see them (B4); a KMZ with linked files is not read (A9). Styles read and written; feature read drops Z and flattens folders; only `SimpleData` attributes |
+| KML / KMZ | ✓ | ✓ | Attributes written with a `Schema` (all text) and read from `SimpleData` and `Data`; a KMZ with linked documents inside it is read. Styles read and written; feature read drops Z and flattens folders; only `SimpleData` attributes |
 | GPX | ✓ | ✓ | Model keeps `ele` and time; the map import keeps only waypoint elevation; writer: points and lines, no elevation or time |
 | GML 2 / 3 | ✓ | ✓ | Single geometries only (no features, no attributes), with Z; reads GML 2, 3.1 and 3.2, also latitude-first files; GML 3 output is the same as SQL Server's; no curves or surfaces |
-| DXF | ✓ | ✓ | Layer and colour per feature; curves densified; reader 2D; release 12 `POLYLINE` files give nothing (A8); writer: one closed polyline per ring, Z = 0, one layer "0", no attributes |
-| Esri JSON | ◐ | ✓ | A feature set with Z or M throws (A10); rings written closed, outer ring clockwise; no curves |
+| DXF | ✓ | ✓ | Layer and colour per feature; curves densified; reader 2D, old-style `POLYLINE`/`VERTEX` included; writer: one closed polyline per ring, Z = 0, one layer "0", no attributes |
+| Esri JSON | ✓ | ✓ | Z and M read and written at the geometry level (features are 2D); rings written closed, outer ring clockwise; no curves |
 | SVG | ✓ | ✓ | All path commands; Béziers and arcs flattened into segments; no SRS |
 | EPS | ✓ | ✓ | One geometry per file; Béziers become 10 segments; coordinates written as they are, so a layer in degrees is a tiny drawing (B10, SVG too) |
-| GeoParquet | ◐ | ✓ | Files from current pyarrow are not read: the Parquet.Net package is too old (A2). Z/M dropped; one row group, all in memory; CRS other than WGS 84 written as `"EPSG:n"`; not wired to the map |
+| GeoParquet | ✓ | ✓ | WKB encoding only (a GeoArrow-encoded file gets a clear error); files that use the new native geometry type of Parquet are not read. Z/M dropped; one row group, all in memory; CRS other than WGS 84 written as `"EPSG:n"`; not wired to the map |
 | CSV / TSV | ✓ | ✓ | Points from x/y columns, with a source SRID; quoted fields are not unquoted (A11); layer export not implemented (drawing items only) |
 
 ## 2. Containers
@@ -114,7 +115,7 @@ MVT (tiles section): outer rings are clockwise with the y axis pointing down (sp
 | MBTiles | ✓ raster + vector | ✗ | TMS rows converted to z/x/y |
 | PMTiles | ✓ | ◐ | Reader and writer handle leaf directories (root stays within 16 KB). Writer keeps everything in memory and does not de-duplicate, so it suits tile sets that fit in RAM. **No map layer uses PMTiles yet.** |
 | Mapbox Vector Tiles | ✓ | ✗ | Several layers per tile, typed values |
-| Cesium terrain | ✗ | ✗ | Neither reader follows the published format: no real tile is read (A3, A4) |
+| Cesium terrain | ✓ | ✗ | quantized-mesh-1.0 (with extensions) and heightmap-1.0, gzip-compressed or plain |
 
 ## 4. Raster / grid
 

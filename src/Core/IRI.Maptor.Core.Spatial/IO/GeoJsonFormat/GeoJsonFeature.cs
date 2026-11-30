@@ -92,14 +92,9 @@ public class GeoJsonFeature
 
         var geometry = this.Geometry.Parse(isLongitudeFirst, effectiveSourceSrid);
 
-        // Convert IGeometry to Geometry<Point> for projection
-        Geometry<Point> pointGeometry = geometry switch
-        {
-            Geometry<PointZM> gzm => Geometry<Point>.Create(gzm.Points.Select(p => new Point(p.X, p.Y)).ToList(), geometry.Type, geometry.Srid),
-            Geometry<PointZ> gz => Geometry<Point>.Create(gz.Points.Select(p => new Point(p.X, p.Y)).ToList(), geometry.Type, geometry.Srid),
-            Geometry<Point> g => g,
-            _ => throw new NotSupportedException($"Unsupported geometry type: {geometry.GetType()}")
-        };
+        // features are 2D: Z and M are left out here. ConvertFrom walks rings and parts, so a polygon or a
+        // multi-part geometry with Z is handled like a point or a line.
+        Geometry<Point> pointGeometry = Geometry<Point>.ConvertFrom(geometry);
 
         return new Feature<Point>()
         {

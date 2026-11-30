@@ -19,56 +19,59 @@ public static class QuantizedMeshReader
         if (!File.Exists(filePath))
             throw new FileNotFoundException($"Terrain file not found: {filePath}");
 
-        using var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
-        using var reader = new BinaryReader(stream);
-
-        return Read(reader);
+        return Read(TerrainTileBytes.Read(filePath));
     }
 
     /// <summary>
-    /// Reads quantized mesh data from a stream
+    /// Reads quantized mesh data from a stream (gzip-compressed or plain)
     /// </summary>
     /// <param name="stream">Stream containing terrain data</param>
     /// <returns>Parsed quantized mesh data</returns>
-    public static QuantizedMeshData Read(Stream stream)
+    public static QuantizedMeshData Read(Stream stream) => Read(TerrainTileBytes.Read(stream));
+
+    private static QuantizedMeshData Read(byte[] tile)
     {
-        using var reader = new BinaryReader(stream);
+        using var reader = new BinaryReader(new MemoryStream(tile));
+
         return Read(reader);
     }
 
     /// <summary>
-    /// Reads quantized mesh data from a binary reader
+    /// Reads quantized mesh data from a binary reader positioned at the start of an uncompressed tile.
+    /// Layout (quantized-mesh-1.0): an 88-byte header; the vertex count; the u, v and height arrays, each
+    /// vertexCount unsigned 16-bit values holding zig-zag encoded differences; padding to the index size;
+    /// the triangle count and the high-water-mark encoded indices; four edge lists (west, south, east,
+    /// north); then optional extensions. Indices are 16-bit, or 32-bit when the tile has more than
+    /// 65,536 vertices.
     /// </summary>
     /// <param name="reader">Binary reader positioned at the start of terrain data</param>
     /// <returns>Parsed quantized mesh data</returns>
     public static QuantizedMeshData Read(BinaryReader reader)
     {
+        long start = reader.BaseStream.Position;
+
         var data = new QuantizedMeshData
         {
             Header = ReadHeader(reader)
         };
 
-        // Read vertex data
         data.VertexCount = reader.ReadUInt32();
 
-        // Read U coordinates (zigzag decoded deltas)
         data.U = ReadQuantizedVertexData(reader, data.VertexCount);
-
-        // Read V coordinates (zigzag decoded deltas)
         data.V = ReadQuantizedVertexData(reader, data.VertexCount);
-
-        // Read height values (zigzag decoded deltas)
         data.Height = ReadQuantizedVertexData(reader, data.VertexCount);
 
-        // Read triangle indices (high water mark encoded)
-        uint triangleCount = reader.ReadUInt32();
-        data.Indices = ReadIndices(reader, triangleCount * 3);
+        bool wideIndices = data.VertexCount > 65536;
 
-        // Read edge indices
-        data.WestIndices = ReadEdgeIndices(reader);
-        data.SouthIndices = ReadEdgeIndices(reader);
-        data.EastIndices = ReadEdgeIndices(reader);
-        data.NorthIndices = ReadEdgeIndices(reader);
+        SkipPadding(reader, start, wideIndices ? 4 : 2);
+
+        uint triangleCount = reader.ReadUInt32();
+        data.Indices = ReadIndices(reader, triangleCount * 3, wideIndices);
+
+        data.WestIndices = ReadEdgeIndices(reader, wideIndices);
+        data.SouthIndices = ReadEdgeIndices(reader, wideIndices);
+        data.EastIndices = ReadEdgeIndices(reader, wideIndices);
+        data.NorthIndices = ReadEdgeIndices(reader, wideIndices);
 
         // Read optional extensions if any data remains
         if (reader.BaseStream.Position < reader.BaseStream.Length)
@@ -110,7 +113,7 @@ public static class QuantizedMeshReader
     }
 
     /// <summary>
-    /// Reads quantized vertex data with zigzag decoding
+    /// Reads one vertex array: each stored value is the zig-zag encoded difference from the value before it.
     /// </summary>
     private static ushort[] ReadQuantizedVertexData(BinaryReader reader, uint count)
     {
@@ -119,9 +122,7 @@ public static class QuantizedMeshReader
 
         for (int i = 0; i < count; i++)
         {
-            // Decode zigzag-encoded delta
-            int delta = DecodeZigZag(reader);
-            value += delta;
+            value += DecodeZigZag(reader.ReadUInt16());
             result[i] = (ushort)value;
         }
 
@@ -129,18 +130,17 @@ public static class QuantizedMeshReader
     }
 
     /// <summary>
-    /// Reads triangle indices with high water mark encoding
+    /// Reads triangle indices with high water mark encoding: a stored 0 means "the next unused vertex".
     /// </summary>
-    private static uint[] ReadIndices(BinaryReader reader, uint count)
+    private static uint[] ReadIndices(BinaryReader reader, uint count, bool wideIndices)
     {
         var result = new uint[count];
         uint highest = 0;
 
         for (int i = 0; i < count; i++)
         {
-            uint code = DecodeVariableLengthUInt(reader);
+            uint code = ReadIndex(reader, wideIndices);
 
-            // Decode high water mark
             result[i] = highest - code;
 
             if (code == 0)
@@ -153,19 +153,31 @@ public static class QuantizedMeshReader
     }
 
     /// <summary>
-    /// Reads edge indices for tile stitching
+    /// Reads the vertices on one edge of the tile, used to stitch neighbouring tiles
     /// </summary>
-    private static uint[] ReadEdgeIndices(BinaryReader reader)
+    private static uint[] ReadEdgeIndices(BinaryReader reader, bool wideIndices)
     {
         uint count = reader.ReadUInt32();
         var indices = new uint[count];
 
         for (int i = 0; i < count; i++)
         {
-            indices[i] = reader.ReadUInt32();
+            indices[i] = ReadIndex(reader, wideIndices);
         }
 
         return indices;
+    }
+
+    private static uint ReadIndex(BinaryReader reader, bool wideIndices)
+        => wideIndices ? reader.ReadUInt32() : reader.ReadUInt16();
+
+    /// <summary>The index data starts on a multiple of its value size, counted from the start of the tile.</summary>
+    private static void SkipPadding(BinaryReader reader, long tileStart, int alignment)
+    {
+        long offset = (reader.BaseStream.Position - tileStart) % alignment;
+
+        if (offset != 0)
+            reader.BaseStream.Seek(alignment - offset, SeekOrigin.Current);
     }
 
     /// <summary>
@@ -191,8 +203,10 @@ public static class QuantizedMeshReader
                     break;
 
                 case QuantizedMeshExtensionId.Metadata:
+                    // the JSON text follows its own 4-byte length
                     byte[] metadataBytes = reader.ReadBytes((int)extensionLength);
-                    extensions.Metadata = System.Text.Encoding.UTF8.GetString(metadataBytes);
+                    int jsonStart = metadataBytes.Length >= 4 ? 4 : 0;
+                    extensions.Metadata = System.Text.Encoding.UTF8.GetString(metadataBytes, jsonStart, metadataBytes.Length - jsonStart);
                     break;
 
                 default:
@@ -206,32 +220,9 @@ public static class QuantizedMeshReader
     }
 
     /// <summary>
-    /// Decodes a zigzag-encoded signed integer
+    /// Decodes a zigzag-encoded signed integer (0, -1, 1, -2, 2 ... stored as 0, 1, 2, 3, 4 ...)
     /// </summary>
-    private static int DecodeZigZag(BinaryReader reader)
-    {
-        uint encoded = DecodeVariableLengthUInt(reader);
-        return (int)((encoded >> 1) ^ (-(int)(encoded & 1)));
-    }
-
-    /// <summary>
-    /// Decodes a variable-length encoded unsigned integer
-    /// </summary>
-    private static uint DecodeVariableLengthUInt(BinaryReader reader)
-    {
-        uint result = 0;
-        byte shift = 0;
-        byte b;
-
-        do
-        {
-            b = reader.ReadByte();
-            result |= (uint)(b & 0x7F) << shift;
-            shift += 7;
-        } while ((b & 0x80) != 0);
-
-        return result;
-    }
+    private static int DecodeZigZag(ushort encoded) => (encoded >> 1) ^ -(encoded & 1);
 
     /// <summary>
     /// Decodes oct-encoded normals to 3D vectors

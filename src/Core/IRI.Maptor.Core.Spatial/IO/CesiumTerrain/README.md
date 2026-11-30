@@ -19,6 +19,11 @@ to raster DEMs; it does not write `.terrain` files. Ships in the
 | Raster DEM → in-memory terrain data | Yes | `HeightmapRasterConverter.FromRasterGeoTiff`, `QuantizedMeshRasterConverter.FromRasterGeoTiff` |
 | Write `.terrain` files (either format) | No | — |
 
+Both readers take a tile as a file or a stream, gzip-compressed (as terrain servers send them) or plain.
+A heightmap-1.0 tile is 65 x 65 heights in 1/5 m units above -1000 m, followed by a child-tile mask and a water mask;
+`HeightmapData` gives the heights in metres and the two masks. A file that is only a square grid of 16-bit values is
+read as signed metres. Quantized-mesh tiles with more than 65,536 vertices use 32-bit indices, which are supported.
+
 ## Usage
 
 ### Auto-detection and reading

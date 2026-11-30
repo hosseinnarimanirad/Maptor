@@ -248,12 +248,21 @@ public static class KmlWriter
 
         XNamespace kml = KmlNamespace;
 
+        // attributes are written as SchemaData; without a Schema that declares their names, other software
+        // (GDAL, and so QGIS) does not show them
+        var schema = CreateAttributeSchema(features, kml);
+
         var placemarks = features.Select(f =>
-            CreatePlacemarkFromFeature(f, kml)).ToArray();
+            CreatePlacemarkFromFeature(f, kml, schema is null ? null : "#" + AttributeSchemaId)).ToArray();
 
         var document = new XElement(kml + "Document");
 
         AddSharedStyles(document, features, kml);
+
+        if (schema != null)
+        {
+            document.Add(schema);
+        }
 
         foreach (var placemark in placemarks)
         {
@@ -396,9 +405,35 @@ public static class KmlWriter
         return placemark;
     }
 
+    private const string AttributeSchemaId = "attributes";
+
+    /// <summary>
+    /// A Schema with one text field for every attribute name used by the features, in first-seen order;
+    /// null when no feature has attributes. Values are written as text, so every field is a string.
+    /// </summary>
+    private static XElement? CreateAttributeSchema(IEnumerable<KmlFeature> features, XNamespace kml)
+    {
+        var names = features
+            .Where(f => f.Attributes != null)
+            .SelectMany(f => f.Attributes.Keys)
+            .Distinct()
+            .ToList();
+
+        if (names.Count == 0)
+            return null;
+
+        return new XElement(kml + "Schema",
+            new XAttribute("name", AttributeSchemaId),
+            new XAttribute("id", AttributeSchemaId),
+            names.Select(name => new XElement(kml + "SimpleField",
+                new XAttribute("type", "string"),
+                new XAttribute("name", name))));
+    }
+
     private static XElement CreatePlacemarkFromFeature(
         KmlFeature feature,
-        XNamespace kml)
+        XNamespace kml,
+        string? schemaUrl = null)
     {
         var placemark = new XElement(kml + "Placemark");
 
@@ -422,8 +457,14 @@ public static class KmlWriter
                     new XAttribute("name", kvp.Key),
                     kvp.Value));
 
-            placemark.Add(new XElement(kml + "ExtendedData",
-                new XElement(kml + "SchemaData", simpleDataElements)));
+            var schemaData = new XElement(kml + "SchemaData", simpleDataElements);
+
+            if (!string.IsNullOrEmpty(schemaUrl))
+            {
+                schemaData.Add(new XAttribute("schemaUrl", schemaUrl));
+            }
+
+            placemark.Add(new XElement(kml + "ExtendedData", schemaData));
         }
 
         var geometryElement = CreateGeometryElement(feature.Geometry, kml);

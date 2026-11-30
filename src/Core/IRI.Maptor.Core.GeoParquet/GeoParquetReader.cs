@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json;
 using IRI.Maptor.Extensions;
 using IRI.Maptor.Core.Common.Primitives;
@@ -28,6 +29,15 @@ public static class GeoParquetReader
         // Read GeoParquet metadata
         var metadata = ReadMetadata(parquetReader);
         var geometryColumnName = metadata.PrimaryColumn ?? options.GeometryColumnName;
+
+        // GeoParquet 1.1 also allows GeoArrow encodings ("point", "polygon", ...), where the column is nested lists
+        // of coordinates. Only WKB is read here; say so instead of failing later with "column not found".
+        if (metadata.Columns.TryGetValue(geometryColumnName, out var geometryColumn)
+            && !string.IsNullOrEmpty(geometryColumn.Encoding)
+            && !string.Equals(geometryColumn.Encoding, "WKB", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new NotSupportedException($"Geometry encoding '{geometryColumn.Encoding}' of column '{geometryColumnName}' is not supported. Only WKB is read.");
+        }
 
         // Get schema
         var schema = parquetReader.Schema;

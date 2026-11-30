@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 
 namespace IRI.Maptor.Core.Spatial.IO.CesiumTerrain;
 
@@ -41,39 +42,21 @@ public static class TerrainReader
         if (!File.Exists(filePath))
             throw new FileNotFoundException($"File not found: {filePath}");
 
-        var fileInfo = new FileInfo(filePath);
-        long fileSize = fileInfo.Length;
-
-        // Check if it's heightmap format (fixed grid size)
+        // Check if it is heightmap format (fixed sizes)
         if (HeightmapReader.IsHeightmapFormat(filePath))
             return TerrainFormat.Heightmap;
 
-        // Check if it starts with quantized-mesh header (88 bytes minimum)
-        if (fileSize >= 88)
+        // Otherwise it is a quantized mesh if it reads as one into a consistent mesh
+        try
         {
-            try
-            {
-                using var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
-                using var reader = new BinaryReader(stream);
+            var mesh = QuantizedMeshReader.Read(filePath);
 
-                // Try to read as quantized-mesh (has specific structure)
-                // Read first few bytes to validate header
-                double centerX = reader.ReadDouble();
-                double centerY = reader.ReadDouble();
-                double centerZ = reader.ReadDouble();
-
-                // ECEF coordinates should be in reasonable range (Earth radius ~6,371,000 meters)
-                double magnitude = Math.Sqrt(centerX * centerX + centerY * centerY + centerZ * centerZ);
-                
-                if (magnitude > 6_000_000 && magnitude < 7_000_000)
-                {
-                    return TerrainFormat.QuantizedMesh;
-                }
-            }
-            catch
-            {
-                // If reading fails, not quantized-mesh
-            }
+            if (mesh.IsValid() && mesh.Indices.Length > 0 && mesh.Indices.All(i => i < mesh.VertexCount))
+                return TerrainFormat.QuantizedMesh;
+        }
+        catch (Exception ex) when (ex is IOException || ex is ArgumentException || ex is OverflowException || ex is OutOfMemoryException)
+        {
+            // not a quantized mesh
         }
 
         return TerrainFormat.Unknown;

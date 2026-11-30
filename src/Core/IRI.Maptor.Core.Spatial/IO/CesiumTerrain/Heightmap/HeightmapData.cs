@@ -28,6 +28,17 @@ public class HeightmapData
     public float MaxHeight { get; set; }
 
     /// <summary>
+    /// Which of the four child tiles exist (bit 0 south-west, 1 south-east, 2 north-west, 3 north-east);
+    /// null when the file had no mask.
+    /// </summary>
+    public byte? ChildTileMask { get; set; }
+
+    /// <summary>
+    /// The water mask: one byte for the whole tile (0 land, 255 water) or 256 x 256 bytes; null when the file had none.
+    /// </summary>
+    public byte[]? WaterMask { get; set; }
+
+    /// <summary>
     /// Gets the height at a specific grid position
     /// </summary>
     public float GetHeight(int row, int col)

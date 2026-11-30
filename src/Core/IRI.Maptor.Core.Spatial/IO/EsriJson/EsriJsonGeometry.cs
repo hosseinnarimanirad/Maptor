@@ -196,13 +196,46 @@ public class EsriJsonGeometry
 
     public IGeometry Parse(int srid)
     {
-        var geomType = GetGeometryType();
-        if (HasM)
+        // A point carries its own z and m values; the other types say with hasZ / hasM how many values
+        // each position has: [x, y], [x, y, z], [x, y, m] or [x, y, z, m] (ArcGIS REST API, "Geometry objects").
+        var isPoint = GetGeometryType() == EsriJsonGeometryType.esriGeometryPoint;
+
+        var readsZ = HasZ || (isPoint && Z.HasValue);
+        var readsM = HasM || (isPoint && M.HasValue);
+
+        if (readsZ && readsM)
             return ParseInternal<PointZM>(srid, new PointZMFactory());
-        if (HasZ)
+        if (readsZ)
             return ParseInternal<PointZ>(srid, new PointZFactory());
+        if (readsM)
+            return ParseInternal<PointM>(srid, new PointMFactory());
         return ParseInternal<Point>(srid, new PointFactory());
     }
+
+    /// <summary>
+    /// One position as the point type of the geometry being built. <paramref name="values"/> are the numbers
+    /// after x and y, in file order; a value the file leaves out becomes NaN.
+    /// </summary>
+    private static T CreatePoint<T>(IPointFactory<T> factory, double x, double y, params double?[] values) where T : IPoint, new()
+    {
+        // the point type says how many values a position has
+        var coords = new double[2 + (HasZValue<T>() ? 1 : 0) + (HasMValue<T>() ? 1 : 0)];
+        coords[0] = x;
+        coords[1] = y;
+
+        for (int i = 2; i < coords.Length; i++)
+            coords[i] = i - 2 < values.Length && values[i - 2].HasValue ? values[i - 2]!.Value : double.NaN;
+
+        return factory.Create(x, y, coords);
+    }
+
+    private static bool HasZValue<T>() => typeof(IHasZ).IsAssignableFrom(typeof(T));
+
+    private static bool HasMValue<T>() => typeof(IHasM).IsAssignableFrom(typeof(T));
+
+    /// <summary>The position at <paramref name="coord"/> of a points, paths or rings array.</summary>
+    private static T CreatePoint<T>(IPointFactory<T> factory, double?[] coord) where T : IPoint, new()
+        => CreatePoint(factory, coord[0]!.Value, coord[1]!.Value, coord.Skip(2).ToArray());
 
     private IGeometry ParseInternal<T>(int srid, IPointFactory<T> factory) where T : IPoint, new()
     {
@@ -223,9 +256,8 @@ public class EsriJsonGeometry
         if (!X.HasValue || !Y.HasValue)
             return Geometry<T>.CreateEmpty(GeometryType.Point, srid);
 
-        double[] coords = ExtractCoordinates(X.Value, Y.Value, Z, M);
-
-        var point = Point.Parse<T>(coords, isLongitudeFirst: true); // Esri uses lon-lat order
+        // a point lists z before m; when it has only m, m is the one value after x and y
+        var point = HasZValue<T>() ? CreatePoint(factory, X.Value, Y.Value, Z, M) : CreatePoint(factory, X.Value, Y.Value, M);
 
         return Geometry<T>.Create(new List<T>() { point }, GeometryType.Point, srid);
     }
@@ -239,10 +271,7 @@ public class EsriJsonGeometry
         {
             if (coord != null && coord.Length >= 2 && coord[0].HasValue && coord[1].HasValue)
             {
-                double[] coords = ExtractCoordinates(coord[0].Value, coord[1].Value,
-                    coord.Length > 2 ? coord[2] : null,
-                    coord.Length > 3 ? coord[3] : null);
-                points.Add(Point.Parse<T>(coords, isLongitudeFirst: true));
+                points.Add(CreatePoint(factory, coord));
             }
         }
         return Geometry<T>.Create(points, GeometryType.MultiPoint, srid);
@@ -260,7 +289,7 @@ public class EsriJsonGeometry
         var lineStrings = new List<Geometry<T>>();
         foreach (var path in Paths)
         {
-            var points = ExtractPointsFromPath<T>(path);
+            var points = ExtractPointsFromPath<T>(path, factory);
             if (points.Count >= 2)
                 lineStrings.Add(Geometry<T>.Create(points, GeometryType.LineString, srid));
         }
@@ -286,7 +315,7 @@ public class EsriJsonGeometry
         var rings = new List<Geometry<T>>();
         foreach (var ringCoords in Rings)
         {
-            var points = ExtractPointsFromPath<T>(ringCoords);
+            var points = ExtractPointsFromPath<T>(ringCoords, factory);
             if (points.Count < 3) continue;
             // CreatePolygonRing returns a LineString that represents a closed ring (first != last)
             var ring = Geometry<T>.CreatePolygonRing(points, srid);
@@ -304,20 +333,7 @@ public class EsriJsonGeometry
 
     #region Helpers
 
-    private static double[] ExtractCoordinates(double x, double y, double? z, double? m)
-    {
-        int len = 2;
-        if (z.HasValue) len = 3;
-        if (m.HasValue) len = 4;
-        var result = new double[len];
-        result[0] = x;
-        result[1] = y;
-        if (len >= 3) result[2] = z.Value;
-        if (len >= 4) result[3] = m.Value;
-        return result;
-    }
-
-    private List<T> ExtractPointsFromPath<T>(double?[][] path) where T : IPoint, new()
+    private List<T> ExtractPointsFromPath<T>(double?[][] path, IPointFactory<T> factory) where T : IPoint, new()
     {
         var points = new List<T>();
         if (path == null) return points;
@@ -325,10 +341,7 @@ public class EsriJsonGeometry
         {
             if (coord != null && coord.Length >= 2 && coord[0].HasValue && coord[1].HasValue)
             {
-                double[] coords = ExtractCoordinates(coord[0].Value, coord[1].Value,
-                    coord.Length > 2 ? coord[2] : null,
-                    coord.Length > 3 ? coord[3] : null);
-                points.Add(Point.Parse<T>(coords, isLongitudeFirst: true));
+                points.Add(CreatePoint(factory, coord));
             }
         }
         return points;

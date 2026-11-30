@@ -21,14 +21,8 @@ public class EsriJsonFeature
 
         var geometry = this.Geometry.Parse(srid);
 
-        // Convert IGeometry to Geometry<Point> for projection
-        Geometry<Point> pointGeometry = geometry switch
-        {
-            Geometry<PointZM> gzm => Geometry<Point>.Create(gzm.Points.Select(p => new Point(p.X, p.Y)).ToList(), geometry.Type, geometry.Srid),
-            Geometry<PointZ> gz => Geometry<Point>.Create(gz.Points.Select(p => new Point(p.X, p.Y)).ToList(), geometry.Type, geometry.Srid),
-            Geometry<Point> g => g,
-            _ => throw new NotSupportedException($"Unsupported geometry type: {geometry.GetType()}")
-        };
+        // features are 2D: Z and M of the geometry are left out here (EsriJsonGeometry.Parse keeps them)
+        Geometry<Point> pointGeometry = Geometry<Point>.ConvertFrom(geometry);
 
         if (targetSrs !=null)
         {

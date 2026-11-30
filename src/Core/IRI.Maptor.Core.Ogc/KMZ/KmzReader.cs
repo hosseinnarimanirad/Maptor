@@ -18,8 +18,6 @@ namespace IRI.Maptor.Core.Ogc.Kml;
 /// </summary>
 public static class KmzReader
 {
-    private const string DefaultKmlFileName = "doc.kml";
-
     #region Public Methods
 
     /// <summary>
@@ -37,11 +35,16 @@ public static class KmzReader
         {
             using (var archive = ZipFile.OpenRead(kmzFilePath))
             {
-                var kmlContent = ExtractKmlContent(archive);
+                var kmlContent = KmzDocuments.ReadMainDocument(archive);
+
                 if (string.IsNullOrWhiteSpace(kmlContent))
                     throw new InvalidOperationException($"No KML file found in KMZ archive: {kmzFilePath}");
 
-                return KmlReader.Parse(kmlContent, targetSrid);
+                var result = KmlReader.Parse(kmlContent, targetSrid);
+
+                result.AddRange(ReadLinked(archive, text => KmlReader.Parse(text, targetSrid)));
+
+                return result;
             }
         }
         catch (InvalidDataException ex)
@@ -86,11 +89,16 @@ public static class KmzReader
         {
             using (var archive = new ZipArchive(kmzStream, ZipArchiveMode.Read, leaveOpen: false))
             {
-                var kmlContent = ExtractKmlContent(archive);
+                var kmlContent = KmzDocuments.ReadMainDocument(archive);
+
                 if (string.IsNullOrWhiteSpace(kmlContent))
                     throw new InvalidOperationException("No KML file found in KMZ archive");
 
-                return KmlReader.Parse(kmlContent, targetSrid);
+                var result = KmlReader.Parse(kmlContent, targetSrid);
+
+                result.AddRange(ReadLinked(archive, text => KmlReader.Parse(text, targetSrid)));
+
+                return result;
             }
         }
         catch (InvalidDataException ex)
@@ -118,11 +126,16 @@ public static class KmzReader
         {
             using (var archive = ZipFile.OpenRead(kmzFilePath))
             {
-                var kmlContent = ExtractKmlContent(archive);
+                var kmlContent = KmzDocuments.ReadMainDocument(archive);
+
                 if (string.IsNullOrWhiteSpace(kmlContent))
                     throw new InvalidOperationException($"No KML file found in KMZ archive: {kmzFilePath}");
 
-                return KmlReader.ParseFeatures(kmlContent, targetSrid);
+                var result = KmlReader.ParseFeatures(kmlContent, targetSrid);
+
+                result.AddRange(ReadLinked(archive, text => KmlReader.ParseFeatures(text, targetSrid)));
+
+                return result;
             }
         }
         catch (InvalidDataException ex)
@@ -163,7 +176,7 @@ public static class KmzReader
         {
             using (var archive = ZipFile.OpenRead(kmzFilePath))
             {
-                var kmlFileName = FindKmlFileName(archive);
+                var kmlFileName = KmzDocuments.FindMainDocumentName(archive);
                 return archive.Entries
                     .Where(e => !e.FullName.Equals(kmlFileName, StringComparison.OrdinalIgnoreCase))
                     .Select(e => e.FullName)
@@ -219,45 +232,27 @@ public static class KmzReader
     #region Private Helper Methods
 
     /// <summary>
-    /// Extracts KML content from a ZIP archive
+    /// What the documents linked from the main document hold (see <see cref="KmzDocuments"/>). A linked
+    /// document that cannot be parsed is left out: the main document alone decided the result before
+    /// links were followed, and it still does.
     /// </summary>
-    private static string ExtractKmlContent(ZipArchive archive)
+    private static List<T> ReadLinked<T>(ZipArchive archive, Func<string, List<T>> parse)
     {
-        var kmlFileName = FindKmlFileName(archive);
-        if (string.IsNullOrWhiteSpace(kmlFileName))
-            return null;
+        var result = new List<T>();
 
-        var entry = archive.Entries.FirstOrDefault(
-            e => e.FullName.Equals(kmlFileName, StringComparison.OrdinalIgnoreCase));
-
-        if (entry == null)
-            return null;
-
-        using (var stream = entry.Open())
-        using (var reader = new StreamReader(stream))
+        foreach (var text in KmzDocuments.ReadLinkedDocuments(archive))
         {
-            return reader.ReadToEnd();
+            try
+            {
+                result.AddRange(parse(text));
+            }
+            catch (Exception)
+            {
+                // skip this linked document
+            }
         }
-    }
 
-    /// <summary>
-    /// Finds the KML file name in the archive
-    /// Prefers "doc.kml" if present, otherwise returns the first .kml file found
-    /// </summary>
-    private static string FindKmlFileName(ZipArchive archive)
-    {
-        // First, try to find "doc.kml" (case-insensitive)
-        var docKml = archive.Entries.FirstOrDefault(
-            e => e.FullName.Equals(DefaultKmlFileName, StringComparison.OrdinalIgnoreCase));
-
-        if (docKml != null)
-            return docKml.FullName;
-
-        // Otherwise, find the first .kml file
-        var kmlFile = archive.Entries.FirstOrDefault(
-            e => e.FullName.EndsWith(".kml", StringComparison.OrdinalIgnoreCase));
-
-        return kmlFile?.FullName;
+        return result;
     }
 
     #endregion

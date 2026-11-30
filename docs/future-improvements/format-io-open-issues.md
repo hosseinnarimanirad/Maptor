@@ -1,8 +1,10 @@
-# Format I/O: open issues in shapefile, KML, GeoParquet, GeoTIFF and Cesium terrain
+# Format I/O: open issues in shapefile and GeoTIFF, and what was fixed in the other formats
 
-Status: written 2026-11-30. **No code of these five formats was changed.** Some of them work well in
-daily use and some are not used by any application yet, so each issue is described here with
-enough detail to fix it later, on its own.
+Status: written 2026-11-30, updated the same day. **Shapefile and GeoTIFF code was not changed**: shapefile
+works well in daily use and GeoTIFF needs a look at the files the applications really use first, so
+their issues are described here with enough detail to fix them later, one at a time. KML and KMZ,
+GeoParquet, Cesium terrain, and the two reading problems of DXF and GeoJSON were fixed afterwards; their
+sections say what was done and what is left.
 
 Source: the one-off check in [`../spatial-formats/io-check-2026-11-30.md`](../spatial-formats/io-check-2026-11-30.md)
 (problem numbers A… and B… are from that report). Every issue below was seen with a file: either a
@@ -33,30 +35,48 @@ Not Maptor's fault, but worth knowing: dBASE has no null (a null comes back as e
 text longer than 254 bytes; Windows-1256 has no Persian ye (U+06CC), so a file in that code page
 cannot hold it.
 
-## 2. KML and KMZ
+## 2. KML and KMZ (K1 and K2 fixed on 2026-11-30)
 
-In daily use. Reading the GDAL files was correct: 38 features in 7 folders, names, `SimpleData`
-attributes and Persian text. Round trips through Maptor's own writer and reader keep everything.
+In daily use. Reading the GDAL files was correct before the fix: 36 features in 7 folders, names,
+`SimpleData` attributes and Persian text. Round trips through Maptor's own writer and reader keep everything.
+
+**Fixed**
+
+| # | Issue | What was done |
+|---|---|---|
+| K1 (B4) | Written attributes were invisible to other software: they went into `<SchemaData><SimpleData>` with no `<Schema>` declaring the fields. GDAL listed none of them. | The writer adds one `<Schema id="attributes">` with a `SimpleField` (type string) for every attribute name, and each `SchemaData` points at it with `schemaUrl="#attributes"`. Nothing else in the output changed, so a file from the new writer is still read by older versions of Maptor, and files written before still read (there is a test for each). GDAL now shows every attribute. Tried first on a copy of an exported file with only this change. Google Earth was not tried. |
+| — | The reader did not read untyped attributes, `<Data name="…"><value>…</value></Data>`, the form Google Earth writes. Found while reading the code for K1. | The reader reads them as well as `SimpleData`. Nothing it read before changes. |
+| K2 (A9) | A KMZ whose `doc.kml` only links to other files inside the archive (`NetworkLink`, as GDAL's LIBKML driver writes) gave nothing. | `KmzDocuments` finds the documents linked from the main one, directly or through another linked document, each once; `KmzReader` adds their features to those of the main document. A link to the web, to a missing entry or out of the archive is ignored, and a linked document that cannot be parsed is skipped, so an archive that read before reads the same. |
+
+**Still open**
 
 | # | Issue | Where | How it shows | Suggested fix | Size | Risk |
 |---|---|---|---|---|---|---|
-| K1 (B4) | **Written attributes are invisible to other software.** They go into `<ExtendedData><SchemaData><SimpleData name="…">`, but the file has no `<Schema>` declaring those fields and the `SchemaData` has no `schemaUrl`. | `KML/KmlWriter.cs` (about line 420), `KML/KmlDecorator.cs` | GDAL (LIBKML) lists no attribute columns (Google Earth was not tried). Geometry, names and styles are fine, and Maptor reads its own files back completely. | Either add a `<Schema id="…">` with one `SimpleField` per attribute and `schemaUrl="#…"`, or write untyped `<Data name="…"><value>` elements, which need no schema. The second is smaller. | M | Medium: the reader must keep reading files written before the change |
-| K2 (A9) | **A KMZ whose `doc.kml` links to other files inside the archive gives nothing.** GDAL's LIBKML driver writes one KML per layer and a `doc.kml` of `NetworkLink`s. | `KMZ/KmzReader.cs`: only `doc.kml` (or the first `.kml`) is read | 0 features, then "empty file". | Follow `NetworkLink/Link/href` to entries inside the same archive. | M | Low |
 | K3 | **Altitude is dropped** on reading: the reader returns `Geometry<Point>`. | `KML/KmlReader.cs` | 3D tracks become 2D. | As S3. | L | Medium |
 | K4 | **Folders are flattened**: the map groups features by geometry type, not by folder. | `MapViewModelBase.AddKmlfile` | A file with many folders becomes three sub-layers. | A design decision, not a bug. | — | — |
+| K5 | **Saving a multi-file KMZ writes one `doc.kml`.** The map saves a KMZ layer by rewriting the archive from its features; an archive that came as several linked documents becomes a single document. | `KmzDataSource` | The data is kept; the file's inner layout is not. | Only matters if the layout must survive; then write the documents back one by one. | M | Low |
+| K6 | **Attribute types are all text** in the written `Schema`. | `KmlWriter.CreateAttributeSchema` | Other software reads numbers as text. | Declare `int` / `float` when every value of a field parses as one. Left out so that a value such as `007` is never changed. | S | Low |
 
 ## 3. GeoParquet
 
 Not used by an application yet (no import or export on the map). Maptor writes valid files: geopandas
-read all of them, including mixed geometry types and a UTM file.
+reads all of them, including mixed geometry types and a UTM file.
+
+**Fixed on 2026-11-30**
+
+| # | Issue | What was done |
+|---|---|---|
+| P1 (A2) | Files written by current pyarrow could not be read: 8 of 9 files from geopandas 1.2 with pyarrow 26 failed inside the `Parquet.Net` package, while the file metadata was read (`don't know how to skip type 14`). | `Parquet.Net` 4.15.0 → **5.1.1** in `Directory.Packages.props`. No code change was needed and all 9 files now read, with the right values and CRS. 4.25.0 still failed. 5.1.1 is the newest version that fits: 5.2 and later need a newer `System.Text.Json` than the repository pins (9.0.7), 5.4 and later need version 10, and 5.6 and 6.x no longer support .NET Standard. Only the test project references this library, so no application is affected. |
+| P4 | A file with a GeoArrow geometry encoding (GeoParquet 1.1: `point`, `polygon`, …) failed with "geometry column not found". | Still not read, but the reader now says so: `NotSupportedException: Geometry encoding 'multipolygon' … Only WKB is read.` |
+
+**Still open**
 
 | # | Issue | Where | How it shows | Suggested fix | Size | Risk |
 |---|---|---|---|---|---|---|
-| P1 (A2) | **Files written by current pyarrow cannot be read.** 8 of 9 files from geopandas 1.2 with pyarrow 26, and the GeoParquet specification's own example file, fail while the file footer is read. | The `Parquet.Net` package, version 4.15.0 (`Directory.Packages.props`). Not Maptor's code: the footer has fields this version does not know. | `InvalidOperationException: don't know how to skip type 14` (or `Set`, `Stop`). One small points file happened to read. | Upgrade `Parquet.Net` (5.x changed parts of its API, so the reader and writer need a pass) and rerun the reference files. | M | Medium: a package upgrade |
-| P2 (B11) | **A CRS other than WGS 84 is written as the text `EPSG:n`.** The specification wants a PROJJSON object, or `null` for unknown. | `GeoParquetMetadata.CrsFor` | geopandas and GDAL accept the text; a strict reader may not. | Write PROJJSON; needs a PROJJSON writer for the supported projections. Until then the choice is `EPSG:n` (works in practice) or `null` (loses the CRS). | M | Low |
+| P2 (B11) | **A CRS other than WGS 84 is written as the text `EPSG:n`.** The specification wants a PROJJSON object, or `null` for unknown. | `GeoParquetMetadata.CrsFor` | geopandas reads the file with the right CRS; a strict reader may not. | Write PROJJSON; needs a PROJJSON writer for the supported projections. Until then the choice is `EPSG:n` (works in practice) or `null` (loses the CRS). | M | Low |
 | P3 | **Z and M are dropped**, on reading and writing. | reader and writer use `Geometry<Point>` | 3D files become 2D. | As S3. | L | Medium |
-| P4 | **GeoArrow geometry encoding** (GeoParquet 1.1) is not read; only WKB. Not confirmed separately: the test file failed earlier, at P1. | `GeoParquetReader` | — | Check again after P1. | — | — |
 | P5 | **Everything is read into memory, one row group.** | reader and writer | Fine for small files; a large file needs paging. | Later. | M | Low |
+| P6 | **Files that use the new native geometry type of Parquet are not read.** The current example file of the GeoParquet repository (it calls itself version 2.0.0) is one: `Parquet.Net` 5.1.1 returns no file metadata for it, so the reader reports that the `geo` key is missing. Why the package returns none was not looked into; the native type is the likely reason. | the package | "GeoParquet metadata ('geo' key) not found". | Needs a `Parquet.Net` version that knows the type, which means leaving .NET Standard 2.1 for this library. | L | — |
 
 ## 4. GeoTIFF
 
@@ -73,20 +93,60 @@ work. The likely reason is in G1: they come from Esri software.
 | G4 (B6) | **Files from `TiffWriter` are not valid for GDAL.** Both a float32 grid and an 8-bit RGB image: "failed to read directory at offset …". Maptor's own reader cannot read them back either. Other viewers were not tried, so it is not known whether they tolerate these files. | `GeoTiff/TiffWriter.cs` | GDAL refuses the file, and QGIS reads rasters through GDAL. | Compare the written directory (offset, entry count, tag order: tags must be in ascending order) with the TIFF 6.0 layout. The cause was not looked for. | M | Medium: the map's image export uses it |
 | G5 | **A GeoTIFF is placed on the map only with a world file beside it.** The map's data source asks for a world file even for kind `GeoTiff`. | `GeoRasterFileDataSource.LoadAsync` | An RGB GeoTIFF with only its internal georeferencing is not loaded (the data source is null). | Use `GeoTiffMetadata` when no world file exists. Depends on G1. | S | Low |
 
-## 5. Cesium terrain
+## 5. Cesium terrain (fixed on 2026-11-30)
 
-Not used by an application yet. **Neither reader follows the published format**; a real tile from a
-public test set fails.
+Not used by an application yet. Before the fix neither reader followed the published format and a
+real tile failed. Now a real quantized-mesh tile (103 vertices, 127 triangles) and hand-built tiles of
+both formats read correctly, zipped or not.
 
-| # | Issue | Where | How it shows | Suggested fix | Size | Risk |
-|---|---|---|---|---|---|---|
-| C1 (A3) | **quantized-mesh-1.0 is decoded with the wrong layout.** The format stores the `u`, `v` and `height` arrays as plain unsigned 16-bit values (zig-zag encoded differences), then padding to a 2-byte (or 4-byte) boundary, then the triangle indices as 16-bit values (32-bit when there are more than 65,536 vertices), then four edge lists with 16-bit (or 32-bit) indices. The reader reads variable-length integers for all of them, no padding, and 32-bit edge indices. | `CesiumTerrain/QuantizedMesh/QuantizedMeshReader.cs`: `ReadQuantizedVertexData`, `ReadIndices`, `ReadEdgeIndices`, `DecodeVariableLengthUInt` | `EndOfStreamException`. Checked with a hand-written tile (9 vertices, 8 triangles) and with a real one (103 vertices, 127 triangles, whose size agrees with the layout above). | Rewrite the three read methods to the layout above; the header and the extension reading can stay. | M | None: nothing reads terrain today |
-| C2 (A4) | **heightmap-1.0 tiles are refused.** A tile is 65 × 65 16-bit heights followed by a child-mask byte and a water mask (1 byte, or 256 × 256): 8,452 bytes or more. The reader accepts only a length that is exactly a square of heights. | `CesiumTerrain/Heightmap/HeightmapReader.cs`, `DetectGridSize` | "Invalid heightmap file size: 8452 bytes". | Take the first 65 × 65 values and read the two masks. | S | None |
-| C3 | **Gzip is not undone.** Terrain servers and tile sets on disk usually hold gzip-compressed tiles. | both readers | The compressed bytes are parsed as a tile. | Check for the gzip signature first, as `MvtDecompressionHelper` does for vector tiles. | S | None |
-| C4 | **`TerrainReader.DetectFormat` answers `Unknown`** for valid tiles of both kinds. | `CesiumTerrain/Common/TerrainReader.cs` | `ReadAuto` cannot be used. | Follows from C1–C3. | S | None |
+| # | Issue | What was done |
+|---|---|---|
+| C1 (A3) | quantized-mesh-1.0 was decoded as variable-length integers. | `QuantizedMeshReader` now reads the layout of the format: the `u`, `v` and `height` arrays as unsigned 16-bit zig-zag differences, padding to the index size, 16-bit triangle and edge indices (32-bit when the tile has more than 65,536 vertices). The JSON of the metadata extension is read without its length prefix. |
+| C2 (A4) | heightmap-1.0 tiles (8,452 bytes or more) were refused. | `HeightmapReader` reads the 65 × 65 heights as the format defines them (unsigned 16-bit, 1/5 m units above -1000 m), then the child-tile mask and the water mask, which `HeightmapData` now exposes. A file that is only a square grid of 16-bit values is read as before (signed metres). |
+| C3 | Gzip was not undone. | `TerrainTileBytes` unzips a tile that starts with the gzip signature, reusing the check vector tiles use. |
+| C4 | `TerrainReader.DetectFormat` answered `Unknown`. | Heightmap by size; otherwise quantized mesh if the file reads into a consistent mesh. |
 
-The README of this folder says both formats are read. Until C1–C3 are fixed that is not true; the
-fact sheet already says so.
+Left: no writer (by design); the 32-bit index path has no test tile (it needs more than 65,536
+vertices); no real heightmap-1.0 tile was available, so that format is checked only against tiles
+built from its description.
+
+## 6. Two reading problems (fixed on 2026-11-30)
+
+### DXF: old-style `POLYLINE` entities lost vertices, and the entity after them
+
+This was not about release 12 as such. It is about the `POLYLINE` entity with `VERTEX` entities after
+it and a `SEQEND` at the end, which every DXF version can contain. Release 12 has no `LWPOLYLINE`, so
+there every polyline is of this kind; in newer files AutoCAD still uses it for **3D polylines**,
+polylines with fitted curves and meshes.
+
+There were two faults in `DxfReader`, both from the same cause: the reader looks for the next line
+that says `0`, and the name of the default layer is also `0`.
+
+1. **The first vertex.** `ParsePolyline` read the header of the `POLYLINE` and stopped with the position
+   on the word `VERTEX`; the vertex loop expected to start on the `0` before it and skipped ahead to
+   the next line saying `0`. Normally that was the start of the second vertex, so the first vertex was
+   silently lost (100, 101, 102, 103 read as 101, 102, 103). On layer `0` the layer name of the first
+   vertex was taken for the marker and the polyline lost every point.
+2. **The entity after `SEQEND`.** The data of `SEQEND` itself was not read. Its last pair is usually its
+   layer, so on layer `0` that value was taken for a marker, the real marker after it was taken for an
+   entity type, and the next entity was lost. In the release 12 test file this left 1 polyline of 8.
+
+Fixed: the header loop steps back to the marker before leaving, and `SEQEND` is skipped as code/value
+pairs (`SkipToNextEntity`), in the polyline parser and where it ends the attributes of an `INSERT`. The
+release 12 file now gives 8 polylines with all 29 points; tests cover open and closed polylines on
+layer `0` and on another layer, with the entities that follow them.
+
+Not changed, because it is the same weakness in a place where no failure was shown: an entity type the
+reader does not know is still skipped by looking for the next line that says `0`. If such an entity
+ends with a pair whose value is `0`, the entity after it can be lost in the same way.
+
+### GeoJSON: a polygon with Z threw
+
+`GeoJsonFeature.AsFeature` (and `TransformToWeMercator`) turned a geometry with Z into a 2D one from its
+`Points` list. Only a point or a line string keeps its positions there; a polygon keeps its rings in
+`Geometries`, and so does every multi-part type, so `Points` was null and the code threw
+`ArgumentNullException`. Both now call `Geometry<Point>.ConvertFrom(geometry)`, which walks rings and
+parts. Polygons and multi-geometries with Z are read as 2D features, like points and lines with Z.
 
 ## Fixed on 2026-11-30 (for reference)
 
@@ -97,9 +157,11 @@ fact sheet already says so.
 | Esri JSON export | Rings were open; a multi-polygon lost its rings; `wkid` was 0. | Rings are closed, the outer ring clockwise and holes counter-clockwise whatever the input direction; every ring of every part is written; `wkid` is set. GDAL reads all of it. |
 | DXF export | `OBJECTS` was written before `ENTITIES`, which GDAL (and so QGIS) refuses; holes were not written. | Standard section order; one closed polyline per ring. Confirmed by moving only that section in an exported file: GDAL then read it. |
 
+| Esri JSON, Z and M | A feature set with Z or M threw `NotImplementedException`. The ArcGIS REST API "Geometry objects" reference allows both: a point has `z` and `m` values; the other types set `hasZ` / `hasM` and write positions as `[x, y, z]`, `[x, y, m]` or `[x, y, z, m]`. | `EsriJsonGeometry.Parse` returns `Geometry<PointZ>`, `Geometry<PointM>` or `Geometry<PointZM>` accordingly (it now uses the point factories it was already given but never called). Writing sets the flags. Features stay 2D, as everywhere in the library. |
+| GeoParquet, Cesium terrain | See sections 3 and 5. | |
+
 ## Still open in other formats
 
-Listed in the report, not described here: TopoJSON without quantization (A7), DXF release 12
-`POLYLINE` files (A8), Esri JSON with Z or M (A10), CSV quoted fields (A11), GRD headers (A12), `.wld`
+Listed in the report, not described here: TopoJSON without quantization (A7), CSV quoted fields (A11), GRD headers (A12), `.wld`
 world files (A13), PRJ projections (A14, B8), PMTiles de-duplication (B9), SVG and EPS scale (B10),
 a GeoJSON polygon with Z, and geometry collections and `EMPTY` in WKT and WKB.

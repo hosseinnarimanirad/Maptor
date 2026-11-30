@@ -83,25 +83,9 @@ public abstract class GeoJsonBase : IGeoJsonGeometry
     public Geometry<Point> TransformToWeMercator(bool isLongitudeFirst = true)
     {
         var geometry = this.Parse(isLongitudeFirst, SridHelper.GeodeticWGS84);
-        // Convert to Geometry<Point> for transformation
-        if (geometry is Geometry<Point> pointGeometry)
-        {
-            return pointGeometry.Transform(MapProjects.GeodeticWgs84ToWebMercator, SridHelper.WebMercator);
-        }
-        // For PointZ and PointZM, convert to Point for transformation
-        if (geometry is Geometry<PointZ> pointZGeometry)
-        {
-            var pointGeom = Geometry<Point>.Create(pointZGeometry.Points.Select(p => new Point(p.X, p.Y)).ToList(), geometry.Type, geometry.Srid);
-
-            return pointGeom.Transform(MapProjects.GeodeticWgs84ToWebMercator, SridHelper.WebMercator);
-        }
-        if (geometry is Geometry<PointZM> pointZMGeometry)
-        {
-            var pointGeom = Geometry<Point>.Create(pointZMGeometry.Points.Select(p => new Point(p.X, p.Y)).ToList(), geometry.Type, geometry.Srid);
-
-            return pointGeom.Transform(MapProjects.GeodeticWgs84ToWebMercator, SridHelper.WebMercator);
-        }
-        throw new NotSupportedException($"Unsupported geometry type: {geometry.GetType()}");
+        // Z and M are left out; ConvertFrom walks rings and parts, so polygons and multi-part geometries
+        // with Z are handled like points and lines.
+        return Geometry<Point>.ConvertFrom(geometry).Transform(MapProjects.GeodeticWgs84ToWebMercator, SridHelper.WebMercator);
     }
 
 

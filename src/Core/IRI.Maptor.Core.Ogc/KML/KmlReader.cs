@@ -272,6 +272,16 @@ public static class KmlReader
         var extendedData = placemark.Element(kml + "ExtendedData");
         if (extendedData != null)
         {
+            // untyped name/value pairs, the form Google Earth writes: <Data name="..."><value>...</value></Data>
+            foreach (var data in extendedData.Elements(kml + "Data"))
+            {
+                var name = data.Attribute("name")?.Value;
+                if (!string.IsNullOrEmpty(name))
+                {
+                    feature.Attributes[name] = data.Element(kml + "value")?.Value ?? string.Empty;
+                }
+            }
+
             var schemaDataElements = extendedData.Elements(kml + "SchemaData");
             foreach (var schemaData in schemaDataElements)
             {
