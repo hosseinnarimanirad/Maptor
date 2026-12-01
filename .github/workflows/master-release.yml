@@ -147,6 +147,10 @@ jobs:
 
         Compress-Archive -Path "$out/*" -DestinationPath $zip -Force
 
+        # The same file under a name without the version, so one address always gives the newest gallery:
+        # https://github.com/<owner>/<repo>/releases/latest/download/MaptorGallery-win-x64.zip
+        Copy-Item $zip "${{ github.workspace }}/MaptorGallery-win-x64.zip" -Force
+
     # Trusted publishing: exchanges the workflow's OIDC token for a short-lived (about 1 hour) nuget.org
     # API key. Needs a trusted publishing policy on nuget.org for this repo and workflow file, and the
     # nuget.org user name (profile name, not email) in the NUGET_USER secret.
@@ -180,5 +184,7 @@ jobs:
           📦 NuGet packages, version ${{ steps.version.outputs.version }}: https://www.nuget.org/packages?q=IRI.Maptor
           Install the ones you need with `dotnet add package <name>`, for example `IRI.Maptor.Core.Spatial` or `IRI.Maptor.Presentation.Wpf`.
 
-          🗺️ Sample gallery for Windows x64: `MaptorGallery-${{ steps.version.outputs.version }}-win-x64.zip` below. Unzip it and run `IRI.Maptor.Samples.Wpf.Gallery.exe`; no .NET install is needed.
-        files: ./MaptorGallery-${{ steps.version.outputs.version }}-win-x64.zip
+          🗺️ Sample gallery for Windows x64: `MaptorGallery-${{ steps.version.outputs.version }}-win-x64.zip` below (`MaptorGallery-win-x64.zip` is the same file). Unzip it and run `IRI.Maptor.Samples.Wpf.Gallery.exe`; no .NET install is needed.
+        files: |
+          ./MaptorGallery-${{ steps.version.outputs.version }}-win-x64.zip
+          ./MaptorGallery-win-x64.zip
