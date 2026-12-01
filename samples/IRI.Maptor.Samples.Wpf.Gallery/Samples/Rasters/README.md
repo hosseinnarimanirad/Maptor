@@ -9,6 +9,8 @@ not name), an MBTiles tile set, or a GeoTIFF or image with a world file.
 
 PMTiles is not here yet: opening a `.pmtiles` file as a layer is planned on its own.
 
+![Rasters](screenshot.png)
+
 ## What it shows
 
 - `MapViewModelBase.AddElevationGrid(path, srid)`: an Esri ASCII grid as a `RasterLayer`

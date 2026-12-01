@@ -30,8 +30,8 @@ namespace IRI.Maptor.Samples.Wpf.Gallery.Samples.OpenFile;
 /// </summary>
 public partial class OpenFileSample : UserControl
 {
-    // the sample town (51.33–51.46° E, 35.65–35.74° N) in Web Mercator
-    internal static readonly BoundingBox TownExtent = new(5_713_000, 4_251_000, 5_729_000, 4_266_000);
+    // the sample town (104.47–104.34° W, 39.65–39.74° N) in Web Mercator
+    internal static readonly BoundingBox TownExtent = new(-11_631_000, 4_814_000, -11_615_000, 4_830_000);
 
     private bool _initialized;
 

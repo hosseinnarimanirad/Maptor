@@ -5,6 +5,8 @@ Three made-up layers (towns, roads, parks) are on the map. Pick a layer, a forma
 panel says how big the file is and what the format could not carry. **Add it back** adds the written file
 to the map beside the original, through the same command as "Add data", so you can compare them.
 
+![Convert and export](screenshot.png)
+
 ## What it shows
 
 - `FeatureSetExporter.ExportAsync(featureSet, path, kind, targetSrs, isLongitudeFirst, style)`: one call

@@ -4,6 +4,8 @@ Draw and edit lines and polygons with everything that helps: snapping to layers 
 the cursor box with typed lengths and angles, length labels you can move, and the measure panel of the sketch bar.
 A block of parcels and a road are built in code, so there is something to snap to without a data file.
 
+![Edit geometry](screenshot.png)
+
 ## What it shows
 
 - Draw, measure and pan commands: `DrawPolylineCommand`, `DrawPolygonCommand`, `DrawRectangleCommand`,

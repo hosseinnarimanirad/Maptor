@@ -7,6 +7,8 @@ right lists what each new layer holds: the format, the number of features, the g
 and the fields. **Open file…** does the same for any file of yours, and a file dropped on the map takes
 the same path.
 
+![Open a file](screenshot.png)
+
 ## What it shows
 
 - `MapViewModelBase.AddDataFromFile(path, owner)`: the format comes from the file (the extension, and

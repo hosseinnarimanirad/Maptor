@@ -10,7 +10,7 @@ using Point = IRI.Maptor.Core.Common.Primitives.Point;
 namespace IRI.Maptor.Samples.Wpf.Gallery.Samples.FormatData;
 
 /// <summary>
-/// A small made-up town in WGS 84 for the file format pages: towns (points), roads (lines, one of them in two
+/// A small made-up town in WGS 84 (on the plains east of Denver, Colorado) for the file format pages: towns (points), roads (lines, one of them in two
 /// parts) and parks (polygons, one with a hole and one in two parts), with text in Latin and Persian script,
 /// whole numbers and decimals. The gallery ships no data files, so the pages write this set to a temp folder.
 /// </summary>
@@ -48,11 +48,11 @@ public static class SampleTownData
 
     private static List<Feature<Point>> Towns() =>
     [
-        new(Geometry<Point>.Create(51.380, 35.700, Srid), Attributes("Market", "بازار", "centre", 1200, 3.5)),
-        new(Geometry<Point>.Create(51.420, 35.715, Srid), Attributes("North gate", "دروازه شمالی", "gate", 300, 0.8)),
-        new(Geometry<Point>.Create(51.350, 35.680, Srid), Attributes("Mill", "آسیاب", "works", 45, 0.25)),
-        new(Geometry<Point>.Create(51.405, 35.670, Srid), Attributes("Station", "ایستگاه", "transport", 800, 1.75)),
-        new(Geometry<Point>.Create(51.440, 35.690, Srid), Attributes("Orchard", "باغ", "farm", 12, 6.0)),
+        new(Geometry<Point>.Create(-104.420, 39.700, Srid), Attributes("Market", "بازار", "centre", 1200, 3.5)),
+        new(Geometry<Point>.Create(-104.380, 39.715, Srid), Attributes("North gate", "دروازه شمالی", "gate", 300, 0.8)),
+        new(Geometry<Point>.Create(-104.450, 39.680, Srid), Attributes("Mill", "آسیاب", "works", 45, 0.25)),
+        new(Geometry<Point>.Create(-104.395, 39.670, Srid), Attributes("Station", "ایستگاه", "transport", 800, 1.75)),
+        new(Geometry<Point>.Create(-104.360, 39.690, Srid), Attributes("Orchard", "باغ", "farm", 12, 6.0)),
     ];
 
     private static Geometry<Point> Line(params (double X, double Y)[] points)
@@ -60,10 +60,10 @@ public static class SampleTownData
 
     private static List<Feature<Point>> Roads() =>
     [
-        new(Line((51.340, 35.690), (51.380, 35.700), (51.420, 35.715)), Attributes("High street", "خیابان اصلی", "main", 2, 4.6)),
-        new(Line((51.380, 35.700), (51.405, 35.670), (51.440, 35.690)), Attributes("Station road", "جاده ایستگاه", "local", 1, 5.1)),
+        new(Line((-104.460, 39.690), (-104.420, 39.700), (-104.380, 39.715)), Attributes("High street", "خیابان اصلی", "main", 2, 4.6)),
+        new(Line((-104.420, 39.700), (-104.395, 39.670), (-104.360, 39.690)), Attributes("Station road", "جاده ایستگاه", "local", 1, 5.1)),
         new(Geometry<Point>.Create(
-                [Line((51.350, 35.680), (51.360, 35.672)), Line((51.365, 35.668), (51.380, 35.660))],
+                [Line((-104.450, 39.680), (-104.440, 39.672)), Line((-104.435, 39.668), (-104.420, 39.660))],
                 GeometryType.MultiLineString, Srid),
             Attributes("Mill lane", "کوچه آسیاب", "track", 1, 2.9)),
     ];
@@ -74,16 +74,16 @@ public static class SampleTownData
     private static List<Feature<Point>> Parks() =>
     [
         new(Geometry<Point>.Create(
-                [Ring((51.385, 35.705), (51.400, 35.705), (51.400, 35.716), (51.385, 35.716)),
-                 Ring((51.390, 35.708), (51.395, 35.708), (51.395, 35.712), (51.390, 35.712))],
+                [Ring((-104.415, 39.705), (-104.400, 39.705), (-104.400, 39.716), (-104.415, 39.716)),
+                 Ring((-104.410, 39.708), (-104.405, 39.708), (-104.405, 39.712), (-104.410, 39.712))],
                 GeometryType.Polygon, Srid),
             Attributes("Pond park", "پارک برکه", "park", 3, 1.6)),
         new(Geometry<Point>.Create(
-                [Geometry<Point>.Create([Ring((51.430, 35.695), (51.445, 35.695), (51.445, 35.705), (51.430, 35.705))], GeometryType.Polygon, Srid),
-                 Geometry<Point>.Create([Ring((51.450, 35.698), (51.458, 35.698), (51.458, 35.704))], GeometryType.Polygon, Srid)],
+                [Geometry<Point>.Create([Ring((-104.370, 39.695), (-104.355, 39.695), (-104.355, 39.705), (-104.370, 39.705))], GeometryType.Polygon, Srid),
+                 Geometry<Point>.Create([Ring((-104.350, 39.698), (-104.342, 39.698), (-104.342, 39.704))], GeometryType.Polygon, Srid)],
                 GeometryType.MultiPolygon, Srid),
             Attributes("Twin gardens", "باغ های دوقلو", "garden", 2, 1.1)),
-        new(Geometry<Point>.Create([Ring((51.345, 35.675), (51.358, 35.675), (51.358, 35.684), (51.345, 35.684))], GeometryType.Polygon, Srid),
+        new(Geometry<Point>.Create([Ring((-104.455, 39.675), (-104.442, 39.675), (-104.442, 39.684), (-104.455, 39.684))], GeometryType.Polygon, Srid),
             Attributes("Mill green", "چمن آسیاب", "green", 1, 1.0)),
     ];
 
@@ -94,7 +94,7 @@ public static class SampleTownData
     public static string ElevationGridText()
     {
         const int columns = 120, rows = 90;
-        const double cell = 0.001, x0 = 51.33, y0 = 35.65;
+        const double cell = 0.001, x0 = -104.47, y0 = 39.65;
 
         var text = new System.Text.StringBuilder();
 
@@ -124,7 +124,7 @@ public static class SampleTownData
                 double Bump(double cx, double cy, double height, double width)
                     => height * Math.Exp(-(((x - cx) * (x - cx)) + ((y - cy) * (y - cy))) / (width * width));
 
-                var z = 1100 + Bump(51.40, 35.70, 450, 0.025) - Bump(51.36, 35.68, 180, 0.015) + 40 * Math.Sin(x * 300);
+                var z = 1100 + Bump(-104.40, 39.70, 450, 0.025) - Bump(-104.44, 39.68, 180, 0.015) + 40 * Math.Sin(x * 300);
 
                 values[j] = z.ToString("F1", System.Globalization.CultureInfo.InvariantCulture);
             }

@@ -4,6 +4,8 @@ While you draw, measure or edit, a point near something on the map jumps onto it
 This page shows snapping on its own: a made-up neighbourhood where every kind of target has a clear spot, with no
 base map and no data file.
 
+![Snapping](screenshot.png)
+
 ## What it shows
 
 - The five kinds, in the order they win: **line end** (filled square), **vertex** (open square; a point feature

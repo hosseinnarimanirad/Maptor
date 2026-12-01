@@ -272,6 +272,8 @@ __pycache__/
 !/tools/StyleProbe/
 # the cursor generator is the source of the map .cur files, so it is tracked too
 !/tools/CursorGenerator/
+# the script that takes the gallery screenshot of every sample
+!/tools/GalleryScreenshots/
 /scripts
 /CLAUDE.md
 /MaptorMobile.zip
