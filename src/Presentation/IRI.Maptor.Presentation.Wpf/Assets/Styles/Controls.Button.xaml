@@ -41,8 +41,8 @@
            BasedOn="{StaticResource IRI.Maptor.Styles.ButtonBase}">
 
         <!--Filled with the theme's darker accent shade (Highlight), not Accent. Accent is the base
-            colour at 80% opacity, and white text on it measured 1.8:1 on Amber (Saba) and 2.3:1
-            on Green (Gas); on Highlight it is 3.8:1 and 5.0:1, 9.3:1 on Cobalt. Every app keeps its
+            colour at 80% opacity, and white text on it measured 1.8:1 on Amber and 2.3:1
+            on Green; on Highlight it is 3.8:1 and 5.0:1, 9.3:1 on Cobalt. Every app keeps its
             own colour, one shade deeper. (Step 3 of the 2026-10-24 review.)-->
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.IdealForeground}"/>
         <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Highlight}"/>

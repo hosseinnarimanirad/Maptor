@@ -12,7 +12,7 @@ using Point = IRI.Maptor.Core.Common.Primitives.Point;
 namespace IRI.Maptor.Tests.Common;
 
 // 2026-10-22: a field's allowed values travel as Field.Domain (value + source code), declared by an application's
-// FieldDomainAttribute (Gas: coded-value domains) or by [Field(AllowedValues = ...)] (Barg's plain lists).
+// FieldDomainAttribute (coded-value domains) or by [Field(AllowedValues = ...)] (plain lists).
 // Field.AllowedValues is no longer sent.
 public class FieldDomainTest
 {

@@ -35,7 +35,7 @@ var others   = GmlFeatureReader.Parse(gmlText, fallbackSrid: 32639); // for file
 int srid     = GmlFeatureReader.FindSrid("parcels.gml");             // the first srsName, 0 if none
 ```
 
-Each geometry takes its SRID from its own `srsName`, else from the collection's envelope, else the fallback, and
+Each geometry takes its SRID from its own `srsName`, else from the collection's envelope, else the fallback (with no fallback, the first `srsName` of the file), and
 the axis order follows the same rules as the geometry readers. The map adds GML files through `GmlDataSource`
 (no writer for feature collections: edits stay in memory).
 

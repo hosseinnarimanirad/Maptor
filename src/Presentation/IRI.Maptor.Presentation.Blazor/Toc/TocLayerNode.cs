@@ -5,7 +5,7 @@ namespace IRI.Maptor.Presentation.Blazor.Toc;
 ///
 /// Deliberately app-agnostic: it carries only what a TOC must draw and let the user change
 /// (title, nesting, a legend swatch, visibility, opacity, the zoom band a layer is drawn in).
-/// Nothing here knows about Saba's LayerSetting, its service URLs or its permissions — a host
+/// Nothing here knows about an application's LayerSetting, its service URLs or its permissions — a host
 /// app maps its own API contract onto this shape, which is what keeps the panel reusable across
 /// the Maptor web clients.
 ///

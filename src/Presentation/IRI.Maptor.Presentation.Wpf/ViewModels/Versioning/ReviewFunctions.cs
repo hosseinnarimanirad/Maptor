@@ -10,7 +10,7 @@ namespace IRI.Maptor.Presentation.Wpf.ViewModels.Versioning;
 
 /// <summary>
 /// Transport delegate bundle for the review views: Jab.Wpf stays HTTP-agnostic, the
-/// hosting app supplies implementations (Saba wires these to VersioningWebApi with its
+/// hosting app supplies implementations (typically wired to VersioningWebApi with its
 /// shared authenticated client). Every operation throws on failure; the view models turn
 /// exceptions into <see cref="ShowMessage"/> calls.
 /// </summary>

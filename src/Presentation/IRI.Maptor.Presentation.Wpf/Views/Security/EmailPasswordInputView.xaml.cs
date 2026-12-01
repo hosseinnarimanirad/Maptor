@@ -73,7 +73,7 @@ namespace IRI.Maptor.Presentation.Wpf.Controls.Security
         public static readonly DependencyProperty EnterCommandParameterProperty =
             DependencyProperty.Register(nameof(EnterCommandParameter), typeof(object), typeof(EmailPasswordInputView), new PropertyMetadata(null));
 
-        // an app that remembers the last e-mail (Saba, Gas) has it filled in already: start at the password
+        // an app that remembers the last e-mail has it filled in already: start at the password
         private void root_Loaded(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(UserNameOrEmail))

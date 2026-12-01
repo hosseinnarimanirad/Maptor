@@ -118,6 +118,25 @@ public class FormatMapWiringTests
     }
 
     [Fact]
+    public void Gml_GeometryWithoutSrsName_TakesTheFirstOneOfTheFile()
+    {
+        // only the first geometry names its CRS and the collection has no envelope: FindSrid says 32639, so the
+        // file is added without the options dialog, and the second geometry used to come back with no SRID
+        const string gml = """<c xmlns:gml="http://www.opengis.net/gml"><gml:featureMember><f><g><gml:Point srsName="http://www.opengis.net/gml/srs/epsg.xml#32639"><gml:coordinates>500000,3900000</gml:coordinates></gml:Point></g></f></gml:featureMember><gml:featureMember><f><g><gml:Point><gml:coordinates>500100,3900100</gml:coordinates></gml:Point></g></f></gml:featureMember></c>""";
+
+        var features = GmlFeatureReader.Parse(gml);
+
+        Assert.Equal(2, features.Count);
+        Assert.All(features, f => Assert.Equal(Utm39N, f.TheGeometry.Srid));
+        Assert.Equal(500100, features[1].TheGeometry.Points[0].X, 9);
+
+        // a fallback the caller chose still wins over the first srsName
+        var chosen = GmlFeatureReader.Parse(gml, 3857);
+        Assert.Equal(Utm39N, chosen[0].TheGeometry.Srid);
+        Assert.Equal(3857, chosen[1].TheGeometry.Srid);
+    }
+
+    [Fact]
     public void Gml_FindSrid_FromFirstSrsName()
     {
         var path = TempFile(".gml");
@@ -389,6 +408,42 @@ public class FormatMapWiringTests
         // the northern-most point is at the top of the picture
         var circle = root.Elements().First(e => e.Name.LocalName == "circle");
         Assert.Equal("10.00", circle.Attribute("cy")!.Value);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Eps_WrittenGeometries_ReadBackWithTheirTypes(bool filled)
+    {
+        // a point is written as a circle ("x y r 0 360 arc"), which the reader used to skip: points were lost
+        var options = filled
+            ? new Core.Spatial.IO.Eps.EpsOptions(new RgbColor(0, 0, 0), new RgbColor(255, 128, 0))
+            : new Core.Spatial.IO.Eps.EpsOptions();
+
+        var point = Geometry<Point>.Create(120.5, 80.25, 0);
+        var line = Geometry<Point>.Create(new List<Point> { new(10, 10), new(60, 40), new(90, 10) }, GeometryType.LineString, 0);
+        var ring = Geometry<Point>.Create(new List<Point> { new(200, 200), new(260, 200), new(260, 250), new(200, 250) }, GeometryType.LineString, 0);
+        var polygon = Geometry<Point>.Create(new List<Geometry<Point>> { ring }, GeometryType.Polygon, 0);
+        var all = Geometry<Point>.Create(new List<Geometry<Point>> { point, line, polygon }, GeometryType.GeometryCollection, 0);
+
+        var back = Core.Spatial.IO.Eps.EpsReader.Read(Core.Spatial.IO.Eps.EpsWriter.Write(all, options));
+
+        Assert.Equal(GeometryType.GeometryCollection, back.Type);
+        Assert.Equal(new[] { GeometryType.Point, GeometryType.LineString, GeometryType.Polygon }, back.Geometries.Select(g => g.Type).ToArray());
+        Assert.Equal(120.5, back.Geometries[0].Points[0].X, 6);
+        Assert.Equal(80.25, back.Geometries[0].Points[0].Y, 6);
+        // lines and rings used to come back empty: the reader cleared the list it had just given to the geometry
+        Assert.Equal(3, back.Geometries[1].Points.Count);
+        Assert.Equal(60, back.Geometries[1].Points[1].X, 6);
+
+        // the ring is not closed with a copy of its first point
+        Assert.Equal(4, back.Geometries[2].TotalNumberOfPoints);
+        Assert.Equal(250, back.Geometries[2].Geometries[0].Points[3].Y, 6);
+
+        // a point alone comes back as a point, not as an empty geometry
+        var alone = Core.Spatial.IO.Eps.EpsReader.Read(Core.Spatial.IO.Eps.EpsWriter.Write(point, options));
+        Assert.Equal(GeometryType.Point, alone.Type);
+        Assert.Equal(120.5, alone.Points[0].X, 6);
     }
 
     [Fact]

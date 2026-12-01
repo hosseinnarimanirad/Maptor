@@ -18,6 +18,6 @@ This project is EF/UI-free (netstandard2.1) and holds:
   between a proposal's serialized attributes and the current table schema.
 - **DTOs** — submission/result contracts shared between client and server.
 
-Persistence lives in `IRI.Maptor.Infrastructure.Versioning`. The full design (decisions
-D1–D44, workflow, data model, architecture, UI) is documented in
-`docs/features/spatial-versioning/` at the repository root.
+Persistence lives in `IRI.Maptor.Infrastructure.Versioning`. The design documents
+(workflow, data model, architecture, UI) are not part of this repository; the `D1`–`D44` and `doc nn §n`
+marks in code comments are their decision and section numbers.

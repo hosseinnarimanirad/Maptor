@@ -193,6 +193,9 @@ public static class EpsReader
     private static List<Geometry<Point>> ParsePostScriptCommands(string content, int srid)
     {
         var geometries = new List<Geometry<Point>>();
+
+        // a geometry keeps the list it is made from, so a finished path is handed over and a new list is started
+        // (the list used to be cleared instead, which emptied the geometry just made)
         var currentPath = new List<Point>();
         Point? currentPoint = null;
         Point? startPoint = null;
@@ -228,7 +231,7 @@ public static class EpsReader
                                 {
                                     geometries.Add(Geometry<Point>.Create(currentPath, GeometryType.LineString, srid));
                                 }
-                                currentPath.Clear();
+                                currentPath = new List<Point>();
                                 currentPoint = new Point(mx, my);
                                 startPoint = currentPoint;
                                 currentPath.Add(currentPoint);
@@ -262,15 +265,26 @@ public static class EpsReader
                             }
                             break;
 
+                        case "arc":
+                            // x y r angle1 angle2 arc. A whole circle with no path before it is how EpsWriter draws a
+                            // point, so it is read back as a point at the centre; any other arc is left out, as before
+                            if (i >= 5 && currentPath.Count == 0 && ParseCoordinates(tokens, i - 5, 5, out double[] arc)
+                                && Math.Abs(arc[4] - arc[3]) >= 360)
+                            {
+                                geometries.Add(Geometry<Point>.Create(arc[0], arc[1], srid));
+                            }
+                            break;
+
                         case "closepath":
                         case "z":
                             if (currentPath.Count >= 3 && startPoint != null)
                             {
-                                // Close the path
-                                if (currentPath[currentPath.Count - 1].X != startPoint.X ||
-                                    currentPath[currentPath.Count - 1].Y != startPoint.Y)
+                                // a ring does not repeat its first point: leave out a closing point the file wrote
+                                if (currentPath.Count > 3 &&
+                                    currentPath[currentPath.Count - 1].X == startPoint.X &&
+                                    currentPath[currentPath.Count - 1].Y == startPoint.Y)
                                 {
-                                    currentPath.Add(new Point(startPoint.X, startPoint.Y));
+                                    currentPath.RemoveAt(currentPath.Count - 1);
                                 }
                                 // Create polygon
                                 var ring = Geometry<Point>.Create(currentPath, GeometryType.LineString, srid);
@@ -281,7 +295,7 @@ public static class EpsReader
                                 // Create closed line string
                                 geometries.Add(Geometry<Point>.Create(currentPath, GeometryType.LineString, srid));
                             }
-                            currentPath.Clear();
+                            currentPath = new List<Point>();
                             currentPoint = null;
                             startPoint = null;
                             break;
@@ -291,18 +305,19 @@ public static class EpsReader
                             {
                                 geometries.Add(Geometry<Point>.Create(currentPath, GeometryType.LineString, srid));
                             }
-                            currentPath.Clear();
+                            currentPath = new List<Point>();
                             currentPoint = null;
                             startPoint = null;
                             break;
 
                         case "fill":
+                        case "eofill":
                             if (currentPath.Count >= 3)
                             {
                                 var fillRing = Geometry<Point>.Create(currentPath, GeometryType.LineString, srid);
                                 geometries.Add(Geometry<Point>.Create([fillRing], GeometryType.Polygon, srid));
                             }
-                            currentPath.Clear();
+                            currentPath = new List<Point>();
                             currentPoint = null;
                             startPoint = null;
                             break;
@@ -363,7 +378,8 @@ public static class EpsReader
                lowerToken == "curveto" || lowerToken == "c" ||
                lowerToken == "closepath" || lowerToken == "z" ||
                lowerToken == "stroke" ||
-               lowerToken == "fill" ||
+               lowerToken == "fill" || lowerToken == "eofill" ||
+               lowerToken == "arc" ||
                lowerToken == "newpath" ||
                lowerToken == "gsave" ||
                lowerToken == "grestore";

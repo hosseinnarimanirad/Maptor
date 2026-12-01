@@ -60,17 +60,19 @@ See [Commit Message Conventions](.github/COMMIT_CONVENTION.md)
 --- 
 
 ## 🔄 Pull Request Process
-1. Ensure your branch is **up to date** with master:
+1. Work on a branch made from **`develop`** and open the pull request against `develop`. `master` only takes
+   releases: a push to it publishes the NuGet packages.
+2. Ensure your branch is **up to date** with develop:
 
-```git pull origin master```
+```git pull origin develop```
 
-2. **Run all tests** and verify the build passes.
-3. Submit a **Pull Request (PR)** with:
+3. **Run all tests** and verify the build passes.
+4. Submit a **Pull Request (PR)** to `develop` with:
     - A descriptive title
     - A detailed explanation of what you changed and why
     - Reference to related issues (if any)
-4. Wait for **review and feedback**.
-5. After approval, your PR will be merged.
+5. Wait for **review and feedback**.
+6. After approval, your PR will be merged into `develop`; it reaches `master` with the next release.
 
 ---
 

@@ -17,7 +17,7 @@ public class ImportModelLayerSource
 
     public Type EntityType { get; set; } = null!;
 
-    /// <summary>The layer's name in the data model (Gas "layer_1256"); null when the app has none.</summary>
+    /// <summary>The layer's name in the data model (e.g. "layer_1256"); null when the app has none.</summary>
     public string? DataModelName { get; set; }
 
     /// <summary>"Point", "Polyline" or "Polygon"; null when the app does not record it.</summary>
@@ -29,7 +29,7 @@ public class ImportModelLayerSource
 /// names, store types, lengths and required-ness from EF (which reads nullable reference types, so a non-nullable
 /// <c>string</c> is required), aliases and domains from <see cref="FieldAttribute"/> / <see cref="FieldDomainAttribute"/>,
 /// defaults from the values a new entity starts with (text only: <c>string.Empty</c> and number defaults are not real
-/// defaults), and each column's role (key, shape, concurrency token, audit, data). Shared by Gas and Saba.
+/// defaults), and each column's role (key, shape, concurrency token, audit, data). Shared by the applications.
 /// </summary>
 public static class ImportModelBuilder
 {
@@ -123,7 +123,7 @@ public static class ImportModelBuilder
             {
                 columnDto.DefaultValue = defaults(info);
 
-                // an application's domain (Gas coded values) wins; a plain AllowedValues list is a domain too (Saba)
+                // an application's domain (coded values) wins; a plain AllowedValues list is a domain too
                 var domain = info.GetCustomAttribute<FieldDomainAttribute>()?.GetDomain() ?? FieldDomain.FromValues(fieldAttribute?.AllowedValues);
 
                 if (domain is not null)
@@ -150,7 +150,7 @@ public static class ImportModelBuilder
         return AuditRoles.TryGetValue(property.Name, out var audit) ? audit : ImportColumnRole.Data;
     }
 
-    // a named domain once (Gas's coded domains are shared by many columns); a plain list under "<table>.<column>"
+    // a named domain once (coded domains are shared by many columns); a plain list under "<table>.<column>"
     private static string AddDomain(Dictionary<string, ImportModelDomainDto> domains, FieldDomain domain, string fallbackName)
     {
         var name = string.IsNullOrWhiteSpace(domain.Name) ? fallbackName : domain.Name!;

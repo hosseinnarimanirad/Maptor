@@ -153,4 +153,44 @@ public class TopoJsonQuantizationTests
 
         AssertPoint(back.Single().TheGeometry.Points[0], 51.3891, 35.6892);
     }
+
+    private static Feature<Point> PolygonFeature(params (double X, double Y)[] ring)
+    {
+        var points = Geometry<Point>.Create(ring.Select(p => new Point(p.X, p.Y)).ToList(), GeometryType.LineString, Wgs84);
+
+        return new Feature<Point>(Geometry<Point>.Create(new List<Geometry<Point>> { points }, GeometryType.Polygon, Wgs84), new Dictionary<string, object>());
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Write_TwoRingsFromOneCornerWithTheSameCount_KeepTheirOwnArcs(bool quantize)
+    {
+        // both rings start at (51, 35) and have four points: the second one used to be written with the first one's arc
+        var east = PolygonFeature((51, 35), (52, 35), (52, 36), (51, 36));
+        var west = PolygonFeature((51, 35), (50, 35), (50, 34), (51, 34));
+
+        var topology = TopoJsonConverter.FromFeatures(new List<Feature<Point>> { east, west }, quantize: quantize);
+
+        Assert.Equal(2, topology.Arcs.Count);
+
+        var back = Read(TopoJson.Serialize(topology));
+
+        Assert.Equal(2, back.Count);
+        AssertPoint(back[0].TheGeometry.Geometries[0].Points[2], 52, 36, 1e-3);
+        AssertPoint(back[1].TheGeometry.Geometries[0].Points[2], 50, 34, 1e-3);
+    }
+
+    [Fact]
+    public void Write_TheSameLineTwice_SharesOneArc()
+    {
+        Feature<Point> Line() => new(
+            Geometry<Point>.Create(new List<Point> { new(51.1, 35.1), new(51.2, 35.2), new(51.3, 35.1) }, GeometryType.LineString, Wgs84),
+            new Dictionary<string, object>());
+
+        var topology = TopoJsonConverter.FromFeatures(new List<Feature<Point>> { Line(), Line() }, quantize: false);
+
+        Assert.Single(topology.Arcs);
+        Assert.Equal(2, Read(TopoJson.Serialize(topology)).Count);
+    }
 }

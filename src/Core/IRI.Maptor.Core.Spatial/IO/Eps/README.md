@@ -155,16 +155,18 @@ Generated files follow the EPSF-3.0 document structuring conventions:
 to the width (540 pt fits an A4 or Letter page), with a whole-point `%%BoundingBox` and a `%%HiResBoundingBox`.
 The layer export uses it. Colours are written with a dot as the decimal separator whatever the Windows language.
 
-The reader parses `moveto`, `lineto`, `curveto`, `closepath`, `stroke`, and `fill` (long and
-single-letter forms). The writer emits `newpath`, `moveto`, `lineto`, `arc` (points), `closepath`, `setrgbcolor`,
+The reader parses `moveto`, `lineto`, `curveto`, `closepath`, `stroke`, `fill` and `eofill` (long and
+single-letter forms), and a whole-circle `arc` (`x y r 0 360 arc`) with no path before it, which is read as a
+point at its centre: that is how the writer draws points. A closed path is a polygon whose ring does not
+repeat its first point. The writer emits `newpath`, `moveto`, `lineto`, `arc` (points), `closepath`, `setrgbcolor`,
 `setlinewidth`, `gsave`/`grestore`, `stroke`, `fill`, and `eofill` (polygons with holes); RGB 0–255 values are converted to PostScript's 0.0–1.0
 range.
 
 ## Limitations
 
-- Cubic Bezier `curveto` segments are approximated as line segments on read; arcs and other
-  operators are not parsed. The writer draws a point as a small `arc` circle, so points written by
-  `EpsWriter` are not read back as points.
+- Cubic Bezier `curveto` segments are approximated as line segments on read; other arcs and other
+  operators are not parsed. A circle drawn by other software is read as a point too (its radius is lost).
+- Every closed path is read as its own polygon, so a polygon with holes comes back as separate polygons.
 - Round-trip fidelity is bounded by `CoordinatePrecision` (default 6 decimal places).
 - Styling applies on write only; colors and line widths are not read back.
 - All feature attributes are written as `%%{key}: {value}` comments, but only `%%Title` and

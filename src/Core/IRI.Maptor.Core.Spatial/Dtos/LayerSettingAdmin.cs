@@ -6,7 +6,7 @@ using IRI.Maptor.Core.Common.Enums;
 namespace IRI.Maptor.Core.Spatial.Dtos;
 
 /// <summary>
-/// The columns of an application's LayerSetting entity that the administrator edits. Barg and Gas each
+/// The columns of an application's LayerSetting entity that the administrator edits. Applications each
 /// have their own entity with these same properties; implementing this lets both servers share
 /// <see cref="LayerSettingAdmin"/>.
 /// </summary>
@@ -103,7 +103,7 @@ public class LayerSettingAdminResult<T>
     public static LayerSettingAdminResult<T> Invalid(List<LayerSettingError> errors) => new() { Status = LayerSettingAdminStatus.Invalid, Errors = errors };
 }
 
-/// <summary>The server side of the layer-settings admin window, shared by Barg and Gas.</summary>
+/// <summary>The server side of the layer-settings admin window, shared by the applications.</summary>
 public static class LayerSettingAdmin
 {
     /// <summary>
@@ -128,7 +128,7 @@ public static class LayerSettingAdmin
         IsSearchable = row.IsSearchable,
         MinLayerZoomLevel = row.MinLayerZoomLevel,
         MaxLayerZoomLevel = row.MaxLayerZoomLevel,
-        // fixed-width colour columns (Barg's nchar(9)) come back padded: "#646464  "
+        // fixed-width colour columns (an nchar(9)) come back padded: "#646464  "
         HexFill = row.HexFill?.Trim(),
         HexStroke = row.HexStroke?.Trim(),
         StrokeThickness = row.StrokeThickness,

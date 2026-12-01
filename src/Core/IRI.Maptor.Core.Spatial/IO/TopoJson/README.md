@@ -107,7 +107,7 @@ if (topology.BBox != null)
 - `TopoJsonTopology.Arcs` is `List<List<double[]>>` (it was `int[]`, which could not hold a topology without quantization).
 - Only 2D coordinates are handled — `Z` and `M` are ignored.
 - Encoding accepts `Feature<Point>` collections; encoding a top-level `GeometryCollection` geometry is not supported.
-- Arc deduplication matches arcs by endpoints and point count rather than performing full topological shared-arc extraction: whole rings or lines are reused, never split at junctions, and a reversed copy is not recognised. Two different arcs with the same endpoints and the same number of points (for example two rings with the same start vertex and vertex count) are taken as one.
+- Arc deduplication reuses a whole ring or line only when another one has exactly the same positions in the same order; it is not a full topological shared-arc extraction: arcs are never split at junctions, and a reversed copy or a ring that starts at another vertex is not recognised.
 
 ---
 [Back to IRI.Maptor.Core.Spatial](../../README.md)

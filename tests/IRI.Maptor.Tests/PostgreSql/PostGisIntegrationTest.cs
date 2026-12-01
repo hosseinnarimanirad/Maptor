@@ -202,7 +202,7 @@ public class PostGisIntegrationTest : IClassFixture<PostGisDatabaseFixture>
             => options.UseNpgsql(connectionString, x => x.UseMaptor());
 
         protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
-            => configurationBuilder.ConfigureMaptorGeometry("GEOGRAPHY");    // as Barg/Gas configure it
+            => configurationBuilder.ConfigureMaptorGeometry("GEOGRAPHY");    // as the applications configure it
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

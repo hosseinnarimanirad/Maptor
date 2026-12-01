@@ -293,12 +293,12 @@ public static class TopoJsonConverter
     private class ArcBuilder
     {
         private readonly List<List<double[]>> _arcs = new();
-        private readonly Dictionary<string, int> _arcMap = new();
+        private readonly Dictionary<List<Point>, int> _arcMap = new(SamePositions.Instance);
 
         public int AddArc(List<Point> points, TopoJsonTransform? transform)
         {
-            // Create arc key for deduplication
-            var key = CreateArcKey(points);
+            // the positions themselves are the key: an arc is shared only by geometries that follow it point for point
+            var key = points;
 
             // Check if this arc already exists
             if (_arcMap.TryGetValue(key, out var existingIndex))
@@ -342,16 +342,46 @@ public static class TopoJsonConverter
             return _arcs;
         }
 
-        private static string CreateArcKey(List<Point> points)
+        /// <summary>
+        /// Two arcs are the same when every position is the same, in the same order. (The key used to be the first
+        /// point, the last point and the count; a ring starts and ends at one point, so two different rings from
+        /// the same corner with the same number of points took each other's arc.)
+        /// </summary>
+        private sealed class SamePositions : IEqualityComparer<List<Point>>
         {
-            // Simple key based on start and end points
-            // In a production system, you might want a more sophisticated key
-            if (points.Count == 0)
-                return string.Empty;
+            public static readonly SamePositions Instance = new();
 
-            var first = points.First();
-            var last = points.Last();
-            return $"{first.X:F6},{first.Y:F6}|{last.X:F6},{last.Y:F6}|{points.Count}";
+            public bool Equals(List<Point>? first, List<Point>? second)
+            {
+                if (ReferenceEquals(first, second))
+                    return true;
+
+                if (first is null || second is null || first.Count != second.Count)
+                    return false;
+
+                for (int i = 0; i < first.Count; i++)
+                {
+                    if (first[i].X != second[i].X || first[i].Y != second[i].Y)
+                        return false;
+                }
+
+                return true;
+            }
+
+            public int GetHashCode(List<Point> points)
+            {
+                var hash = new HashCode();
+
+                hash.Add(points.Count);
+
+                foreach (var point in points)
+                {
+                    hash.Add(point.X);
+                    hash.Add(point.Y);
+                }
+
+                return hash.ToHashCode();
+            }
         }
     }
 

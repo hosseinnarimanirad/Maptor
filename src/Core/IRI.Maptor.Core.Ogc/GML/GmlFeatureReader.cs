@@ -28,7 +28,8 @@ public static class GmlFeatureReader
 
     /// <summary>
     /// The features of a GML document. Each geometry takes its SRID from its own <c>srsName</c>, else from the
-    /// srsName of the collection's envelope, else <paramref name="fallbackSrid"/>. Geometries are 2D.
+    /// srsName of the collection's envelope, else <paramref name="fallbackSrid"/>; with no fallback (0) it takes
+    /// the first srsName of the document, the one <see cref="FindSrid"/> reports. Geometries are 2D.
     /// </summary>
     /// <exception cref="FormatException">The text is not XML, or a geometry cannot be read.</exception>
     public static List<Feature<Point>> Parse(string gml, int fallbackSrid = 0)
@@ -79,6 +80,18 @@ public static class GmlFeatureReader
             .Elements()
             .Select(e => (string?)e.Attribute("srsName"))
             .FirstOrDefault(s => !string.IsNullOrWhiteSpace(s));
+
+        // no srsName on the collection and no fallback: the first srsName of the file, which is what FindSrid
+        // reports, so a file that FindSrid gives an SRID for never has a geometry without one
+        if (collectionSrsName is null && fallbackSrid <= 0)
+        {
+            var firstSrsName = root.Descendants()
+                .Select(e => (string?)e.Attribute("srsName"))
+                .FirstOrDefault(s => !string.IsNullOrWhiteSpace(s));
+
+            if (GmlGeometryReader.ParseSrid(firstSrsName) > 0)
+                collectionSrsName = firstSrsName;
+        }
 
         foreach (var feature in FindFeatures(root))
         {

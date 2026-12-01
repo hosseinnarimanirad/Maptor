@@ -3,7 +3,7 @@
 
     <!--Composition vocabulary: how a screen is laid out, as opposed to how one control looks.
 
-        This layer used to exist only in the Saba app (Saba.Styles.Card/CardTitle/FieldRow/…),
+        This layer used to exist only in one application (its own Card/CardTitle/FieldRow/… styles),
         which is why views inside this library had nothing to build a form out of and hand-rolled
         their own rows. Promoted here so every consuming app gets the same screen grammar.
 

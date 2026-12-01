@@ -11,12 +11,12 @@ using Point = IRI.Maptor.Core.Common.Primitives.Point;
 namespace IRI.Maptor.Tests.Spatial;
 
 /// <summary>
-/// Fitting source rows to a data-model layer (<see cref="FeatureImportConverter"/>): a Gas-like coded domain (codes and
-/// titles), a Saba-like list of allowed values (no codes), types, required fields, lengths and shapes. Synthetic rows only.
+/// Fitting source rows to a data-model layer (<see cref="FeatureImportConverter"/>): a coded domain (codes and
+/// titles), a plain list of allowed values (no codes), types, required fields, lengths and shapes. Synthetic rows only.
 /// </summary>
 public class FeatureImportConverterTest
 {
-    // Gas: CI_Material_Riser stores the title; the gdb's codes come in as integers
+    // a coded domain: CI_Material_Riser stores the title; the gdb's codes come in as integers
     private static readonly FieldDomain RiserMaterial = new()
     {
         Name = "CI_Material_Riser",
@@ -29,7 +29,7 @@ public class FeatureImportConverterTest
         },
     };
 
-    // Saba: a plain list of allowed values
+    // a plain list of allowed values
     private static readonly FieldDomain JoinBoxKind = FieldDomain.FromValues(new object?[] { "دو راهه", "سه راهه", "چهار راهه" })!;
 
     private static readonly ImportField Material = new() { Name = "CI_Material_Riser", DataType = FieldDataType.Text, Length = 100, IsRequired = true, DefaultValue = "نا مشخص", Domain = RiserMaterial };

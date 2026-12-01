@@ -10,7 +10,7 @@ namespace IRI.Maptor.Presentation.Blazor;
 /// <summary>
 /// Step-1 vertical slice: a pannable/zoomable OSM raster basemap on a plain HTML canvas.
 /// No layers, no auth, no API calls yet — this component exists to prove the WASM-canvas
-/// rendering loop (see Barg web-client Step 1 plan) before the layer/symbology stack is built
+/// rendering loop before the layer/symbology stack is built
 /// on top of it.
 /// </summary>
 public partial class MapCanvas : ComponentBase, IAsyncDisposable

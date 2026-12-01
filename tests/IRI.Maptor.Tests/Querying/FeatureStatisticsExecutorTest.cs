@@ -50,14 +50,14 @@ public class FeatureStatisticsExecutorTest
         protected override void OnConfiguring(DbContextOptionsBuilder options) => configure(options);
 
         protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
-            => configurationBuilder.ConfigureMaptorGeometry("GEOGRAPHY");    // as Barg/Gas configure it
+            => configurationBuilder.ConfigureMaptorGeometry("GEOGRAPHY");    // as the applications configure it
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             var pipe = modelBuilder.Entity<Pipe>();
             pipe.ToTable("pipes").Property(p => p.Id).ValueGeneratedNever();
 
-            // as Gas maps dates on PostgreSQL (the equivalent of datetime2)
+            // as an application maps dates on PostgreSQL (the equivalent of datetime2)
             if (Database.ProviderName?.Contains("Npgsql") == true)
                 pipe.Property(p => p.Built).HasColumnType("timestamp without time zone");
         }

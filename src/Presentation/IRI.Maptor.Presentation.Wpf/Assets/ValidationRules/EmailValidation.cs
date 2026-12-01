@@ -21,7 +21,7 @@ namespace IRI.Maptor.Presentation.Wpf.ValidationRules
                 if (!string.IsNullOrWhiteSpace(stringValue))
                 {
                     // No upper bound on the top-level domain: {2,4} rejected valid addresses such
-                    // as admin@gas.local, and a failed rule keeps the value from reaching the source.
+                    // as admin@app.local, and a failed rule keeps the value from reaching the source.
                     Regex regex = new Regex(@"^[\w-\.]+@([\w-]+\.)+[\w-]{2,}$");
 
                     var isValid = regex.IsMatch(stringValue);

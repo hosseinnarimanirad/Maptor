@@ -47,7 +47,7 @@ public partial class SketchBarView : UserControl
 
     /// <summary>
     /// The view is often put in a StackPanel at the top of the map, under other overlays; a StackPanel is only as big as
-    /// what it holds, so the bar could not leave it (2026-11-29: the bar did not move in Saba and Gas). The area is the
+    /// what it holds, so the bar could not leave it (2026-11-29: the bar did not move in the applications). The area is the
     /// first ancestor that is not a StackPanel, i.e. the map's grid; the view itself when it has no such ancestor.
     /// </summary>
     private FrameworkElement? FindArea()

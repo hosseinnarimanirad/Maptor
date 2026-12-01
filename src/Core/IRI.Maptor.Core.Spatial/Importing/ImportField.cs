@@ -5,7 +5,7 @@ namespace IRI.Maptor.Core.Spatial.Importing;
 
 /// <summary>
 /// One column of the layer data is imported into, as the data model describes it: what a value must be to be
-/// written there. Built from the app's model (Gas and Saba entities), so the import follows the same rules as the
+/// written there. Built from the app's model (its entities), so the import follows the same rules as the
 /// app instead of guessing from the destination table.
 /// </summary>
 public class ImportField
@@ -23,7 +23,7 @@ public class ImportField
     /// <summary>An empty value takes <see cref="DefaultValue"/>, or the row does not fit.</summary>
     public bool IsRequired { get; set; }
 
-    /// <summary>The model's default (e.g. Gas's «نا مشخص» of a required coded field); null for none.</summary>
+    /// <summary>The model's default (e.g. the «نا مشخص» of a required coded field); null for none.</summary>
     public object? DefaultValue { get; set; }
 
     /// <summary>The values the model allows (with their codes, when the data model has codes); null for a free field.</summary>

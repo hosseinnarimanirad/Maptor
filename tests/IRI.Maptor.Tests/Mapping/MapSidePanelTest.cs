@@ -41,7 +41,7 @@ public class MapSidePanelTest
 
     /// <summary>
     /// The hosted view is the panel's logical child, so it has the panel's DataContext at once, even while the panel
-    /// is closed and was never laid out (2026-11-11: Saba's map extent panel showed NaN, its view had no data).
+    /// is closed and was never laid out (2026-11-11: an app's map extent panel showed NaN, its view had no data).
     /// </summary>
     [Fact]
     public void PanelContent_IsALogicalChild_AndInheritsTheDataContext()

@@ -215,7 +215,7 @@ public partial class DialogFooterView : UserControl
     /// True for a dialog whose only button just closes it (a read-only or apply-as-you-go dialog):
     /// the button is then drawn as a secondary button. A solid accent button should mean "do
     /// something"; a Close in that dress drew the eye to the least important action (2026-11-10,
-    /// the Saba user and role management windows). False by default, so other dialogs are unchanged.
+    /// an app's user and role management windows). False by default, so other dialogs are unchanged.
     /// </summary>
     public bool IsDismissOnly
     {

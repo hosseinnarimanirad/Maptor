@@ -32,7 +32,7 @@ dotnet add package IRI.Maptor.Infrastructure.WebApi
   in Core.Spatial: attribute names once, each feature a positional array). A server that does not
   know it answers with plain JSON, which is still read; both give the same `FeatureSetDto`, values
   with the same .NET types. The server side is an output formatter that answers only clients that
-  ask for it (Gas: `CompactFeatureSetOutputFormatter`); add the media type to the server's
+  ask for it (a `CompactFeatureSetOutputFormatter` in the application); add the media type to the server's
   response-compression MIME types, which do not include it by default
 - Live mode (`WebApiSourceParameter.LoadMode = Live`, with `QueryUrl` = `{base}/LayerQuery/{layerSettingId}` and a
   shared client; otherwise the layer loads like Cache): `LoadAsync` only reads the fields, and every read fetches

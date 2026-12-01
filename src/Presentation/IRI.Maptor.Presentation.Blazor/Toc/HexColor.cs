@@ -4,7 +4,7 @@ namespace IRI.Maptor.Presentation.Blazor.Toc;
 /// Converts the Maptor stack's stored colour strings into CSS colours.
 ///
 /// The whole WPF/Maptor lineage persists colours as <c>#AARRGGBB</c> — alpha FIRST (that is what
-/// <c>System.Windows.Media.Color</c> round-trips, and what the Saba LayerSetting seeds contain,
+/// <c>System.Windows.Media.Color</c> round-trips, and what an application's LayerSetting seeds contain,
 /// e.g. <c>#662E8BC7</c>). CSS hex is <c>#RRGGBBAA</c> — alpha LAST. Handing a stored value
 /// straight to CSS therefore does not fail loudly; it silently paints the wrong colour, using the
 /// alpha byte as red. This helper exists so no web component ever does that by accident.

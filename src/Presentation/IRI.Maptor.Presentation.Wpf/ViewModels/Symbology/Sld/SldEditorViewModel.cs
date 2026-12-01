@@ -116,7 +116,7 @@ public class SldEditorViewModel : Notifier
     public Func<FieldDomain, CancellationToken, Task<IReadOnlyDictionary<string, string>?>>? DomainColorsProvider { get; set; }
 
     /// <summary>
-    /// The application's source of domain colours (e.g. the Gas server's data-model domains), set once at start-up;
+    /// The application's source of domain colours (e.g. its server's data-model domains), set once at start-up;
     /// null when the application has none.
     /// </summary>
     public static Func<FieldDomain, CancellationToken, Task<IReadOnlyDictionary<string, string>?>>? DefaultDomainColorsProvider { get; set; }

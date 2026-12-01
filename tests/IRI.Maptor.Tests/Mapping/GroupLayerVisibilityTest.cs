@@ -13,7 +13,7 @@ using IRI.Maptor.Tests.Common;
 namespace IRI.Maptor.Tests.Mapping;
 
 /// <summary>
-/// Show/hide in a group that holds another group (a file geodatabase's feature datasets, Saba's and Gas's server
+/// Show/hide in a group that holds another group (a file geodatabase's feature datasets, an application's server
 /// layer groups). A group's own <see cref="ILayer.IsVisible"/> flag does not follow its children, so a parent has to
 /// judge a sub-group by <see cref="ILayer.AllChildrenVisible"/>; it once read the flag, which starts hidden, and hiding
 /// the last visible plain layer of the parent hid every layer of the sub-groups too.

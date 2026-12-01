@@ -5,7 +5,7 @@ using IRI.Maptor.Core.Versioning;
 namespace IRI.Maptor.Infrastructure.WebApi;
 
 /// <summary>
-/// Client for the /Versioning API (docs/features/spatial-versioning, doc 04 §3).
+/// Client for the /Versioning API.
 /// Mirrors <see cref="WebApiInfrastructure"/>: static, bearer/headers optional, and a
 /// caller-provided shared HttpClient (with its default Authorization) is preferred.
 /// </summary>

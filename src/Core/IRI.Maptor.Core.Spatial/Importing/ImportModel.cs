@@ -21,10 +21,10 @@ public class ImportModelDto
 
     public int FormatVersion { get; set; } = CurrentFormatVersion;
 
-    /// <summary>"Gas", "Saba", ...</summary>
+    /// <summary>The application's name.</summary>
     public string Application { get; set; } = string.Empty;
 
-    /// <summary>The data model the app implements, e.g. "NIGC.DataModel 1.10"; null when it has no name.</summary>
+    /// <summary>The data model the app implements, e.g. "Utility.DataModel 1.10"; null when it has no name.</summary>
     public string? Model { get; set; }
 
     /// <summary>"SqlServer" or "PostgreSql": the database the file was exported from (column names are the same on both).</summary>
@@ -76,14 +76,14 @@ public class ImportModelLayerDto
     /// <summary>The entity's alias (e.g. «علمک»).</summary>
     public string? Alias { get; set; }
 
-    /// <summary>The layer's name in the data model (Gas: "layer_1256"); null when the app has none.</summary>
+    /// <summary>The layer's name in the data model (e.g. "layer_1256"); null when the app has none.</summary>
     public string? DataModelName { get; set; }
 
     public string? Schema { get; set; }
 
     public string Table { get; set; } = string.Empty;
 
-    /// <summary>"Point", "Polyline" or "Polygon" (multi-part included); null when the model does not say (Saba): the source's kind is then taken.</summary>
+    /// <summary>"Point", "Polyline" or "Polygon" (multi-part included); null when the model does not say: the source's kind is then taken.</summary>
     public string? Geometry { get; set; }
 
     /// <summary>WGS84 for both apps' geography columns.</summary>
@@ -188,6 +188,6 @@ public class ImportModelDomainDto
 
     public string? Description { get; set; }
 
-    /// <summary>The stored values, with the data model's code where it has one (Gas); Saba's lists have values only.</summary>
+    /// <summary>The stored values, with the data model's code where it has one; plain lists have values only.</summary>
     public List<FieldDomainValue> Values { get; set; } = new List<FieldDomainValue>();
 }

@@ -17,13 +17,13 @@ using Point = IRI.Maptor.Core.Common.Primitives.Point;
 namespace IRI.Maptor.Tests.Querying;
 
 /// <summary>
-/// The import model an app exports (<see cref="ImportModelBuilder"/>) from a synthetic model shaped like Gas's and
-/// Saba's layers: names and types from EF, required from nullable reference types, roles, defaults, both kinds of
+/// The import model an app exports (<see cref="ImportModelBuilder"/>) from a synthetic model shaped like two applications'
+/// layers: names and types from EF, required from nullable reference types, roles, defaults, both kinds of
 /// domain, and a JSON round trip that the converter can use. No database is opened.
 /// </summary>
 public class ImportModelBuilderTest
 {
-    /// <summary>Like Gas's [CodedDomain]: values with their data-model codes.</summary>
+    /// <summary>Like an application's [CodedDomain]: values with their data-model codes.</summary>
     private sealed class MaterialDomainAttribute : FieldDomainAttribute
     {
         public override FieldDomain? GetDomain() => new()
@@ -53,7 +53,7 @@ public class ImportModelBuilderTest
         [MaterialDomain]
         public string CI_Material { get; set; } = "نا مشخص";
 
-        // Saba's kind of domain: a plain list
+        // the other kind of domain: a plain list
         [Field(Alias = "نوع", Length = 10, AllowedValues = new object[] { "دو راهه", "سه راهه" })]
         public string? Kind { get; set; }
 
@@ -99,7 +99,7 @@ public class ImportModelBuilderTest
     {
         using var context = new RiserContext();
 
-        return ImportModelBuilder.Build(context, "Gas", "NIGC.DataModel 1.10",
+        return ImportModelBuilder.Build(context, "Utility", "Utility.DataModel 1.10",
             new[] { new ImportModelLayerSource { LayerId = 1256, Title = "علمک", EntityType = typeof(Riser), DataModelName = "layer_1256", Geometry = "Point" } },
             new DateTime(2026, 10, 23));
     }
@@ -109,7 +109,7 @@ public class ImportModelBuilderTest
     {
         var model = Build();
 
-        Assert.Equal("Gas", model.Application);
+        Assert.Equal("Utility", model.Application);
         Assert.Equal("SqlServer", model.DatabaseProvider);
 
         var layer = Assert.Single(model.Layers);

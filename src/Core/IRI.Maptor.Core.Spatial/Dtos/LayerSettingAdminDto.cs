@@ -124,7 +124,7 @@ public class LayerSettingOrderItemDto
 }
 
 /// <summary>
-/// The body of a refused admin request, for a server without its own error envelope (Barg; Gas sends the
+/// The body of a refused admin request, for a server without its own error envelope (one that has one sends the
 /// same names in its ApiResponse error parameters).
 /// </summary>
 public class LayerSettingAdminErrorDto

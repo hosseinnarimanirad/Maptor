@@ -17,7 +17,7 @@ public sealed class MapHighlight
 {
     /// <summary>Stored as <c>#AARRGGBB</c>, the convention the whole Maptor stack uses; converted
     /// at draw time by <see cref="Toc.HexColor"/>. Amber reads clearly over both the OSM basemap
-    /// and the layer palette Saba seeds.</summary>
+    /// and the layer palette an application seeds.</summary>
     public const string DefaultColor = "#FFFF6D00";
 
     private BoundingBox? _extent;

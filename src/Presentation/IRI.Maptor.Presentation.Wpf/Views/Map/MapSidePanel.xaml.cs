@@ -82,7 +82,7 @@ public partial class MapSidePanel : NotifiableUserControl
     /// The hosted view (what used to be the flyout's content). It is this panel's logical child (2026-11-11), so it
     /// inherits the panel's DataContext from the moment it is set, as the content of a ContentControl does. Before,
     /// it had no logical parent and got the DataContext only through the visual tree once the panel was first
-    /// laid out; the map extent panel in Saba showed no data (NaN) while every code-built test worked.
+    /// laid out; an app's map extent panel showed no data (NaN) while every code-built test worked.
     /// </summary>
     public object PanelContent
     {

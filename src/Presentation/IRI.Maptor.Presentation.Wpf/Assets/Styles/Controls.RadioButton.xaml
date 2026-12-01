@@ -36,7 +36,7 @@
     </Style>
 
     <!--Segmented choice: a row of RadioButtons that reads as one control, a compact CAD-style
-        segmented button (2026-11-11: the Saba advanced-search pop-up used flat grey blocks that read as
+        segmented button (2026-11-11: an advanced-search pop-up used flat grey blocks that read as
         disabled buttons). Same colours as the tab strip (grey track, accent for the chosen one), but
         small radii and a 24 px row, no pills: Maptor's UI is meant to be dense like a CAD tool. Put the
         radios in a horizontal StackPanel inside a Border.SegmentTrack. An icon in the content must bind

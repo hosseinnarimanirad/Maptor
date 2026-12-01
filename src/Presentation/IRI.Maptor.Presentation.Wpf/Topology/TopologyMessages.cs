@@ -12,7 +12,7 @@ namespace IRI.Maptor.Presentation.Wpf.Topology;
 
 /// <summary>
 /// The words of the topology panels. A rule's own texts come from the app (its <see cref="TopologyRule.MessageKeyPrefix"/>:
-/// <c>{prefix}_title</c>, <c>{prefix}_{kind}</c>), so Barg speaks of towers and routes; otherwise the generic library texts
+/// <c>{prefix}_title</c>, <c>{prefix}_{kind}</c>), so an app speaks in its own terms (say, towers and routes); otherwise the generic library texts
 /// (<c>topology_rule_{ruleType}</c>, <c>topology_kind_{ruleType}_{kind}</c>); otherwise the ids themselves. A kind's text
 /// may hold <c>{0}</c> for the measured value.
 /// </summary>

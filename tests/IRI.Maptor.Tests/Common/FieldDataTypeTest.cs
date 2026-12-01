@@ -169,7 +169,7 @@ public class FieldDataTypeTest
         // as before: geometry and types the client cannot name are hidden; "object" (a C# keyword, not a .NET
         // type name, so Type.GetType gives null) was hidden too and still is
         Assert.False(FeatureTableHelper.IsDisplayableField(new Field { Name = "SHAPE", TypeFullName = "NetTopologySuite.Geometries.Geometry, NetTopologySuite" }));
-        Assert.False(FeatureTableHelper.IsDisplayableField(new Field { Name = "CreatedBy", TypeFullName = "Contoso.Gas.Core.Entities.User" }));
+        Assert.False(FeatureTableHelper.IsDisplayableField(new Field { Name = "CreatedBy", TypeFullName = "Contoso.Utility.Core.Entities.User" }));
         Assert.False(FeatureTableHelper.IsDisplayableField(new Field { Name = "u", TypeFullName = "object" }));
         Assert.True(FeatureTableHelper.IsDisplayableField(new Field { Name = "u", TypeFullName = "System.Object" }));
         Assert.True(FeatureTableHelper.IsDisplayableField(new Field { Name = "d", TypeFullName = typeof(double).FullName! }));
