@@ -123,7 +123,27 @@ public class ShapefileDataSource : MemoryDataSource
         Initialize(geometries, attributes, createFeatureFunc, inverseAttributeMap);
     }
 
-    public override async Task LoadAsync(CancellationToken cancellationToken = default)
+    private readonly object _loadLock = new();
+
+    private Task? _loading;
+
+    /// <summary>
+    /// Reads the file. A call made while a read is running waits for that read instead of starting its own:
+    /// two readers cannot have the .shp open at once (the second got "the file is being used by another
+    /// process"), which happened when a layer was described or queried while the map was drawing it first.
+    /// </summary>
+    public override Task LoadAsync(CancellationToken cancellationToken = default)
+    {
+        lock (_loadLock)
+        {
+            if (_loading is null || _loading.IsCompleted)
+                _loading = LoadFileAsync();
+
+            return _loading;
+        }
+    }
+
+    private async Task LoadFileAsync()
     {
         IsInitializing = true;
 

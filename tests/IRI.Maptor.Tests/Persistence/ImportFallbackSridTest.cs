@@ -77,6 +77,28 @@ public sealed class ImportFallbackSridTest : IDisposable
     }
 
     [Fact]
+    public async Task Shapefile_LoadedTwiceAtOnce_IsReadOnce()
+    {
+        // the map draws a new layer (first load) while the application asks the same data source for its
+        // features: the second reader used to fail with "the file is being used by another process"
+        var path = WritePointShapefileWithoutPrj();
+
+        for (int round = 0; round < 20; round++)
+        {
+            var dataSource = ShapefileDataSourceFactory.CreateLazy(path, null, SridHelper.GeodeticWGS84);
+
+            var first = dataSource.LoadAsync();
+            var second = dataSource.LoadAsync();
+
+            Assert.Same(first, second);
+
+            await Task.WhenAll(first, second);
+
+            Assert.Equal(3, (await dataSource.GetAsFeatureSetAsync((Geometry<Point>?)null)).Features.Count);
+        }
+    }
+
+    [Fact]
     public void ShapefileWithPrj_IgnoresTheFallback()
     {
         var path = WritePointShapefileWithoutPrj();
