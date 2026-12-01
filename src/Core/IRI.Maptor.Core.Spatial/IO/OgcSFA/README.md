@@ -40,6 +40,11 @@ var geometry = WktReader.Parse("POINT Z (1 2 3)", srid: 4326);
 string wkt = geometry.AsWkt();   // "POINT Z (1 2 3)"
 ```
 
+`WktReader.Parse` returns the point type the text asks for (`Geometry<PointZ>` above). `Geometry<T>.FromWkt` and
+`Geometry<T>.FromWkb` return the `T` you ask for instead: Z and M values that `T` cannot hold are dropped (so
+`Geometry<Point>.FromWkt("POINT Z (1 2 3)", 4326)` is the 2D point `(1 2)`). The same copy is available on its own
+as `Geometry<T>.ConvertFrom(IGeometry)`.
+
 ### WKB — Well-Known Binary
 
 The compact binary twin: one byte-order flag, a `uint32` geometry type, then raw `double` coordinates.

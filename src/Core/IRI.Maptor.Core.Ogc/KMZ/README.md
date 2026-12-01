@@ -8,7 +8,10 @@ A KMZ is a ZIP archive whose root document (`doc.kml`) travels together with the
 
 ## Reading
 
-`KmzReader` unzips, finds the root KML (preferring `doc.kml`) and parses it in one call. Embedded assets are listed and extracted separately.
+`KmzReader` unzips, finds the root KML (`doc.kml`, else the first `.kml` entry) and parses it in one call. It also reads
+the KML documents inside the archive that the root links to with `<NetworkLink>` (directly or through another linked
+document, each once), as written by tools that put every layer in its own file; links to the web are not followed, and
+a linked document that cannot be parsed is skipped. Embedded assets are listed and extracted separately.
 
 ```csharp
 using IRI.Maptor.Core.Ogc.Kml;
@@ -20,7 +23,7 @@ var resources = KmzReader.GetResourceFiles("map.kmz");                  // ["ima
 byte[]? icon  = KmzReader.ExtractResource("map.kmz", "images/icon.png");
 ```
 
-`KmzReader.Parse(stream)` reads from any stream, and every file method has an `Async` twin.
+`KmzReader.Parse(stream)` reads from any stream, and the read and write file methods have `Async` twins.
 
 ## Writing
 
@@ -33,7 +36,7 @@ KmzWriter.AddResourceFromFile("london.kmz", "images/icon.png", @"C:\assets\icon.
 // in the KML: <href>images/icon.png</href> — always forward slashes, always relative
 ```
 
-Extension methods in `IRI.Maptor.Extensions` shorten the common case: `geometry.SaveAsKmz("london.kmz", "London")` (plus `SaveAsKmzAsync`, and overloads for geometry lists and `KmlFeature` lists).
+Extension methods in `IRI.Maptor.Extensions` shorten the common case: `await geometry.SaveAsKmzAsync("london.kmz", "London")` (with overloads for geometry lists and `KmlFeature` lists; there is no synchronous `SaveAsKmz`).
 
 For document structure, styling and validation, see [../KML/README.md](../KML/README.md).
 

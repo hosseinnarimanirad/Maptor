@@ -11,6 +11,7 @@ Spatial indexes and point clustering: a spatial query shouldn't touch every feat
 | [**KdTrees**](KdTrees/README.md) | `KdTree<T>`, `BalancedKdTree<T>` | points | production — both queries verified against a brute-force scan |
 | [**RTrees**](RTrees/README.md) | `RTree`, `SFCRTree` | bounding boxes — lines, polygons, anything with extent | early-stage — builds the index, no queries yet |
 | **GeoStatistics** | `PointClusters<T>`, `KdTreePointClusters<T>` | groups of points | production |
+| **Grids** | `BoxGrid<TItem>` (`ISpatialIndex<TItem>`) | bounding boxes of items of similar size — segments, ring edges | production — used by snapping and the line/polygon analyses |
 
 ## [K-d trees →](KdTrees/README.md)
 
@@ -59,6 +60,22 @@ var centers = KdTreePointClusters<Point>.GetClusterCenters(points, Point.NaN, ra
 ```
 
 > `GetClusterCenters` builds on `BalancedKdTree.FindNeighbours`, so every point within `radius` of a chosen center is absorbed into that center's cluster.
+
+## Grids — uniform box grid
+
+`BoxGrid<TItem>` lists each item in every cell its bounding box touches. It is a cheap prefilter for "what is near here?" — callers still measure what comes back — and suits items of fairly even size, so index the segments or edges of large features rather than the features themselves. Results are deterministic (cells by column, then row; items in the order added) and each item is returned once.
+
+```csharp
+using IRI.Maptor.Core.Spatial.AdvancedStructures;
+
+var grid = new BoxGrid<int>(cellSize: 50);                 // coordinate units
+grid.Add(segmentIndex, minX, minY, maxX, maxY);            // or Add(item, BoundingBox)
+
+foreach (var candidate in grid.Query(x - r, y - r, x + r, y + r))
+{
+    // measure the real distance here
+}
+```
 
 ## Reference
 

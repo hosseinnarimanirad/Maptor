@@ -15,6 +15,9 @@ with a README that explains it and links to the source.
 | Map legend | [Samples/MapLegend](Samples/MapLegend/README.md) | `MapLegendView`, in-memory `VectorLayer`, add shapefile / GeoJSON |
 | Attribute table | [Samples/AttributeTable](Samples/AttributeTable/README.md) | `FeatureTabControl`, `SelectedLayer`, opening a table from code |
 | Map markers | [Samples/MapMarkers](Samples/MapMarkers/README.md) | `SpecialPointLayer`, `Locateable`, built-in markers, a custom command |
+| Open a file | [Samples/OpenFile](Samples/OpenFile/README.md) | `AddDataFromFile` for every format the map can add, `ImportFormatDetector.CanAddWithoutOptions`, `AddData` with known options |
+| Convert and export | [Samples/ConvertExport](Samples/ConvertExport/README.md) | `FeatureSetExporter.ExportAsync` to every export format (shapefile to GeoParquet, SVG, EPS), `PictureStyleFactory` |
+| Rasters | [Samples/Rasters](Samples/Rasters/README.md) | `AddElevationGrid` (Esri ASCII grid as shaded relief), `AddMBTiles`, `AddWgs84Worldfile` |
 | Drawing and drawing legend | [Samples/DrawingLegend](Samples/DrawingLegend/README.md) | Draw commands, `MapDrawingLegendView`, `SketchBarView` |
 | Edit geometry | [Samples/EditGeometry](Samples/EditGeometry/README.md) | Editing, snapping, guides, cursor box, `MapDrawingLegendView` |
 | Snapping | [Samples/Snapping](Samples/Snapping/README.md) | The five snap kinds and their markers, choosing the layers, a map with no base map |

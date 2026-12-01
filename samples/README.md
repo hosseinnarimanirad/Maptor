@@ -10,8 +10,7 @@ from an issue, a blog post or a LinkedIn post — and read top to bottom in a fe
 |---|---|---|---|
 | [IRI.Maptor.Samples.Core](IRI.Maptor.Samples.Core/README.md) | .NET 8 console | A cookbook for the UI-free libraries: one file per sample, a runner that lists and executes them | `dotnet run --project samples/IRI.Maptor.Samples.Core -- <id>` |
 | [IRI.Maptor.Samples.Wpf.HelloMap](IRI.Maptor.Samples.Wpf.HelloMap/README.md) | WPF | The smallest complete map application: a `MapViewer`, a base map, a scale bar, a coordinate panel | `dotnet run --project samples/IRI.Maptor.Samples.Wpf.HelloMap` |
-| [IRI.Maptor.Samples.Wpf.Gallery](IRI.Maptor.Samples.Wpf.Gallery/README.md) | WPF | One window, one page per UI feature: legend, go to, identify, drawing, markers, Delaunay/Voronoi, localization, ... | `dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery` |
-| IRI.Maptor.SampleMauiApp | .NET MAUI | Mobile/desktop sample (separate track, not covered by this index) | — |
+| [IRI.Maptor.Samples.Wpf.Gallery](IRI.Maptor.Samples.Wpf.Gallery/README.md) | WPF | One window, one page per UI feature: legend, go to, identify, opening and exporting files, drawing, editing, snapping, markers, Delaunay/Voronoi, localization, ... | `dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery` |
 
 Prerequisites: .NET 8 SDK; Windows for the WPF projects. Tiles come from the selected online
 base-map provider, so the WPF samples need internet access to show a background map.
@@ -35,11 +34,17 @@ base-map provider, so the WPF samples need internet access to show a background 
 | [Map legend](IRI.Maptor.Samples.Wpf.Gallery/Samples/MapLegend/README.md) | `MapLegendView`, in-memory `VectorLayer`, add shapefile / GeoJSON |
 | [Attribute table](IRI.Maptor.Samples.Wpf.Gallery/Samples/AttributeTable/README.md) | `FeatureTabControl`, `SelectedLayer`, opening a layer's table from code |
 | [Map markers](IRI.Maptor.Samples.Wpf.Gallery/Samples/MapMarkers/README.md) | `SpecialPointLayer`, `Locateable`, built-in markers, extending `MapViewModelBase` with a command |
+| [Open a file](IRI.Maptor.Samples.Wpf.Gallery/Samples/OpenFile/README.md) | `AddDataFromFile` for every format the map can add, adding with known options |
+| [Convert and export](IRI.Maptor.Samples.Wpf.Gallery/Samples/ConvertExport/README.md) | `FeatureSetExporter.ExportAsync` to every export format, `PictureStyleFactory` for SVG/EPS |
+| [Rasters](IRI.Maptor.Samples.Wpf.Gallery/Samples/Rasters/README.md) | Elevation grid as shaded relief, MBTiles, images with a world file |
 | [Drawing and drawing legend](IRI.Maptor.Samples.Wpf.Gallery/Samples/DrawingLegend/README.md) | Draw commands, `MapDrawingLegendView`, `SketchBarView` |
 | [Edit geometry](IRI.Maptor.Samples.Wpf.Gallery/Samples/EditGeometry/README.md) | Editing, snapping, guides, cursor box, `MapDrawingLegendView` |
+| [Snapping](IRI.Maptor.Samples.Wpf.Gallery/Samples/Snapping/README.md) | The five snap kinds and their markers, choosing the layers, a map with no base map |
 | [Measurement](IRI.Maptor.Samples.Wpf.Gallery/Samples/Measurement/README.md) | `MeasureLengthCommand`, `MeasureAreaCommand` |
 | [Identify](IRI.Maptor.Samples.Wpf.Gallery/Samples/Identify/README.md) | `IdentifyModeCommand`, the Identify results window, overlapping layers |
 | [Delaunay and Voronoi](IRI.Maptor.Samples.Wpf.Gallery/Samples/DelaunayVoronoi/README.md) | `DelaunayTriangulation`, `VoronoiDiagram`, clipping unbounded cells, toggling layer visibility |
+| [Day and night](IRI.Maptor.Samples.Wpf.Gallery/Samples/DayNight/README.md) | `DayNightLayers` twilight overlay, `MapClock` + `MapClockBinding`, `Sun.GetSolarDay` |
+| [Satellite positions](IRI.Maptor.Samples.Wpf.Gallery/Samples/SatellitePosition/README.md) | TLE/OMM reading, `Sgp4Propagator`, `SatelliteLayers`, `PassFinder` |
 | [Theme and controls](IRI.Maptor.Samples.Wpf.Gallery/Samples/ThemeAndControls/README.md) | Every design-system token over a live accent + light/dark switch; `ThemeHelper`, `FollowWindowsMode` |
 | [Localization and right-to-left](IRI.Maptor.Samples.Wpf.Gallery/Samples/Localization/README.md) | `LanguageCombo`, `LocalizationManager` bindings, `FlowDirection` |
 

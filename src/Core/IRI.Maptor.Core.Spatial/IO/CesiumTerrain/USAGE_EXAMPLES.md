@@ -307,16 +307,12 @@ Console.WriteLine($"Detected format: {format}");
 bool isHeightmap = HeightmapReader.IsHeightmapFormat(filePath);
 Console.WriteLine($"Is heightmap: {isHeightmap}");
 
-// Get file info
-var fileInfo = new FileInfo(filePath);
-Console.WriteLine($"File size: {fileInfo.Length} bytes");
-
 if (format == TerrainFormat.Heightmap)
 {
-    // Heightmap has fixed size based on grid
-    long numValues = fileInfo.Length / 2;  // 2 bytes per value
-    int gridSize = (int)Math.Sqrt(numValues);
-    Console.WriteLine($"Likely grid size: {gridSize}×{gridSize}");
+    // the file may be gzip-compressed and a heightmap-1.0 tile carries masks after the heights,
+    // so read the grid size from the parsed tile rather than from the file length
+    var heightmap = HeightmapReader.Read(filePath);
+    Console.WriteLine($"Grid size: {heightmap.GridSize}×{heightmap.GridSize}");
 }
 ```
 

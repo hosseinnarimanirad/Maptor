@@ -15,6 +15,8 @@ dotnet add package IRI.Maptor.Core.Common
 
 - Geometric primitives: `Point`, `PointM`, `PointZ`, `PointZM`, `BoundingBox`, `LineSegment`, `PointCollection`
 - Core abstractions, enums, attributes, and JSON converters shared across the stack
+- `DataSourceKind` (`IRI.Maptor.Core.Common.Enums`): every format a layer can be read from or exported to, each with its category and file-dialog filter (`DataSourceKindInfo`), including `FileGdb` (a folder, no filter), `GeoParquet`, `Grd` (Esri ASCII grid) and the export-only `Svg` and `Eps`
+- Domain exceptions (`IRI.Maptor.Core.Common.Exceptions`) that carry a resource key for the user's message and an API result type, e.g. `MaptorNoSaveAddressException` (a layer's changes have nowhere to be saved; they stay pending)
 - Data structures: binary heaps (min/max), binary search tree, red-black tree, interval tree, order-statistic tree, B-tree, disjoint set, sort algorithms
 - Mathematics: `Matrix`, `Vector`, and eigenvalue/eigenvector computation (`IRI.Maptor.Core.Common.Mathematics`), plus statistics models
 - Linear and angular unit types with conversions: `Meter`, `Foot`, `Mile`, `Yard`, `Inch`, `Rod`, `Chain`, `Degree`, `Radian`, `Grade` (`IRI.Maptor.Core.Common.Metrics`)

@@ -17,7 +17,8 @@ Requires Windows (uses `System.Drawing` / GDI+).
 
 ## Features
 
-- `GeoRasterFileDataSource` — raster data source for worldfile-georeferenced images
+- `GeoRasterFileDataSource` — raster data source for worldfile-georeferenced images; `CreateFromElevationGridAsync(path, srid)` adds an Esri ASCII elevation grid (`.asc`/`.grd`) as a shaded picture
+- `BgraPng.Encode(width, height, bgra)` — PNG bytes from raw 32-bit BGRA pixels (top row first), transparency kept
 - `ClusteredGeoTaggedImageSource` — data source for clustered sets of geo-tagged images
 - `WorldfileManager` / `WorldfilePyramid` — read/write ESRI worldfiles and build worldfile-based tile pyramids
 - `ImageHelper` — EXIF geotag read/write (`GetLatitude`, `GetLongitude`, `GetAltitude`, `SaveGeoTagInfo`), bitmap-matrix conversion, image differencing and confusion-matrix comparison, bitmap overlay

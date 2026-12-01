@@ -17,7 +17,7 @@ Legend: ✓ yes · ✗ no · ◐ partly · — does not apply
 
 | | Vector files | Containers | Tiles | Raster / grid | Encodings |
 |---|---|---|---|---|---|
-| Members | Shapefile, GeoJSON, TopoJSON, KML/KMZ, GPX, GML, DXF, ESRI JSON, SVG, EPS | GeoPackage, File Geodatabase, Personal Geodatabase | MBTiles, PMTiles, Mapbox Vector Tiles, Cesium terrain | GeoTIFF, GRD, World file, PRJ | WKT, WKB/EWKB, SQL Server binary |
+| Members | Shapefile, GeoJSON, TopoJSON, KML/KMZ, GPX, GML, DXF, ESRI JSON, GeoParquet, CSV, SVG, EPS | GeoPackage, File Geodatabase, Personal Geodatabase | MBTiles, PMTiles, Mapbox Vector Tiles, Cesium terrain | GeoTIFF, GRD, World file, PRJ | WKT, WKB/EWKB, SQL Server binary |
 | Holds | features of one layer (a few: several) | many layers, tables, rules | pre-cut map images or vector tiles | a grid of cells | one geometry, no attributes |
 | Layers per file | usually 1 | many | 1 tile set | 1 grid (bands) | — |
 | Can be updated in place | rewrite the file | ✓ (database) | MBTiles ✓, PMTiles ✗ | rewrite | — |
@@ -54,9 +54,9 @@ MVT (tiles section): outer rings are clockwise with the y axis pointing down (sp
 |---|---|---|---|
 | Shapefile | ✓ | ✓ | PointZ records without M are not read (A6); exported UTF-8 text is cut (B2). Reads 2D/Z/M/ZM into the Esri shape classes; converting to Maptor geometry drops Z/M; writes 2D only, one type per file; MultiPatch not supported; `.cpg` read, feature writers use code page 1256 |
 | GeoJSON | ✓ | ✓ | Z is read but features are 2D; `crs` member ignored (SRID given by caller); no GeometryCollection |
-| TopoJSON | ✓ | ✓ | Topologies with and without quantization are read and written (without it, decimal coordinates are kept as they are); the map export quantizes to 10 000 steps; 2D; writer shares only identical whole arcs (no split at junctions) |
+| TopoJSON | ✓ | ✓ | Topologies with and without quantization are read and written (without it, decimal coordinates are kept as they are); the map export quantizes to 10 000 steps; 2D; writer shares only whole arcs (no split at junctions), matched by their two ends and point count |
 | KML / KMZ | ✓ | ✓ | Attributes written with a `Schema` (all text) and read from `SimpleData` and `Data`; a KMZ with linked documents inside it is read. Styles read and written; feature read drops Z and flattens folders; only `SimpleData` attributes |
-| GPX | ✓ | ✓ | Model keeps `ele` and time; the map import keeps only waypoint elevation; writer: points and multi-points (waypoints), lines and multi-part lines (one track segment per part), no elevation or time |
+| GPX | ✓ | ✓ | Model keeps `ele` and time; the map import keeps only waypoint elevation; writer: points and multi-points (waypoints), lines and multi-part lines (one track segment per part), no time; elevation only for waypoints, from an `elevation` attribute |
 | GML 2 / 3 | ✓ | ✓ | Feature collections are read (`featureMember`, `featureMembers`, WFS 2.0 `member`) with their simple properties as text attributes, and can be added to the map; single geometries read and written with Z; GML 2, 3.1 and 3.2, also latitude-first files; GML 3 output is the same as SQL Server's; no writer for feature collections; no curves or surfaces |
 | DXF | ✓ | ✓ | Layer and colour per feature; curves densified; reader 2D, old-style `POLYLINE`/`VERTEX` included; writer: one closed polyline per ring, Z = 0, one layer "0", no attributes |
 | Esri JSON | ✓ | ✓ | Z and M read and written at the geometry level (features are 2D); rings written closed, outer ring clockwise; no curves |
@@ -134,7 +134,7 @@ MVT (tiles section): outer rings are clockwise with the y axis pointing down (sp
 
 | | Read | Write | Notes and gaps |
 |---|---|---|---|
-| GeoTIFF | ◐ | ✗ | Reads only 32-bit float, uncompressed, one band, and only when the file names its datum `GCS_WGS_1984` (Esri style): no GDAL file is read (A5). GDAL cannot open the files it writes (B6) |
+| GeoTIFF | ◐ | ✗ | Reads only 32-bit float, uncompressed, one band, and only when the file names its datum `GCS_WGS_1984` (Esri style): no GDAL file is read (A5). A low-level `TiffWriter` exists, but GDAL cannot open its files and Maptor cannot read them back (B6), so writing counts as not supported |
 | GRD | ✓ | ✓ | Esri ASCII grid only (Golden Software `.grd` is a different format); header keywords in any order, `NODATA_value` optional, `xllcenter`/`yllcenter`, `dx`/`dy` when equal; numbers read the same in every Windows language; no SRS in the file. Added to the map as a shaded picture (colour ramp and hillshade, resampled to Web Mercator) |
 | World file | ✓ | ✗ | No writer; `.wld` is not found by the map (A13) |
 | PRJ | ◐ | ◐ | Geographic, UTM, Web Mercator, Mercator and Lambert conformal conic (2SP) agree with PROJ; others throw or are wrong (A14); a southern UTM zone is written as the northern one (B8) |

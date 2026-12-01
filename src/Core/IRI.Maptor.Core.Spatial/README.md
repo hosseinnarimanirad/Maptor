@@ -13,14 +13,18 @@ dotnet add package IRI.Maptor.Core.Spatial
 
 ## Features
 
-- OGC geometry model via `Geometry<T>`: point, linestring, polygon, their multi-variants, and geometry collections, with WKT/WKB round-trip (`FromWkt`, `FromWkb`)
+- OGC geometry model via `Geometry<T>`: point, linestring, polygon, their multi-variants, and geometry collections, with WKT/WKB round-trip (`FromWkt`, `FromWkb`) and conversion between point types (`ConvertFrom`)
 - Feature model: `Feature<T>` and `FeatureSet<T>` with fields and change tracking
 - Spatial analysis: Delaunay triangulation, Voronoi diagrams, convex hull, area statistics, topology helpers, and shape characteristics metrics
+- Line and polygon relations in metres: measured lines, line coverage, segment crossings, nearest line, position clustering, polygon area/overlap/difference/union, enclosed gaps, and shared boundaries between polygons (`PolygonAdjacency`)
+- Points-on-lines topology (`PointLineTopologyBuilder<T>`): which points stand on which lines, in order along each line, with data issues by severity
+- Snapping and drawing aids for map editing: snap to line ends, vertices, intersections, midpoints and edges (`SnapIndex<T>`, `SnapEngine`), guides (extension, perpendicular, parallel, angle steps) and typed lengths/angles on Web Mercator
+- Local metric frame (`LocalMetricFrame`): short distances in metres around one place, for geodetic or projected data
 - Line simplification: Ramer-Douglas-Peucker, Visvalingam-Whyatt, Li-Openshaw (vector and raster modes) and other point-reduction methods, plus simplification quality metrics
 - Digital terrain modeling: regular (grid) and irregular (TIN) DTMs
 - Spatial interpolation: inverse distance weighting (IDW)
 - Space-filling curves: Hilbert and Z-order (Morton) point ordering
-- Spatial indexes: k-d tree (plain and balanced), R-tree, and space-filling-curve R-tree
+- Spatial indexes: k-d tree (plain and balanced), R-tree, space-filling-curve R-tree, and a uniform box grid (`BoxGrid<TItem>`)
 - Map sheet/tile indexes for geodetic and UTM grids
 - Cartographic map grids: a geographic graticule, a UTM grid cut at its zone seams, or a grid of any projection — drawn as polylines in two weights, with edge values, at an interval chosen from the view
 - Format I/O (see table below)
@@ -40,10 +44,12 @@ dotnet add package IRI.Maptor.Core.Spatial
 | SQL Server native binary | Yes | Yes | MS-SSCLRT spatial binary |
 | Vector tiles (MVT) | Yes | No | |
 | Cesium terrain | Yes | No | `quantized-mesh-1.0` and `heightmap-1.0`; writing not implemented |
-| GeoTIFF | Yes | No | Georeferenced raster |
-| GRD | Yes | No | Grid raster format |
-| ESRI JSON | Yes | No | ArcGIS REST JSON geometry |
-| PRJ | Yes | No | ESRI projection WKT |
+| GeoTIFF | Yes | No | Georeferenced raster; reads 32-bit float, uncompressed, one band. A low-level `TiffWriter` exists, but its files are not readable by GDAL or by the reader |
+| GRD | Yes | Yes | Esri ASCII grid (`GRDFileFormat`); `ElevationGridPicture` renders it as a shaded Web Mercator picture |
+| ESRI JSON | Yes | Yes | ArcGIS REST JSON geometries and feature sets |
+| PRJ | Yes | Yes | ESRI projection WKT (`EsriPrjFile`) |
+| World file | Yes | No | Image georeferencing (`Worldfile`) |
+| PROJJSON | No | Yes | CRS as PROJJSON (`ProjJsonWriter`) |
 
 Shapefiles are handled by the companion package `IRI.Maptor.Core.ShapefileFormat`; KML/KMZ by `IRI.Maptor.Core.Ogc`; MBTiles/GeoPackage by `IRI.Maptor.Infrastructure.Sqlite`. For how the formats differ, see [Spatial formats](https://github.com/hosseinnarimanirad/Maptor/blob/master/docs/spatial-formats/README.md).
 

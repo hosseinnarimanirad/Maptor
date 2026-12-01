@@ -24,3 +24,15 @@ PMTiles is not here yet: opening a `.pmtiles` file as a layer is planned on its 
 // the grid's CRS: an Esri ASCII grid does not name one
 await presenter.AddElevationGrid("dem.asc", SridHelper.GeodeticWGS84);
 ```
+
+## How to run
+
+```bash
+dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery -- --sample Rasters
+```
+
+or pick **Rasters** in the list. Source: [`RastersSample.xaml`](RastersSample.xaml),
+[`RastersSample.xaml.cs`](RastersSample.xaml.cs).
+
+---
+[Back to the gallery](../../README.md) · [Samples index](../../../README.md)

@@ -13,8 +13,9 @@ dotnet add package IRI.Maptor.Core.Ogc
 
 ## Features
 
-- KML 2.2 read and write (`KmlReader`, `KmlWriter`) plus KMZ archives (`KmzReader`, `KmzWriter`), with style building (`KmlStyleBuilder`) and document validation (`KmlValidator`)
-- GML 2.1.2 and 3.1.1 readers and writers (`Gml2Reader`/`Gml2Writer`, `Gml3Reader`/`Gml3Writer`) converting between GML XML and the native `IGeometry` model
+- KML 2.2 read and write (`KmlReader`, `KmlWriter`) plus KMZ archives (`KmzReader`, `KmzWriter`, following `NetworkLink`s to other documents inside the archive), with style building (`KmlStyleBuilder`) and document validation (`KmlValidator`)
+- GML 2.1.2 and 3.1.1 readers and writers (`Gml2Reader`/`Gml2Writer`, `Gml3Reader`/`Gml3Writer`) converting between GML XML and the native `IGeometry` model; the readers also take GML 3.2, URN axis order and 3D positions
+- GML feature collections (WFS/GDAL output, GML 2, 3.1 and 3.2) read into `Feature<Point>` lists (`GmlFeatureReader`)
 - WMS 1.1.1/1.3.0 `GetCapabilities` document model (`WmsGetCapabilities`) and BBOX/CRS parsing with correct axis order per version (`WmsHelper.ParseCrs`)
 - WFS 1.1.0 schema object model (`WFSv110`)
 - SLD 1.0.0 object model with parse/serialize/save helpers (`SldHelper`)
@@ -40,6 +41,8 @@ Parse GML into the native geometry model:
 using IRI.Maptor.Core.Ogc.GML;
 
 var geometry = Gml3Reader.Parse(gmlXml, srid: 4326);
+
+var features = GmlFeatureReader.ReadFile("parcels.gml", fallbackSrid: 4326);   // List<Feature<Point>>
 ```
 
 Parse a WMS BBOX with the right axis order for the version/CRS pair:

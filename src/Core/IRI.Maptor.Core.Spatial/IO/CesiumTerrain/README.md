@@ -205,8 +205,13 @@ Header fields (all little-endian): tile center in ECEF (`CenterX/Y/Z`, 3 doubles
 horizon occlusion point (3 doubles).
 
 U, V, and height values are quantized to 16-bit integers in [0, 32767];
-`actual = min + (quantized / 32767.0) * (max - min)`. Heightmap-1.0 files are a plain row-major
-grid of elevation samples; the grid size is detected from the file length.
+`actual = min + (quantized / 32767.0) * (max - min)`. Padding before the triangle count aligns
+the indices to their size: 16-bit, or 32-bit when the tile has more than 65,536 vertices.
+
+A heightmap-1.0 tile is 65 x 65 unsigned 16-bit heights (north to south, west to east), one
+child-tile mask byte, and a water mask of 1 or 256 x 256 bytes; the reader recognises it by its
+(unzipped) length. Any other file whose length is a square grid of 16-bit values is read as signed
+metres, with the grid size taken from the length.
 
 ## Tile pyramid
 
@@ -239,7 +244,10 @@ position (see the tiling-scheme caveat under Limitations).
   `.terrain` files, so `FromRasterGeoTiff` results exist in memory only.
 - `QuantizedMeshRasterConverter.FromRasterGeoTiff` accepts a `simplificationTolerance` parameter,
   but mesh simplification is not implemented — the full grid triangulation is always produced.
-- Heightmap grid sizes must be `2^n + 1` (65, 129, 257, 513, ...); other sizes are rejected.
+- `HeightmapRasterConverter.FromRasterGeoTiff` needs a `targetGridSize` of `2^n + 1` (65, 129,
+  257, 513, ...); other sizes are rejected.
+- `HeightmapReader.IsHeightmapFormat(Stream)` judges by the stream length only, so the stream must be
+  uncompressed and seekable (the path overload unzips first).
 - `TerrainTileCoordinate` assumes a simplified geographic tiling with a single 2^level x 2^level
   grid per level — not the standard Cesium layout with two root tiles (2^(n+1) x 2^n at level n).
   `FromGeographic` maps latitude over 180/2^level degrees per tile while `GetBoundingBox` uses

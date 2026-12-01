@@ -37,7 +37,12 @@ string grouped = KmlWriter.ToKmlWithFolders(folders, "Geographic Data");
 await KmlWriter.WriteToFileAsync(geometry, "london.kml", "London");
 ```
 
-If the data isn't in WGS84, pass a `projectToGeodeticFunc` to reproject on the way out.
+The writer accepts WGS84 geometries only (SRID 4326) and throws an `ArgumentException` for any other SRID; project
+the data first.
+
+Feature attributes are written as `<ExtendedData><SchemaData>`, with one `<Schema>` in the document that declares
+every attribute name as a string field, so GDAL (and QGIS) show them. The reader takes attributes from both
+`<SchemaData>`/`<SimpleData>` and the untyped `<Data name="…"><value>` pairs that Google Earth writes.
 
 ## Styling
 

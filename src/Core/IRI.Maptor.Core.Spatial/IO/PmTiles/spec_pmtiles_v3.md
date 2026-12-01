@@ -4,7 +4,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ---
 
-Please refer to the [change log](./CHANGELOG.md) for a documentation of changes to this specification.
+Please refer to the [change log](https://github.com/protomaps/PMTiles/blob/main/spec/v3/CHANGELOG.md) for a documentation of changes to this specification.
 
 ## 1 Abstract
 

@@ -156,14 +156,15 @@ to the width (540 pt fits an A4 or Letter page), with a whole-point `%%BoundingB
 The layer export uses it. Colours are written with a dot as the decimal separator whatever the Windows language.
 
 The reader parses `moveto`, `lineto`, `curveto`, `closepath`, `stroke`, and `fill` (long and
-single-letter forms). The writer emits `newpath`, `moveto`, `lineto`, `closepath`, `setrgbcolor`,
-`setlinewidth`, `stroke`, and `fill`; RGB 0–255 values are converted to PostScript's 0.0–1.0
+single-letter forms). The writer emits `newpath`, `moveto`, `lineto`, `arc` (points), `closepath`, `setrgbcolor`,
+`setlinewidth`, `gsave`/`grestore`, `stroke`, `fill`, and `eofill` (polygons with holes); RGB 0–255 values are converted to PostScript's 0.0–1.0
 range.
 
 ## Limitations
 
 - Cubic Bezier `curveto` segments are approximated as line segments on read; arcs and other
-  operators are not parsed.
+  operators are not parsed. The writer draws a point as a small `arc` circle, so points written by
+  `EpsWriter` are not read back as points.
 - Round-trip fidelity is bounded by `CoordinatePrecision` (default 6 decimal places).
 - Styling applies on write only; colors and line widths are not read back.
 - All feature attributes are written as `%%{key}: {value}` comments, but only `%%Title` and

@@ -43,11 +43,21 @@ reference it from your WPF app.
 - Guides from an existing edge: the fourth right-click option while drawing makes the edge under the pointer the reference (the same option removes it; nothing is picked by moving the pointer). It is highlighted, and its extension, the perpendicular to it and the parallel to it (through the last placed vertex) become guides; near the perpendicular's foot the point lands on the edge at 90°. Esc or the same option removes it. `ReferenceEdgePicker` holds and picks the edge, `MapSnapper.EdgeAt` finds the edge under a point, and `MapDrawingAids` adds its guides.
 - The same aids apply while a vertex of the geometry being edited is dragged: the box, the typed values and the angle steps are for the segment from the vertex before it, and guides come from the segments on both sides (`EditableFeatureLayer.GetVertexNeighbours`). Releasing the mouse places the vertex.
 - Two map settings switch the aids, both on by default and shown as check boxes in the snapping pop-up: `Snapping_ShowGuides` (guides, angle steps, the reference edge) and `Snapping_ShowCursorBox` (the box and typed values). An application that stores map settings by name adds these two names to what it saves.
+- Drawing and editing keys: Enter, a double-click or a click on the last point finishes a drawing; Backspace takes back the last point; Esc clears a typed value, then removes the reference edge, then cancels; Ctrl+Z / Ctrl+Y undo and redo each point or change. While a geometry is edited, every vertex has a square handle (`VertexHandle`, the first one a little bigger); pointing at an edge shows a diamond (`EdgeHandleMarker`) where a click adds a vertex (or a press and drag adds and moves it), and Delete removes the selected vertex. Above 2,000 vertices in view no handles are drawn (`EditableFeatureLayer.MaxHandlesInView`). `PointerHint` shows a short note beside the pointer, for example why a drawing cannot be finished yet.
+- Map cursors: a cursor set for the map tools (pan and grabbing, zoom, draw point/line/polygon/rectangle/text, measure, add and move vertex) in `Assets/Cursors/MaptorCursorSet`, made by `tools/CursorGenerator`. `MapCursorHelper` picks them; `MapExtraCursor` names the states that are not a `MapAction`.
+- Guides: `GuideButton` (a graduation-cap button for a tool's panel) opens a guide page, a compiled `FlowDocument`, in the modeless `GuideWindow`, with a contents list and paging by section (`GuideSections`, heading styles in `Assets/Styles/Guide.xaml`); a culture-specific page (e.g. `Drawing.fa.xaml`) is used when there is one. The library ships the guide to drawing, snapping and editing (`Guides/Drawing.xaml`, English and Persian), opened from the sketch bar.
+- Topology tools on top of IRI.Maptor.Core.Topology (`Topology/`, views in `Views/Topology`): `TopologyWorkspace` holds a Topology session (the app's rule set, this session's changes to it, the last check and the one before); `TopologyCheckPanelViewModel`, `TopologyIssuesPanelViewModel` and `TopologyRulesPanelViewModel` drive the Check, Issues and Rules panels; `TopologyOverlay` draws the issues and a fix preview on the map; `TopologyFixSession` evaluates the fixes for an issue and applies one through an `ITopologyFixTarget` (by default `TopologyFixApplier`, which adds the edits as pending changes of the map layers). `MapLayerFeatureSource` exposes one or more map layers as a feature source for the checks.
+- Attribute table and unsaved edits: each row is a `FeatureRow` over the data source's own feature, so the data source is the one holder of edits; an "unsaved only" toggle lists just the unsaved changes, and the Layer Settings **Track Changes** tab (`LayerSettings_TrackChangesViewModel`) lists the added, updated and deleted features of a layer, shows one on the map, and undoes or saves them. `FeatureTabStrip` shows the open tables' tabs in a card header.
+- Opening files: `DrawingItemFileReader` reads any GeoJSON (not only what Maptor writes) as drawings; the file geodatabase picker (`FileGdbDatasetPickerDialogView`, `FileGdbDatasetPickerItem`) chooses the datasets of a `.gdb` folder to add, and `SrsChoiceView` asks for a coordinate system (WGS84, a UTM zone or Web Mercator) when the data gives none.
 - Cartography primitives: `VisualParameters`, symbologies, and rendering helpers.
 - Map markers: WPF user controls for location, label, photo, and textbox markers. The textbox marker is the text label of the map's Text tool: a hover formatting bar, Box / Plain text / Halo display modes, width and rotate handles, saving with the drawings as a GeoJSON point with a `TextSymbolizer` SLD, and printing in the PDF export as vector shapes.
 - Localization: RTL-aware language switching (`LanguageCombo`, WPF binding extensions) on top of
   the `LocalizationManager` in IRI.Maptor.Presentation.Core.
-- WPF assets: resource dictionaries for converters, colors, fonts, and animations.
+- WPF assets: resource dictionaries for converters, colors, fonts, and animations, and attached
+  helpers for the card styles: `CardHeader.IsCompact`, `CircleButton.IsFlat`, `GridSplitterReset`
+  (a double-click on a splitter gives a panel its default size back) and `AccentTint` (accent-tinted
+  header brushes). `PictureStyleFactory` turns a layer's simple symbology into the style of an SVG or
+  EPS export.
 - Office helpers: minimal Excel/Word export utilities built on OpenXML.
 
 ## Usage
@@ -69,8 +79,8 @@ await MapInitializationHelper.InitializeMapAsync(this.map, this, presenter);
 this.DataContext = presenter;
 ```
 
-See the WPF gallery for a window per feature - measurement, drawing, legends, markers, identify,
-localization: https://github.com/hosseinnarimanirad/Maptor/blob/master/samples/IRI.Maptor.Samples.Wpf.Gallery/README.md
+See the WPF gallery for a window per feature - measurement, drawing, snapping, editing, legends,
+markers, identify, localization: https://github.com/hosseinnarimanirad/Maptor/blob/master/samples/IRI.Maptor.Samples.Wpf.Gallery/README.md
 
 ### Bring the resources into your app
 
@@ -100,7 +110,7 @@ Converters are then available by key, e.g. `boolToVisibilityConverter` and
 ## Dependencies
 
 - Windows only: .NET 8.0 (`net8.0-windows`) with WPF and Windows Forms.
-- Builds on the Maptor Sta packages (Spatial, SpatialReferenceSystem, ShapefileFormat, Ogc, ...)
+- Builds on the Maptor Sta packages (Spatial, SpatialReferenceSystem, ShapefileFormat, Ogc, Topology, ...)
   and IRI.Maptor.Presentation.Core (tile providers, localization store).
 - Third-party: MahApps.Metro (+ icon packs), WriteableBitmapEx, Microsoft.Xaml.Behaviors.Wpf,
   DocumentFormat.OpenXml, Stateless.

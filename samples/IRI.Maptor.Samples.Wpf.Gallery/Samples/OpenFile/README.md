@@ -29,3 +29,16 @@ await presenter.AddData(
                                   UseFirstLineAsHeader: true, GeometryType.Point),
     owner);
 ```
+
+## How to run
+
+```bash
+dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery -- --sample OpenFile
+```
+
+or pick **Open a file** in the list. Source: [`OpenFileSample.xaml`](OpenFileSample.xaml),
+[`OpenFileSample.xaml.cs`](OpenFileSample.xaml.cs), and the sample data in
+[`../FormatData`](../FormatData/SampleTownFiles.cs).
+
+---
+[Back to the gallery](../../README.md) · [Samples index](../../../README.md)

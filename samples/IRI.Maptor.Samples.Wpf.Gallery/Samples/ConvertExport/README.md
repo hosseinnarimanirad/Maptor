@@ -24,3 +24,15 @@ await FeatureSetExporter.ExportAsync(
     SrsBase.Create(32639)!,
     style: PictureStyleFactory.FromSymbology(layer.GetMainOrDefaultSymbology()));
 ```
+
+## How to run
+
+```bash
+dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery -- --sample ConvertExport
+```
+
+or pick **Convert and export** in the list. Source: [`ConvertExportSample.xaml`](ConvertExportSample.xaml),
+[`ConvertExportSample.xaml.cs`](ConvertExportSample.xaml.cs).
+
+---
+[Back to the gallery](../../README.md) · [Samples index](../../../README.md)

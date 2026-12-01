@@ -251,8 +251,8 @@ Colors are emitted using DXF group codes:
 - **Group code 440** — transparency (0–255): alpha channel adjusted by opacity
 - **Group code 43** — line width: stroke thickness for polylines
 
-Polygons are exported with both an LWPOLYLINE (closed outline, stroke color) and a HATCH (solid
-fill, fill color); interior rings (holes) are handled in both. A stroke thickness of `0` means
+Polygons are exported as one closed LWPOLYLINE per ring (outer ring and every hole, stroke color)
+plus, when a fill color is given, a HATCH (solid fill) whose boundary includes the holes. A stroke thickness of `0` means
 "no width specification" (CAD default). Alpha values are clamped to 0–255 and opacity to 0.0–1.0.
 
 ## Coordinate reference system
@@ -289,10 +289,12 @@ controls locked when the file carries a coordinate system), and a coordinate-sys
 
 ## Limitations
 
-- **Single layer.** The writer places all entities on the default layer `"0"`; there is no
-  multi-layer authoring, and layer names are not round-tripped on read.
-- **Geometry-only.** `TEXT`/`MTEXT`, `SPLINE`, `ELLIPSE`, and `INSERT`/blocks are not parsed or
-  written — supported content is point/line/polygon geometry (plus `ARC`/`CIRCLE` on read).
+- **Single layer on write.** The writer places all entities on the default layer `"0"`; there is
+  no multi-layer authoring. (On read, `ReadFeatures` reports each entity's DXF layer.)
+- **Geometry-only writing.** The writer emits only `POINT`, `LWPOLYLINE` and `HATCH`; text, curves
+  (`ARC`, `CIRCLE`, `ELLIPSE`, `SPLINE`) and blocks are read (see the table above) but never written.
+- **Arcs and curves are flattened on read** into line segments (32 per circle/arc/ellipse); they do
+  not round-trip as curves.
 - **Transparency support varies** across DXF viewers (group code 440).
 - `ReadFromFile`/`GetPreviewAsync` throw `FileNotFoundException` when the path does not exist.
 

@@ -18,11 +18,13 @@ The core code resides in the src/ folder. Here’s an overview:
 
 ```
 src/
- ├── IRI.Maptor.Core           # Core spatial operations, models, and analysis
- ├── IRI.Maptor.Infrastructure           # Persistence, database, and infrastructures extensions
- ├── IRI.Maptor.Presentation           # WPF-based map viewer and components
- └── ... (other modules)
+ ├── Core/             # IRI.Maptor.Core.*: core spatial operations, models, formats and analysis (netstandard2.1)
+ ├── Infrastructure/   # IRI.Maptor.Infrastructure.*: persistence, database and platform adapters
+ └── Presentation/     # IRI.Maptor.Presentation.*: WPF map viewer and components (plus MAUI and Blazor)
 ```
+
+Next to it: `tests/` (xUnit), `samples/` (one folder and README per sample), `tools/` and `docs/`.
+Each project has its own `README.md`; update it together with the code it describes.
 
 ---
 
@@ -37,7 +39,7 @@ src/
   - Follow .NET Coding Conventions (PascalCase for classes, camelCase for locals).
   - Use XML documentation comments for public classes and methods.
   - Keep methods small and focused.
-  - Run dotnet format before committing:
+  - Run `dotnet format` on the projects you changed before committing.
 
 ---
 

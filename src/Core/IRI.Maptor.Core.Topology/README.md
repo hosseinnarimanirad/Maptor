@@ -39,8 +39,10 @@ is about 0.8 m on the ground). Rules measure with `LocalMetricFrame` from `IRI.M
 ## Example
 
 ```csharp
+using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Topology.Checking;
 using IRI.Maptor.Core.Topology.Rules;
+using IRI.Maptor.Core.Topology.RuleTypes;
 
 var ruleSet = new TopologyRuleSet("network", version: 1,
     layers: new[]
@@ -54,13 +56,16 @@ var ruleSet = new TopologyRuleSet("network", version: 1,
             new RuleParameters(new Dictionary<string, object> { ["distance"] = 0.5 })),
     });
 
-var runner = new ValidationRunner(catalog);          // catalog: the rule types you use
+var runner = new ValidationRunner(StandardRuleTypes.CreateCatalog());
 
+// poles, lines: IEnumerable<Feature<Point>> in WGS84
 var result = await runner.RunAsync(ruleSet, TopologyCheckScope.WholeData, new ITopologyFeatureSource[]
 {
     new FeatureListSource("Pole", 4326, poles),
     new FeatureListSource("Line", 4326, lines),
 });
+
+Console.WriteLine(result.Summary);                     // counts and timings
 
 foreach (var issue in result.Issues)
     Console.WriteLine($"{issue.Severity}: {issue.RuleId}/{issue.Kind} {string.Join(", ", issue.Finding.Features)}");
@@ -80,12 +85,12 @@ or not about one of the chosen features, are then dropped.
 |---|---|---|---|---|
 | `geometryValid` | A | What `GeometryValidator` reports | The `GeometryIssueKind` names: `WrongRingOrientation` information, the rest errors | — |
 | `distinctPoints` | A points | Points within `distance` of each other, one finding per group (single linkage, `PositionClusterer`) | `samePlace` warning, `close` warning, `chain` (more than twice the distance across) error | `distance` = the rule set's same-place distance |
-| `pointOnLine` | A points, B lines | A point farther than `distance` from every line | `nearLine` (a line within `nearDistance`; names it, with the distance), `farFromLines` — errors | `distance` 0.5, `nearDistance` 50 |
+| `pointOnLine` | A points, B lines | A point farther than `distance` from every line | `nearLine` (a line within `nearDistance`; names it, with the distance), `farFromLines` — errors | `distance` 0.5, `nearDistance` 50, `fixDistance` 5 (for the fix) |
 | `lineEndCovered` | A lines, B points | A line end with no point on it; ends where two parts of one line meet are skipped | `start`, `end` — warnings | `distance` 0.5, `interiorPartEnds` 0 |
 | `lineCarriesPoints` | A lines, B points | A line with too few points on it | `tooFewPoints` — warning | `distance` 0.5, `minimumPoints` 2 |
 | `pointOnOneLine` | A points, B lines | A point on two or more lines (a junction) | `onSeveralLines` — information | `distance` 0.5 |
 | `lineEndsConnect` | A lines (+ `connectTo` lines, `endCoverLayers` points) | A line end that meets nothing | `unsnappedEnd` warning (another end within `distance`, one finding per group), `overshoot` warning (ends past a crossing), `undershoot` warning (stops short of a line), `freeEnd` information, `chain` error | `distance` 0.5, `searchDistance` 5, `maxOvershoot` 5, `connectTo`, `endCoverLayers` |
-| `partsJoin` | A lines | Parts of a multi-part line that do not make one path | `gap` warning, `detachedPart` error, `branch` warning, `outOfOrder` information, `reversedPart` information | `distance` 0.5, `maxGap` 50 |
+| `partsJoin` | A lines | Parts of a multi-part line that do not make one path | `gap` warning, `detachedPart` error (only when `maxGap` is set), `branch` warning, `outOfOrder` information, `reversedPart` information | `distance` 0.5, `maxGap` (no limit by default) |
 | `distinctLines` | A lines | Duplicate lines | `wholeLine` error (same vertices within `distance`, either direction), `sharedStretch` warning (only with `sharedStretch` 1) | `distance` = same place, `minimumLength` 10 |
 | `touchAndReturn` | A lines (or A against `otherLayer`) | Two crossings within `distance` of each other along both lines | `touchAndReturn` information | `distance` 0.5, `otherLayer` |
 | `polygonsNoOverlap` | A polygons | Polygons sharing area | `duplicate`, `inside`, `overlap` errors, `thinOverlap` warning (narrower than `sliverWidth`) | `minimumArea` 0.01 m², `minimumWidth` = same place, `sliverWidth` 0.5 |
@@ -98,8 +103,8 @@ two points reports only `tooFewPoints`, not its open ends.
 
 ## Fixes
 
-A fix type (`ITopologyFixType`, namespace `.FixTypes`) computes the edits for one finding as a
-`TopologyFixProposal`: `FeatureEdit`s (new geometry, or removal; attributes are never changed), the area it changes
+A fix type (`ITopologyFixType` in `.Fixes`; the standard ones are in `.FixTypes`) computes the edits for one
+finding as a `TopologyFixProposal`, wrapped in a `TopologyFixOffer` (or a reason why it is not offered): `FeatureEdit`s (new geometry, or removal; attributes are never changed), the area it changes
 and the values for its sentence. Where a person must choose, it offers one proposal per choice. When two layers
 disagree, the lower-ranked one moves (`TopologyLayer.Rank`). `TopologyFixChecker` runs the rules on the fix's area
 as the data is and as it would be, and refuses the fix when the issue stays or a new issue at least as severe
@@ -107,7 +112,7 @@ appears. The catalogue knows which fix suits which kind (`TopologyRuleCatalog.Fi
 
 | Fix type | For | Does |
 |---|---|---|
-| `pointOntoLine` | `pointOnLine` near line | Moves the point onto the line, or the line's vertex onto the point, by rank; up to `fixDistance` |
+| `pointOntoLine` | `pointOnLine` near line | Moves the point onto the line, or moves or inserts a line vertex at the point, by rank; up to `fixDistance` |
 | `snapLineEnds` | `lineEndsConnect` unsnapped end | The ends meet at the highest-ranked end, or at the first |
 | `trimOvershoot` | `lineEndsConnect` overshoot | Cuts the line back to the crossing |
 | `extendUndershoot` | `lineEndsConnect` undershoot | Straight on to the other line, else to its nearest point |

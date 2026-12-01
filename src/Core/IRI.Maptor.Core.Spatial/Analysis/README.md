@@ -1,6 +1,6 @@
 # Spatial analysis
 
-The algorithm toolbox of `IRI.Maptor.Core.Spatial`: triangulation and Voronoi diagrams, convex hulls, line simplification, topology predicates, space-filling curves, and network building — all on plain geometry types, no UI dependencies.
+The algorithm toolbox of `IRI.Maptor.Core.Spatial`: triangulation and Voronoi diagrams, convex hulls, line simplification, topology predicates, space-filling curves, network building, points-on-lines topology, line and polygon relations, shared polygon boundaries, and snapping — all on plain geometry types, no UI dependencies.
 
 ## Delaunay triangulation & Voronoi diagrams
 
@@ -215,6 +215,7 @@ measured in metres through `LocalMetricFrame`; any other SRS in its own units.
 | `MeasuredLine<T>` | A line, multi-line or polygon boundary with the distance along each part to every vertex; `PointAt`, `Extract` |
 | `LineCoverage`, `LineCoverageIndex<T>` | Which stretches of a line lie within a distance of other lines, optionally only where they run the same way |
 | `SegmentCrossings` | Every crossing of two sets of lines, with its measure along both |
+| `TouchAndReturnPairs` | Among the crossings of one pair of lines, the pairs where a line touches the other and comes straight back (usually drawing noise, not two real crossings) |
 | `LineProximity<T>` | The nearest line to a point within a distance |
 | `PositionClusterer` | Positions within a distance of each other, single linkage, with a chain flag |
 | `PolygonMeasure` | Area and perimeter with holes (Karney's area for WGS84) |
@@ -222,6 +223,22 @@ measured in metres through `LocalMetricFrame`; any other SRS in its own units.
 | `BoundaryPieces`, `PlanarPolygon` | A polygon's boundary cut where it meets others, each piece inside, outside or on the other boundary |
 | `EnclosedGaps` | Holes enclosed by two or more polygons taken together |
 | `PolygonBoolean` | Difference and union of two polygons from their boundary pieces, right where boundaries share edges or vertices; house rings (never closed, outer counterclockwise) |
+
+## Shared polygon boundaries
+
+`PolygonAdjacency.Analyze(polygons, tolerance)` finds where polygons share their boundaries — land parcels and
+their neighbours. Every ring edge is split into `BoundaryPiece`s, each either shared with exactly one other polygon
+or open. Two edges share the stretch where they run within `tolerance` (map units, projected SRS) of each other, so
+vertices need not match; polygons that only touch at a corner are not neighbours.
+
+```csharp
+List<PolygonBoundary> boundaries = PolygonAdjacency.Analyze(parcels, tolerance: 0.05);   // one per input polygon
+
+var boundary   = boundaries[0];
+var neighbours = boundary.Neighbours;                  // indices of the polygons it shares an edge with
+double shared  = boundary.GetSharedLength(neighbours[0]);
+var open       = boundary.Pieces.Where(p => !p.IsShared);
+```
 
 ## Snapping
 
