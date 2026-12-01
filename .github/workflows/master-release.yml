@@ -166,6 +166,8 @@ jobs:
           dotnet nuget push $_.FullName --source ${{ env.NUGET_SOURCE }} --api-key $env:NUGET_API_KEY --skip-duplicate
         }
 
+    # Only the gallery is attached. The packages are on nuget.org, which is where they are installed from;
+    # attaching some 35 .nupkg files as well only hid the one download a visitor is looking for.
     - name: Create GitHub Release
       if: steps.version.outputs.is_new == 'true'
       uses: softprops/action-gh-release@v3
@@ -175,10 +177,8 @@ jobs:
         target_commitish: ${{ github.sha }}
         generate_release_notes: true
         body: |
-          📦 NuGet packages, version ${{ steps.version.outputs.version }}:
-          ${{ env.PROJECT_PREFIXES }}
+          📦 NuGet packages, version ${{ steps.version.outputs.version }}: https://www.nuget.org/packages?q=IRI.Maptor
+          Install the ones you need with `dotnet add package <name>`, for example `IRI.Maptor.Core.Spatial` or `IRI.Maptor.Presentation.Wpf`.
 
           🗺️ Sample gallery for Windows x64: `MaptorGallery-${{ steps.version.outputs.version }}-win-x64.zip` below. Unzip it and run `IRI.Maptor.Samples.Wpf.Gallery.exe`; no .NET install is needed.
-        files: |
-          ./nupkgs/*.nupkg
-          ./MaptorGallery-${{ steps.version.outputs.version }}-win-x64.zip
+        files: ./MaptorGallery-${{ steps.version.outputs.version }}-win-x64.zip
