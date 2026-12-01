@@ -6,6 +6,10 @@ base map and no data file.
 
 ![Snapping](screenshot.png)
 
+The same in a 53-second video:
+
+https://github.com/user-attachments/assets/2d058313-d4b3-40b0-bd76-e3ba9565faec
+
 ## What it shows
 
 - The five kinds, in the order they win: **line end** (filled square), **vertex** (open square; a point feature
