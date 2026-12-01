@@ -15,7 +15,7 @@ failure tells you what it got, not just that it disagreed.
 misspelled or unreachable key compiles without a murmur and throws when the view is first realised.
 Every step of the design-system remediation was verified by constructing views in a real
 `Application`, and every step re-authored a throwaway probe in a scratch folder to do it.
-[`PROGRESS.md`](../../docs/features/design-system/PROGRESS.md) §6 flagged that waste twice. This is
+The progress notes of that work flagged the waste twice. This is
 that probe, kept.
 
 It is not a unit-test suite and does not try to be. It asserts the handful of contracts that were
@@ -52,8 +52,7 @@ palette.
 
 ## Adding a check
 
-Two patterns are worth copying from the history in
-[`README.md`](../../docs/features/design-system/README.md) §9e and §9g:
+Two patterns are worth copying from the history of that work:
 
 - After a rename, assert the **old** key no longer resolves. Checking only that the new one exists
   lets a half-finished rename pass.
@@ -67,8 +66,7 @@ deliberately — that palette is the point.
 ## Not in the solution
 
 `StyleProbe` is intentionally absent from `IRI.Maptor.sln`; it is a tool, referenced by nothing, and
-the solution build has its own problems ([`PROGRESS.md`](../../docs/features/design-system/PROGRESS.md)
-§6). Run it by path.
+the solution build has its own problems. Run it by path.
 
 ## Related: the literal-colour guard
 

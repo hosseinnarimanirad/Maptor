@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--A dev tool, not a shipped artefact: nothing here is packed or referenced by any other
-      project, and it is deliberately NOT in IRI.Maptor.sln (see docs/features/design-system,
-      PROGRESS.md section 6 on the solution build). README.md beside this file has the command;
+      project, and it is deliberately NOT in IRI.Maptor.sln (the solution build has its own
+      problems). README.md beside this file has the command;
       it cannot be repeated here because an XML comment may not contain a double hyphen.
 
       Exit code 0 = PASS, 1 = FAIL, so it can gate a pipeline.-->

@@ -7,8 +7,7 @@ map's own CRS (Web Mercator), so a grid in UTM or in degrees lies where it shoul
 add your own files: an elevation grid (the import options dialog asks for its CRS, which the file does
 not name), an MBTiles tile set, or a GeoTIFF or image with a world file.
 
-PMTiles is not here yet: opening a `.pmtiles` file as a layer is planned on its own
-(`docs/future-improvements/pmtiles-basemap.md`).
+PMTiles is not here yet: opening a `.pmtiles` file as a layer is planned on its own.
 
 ## What it shows
 

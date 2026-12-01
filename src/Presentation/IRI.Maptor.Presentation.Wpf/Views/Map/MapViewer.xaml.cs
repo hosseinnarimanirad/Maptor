@@ -2078,8 +2078,7 @@ public partial class MapViewer : NotifiableUserControl
             }
 
             // Await all layers for this tile together instead of one-by-one so a slow
-            // basemap download cannot block tiled vector layers from rendering (see
-            // docs/future-improvements/mapviewer-slow-network-tile-blocking.md, Step A).
+            // basemap download cannot block tiled vector layers from rendering.
             try
             {
                 await Task.WhenAll(tasks);
@@ -2173,7 +2172,7 @@ public partial class MapViewer : NotifiableUserControl
 
     // While a geometry is edited, a handle shows on the edge under the pointer (within EdgeHandleReach pixels of it,
     // and not near a vertex): a press there inserts a vertex and drags it, a click leaves it where it was inserted.
-    // It replaces the mid-vertex circles (decided 2026-11-28, docs/future-improvements/drawing-editing-review.md §5).
+    // It replaces the mid-vertex circles (decided 2026-11-28).
     // When "midpoints" is on in snapping, near the middle of the edge the handle sits on the middle (decision D6).
     // The handle is the snap marker (a circle on the edge, the triangle on a middle); nothing is created per edge.
 

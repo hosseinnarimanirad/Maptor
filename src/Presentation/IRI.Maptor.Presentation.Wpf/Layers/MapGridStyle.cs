@@ -14,8 +14,8 @@ namespace IRI.Maptor.Presentation.Wpf.Layers;
 /// because the renderer applies each symbolizer's filter to the same feature set.
 /// </para>
 /// <para>
-/// These values are a starting point, to be tuned against a real basemap in step 4 of
-/// <c>docs/future-improvements/map-grids.md</c>. The MGRS overlay keeps its own warm red and is
+/// These values are a starting point, to be tuned against a real basemap.
+/// The MGRS overlay keeps its own warm red and is
 /// deliberately not one of these.
 /// </para>
 /// </remarks>

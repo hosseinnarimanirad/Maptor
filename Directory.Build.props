@@ -4,7 +4,7 @@
        the per-tier Directory.Build.props under src/Core, src/Infrastructure and
        src/Presentation set IsPackable=true. -->
   <PropertyGroup>
-    <Version>3.0.0</Version>
+    <Version>4.0.0</Version>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 

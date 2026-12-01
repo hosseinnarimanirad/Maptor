@@ -82,8 +82,7 @@ of the paper is drawn from them.
 **Model evaluation** (library, `IRI.Maptor.Core.MachineLearning.ModelEvaluation`): seeded stratified train/test split and
 k-fold cross-validation, λ selection with the one-standard-error rule, label conflicts. The coefficients printed in the
 paper's Tables 4–5 up to manuscript v12 were fitted with scikit-learn on an earlier 1,328-triad export, and the models of
-the published run by the 2024 gradient-descent trainer (kept in the tests as `PublishedGradientDescentLogisticRegression`);
-see `docs/future-improvements/LR/phase1-2026-10-02.md`.
+the published run by the 2024 gradient-descent trainer (kept in the tests as `PublishedGradientDescentLogisticRegression`).
 
 `LRHelper.ProcessGeoJson` renders hand-picked GeoJSON samples with every method (figure material).
 

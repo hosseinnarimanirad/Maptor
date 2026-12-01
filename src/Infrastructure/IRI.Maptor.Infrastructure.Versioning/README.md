@@ -30,5 +30,4 @@ Notes:
 - The **spatial index** on `Proposal.ProposedGeometry` / `FeatureHistory.Geometry`
   cannot be declared through EF — add `CREATE SPATIAL INDEX` statements to the migration
   by hand (geography grid; no bounding box required).
-- Services (submission, review, commit, inbox, history) arrive with milestone M2+ of
-  `docs/features/spatial-versioning/06-implementation-plan.md`.
+- Services (submission, review, commit, inbox, history) are in `Services/`.

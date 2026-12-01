@@ -332,7 +332,7 @@ namespace IRI.Maptor.Tests.NetCore.MachineLearning
             Assert.Equal(1.0, Math.Round(lr.Predict(new List<double>() { newGmat[4], newGpa[4], newWork_experience[4] }).Value));
         }
 
-        // The tests below pin the defects listed in docs/future-improvements/LR/logistic-regression-bugs.md
+        // The tests below pin defects found in a review of the logistic regression
 
         // #5
         [Fact]

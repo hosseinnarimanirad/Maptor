@@ -15,7 +15,7 @@ namespace IRI.Maptor.Tests.Spatial;
 
 /// <summary>
 /// What the GeoJSON, Esri JSON and DXF writers must keep, found by reading their files with other
-/// software (see docs/spatial-formats/io-check-2026-11-30.md). All data is built here; no files are read.
+/// software (the format I/O check of 2026-11-30). All data is built here; no files are read.
 /// </summary>
 public class FormatExportTests
 {

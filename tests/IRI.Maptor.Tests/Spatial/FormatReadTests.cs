@@ -14,7 +14,7 @@ using IRI.Maptor.Core.Spatial.Primitives;
 namespace IRI.Maptor.Tests.Spatial;
 
 /// <summary>
-/// Reading problems found with files from other software (docs/spatial-formats/io-check-2026-11-30.md):
+/// Reading problems found with files from other software (the format I/O check of 2026-11-30):
 /// GeoJSON polygons with Z, DXF POLYLINE entities, KML attributes and KMZ archives with linked documents.
 /// All data is built here; no files are read from the repository.
 /// </summary>

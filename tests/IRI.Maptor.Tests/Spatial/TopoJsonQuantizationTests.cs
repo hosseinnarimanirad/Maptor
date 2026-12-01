@@ -8,7 +8,7 @@ using IRI.Maptor.Core.Spatial.Primitives;
 namespace IRI.Maptor.Tests.Spatial;
 
 /// <summary>
-/// TopoJSON with and without quantization (docs/spatial-formats/io-check-2026-11-30.md, A7). In a quantized
+/// TopoJSON with and without quantization (the format I/O check of 2026-11-30, A7). In a quantized
 /// topology the arc positions are whole numbers, each the difference from the one before; without a
 /// transform they are the coordinates themselves. All data is built here.
 /// </summary>

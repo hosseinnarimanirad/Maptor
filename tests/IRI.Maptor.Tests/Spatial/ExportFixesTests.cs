@@ -19,7 +19,7 @@ namespace IRI.Maptor.Tests.Spatial;
 
 /// <summary>
 /// E5 (.prj parameters), E4 (GPX multi-part lines and multi-points) and E2 (plain attribute values on export) of
-/// docs/future-improvements/format-export-fixes.md. All data is built here; files go to the temp folder.
+/// the format export fixes. All data is built here; files go to the temp folder.
 /// </summary>
 public class ExportFixesTests
 {

@@ -10,7 +10,7 @@ namespace IRI.Maptor.Tests.MachineLearning.Published;
 /// trainer on the V23 synthetic set (= <see cref="SyntheticDataFactory.CreateTrainingData"/>), and the library's
 /// converged trainer gives different coefficients. The coefficients printed in Tables 4 and 5 of the manuscript are
 /// neither: they come from scikit-learn (L1, liblinear, C = 1) fitted on an earlier 1,328-triad export
-/// (<c>4. Paper2\Model\Model-All-7Feature.csv</c>, bases 0.5–4 px), see docs/future-improvements/LR.
+/// (<c>4. Paper2\Model\Model-All-7Feature.csv</c>, bases 0.5–4 px).
 /// </summary>
 public class PublishedCoefficientsTest
 {

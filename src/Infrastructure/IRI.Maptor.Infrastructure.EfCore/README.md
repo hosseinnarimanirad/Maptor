@@ -32,8 +32,7 @@ dotnet add package IRI.Maptor.Infrastructure.EfCore
   Used by the applications' `LayerQuery` endpoints for layers in Live mode.
 - `Importing.ImportModelBuilder` (2026-10-23) — an app's import model (`Core.Spatial/Importing/ImportModelDto`: tables,
   columns, types, required, defaults, domains, column roles) from its EF model and entity attributes, for the
-  `LayerSetting/Admin/ImportModel` endpoint of an application and the import tool. See
-  `docs/future-improvements/layer-data-import.md`.
+  `LayerSetting/Admin/ImportModel` endpoint of an application and the import tool.
 - `Querying.FeatureStatisticsExecutor` (2026-10-23) — whole-layer statistics computed by the database for the
   Statistics tab of a Live layer: one attribute (counts, values with their counts up to `MaxDistinctValues`, numeric
   min/max/sum/mean/exact median/standard deviation with histogram, date range), features grouped by an attribute

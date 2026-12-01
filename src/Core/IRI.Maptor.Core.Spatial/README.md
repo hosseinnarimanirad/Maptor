@@ -51,7 +51,7 @@ dotnet add package IRI.Maptor.Core.Spatial
 | World file | Yes | No | Image georeferencing (`Worldfile`) |
 | PROJJSON | No | Yes | CRS as PROJJSON (`ProjJsonWriter`) |
 
-Shapefiles are handled by the companion package `IRI.Maptor.Core.ShapefileFormat`; KML/KMZ by `IRI.Maptor.Core.Ogc`; MBTiles/GeoPackage by `IRI.Maptor.Infrastructure.Sqlite`. For how the formats differ, see [Spatial formats](https://github.com/hosseinnarimanirad/Maptor/blob/master/docs/spatial-formats/README.md).
+Shapefiles are handled by the companion package `IRI.Maptor.Core.ShapefileFormat`; KML/KMZ by `IRI.Maptor.Core.Ogc`; MBTiles/GeoPackage by `IRI.Maptor.Infrastructure.Sqlite`.
 
 ## Usage
 

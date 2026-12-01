@@ -12,7 +12,8 @@ env:
   DOTNET_VERSION: '8.0.x'
   PROJECT_PREFIXES: 'IRI.Maptor.Core IRI.Maptor.Infrastructure IRI.Maptor.Presentation'
   NUGET_SOURCE: 'https://api.nuget.org/v3/index.json'
-  NOWARN_CODES: 'CS1591;CS1573;CS0618;NU5104;CS8600;CS0414;CS8601;CS8603'  
+  NOWARN_CODES: 'CS1591;CS1573;CS0618;NU5104;CS8600;CS0414;CS8601;CS8603'
+  GALLERY_PROJECT: 'samples/IRI.Maptor.Samples.Wpf.Gallery/IRI.Maptor.Samples.Wpf.Gallery.csproj'
 
 jobs:
   build-and-publish:
@@ -26,6 +27,32 @@ jobs:
 
     steps:
     - uses: actions/checkout@v5
+
+    # The release is named after the package version: <Version> in Directory.Build.props gives the tag
+    # "v<Version>". A push to master that does not change the version (the tag is already there) still
+    # builds and tests, but publishes nothing: no packages, no gallery, no release.
+    - name: Get version
+      id: version
+      shell: pwsh
+      run: |
+        $version = ([xml](Get-Content "Directory.Build.props")).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+        if (-not $version) { throw "No <Version> in Directory.Build.props" }
+        $version = "$version".Trim()
+        $tag = "v$version"
+
+        $existing = git ls-remote --tags origin "refs/tags/$tag"
+        if ($LASTEXITCODE -ne 0) { throw "Could not read the tags of the repository" }
+        $isNew = if ($existing) { 'false' } else { 'true' }
+
+        "version=$version" >> $env:GITHUB_OUTPUT
+        "tag=$tag" >> $env:GITHUB_OUTPUT
+        "is_new=$isNew" >> $env:GITHUB_OUTPUT
+
+        if ($isNew -eq 'true') {
+          "Releasing **$tag**." >> $env:GITHUB_STEP_SUMMARY
+        } else {
+          "Tag **$tag** already exists: built and tested only, nothing published. Raise ``<Version>`` in ``Directory.Build.props`` to release." >> $env:GITHUB_STEP_SUMMARY
+        }
 
     - name: Setup .NET
       uses: actions/setup-dotnet@v5
@@ -62,7 +89,7 @@ jobs:
               --verbosity minimal
           }
         }
-        
+
     # The test project lives in ./tests (not ./src) and is named IRI.Maptor.Tests.csproj, so the
     # previous glob over ./src for "<prefix>*.Tests.csproj" never matched anything and this step
     # silently ran zero tests. It restores and builds on its own: the Build step above only covers
@@ -77,6 +104,7 @@ jobs:
         dotnet test ./tests/IRI.Maptor.Tests/IRI.Maptor.Tests.csproj --configuration Release --verbosity normal
 
     - name: Pack
+      if: steps.version.outputs.is_new == 'true'
       run: |
         $output = "${{ github.workspace }}/nupkgs"
         New-Item -ItemType Directory -Force -Path $output | Out-Null
@@ -87,16 +115,50 @@ jobs:
           }
         }
 
+    # The sample gallery as a download: a self-contained Windows x64 build (no .NET install needed), zipped.
+    # It is built before anything is pushed to NuGet, so a gallery that does not build stops the release
+    # while nothing has been published yet. The restore names the source because NuGet.Config also lists
+    # a local folder that does not exist on the runner.
+    - name: Publish gallery
+      if: steps.version.outputs.is_new == 'true'
+      shell: pwsh
+      run: |
+        $noWarn = "${{ env.NOWARN_CODES }}".Replace(';', '%3B')
+        $out = "${{ github.workspace }}/gallery"
+        $zip = "${{ github.workspace }}/MaptorGallery-${{ steps.version.outputs.version }}-win-x64.zip"
+
+        dotnet restore "${{ env.GALLERY_PROJECT }}" --runtime win-x64 --source ${{ env.NUGET_SOURCE }}
+        if ($LASTEXITCODE -ne 0) { throw "Gallery restore failed" }
+
+        dotnet publish "${{ env.GALLERY_PROJECT }}" `
+          --configuration Release `
+          --runtime win-x64 `
+          --self-contained true `
+          --no-restore `
+          --output $out `
+          /p:NoWarn=$noWarn `
+          /p:WarningLevel=0 `
+          /p:DebugType=None `
+          /p:DebugSymbols=false `
+          --verbosity minimal
+        if ($LASTEXITCODE -ne 0) { throw "Gallery publish failed" }
+
+        if (-not (Test-Path "$out/IRI.Maptor.Samples.Wpf.Gallery.exe")) { throw "The gallery executable is missing from the publish folder" }
+
+        Compress-Archive -Path "$out/*" -DestinationPath $zip -Force
+
     # Trusted publishing: exchanges the workflow's OIDC token for a short-lived (about 1 hour) nuget.org
     # API key. Needs a trusted publishing policy on nuget.org for this repo and workflow file, and the
     # nuget.org user name (profile name, not email) in the NUGET_USER secret.
     - name: NuGet login (trusted publishing)
+      if: steps.version.outputs.is_new == 'true'
       id: nuget_login
       uses: NuGet/login@v1
       with:
         user: ${{ secrets.NUGET_USER }}
 
     - name: Publish to NuGet
+      if: steps.version.outputs.is_new == 'true'
       env:
         NUGET_API_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
       run: |
@@ -105,11 +167,18 @@ jobs:
         }
 
     - name: Create GitHub Release
+      if: steps.version.outputs.is_new == 'true'
       uses: softprops/action-gh-release@v3
       with:
-        name: "Maptor v${{ github.run_number }}"
-        tag_name: "v${{ github.run_number }}"
+        name: "Maptor ${{ steps.version.outputs.tag }}"
+        tag_name: ${{ steps.version.outputs.tag }}
+        target_commitish: ${{ github.sha }}
+        generate_release_notes: true
         body: |
-          📦 Stable NuGet packages for this release:
+          📦 NuGet packages, version ${{ steps.version.outputs.version }}:
           ${{ env.PROJECT_PREFIXES }}
-        files: ./nupkgs/*.nupkg
+
+          🗺️ Sample gallery for Windows x64: `MaptorGallery-${{ steps.version.outputs.version }}-win-x64.zip` below. Unzip it and run `IRI.Maptor.Samples.Wpf.Gallery.exe`; no .NET install is needed.
+        files: |
+          ./nupkgs/*.nupkg
+          ./MaptorGallery-${{ steps.version.outputs.version }}-win-x64.zip
