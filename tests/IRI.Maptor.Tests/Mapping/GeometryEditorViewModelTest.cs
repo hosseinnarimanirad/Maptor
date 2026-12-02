@@ -569,9 +569,9 @@ public class GeometryEditorViewModelTest
 
             var view = new IRI.Maptor.Presentation.Wpf.Controls.GeometryEditorView { DataContext = editor };
 
-            // as in the details window: all the height it asks for
-            view.Measure(new System.Windows.Size(760, double.PositiveInfinity));
-            view.Arrange(new System.Windows.Rect(view.DesiredSize));
+            // as in the details window: what is left of the window
+            view.Measure(new System.Windows.Size(760, 500));
+            view.Arrange(new System.Windows.Rect(0, 0, 760, 500));
             view.UpdateLayout();
 
             var rows = Descendants<System.Windows.Controls.DataGridRow>(view).ToList();
@@ -582,6 +582,21 @@ public class GeometryEditorViewModelTest
             var firstRow = rows.First(r => ReferenceEquals(r.Item, editor.Points[0]));
 
             Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(firstRow), t => t.Text == "1");
+
+            // and the whole window: the strip says the length, and the grid has the height that is left, not all
+            // the rows
+            var window = new IRI.Maptor.Presentation.Wpf.Controls.Dialogs.GeometryDetailsDialogView { DataContext = Details(layer) };
+
+            var content = (System.Windows.FrameworkElement)window.Content;
+
+            content.Measure(new System.Windows.Size(760, 560));
+            content.Arrange(new System.Windows.Rect(0, 0, 760, 560));
+            content.UpdateLayout();
+
+            Assert.InRange(Descendants<System.Windows.Controls.DataGridRow>(content).Count(), 3, 40);
+            Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(content), t => t.Text == Details(layer).LengthLabel && t.Text.Length > 0);
+
+            window.Close();
         }
         finally
         {
@@ -606,6 +621,86 @@ public class GeometryEditorViewModelTest
                 yield return deeper;
         }
     }
+
+    // ---- the summary: length and area ----
+
+    private static GeometryDetailsViewModel Details(EditableFeatureLayer layer)
+        => new(layer, DispatchProxy.Create<IDialogService, AddDataFromFileTest.DialogRecorder>());
+
+    /// <summary>Lets what was posted to this thread run, until <paramref name="done"/> or two seconds.</summary>
+    private static void PumpUntil(Func<bool> done)
+    {
+        var until = DateTime.UtcNow.AddSeconds(2);
+
+        while (!done() && DateTime.UtcNow < until)
+        {
+            System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
+
+            System.Threading.Thread.Sleep(10);
+        }
+    }
+
+    [Fact]
+    public void ALine_HasALength_ThatFollowsAMovedVertexAtOnce_AndTheFormatTextOnceItRests() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        System.Threading.SynchronizationContext.SetSynchronizationContext(
+            new System.Windows.Threading.DispatcherSynchronizationContext(System.Windows.Threading.Dispatcher.CurrentDispatcher));
+
+        using var layer = Edit(LonLatLine((10, 50), (11, 50), (12, 50)));
+
+        var details = Details(layer);
+
+        Assert.False(details.HasArea);
+        Assert.Equal(string.Empty, details.AreaLabel);
+        Assert.Equal("2D", details.DimensionText);
+
+        var length = details.LengthLabel;
+
+        Assert.EndsWith(" km", length);
+
+        var text = details.StringRepresentation;
+
+        var raised = new List<string?>();
+
+        details.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+
+        // as a drag on the map does
+        var vertex = layer.GetVertices().Items[2];
+
+        var far = LonLat(14, 50);
+
+        vertex.MoveTo(far.X, far.Y);
+
+        // the length at once
+        Assert.Contains(nameof(GeometryDetailsViewModel.LengthLabel), raised);
+        Assert.NotEqual(length, details.LengthLabel);
+
+        // the format text not yet, and then by itself
+        Assert.Equal(text, details.StringRepresentation);
+
+        PumpUntil(() => details.StringRepresentation != text);
+
+        Assert.NotEqual(text, details.StringRepresentation);
+    });
+
+    [Fact]
+    public void APolygon_HasAnAreaAndAPerimeter_WhicheverWayItsRingTurns() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        (double, double)[] square = { (0, 0), (1000, 0), (1000, 1000), (0, 1000) };
+
+        using var one = Edit(Polygon(Ring(square)));
+        using var other = Edit(Polygon(Ring(square.Reverse().ToArray())));
+
+        var details = Details(one);
+
+        Assert.True(details.HasArea);
+        Assert.NotEqual(string.Empty, details.AreaLabel);
+        Assert.NotEqual(string.Empty, details.LengthLabel);
+        Assert.DoesNotContain("-", details.AreaLabel);
+
+        Assert.Equal(details.AreaLabel, Details(other).AreaLabel);
+        Assert.Equal(details.LengthLabel, Details(other).LengthLabel);
+    });
 
     // ---- what is said of a geometry that has no parts, or is one polygon ----
 

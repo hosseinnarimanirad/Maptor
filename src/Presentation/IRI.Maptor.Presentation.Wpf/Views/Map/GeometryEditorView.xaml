@@ -393,14 +393,14 @@
                   RowStyle="{StaticResource coordinateRow}"
                   CellStyle="{StaticResource coordinateCell}"
                   ColumnHeaderStyle="{StaticResource coordinateColumnHeader}"
-                  SelectionMode="Single" MinHeight="160" MaxHeight="340"
+                  SelectionMode="Single" MinHeight="100"
                   EnableRowVirtualization="True"
                   VirtualizingPanel.IsVirtualizing="True"
                   VirtualizingPanel.VirtualizationMode="Recycling"
                   ScrollViewer.CanContentScroll="True"
                   FontFamily="Segoe UI">
-            <!-- Every point of the part is a row; the height is bounded so that only the rows in view are made
-                 (the window scrolls as a whole, which would otherwise give the grid all the height it asks for).
+            <!-- Every point of the part is a row, and only the rows in view are made: so the grid must be given
+                 a height by whoever hosts this view (the details window gives it what is left of the window).
                  Up/Down, Page Up/Down and Ctrl+Home/End move the selection, as in any grid. -->
             <DataGrid.InputBindings>
                 <KeyBinding Key="Insert" Command="{Binding InsertPointAfterCommand}"/>

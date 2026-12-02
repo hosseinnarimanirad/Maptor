@@ -12,7 +12,7 @@
     Style="{StaticResource IRI.Maptor.Styles.MetroWindow.Dialog}"
     Title="{Binding [dialog_geometryDetails_title], Source={StaticResource Localization}}"
     SizeToContent="Manual" ResizeMode="CanResizeWithGrip"
-    Width="780" Height="640" MinWidth="620" MinHeight="440" MaxWidth="1200"
+    Width="780" Height="640" MinWidth="620" MinHeight="480" MaxWidth="1200"
     ShowMaxRestoreButton="True"
     WindowStartupLocation="CenterOwner" >
     <mahApp:MetroWindow.Resources>
@@ -23,125 +23,120 @@
             <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
             <Style TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
 
-            <!--A metric tile. The five figures used to sit in one 10-column row of
-                "label: value" pairs, which crowded badly once the labels were translated.-->
-            <Style x:Key="GeometryStatCard" TargetType="Border">
-                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.ThemeBackground}"/>
-                <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Gray8}"/>
-                <Setter Property="BorderThickness" Value="1"/>
-                <Setter Property="CornerRadius" Value="{StaticResource IRI.Maptor.Styles.CornerRadius.Control}"/>
-                <Setter Property="Padding" Value="10,7"/>
-                <Setter Property="Margin" Value="0,0,8,0"/>
-            </Style>
-
+            <!--The summary strip: "label value" pairs on one line (they wrap when the window is narrow).
+                It used to be five tiles under a header, which took three times the height.-->
             <Style x:Key="GeometryStatLabel" TargetType="TextBlock"
                    BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock}">
                 <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"/>
                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}"/>
-                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
             </Style>
 
             <Style x:Key="GeometryStatValue" TargetType="TextBlock"
                    BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock}">
-                <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Input}"/>
+                <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"/>
                 <Setter Property="FontWeight" Value="SemiBold"/>
-                <Setter Property="Margin" Value="0,2,0,0"/>
-                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                <Setter Property="Margin" Value="5,0,18,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <!--numbers, units and type names read left to right in every language-->
+                <Setter Property="FlowDirection" Value="LeftToRight"/>
             </Style>
 
         </ResourceDictionary>
     </mahApp:MetroWindow.Resources>
 
+    <!-- summary strip | the coordinates (all the height that is left: its grid scrolls by itself) | format | footer -->
     <Grid Margin="{StaticResource IRI.Maptor.Styles.Thickness.DialogContent}">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <StackPanel>
+        <Border Grid.Row="0" Padding="10,4" Margin="0,0,0,6"
+                Background="{DynamicResource MahApps.Brushes.Gray10}"
+                BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="1"
+                CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Control}">
+            <WrapPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                    <TextBlock Style="{StaticResource GeometryStatLabel}"
+                               Text="{Binding [dialog_geometryDetails_geometryType], Source={StaticResource Localization}}"/>
+                    <TextBlock Style="{StaticResource GeometryStatValue}">
+                        <Run Text="{Binding GeometryType, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding DimensionText, Mode=OneWay}"/>
+                    </TextBlock>
+                </StackPanel>
 
-                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.SectionHeader}"
-                           Margin="2,0,2,6"
-                           Text="{Binding [dialog_geometryDetails_basicInfo], Source={StaticResource Localization}}"/>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                    <TextBlock Style="{StaticResource GeometryStatLabel}"
+                               Text="{Binding [dialog_geometryDetails_numberOfPoints], Source={StaticResource Localization}}"/>
+                    <TextBlock Style="{StaticResource GeometryStatValue}"
+                               Text="{Binding NumberOfPoints, Converter={StaticResource localizedNumberConverter}}"/>
+                </StackPanel>
 
-                <!-- Summary: one tile per figure -->
-                <UniformGrid Columns="5" Margin="0,0,0,12">
-                    <Border Style="{StaticResource GeometryStatCard}">
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource GeometryStatLabel}"
-                                       Text="{Binding [dialog_geometryDetails_geometryType], Source={StaticResource Localization}}"/>
-                            <TextBlock Style="{StaticResource GeometryStatValue}"
-                                       Text="{Binding GeometryType}"/>
-                        </StackPanel>
-                    </Border>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                    <TextBlock Style="{StaticResource GeometryStatLabel}"
+                               Text="{Binding [dialog_geometryDetails_numberOfGeometries], Source={StaticResource Localization}}"/>
+                    <TextBlock Style="{StaticResource GeometryStatValue}"
+                               Text="{Binding NumberOfGeometries, Converter={StaticResource localizedNumberConverter}}"/>
+                </StackPanel>
 
-                    <Border Style="{StaticResource GeometryStatCard}">
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource GeometryStatLabel}"
-                                       Text="{Binding [dialog_geometryDetails_dimension], Source={StaticResource Localization}}"/>
-                            <TextBlock Style="{StaticResource GeometryStatValue}"
-                                       Text="{Binding Dimension}"/>
-                        </StackPanel>
-                    </Border>
+                <!-- a polygon: area and perimeter; a line: length. They follow a vertex while it is dragged. -->
+                <StackPanel Orientation="Horizontal" Margin="0,2"
+                            Visibility="{Binding HasArea, Converter={StaticResource boolToVisibilityConverter}}">
+                    <TextBlock Style="{StaticResource GeometryStatLabel}"
+                               Text="{Binding [identify_geometry_area], Source={StaticResource Localization}}"/>
+                    <TextBlock Style="{StaticResource GeometryStatValue}" Text="{Binding AreaLabel}"/>
+                </StackPanel>
 
-                    <Border Style="{StaticResource GeometryStatCard}">
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource GeometryStatLabel}"
-                                       Text="{Binding [dialog_geometryDetails_numberOfPoints], Source={StaticResource Localization}}"/>
-                            <TextBlock Style="{StaticResource GeometryStatValue}"
-                                       Text="{Binding NumberOfPoints, Converter={StaticResource localizedNumberConverter}}"/>
-                        </StackPanel>
-                    </Border>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                    <TextBlock>
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource GeometryStatLabel}">
+                                <Setter Property="Text" Value="{Binding [identify_geometry_length], Source={StaticResource Localization}}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasArea}" Value="True">
+                                        <Setter Property="Text" Value="{Binding [identify_geometry_perimeter], Source={StaticResource Localization}}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource GeometryStatValue}" Text="{Binding LengthLabel}"/>
+                </StackPanel>
 
-                    <Border Style="{StaticResource GeometryStatCard}">
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource GeometryStatLabel}"
-                                       Text="{Binding [dialog_geometryDetails_numberOfGeometries], Source={StaticResource Localization}}"/>
-                            <TextBlock Style="{StaticResource GeometryStatValue}"
-                                       Text="{Binding NumberOfGeometries, Converter={StaticResource localizedNumberConverter}}"/>
-                        </StackPanel>
-                    </Border>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                    <TextBlock Style="{StaticResource GeometryStatLabel}"
+                               Text="{Binding [srs_utmZone_full], Source={StaticResource Localization}}"/>
+                    <TextBlock Style="{StaticResource GeometryStatValue}" Margin="5,0,0,0"
+                               Text="{Binding UtmZone, TargetNullValue='—'}"/>
+                    <!-- the other zones this geometry crosses -->
+                    <TextBlock FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}" Margin="6,0,0,0"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource MahApps.Brushes.Accent}"
+                               Visibility="{Binding SpansMultipleUtmZones, Converter={StaticResource boolToVisibilityConverter}}">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{StaticResource localizedFormatConverter}">
+                                <Binding Path="UtmZones" Converter="{StaticResource collectionToStringConverter}"/>
+                                <Binding Path="[dialog_geometryDetails_alsoZones]" Source="{StaticResource Localization}"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+            </WrapPanel>
+        </Border>
 
-                    <Border Style="{StaticResource GeometryStatCard}" Margin="0">
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource GeometryStatLabel}"
-                                       Text="{Binding [srs_utmZone_full], Source={StaticResource Localization}}"/>
-                            <TextBlock Style="{StaticResource GeometryStatValue}"
-                                       Text="{Binding UtmZone, TargetNullValue='N/A'}"/>
-                            <!-- the other zones this geometry crosses -->
-                            <TextBlock FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}" Margin="0,1,0,0"
-                                       TextTrimming="CharacterEllipsis"
-                                       Foreground="{DynamicResource MahApps.Brushes.Accent}"
-                                       Visibility="{Binding SpansMultipleUtmZones, Converter={StaticResource boolToVisibilityConverter}}">
-                                <TextBlock.Text>
-                                    <MultiBinding Converter="{StaticResource localizedFormatConverter}">
-                                        <Binding Path="UtmZones" Converter="{StaticResource collectionToStringConverter}"/>
-                                        <Binding Path="[dialog_geometryDetails_alsoZones]" Source="{StaticResource Localization}"/>
-                                    </MultiBinding>
-                                </TextBlock.Text>
-                            </TextBlock>
-                        </StackPanel>
-                    </Border>
-                </UniformGrid>
+        <!-- The coordinates -->
+        <ContentControl Grid.Row="1" Content="{Binding GeometryEditor}">
+            <ContentControl.Resources>
+                <DataTemplate DataType="{x:Type presenters:GeometryEditorViewModel}">
+                    <maptor:GeometryEditorView/>
+                </DataTemplate>
+            </ContentControl.Resources>
+        </ContentControl>
 
-                <!-- Geometry Editor Section -->
-                <Expander Style="{StaticResource IRI.Maptor.Styles.Expander.Section}" IsExpanded="True">
-                    <Expander.Header>
-                        <TextBlock Text="{Binding [dialog_geometryDetails_editCoordinates], Source={StaticResource Localization}}"
-                                   Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal.Bold}" Margin="0"/>
-                    </Expander.Header>
-                    <ContentControl Content="{Binding GeometryEditor}">
-                        <ContentControl.Resources>
-                            <DataTemplate DataType="{x:Type presenters:GeometryEditorViewModel}">
-                                <maptor:GeometryEditorView/>
-                            </DataTemplate>
-                        </ContentControl.Resources>
-                    </ContentControl>
-                </Expander>
-
-                <!-- Format Display Section -->
-                <Expander Style="{StaticResource IRI.Maptor.Styles.Expander.Section}" IsExpanded="False">
+        <!-- Format Display Section -->
+        <Expander Grid.Row="2" Style="{StaticResource IRI.Maptor.Styles.Expander.Section}" IsExpanded="False" Margin="0,6,0,0">
                     <Expander.Header>
                         <TextBlock Text="{Binding [dialog_geometryDetails_format], Source={StaticResource Localization}}"
                                    Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal.Bold}" Margin="0"/>
@@ -186,10 +181,7 @@
                     </StackPanel>
                 </Expander>
 
-            </StackPanel>
-        </ScrollViewer>
-
-        <dialogs:DialogFooterView Grid.Row="1"
+        <dialogs:DialogFooterView Grid.Row="3"
                                   SecondaryText="{Binding [dialog_common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CancelEditingCommand}"
                                   PrimaryText="{Binding [dialog_common_save], Source={StaticResource Localization}}"

@@ -38,6 +38,10 @@ public class GeometryDetailsViewModel : Notifier
         // covers every such change; LocateablesReconstructed misses a point added at the end of a part.
         _editableFeatureLayer.OnGeometryChanged += EditableFeatureLayer_LocateablesReconstructed;
 
+        // A moved vertex (dragged on the map, or typed here) changes no structure, only the measures: the layer
+        // says so through its measure properties.
+        _editableFeatureLayer.PropertyChanged += EditableFeatureLayer_PropertyChanged;
+
         // Initialize available formats
         AvailableFormats = new ObservableCollection<string>
         {
@@ -66,7 +70,55 @@ public class GeometryDetailsViewModel : Notifier
         // Refresh geometry when parts are added/deleted
         // This will trigger UpdateAllProperties() which updates all dependent properties
         Geometry = _editableFeatureLayer.GetFinalFixedGeometry();
+
+        RaiseMeasures();
     }
+
+    private void EditableFeatureLayer_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        // one of the measure properties is enough: the layer raises them together
+        if (e.PropertyName != nameof(EditableFeatureLayer.EllipsoidalLength))
+            return;
+
+        // the length and the area follow the vertex as it is dragged; the rest (the format text, the zones) is
+        // worked out from a copy of the whole geometry, so it waits until the vertex has come to rest
+        RaiseMeasures();
+
+        RefreshWhenAtRest();
+    }
+
+    private void RaiseMeasures()
+    {
+        RaisePropertyChanged(nameof(LengthLabel));
+        RaisePropertyChanged(nameof(AreaLabel));
+    }
+
+    /// <summary>How long a moved vertex must rest before the format text and the zones are worked out again.</summary>
+    private static readonly TimeSpan RestBeforeRefresh = TimeSpan.FromMilliseconds(250);
+
+    private int _refreshRequest;
+
+    // Each move asks again and only the last request, once nothing has asked after it for a while, does the work.
+    // Continues on the thread that asked (the UI thread), with no timer of the UI.
+    private async void RefreshWhenAtRest()
+    {
+        var request = ++_refreshRequest;
+
+        await Task.Delay(RestBeforeRefresh);
+
+        if (request != _refreshRequest)
+            return;
+
+        Geometry = _editableFeatureLayer.GetFinalFixedGeometry();
+    }
+
+    /// <summary>A polygon: it has an area, and its length is its perimeter.</summary>
+    public bool HasArea => _editableFeatureLayer.HasArea;
+
+    /// <summary>Length of a line, perimeter of a polygon: on the ellipsoid, of the geometry as it is now.</summary>
+    public string LengthLabel => _editableFeatureLayer.HasAnyPoint() ? _editableFeatureLayer.LengthLabel : string.Empty;
+
+    public string AreaLabel => HasArea && _editableFeatureLayer.HasAnyPoint() ? _editableFeatureLayer.AreaLabel : string.Empty;
 
     private IGeometry _geometry;
     public IGeometry Geometry
@@ -112,6 +164,15 @@ public class GeometryDetailsViewModel : Notifier
     public int NumberOfGeometries => Geometry.NumberOfGeometries == 0 && Geometry.TotalNumberOfPoints > 0 ? 1 : Geometry.NumberOfGeometries;
 
     public string GeometryType => Geometry.Type.ToString();
+
+    /// <summary>2D, 3D (Z), 2D + M, 3D + M: said as it is in every language.</summary>
+    public string DimensionText => Dimension switch
+    {
+        CoordinateDimension.Z => "3D",
+        CoordinateDimension.M => "2D + M",
+        CoordinateDimension.ZM => "3D + M",
+        _ => "2D"
+    };
 
 
     #region Format selection properties
@@ -465,6 +526,7 @@ public class GeometryDetailsViewModel : Notifier
         // Calculate dimension
         //Dimension = _geometry.GetDimension();
         RaisePropertyChanged(nameof(Dimension));
+        RaisePropertyChanged(nameof(DimensionText));
 
         // Get geometry in WGS84 geodetic for calculations
         Geometry<Point>? geodeticGeometry = _editableFeatureLayer.GetGeodeticWgs84Geometry();
