@@ -404,7 +404,7 @@ static class Probe
             Tuple.Create<string, Func<FrameworkElement>>("CsvTsvOpenDialogView",       () => new IRI.Maptor.Presentation.Wpf.Controls.Dialogs.CsvTsvOpenDialogView()),
             Tuple.Create<string, Func<FrameworkElement>>("DxfOpenDialogView",          () => new IRI.Maptor.Presentation.Wpf.Controls.Dialogs.DxfOpenDialogView()),
             Tuple.Create<string, Func<FrameworkElement>>("GeoJsonTopoJsonOpenDialogView", () => new IRI.Maptor.Presentation.Wpf.Controls.Dialogs.GeoJsonTopoJsonOpenDialogView()),
-            Tuple.Create<string, Func<FrameworkElement>>("GeometryDetailsDialogView",  () => new IRI.Maptor.Presentation.Wpf.Controls.Dialogs.GeometryDetailsDialogView()),
+            Tuple.Create<string, Func<FrameworkElement>>("GeometryDetailsPane",        () => new IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane()),
             Tuple.Create<string, Func<FrameworkElement>>("ThemeSelectionDialog",       () => new IRI.Maptor.Presentation.Wpf.Controls.Dialogs.ThemeSelectionDialog()),
             Tuple.Create<string, Func<FrameworkElement>>("FeatureChangesView",         () => new IRI.Maptor.Presentation.Wpf.Controls.FeatureChangesView()),
             Tuple.Create<string, Func<FrameworkElement>>("GeometryEditorView",         () => new IRI.Maptor.Presentation.Wpf.Controls.GeometryEditorView()),

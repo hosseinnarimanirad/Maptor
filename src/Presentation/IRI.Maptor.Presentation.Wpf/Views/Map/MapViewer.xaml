@@ -8,10 +8,17 @@
              d:DesignHeight="300" d:DesignWidth="300">
     <Border>
         <Grid>
+            <!--the map, and under it the geometry details of the current edit while they are open (a pane that sets
+                its own height; collapsed, the row takes no room)-->
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
             <Canvas x:Name="mapView" Margin="0" ClipToBounds="True" FlowDirection="LeftToRight" Background="Transparent" />
             <!--screen-space marks above the map that take no mouse input (the snap marker); kept out of mapView,
                 whose children the viewer adds, moves and clears with the layers-->
             <Canvas x:Name="mapOverlay" Margin="0" ClipToBounds="True" FlowDirection="LeftToRight" IsHitTestVisible="False" />
+            <maptor:GeometryDetailsPane x:Name="geometryDetailsPane" Grid.Row="1" Visibility="Collapsed"/>
         </Grid>
     </Border>
 </maptor:NotifiableUserControl>

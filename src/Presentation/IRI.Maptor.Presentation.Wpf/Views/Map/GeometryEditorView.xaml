@@ -10,7 +10,7 @@
              xmlns:converters="clr-namespace:IRI.Maptor.Presentation.Wpf.Converters"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
              FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization}}"
-             mc:Ignorable="d" BorderBrush="{DynamicResource MahApps.Brushes.Accent}" BorderThickness="2">
+             mc:Ignorable="d">
     <maptor:NotifiableUserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -131,161 +131,11 @@
         <!-- What the geometry is made of: the polygons of a multipolygon with their rings under them, the rings of
              a polygon, the parts of a multi-line. Selecting a line shows its points; a vertex picked on the map
              selects its line. It took the place of two rows of previous / next buttons with a "2 of 5" counter. -->
-        <Border Grid.Row="1" Grid.RowSpan="2" Grid.Column="0" Width="192" Margin="0,0,6,0"
+        <Border Grid.Row="1" Grid.Column="0" Width="192" Margin="0,0,6,0"
                 BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="1"
                 CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}"
                 FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
             <DockPanel>
-                <!--add polygon, add ring or part | zoom to the selected | delete the selected-->
-                <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,1,0,0">
-                    <StackPanel Orientation="Horizontal" Margin="2">
-                        <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
-                                ToolTip="{Binding [geometryDetails_polygon_add], Source={StaticResource Localization}}"
-                                AutomationProperties.Name="{Binding [geometryDetails_polygon_add], Source={StaticResource Localization}}"
-                                Visibility="{Binding IsRingBase, Converter={StaticResource boolToVisibilityConverter}}"
-                                Command="{Binding AddPolygonCommand}">
-                            <iconPacks:PackIconMaterial Kind="ShapePolygonPlus"/>
-                        </Button>
-                        <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
-                                ToolTip="{Binding [mapPanel_currentPart_add], Source={StaticResource Localization}}"
-                                AutomationProperties.Name="{Binding [mapPanel_currentPart_add], Source={StaticResource Localization}}"
-                                Command="{Binding AddPartCommand}">
-                            <iconPacks:PackIconMaterial Kind="VectorSquarePlus"/>
-                        </Button>
-                        <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="2,6"/>
-                        <Button Command="{Binding ZoomToSelectedPartNodeCommand}">
-                            <Button.Style>
-                                <Style TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}">
-                                    <Setter Property="ToolTip" Value="{Binding [mapPanel_currentPart_zoom], Source={StaticResource Localization}}"/>
-                                    <Setter Property="AutomationProperties.Name" Value="{Binding [mapPanel_currentPart_zoom], Source={StaticResource Localization}}"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding SelectedPartNode.Kind}" Value="Polygon">
-                                            <Setter Property="ToolTip" Value="{Binding [geometryDetails_polygon_zoom], Source={StaticResource Localization}}"/>
-                                            <Setter Property="AutomationProperties.Name" Value="{Binding [geometryDetails_polygon_zoom], Source={StaticResource Localization}}"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                            <iconPacks:PackIconMaterial Kind="MagnifyExpand"/>
-                        </Button>
-                        <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="2,6"/>
-                        <Button Command="{Binding DeleteSelectedPartNodeCommand}">
-                            <Button.Style>
-                                <Style TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat}">
-                                    <Setter Property="ToolTip" Value="{Binding [mapPanel_currentPart_delete], Source={StaticResource Localization}}"/>
-                                    <Setter Property="AutomationProperties.Name" Value="{Binding [mapPanel_currentPart_delete], Source={StaticResource Localization}}"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding SelectedPartNode.Kind}" Value="Polygon">
-                                            <Setter Property="ToolTip" Value="{Binding [geometryDetails_polygon_delete], Source={StaticResource Localization}}"/>
-                                            <Setter Property="AutomationProperties.Name" Value="{Binding [geometryDetails_polygon_delete], Source={StaticResource Localization}}"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                            <iconPacks:PackIconMaterial Kind="TrashCanOutline"/>
-                        </Button>
-                        <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="2,6"/>
-                        <ToggleButton x:Name="toolsToggle" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}"
-                                      ToolTip="{Binding [geometryDetails_tools], Source={StaticResource Localization}}"
-                                      AutomationProperties.Name="{Binding [geometryDetails_tools], Source={StaticResource Localization}}">
-                            <iconPacks:PackIconMaterial Kind="DotsVertical"/>
-                        </ToggleButton>
-                        <Popup x:Name="toolsPopup" IsOpen="{Binding IsChecked, ElementName=toolsToggle}"
-                               PlacementTarget="{Binding ElementName=toolsToggle}" Placement="Top"
-                               StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
-                            <Border Style="{StaticResource IRI.Maptor.Styles.Border.Popup}" Margin="0,0,0,4"
-                                    FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
-                                <Border.Effect>
-                                    <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
-                                </Border.Effect>
-                                <StackPanel Width="250" DataContext="{Binding Tools}">
-                                    <TextBlock Style="{StaticResource toolLabel}" FontWeight="SemiBold" Margin="6,2,6,6"
-                                               Text="{Binding [geometryDetails_tools], Source={StaticResource Localization}}"/>
-
-                                    <Button Style="{StaticResource toolRowButton}" Command="{Binding ReverseCommand}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <iconPacks:PackIconMaterial Kind="SwapHorizontal" Width="14" Height="14" Margin="0,0,8,0" Style="{x:Null}" VerticalAlignment="Center"/>
-                                            <TextBlock Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_reverse], Source={StaticResource Localization}}"/>
-                                        </StackPanel>
-                                    </Button>
-                                    <Button Style="{StaticResource toolRowButton}" Command="{Binding SetFirstPointCommand}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <iconPacks:PackIconMaterial Kind="RayStartArrow" Width="14" Height="14" Margin="0,0,8,0" Style="{x:Null}" VerticalAlignment="Center"/>
-                                            <TextBlock Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_setFirstPoint], Source={StaticResource Localization}}" TextWrapping="Wrap" MaxWidth="200"/>
-                                        </StackPanel>
-                                    </Button>
-                                    <Button Style="{StaticResource toolRowButton}" Command="{Binding RemoveRepeatedPointsCommand}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <iconPacks:PackIconMaterial Kind="LayersRemove" Width="14" Height="14" Margin="0,0,8,0" Style="{x:Null}" VerticalAlignment="Center"/>
-                                            <TextBlock Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_removeRepeated], Source={StaticResource Localization}}"/>
-                                        </StackPanel>
-                                    </Button>
-
-                                    <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Horizontal}"/>
-
-                                    <!--simplify: the tolerance, what it would leave, apply-->
-                                    <TextBlock Style="{StaticResource toolLabel}" FontWeight="SemiBold" Margin="6,0,6,4"
-                                               Text="{Binding [geometryDetails_tools_simplify], Source={StaticResource Localization}}"/>
-                                    <DockPanel Margin="6,0,6,0">
-                                        <Button DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Button.Primary.Small}" Margin="6,0,0,0"
-                                                Content="{Binding [dialog_common_apply], Source={StaticResource Localization}}"
-                                                Command="{Binding SimplifyCommand}"/>
-                                        <mahApp:NumericUpDown DockPanel.Dock="Right" Width="90" Minimum="0" Interval="0.5"
-                                                              Value="{Binding SimplifyTolerance, Mode=TwoWay}"
-                                                              FlowDirection="LeftToRight"
-                                                              Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"/>
-                                        <TextBlock Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_tolerance], Source={StaticResource Localization}}"/>
-                                    </DockPanel>
-                                    <TextBlock Style="{StaticResource toolLabel}" Margin="6,4,6,2"
-                                               FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"
-                                               Foreground="{DynamicResource MahApps.Brushes.Gray3}">
-                                        <TextBlock.Text>
-                                            <MultiBinding Converter="{StaticResource localizedFormatConverter}" ConverterParameter="geometryDetails_tools_simplifyResult">
-                                                <Binding Path="SimplifiedPointCount"/>
-                                                <Binding Path="CurrentPointCount"/>
-                                            </MultiBinding>
-                                        </TextBlock.Text>
-                                    </TextBlock>
-
-                                    <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Horizontal}"/>
-
-                                    <!--move and rotate: metres east and north, degrees clockwise-->
-                                    <TextBlock Style="{StaticResource toolLabel}" FontWeight="SemiBold" Margin="6,0,6,4"
-                                               Text="{Binding [geometryDetails_tools_move], Source={StaticResource Localization}}"/>
-                                    <Grid Margin="6,0">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="110"/>
-                                        </Grid.ColumnDefinitions>
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="Auto"/>
-                                        </Grid.RowDefinitions>
-                                        <TextBlock Grid.Row="0" Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_east], Source={StaticResource Localization}}"/>
-                                        <mahApp:NumericUpDown Grid.Row="0" Grid.Column="1" Margin="0,0,0,3" Interval="1" FlowDirection="LeftToRight"
-                                                              Value="{Binding MoveEast, Mode=TwoWay}" Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"/>
-                                        <TextBlock Grid.Row="1" Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_north], Source={StaticResource Localization}}"/>
-                                        <mahApp:NumericUpDown Grid.Row="1" Grid.Column="1" Margin="0,0,0,3" Interval="1" FlowDirection="LeftToRight"
-                                                              Value="{Binding MoveNorth, Mode=TwoWay}" Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"/>
-                                        <TextBlock Grid.Row="2" Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_rotate], Source={StaticResource Localization}}" TextWrapping="Wrap"/>
-                                        <mahApp:NumericUpDown Grid.Row="2" Grid.Column="1" Interval="5" Minimum="-360" Maximum="360" FlowDirection="LeftToRight"
-                                                              Value="{Binding RotateDegrees, Mode=TwoWay}" Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"/>
-                                    </Grid>
-                                    <DockPanel Margin="6,6,6,2">
-                                        <Button DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Button.Primary.Small}" Margin="6,0,0,0" VerticalAlignment="Top"
-                                                Content="{Binding [dialog_common_apply], Source={StaticResource Localization}}"
-                                                Command="{Binding MoveCommand}"/>
-                                        <TextBlock Style="{StaticResource toolLabel}" TextWrapping="Wrap"
-                                                   FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"
-                                                   Foreground="{DynamicResource MahApps.Brushes.Gray3}"
-                                                   Text="{Binding [geometryDetails_tools_moveNote], Source={StaticResource Localization}}"/>
-                                    </DockPanel>
-                                </StackPanel>
-                            </Border>
-                        </Popup>
-                    </StackPanel>
-                </Border>
 
                 <ListBox x:Name="partList"
                          ItemsSource="{Binding PartNodes}"
@@ -418,114 +268,9 @@
                                  Margin="4,0,0,0">
                                 <iconPacks:PackIconMaterial Kind="Plus"/>
                             </Button>
-                            <ToggleButton x:Name="srsConfigToggleButton" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}" Margin="8,0,0,0"
-                                          ToolTip="{Binding [geometryDetails_options_srsConfiguration], Source={StaticResource Localization}}">
-                                <iconPacks:PackIconMaterial Kind="Cog"/>
-                            </ToggleButton>
                         </StackPanel>
                     </Border>
-                    <!-- SRS Info TextBlock -->
-                    <TextBlock VerticalAlignment="Center" Margin="8,4,8,0" FontStyle="Italic" Foreground="{DynamicResource MahApps.Brushes.Gray3}" FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"  
-                               >
-                        <TextBlock.Text>
-                            <MultiBinding Converter="{StaticResource localizedFormatConverter}" ConverterParameter="geometryDetails_options_srsInfoFormat">
-                                <Binding Path="SrsViewModel.SelectedSrsType"/>
-                                <Binding Path="SrsViewModel.SelectedEllipsoid" Converter="{StaticResource ellipsoidNameConverter}"/>
-                                <Binding Path="SrsViewModel.UtmZone" Converter="{StaticResource utmZoneConverter}"/>
-                            </MultiBinding>
-                        </TextBlock.Text>
-                    </TextBlock>
                 </StackPanel>
-
-                <!-- SRS Configuration Popup -->
-                <!---->
-                <Popup x:Name="srsConfigPopup" 
-                       IsOpen="{Binding IsChecked, ElementName=srsConfigToggleButton}"
-                       Placement="Bottom"
-                       PlacementTarget="{Binding ElementName=srsConfigToggleButton}"
-                       StaysOpen="False"
-                       PopupAnimation="Slide"
-                       AllowsTransparency="True">
-                    <Border Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
-                            BorderBrush="{DynamicResource MahApps.Brushes.Gray8}"
-                            BorderThickness="1"
-                            Padding="8"
-                            CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}">
-                        <Border.Effect>
-                            <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
-                        </Border.Effect>
-                        <StackPanel Orientation="Vertical"  MinWidth="200">
-                            <TextBlock Text="{Binding [geometryDetails_options_srsConfiguration], Source={StaticResource Localization}}" FontWeight="Bold" Margin="0,0,0,8"/>
-                            <!-- SRS Type -->
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                <TextBlock Text="{Binding [geometryDetails_options_srs], Source={StaticResource Localization}}" VerticalAlignment="Center" Margin="0,0,4,0" Width="80"/>
-                                <ComboBox ItemsSource="{Binding SrsViewModel.AvailableSrsTypes}" 
-                                          SelectedItem="{Binding SrsViewModel.SelectedSrsType, Mode=TwoWay}"
-                                          Style="{StaticResource IRI.Maptor.Styles.ComboBox.Small.Latin}" Width="150">
-                                    <ComboBox.ItemTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Horizontal">
-                                                <iconPacks:PackIconMaterial 
-                                                    Kind="{Binding Converter={StaticResource srsTypeToIconConverter}}" 
-                                                    Width="16" Height="16" 
-                                                    Margin="0,0,4,0"
-                                                    VerticalAlignment="Center"/>
-                                                <TextBlock Text="{Binding Converter={StaticResource srsTypeToDescriptionConverter}}" 
-                                                          VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </ComboBox.ItemTemplate>
-                                </ComboBox>
-                            </StackPanel>
-                            <!-- Ellipsoid -->
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4"
-                                        Visibility="{Binding SrsViewModel.IsEllipsoidVisible, Converter={StaticResource boolToVisibilityConverter}}">
-                                <TextBlock Text="{Binding [geometryDetails_options_ellipsoid], Source={StaticResource Localization}}" VerticalAlignment="Center" Margin="0,0,4,0" Width="80"/>
-                                <ComboBox ItemsSource="{Binding SrsViewModel.AvailableEllipsoids}" 
-                                          SelectedItem="{Binding SrsViewModel.SelectedEllipsoid, Mode=TwoWay}"
-                                          DisplayMemberPath="Name" 
-                                          Style="{StaticResource IRI.Maptor.Styles.ComboBox.Small.Latin}"/>
-                            </StackPanel>
-                            <!-- UTM Zone -->
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4"
-                                        Visibility="{Binding SrsViewModel.IsUtmZoneVisible, Converter={StaticResource boolToVisibilityConverter}}">
-                                <TextBlock Text="{Binding [srs_utmZone_full], Source={StaticResource Localization}, StringFormat='{}{0}:'}"
-                                           VerticalAlignment="Center" Margin="0,0,4,0" Width="80"/>
-                                <mahApp:NumericUpDown Minimum="1" Maximum="60"
-                                                      Value="{Binding SrsViewModel.UtmZone, Mode=TwoWay}"                                                      
-                                                      Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}" />
-                            </StackPanel>
-                            <!-- Coordinate Precision -->
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                <TextBlock Text="{Binding [geometryDetails_options_latLongPrecision], Source={StaticResource Localization}}" VerticalAlignment="Center" Margin="0,0,4,0" Width="80"/>
-                                <mahApp:NumericUpDown Minimum="0" Maximum="10"
-                                                      Value="{Binding SrsViewModel.LatLongPrecision, Mode=TwoWay}"
-                                                      Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"/>
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                <TextBlock Text="{Binding [geometryDetails_options_xyPrecision], Source={StaticResource Localization}}" VerticalAlignment="Center" Margin="0,0,4,0" Width="80"/>
-                                <mahApp:NumericUpDown Minimum="0" Maximum="10"
-                                                      Value="{Binding SrsViewModel.XYPrecision, Mode=TwoWay}"
-                                                      Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"/>
-                            </StackPanel>
-                            <!-- Grid Options Section -->
-                            <Border BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,1,0,0" Margin="0,8,0,4"/>
-                            <TextBlock Text="{Binding [geometryDetails_options_gridOptions], Source={StaticResource Localization}}" FontWeight="Bold" Margin="0,0,0,8"/>
-
-                            <CheckBox Content="{Binding [geometryDetails_options_showInnerAngle], Source={StaticResource Localization}}" 
-                                      IsChecked="{Binding ShowInnerAngle, Mode=TwoWay}"
-                                      Style="{StaticResource IRI.Maptor.Styles.CheckBox.Small}"/>
-
-                            <CheckBox Content="{Binding [geometryDetails_options_useDecimalDegreesForAngles], Source={StaticResource Localization}}" 
-                                      IsChecked="{Binding UseDecimalDegreesForAngles, Mode=TwoWay}"
-                                      Style="{StaticResource IRI.Maptor.Styles.CheckBox.Small}"/>
-
-                            <!--<CheckBox Content="{Binding [geometryDetails_options_showZColumn], Source={StaticResource Localization}}" 
-                                      IsChecked="{Binding ShowZColumn, Mode=TwoWay}"
-                                      Style="{StaticResource IRI.Maptor.Styles.CheckBox.Small}"  />-->
-                        </StackPanel>
-                    </Border>
-                </Popup>
             </Grid>
         </Border>
 
@@ -540,7 +285,7 @@
                   RowStyle="{StaticResource coordinateRow}"
                   CellStyle="{StaticResource coordinateCell}"
                   ColumnHeaderStyle="{StaticResource coordinateColumnHeader}"
-                  SelectionMode="Single" MinHeight="100"
+                  SelectionMode="Single" MinHeight="60"
                   EnableRowVirtualization="True"
                   VirtualizingPanel.IsVirtualizing="True"
                   VirtualizingPanel.VirtualizationMode="Recycling"
@@ -738,10 +483,159 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <!-- Grid's buttons: first, previous, counter, next, last | zoom, pan, copy | insert | delete.
-             Plain background and CircleLight buttons, like the rows above and the feature table footer. -->
-        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Stretch" Margin="0,4,0,0"
+        <!-- One row of buttons under the list and the grid (the list had its own row until 2026-12-02): the selected
+             polygon, ring or part | undo, redo | first, previous, counter, next, last | zoom, pan, copy | insert | delete.
+             Plain background and CircleLight buttons, like the feature table footer. -->
+        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Stretch" Margin="0,4,0,0"
                     FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
+
+            <!--the selected polygon, ring or part: add polygon, add ring or part | zoom to it | delete it | its tools-->
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+                    ToolTip="{Binding [geometryDetails_polygon_add], Source={StaticResource Localization}}"
+                    AutomationProperties.Name="{Binding [geometryDetails_polygon_add], Source={StaticResource Localization}}"
+                    Visibility="{Binding IsRingBase, Converter={StaticResource boolToVisibilityConverter}}"
+                    Command="{Binding AddPolygonCommand}">
+                <iconPacks:PackIconMaterial Kind="ShapePolygonPlus"/>
+            </Button>
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+                    ToolTip="{Binding [mapPanel_currentPart_add], Source={StaticResource Localization}}"
+                    AutomationProperties.Name="{Binding [mapPanel_currentPart_add], Source={StaticResource Localization}}"
+                    Command="{Binding AddPartCommand}">
+                <iconPacks:PackIconMaterial Kind="VectorSquarePlus"/>
+            </Button>
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="2,6"/>
+            <Button Command="{Binding ZoomToSelectedPartNodeCommand}">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}">
+                        <Setter Property="ToolTip" Value="{Binding [mapPanel_currentPart_zoom], Source={StaticResource Localization}}"/>
+                        <Setter Property="AutomationProperties.Name" Value="{Binding [mapPanel_currentPart_zoom], Source={StaticResource Localization}}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedPartNode.Kind}" Value="Polygon">
+                                <Setter Property="ToolTip" Value="{Binding [geometryDetails_polygon_zoom], Source={StaticResource Localization}}"/>
+                                <Setter Property="AutomationProperties.Name" Value="{Binding [geometryDetails_polygon_zoom], Source={StaticResource Localization}}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <iconPacks:PackIconMaterial Kind="MagnifyExpand"/>
+            </Button>
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="2,6"/>
+            <Button Command="{Binding DeleteSelectedPartNodeCommand}">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat}">
+                        <Setter Property="ToolTip" Value="{Binding [mapPanel_currentPart_delete], Source={StaticResource Localization}}"/>
+                        <Setter Property="AutomationProperties.Name" Value="{Binding [mapPanel_currentPart_delete], Source={StaticResource Localization}}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedPartNode.Kind}" Value="Polygon">
+                                <Setter Property="ToolTip" Value="{Binding [geometryDetails_polygon_delete], Source={StaticResource Localization}}"/>
+                                <Setter Property="AutomationProperties.Name" Value="{Binding [geometryDetails_polygon_delete], Source={StaticResource Localization}}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <iconPacks:PackIconMaterial Kind="TrashCanOutline"/>
+            </Button>
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="2,6"/>
+            <ToggleButton x:Name="toolsToggle" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}"
+                          ToolTip="{Binding [geometryDetails_tools], Source={StaticResource Localization}}"
+                          AutomationProperties.Name="{Binding [geometryDetails_tools], Source={StaticResource Localization}}">
+                <iconPacks:PackIconMaterial Kind="DotsVertical"/>
+            </ToggleButton>
+            <Popup x:Name="toolsPopup" IsOpen="{Binding IsChecked, ElementName=toolsToggle}"
+                   PlacementTarget="{Binding ElementName=toolsToggle}" Placement="Top"
+                   StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                <Border Style="{StaticResource IRI.Maptor.Styles.Border.Popup}" Margin="0,0,0,4"
+                        FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
+                    <Border.Effect>
+                        <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
+                    </Border.Effect>
+                    <StackPanel Width="250" DataContext="{Binding Tools}">
+                        <TextBlock Style="{StaticResource toolLabel}" FontWeight="SemiBold" Margin="6,2,6,6"
+                                   Text="{Binding [geometryDetails_tools], Source={StaticResource Localization}}"/>
+
+                        <Button Style="{StaticResource toolRowButton}" Command="{Binding ReverseCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial Kind="SwapHorizontal" Width="14" Height="14" Margin="0,0,8,0" Style="{x:Null}" VerticalAlignment="Center"/>
+                                <TextBlock Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_reverse], Source={StaticResource Localization}}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource toolRowButton}" Command="{Binding SetFirstPointCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial Kind="RayStartArrow" Width="14" Height="14" Margin="0,0,8,0" Style="{x:Null}" VerticalAlignment="Center"/>
+                                <TextBlock Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_setFirstPoint], Source={StaticResource Localization}}" TextWrapping="Wrap" MaxWidth="200"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource toolRowButton}" Command="{Binding RemoveRepeatedPointsCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial Kind="LayersRemove" Width="14" Height="14" Margin="0,0,8,0" Style="{x:Null}" VerticalAlignment="Center"/>
+                                <TextBlock Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_removeRepeated], Source={StaticResource Localization}}"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Horizontal}"/>
+
+                        <!--simplify: the tolerance, what it would leave, apply-->
+                        <TextBlock Style="{StaticResource toolLabel}" FontWeight="SemiBold" Margin="6,0,6,4"
+                                   Text="{Binding [geometryDetails_tools_simplify], Source={StaticResource Localization}}"/>
+                        <DockPanel Margin="6,0,6,0">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Button.Primary.Small}" Margin="6,0,0,0"
+                                    Content="{Binding [dialog_common_apply], Source={StaticResource Localization}}"
+                                    Command="{Binding SimplifyCommand}"/>
+                            <mahApp:NumericUpDown DockPanel.Dock="Right" Width="90" Minimum="0" Interval="0.5"
+                                                  Value="{Binding SimplifyTolerance, Mode=TwoWay}"
+                                                  FlowDirection="LeftToRight"
+                                                  Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"/>
+                            <TextBlock Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_tolerance], Source={StaticResource Localization}}"/>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource toolLabel}" Margin="6,4,6,2"
+                                   FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"
+                                   Foreground="{DynamicResource MahApps.Brushes.Gray3}">
+                            <TextBlock.Text>
+                                <MultiBinding Converter="{StaticResource localizedFormatConverter}" ConverterParameter="geometryDetails_tools_simplifyResult">
+                                    <Binding Path="SimplifiedPointCount"/>
+                                    <Binding Path="CurrentPointCount"/>
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+
+                        <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Horizontal}"/>
+
+                        <!--move and rotate: metres east and north, degrees clockwise-->
+                        <TextBlock Style="{StaticResource toolLabel}" FontWeight="SemiBold" Margin="6,0,6,4"
+                                   Text="{Binding [geometryDetails_tools_move], Source={StaticResource Localization}}"/>
+                        <Grid Margin="6,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="110"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_east], Source={StaticResource Localization}}"/>
+                            <mahApp:NumericUpDown Grid.Row="0" Grid.Column="1" Margin="0,0,0,3" Interval="1" FlowDirection="LeftToRight"
+                                                  Value="{Binding MoveEast, Mode=TwoWay}" Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"/>
+                            <TextBlock Grid.Row="1" Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_north], Source={StaticResource Localization}}"/>
+                            <mahApp:NumericUpDown Grid.Row="1" Grid.Column="1" Margin="0,0,0,3" Interval="1" FlowDirection="LeftToRight"
+                                                  Value="{Binding MoveNorth, Mode=TwoWay}" Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"/>
+                            <TextBlock Grid.Row="2" Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_rotate], Source={StaticResource Localization}}" TextWrapping="Wrap"/>
+                            <mahApp:NumericUpDown Grid.Row="2" Grid.Column="1" Interval="5" Minimum="-360" Maximum="360" FlowDirection="LeftToRight"
+                                                  Value="{Binding RotateDegrees, Mode=TwoWay}" Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"/>
+                        </Grid>
+                        <DockPanel Margin="6,6,6,2">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Button.Primary.Small}" Margin="6,0,0,0" VerticalAlignment="Top"
+                                    Content="{Binding [dialog_common_apply], Source={StaticResource Localization}}"
+                                    Command="{Binding MoveCommand}"/>
+                            <TextBlock Style="{StaticResource toolLabel}" TextWrapping="Wrap"
+                                       FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"
+                                       Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                                       Text="{Binding [geometryDetails_tools_moveNote], Source={StaticResource Localization}}"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </Popup>
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
 
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
                     Command="{Binding UndoCommand}"

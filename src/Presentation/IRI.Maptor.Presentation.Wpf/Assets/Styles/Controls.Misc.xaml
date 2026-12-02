@@ -192,6 +192,37 @@
         </Setter>
     </Style>
 
+    <!--The same edge lying down: a Thumb on top of a pane under the map (GeometryDetailsPane), dragged up and down.-->
+    <Style x:Key="IRI.Maptor.Styles.Thumb.PanelEdge.Horizontal" TargetType="{x:Type Thumb}">
+        <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.PanelGap}"/>
+        <Setter Property="Cursor" Value="SizeNS"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Grid Background="{TemplateBinding Background}">
+                        <Border x:Name="rule" Height="1" VerticalAlignment="Center"
+                                Background="{DynamicResource MahApps.Brushes.Gray8}"/>
+                        <Border x:Name="handle" Width="32" Height="3" CornerRadius="1.5"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Background="{DynamicResource MahApps.Brushes.Gray7}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="rule" Property="Background" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                            <Setter TargetName="handle" Property="Background" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="rule" Property="Background" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                            <Setter TargetName="handle" Property="Background" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!--Glyph roles. Controls.Path.xaml covers glyphs *inside a button*; these two cover the
         other two roles that kept being written as raw Width/Height: a status dot in a list row,
         and the muted icon in a form field's adornment column.-->

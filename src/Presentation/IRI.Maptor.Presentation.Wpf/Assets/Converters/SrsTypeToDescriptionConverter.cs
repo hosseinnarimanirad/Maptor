@@ -15,6 +15,17 @@ public class SrsTypeToDescriptionConverter : IValueConverter
     {
         if (value is CoordinateDisplayMode srsType)
         {
+            // "short": the few letters a button has room for (the geometry details pane's coordinate system button)
+            if (parameter as string == "short")
+                return srsType switch
+                {
+                    CoordinateDisplayMode.UTM => "UTM",
+                    CoordinateDisplayMode.WebMercator => "Web Mercator",
+                    CoordinateDisplayMode.GeodeticDecimal => "DD",
+                    CoordinateDisplayMode.GeodeticDms => "DMS",
+                    _ => srsType.ToString()
+                };
+
             return srsType switch
             {
                 CoordinateDisplayMode.UTM => "UTM",

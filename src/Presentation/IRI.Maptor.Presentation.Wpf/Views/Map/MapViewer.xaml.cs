@@ -541,6 +541,9 @@ public partial class MapViewer : NotifiableUserControl
         this.Loaded += (s, e) => { if (Window.GetWindow(this) is Window w) { w.PreviewKeyDown -= HostWindow_PreviewKeyDownForSketchKeys; w.PreviewKeyDown += HostWindow_PreviewKeyDownForSketchKeys; } };
         this.Unloaded += (s, e) => { if (Window.GetWindow(this) is Window w) w.PreviewKeyDown -= HostWindow_PreviewKeyDownForSketchKeys; };
 
+        // the close button of the geometry details pane hides it; the edit goes on
+        geometryDetailsPane.CloseRequested += CloseGeometryDetails;
+
         _layerManager.RequestRefreshVisibility = RefreshLayerVisibility;
 
         this.extentManager.OnTilesAdded -= ExtentManager_OnTilesAdded;
@@ -5620,7 +5623,7 @@ public partial class MapViewer : NotifiableUserControl
         var isDragging = _vertexDragSegment is not null;
 
         if (e.Handled || (_drawPhaseGesture is null && CurrentEditingLayer is null) || _presenter is null ||
-            Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase ||
+            Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase || IsTypingInDetailsPane ||
             (Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Windows)) != 0)
             return;
 
@@ -5719,7 +5722,7 @@ public partial class MapViewer : NotifiableUserControl
         // Ctrl+Z undoes, Ctrl+Y and Ctrl+Shift+Z redo, in the sketch being drawn or the geometry being edited
         // (step 8). Not in a text box, which has its own undo, and not in the middle of a drag.
         if (!e.Handled && _presenter is not null && !itemIsMoving &&
-            Keyboard.FocusedElement is not System.Windows.Controls.Primitives.TextBoxBase &&
+            Keyboard.FocusedElement is not System.Windows.Controls.Primitives.TextBoxBase && !IsTypingInDetailsPane &&
             (Keyboard.Modifiers & ModifierKeys.Control) != 0 && (Keyboard.Modifiers & ModifierKeys.Alt) == 0 &&
             (e.Key == Key.Z || e.Key == Key.Y))
         {
@@ -5744,7 +5747,7 @@ public partial class MapViewer : NotifiableUserControl
         }
 
         if (e.Handled || _presenter is null || itemIsMoving ||
-            Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase ||
+            Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase || IsTypingInDetailsPane ||
             (Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Windows)) != 0)
             return;
 
@@ -6629,20 +6632,34 @@ public partial class MapViewer : NotifiableUserControl
         return newToken;
     }
 
-    // the geometry details window of the current edit, while it is open
-    private GeometryDetailsDialogView? _geometryDetailsDialog;
+    // The geometry details of the current edit are in a pane under the map (geometryDetailsPane, MapViewer.xaml), so
+    // they never cover what they show; the pane's DataContext is their view model while it is open.
 
-    /// <summary>Closes the geometry details window with its edit: it shows, and changes, the layer of that edit only.</summary>
+    /// <summary>
+    /// Hides the geometry details pane: with its edit (it shows, and changes, the layer of that edit only), by its close
+    /// button, or by its own Save and Cancel. The edit goes on when only the pane is closed.
+    /// </summary>
     private void CloseGeometryDetails()
     {
-        var dialog = _geometryDetailsDialog;
+        var details = geometryDetailsPane.DataContext as GeometryDetailsViewModel;
 
-        _geometryDetailsDialog = null;
+        geometryDetailsPane.DataContext = null;
+
+        geometryDetailsPane.Visibility = Visibility.Collapsed;
+
+        if (details is not null)
+        {
+            details.RequestClose -= CloseGeometryDetails;
+
+            details.OnClosed();
+        }
 
         _presenter.CurrentGeometryDetails = null;
-
-        dialog?.Close();
     }
+
+    // Keys typed in the geometry details pane are the pane's (Enter and Delete in its grid, Ctrl+Z, digits), not the
+    // map's sketch keys: the pane is in the map's window, which reads keys for the edit before any control does.
+    private bool IsTypingInDetailsPane => geometryDetailsPane.IsKeyboardFocusWithin;
 
     private Task<Response<Geometry<sb.Point>>> EditGeometry(Geometry<sb.Point> geometry)
     {
@@ -6720,37 +6737,20 @@ public partial class MapViewer : NotifiableUserControl
 
         CurrentEditingLayer.RequestShowGeometryDetails = (editableFeatureLayer) =>
         {
-            // one window for an edit: asked for again, the open one comes to the front
-            if (_geometryDetailsDialog is not null)
-            {
-                _geometryDetailsDialog.Activate();
-
+            // one pane for an edit: asked for again, the open one stays as it is
+            if (geometryDetailsPane.DataContext is GeometryDetailsViewModel)
                 return;
-            }
 
-            this._presenter.CurrentGeometryDetails = new GeometryDetailsViewModel(editableFeatureLayer, this._presenter.DialogService);
+            var details = new GeometryDetailsViewModel(editableFeatureLayer, this._presenter.DialogService);
 
-            var dialog = new GeometryDetailsDialogView(/*editableFeatureLayer, this._presenter.DialogService*/)
-            {
-                Owner = Window.GetWindow(this)
-            };
+            this._presenter.CurrentGeometryDetails = details;
 
-            dialog.DataContext = this._presenter.CurrentGeometryDetails;
+            // Save and Cancel end the edit, which hides the pane too; hiding it twice does nothing
+            details.RequestClose += CloseGeometryDetails;
 
-            // closed by its own buttons, by the user or with the edit: nothing follows the edit from it any more
-            dialog.Closed += (sender, e) =>
-            {
-                if (ReferenceEquals(_geometryDetailsDialog, sender))
-                {
-                    _geometryDetailsDialog = null;
+            geometryDetailsPane.DataContext = details;
 
-                    this._presenter.CurrentGeometryDetails = null;
-                }
-            };
-
-            _geometryDetailsDialog = dialog;
-
-            dialog.Show();
+            geometryDetailsPane.Visibility = Visibility.Visible;
         };
 
         CurrentEditingLayer.RequestCancelEditing = (g) =>
@@ -6889,7 +6889,8 @@ public partial class MapViewer : NotifiableUserControl
     // Not while typing (a text box, including a text on the map, keeps Esc for itself).
     private async void HostWindow_KeyDownForSketchBar(object sender, KeyEventArgs e)
     {
-        if (e.Handled || e.Key != Key.Escape || _presenter == null || Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase)
+        if (e.Handled || e.Key != Key.Escape || _presenter == null || Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase ||
+            IsTypingInDetailsPane)
             return;
 
         var isMeasure = _presenter.SketchBar.Options?.IsMeasureMode == true;

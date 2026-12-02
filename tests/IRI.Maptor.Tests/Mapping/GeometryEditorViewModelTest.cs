@@ -594,40 +594,35 @@ public class GeometryEditorViewModelTest
             Assert.Same(editor.PartNodes[0], list.SelectedItem);
             Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(list), t => t.Text.Contains("1") && t.Text.Any(char.IsLetter));
 
-            // and the whole window: the strip says the length, and the grid has the height that is left, not all
-            // the rows
-            var window = new IRI.Maptor.Presentation.Wpf.Controls.Dialogs.GeometryDetailsDialogView { DataContext = Details(layer) };
+            // and the whole pane under the map: the strip says the length, and the grid has the height that is
+            // left, not all the rows
+            var pane = new IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane { DataContext = Details(layer) };
 
-            var content = (System.Windows.FrameworkElement)window.Content;
+            pane.Measure(new System.Windows.Size(1100, 560));
+            pane.Arrange(new System.Windows.Rect(0, 0, 1100, 560));
+            pane.UpdateLayout();
 
-            content.Measure(new System.Windows.Size(760, 560));
-            content.Arrange(new System.Windows.Rect(0, 0, 760, 560));
-            content.UpdateLayout();
+            // not in a map, it takes its own height
+            Assert.Equal(IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane.DefaultHeight, pane.Height);
+            Assert.InRange(Descendants<System.Windows.Controls.DataGridRow>(pane).Count(), 1, 40);
+            Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(pane), t => t.Text == Details(layer).LengthLabel && t.Text.Length > 0);
 
-            Assert.InRange(Descendants<System.Windows.Controls.DataGridRow>(content).Count(), 3, 40);
-            Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(content), t => t.Text == Details(layer).LengthLabel && t.Text.Length > 0);
-
-            window.Close();
-
-            // a picture of the window with a made-up multipolygon, when a folder is given for pictures
+            // a picture of the pane with a made-up multipolygon, when a folder is given for pictures
             if (Environment.GetEnvironmentVariable("MAPTOR_UI_TEST_SHOTS") is { Length: > 0 } folder)
             {
                 using var sample = Edit(SmallThenLargeWithHole());
 
-                var sampleWindow = new IRI.Maptor.Presentation.Wpf.Controls.Dialogs.GeometryDetailsDialogView { DataContext = Details(sample) };
+                var samplePane = new IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane { DataContext = Details(sample) };
 
-                var sampleContent = (System.Windows.FrameworkElement)sampleWindow.Content;
+                const int width = 1100, height = (int)IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane.DefaultHeight;
 
-                var frame = new System.Windows.Controls.Border { Background = Brushes.White, Width = 960, Height = 600, DataContext = sampleWindow.DataContext };
+                var frame = new System.Windows.Controls.Border { Background = Brushes.White, Width = width, Height = height, Child = samplePane };
 
-                sampleWindow.Content = null;
-                frame.Child = sampleContent;
-
-                frame.Measure(new System.Windows.Size(960, 600));
-                frame.Arrange(new System.Windows.Rect(0, 0, 960, 600));
+                frame.Measure(new System.Windows.Size(width, height));
+                frame.Arrange(new System.Windows.Rect(0, 0, width, height));
                 frame.UpdateLayout();
 
-                var bitmap = new System.Windows.Media.Imaging.RenderTargetBitmap(960, 600, 96, 96, PixelFormats.Pbgra32);
+                var bitmap = new System.Windows.Media.Imaging.RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
 
                 bitmap.Render(frame);
 
@@ -640,8 +635,6 @@ public class GeometryEditorViewModelTest
                 using var file = System.IO.File.Create(System.IO.Path.Combine(folder, "geometry-details.png"));
 
                 encoder.Save(file);
-
-                sampleWindow.Close();
             }
         }
         finally
