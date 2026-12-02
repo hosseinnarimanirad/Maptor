@@ -338,7 +338,31 @@ public class GeometryEditorViewModel : Notifier
             {
                 _isSyncingPartNode = false;
             }
+
+            HighlightSelectedPartNode();
+
+            // picked here, so it may be anywhere; a line that follows a vertex picked on the map is in view already
+            if ((SelectedNodeIsPolygon ? CurrentPolygon : CurrentPart) is { } picked)
+                RequestBringIntoView?.Invoke(picked);
         }
+    }
+
+    /// <summary>Asks the map to show this polygon, ring or part if none of it is in view.</summary>
+    public event Action<IGeometry>? RequestBringIntoView;
+
+    /// <summary>
+    /// Shows on the map which polygon, ring or part is selected in the list. Not when the list is one line: there
+    /// is nothing to tell it from.
+    /// </summary>
+    private void HighlightSelectedPartNode()
+    {
+        if (FeatureLayer is null)
+            return;
+
+        if (_selectedPartNode is { } node && PartNodes.Count > 1)
+            FeatureLayer.HighlightPart(node.PolygonIndex, node.PartIndex);
+        else
+            FeatureLayer.ClearHighlight();
     }
 
     /// <summary>
@@ -398,12 +422,15 @@ public class GeometryEditorViewModel : Notifier
 
         wanted ??= PartNodes.FirstOrDefault(n => n.Kind != GeometryPartKind.Polygon && n.PolygonIndex == CurrentPolygonIndex && n.PartIndex == CurrentPartIndex);
 
-        if (ReferenceEquals(wanted, _selectedPartNode))
-            return;
+        if (!ReferenceEquals(wanted, _selectedPartNode))
+        {
+            _selectedPartNode = wanted;
 
-        _selectedPartNode = wanted;
+            RaisePropertyChanged(nameof(SelectedPartNode));
+        }
 
-        RaisePropertyChanged(nameof(SelectedPartNode));
+        // also when the same line stays selected: the list may have got its second line, or lost it
+        HighlightSelectedPartNode();
     }
 
     private bool SelectedNodeIsPolygon => _selectedPartNode?.Kind == GeometryPartKind.Polygon;

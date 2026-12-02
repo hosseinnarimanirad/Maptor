@@ -863,6 +863,96 @@ public class GeometryEditorViewModelTest
         Assert.False(editor.DeleteSelectedPartNodeCommand.CanExecute(null));
     });
 
+    // ---- the selected line of the list, on the map ----
+
+    private static System.Windows.Media.PathGeometry HighlightOf(EditableFeatureLayer layer)
+        => (System.Windows.Media.PathGeometry)layer.GetHighlightPath().Data;
+
+    [Fact]
+    public void TheSelectedLine_IsHighlightedOnTheMap_AndTheBandFollowsAMovedVertex() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(SmallThenLargeWithHole());
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        // opened on the outer ring of the first polygon: one ring of four points, closed
+        Assert.True(layer.HasHighlight);
+        Assert.Single(HighlightOf(layer).Figures);
+        Assert.Equal(3, HighlightOf(layer).Figures[0].Segments.Count);
+        Assert.True(HighlightOf(layer).Figures[0].IsClosed);
+
+        // the second polygon: both its rings
+        editor.SelectedPartNode = editor.PartNodes[2];
+
+        Assert.Equal(2, HighlightOf(layer).Figures.Count);
+
+        // its hole alone
+        editor.SelectedPartNode = editor.PartNodes[4];
+
+        Assert.Single(HighlightOf(layer).Figures);
+
+        var start = HighlightOf(layer).Figures[0].StartPoint;
+
+        // the first vertex of the hole, as dragged on the map
+        var vertex = editor.Points[0];
+
+        vertex.MoveTo(vertex.X + 5, vertex.Y + 5);
+
+        Assert.NotEqual(start, HighlightOf(layer).Figures[0].StartPoint);
+
+        // the hole is deleted: the band goes to what is selected then, and is never left on a part that is gone
+        editor.DeleteSelectedPartNodeCommand.Execute(null);
+
+        Assert.NotNull(editor.SelectedPartNode);
+        Assert.Equal(editor.SelectedPartNode!.Kind == GeometryPartKind.Polygon ? 1 : 1, HighlightOf(layer).Figures.Count);
+
+        // the window closes
+        Details(layer).OnClosed();
+
+        Assert.False(layer.HasHighlight);
+        Assert.Empty(HighlightOf(layer).Figures);
+    });
+
+    [Fact]
+    public void AGeometryOfOneLine_IsNotHighlighted() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
+
+        _ = new GeometryEditorViewModel(layer);
+
+        Assert.False(layer.HasHighlight);
+        Assert.Empty(HighlightOf(layer).Figures);
+    });
+
+    [Fact]
+    public void ALinePickedInTheList_IsAskedIntoView_ButNotOneThatFollowsTheMap() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(SmallThenLargeWithHole());
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        var asked = new List<IGeometry>();
+
+        editor.RequestBringIntoView += asked.Add;
+
+        editor.SelectedPartNode = editor.PartNodes[4];
+
+        Assert.Same(layer.GetCurrentGeometry().Geometries[1].Geometries[1], Assert.Single(asked));
+
+        // a polygon: the whole of it
+        editor.SelectedPartNode = editor.PartNodes[2];
+
+        Assert.Same(layer.GetCurrentGeometry().Geometries[1], asked[1]);
+
+        // a vertex of the first polygon picked on the map selects its line, and asks nothing of the map
+        typeof(GeometryEditorViewModel)
+            .GetMethod("UpdateSelectedPoint", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .Invoke(editor, new object?[] { layer.GetVertices().Items[2], 2 });
+
+        Assert.Same(editor.PartNodes[1], editor.SelectedPartNode);
+        Assert.Equal(2, asked.Count);
+    });
+
     // ---- what is said of a geometry that has no parts, or is one polygon ----
 
     [Fact]

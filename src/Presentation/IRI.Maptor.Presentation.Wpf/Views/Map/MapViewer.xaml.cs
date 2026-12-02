@@ -1867,6 +1867,18 @@ public partial class MapViewer : NotifiableUserControl
 
         Canvas.SetZIndex(path, layer.ZIndex);
 
+        // the band of the part picked in the geometry details window: under the lines (empty when none is picked)
+        var highlight = layer.GetHighlightPath();
+
+        highlight.RenderTransform = this.panTransformForPoints;
+
+        highlight.Tag = new LayerTag(0) { Layer = layer, IsTiled = false, LayerType = LayerType.EditableItem };
+
+        if (!IsOnMapCanvas(highlight))
+            this.mapView.Children.Add(highlight);
+
+        Canvas.SetZIndex(highlight, layer.ZIndex - 1);
+
         foreach (var band in layer.GetSketchPaths())
         {
             band.RenderTransform = this.panTransformForPoints;

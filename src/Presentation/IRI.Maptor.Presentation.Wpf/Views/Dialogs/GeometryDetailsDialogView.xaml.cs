@@ -66,6 +66,8 @@ public partial class GeometryDetailsDialogView : MetroWindow
     {
         _isClosed = true;
 
+        (DataContext as GeometryDetailsViewModel)?.OnClosed();
+
         base.OnClosed(e);
     }
 

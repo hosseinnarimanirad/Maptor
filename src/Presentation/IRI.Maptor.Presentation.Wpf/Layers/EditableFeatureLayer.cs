@@ -347,6 +347,129 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         _edgeLabelLayer.ShowItem = item => item is not EdgeLabel label || label.ScreenLength(_screenToMap) >= MinEdgePixelsForLabel;
     }
 
+    #region Highlight of a part
+
+    // A wide, faint band under the polygon, ring or part that is picked in the list of the geometry details window,
+    // so it is seen which one of several the points in that window belong to. The map shows it under the layer's
+    // own path (GetHighlightPath); it is empty while nothing is highlighted.
+    private readonly Path _highlight = new()
+    {
+        StrokeLineJoin = PenLineJoin.Round,
+        StrokeStartLineCap = PenLineCap.Round,
+        StrokeEndLineCap = PenLineCap.Round,
+        Opacity = .4,
+        IsHitTestVisible = false,
+        Data = new PathGeometry(),
+    };
+
+    /// <summary>The band of the highlighted part, in screen coordinates like <see cref="GetPath"/>; drawn again here for the map's current view.</summary>
+    public Path GetHighlightPath()
+    {
+        UpdateHighlight();
+
+        return _highlight;
+    }
+
+    private (int? Polygon, int? Part)? _highlighted;
+
+    // the figure of each highlighted part, to follow a vertex of it as it moves
+    private readonly Dictionary<Geometry, PathFigure> _highlightFigures = new();
+
+    /// <summary>True while a polygon, ring or part is highlighted on the map.</summary>
+    public bool HasHighlight => _highlighted is not null;
+
+    /// <summary>
+    /// Highlights on the map a polygon of a multipolygon (<paramref name="polygonIndex"/> alone), one of its rings
+    /// (both), or a ring of a polygon or a part of a multi-line or multi-point (<paramref name="partIndex"/> alone).
+    /// It stays, and follows the edit, until another one is highlighted or <see cref="ClearHighlight"/>.
+    /// </summary>
+    public void HighlightPart(int? polygonIndex, int? partIndex)
+    {
+        _highlighted = (polygonIndex, partIndex);
+
+        UpdateHighlight();
+    }
+
+    public void ClearHighlight()
+    {
+        _highlighted = null;
+
+        UpdateHighlight();
+    }
+
+    private IEnumerable<Geometry> HighlightedParts()
+    {
+        if (_highlighted is not { } address || _webMercatorGeometry is null)
+            yield break;
+
+        var owner = _webMercatorGeometry;
+
+        if (address.Polygon is int polygon)
+        {
+            if (owner.Geometries is null || polygon < 0 || polygon >= owner.Geometries.Count)
+                yield break;
+
+            owner = owner.Geometries[polygon];
+        }
+
+        if (owner.Points is not null)
+        {
+            yield return owner;
+        }
+        else if (address.Part is int part)
+        {
+            if (owner.Geometries is not null && part >= 0 && part < owner.Geometries.Count && owner.Geometries[part].Points is not null)
+                yield return owner.Geometries[part];
+        }
+        else if (owner.Geometries is not null)
+        {
+            // a whole polygon: all its rings
+            foreach (var ring in owner.Geometries.Where(g => g.Points is not null))
+                yield return ring;
+        }
+    }
+
+    private void UpdateHighlight()
+    {
+        if (_highlight.Data is not PathGeometry highlight)
+            return;
+
+        highlight.Figures.Clear();
+
+        _highlightFigures.Clear();
+
+        if (_highlighted is null || _toScreen is null)
+            return;
+
+        _highlight.Stroke = Options.Visual.Stroke;
+
+        _highlight.StrokeThickness = Options.Visual.StrokeThickness + 8;
+
+        var isClosed = _webMercatorGeometry.IsRingBase() && !Options.IsNewDrawing;
+
+        foreach (var part in HighlightedParts())
+        {
+            if (part.Points.Count == 0)
+                continue;
+
+            var figure = new PathFigure(
+                ToScreen(part.Points[0].AsWpfPoint()),
+                part.Points.Skip(1).Select(p => (PathSegment)new LineSegment(ToScreen(p.AsWpfPoint()), true)),
+                isClosed)
+            { IsFilled = false };
+
+            // one point alone has no line to widen: a dot
+            if (part.Points.Count == 1)
+                figure.Segments.Add(new LineSegment(figure.StartPoint, true));
+
+            highlight.Figures.Add(figure);
+
+            _highlightFigures[part] = figure;
+        }
+    }
+
+    #endregion
+
     private Path MakeSketchPath(double opacityFactor)
     {
         return new Path
@@ -829,6 +952,8 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         _pathGeometry.Figures.Clear();
 
         MakePathGeometry(_webMercatorGeometry);
+
+        UpdateHighlight();
     }
 
     private void MakePathGeometry(Geometry geometry)
@@ -1478,6 +1603,16 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         else if (index - 1 < figure.Segments.Count && figure.Segments[index - 1] is LineSegment segment)
         {
             segment.Point = screenPoint;
+        }
+
+        // and the same point of the band, when the part is highlighted
+        if (_highlightFigures.TryGetValue(part.Geometry, out var band))
+        {
+            if (index == 0)
+                band.StartPoint = screenPoint;
+
+            else if (index - 1 < band.Segments.Count && band.Segments[index - 1] is LineSegment bandSegment)
+                bandSegment.Point = screenPoint;
         }
     }
 

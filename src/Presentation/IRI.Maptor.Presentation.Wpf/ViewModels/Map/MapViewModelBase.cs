@@ -382,6 +382,18 @@ public abstract class MapViewModelBase : ViewModelBase
                     RequestPanTo?.Invoke(point, null);
                 };
 
+                // a polygon, ring or part picked in the window's list: the map goes to it only when none of it is
+                // in view, at the scale it is at
+                _currentGeometryDetails.RequestBringIntoView = geometry =>
+                {
+                    var extent = geometry.GetBoundingBox();
+
+                    if (!extent.IsValid() || extent.Intersects(CurrentExtent))
+                        return;
+
+                    RequestPanTo?.Invoke(extent.Center, null);
+                };
+
                 _currentGeometryDetails.RequestCopyCoordinate = (locatable, mode) =>
                 {
                     //var geodetic = MapProjects.WebMercatorToGeodeticWgs84(locatable);

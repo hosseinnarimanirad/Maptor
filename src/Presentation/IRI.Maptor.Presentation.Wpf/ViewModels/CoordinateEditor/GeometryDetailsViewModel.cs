@@ -390,6 +390,7 @@ public class GeometryDetailsViewModel : Notifier
                 _geometryEditor.RequestZoomToGeometry -= GeometryEditor_RequestZoomToGeometry;
                 _geometryEditor.RequestPanToPoint -= GeometryEditor_RequestPanToPoint;
                 _geometryEditor.RequestCopyCoordinate -= GeometryEditor_RequestCopyCoordinate;
+                _geometryEditor.RequestBringIntoView -= GeometryEditor_RequestBringIntoView;
             }
 
             _geometryEditor = value;
@@ -402,6 +403,7 @@ public class GeometryDetailsViewModel : Notifier
                 _geometryEditor.RequestZoomToGeometry += GeometryEditor_RequestZoomToGeometry;
                 _geometryEditor.RequestPanToPoint += GeometryEditor_RequestPanToPoint;
                 _geometryEditor.RequestCopyCoordinate += GeometryEditor_RequestCopyCoordinate;
+                _geometryEditor.RequestBringIntoView += GeometryEditor_RequestBringIntoView;
             }
 
             RaisePropertyChanged();
@@ -429,6 +431,14 @@ public class GeometryDetailsViewModel : Notifier
     /// Action to copy coordinate to clipboard
     /// </summary>
     public Action<Locateable, CoordinateDisplayMode>? RequestCopyCoordinate { get; set; }
+
+    /// <summary>Action to pan the map to a polygon, ring or part when none of it is in view</summary>
+    public Action<IGeometry>? RequestBringIntoView { get; set; }
+
+    private void GeometryEditor_RequestBringIntoView(IGeometry geometry) => RequestBringIntoView?.Invoke(geometry);
+
+    /// <summary>The window is closing: what it showed on the map goes with it.</summary>
+    public void OnClosed() => _editableFeatureLayer.ClearHighlight();
 
     private void GeometryEditor_RequestUpdateCurrentEditingPoint(Point webMercatorPoint)
     {
