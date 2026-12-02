@@ -485,6 +485,18 @@
         <Setter Property="helpers:CircleButton.IsFlat" Value="True"/>
     </Style>
 
+    <!--.Compact: the same round button at 24 px instead of 32, for a toolbar under a table (the attribute table's
+        footer, the geometry details pane), where every pixel of height is a row less. Scaled as a whole, so the
+        glyph keeps its share of the circle. (2026-11-28 in FeatureTable.xaml; shared 2026-12-02)-->
+    <Style x:Key="IRI.Maptor.Styles.Button.CircleLight.Flat.Compact" TargetType="{x:Type Button}"
+           BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}">
+        <Setter Property="LayoutTransform">
+            <Setter.Value>
+                <ScaleTransform ScaleX="0.75" ScaleY="0.75"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!--Destructive action (delete) in a row of CircleLight buttons. At rest it looks like its
         neighbours, so the row stays calm; hover and press turn it red, so the pointer shows what
         it is about to do before the click. Place it last in its row, after a divider.
@@ -547,6 +559,16 @@
     <Style x:Key="IRI.Maptor.Styles.Button.CircleDanger.Flat" TargetType="{x:Type Button}"
            BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleDanger}">
         <Setter Property="helpers:CircleButton.IsFlat" Value="True"/>
+    </Style>
+
+    <!--24 px, as Button.CircleLight.Flat.Compact-->
+    <Style x:Key="IRI.Maptor.Styles.Button.CircleDanger.Flat.Compact" TargetType="{x:Type Button}"
+           BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat}">
+        <Setter Property="LayoutTransform">
+            <Setter.Value>
+                <ScaleTransform ScaleX="0.75" ScaleY="0.75"/>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <Style x:Key="IRI.Maptor.Styles.Button.CircleDark" TargetType="{x:Type Button}">

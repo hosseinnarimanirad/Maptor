@@ -351,12 +351,23 @@ public abstract class MapViewModelBase : ViewModelBase
 
 
     private GeometryDetailsViewModel _currentGeometryDetails;
+
+    /// <summary>
+    /// The geometry details of the current edit while they are open, else null. The map sets it; an application that
+    /// shows them itself binds a GeometryDetailsPane to it (shown while it is not null), see
+    /// MapViewer.ShowsGeometryDetailsWindow.
+    /// </summary>
     public GeometryDetailsViewModel CurrentGeometryDetails
     {
         get { return _currentGeometryDetails; }
         set
         {
+            if (ReferenceEquals(_currentGeometryDetails, value))
+                return;
+
             _currentGeometryDetails = value;
+
+            RaisePropertyChanged();
 
             // Set the actions to handle coordinate editor requests
             if (_currentGeometryDetails != null)

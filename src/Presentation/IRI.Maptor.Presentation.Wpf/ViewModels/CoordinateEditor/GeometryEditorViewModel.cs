@@ -1450,6 +1450,60 @@ public class GeometryEditorViewModel : Notifier
             }
         }, param => CurrentPointEditor != null && CurrentPointEditor.ValidateInput());
 
+    /// <summary>
+    /// A coordinate typed in a cell of the grid (X or Y), in the grid's coordinate system: the point moves there, with
+    /// its other coordinate unchanged, as one step of undo. Geodetic values may be decimal degrees or degrees, minutes
+    /// and seconds in any common notation (the DMS mode shows the latter); the other systems take a plain number.
+    /// Returns false, and changes nothing, when the text is not such a value (or a longitude / latitude out of range).
+    /// </summary>
+    public bool TrySetCoordinate(Locateable point, bool isX, string? text)
+    {
+        if (SrsViewModel is null || point is null)
+            return false;
+
+        var isGeodetic = SrsViewModel.SelectedSrsType is CoordinateDisplayMode.GeodeticDecimal or CoordinateDisplayMode.GeodeticDms;
+
+        double value;
+
+        if (isGeodetic)
+        {
+            if (!IRI.Maptor.Core.Common.Helpers.CoordinateTextParser.TryParseAngle(text, out value))
+                return false;
+
+            if (isX ? !IRI.Maptor.Core.Common.Helpers.CoordinateTextParser.IsValidLongitude(value)
+                    : !IRI.Maptor.Core.Common.Helpers.CoordinateTextParser.IsValidLatitude(value))
+                return false;
+        }
+        else if (!IRI.Maptor.Core.Common.Helpers.CoordinateTextParser.TryParseNumber(text, out value))
+        {
+            return false;
+        }
+
+        Point moved;
+
+        try
+        {
+            // the other coordinate as it is, not as the grid rounds it
+            var current = SrsViewModel.ConvertFromWebMercator(new Point(point.X, point.Y));
+
+            moved = SrsViewModel.ConvertToWebMercator(isX ? value : current.X, isX ? current.Y : value);
+        }
+        catch
+        {
+            return false;
+        }
+
+        if (moved.IsNaN() || double.IsInfinity(moved.X) || double.IsInfinity(moved.Y))
+            return false;
+
+        // one step of undo, as a vertex dragged on the map is: kept before the point moves
+        FeatureLayer?.RecordUndoPoint();
+
+        point.MoveTo(moved.X, moved.Y);
+
+        return true;
+    }
+
     #endregion
 
 

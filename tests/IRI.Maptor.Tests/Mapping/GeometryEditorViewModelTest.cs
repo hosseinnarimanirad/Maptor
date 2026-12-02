@@ -263,6 +263,120 @@ public class GeometryEditorViewModelTest
         Assert.Equal(before, (layer.GetCurrentGeometry().Points[1].X, layer.GetCurrentGeometry().Points[1].Y));
     });
 
+    // the close button of the details: whoever shows them is asked to close them, and the edit goes on
+    [Fact]
+    public void TheCloseButton_AsksToCloseTheDetails_AndLeavesTheEdit() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(LonLatLine((10, 20), (11, 20), (12, 21)));
+
+        var details = Details(layer);
+
+        var asked = 0;
+
+        details.RequestClose += () => asked++;
+
+        var finished = false;
+
+        layer.RequestFinishEditing = _ => finished = true;
+        layer.RequestCancelEditing = _ => finished = true;
+
+        details.CloseCommand.Execute(null);
+
+        Assert.Equal(1, asked);
+        Assert.False(finished);
+    });
+
+    // ---- X and Y typed in the cells of the grid ----
+
+    [Fact]
+    public void ATypedCell_MovesOneCoordinate_AsOneStepOfUndo() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(LonLatLine((10, 20), (11, 20), (12, 21)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SrsViewModel.SelectedSrsType = CoordinateDisplayMode.GeodeticDecimal;
+
+        var before = (layer.GetCurrentGeometry().Points[1].X, layer.GetCurrentGeometry().Points[1].Y);
+
+        Assert.True(editor.TrySetCoordinate(editor.Points[1], isX: true, "11.5"));
+
+        var moved = layer.GetCurrentGeometry().Points[1];
+
+        // X moved, Y stayed
+        Assert.InRange(moved.X, LonLat(11.5, 20).X - 0.01, LonLat(11.5, 20).X + 0.01);
+        Assert.InRange(moved.Y, before.Y - 0.01, before.Y + 0.01);
+
+        Assert.True(layer.TryUndo());
+
+        Assert.Equal(before, (layer.GetCurrentGeometry().Points[1].X, layer.GetCurrentGeometry().Points[1].Y));
+        Assert.False(layer.CanUndo);
+    });
+
+    [Theory]
+    [InlineData("20°30'00\"N")]
+    [InlineData("20 30 0")]
+    [InlineData("20.5")]
+    public void ALatitudeCell_InDms_TakesDegreesMinutesSeconds_OrDecimalDegrees(string typed) => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(LonLatLine((10, 20), (11, 20), (12, 21)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SrsViewModel.SelectedSrsType = CoordinateDisplayMode.GeodeticDms;
+
+        Assert.True(editor.TrySetCoordinate(editor.Points[0], isX: false, typed));
+
+        var moved = layer.GetCurrentGeometry().Points[0];
+
+        Assert.InRange(moved.Y, LonLat(10, 20.5).Y - 0.01, LonLat(10, 20.5).Y + 0.01);
+        Assert.InRange(moved.X, LonLat(10, 20.5).X - 0.01, LonLat(10, 20.5).X + 0.01);
+    });
+
+    [Theory]
+    [InlineData(CoordinateDisplayMode.GeodeticDecimal, true, "abc")]
+    [InlineData(CoordinateDisplayMode.GeodeticDecimal, true, "")]
+    [InlineData(CoordinateDisplayMode.GeodeticDecimal, true, "190")]
+    [InlineData(CoordinateDisplayMode.GeodeticDecimal, false, "-91")]
+    [InlineData(CoordinateDisplayMode.UTM, true, "12a")]
+    [InlineData(CoordinateDisplayMode.WebMercator, false, "north")]
+    public void ACellThatIsNotACoordinate_ChangesNothing(CoordinateDisplayMode system, bool isX, string typed) => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(LonLatLine((10, 20), (11, 20), (12, 21)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SrsViewModel.SelectedSrsType = system;
+
+        var before = (layer.GetCurrentGeometry().Points[1].X, layer.GetCurrentGeometry().Points[1].Y);
+
+        Assert.False(editor.TrySetCoordinate(editor.Points[1], isX, typed));
+
+        Assert.Equal(before, (layer.GetCurrentGeometry().Points[1].X, layer.GetCurrentGeometry().Points[1].Y));
+        Assert.False(layer.CanUndo);
+    });
+
+    [Fact]
+    public void AUtmCell_IsReadInTheSelectedZone() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(LonLatLine((51, 35), (51.1, 35), (51.2, 35.1)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SrsViewModel.SelectedSrsType = CoordinateDisplayMode.UTM;
+        editor.SrsViewModel.UtmZone = 39;
+
+        var utm = editor.SrsViewModel.ConvertFromWebMercator(new Point(editor.Points[0].X, editor.Points[0].Y));
+
+        // a thousand-separated easting, as the grid shows it, 100 m further east
+        Assert.True(editor.TrySetCoordinate(editor.Points[0], isX: true, (utm.X + 100).ToString("#,0.000", System.Globalization.CultureInfo.InvariantCulture)));
+
+        var after = editor.SrsViewModel.ConvertFromWebMercator(new Point(layer.GetCurrentGeometry().Points[0].X, layer.GetCurrentGeometry().Points[0].Y));
+
+        Assert.InRange(after.X, utm.X + 99.99, utm.X + 100.01);
+        Assert.InRange(after.Y, utm.Y - 0.01, utm.Y + 0.01);
+    });
+
     // ---- adding and deleting points ----
 
     private static Point LonLat(double longitude, double latitude) => MapProjects.GeodeticWgs84ToWebMercator(new Point(longitude, latitude));
@@ -606,6 +720,76 @@ public class GeometryEditorViewModelTest
             Assert.Equal(IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane.DefaultHeight, pane.Height);
             Assert.InRange(Descendants<System.Windows.Controls.DataGridRow>(pane).Count(), 1, 40);
             Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(pane), t => t.Text == Details(layer).LengthLabel && t.Text.Length > 0);
+
+            // shown while it has details, hidden without; its keys are its own (the map's Enter, Delete and Esc leave
+            // its grid alone); in a window of its own it has no resize edge, no close button and no height of its own
+            Assert.Equal(System.Windows.Visibility.Visible, pane.Visibility);
+            Assert.True(IRI.Maptor.Presentation.Wpf.Helpers.MapKeyScope.GetIsOwnScope(Descendants<System.Windows.Controls.DataGrid>(pane).Single(g => g.Name == "dataGrid")));
+
+            var empty = new IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane();
+
+            Assert.Equal(System.Windows.Visibility.Collapsed, empty.Visibility);
+
+            var inWindow = new IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane { DataContext = Details(layer), IsDocked = false };
+
+            inWindow.Measure(new System.Windows.Size(1100, 400));
+            inWindow.Arrange(new System.Windows.Rect(0, 0, 1100, 400));
+            inWindow.UpdateLayout();
+
+            Assert.True(double.IsNaN(inWindow.Height));
+            Assert.Equal(System.Windows.Visibility.Collapsed, Descendants<System.Windows.Controls.Primitives.Thumb>(inWindow).Single(t => t.Name == "resizeThumb").Visibility);
+            Assert.DoesNotContain(Descendants<System.Windows.Controls.Button>(inWindow), b => b.IsVisible && b.Command == ((GeometryDetailsViewModel)inWindow.DataContext).CloseCommand);
+
+            // X typed in its cell: the box opens with the value shown, a new value moves the point, a value that is not
+            // a coordinate keeps the cell open; the columns worked out from the points cannot be typed in
+            using (var small = Edit(LonLatLine((10, 20), (11, 20), (12, 21))))
+            {
+                var smallDetails = Details(small);
+
+                smallDetails.GeometryEditor.SrsViewModel.SelectedSrsType = CoordinateDisplayMode.GeodeticDecimal;
+
+                var smallPane = new IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane { DataContext = smallDetails };
+
+                smallPane.Measure(new System.Windows.Size(1100, 300));
+                smallPane.Arrange(new System.Windows.Rect(0, 0, 1100, 300));
+                smallPane.UpdateLayout();
+
+                var grid = Descendants<System.Windows.Controls.DataGrid>(smallPane).Single(g => g.Name == "dataGrid");
+
+                Assert.All(grid.Columns.Where((c, i) => i != 1 && i != 2), c => Assert.True(c.IsReadOnly));
+                Assert.Empty(Descendants<System.Windows.Controls.TextBox>(smallPane));
+
+                var row = smallDetails.GeometryEditor.Points[1];
+
+                grid.SelectedItem = row;
+                grid.CurrentCell = new System.Windows.Controls.DataGridCellInfo(row, grid.Columns[1]);
+
+                Assert.True(grid.BeginEdit());
+                smallPane.UpdateLayout();
+
+                var box = Descendants<System.Windows.Controls.TextBox>(grid).Single();
+
+                Assert.StartsWith("11", box.Text);
+
+                box.Text = "11.5";
+
+                Assert.True(grid.CommitEdit(System.Windows.Controls.DataGridEditingUnit.Cell, true));
+                Assert.InRange(small.GetCurrentGeometry().Points[1].X, LonLat(11.5, 20).X - 0.01, LonLat(11.5, 20).X + 0.01);
+                Assert.True(small.CanUndo);
+
+                grid.CurrentCell = new System.Windows.Controls.DataGridCellInfo(row, grid.Columns[2]);
+
+                Assert.True(grid.BeginEdit());
+                smallPane.UpdateLayout();
+
+                box = Descendants<System.Windows.Controls.TextBox>(grid).Single();
+                box.Text = "north";
+
+                Assert.False(grid.CommitEdit(System.Windows.Controls.DataGridEditingUnit.Cell, true));
+                Assert.InRange(small.GetCurrentGeometry().Points[1].Y, LonLat(11.5, 20).Y - 0.01, LonLat(11.5, 20).Y + 0.01);
+
+                Assert.True(grid.CancelEdit(System.Windows.Controls.DataGridEditingUnit.Cell));
+            }
 
             // a picture of the pane with a made-up multipolygon, when a folder is given for pictures
             if (Environment.GetEnvironmentVariable("MAPTOR_UI_TEST_SHOTS") is { Length: > 0 } folder)

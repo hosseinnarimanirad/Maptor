@@ -8,16 +8,18 @@ using System.Windows.Media;
 namespace IRI.Maptor.Presentation.Wpf.Controls;
 
 /// <summary>
-/// The geometry details of the current edit (a <see cref="ViewModels.CoordinateEditor.GeometryDetailsViewModel"/>),
-/// in a pane under the map: <see cref="MapViewer"/> shows it in its last row while the edit lasts, so it never covers
-/// the map. The user sets its height with the edge on top; the height is kept while the map lives.
+/// The geometry details of the current edit (a <see cref="ViewModels.CoordinateEditor.GeometryDetailsViewModel"/>).
+/// An application places it where it wants, bound to the map view model's <c>CurrentGeometryDetails</c> and shown while
+/// that is not null, and sets <see cref="MapViewer.ShowsGeometryDetailsWindow"/> to false (Saba and Gas: under the
+/// map, above the attribute table). Docked, it sets its own height with the edge on top (kept while it lives) and has
+/// a close button; in <see cref="Dialogs.GeometryDetailsWindow"/> it is not docked and fills the window.
 /// </summary>
 public partial class GeometryDetailsPane : UserControl
 {
     /// <summary>The height the pane opens with, and goes back to on a double-click on its edge.</summary>
-    public const double DefaultHeight = 240;
+    public const double DefaultHeight = 210;
 
-    // at most this part of the map's height, so the map is never squeezed out
+    // at most this part of the height of what it is in, so the map beside it is never squeezed out
     private const double MaxHeightRatio = 0.6;
 
     // the dragged height; NaN until the user drags
@@ -25,21 +27,38 @@ public partial class GeometryDetailsPane : UserControl
 
     private FrameworkElement? _host;
 
-    /// <summary>The close button: the map hides the pane, the edit goes on.</summary>
-    public event Action? CloseRequested;
+    public static readonly DependencyProperty IsDockedProperty = DependencyProperty.Register(
+        nameof(IsDocked), typeof(bool), typeof(GeometryDetailsPane), new PropertyMetadata(true, (d, e) => ((GeometryDetailsPane)d).ApplyHeight()));
+
+    /// <summary>
+    /// True (the default): a pane in a window's layout, with a resize edge on top, its own height and a close button.
+    /// False: in a window of its own, which it fills; the window's edges and close button do those jobs.
+    /// </summary>
+    public bool IsDocked
+    {
+        get => (bool)GetValue(IsDockedProperty);
+        set => SetValue(IsDockedProperty, value);
+    }
 
     public GeometryDetailsPane()
     {
         InitializeComponent();
 
-        this.MinHeight = 150;
-
-        this.Height = DefaultHeight;
-
         this.Loaded += (s, e) => AttachHost();
         this.Unloaded += (s, e) => DetachHost();
         this.IsVisibleChanged += (s, e) => { if (this.IsVisible) ApplyHeight(); };
+
+        // shown while there are details to show: an application binds DataContext to CurrentGeometryDetails, which is
+        // null while no edit has its details open
+        this.DataContextChanged += (s, e) => UpdateVisibility();
+
+        UpdateVisibility();
+
+        ApplyHeight();
     }
+
+    private void UpdateVisibility()
+        => this.Visibility = this.DataContext is null ? Visibility.Collapsed : Visibility.Visible;
 
     private void AttachHost()
     {
@@ -74,7 +93,18 @@ public partial class GeometryDetailsPane : UserControl
     }
 
     private void ApplyHeight()
-        => this.Height = Clamp(double.IsNaN(_userHeight) ? DefaultHeight : _userHeight);
+    {
+        if (!IsDocked)
+        {
+            this.MinHeight = 0;
+            this.Height = double.NaN;
+
+            return;
+        }
+
+        this.MinHeight = 150;
+        this.Height = Clamp(double.IsNaN(_userHeight) ? DefaultHeight : _userHeight);
+    }
 
     // the edge is on top: dragging it up (negative) makes the pane taller
     private void ResizeThumb_DragDelta(object sender, DragDeltaEventArgs e)
@@ -91,17 +121,6 @@ public partial class GeometryDetailsPane : UserControl
         _userHeight = double.NaN;
 
         ApplyHeight();
-
-        e.Handled = true;
-    }
-
-    private void CloseButton_Click(object sender, RoutedEventArgs e) => CloseRequested?.Invoke();
-
-    // The pane is inside the map control, whose own MouseUp handlers belong to clicks on the map (the map's mouse-up
-    // event for the applications, closing the right-click options): a click in the pane stops here.
-    protected override void OnMouseUp(MouseButtonEventArgs e)
-    {
-        base.OnMouseUp(e);
 
         e.Handled = true;
     }

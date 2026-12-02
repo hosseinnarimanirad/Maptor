@@ -20,18 +20,11 @@
             <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
 
             <!--The footer's buttons: the round buttons of the app at 24 px instead of 32 (2026-11-28, so the
-                footer costs the table as little height as it can). Scaled as a whole, so the glyph keeps
-                its share of the circle.-->
-            <ScaleTransform x:Key="FeatureTable.ButtonScale" ScaleX="0.75" ScaleY="0.75"/>
-            <Style x:Key="FeatureTable.Button" TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}">
-                <Setter Property="LayoutTransform" Value="{StaticResource FeatureTable.ButtonScale}"/>
-            </Style>
-            <Style x:Key="FeatureTable.ToggleButton" TargetType="ToggleButton" BasedOn="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}">
-                <Setter Property="LayoutTransform" Value="{StaticResource FeatureTable.ButtonScale}"/>
-            </Style>
-            <Style x:Key="FeatureTable.DangerButton" TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat}">
-                <Setter Property="LayoutTransform" Value="{StaticResource FeatureTable.ButtonScale}"/>
-            </Style>
+                footer costs the table as little height as it can); the shared .Compact styles since 2026-12-02,
+                which the geometry details pane's toolbar uses too.-->
+            <Style x:Key="FeatureTable.Button" TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"/>
+            <Style x:Key="FeatureTable.ToggleButton" TargetType="ToggleButton" BasedOn="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat.Compact}"/>
+            <Style x:Key="FeatureTable.DangerButton" TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat.Compact}"/>
             <DataTemplate DataType="{x:Type model:FeatureTableToggleCommand}">
                 <ToggleButton Focusable="False" ToolTip="{Binding ToolTip}"
                                 IsChecked="{Binding IsSelected, Mode=TwoWay}" IsEnabled="{Binding IsEnabled}"

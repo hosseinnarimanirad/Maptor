@@ -613,7 +613,12 @@ public class GeometryDetailsViewModel : Notifier
         RequestCopyCoordinate?.Invoke(locateable, mode);
     }
 
+    /// <summary>Asks whoever shows these details (the map) to close them: their close button, Save and Cancel.</summary>
     public event Action? RequestClose;
+
+    // the close button: the details close, the edit goes on
+    private RelayCommand? _closeCommand;
+    public RelayCommand CloseCommand => _closeCommand ??= new RelayCommand(param => RequestClose?.Invoke(), param => true);
 
     private RelayCommand _saveGeometryCommand;
     public RelayCommand SaveGeometryCommand =>

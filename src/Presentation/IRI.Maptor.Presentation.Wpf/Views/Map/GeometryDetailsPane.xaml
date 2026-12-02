@@ -7,17 +7,19 @@
     xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
     xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
     xmlns:presenters="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.CoordinateEditor"
-    Cursor="Arrow">
-    <!--The geometry details of the current edit, in a pane under the map (MapViewer's last row), so it never
-        covers what it shows; it was a floating window until 2026-12-02, which the user had to keep moving away.
-        The cursor is the arrow: the map's cursor (a cross while drawing) belongs to the map only.
+    x:Name="root"
+    helpers:MapKeyScope.IsOwnScope="True">
+    <!--The geometry details of the current edit (the map view model's CurrentGeometryDetails), in a pane the
+        application places where it wants, so it never covers what it shows: Saba and Gas put it under the map
+        (MapViewer.ShowsGeometryDetailsWindow="False"); in other applications the map shows it in GeometryDetailsWindow
+        (IsDocked false). It was a floating window until 2026-12-02, which the user had to keep moving away.
+        Its keys are its own (MapKeyScope): Enter and Delete in its grid do not finish the edit or delete on the map.
 
         One header row holds what used to take five rows of the window: the summary (type, points, parts, area,
         length, UTM zone), the coordinate system of the grid (was the gear and a grey line), the problems (was a
         section), the text formats (was a section) and Save / Cancel (was the footer). Under it the editor: the
         list of polygons / rings / parts beside the points, and one row of buttons.-->
-    <!--undo and redo of the edit while the focus is in the pane (a text box keeps its own); the map's own
-        Ctrl+Z, Enter, Delete and typed lengths leave keys typed here alone (MapViewer.IsTypingInDetailsPane)-->
+    <!--undo and redo of the edit while the focus is in the pane (a text box keeps its own)-->
     <UserControl.InputBindings>
         <KeyBinding Key="Z" Modifiers="Control" Command="{Binding GeometryEditor.UndoCommand}"/>
         <KeyBinding Key="Y" Modifiers="Control" Command="{Binding GeometryEditor.RedoCommand}"/>
@@ -103,8 +105,9 @@
         attribute table-->
     <DockPanel FlowDirection="{Binding CurrentFlowDirection, Source={StaticResource Localization}}">
 
-        <!--drag to resize, double-click for the default height again-->
+        <!--drag to resize, double-click for the default height again (docked only: a window has its own edges)-->
         <Thumb x:Name="resizeThumb" DockPanel.Dock="Top"
+               Visibility="{Binding IsDocked, ElementName=root, Converter={StaticResource boolToVisibilityConverter}}"
                Style="{StaticResource IRI.Maptor.Styles.Thumb.PanelEdge.Horizontal}"
                DragDelta="ResizeThumb_DragDelta"
                MouseDoubleClick="ResizeThumb_MouseDoubleClick"/>
@@ -119,9 +122,11 @@
                     formats | Save, Cancel | close-->
                 <Border DockPanel.Dock="Top" Background="{DynamicResource IRI.Maptor.Brushes.Accent.Tint}" CornerRadius="5,5,0,0">
                     <DockPanel MinHeight="30" Margin="8,0,2,0" LastChildFill="True">
+                        <!--the details close, the edit goes on (docked only: a window has its own close button)-->
                         <Button DockPanel.Dock="Right" Margin="4,0,0,0"
                                 Style="{StaticResource IRI.Maptor.Styles.Button.PanelClose}"
-                                Click="CloseButton_Click"/>
+                                Command="{Binding CloseCommand}"
+                                Visibility="{Binding IsDocked, ElementName=root, Converter={StaticResource boolToVisibilityConverter}}"/>
 
                         <!--Save and Cancel finish and cancel the edit, like the sketch bar's buttons-->
                         <Button DockPanel.Dock="Right" Margin="4,0,0,0"

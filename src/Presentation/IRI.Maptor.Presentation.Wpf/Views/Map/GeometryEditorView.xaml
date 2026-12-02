@@ -108,6 +108,14 @@
             <Style x:Key="coordinateCell" TargetType="DataGridCell" BasedOn="{StaticResource IRI.Maptor.Styles.DataGrid.Cell}">
                 <Setter Property="Padding" Value="6,1"/>
             </Style>
+            <!--the box of an X or Y cell being typed in: the cell's own size, numbers left to right; its text and its
+                red "not a coordinate" state are set by the code-behind-->
+            <DataTemplate x:Key="coordinateCellEditor">
+                <TextBox FlowDirection="LeftToRight" MinHeight="0" Height="20" Padding="2,0" Margin="0"
+                         VerticalContentAlignment="Center" BorderThickness="1"
+                         BorderBrush="{DynamicResource MahApps.Brushes.Accent}"
+                         FontFamily="Segoe UI"/>
+            </DataTemplate>
             <Style x:Key="coordinateColumnHeader" TargetType="DataGridColumnHeader" BasedOn="{StaticResource IRI.Maptor.Styles.DataGrid.ColumnHeader}">
                 <Setter Property="Padding" Value="6,3"/>
                 <Setter Property="MinHeight" Value="24"/>
@@ -115,11 +123,10 @@
         </ResourceDictionary>
     </maptor:NotifiableUserControl.Resources>
     <Grid Margin="0" >
-        <!-- the point being edited (full width)
-             the list of polygons, rings and parts | the points of the selected one
-                                                   | the buttons of the points -->
+        <!-- the list of polygons, rings and parts | the points of the selected one (X and Y typed in their cells)
+             the buttons of the list and of the points, in one row (the point being edited had a row of its own,
+             with X and Y boxes, until 2026-12-02) -->
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -131,7 +138,7 @@
         <!-- What the geometry is made of: the polygons of a multipolygon with their rings under them, the rings of
              a polygon, the parts of a multi-line. Selecting a line shows its points; a vertex picked on the map
              selects its line. It took the place of two rows of previous / next buttons with a "2 of 5" counter. -->
-        <Border Grid.Row="1" Grid.Column="0" Width="192" Margin="0,0,6,0"
+        <Border Grid.Row="0" Grid.Column="0" Width="192" Margin="0,0,6,0"
                 BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="1"
                 CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}"
                 FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
@@ -222,66 +229,19 @@
             </DockPanel>
         </Border>
 
-        <!-- SRS Selection and Current Point Editor Section -->
-        <Border Grid.Row="0" Grid.ColumnSpan="2" BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,0,0,0" Padding="0" Margin="0,0,0,4"
-                FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
-            <Grid >
-                <StackPanel Margin="0">
-                    <!-- Current Point Editor -->
-                    <Border Background="{DynamicResource MahApps.Brushes.Accent4}" Padding="0,4" Margin="2" CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{Binding [geometryDetails_currentPoint_x], Source={StaticResource Localization}}"
-                                   VerticalAlignment="Center" Margin="4,0,0,0" Width="20"/>
-                            <!-- DMS Mode: Use DegreeMinuteSecondView -->
-                            <maptor:DegreeMinuteSecondView x:Name="dmsXView" DataContext="{Binding CurrentPointEditor.DmsX}" 
-                                                      MaxDegreeValue="180" MinDegreeValue="-180" 
-                                                      HideUpDownButtons="False" Margin="0,0,8,0"
-                                                      Visibility="{Binding DataContext.CurrentPointEditor.IsDmsMode, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource boolToVisibilityConverter}}"/>
-                            <!-- Non-DMS Mode: Use TextBox -->
-                            <TextBox Text="{Binding CurrentPointEditor.CoordinateX, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" 
-                                 Visibility="{Binding CurrentPointEditor.IsDmsMode, Converter={StaticResource boolToInverseVisibilityConverter}}"
-                                 Width="150" Margin="0,0,8,0" 
-                                 Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal.En}"/>
-                            <TextBlock Text="{Binding [geometryDetails_currentPoint_y], Source={StaticResource Localization}}"
-                                   VerticalAlignment="Center" Margin="4,0,0,0" Width="20"/>
-                            <!-- DMS Mode: Use DegreeMinuteSecondView -->
-                            <maptor:DegreeMinuteSecondView DataContext="{Binding CurrentPointEditor.DmsY}" 
-                                                      MaxDegreeValue="90" MinDegreeValue="-90"
-                                                      HideUpDownButtons="False" Margin="0,0,8,0"
-                                                      Visibility="{Binding DataContext.CurrentPointEditor.IsDmsMode, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource boolToVisibilityConverter}}"/>
-                            <!-- Non-DMS Mode: Use TextBox -->
-                            <TextBox Text="{Binding CurrentPointEditor.CoordinateY, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" 
-                                 Visibility="{Binding CurrentPointEditor.IsDmsMode, Converter={StaticResource boolToInverseVisibilityConverter}}"
-                                 Width="150" Margin="0,0,8,0" 
-                                 Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal.En}"/>
-                            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
-                                ToolTip="{Binding [geometryDetails_currentPoint_apply], Source={StaticResource Localization}}"
-                                Command="{Binding ApplyCurrentPointChangesCommand}"
-                                IsEnabled="{Binding CurrentPointEditor, Converter={StaticResource notNullToBoolConverter}}"
-                                Margin="4,0,0,0">
-                                <iconPacks:PackIconMaterial Kind="CheckCircleOutline"/>
-                            </Button>
-                            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
-                                 ToolTip="{Binding [geometryDetails_currentPoint_add], Source={StaticResource Localization}}"
-                                 Command="{Binding AddPointCommand}"
-                                 IsEnabled="{Binding CurrentPointEditor, Converter={StaticResource notNullToBoolConverter}}"
-                                 Margin="4,0,0,0">
-                                <iconPacks:PackIconMaterial Kind="Plus"/>
-                            </Button>
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-            </Grid>
-        </Border>
-
         <!-- Coordinate grid -->
-        <DataGrid Grid.Row="1" Grid.Column="1" x:Name="dataGrid"
+        <DataGrid Grid.Row="0" Grid.Column="1" x:Name="dataGrid"
                   FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }"
                   ItemsSource="{Binding Points}"
                   SelectedItem="{Binding SelectedPoint, Mode=TwoWay}"
                   SelectionChanged="DataGrid_SelectionChanged"
+                  BeginningEdit="DataGrid_BeginningEdit"
+                  PreparingCellForEdit="DataGrid_PreparingCellForEdit"
+                  CellEditEnding="DataGrid_CellEditEnding"
+                  PreviewKeyDown="DataGrid_PreviewKeyDown"
                   CanUserSortColumns="False" CanUserReorderColumns="True"
-                  Style="{StaticResource IRI.Maptor.Styles.DataGrid.ReadOnly}"
+                  Style="{StaticResource IRI.Maptor.Styles.DataGrid}"
+                  IsReadOnly="False" CanUserAddRows="False" CanUserDeleteRows="False"
                   RowStyle="{StaticResource coordinateRow}"
                   CellStyle="{StaticResource coordinateCell}"
                   ColumnHeaderStyle="{StaticResource coordinateColumnHeader}"
@@ -292,15 +252,19 @@
                   ScrollViewer.CanContentScroll="True"
                   FontFamily="Segoe UI">
             <!-- Every point of the part is a row, and only the rows in view are made: so the grid must be given
-                 a height by whoever hosts this view (the details window gives it what is left of the window).
-                 Up/Down, Page Up/Down and Ctrl+Home/End move the selection, as in any grid. -->
+                 a height by whoever hosts this view (the details pane gives it what is left of the pane).
+                 Up/Down, Page Up/Down and Ctrl+Home/End move the selection, as in any grid.
+                 X and Y are typed in their cells, as in a spreadsheet: F2, a double-click or just typing opens the
+                 cell; Enter or leaving it moves the point (one step of undo), Esc puts the old value back; a value
+                 that is not a coordinate keeps the cell open and red (code-behind, GeometryEditorViewModel.TrySetCoordinate).
+                 The other columns are worked out from the points and cannot be typed in. -->
             <DataGrid.InputBindings>
                 <KeyBinding Key="Insert" Command="{Binding InsertPointAfterCommand}"/>
                 <KeyBinding Key="Insert" Modifiers="Shift" Command="{Binding InsertPointBeforeCommand}"/>
                 <KeyBinding Key="Delete" Command="{Binding DeleteCurrentPointCommand}"/>
             </DataGrid.InputBindings>
             <DataGrid.Columns>
-                <DataGridTemplateColumn Width="Auto" MinWidth="40">
+                <DataGridTemplateColumn Width="Auto" MinWidth="40" IsReadOnly="True">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding [geometryDetails_coordinateGrid_number], Source={StaticResource Localization}}" Style="{StaticResource editorTextBlockStyle}"/>
@@ -331,7 +295,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Width="*" MinWidth="100">
+                <DataGridTemplateColumn x:Name="xColumn" Width="*" MinWidth="100" CellEditingTemplate="{StaticResource coordinateCellEditor}">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding [geometryDetails_coordinateGrid_x], Source={StaticResource Localization}}" Style="{StaticResource editorTextBlockStyle}"/>
@@ -355,7 +319,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Width="*" MinWidth="100">
+                <DataGridTemplateColumn x:Name="yColumn" Width="*" MinWidth="100" CellEditingTemplate="{StaticResource coordinateCellEditor}">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding [geometryDetails_coordinateGrid_y], Source={StaticResource Localization}}" Style="{StaticResource editorTextBlockStyle}"/>
@@ -396,7 +360,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>-->
 
-                <DataGridTemplateColumn Width="*" MinWidth="120">
+                <DataGridTemplateColumn Width="*" MinWidth="120" IsReadOnly="True">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding [geometryDetails_coordinateGrid_distanceToNext], Source={StaticResource Localization}}" Style="{StaticResource editorTextBlockStyle}"/>
@@ -417,7 +381,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Width="*" MinWidth="120">
+                <DataGridTemplateColumn Width="*" MinWidth="120" IsReadOnly="True">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding [geometryDetails_coordinateGrid_azimuthToNext], Source={StaticResource Localization}}" Style="{StaticResource editorTextBlockStyle}"/>
@@ -438,7 +402,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Width="*" MinWidth="120">
+                <DataGridTemplateColumn Width="*" MinWidth="120" IsReadOnly="True">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding [geometryDetails_coordinateGrid_azimuthToPrevious], Source={StaticResource Localization}}" Style="{StaticResource editorTextBlockStyle}"/>
@@ -459,7 +423,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Width="*" MinWidth="120">
+                <DataGridTemplateColumn Width="*" MinWidth="120" IsReadOnly="True">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding [geometryDetails_coordinateGrid_vertexAngle], Source={StaticResource Localization}}" Style="{StaticResource editorTextBlockStyle}"/>
@@ -486,27 +450,27 @@
         <!-- One row of buttons under the list and the grid (the list had its own row until 2026-12-02): the selected
              polygon, ring or part | undo, redo | first, previous, counter, next, last | zoom, pan, copy | insert | delete.
              Plain background and CircleLight buttons, like the feature table footer. -->
-        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Stretch" Margin="0,4,0,0"
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Stretch" Margin="0,2,0,0"
                     FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
 
             <!--the selected polygon, ring or part: add polygon, add ring or part | zoom to it | delete it | its tools-->
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     ToolTip="{Binding [geometryDetails_polygon_add], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [geometryDetails_polygon_add], Source={StaticResource Localization}}"
                     Visibility="{Binding IsRingBase, Converter={StaticResource boolToVisibilityConverter}}"
                     Command="{Binding AddPolygonCommand}">
                 <iconPacks:PackIconMaterial Kind="ShapePolygonPlus"/>
             </Button>
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     ToolTip="{Binding [mapPanel_currentPart_add], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [mapPanel_currentPart_add], Source={StaticResource Localization}}"
                     Command="{Binding AddPartCommand}">
                 <iconPacks:PackIconMaterial Kind="VectorSquarePlus"/>
             </Button>
-            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="2,6"/>
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
             <Button Command="{Binding ZoomToSelectedPartNodeCommand}">
                 <Button.Style>
-                    <Style TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}">
+                    <Style TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}">
                         <Setter Property="ToolTip" Value="{Binding [mapPanel_currentPart_zoom], Source={StaticResource Localization}}"/>
                         <Setter Property="AutomationProperties.Name" Value="{Binding [mapPanel_currentPart_zoom], Source={StaticResource Localization}}"/>
                         <Style.Triggers>
@@ -519,10 +483,10 @@
                 </Button.Style>
                 <iconPacks:PackIconMaterial Kind="MagnifyExpand"/>
             </Button>
-            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="2,6"/>
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
             <Button Command="{Binding DeleteSelectedPartNodeCommand}">
                 <Button.Style>
-                    <Style TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat}">
+                    <Style TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat.Compact}">
                         <Setter Property="ToolTip" Value="{Binding [mapPanel_currentPart_delete], Source={StaticResource Localization}}"/>
                         <Setter Property="AutomationProperties.Name" Value="{Binding [mapPanel_currentPart_delete], Source={StaticResource Localization}}"/>
                         <Style.Triggers>
@@ -535,8 +499,8 @@
                 </Button.Style>
                 <iconPacks:PackIconMaterial Kind="TrashCanOutline"/>
             </Button>
-            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="2,6"/>
-            <ToggleButton x:Name="toolsToggle" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}"
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
+            <ToggleButton x:Name="toolsToggle" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat.Compact}"
                           ToolTip="{Binding [geometryDetails_tools], Source={StaticResource Localization}}"
                           AutomationProperties.Name="{Binding [geometryDetails_tools], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Kind="DotsVertical"/>
@@ -635,23 +599,23 @@
                     </StackPanel>
                 </Border>
             </Popup>
-            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
 
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding UndoCommand}"
                     ToolTip="{Binding [geometryDetails_undo], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [geometryDetails_undo], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Kind="Undo"/>
             </Button>
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding RedoCommand}"
                     ToolTip="{Binding [geometryDetails_redo], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [geometryDetails_redo], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Kind="Redo"/>
             </Button>
-            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
 
-            <ToggleButton Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}" 
+            <ToggleButton Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat.Compact}" 
                          IsChecked="{Binding IsEditable, Mode=TwoWay}"
                          ToolTip="{Binding [geometryDetails_currentPoint_edit], Source={StaticResource Localization}}" Visibility="Collapsed" >
                 <iconPacks:PackIconMaterial Kind="Pencil"/>
@@ -667,14 +631,14 @@
                     ToolTip="{Binding [geometryDetails_currentPoint_add], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Kind="Add"/>
             </Button>-->
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                       Command="{Binding GoToFirstPointCommand}"
                       ToolTip="{Binding [geometryDetails_currentPoint_goToFirstPoint], Source={StaticResource Localization}}"
                       AutomationProperties.Name="{Binding [geometryDetails_currentPoint_goToFirstPoint], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronDoublePrevious}"/>
             </Button>
 
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                       Command="{Binding GoToPreviousPointCommand}"
                       ToolTip="{Binding [geometryDetails_currentPoint_goToPreviousPoint], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronPrevious}"/>
@@ -689,34 +653,34 @@
                     </MultiBinding>
                 </TextBlock.Text>
             </TextBlock>
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
           Command="{Binding GoToNextPointCommand}"
           ToolTip="{Binding [geometryDetails_currentPoint_goToNextPoint], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronNext}"/>
             </Button>
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                      Command="{Binding GoToLastPointCommand}"
                      ToolTip="{Binding [geometryDetails_currentPoint_goToLastPoint], Source={StaticResource Localization}}"
                      AutomationProperties.Name="{Binding [geometryDetails_currentPoint_goToLastPoint], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronDoubleNext}"/>
             </Button>
 
-            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
 
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding ZoomToCurrentPointCommand}"
                     IsEnabled="{Binding SelectedPoint, Converter={StaticResource notNullToBoolConverter}}"
                     ToolTip="{Binding [geometryDetails_currentPoint_zoomToPoint], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Kind="MagnifyExpand"/>
             </Button>
             <!--the key is named "zoom" but its text is "Pan to Point"-->
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding PanToCurrentPointCommand}"
                     IsEnabled="{Binding SelectedPoint, Converter={StaticResource notNullToBoolConverter}}"
                     ToolTip="{Binding [geometryDetails_currentPoint_zoom], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Kind="HandBackRight"/>
             </Button>
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding CopyCurrentPointCommand}"
                     CommandParameter="{Binding SrsViewModel.SelectedSrsType}"
                     IsEnabled="{Binding SelectedPoint, Converter={StaticResource notNullToBoolConverter}}"
@@ -724,32 +688,32 @@
                 <iconPacks:PackIconMaterial Kind="ContentCopy"/>
             </Button>
             <!--every row, as a table a spreadsheet takes-->
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding CopyRowsCommand}"
                     ToolTip="{Binding [geometryDetails_copyRows], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [geometryDetails_copyRows], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Kind="TableArrowRight"/>
             </Button>
 
-            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
 
             <!--a new point in the middle of the edge before / after the selected row (Shift+Insert / Insert in the grid)-->
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding InsertPointBeforeCommand}"
                     ToolTip="{Binding [geometryDetails_currentPoint_insertBefore], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [geometryDetails_currentPoint_insertBefore], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Kind="TableRowPlusBefore"/>
             </Button>
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding InsertPointAfterCommand}"
                     ToolTip="{Binding [geometryDetails_currentPoint_insertAfter], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [geometryDetails_currentPoint_insertAfter], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Kind="TableRowPlusAfter"/>
             </Button>
 
-            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
 
-            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat}"
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat.Compact}"
                     Command="{Binding DeleteCurrentPointCommand}"
                     IsEnabled="{Binding SelectedPoint, Converter={StaticResource notNullToBoolConverter}}"
                     ToolTip="{Binding [geometryDetails_currentPoint_delete], Source={StaticResource Localization}}">

@@ -1,6 +1,8 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
 using IRI.Maptor.Presentation.Wpf.ViewModels.CoordinateEditor;
 
 using Point = IRI.Maptor.Core.Common.Primitives.Point;
@@ -116,5 +118,101 @@ public partial class GeometryEditorView : NotifiableUserControl
         }), System.Windows.Threading.DispatcherPriority.Background);
 
     }
+
+    #region X and Y typed in their cells
+
+    // What the cell showed when it was opened (in the grid's coordinate system and precision): the box starts with it,
+    // and a box closed with the same text moves nothing (no step of undo for a cell only looked at).
+    private string? _cellTextBeforeEdit;
+
+    // a cell is open for typing: Insert belongs to the box then, not to the grid's "insert a point"
+    private bool _isTypingInCell;
+
+    private void DataGrid_BeginningEdit(object sender, DataGridBeginningEditEventArgs e)
+        => _cellTextBeforeEdit = FindDescendant<TextBlock>(e.Column.GetCellContent(e.Row))?.Text;
+
+    private void DataGrid_PreparingCellForEdit(object sender, DataGridPreparingCellForEditEventArgs e)
+    {
+        if (FindDescendant<TextBox>(e.EditingElement) is not { } box)
+            return;
+
+        _isTypingInCell = true;
+
+        // typing on a cell opens it with what was typed, as in a spreadsheet; F2 and a double-click keep the value
+        var typed = (e.EditingEventArgs as TextCompositionEventArgs)?.Text;
+
+        box.Text = string.IsNullOrEmpty(typed) ? _cellTextBeforeEdit ?? string.Empty : typed;
+
+        // once the box is in the tree: focus, and the caret after a typed character or the whole value selected
+        box.Dispatcher.BeginInvoke(new Action(() =>
+        {
+            box.Focus();
+
+            if (string.IsNullOrEmpty(typed))
+                box.SelectAll();
+            else
+                box.CaretIndex = box.Text.Length;
+        }), System.Windows.Threading.DispatcherPriority.Input);
+    }
+
+    private void DataGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
+    {
+        // Esc: the old value stays
+        if (e.EditAction != DataGridEditAction.Commit || (e.Column != xColumn && e.Column != yColumn))
+        {
+            _isTypingInCell = false;
+
+            return;
+        }
+
+        var box = FindDescendant<TextBox>(e.EditingElement);
+
+        var text = box?.Text;
+
+        if (text == _cellTextBeforeEdit ||
+            DataContext is not GeometryEditorViewModel editor || e.Row.Item is not IRI.Maptor.Presentation.Wpf.Models.Locateable point ||
+            editor.TrySetCoordinate(point, isX: e.Column == xColumn, text))
+        {
+            _isTypingInCell = false;
+
+            return;
+        }
+
+        // not a coordinate: the cell stays open and red until the value is put right, or Esc
+        e.Cancel = true;
+
+        if (box is not null)
+        {
+            box.SetResourceReference(Control.BorderBrushProperty, "IRI.Maptor.Brushes.Invalid");
+            box.ToolTip = IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance["dialog_goto_statusInvalid"];
+            box.SelectAll();
+            box.Focus();
+        }
+    }
+
+    private void DataGrid_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (_isTypingInCell && e.Key == Key.Insert)
+            e.Handled = true;
+    }
+
+    private static T? FindDescendant<T>(DependencyObject? root) where T : DependencyObject
+    {
+        if (root is null)
+            return null;
+
+        if (root is T found)
+            return found;
+
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            if (FindDescendant<T>(VisualTreeHelper.GetChild(root, i)) is { } child)
+                return child;
+        }
+
+        return null;
+    }
+
+    #endregion
 }
 
