@@ -4987,4 +4987,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>گۆڕانکارییەکان پاشەکەوت نەکران: ئەم چینە ناونیشانی پاشەکەوتکردنی نییە. داوا لە بەڕێوەبەر بکە ناونیشانی پاشەکەوتکردن (هاوکاتکردن)ی چینەکە دابنێت.</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>خال لە پێشەوە زیاد بکە</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>خال لە دواوە زیاد بکە</value>
+  </data>
 </root>

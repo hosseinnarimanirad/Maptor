@@ -1197,6 +1197,30 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         return vertex;
     }
 
+    /// <summary>
+    /// Adds a vertex in the middle of the edge that starts at <paramref name="vertex"/> (the edge to the next vertex
+    /// of its part; from a ring's last vertex, to its first), selects it and returns it. Null when no edge starts
+    /// there (the last vertex of a line, a part of one point) or vertices cannot be added.
+    /// </summary>
+    public Locateable? InsertVertexAfter(Locateable vertex)
+    {
+        if (!CanInsertVertices || vertex is null || !_addresses.TryGetValue(vertex, out var address))
+            return null;
+
+        var part = _parts.IndexOf(address.Part);
+
+        if (part < 0 || address.Part.Geometry.Points is not { } points || address.Index >= EdgeCount(address.Part))
+            return null;
+
+        var start = points[address.Index];
+
+        var end = points[(address.Index + 1) % points.Count];
+
+        var hit = new EdgeHit(part, address.Index, new Point(start.X, start.Y), new Point(end.X, end.Y), new Point(start.X, start.Y), 0);
+
+        return InsertVertex(hit, hit.Middle);
+    }
+
     /// <summary>The addresses of the vertices of <paramref name="part"/> from <paramref name="from"/> on, after one was added or removed there.</summary>
     private void Readdress(EditedPart part, int from)
     {

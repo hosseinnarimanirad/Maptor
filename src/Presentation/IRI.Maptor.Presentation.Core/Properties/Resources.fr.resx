@@ -4987,4 +4987,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>Les modifications n'ont pas été enregistrées : cette couche n'a pas d'adresse d'enregistrement. Demandez à l'administrateur de définir l'adresse d'enregistrement (synchronisation) de la couche.</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>Insérer un point avant</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>Insérer un point après</value>
+  </data>
 </root>

@@ -4987,4 +4987,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>Le modifiche non sono state salvate: questo layer non ha un indirizzo di salvataggio. Chiedere all'amministratore di impostare l'indirizzo di salvataggio (sincronizzazione) del layer.</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>Inserisci punto prima</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>Inserisci punto dopo</value>
+  </data>
 </root>

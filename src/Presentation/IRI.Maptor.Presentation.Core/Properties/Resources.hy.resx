@@ -4987,4 +4987,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>Փոփոխությունները չպահպանվեցին՝ այս շերտը պահպանման հասցե չունի։ Խնդրեք ադմինիստրատորին սահմանել շերտի պահպանման (համաժամեցման) հասցեն։</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>Զետեղել կետ առաջ</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>Զետեղել կետ հետո</value>
+  </data>
 </root>

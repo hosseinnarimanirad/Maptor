@@ -382,6 +382,10 @@
                   SelectionMode="Single" MinHeight="160" 
                   SelectionUnit="FullRow"
                   FontFamily="Segoe UI">
+            <DataGrid.InputBindings>
+                <KeyBinding Key="Insert" Command="{Binding InsertPointAfterCommand}"/>
+                <KeyBinding Key="Insert" Modifiers="Shift" Command="{Binding InsertPointBeforeCommand}"/>
+            </DataGrid.InputBindings>
             <DataGrid.Columns>
                 <DataGridTemplateColumn Width="Auto" MinWidth="40">
                     <DataGridTemplateColumn.HeaderTemplate>
@@ -644,6 +648,22 @@
                     IsEnabled="{Binding SelectedPoint, Converter={StaticResource notNullToBoolConverter}}"
                     ToolTip="{Binding [geometryDetails_currentPoint_copyCoordinate], Source={StaticResource Localization}}">
                 <iconPacks:PackIconMaterial Kind="ContentCopy"/>
+            </Button>
+
+            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
+
+            <!--a new point in the middle of the edge before / after the selected row (Shift+Insert / Insert in the grid)-->
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+                    Command="{Binding InsertPointBeforeCommand}"
+                    ToolTip="{Binding [geometryDetails_currentPoint_insertBefore], Source={StaticResource Localization}}"
+                    AutomationProperties.Name="{Binding [geometryDetails_currentPoint_insertBefore], Source={StaticResource Localization}}">
+                <iconPacks:PackIconMaterial Kind="TableRowPlusBefore"/>
+            </Button>
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+                    Command="{Binding InsertPointAfterCommand}"
+                    ToolTip="{Binding [geometryDetails_currentPoint_insertAfter], Source={StaticResource Localization}}"
+                    AutomationProperties.Name="{Binding [geometryDetails_currentPoint_insertAfter], Source={StaticResource Localization}}">
+                <iconPacks:PackIconMaterial Kind="TableRowPlusAfter"/>
             </Button>
 
             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>

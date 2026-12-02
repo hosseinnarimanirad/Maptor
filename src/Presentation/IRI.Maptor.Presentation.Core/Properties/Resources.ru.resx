@@ -4987,4 +4987,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>Изменения не сохранены: у этого слоя нет адреса для сохранения. Попросите администратора задать адрес сохранения (синхронизации) слоя.</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>Вставить точку перед</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>Вставить точку после</value>
+  </data>
 </root>

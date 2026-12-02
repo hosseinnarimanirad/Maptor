@@ -986,6 +986,51 @@ public class GeometryEditorViewModel : Notifier
     //    PointsChanged?.Invoke(Points);
     //}
 
+    /// <summary>
+    /// The row a new point is put after, to be next to the selected row: the selected row itself (the new point is
+    /// then between it and the next row), or the row before it (between the previous row and it). A ring goes round:
+    /// its last row is before its first. Null when there is no such edge: before the first point of a line, after
+    /// its last, or nothing selected.
+    /// </summary>
+    private Locateable? EdgeStartForInsert(bool beforeSelected)
+    {
+        if (SelectedPoint is null || FeatureLayer is null || !FeatureLayer.CanInsertVertices)
+            return null;
+
+        var count = TotalPointCount;
+
+        var start = beforeSelected ? CurrentPointIndex - 1 : CurrentPointIndex;
+
+        if (CurrentPointIndex < 0 || count < 2)
+            return null;
+
+        if (IsRingBase)
+            start = (start + count) % count;
+
+        else if (start < 0 || start >= count - 1)
+            return null;
+
+        return Points[start];
+    }
+
+    private void InsertPoint(bool beforeSelected)
+    {
+        var edgeStart = EdgeStartForInsert(beforeSelected);
+
+        if (edgeStart is null)
+            return;
+
+        // in the middle of the edge; the layer adds it in place and the rows are read again from the layer
+        // (LocateablesReconstructed), so the new point is looked for among them
+        var inserted = FeatureLayer.InsertVertexAfter(edgeStart);
+
+        if (inserted is null)
+            return;
+
+        // selected, on its page, with its coordinates in the boxes: ready to be typed over
+        GoToPoint(Points.IndexOf(inserted));
+    }
+
     private void DeletePoint(Locateable? point)
     {
         if (FeatureLayer is null || point is null)
@@ -1094,6 +1139,15 @@ public class GeometryEditorViewModel : Notifier
     //private RelayCommand? _insertPointBeforeSelectedCommand;
     //public RelayCommand InsertPointBeforeSelectedCommand =>
     //    _insertPointBeforeSelectedCommand ??= new RelayCommand(param => InsertNewPointBeforeSelectedPoint(), param => SelectedPoint != null && !HasInvalidPoints);
+
+
+    private RelayCommand? _insertPointAfterCommand;
+    public RelayCommand InsertPointAfterCommand =>
+        _insertPointAfterCommand ??= new RelayCommand(param => InsertPoint(beforeSelected: false), param => !HasInvalidPoints && EdgeStartForInsert(beforeSelected: false) != null);
+
+    private RelayCommand? _insertPointBeforeCommand;
+    public RelayCommand InsertPointBeforeCommand =>
+        _insertPointBeforeCommand ??= new RelayCommand(param => InsertPoint(beforeSelected: true), param => !HasInvalidPoints && EdgeStartForInsert(beforeSelected: true) != null);
 
 
     private RelayCommand? _deleteCurrentPointCommand;

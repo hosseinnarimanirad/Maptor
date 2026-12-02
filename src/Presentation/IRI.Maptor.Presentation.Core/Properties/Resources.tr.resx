@@ -4987,4 +4987,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>Değişiklikler kaydedilmedi: bu katmanın kaydetme adresi yok. Yöneticiden katmanın kaydetme (eşitleme) adresini ayarlamasını isteyin.</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>Öncesine Nokta Ekle</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>Sonrasına Nokta Ekle</value>
+  </data>
 </root>

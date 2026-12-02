@@ -3544,6 +3544,24 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Insert Point After.
+        /// </summary>
+        public static string geometryDetails_currentPoint_insertAfter {
+            get {
+                return ResourceManager.GetString("geometryDetails_currentPoint_insertAfter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Insert Point Before.
+        /// </summary>
+        public static string geometryDetails_currentPoint_insertBefore {
+            get {
+                return ResourceManager.GetString("geometryDetails_currentPoint_insertBefore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to X:.
         /// </summary>
         public static string geometryDetails_currentPoint_x {

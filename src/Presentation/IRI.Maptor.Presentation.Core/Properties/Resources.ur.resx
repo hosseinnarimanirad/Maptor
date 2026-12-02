@@ -4987,4 +4987,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>تبدیلیاں محفوظ نہیں ہوئیں: اس لیئر کا محفوظ کرنے کا کوئی پتہ نہیں ہے۔ منتظم سے لیئر کا محفوظ کرنے (ہم آہنگی) کا پتہ مقرر کرنے کو کہیں۔</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>پہلے پوائنٹ داخل کریں</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>بعد میں پوائنٹ داخل کریں</value>
+  </data>
 </root>

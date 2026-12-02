@@ -344,6 +344,120 @@ public class GeometryEditorViewModelTest
         Assert.True(ofSquare.DeleteCurrentPointCommand.CanExecute(null));
     });
 
+    // ---- a point inserted between two rows ----
+
+    private static Geometry<Point> PlainLine(params (double X, double Y)[] points)
+        => Geometry<Point>.Create(points.Select(p => new Point(p.X, p.Y)).ToList(), GeometryType.LineString, SridHelper.WebMercator);
+
+    [Fact]
+    public void InsertAfter_PutsAPointHalfWayToTheNextRow_AndSelectsIt() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
+
+        var editor = new GeometryEditorViewModel(layer) { SelectedPageSize = 2 };
+
+        editor.SelectedPoint = editor.Points[1];
+
+        editor.InsertPointAfterCommand.Execute(null);
+
+        Assert.Equal(new[] { (0d, 0d), (100d, 0d), (100d, 30d), (100d, 60d) }, Rows(editor));
+        Assert.Equal(Rows(editor), layer.GetCurrentGeometry().Points.Select(p => (p.X, p.Y)));
+
+        // the new row: selected in the grid and on the map, on its page, its coordinates in the boxes
+        Assert.Equal(2, editor.CurrentPointIndex);
+        Assert.Equal(1, editor.CurrentPageIndex);
+        Assert.Equal(2, layer.GetVertices().FindSelectedLocatableIndex());
+        Assert.Same(editor.SelectedPoint, editor.CurrentPointEditor!.CurrentPoint);
+
+        // one step of undo
+        Assert.True(layer.TryUndo());
+        Assert.Equal(3, layer.GetCurrentGeometry().Points.Count);
+    });
+
+    [Fact]
+    public void InsertBefore_PutsAPointHalfWayFromThePreviousRow() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SelectedPoint = editor.Points[1];
+
+        editor.InsertPointBeforeCommand.Execute(null);
+
+        Assert.Equal(new[] { (0d, 0d), (50d, 0d), (100d, 0d), (100d, 60d) }, Rows(editor));
+        Assert.Equal(1, editor.CurrentPointIndex);
+    });
+
+    [Fact]
+    public void ALine_HasNothingBeforeItsFirstRow_NorAfterItsLast() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        // nothing selected
+        Assert.False(editor.InsertPointAfterCommand.CanExecute(null));
+
+        editor.SelectedPoint = editor.Points[0];
+
+        Assert.False(editor.InsertPointBeforeCommand.CanExecute(null));
+        Assert.True(editor.InsertPointAfterCommand.CanExecute(null));
+
+        editor.SelectedPoint = editor.Points[2];
+
+        Assert.True(editor.InsertPointBeforeCommand.CanExecute(null));
+        Assert.False(editor.InsertPointAfterCommand.CanExecute(null));
+    });
+
+    [Fact]
+    public void ARing_GoesRound_AfterItsLastRowIsTheEdgeBackToTheFirst() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(Polygon(Ring((0, 0), (100, 0), (100, 100), (0, 100))));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SelectedPoint = editor.Points[3];
+
+        editor.InsertPointAfterCommand.Execute(null);
+
+        Assert.Equal(new[] { (0d, 0d), (100d, 0d), (100d, 100d), (0d, 100d), (0d, 50d) }, Rows(editor));
+        Assert.Equal(4, editor.CurrentPointIndex);
+
+        // and before its first row: the same closing edge, now from the new last row
+        editor.SelectedPoint = editor.Points[0];
+
+        editor.InsertPointBeforeCommand.Execute(null);
+
+        Assert.Equal(new[] { (0d, 0d), (100d, 0d), (100d, 100d), (0d, 100d), (0d, 50d), (0d, 25d) }, Rows(editor));
+    });
+
+    [Fact]
+    public void InsertAfter_InTheHoleOfTheSecondPolygon_GoesIntoThatRing() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(SmallThenLargeWithHole());
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.GoToNextPolygonCommand.Execute(null);
+        editor.GoToNextPartCommand.Execute(null);
+
+        editor.SelectedPoint = editor.Points[0];
+
+        editor.InsertPointAfterCommand.Execute(null);
+
+        var polygons = layer.GetCurrentGeometry().Geometries;
+
+        Assert.Equal(new[] { 4 }, RingSizes(polygons[0]));
+        Assert.Equal(new[] { 4, 5 }, RingSizes(polygons[1]));
+
+        // still on that polygon and ring, the new row selected
+        Assert.Equal(1, editor.CurrentPolygonIndex);
+        Assert.Equal(1, editor.CurrentPartIndex);
+        Assert.Equal((150d, 75d), (editor.SelectedPoint!.X, editor.SelectedPoint.Y));
+        Assert.Equal(1, editor.CurrentPointIndex);
+    });
+
     // ---- what is said of a geometry that has no parts, or is one polygon ----
 
     [Fact]

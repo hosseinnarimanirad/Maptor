@@ -4987,4 +4987,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>As alterações não foram salvas: esta camada não tem endereço para salvar. Peça ao administrador que defina o endereço de salvamento (sincronização) da camada.</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>Inserir ponto antes</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>Inserir ponto depois</value>
+  </data>
 </root>

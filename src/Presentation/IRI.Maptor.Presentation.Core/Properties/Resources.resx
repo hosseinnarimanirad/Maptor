@@ -5142,4 +5142,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>The changes were not saved: this layer has no address to save to. Ask the administrator to set the layer's save (sync) address.</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>Insert Point Before</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>Insert Point After</value>
+  </data>
 </root>

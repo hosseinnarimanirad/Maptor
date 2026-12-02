@@ -4987,4 +4987,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>Dəyişikliklər yadda saxlanılmadı: bu layın yadda saxlama ünvanı yoxdur. Administratordan layın yadda saxlama (sinxronizasiya) ünvanını təyin etməsini xahiş edin.</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>Əvvəlinə nöqtə əlavə edin</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>Sonrasına nöqtə əlavə edin</value>
+  </data>
 </root>

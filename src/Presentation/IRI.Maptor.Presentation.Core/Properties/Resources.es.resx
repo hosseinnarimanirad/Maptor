@@ -4987,4 +4987,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>Los cambios no se guardaron: esta capa no tiene una dirección de guardado. Pida al administrador que configure la dirección de guardado (sincronización) de la capa.</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>Insertar punto antes</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>Insertar punto después</value>
+  </data>
 </root>

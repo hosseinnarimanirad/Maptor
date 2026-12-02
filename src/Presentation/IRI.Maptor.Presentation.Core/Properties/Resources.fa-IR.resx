@@ -5046,4 +5046,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>تغییرات ذخیره نشد: این لایه نشانی ذخیره ندارد. از مدیر سامانه بخواهید نشانی ذخیره (همگام‌سازی) لایه را تنظیم کند.</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>درج نقطه قبل</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>درج نقطه بعد</value>
+  </data>
 </root>

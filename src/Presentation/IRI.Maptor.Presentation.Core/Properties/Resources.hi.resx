@@ -4987,4 +4987,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>परिवर्तन सहेजे नहीं गए: इस लेयर का कोई सहेजने का पता नहीं है। व्यवस्थापक से लेयर का सहेजने (सिंक) का पता सेट करने को कहें।</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>पहले बिंदु डालें</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>बाद में बिंदु डालें</value>
+  </data>
 </root>

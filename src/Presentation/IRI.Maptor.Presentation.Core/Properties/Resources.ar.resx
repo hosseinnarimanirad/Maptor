@@ -4987,4 +4987,10 @@
   <data name="message_error_noSaveAddress" xml:space="preserve">
     <value>لم تُحفظ التغييرات: لا يوجد عنوان حفظ لهذه الطبقة. اطلب من المسؤول تعيين عنوان الحفظ (المزامنة) للطبقة.</value>
   </data>
+  <data name="geometryDetails_currentPoint_insertBefore" xml:space="preserve">
+    <value>إدراج نقطة قبل</value>
+  </data>
+  <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
+    <value>إدراج نقطة بعد</value>
+  </data>
 </root>
