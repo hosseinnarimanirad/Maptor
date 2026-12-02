@@ -34,8 +34,9 @@ public class GeometryDetailsViewModel : Notifier
 
         _editableFeatureLayer = editableFeatureLayer;
 
-        // Subscribe to LocateablesReconstructed event to refresh geometry when parts change
-        _editableFeatureLayer.LocateablesReconstructed += EditableFeatureLayer_LocateablesReconstructed;
+        // Refresh the summary and the format text when points or parts are added or removed. OnGeometryChanged
+        // covers every such change; LocateablesReconstructed misses a point added at the end of a part.
+        _editableFeatureLayer.OnGeometryChanged += EditableFeatureLayer_LocateablesReconstructed;
 
         // Initialize available formats
         AvailableFormats = new ObservableCollection<string>
@@ -50,7 +51,7 @@ public class GeometryDetailsViewModel : Notifier
             "KML",
             "Esri JSON Geometry",
             "TopoJSON",
-            "DXF"
+            //"DXF"     // not available as text yet: it was listed and always empty
         };
 
         SelectedFormat = "WKT"; // Default format
@@ -107,7 +108,8 @@ public class GeometryDetailsViewModel : Notifier
 
     public int NumberOfPoints => Geometry.TotalNumberOfPoints;
 
-    public int NumberOfGeometries => Geometry.NumberOfGeometries;
+    // a point or a line is one geometry, not none (it has no parts to count)
+    public int NumberOfGeometries => Geometry.NumberOfGeometries == 0 && Geometry.TotalNumberOfPoints > 0 ? 1 : Geometry.NumberOfGeometries;
 
     public string GeometryType => Geometry.Type.ToString();
 

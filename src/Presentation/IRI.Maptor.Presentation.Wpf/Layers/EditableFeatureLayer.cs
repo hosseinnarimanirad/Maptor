@@ -1476,15 +1476,20 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
             primaryCollection.Values.Add(locateable);
 
-            if (_parts.FirstOrDefault(p => ReferenceEquals(p.Geometry, geometry)) is { } part)
+            var part = _parts.FirstOrDefault(p => ReferenceEquals(p.Geometry, geometry));
+
+            if (part is not null)
                 _addresses[locateable] = (part, geometry.Points.Count - 1);
 
             InvalidateMeasures();
 
-            //if (!MassEdit)
-            //{
-            _primaryVerticesLayer.Items.Add(locateable);
-            //}
+            // among the vertices of all parts, at the end of its own part: the items are in the order of the
+            // geometry's points (a vertex is selected by its place in that order). The end of the list only when
+            // the part is the last one, as it always is while a sketch is drawn.
+            if (part is not null)
+                _primaryVerticesLayer.Items.Insert(FlatIndex(part, geometry.Points.Count - 1), locateable);
+            else
+                _primaryVerticesLayer.Items.Add(locateable);
 
             // Update path geometry to reflect the new point immediately
             MakePathGeometry();

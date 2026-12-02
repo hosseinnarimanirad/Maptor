@@ -235,6 +235,166 @@ public class GeometryEditorViewModelTest
         Assert.InRange(vertex.Y, y - 5, y + 5);
     });
 
+    [Fact]
+    public void ATypedCoordinate_IsOneStepOfUndo() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(LonLatLine((10, 20), (11, 20), (12, 21)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SelectedPoint = editor.Points[1];
+
+        var before = (editor.Points[1].X, editor.Points[1].Y);
+
+        editor.CurrentPointEditor!.CoordinateX = "11.5";
+        editor.CurrentPointEditor.CoordinateY = "20.5";
+
+        Assert.False(layer.CanUndo);
+
+        editor.ApplyCurrentPointChangesCommand.Execute(null);
+
+        var moved = MapProjects.GeodeticWgs84ToWebMercator(new Point(11.5, 20.5));
+
+        Assert.InRange(layer.GetCurrentGeometry().Points[1].X, moved.X - 0.01, moved.X + 0.01);
+        Assert.True(layer.CanUndo);
+
+        Assert.True(layer.TryUndo());
+
+        Assert.Equal(before, (layer.GetCurrentGeometry().Points[1].X, layer.GetCurrentGeometry().Points[1].Y));
+    });
+
+    // ---- adding and deleting points ----
+
+    private static Point LonLat(double longitude, double latitude) => MapProjects.GeodeticWgs84ToWebMercator(new Point(longitude, latitude));
+
+    private static Geometry<Point> LonLatLine(params (double Lon, double Lat)[] points)
+        => Geometry<Point>.Create(points.Select(p => LonLat(p.Lon, p.Lat)).ToList(), GeometryType.LineString, SridHelper.WebMercator);
+
+    [Fact]
+    public void AddPoint_ToAPartThatIsNotTheLast_KeepsTheVerticesInOrder_AndShowsItsPage() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        var multiLine = Geometry<Point>.Create(
+            new List<Geometry<Point>> { LonLatLine((10, 20), (11, 20)), LonLatLine((10, 30), (11, 30), (12, 30)) },
+            GeometryType.MultiLineString,
+            SridHelper.WebMercator);
+
+        using var layer = Edit(multiLine);
+
+        var editor = new GeometryEditorViewModel(layer) { SelectedPageSize = 2 };
+
+        editor.SelectedPoint = editor.Points[0];
+
+        editor.CurrentPointEditor!.CoordinateX = "12";
+        editor.CurrentPointEditor.CoordinateY = "20";
+
+        editor.AddPointCommand.Execute(null);
+
+        var parts = layer.GetCurrentGeometry().Geometries;
+
+        Assert.Equal(new[] { 3, 3 }, parts.Select(p => p.Points.Count));
+
+        // the third vertex over all parts, before those of the second part; and the one selected on the map
+        var added = editor.Points[2];
+
+        Assert.Same(added, layer.GetVertices().Items[2]);
+        Assert.Equal(2, layer.GetVertices().FindSelectedLocatableIndex());
+
+        // selected in the grid, on the page it is on
+        Assert.Same(added, editor.SelectedPoint);
+        Assert.Equal(1, editor.CurrentPageIndex);
+    });
+
+    [Fact]
+    public void WithNoCoordinateInTheBoxes_NothingCanBeAdded() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(LonLatLine((10, 20), (11, 20)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        // nothing selected yet: the boxes are empty
+        Assert.False(editor.AddPointCommand.CanExecute(null));
+        Assert.False(editor.AddPartCommand.CanExecute(null));
+
+        editor.AddPartCommand.Execute(null);
+
+        Assert.Equal(GeometryType.LineString, layer.GetCurrentGeometry().Type);
+
+        editor.SelectedPoint = editor.Points[0];
+
+        Assert.True(editor.AddPartCommand.CanExecute(null));
+    });
+
+    [Fact]
+    public void APointTheLayerWouldNotDelete_CannotBeDeleted() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var triangle = Edit(Polygon(Ring((0, 0), (10, 0), (10, 10))));
+
+        var ofTriangle = new GeometryEditorViewModel(triangle);
+
+        ofTriangle.SelectedPoint = ofTriangle.Points[0];
+
+        Assert.False(ofTriangle.DeleteCurrentPointCommand.CanExecute(null));
+
+        using var square = Edit(Polygon(Ring((0, 0), (10, 0), (10, 10), (0, 10))));
+
+        var ofSquare = new GeometryEditorViewModel(square);
+
+        ofSquare.SelectedPoint = ofSquare.Points[0];
+
+        Assert.True(ofSquare.DeleteCurrentPointCommand.CanExecute(null));
+    });
+
+    // ---- what is said of a geometry that has no parts, or is one polygon ----
+
+    [Fact]
+    public void ALine_IsItsOwnOnePart_AndValid() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(LonLatLine((10, 20), (11, 20), (12, 21)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        Assert.Equal(1, editor.TotalPartCount);
+        Assert.Equal(1, editor.CurrentPartNumber);
+        Assert.True(editor.CurrentPartIsValid);
+        Assert.False(editor.IsRingBase);
+
+        // and cannot be deleted as a part
+        Assert.False(editor.DeletePartCommand.CanExecute(editor.CurrentPart));
+
+        var details = new GeometryDetailsViewModel(layer, DispatchProxy.Create<IDialogService, AddDataFromFileTest.DialogRecorder>());
+
+        Assert.Equal(1, details.NumberOfGeometries);
+        Assert.Equal(3, details.NumberOfPoints);
+
+        // a point added at the end of the line reaches the summary
+        details.GeometryEditor.SelectedPoint = details.GeometryEditor.Points[0];
+        details.GeometryEditor.CurrentPointEditor!.CoordinateX = "13";
+        details.GeometryEditor.CurrentPointEditor.CoordinateY = "22";
+
+        var raised = new List<string?>();
+
+        details.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+
+        details.GeometryEditor.AddPointCommand.Execute(null);
+
+        Assert.Equal(4, details.NumberOfPoints);
+        Assert.Contains(nameof(GeometryDetailsViewModel.NumberOfPoints), raised);
+    });
+
+    [Fact]
+    public void ASinglePolygon_IsPolygonOneOfOne_AndValid() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(Polygon(Ring((0, 0), (10, 0), (10, 10), (0, 10))));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        Assert.True(editor.IsRingBase);
+        Assert.Null(editor.CurrentPolygonIndex);
+        Assert.Equal(1, editor.PolygonNumberForDisplay);
+        Assert.Equal(1, editor.PolygonCountForDisplay);
+        Assert.True(editor.CurrentPolygonIsValid);
+    });
+
     // ---- Cancel ----
 
     [Fact]

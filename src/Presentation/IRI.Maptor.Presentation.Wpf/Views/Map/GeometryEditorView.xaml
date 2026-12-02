@@ -41,8 +41,9 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!--Polygon section-->
+        <!--Polygon section: for a polygon or a multipolygon only-->
         <Border Grid.Row="0" BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,0,0,1"
+                Visibility="{Binding IsRingBase, Converter={StaticResource boolToVisibilityConverter}}"
                 FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="4">
                 <TextBlock Text="{Binding [geometryDetails_polygon_title], Source={StaticResource Localization}}"
@@ -90,13 +91,13 @@
                                 <Setter Property="Text">
                                     <Setter.Value>
                                         <MultiBinding Converter="{StaticResource localizedFormatConverter}" ConverterParameter="geometryDetails_polygons_format">
-                                            <Binding Path="CurrentPolygonNumber"/>
-                                            <Binding Path="TotalPolygonCount"/>
+                                            <Binding Path="PolygonNumberForDisplay"/>
+                                            <Binding Path="PolygonCountForDisplay"/>
                                         </MultiBinding>
                                     </Setter.Value>
                                 </Setter>
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding TotalPartCount}" Value="0">
+                                    <DataTrigger Binding="{Binding PolygonCountForDisplay}" Value="0">
                                         <Setter Property="Text" Value="{Binding [geometryDetails_polygons_noPolygon], Source={StaticResource Localization}}"/>
                                     </DataTrigger>
                                 </Style.Triggers>

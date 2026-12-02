@@ -60,9 +60,20 @@ public partial class GeometryDetailsDialogView : MetroWindow
         }
     }
 
+    private bool _isClosed;
+
+    protected override void OnClosed(EventArgs e)
+    {
+        _isClosed = true;
+
+        base.OnClosed(e);
+    }
+
     private void ViewModel_RequestClose()
     {
-        this.Close();
+        // Save and Cancel end the edit, and the map closes this window with the edit, before the view model asks
+        if (!_isClosed)
+            this.Close();
     }
 }
 

@@ -335,8 +335,12 @@ public class GeometryEditorViewModel : Notifier
 
     #region Parts
 
+    // a geometry that is not made of parts (a point, a line) is its own one part
+    private bool IsSinglePart => Geometry?.Points != null;
+
     private List<IGeometry>? Parts => GeometryType == IRI.Maptor.Core.Common.Enums.GeometryType.MultiPolygon ?
                                            CurrentPolygon?.GetGeometries() :
+                                           IsSinglePart ? new List<IGeometry> { Geometry! } :
                                             Geometry?.GetGeometries();
 
     public IGeometry? CurrentPart
@@ -446,7 +450,14 @@ public class GeometryEditorViewModel : Notifier
 
     public bool IsPreviousPolygonAvailable => Polygons != null && CurrentPolygonIndex > 0;
 
-    public bool CurrentPolygonIsValid => CurrentPolygon?.IsValid() == true;
+    private bool IsSinglePolygon => GeometryType == IRI.Maptor.Core.Common.Enums.GeometryType.Polygon;
+
+    // a polygon that is not part of a multipolygon is polygon 1 of 1, and is valid when the geometry is
+    public bool CurrentPolygonIsValid => (CurrentPolygon ?? (IsSinglePolygon ? Geometry : null))?.IsValid() == true;
+
+    public int PolygonNumberForDisplay => CurrentPolygonNumber ?? (IsSinglePolygon ? 1 : 0);
+
+    public int PolygonCountForDisplay => IsSinglePolygon ? 1 : TotalPolygonCount;
 
     #endregion
 
@@ -493,6 +504,9 @@ public class GeometryEditorViewModel : Notifier
         RaisePropertyChanged(nameof(IsNextPolygonAvailable));
         RaisePropertyChanged(nameof(IsPreviousPolygonAvailable));
         RaisePropertyChanged(nameof(CurrentPolygonIsValid));
+        RaisePropertyChanged(nameof(PolygonNumberForDisplay));
+        RaisePropertyChanged(nameof(PolygonCountForDisplay));
+        RaisePropertyChanged(nameof(IsRingBase));
     }
 
     #region Current Geometry or Geometry Part
@@ -923,7 +937,8 @@ public class GeometryEditorViewModel : Notifier
 
         this.Points.Add(locatable);
 
-        this.SelectedPoint = locatable;
+        // selected, and on the page it is on
+        GoToPoint(this.Points.Count - 1);
 
         RaisePropertyChangedForDataGridSection();
         RaisePropertyChangedForMultiPartSection();
@@ -1073,7 +1088,7 @@ public class GeometryEditorViewModel : Notifier
 
     private RelayCommand? _addPointCommand;
     public RelayCommand AddPointCommand =>
-        _addPointCommand ??= new RelayCommand(param => AddNewPoint(), param => !HasInvalidPoints);
+        _addPointCommand ??= new RelayCommand(param => AddNewPoint(), param => !HasInvalidPoints && !GetNewPoint().IsNaN());
 
 
     //private RelayCommand? _insertPointBeforeSelectedCommand;
@@ -1083,7 +1098,10 @@ public class GeometryEditorViewModel : Notifier
 
     private RelayCommand? _deleteCurrentPointCommand;
     public RelayCommand DeleteCurrentPointCommand =>
-        _deleteCurrentPointCommand ??= new RelayCommand(param => DeletePoint(SelectedPoint), param => SelectedPoint != null && FeatureLayer != null);
+        _deleteCurrentPointCommand ??= new RelayCommand(param => DeletePoint(SelectedPoint), param => SelectedPoint != null && FeatureLayer != null && CanLoseAPoint);
+
+    // the layer does not delete a point of a ring of three or of a line of two (EditableFeatureLayer.TryDeleteVertex)
+    private bool CanLoseAPoint => TotalPointCount > (IsRingBase ? 3 : 2);
 
 
     private RelayCommand? _goToNextPageCommand;
@@ -1191,6 +1209,10 @@ public class GeometryEditorViewModel : Notifier
             if (CurrentPointEditor == null)
                 return;
 
+            // one step of undo, as a vertex dragged on the map is: kept before the point moves
+            if (CurrentPointEditor.CurrentPoint != null && CurrentPointEditor.ValidateInput())
+                FeatureLayer?.RecordUndoPoint();
+
             bool success = CurrentPointEditor.ApplyChanges();
             if (success)
             {
@@ -1210,6 +1232,12 @@ public class GeometryEditorViewModel : Notifier
         _addPartCommand ??= new RelayCommand(param =>
         {
             if (FeatureLayer == null)
+                return;
+
+            // the first point of the new part: what the coordinate boxes hold (read before the part is added)
+            var firstPoint = GetNewPoint();
+
+            if (firstPoint.IsNaN())
                 return;
 
             // Add a new empty part - this will trigger ReconstructLocateables()
@@ -1238,7 +1266,7 @@ public class GeometryEditorViewModel : Notifier
             {
                 // Add a point (0,0) to the new part
                 // AddVertexToPart will directly manipulate the geometry and trigger ReconstructLocateables()
-                var newPointLocatable = FeatureLayer.AddVertexToPart(GetNewPoint(), CurrentPolygonIndex, newPartIndex);
+                var newPointLocatable = FeatureLayer.AddVertexToPart(firstPoint, CurrentPolygonIndex, newPartIndex);
 
                 if (newPointLocatable != null)
                 {
@@ -1271,7 +1299,7 @@ public class GeometryEditorViewModel : Notifier
 
 
             //GeometryChanged?.Invoke(Parts);
-        });
+        }, param => !GetNewPoint().IsNaN());
 
     private RelayCommand? _deletePartCommand;
     public RelayCommand DeletePartCommand =>
@@ -1349,7 +1377,7 @@ public class GeometryEditorViewModel : Notifier
                 RaisePropertyChangedForMultiPartSection();
                 RaisePropertyChangedForMultiPolygonSection();
             }
-        });
+        }, param => !IsSinglePart);
 
     private RelayCommand? _goToNextPartCommand;
     public RelayCommand GoToNextPartCommand =>
@@ -1402,6 +1430,12 @@ public class GeometryEditorViewModel : Notifier
             if (!IsRingBase)
                 return;
 
+            // the first point of the new polygon: what the coordinate boxes hold (read before the polygon is added)
+            var firstPoint = GetNewPoint();
+
+            if (firstPoint.IsNaN())
+                return;
+
             // Add a new empty part - this will trigger ReconstructLocateables()
             bool success = FeatureLayer.TryAddNewPart();
 
@@ -1415,7 +1449,7 @@ public class GeometryEditorViewModel : Notifier
                 // Add a point (0,0) to the new part
                 // AddVertexToPart will directly manipulate the geometry and trigger ReconstructLocateables()
                 // the new polygon has one ring, whatever ring of the current polygon is shown
-                var newPointLocatable = FeatureLayer.AddVertexToPart(GetNewPoint(), newPolygonIndex, 0);
+                var newPointLocatable = FeatureLayer.AddVertexToPart(firstPoint, newPolygonIndex, 0);
 
                 if (newPointLocatable != null)
                 {
@@ -1439,7 +1473,7 @@ public class GeometryEditorViewModel : Notifier
             }
 
             //GeometryChanged?.Invoke(Parts);
-        });
+        }, param => IsRingBase && !GetNewPoint().IsNaN());
 
 
     private RelayCommand? _deletePolygonCommand;

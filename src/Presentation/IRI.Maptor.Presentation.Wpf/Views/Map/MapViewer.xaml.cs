@@ -6617,6 +6617,21 @@ public partial class MapViewer : NotifiableUserControl
         return newToken;
     }
 
+    // the geometry details window of the current edit, while it is open
+    private GeometryDetailsDialogView? _geometryDetailsDialog;
+
+    /// <summary>Closes the geometry details window with its edit: it shows, and changes, the layer of that edit only.</summary>
+    private void CloseGeometryDetails()
+    {
+        var dialog = _geometryDetailsDialog;
+
+        _geometryDetailsDialog = null;
+
+        _presenter.CurrentGeometryDetails = null;
+
+        dialog?.Close();
+    }
+
     private Task<Response<Geometry<sb.Point>>> EditGeometry(Geometry<sb.Point> geometry)
     {
         //_editingCancellationToken = new CancellationTokenSource();
@@ -6626,6 +6641,8 @@ public partial class MapViewer : NotifiableUserControl
 
         if (CurrentEditingLayer != null)
         {
+            CloseGeometryDetails();
+
             this.RemoveEditableFeatureLayer(CurrentEditingLayer);
 
             CurrentEditingLayer.Dispose();
@@ -6667,6 +6684,8 @@ public partial class MapViewer : NotifiableUserControl
 
         CurrentEditingLayer.RequestFinishEditing = (g) =>
         {
+            CloseGeometryDetails();
+
             this.RemoveEditableFeatureLayer(CurrentEditingLayer);
 
             CurrentEditingLayer?.Dispose();
@@ -6689,6 +6708,13 @@ public partial class MapViewer : NotifiableUserControl
 
         CurrentEditingLayer.RequestShowGeometryDetails = (editableFeatureLayer) =>
         {
+            // one window for an edit: asked for again, the open one comes to the front
+            if (_geometryDetailsDialog is not null)
+            {
+                _geometryDetailsDialog.Activate();
+
+                return;
+            }
 
             this._presenter.CurrentGeometryDetails = new GeometryDetailsViewModel(editableFeatureLayer, this._presenter.DialogService);
 
@@ -6699,11 +6725,26 @@ public partial class MapViewer : NotifiableUserControl
 
             dialog.DataContext = this._presenter.CurrentGeometryDetails;
 
+            // closed by its own buttons, by the user or with the edit: nothing follows the edit from it any more
+            dialog.Closed += (sender, e) =>
+            {
+                if (ReferenceEquals(_geometryDetailsDialog, sender))
+                {
+                    _geometryDetailsDialog = null;
+
+                    this._presenter.CurrentGeometryDetails = null;
+                }
+            };
+
+            _geometryDetailsDialog = dialog;
+
             dialog.Show();
         };
 
         CurrentEditingLayer.RequestCancelEditing = (g) =>
         {
+            CloseGeometryDetails();
+
             this.RemoveEditableFeatureLayer(CurrentEditingLayer);
 
             CurrentEditingLayer?.Dispose();
@@ -6736,6 +6777,8 @@ public partial class MapViewer : NotifiableUserControl
             //this.SetCursor(CursorSettings[_currentMouseAction]);
 
             //options.RequestHandleMeasureVisibilityChanged = null;
+
+            CloseGeometryDetails();
 
             this.RemoveEditableFeatureLayer(CurrentEditingLayer);
 

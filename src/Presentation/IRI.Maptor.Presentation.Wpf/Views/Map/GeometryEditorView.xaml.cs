@@ -76,13 +76,7 @@ public partial class GeometryEditorView : NotifiableUserControl
         InitializeComponent();
         this.DataContextChanged += LineStringEditorView_DataContextChanged;
 
-        LocalizationManager.Instance.LanguageChanged += OnLanguageChanged;
-
-    }
-
-    private void OnLanguageChanged()
-    {
-        //RaisePropertyChanged();
+        // (No LanguageChanged handler: it did nothing, and the static event kept every opened view alive.)
     }
 
     private GeometryEditorViewModel? _currentPresenter;
