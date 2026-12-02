@@ -15,6 +15,12 @@
     Width="960" Height="640" MinWidth="700" MinHeight="480" MaxWidth="1200"
     ShowMaxRestoreButton="True"
     WindowStartupLocation="CenterOwner" >
+    <!--undo and redo of the edit, wherever the focus is in the window (a text box keeps its own)-->
+    <mahApp:MetroWindow.InputBindings>
+        <KeyBinding Key="Z" Modifiers="Control" Command="{Binding GeometryEditor.UndoCommand}"/>
+        <KeyBinding Key="Y" Modifiers="Control" Command="{Binding GeometryEditor.RedoCommand}"/>
+        <KeyBinding Key="Z" Modifiers="Control+Shift" Command="{Binding GeometryEditor.RedoCommand}"/>
+    </mahApp:MetroWindow.InputBindings>
     <mahApp:MetroWindow.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -50,6 +56,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -135,8 +142,43 @@
             </ContentControl.Resources>
         </ContentControl>
 
+        <!-- Problems: shown only when there is one; a line goes to its ring or part, and its point -->
+        <Expander Grid.Row="2" Style="{StaticResource IRI.Maptor.Styles.Expander.Section}" IsExpanded="True" Margin="0,6,0,0"
+                  Visibility="{Binding HasProblems, Converter={StaticResource boolToVisibilityConverter}}">
+            <Expander.Header>
+                <StackPanel Orientation="Horizontal">
+                    <iconPacks:PackIconMaterial Kind="AlertCircleOutline" Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0"
+                                                Style="{x:Null}" Foreground="{DynamicResource IRI.Maptor.Brushes.Invalid}"/>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal.Bold}" Margin="0">
+                        <Run Text="{Binding [geometryDetails_problems_title], Source={StaticResource Localization}, Mode=OneWay}"/>
+                        <Run Text="{Binding Problems.Count, Mode=OneWay, StringFormat=' ({0})'}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Expander.Header>
+            <ListBox x:Name="problemList" ItemsSource="{Binding Problems}" MaxHeight="110"
+                     Style="{StaticResource IRI.Maptor.Styles.ListBox.Plain}"
+                     ItemContainerStyle="{StaticResource IRI.Maptor.Styles.ListBoxItem.Row}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Button Command="{Binding DataContext.GoToProblemCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                CommandParameter="{Binding}" Cursor="Hand" HorizontalContentAlignment="Stretch">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <ContentPresenter/>
+                                </ControlTemplate>
+                            </Button.Template>
+                            <DockPanel Background="Transparent">
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource GeometryStatLabel}" Margin="12,0,0,0" Text="{Binding Where}"/>
+                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock}" VerticalAlignment="Center" Text="{Binding Title}"/>
+                            </DockPanel>
+                        </Button>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Expander>
+
         <!-- Format Display Section -->
-        <Expander Grid.Row="2" Style="{StaticResource IRI.Maptor.Styles.Expander.Section}" IsExpanded="False" Margin="0,6,0,0">
+        <Expander Grid.Row="3" Style="{StaticResource IRI.Maptor.Styles.Expander.Section}" IsExpanded="False" Margin="0,6,0,0">
                     <Expander.Header>
                         <TextBlock Text="{Binding [dialog_geometryDetails_format], Source={StaticResource Localization}}"
                                    Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal.Bold}" Margin="0"/>
@@ -160,6 +202,15 @@
                                       Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal.Latin}"
                                       VerticalAlignment="Center" Margin="4,0"
                                       SelectedItem="{Binding SelectedFormat, Mode=TwoWay}"/>
+
+                            <!--the coordinate system of the text (KML is always WGS 84)-->
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal}" VerticalAlignment="Center" Margin="12,0,0,0"
+                                       Text="{Binding [dialog_common_sectionCoordinateSystem], Source={StaticResource Localization}, StringFormat='{}{0}:'}"/>
+                            <ComboBox ItemsSource="{Binding FormatSystems}"
+                                      Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal.Latin}"
+                                      VerticalAlignment="Center" Margin="4,0" MinWidth="200"
+                                      IsEnabled="{Binding CanChooseFormatSystem}"
+                                      SelectedItem="{Binding SelectedFormatSystem, Mode=TwoWay}"/>
                         </DockPanel>
 
                         <!-- the representation itself: read-only but selectable, so it can be
@@ -181,7 +232,7 @@
                     </StackPanel>
                 </Expander>
 
-        <dialogs:DialogFooterView Grid.Row="3"
+        <dialogs:DialogFooterView Grid.Row="4"
                                   SecondaryText="{Binding [dialog_common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CancelEditingCommand}"
                                   PrimaryText="{Binding [dialog_common_save], Source={StaticResource Localization}}"

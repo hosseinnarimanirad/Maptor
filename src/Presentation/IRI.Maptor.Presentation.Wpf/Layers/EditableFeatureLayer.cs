@@ -347,6 +347,83 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         _edgeLabelLayer.ShowItem = item => item is not EdgeLabel label || label.ScreenLength(_screenToMap) >= MinEdgePixelsForLabel;
     }
 
+    #region Changes of a whole part (the tools of the geometry details window)
+
+    // Each is one step of undo, changes the points of the lines and rings in place, and builds the vertices again.
+
+    private bool ChangeParts(List<Geometry> parts, Action<List<Point>> change)
+    {
+        if (parts.Count == 0 || parts.Any(p => p.Points is null))
+            return false;
+
+        RecordUndoPoint();
+
+        foreach (var part in parts)
+            change(part.Points);
+
+        MakePathGeometry();
+
+        ReconstructLocateables();
+
+        RequestRefresh?.Invoke(this);
+
+        return true;
+    }
+
+    /// <summary>Turns the line or ring (or every ring of a polygon) the other way round. See <see cref="PartsAt"/>.</summary>
+    public bool TryReversePart(int? polygonIndex, int? partIndex)
+        => ChangeParts(PartsAt(polygonIndex, partIndex).ToList(), points => points.Reverse(0, points.Count));
+
+    /// <summary>Makes <paramref name="vertex"/> the first point of its ring, keeping the order round the ring. Rings only.</summary>
+    public bool TrySetFirstVertex(Locateable vertex)
+    {
+        if (vertex is null || !_webMercatorGeometry.IsRingBase() || !_addresses.TryGetValue(vertex, out var address) || address.Index == 0)
+            return false;
+
+        var start = address.Index;
+
+        return ChangeParts(new List<Geometry> { address.Part.Geometry }, points =>
+        {
+            var turned = points.Skip(start).Concat(points.Take(start)).ToList();
+
+            points.Clear();
+            points.AddRange(turned);
+        });
+    }
+
+    /// <summary>
+    /// Puts <paramref name="points"/> in place of the points of one line or ring (simplified, or with its repeated
+    /// points removed). False when they are too few for it: two for a line, three for a ring.
+    /// </summary>
+    public bool TryReplacePartPoints(int? polygonIndex, int partIndex, IReadOnlyList<Point> points)
+    {
+        var parts = PartsAt(polygonIndex, partIndex).ToList();
+
+        if (parts.Count != 1 || points is null || points.Count < (_webMercatorGeometry.IsRingBase() ? 3 : _webMercatorGeometry.Type.GetCategory() == GeometryCategory.Point ? 1 : 2))
+            return false;
+
+        var copy = points.Select(p => new Point(p.X, p.Y)).ToList();
+
+        return ChangeParts(parts, list =>
+        {
+            list.Clear();
+            list.AddRange(copy);
+        });
+    }
+
+    /// <summary>Moves every point of the line, ring or polygon at the address by <paramref name="transform"/> (Web Mercator).</summary>
+    public bool TryTransformParts(int? polygonIndex, int? partIndex, Func<Point, Point> transform)
+        => ChangeParts(PartsAt(polygonIndex, partIndex).ToList(), points =>
+        {
+            for (int i = 0; i < points.Count; i++)
+                points[i] = transform(points[i]);
+        });
+
+    /// <summary>The lines and rings at an address, as they are now (a copy): see <see cref="PartsAt"/>.</summary>
+    public List<Geometry> GetPartsAt(int? polygonIndex, int? partIndex) => PartsAt(polygonIndex, partIndex).Select(p => p.Clone()).ToList();
+
+    #endregion
+
     #region Highlight of a part
 
     // A wide, faint band under the polygon, ring or part that is picked in the list of the geometry details window,
@@ -398,8 +475,19 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
     }
 
     private IEnumerable<Geometry> HighlightedParts()
+        => _highlighted is { } address ? PartsAt(address.Polygon, address.Part) : Enumerable.Empty<Geometry>();
+
+    /// <summary>
+    /// The lines and rings at an address of the geometry: a polygon of a multipolygon (<paramref name="polygonIndex"/>
+    /// alone: all its rings), one of its rings (both), a ring of a polygon or a part of a multi-line or multi-point
+    /// (<paramref name="partIndex"/> alone), or the line or point that is the whole geometry. Nothing for an address
+    /// that is not in the geometry.
+    /// </summary>
+    private IEnumerable<Geometry> PartsAt(int? polygonIndex, int? partIndex)
     {
-        if (_highlighted is not { } address || _webMercatorGeometry is null)
+        var address = (Polygon: polygonIndex, Part: partIndex);
+
+        if (_webMercatorGeometry is null)
             yield break;
 
         var owner = _webMercatorGeometry;
@@ -613,6 +701,8 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
         if (_webMercatorGeometry is null)
             return result;
+
+        RecordUndoPoint();
 
         if (_webMercatorGeometry.Type == GeometryType.Polygon)
         {
@@ -2421,6 +2511,8 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
             var partToDelete = _webMercatorGeometry.Geometries[partIndex];
 
+            RecordUndoPoint();
+
             if (_webMercatorGeometry.TryRemovePart(partToDelete))
             {
                 MakePathGeometry();
@@ -2449,6 +2541,8 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
         if (ringIndex < 0 || ringIndex >= polygon.NumberOfGeometries)
             return false;
+
+        RecordUndoPoint();
 
         if (!polygon.TryRemovePart(polygon.Geometries![ringIndex]))
             return false;

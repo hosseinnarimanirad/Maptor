@@ -5011,4 +5011,61 @@
   <data name="geometryDetails_tree_part" xml:space="preserve">
     <value>Parte {0}</value>
   </data>
+  <data name="geometryDetails_undo" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="geometryDetails_redo" xml:space="preserve">
+    <value>Rehacer</value>
+  </data>
+  <data name="geometryDetails_tools" xml:space="preserve">
+    <value>Herramientas de la parte</value>
+  </data>
+  <data name="geometryDetails_tools_reverse" xml:space="preserve">
+    <value>Invertir dirección</value>
+  </data>
+  <data name="geometryDetails_tools_setFirstPoint" xml:space="preserve">
+    <value>Iniciar el anillo en el punto seleccionado</value>
+  </data>
+  <data name="geometryDetails_tools_removeRepeated" xml:space="preserve">
+    <value>Quitar puntos repetidos</value>
+  </data>
+  <data name="geometryDetails_tools_simplify" xml:space="preserve">
+    <value>Simplificar</value>
+  </data>
+  <data name="geometryDetails_tools_tolerance" xml:space="preserve">
+    <value>Tolerancia (m)</value>
+  </data>
+  <data name="geometryDetails_tools_simplifyResult" xml:space="preserve">
+    <value>Quedan {0} de {1} puntos</value>
+  </data>
+  <data name="geometryDetails_tools_move" xml:space="preserve">
+    <value>Mover y girar</value>
+  </data>
+  <data name="geometryDetails_tools_east" xml:space="preserve">
+    <value>Este (m)</value>
+  </data>
+  <data name="geometryDetails_tools_north" xml:space="preserve">
+    <value>Norte (m)</value>
+  </data>
+  <data name="geometryDetails_tools_rotate" xml:space="preserve">
+    <value>Girar (° en sentido horario)</value>
+  </data>
+  <data name="geometryDetails_tools_moveNote" xml:space="preserve">
+    <value>Un polígono o un anillo exterior se mueve con sus huecos.</value>
+  </data>
+  <data name="geometryDetails_copyRows" xml:space="preserve">
+    <value>Copiar todas las filas</value>
+  </data>
+  <data name="geometryDetails_problems_title" xml:space="preserve">
+    <value>Problemas</value>
+  </data>
+  <data name="geometryDetails_tree_point" xml:space="preserve">
+    <value>Punto {0}</value>
+  </data>
+  <data name="geometryIssue_kind_selfCrossing" xml:space="preserve">
+    <value>Los lados se cruzan</value>
+  </data>
+  <data name="geometryIssue_kind_holeOutside" xml:space="preserve">
+    <value>Hueco fuera de su polígono</value>
+  </data>
 </root>

@@ -3463,6 +3463,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copy all rows.
+        /// </summary>
+        public static string geometryDetails_copyRows {
+            get {
+                return ResourceManager.GetString("geometryDetails_copyRows", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add Point.
         /// </summary>
         public static string geometryDetails_currentPoint_add {
@@ -3846,6 +3855,168 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string geometryDetails_polygons_valid {
             get {
                 return ResourceManager.GetString("geometryDetails_polygons_valid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Problems.
+        /// </summary>
+        public static string geometryDetails_problems_title {
+            get {
+                return ResourceManager.GetString("geometryDetails_problems_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Redo.
+        /// </summary>
+        public static string geometryDetails_redo {
+            get {
+                return ResourceManager.GetString("geometryDetails_redo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Part tools.
+        /// </summary>
+        public static string geometryDetails_tools {
+            get {
+                return ResourceManager.GetString("geometryDetails_tools", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to East (m).
+        /// </summary>
+        public static string geometryDetails_tools_east {
+            get {
+                return ResourceManager.GetString("geometryDetails_tools_east", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move and rotate.
+        /// </summary>
+        public static string geometryDetails_tools_move {
+            get {
+                return ResourceManager.GetString("geometryDetails_tools_move", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A polygon or an outer ring moves with its holes..
+        /// </summary>
+        public static string geometryDetails_tools_moveNote {
+            get {
+                return ResourceManager.GetString("geometryDetails_tools_moveNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to North (m).
+        /// </summary>
+        public static string geometryDetails_tools_north {
+            get {
+                return ResourceManager.GetString("geometryDetails_tools_north", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove repeated points.
+        /// </summary>
+        public static string geometryDetails_tools_removeRepeated {
+            get {
+                return ResourceManager.GetString("geometryDetails_tools_removeRepeated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reverse direction.
+        /// </summary>
+        public static string geometryDetails_tools_reverse {
+            get {
+                return ResourceManager.GetString("geometryDetails_tools_reverse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rotate (° clockwise).
+        /// </summary>
+        public static string geometryDetails_tools_rotate {
+            get {
+                return ResourceManager.GetString("geometryDetails_tools_rotate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start the ring at the selected point.
+        /// </summary>
+        public static string geometryDetails_tools_setFirstPoint {
+            get {
+                return ResourceManager.GetString("geometryDetails_tools_setFirstPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Simplify.
+        /// </summary>
+        public static string geometryDetails_tools_simplify {
+            get {
+                return ResourceManager.GetString("geometryDetails_tools_simplify", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Leaves {0} of {1} points.
+        /// </summary>
+        public static string geometryDetails_tools_simplifyResult {
+            get {
+                return ResourceManager.GetString("geometryDetails_tools_simplifyResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tolerance (m).
+        /// </summary>
+        public static string geometryDetails_tools_tolerance {
+            get {
+                return ResourceManager.GetString("geometryDetails_tools_tolerance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Point {0}.
+        /// </summary>
+        public static string geometryDetails_tree_point {
+            get {
+                return ResourceManager.GetString("geometryDetails_tree_point", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo.
+        /// </summary>
+        public static string geometryDetails_undo {
+            get {
+                return ResourceManager.GetString("geometryDetails_undo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hole outside its polygon.
+        /// </summary>
+        public static string geometryIssue_kind_holeOutside {
+            get {
+                return ResourceManager.GetString("geometryIssue_kind_holeOutside", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edges cross.
+        /// </summary>
+        public static string geometryIssue_kind_selfCrossing {
+            get {
+                return ResourceManager.GetString("geometryIssue_kind_selfCrossing", resourceCulture);
             }
         }
         

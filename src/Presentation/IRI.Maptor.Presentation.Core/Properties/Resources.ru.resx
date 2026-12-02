@@ -5011,4 +5011,61 @@
   <data name="geometryDetails_tree_part" xml:space="preserve">
     <value>Часть {0}</value>
   </data>
+  <data name="geometryDetails_undo" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="geometryDetails_redo" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="geometryDetails_tools" xml:space="preserve">
+    <value>Инструменты части</value>
+  </data>
+  <data name="geometryDetails_tools_reverse" xml:space="preserve">
+    <value>Изменить направление</value>
+  </data>
+  <data name="geometryDetails_tools_setFirstPoint" xml:space="preserve">
+    <value>Начать кольцо с выбранной точки</value>
+  </data>
+  <data name="geometryDetails_tools_removeRepeated" xml:space="preserve">
+    <value>Удалить повторяющиеся точки</value>
+  </data>
+  <data name="geometryDetails_tools_simplify" xml:space="preserve">
+    <value>Упростить</value>
+  </data>
+  <data name="geometryDetails_tools_tolerance" xml:space="preserve">
+    <value>Допуск (м)</value>
+  </data>
+  <data name="geometryDetails_tools_simplifyResult" xml:space="preserve">
+    <value>Останется {0} из {1} точек</value>
+  </data>
+  <data name="geometryDetails_tools_move" xml:space="preserve">
+    <value>Сдвинуть и повернуть</value>
+  </data>
+  <data name="geometryDetails_tools_east" xml:space="preserve">
+    <value>Восток (м)</value>
+  </data>
+  <data name="geometryDetails_tools_north" xml:space="preserve">
+    <value>Север (м)</value>
+  </data>
+  <data name="geometryDetails_tools_rotate" xml:space="preserve">
+    <value>Повернуть (° по часовой стрелке)</value>
+  </data>
+  <data name="geometryDetails_tools_moveNote" xml:space="preserve">
+    <value>Полигон или внешнее кольцо сдвигается вместе с отверстиями.</value>
+  </data>
+  <data name="geometryDetails_copyRows" xml:space="preserve">
+    <value>Копировать все строки</value>
+  </data>
+  <data name="geometryDetails_problems_title" xml:space="preserve">
+    <value>Проблемы</value>
+  </data>
+  <data name="geometryDetails_tree_point" xml:space="preserve">
+    <value>Точка {0}</value>
+  </data>
+  <data name="geometryIssue_kind_selfCrossing" xml:space="preserve">
+    <value>Стороны пересекаются</value>
+  </data>
+  <data name="geometryIssue_kind_holeOutside" xml:space="preserve">
+    <value>Отверстие вне своего полигона</value>
+  </data>
 </root>

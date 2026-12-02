@@ -1025,4 +1025,276 @@ public class GeometryEditorViewModelTest
         Assert.Equal(1, cancelled);
         Assert.Equal(1, closed);
     });
+
+    // ---- undo and redo in the window, part tools ----
+
+    private static Geometry<Point> Square() => Polygon(Ring((0, 0), (10, 0), (10, 10), (0, 10)));
+
+    private static Geometry<Point> Leaf(EditableFeatureLayer layer, int? polygon, int part)
+    {
+        var geometry = layer.GetCurrentGeometry();
+
+        var owner = polygon is int p ? geometry.Geometries[p] : geometry;
+
+        return owner.Points is not null ? owner : owner.Geometries[part];
+    }
+
+    [Fact]
+    public void Reverse_TurnsTheRing_KeepsTheSamePointSelected_AndUndoBringsItBack() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(Square());
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SelectedPartNode = editor.PartNodes[0];
+        editor.SelectedPoint = editor.Points[1];
+
+        Assert.True(editor.Tools.ReverseCommand.CanExecute(null));
+        editor.Tools.ReverseCommand.Execute(null);
+
+        Assert.Equal(new[] { (0.0, 10.0), (10.0, 10.0), (10.0, 0.0), (0.0, 0.0) }, Rows(editor));
+        Assert.Equal((10.0, 0.0), (editor.SelectedPoint!.X, editor.SelectedPoint.Y));
+
+        Assert.True(editor.UndoCommand.CanExecute(null));
+        editor.UndoCommand.Execute(null);
+        Assert.Equal(new[] { (0.0, 0.0), (10.0, 0.0), (10.0, 10.0), (0.0, 10.0) }, Rows(editor));
+
+        Assert.True(editor.RedoCommand.CanExecute(null));
+        editor.RedoCommand.Execute(null);
+        Assert.Equal((0.0, 10.0), Rows(editor)[0]);
+    });
+
+    [Fact]
+    public void SetFirstPoint_StartsTheRingThere_InTheSameOrder() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(Square());
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SelectedPoint = editor.Points[2];
+
+        Assert.True(editor.Tools.SetFirstPointCommand.CanExecute(null));
+        editor.Tools.SetFirstPointCommand.Execute(null);
+
+        Assert.Equal(new[] { (10.0, 10.0), (0.0, 10.0), (0.0, 0.0), (10.0, 0.0) }, Rows(editor));
+        Assert.Equal(0, editor.CurrentPointIndex);
+    });
+
+    [Fact]
+    public void DeletingAHole_IsOneStepOfUndo() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(SmallThenLargeWithHole());
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SelectedPartNode = editor.PartNodes.Single(n => n.Kind == GeometryPartKind.Hole);
+        editor.DeleteSelectedPartNodeCommand.Execute(null);
+
+        Assert.Equal(new[] { 4 }, RingSizes(layer.GetCurrentGeometry().Geometries[1]));
+
+        editor.UndoCommand.Execute(null);
+
+        Assert.Equal(new[] { 4, 4 }, RingSizes(layer.GetCurrentGeometry().Geometries[1]));
+    });
+
+    [Fact]
+    public void RemoveRepeatedPoints_LeavesEachPointOnce() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine((0, 0), (0, 0), (10, 0), (10, 0), (20, 5)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        Assert.True(editor.Tools.RemoveRepeatedPointsCommand.CanExecute(null));
+        editor.Tools.RemoveRepeatedPointsCommand.Execute(null);
+
+        Assert.Equal(new[] { (0.0, 0.0), (10.0, 0.0), (20.0, 5.0) }, Rows(editor));
+        Assert.False(editor.Tools.RemoveRepeatedPointsCommand.CanExecute(null));
+    });
+
+    [Fact]
+    public void WithoutRepeats_OfARing_DropsALastPointThatIsTheFirst()
+    {
+        var ring = new List<Point> { new(0, 0), new(10, 0), new(10, 10), new(0, 0) };
+
+        Assert.Equal(3, GeometryPartToolsViewModel.WithoutRepeats(ring, isRing: true).Count);
+        Assert.Equal(4, GeometryPartToolsViewModel.WithoutRepeats(ring, isRing: false).Count);
+    }
+
+    [Fact]
+    public void Simplify_LeavesOutPointsCloserThanTheTolerance_AndSaysHowManyAreLeft() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        // at the equator a Web Mercator metre is a metre on the ground
+        using var layer = Edit(PlainLine((0, 0), (50, 0.5), (100, 0)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.Tools.SimplifyTolerance = 0.1;
+        Assert.Equal(3, editor.Tools.SimplifiedPointCount);
+        Assert.False(editor.Tools.SimplifyCommand.CanExecute(null));
+
+        editor.Tools.SimplifyTolerance = 1;
+        Assert.Equal(2, editor.Tools.SimplifiedPointCount);
+        Assert.Equal(3, editor.Tools.CurrentPointCount);
+
+        editor.Tools.SimplifyCommand.Execute(null);
+        Assert.Equal(new[] { (0.0, 0.0), (100.0, 0.0) }, Rows(editor));
+    });
+
+    [Fact]
+    public void Move_ByMetresEastAndNorth_AndRotateClockwise_AboutTheMiddle() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine((0, 0), (100, 0)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SelectedPartNode = editor.PartNodes[0];
+
+        editor.Tools.MoveEast = 10;
+        editor.Tools.MoveNorth = 5;
+        editor.Tools.MoveCommand.Execute(null);
+
+        var rows = Rows(editor);
+        Assert.Equal(10, rows[0].Item1, 6);
+        Assert.Equal(5, rows[0].Item2, 6);
+        Assert.Equal(110, rows[1].Item1, 6);
+
+        // the boxes are emptied after each move
+        Assert.Equal(0, editor.Tools.MoveEast);
+
+        editor.Tools.RotateDegrees = 90;
+        editor.Tools.MoveCommand.Execute(null);
+
+        // the west end goes north, about the middle (60, 5)
+        rows = Rows(editor);
+        Assert.Equal(60, rows[0].Item1, 3);
+        Assert.Equal(55, rows[0].Item2, 3);
+        Assert.Equal(60, rows[1].Item1, 3);
+        Assert.Equal(-45, rows[1].Item2, 3);
+    });
+
+    [Fact]
+    public void MovingAnOuterRing_TakesItsHolesWithIt() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(SmallThenLargeWithHole());
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SelectedPartNode = editor.PartNodes.Single(n => n.Kind == GeometryPartKind.OuterRing && n.PolygonIndex == 1);
+
+        editor.Tools.MoveEast = 1000;
+        editor.Tools.MoveCommand.Execute(null);
+
+        Assert.Equal(1100, Leaf(layer, 1, 0).Points[0].X, 0);
+        Assert.Equal(1150, Leaf(layer, 1, 1).Points[0].X, 0);
+
+        // the other polygon stays
+        Assert.Equal(0, Leaf(layer, 0, 0).Points[0].X);
+    });
+
+    // ---- the "+" under a row ----
+
+    [Fact]
+    public void InsertAfterARowGiven_PutsAPointAfterThatRow_NotAfterTheLastPointOfALine() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SelectedPoint = null;
+
+        Assert.False(editor.InsertPointAfterCommand.CanExecute(editor.Points[2]));
+        Assert.True(editor.InsertPointAfterCommand.CanExecute(editor.Points[1]));
+
+        editor.InsertPointAfterCommand.Execute(editor.Points[1]);
+
+        Assert.Equal(new[] { (0.0, 0.0), (100.0, 0.0), (100.0, 30.0), (100.0, 60.0) }, Rows(editor));
+        Assert.Equal(2, editor.CurrentPointIndex);
+    });
+
+    // ---- copy the rows ----
+
+    [Fact]
+    public void RowsAsText_HasAHeaderAndOneTabbedLinePerPoint() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(LonLatLine((10, 50), (11, 50), (12, 51)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        var lines = editor.RowsAsText().Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+
+        Assert.Equal(4, lines.Length);
+        Assert.All(lines, line => Assert.Equal(3, line.Split('\t').Length));
+        Assert.Equal("3", lines[3].Split('\t')[0]);
+    });
+
+    // ---- problems ----
+
+    [Fact]
+    public void Problems_FindCrossingEdges_AHoleOutside_AndARepeatedPoint()
+    {
+        var bowTie = GeometryProblemFinder.Find(Polygon(Ring((0, 0), (10, 10), (10, 0), (0, 10))));
+        Assert.Contains(bowTie, p => p.Title == Localization("geometryIssue_kind_selfCrossing"));
+
+        var holeOutside = GeometryProblemFinder.Find(Polygon(
+            Ring((0, 0), (10, 0), (10, 10), (0, 10)),
+            Ring((20, 20), (20, 30), (30, 30), (30, 20))));
+        var hole = Assert.Single(holeOutside, p => p.Title == Localization("geometryIssue_kind_holeOutside"));
+        Assert.Equal(1, hole.PartIndex);
+        Assert.Equal(0, hole.PointIndex);
+
+        var repeated = Assert.Single(GeometryProblemFinder.Find(PlainLine((0, 0), (5, 0), (5, 0), (10, 0))));
+        Assert.Equal(2, repeated.PointIndex);
+
+        Assert.Empty(GeometryProblemFinder.Find(Square()));
+    }
+
+    private static string Localization(string key) => IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance[key];
+
+    [Fact]
+    public void AProblem_ClickedInTheWindow_ShowsItsRingAndPoint() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(Polygon(
+            Ring((0, 0), (10, 0), (10, 10), (0, 10)),
+            Ring((2, 2), (2, 4), (4, 4), (4, 2)),
+            Ring((20, 20), (20, 30), (30, 30), (30, 20))));
+
+        var details = Details(layer);
+
+        Assert.True(details.HasProblems);
+
+        var problem = Assert.Single(details.Problems);
+
+        details.GoToProblemCommand.Execute(problem);
+
+        Assert.Equal(2, details.GeometryEditor.CurrentPartIndex);
+        Assert.Equal(0, details.GeometryEditor.CurrentPointIndex);
+    });
+
+    // ---- the coordinate system of the format text ----
+
+    [Fact]
+    public void TheFormatText_IsWebMercatorAtFirst_AndCanBeWgs84OrUtm_ButKmlIsAlwaysWgs84() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(LonLatLine((10, 50), (11, 50)));
+
+        var details = Details(layer);
+
+        Assert.Equal(GeometryDetailsViewModel.WebMercatorName, details.SelectedFormatSystem!.Name);
+        Assert.Contains(details.FormatSystems, s => s.UtmZone == 32);
+        Assert.Contains("1113194", details.StringRepresentation);
+
+        details.SelectedFormatSystem = details.FormatSystems.First(s => s.Name == GeometryDetailsViewModel.Wgs84Name);
+        Assert.DoesNotContain("1113194", details.StringRepresentation);
+        Assert.StartsWith("LINESTRING", details.StringRepresentation.TrimStart().ToUpperInvariant());
+
+        // the zone of the line (32), and the zone the grid shows coordinates in
+        details.GeometryEditor.SrsViewModel.UtmZone = 32;
+        details.SelectedFormatSystem = details.FormatSystems.Single(s => s.UtmZone is not null);
+        Assert.Equal(32, details.SelectedFormatSystem!.UtmZone);
+        Assert.DoesNotContain("1113194", details.StringRepresentation);
+
+        details.SelectedFormat = "KML";
+        Assert.False(details.CanChooseFormatSystem);
+        Assert.Contains("10", details.StringRepresentation);
+    });
 }

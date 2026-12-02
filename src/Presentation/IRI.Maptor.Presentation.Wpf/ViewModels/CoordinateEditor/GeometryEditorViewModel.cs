@@ -13,6 +13,7 @@ using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Presentation.Wpf.Models.CoordinateEditor;
+using IRI.Maptor.Presentation.Wpf.Helpers;
 using IRI.Maptor.Presentation.Core;
 
 namespace IRI.Maptor.Presentation.Wpf.ViewModels.CoordinateEditor;
@@ -149,6 +150,8 @@ public class GeometryEditorViewModel : Notifier
     public GeometryEditorViewModel(EditableFeatureLayer editableFeatureLayer)
     {
         this.FeatureLayer = editableFeatureLayer;
+
+        this.Tools = new GeometryPartToolsViewModel(this);
 
         SyncPolygonIndex();
 
@@ -1174,6 +1177,38 @@ public class GeometryEditorViewModel : Notifier
         }
     }
 
+    /// <summary>The tools that change the selected line, ring or polygon at once (reverse, simplify, move, ...).</summary>
+    public GeometryPartToolsViewModel Tools { get; }
+
+    /// <summary>Selects the point at <paramref name="index"/> of the part shown (nothing when there is none there).</summary>
+    public void GoToPointIndex(int index) => GoToPoint(index);
+
+    /// <summary>
+    /// Shows the ring or part <paramref name="partIndex"/> (of the polygon <paramref name="polygonIndex"/> of a
+    /// multipolygon) and selects its point <paramref name="pointIndex"/>, or none; the map is asked to show it.
+    /// </summary>
+    public void GoTo(int? polygonIndex, int partIndex, int? pointIndex)
+    {
+        if (polygonIndex is int polygon && polygon != CurrentPolygonIndex)
+            CurrentPolygonIndex = polygon;
+
+        if (partIndex != CurrentPartIndex && partIndex >= 0 && partIndex < TotalPartCount)
+            CurrentPartIndex = partIndex;
+
+        if (pointIndex is int point && point >= 0 && point < TotalPointCount)
+        {
+            GoToPoint(point);
+
+            RequestPanToPoint?.Invoke(Points[point]);
+        }
+        else if (CurrentPart is { } part)
+        {
+            SelectedPoint = null;
+
+            RequestBringIntoView?.Invoke(part);
+        }
+    }
+
     private void GoToPoint(int index)
     {
         if (index < 0 || index >= TotalPointCount)
@@ -1223,9 +1258,78 @@ public class GeometryEditorViewModel : Notifier
     //    _insertPointBeforeSelectedCommand ??= new RelayCommand(param => InsertNewPointBeforeSelectedPoint(), param => SelectedPoint != null && !HasInvalidPoints);
 
 
+    // a row given (the "+" under a row of the grid): after that row, which is selected first
     private RelayCommand? _insertPointAfterCommand;
     public RelayCommand InsertPointAfterCommand =>
-        _insertPointAfterCommand ??= new RelayCommand(param => InsertPoint(beforeSelected: false), param => !HasInvalidPoints && EdgeStartForInsert(beforeSelected: false) != null);
+        _insertPointAfterCommand ??= new RelayCommand(param =>
+        {
+            if (param is Locateable row && Points.Contains(row))
+                SelectedPoint = row;
+
+            InsertPoint(beforeSelected: false);
+        },
+        param => !HasInvalidPoints && (param is Locateable row ? EdgeStartForInsertAfter(Points.IndexOf(row)) : EdgeStartForInsert(beforeSelected: false)) != null);
+
+    /// <summary>The start of the edge after the row at <paramref name="index"/>: null after the last point of a line.</summary>
+    private Locateable? EdgeStartForInsertAfter(int index)
+    {
+        if (FeatureLayer is null || !FeatureLayer.CanInsertVertices || index < 0 || TotalPointCount < 2 || (!IsRingBase && index >= TotalPointCount - 1))
+            return null;
+
+        return Points[index];
+    }
+
+
+    #region Undo, redo, copy rows
+
+    private RelayCommand? _undoCommand;
+    public RelayCommand UndoCommand =>
+        _undoCommand ??= new RelayCommand(param => FeatureLayer?.TryUndo(), param => FeatureLayer?.CanUndo == true);
+
+    private RelayCommand? _redoCommand;
+    public RelayCommand RedoCommand =>
+        _redoCommand ??= new RelayCommand(param => FeatureLayer?.TryRedo(), param => FeatureLayer?.CanRedo == true);
+
+    /// <summary>
+    /// The rows of the grid as text, one line each and the columns split by tabs, as a spreadsheet takes them: the
+    /// number and the coordinates in the coordinate system the grid shows them in, with no thousands separator.
+    /// </summary>
+    public string RowsAsText()
+    {
+        static string L(string key) => IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance[key];
+
+        var options = new CopyCoordinateOptions { UseThousandSeparator = false, UtmZone = SrsViewModel?.UtmZone };
+
+        if (SrsViewModel is not null)
+        {
+            options.LatLongPrecision = SrsViewModel.LatLongPrecision;
+            options.XyPrecision = SrsViewModel.XYPrecision;
+            options.Ellipsoid = SrsViewModel.SelectedEllipsoid;
+        }
+
+        var mode = SrsViewModel?.SelectedSrsType ?? CoordinateDisplayMode.GeodeticDecimal;
+
+        var text = new System.Text.StringBuilder();
+
+        text.Append(L("geometryDetails_coordinateGrid_number")).Append('	')
+            .Append(L("geometryDetails_coordinateGrid_x")).Append('	')
+            .Append(L("geometryDetails_coordinateGrid_y")).AppendLine();
+
+        for (int i = 0; i < Points.Count; i++)
+        {
+            var (x, y) = CoordinateHelper.Format(new Point(Points[i].X, Points[i].Y), mode, options);
+
+            text.Append(i + 1).Append('	').Append(x).Append('	').Append(y).AppendLine();
+        }
+
+        return text.ToString();
+    }
+
+    private RelayCommand? _copyRowsCommand;
+    public RelayCommand CopyRowsCommand =>
+        _copyRowsCommand ??= new RelayCommand(param => ClipboardHelper.CopyText(RowsAsText()), param => TotalPointCount > 0);
+
+    #endregion
 
     private RelayCommand? _insertPointBeforeCommand;
     public RelayCommand InsertPointBeforeCommand =>

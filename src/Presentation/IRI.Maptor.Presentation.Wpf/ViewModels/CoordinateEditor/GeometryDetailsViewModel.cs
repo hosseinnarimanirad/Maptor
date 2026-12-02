@@ -19,6 +19,7 @@ using IRI.Maptor.Core.Spatial.IO.TopoJson;
 using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;
 using IRI.Maptor.Presentation.Core;
+using IRI.Maptor.Presentation.Wpf.Models.CoordinateEditor;
 
 namespace IRI.Maptor.Presentation.Wpf.ViewModels.CoordinateEditor;
 
@@ -60,9 +61,22 @@ public class GeometryDetailsViewModel : Notifier
 
         SelectedFormat = "WKT"; // Default format
 
+        // before the geometry: the format text is worked out in the system selected
+        this.GeometryEditor = new GeometryEditorViewModel(_editableFeatureLayer);
+
+        UpdateFormatSystems();
+
         this.Geometry = editableFeatureLayer.GetFinalFixedGeometry();
 
-        this.GeometryEditor = new GeometryEditorViewModel(_editableFeatureLayer);
+        // the UTM zone of the format text is the zone the coordinates are shown in
+        GeometryEditor.SrsViewModel.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(CoordinateEditorSrsViewModel.UtmZone))
+            {
+                UpdateFormatSystems();
+                UpdateStringRepresentation();
+            }
+        };
     }
 
     private void EditableFeatureLayer_LocateablesReconstructed()
@@ -165,6 +179,120 @@ public class GeometryDetailsViewModel : Notifier
 
     public string GeometryType => Geometry.Type.ToString();
 
+
+    #region Problems
+
+    /// <summary>The problems of the geometry as it is now, found again after every change.</summary>
+    public ObservableCollection<GeometryProblem> Problems { get; } = new();
+
+    public bool HasProblems => Problems.Count > 0;
+
+    private void UpdateProblems()
+    {
+        Problems.Clear();
+
+        foreach (var problem in GeometryProblemFinder.Find(_editableFeatureLayer.GetCurrentGeometry()))
+            Problems.Add(problem);
+
+        RaisePropertyChanged(nameof(HasProblems));
+    }
+
+    private RelayCommand? _goToProblemCommand;
+
+    /// <summary>Shows the ring or part of a problem, and its point when it has one, in the window and on the map.</summary>
+    public RelayCommand GoToProblemCommand => _goToProblemCommand ??= new RelayCommand(param =>
+    {
+        if (param is GeometryProblem problem)
+            GeometryEditor.GoTo(problem.PolygonIndex, problem.PartIndex, problem.PointIndex);
+    }, param => param is GeometryProblem && !GeometryEditor.HasInvalidPoints);
+
+    #endregion
+
+
+    #region The coordinate system of the format text
+
+    /// <summary>One coordinate system the format text can be in.</summary>
+    public record FormatSystem(string Name, int? UtmZone)
+    {
+        public override string ToString() => Name;
+    }
+
+    public const string Wgs84Name = "WGS 84 (EPSG:4326)";
+
+    public const string WebMercatorName = "Web Mercator (EPSG:3857)";
+
+    public ObservableCollection<FormatSystem> FormatSystems { get; } = new();
+
+    private FormatSystem? _selectedFormatSystem;
+
+    /// <summary>The system of the format text: Web Mercator to begin with, as it always was. KML is always WGS 84.</summary>
+    public FormatSystem? SelectedFormatSystem
+    {
+        get => _selectedFormatSystem;
+        set
+        {
+            if (value is null || Equals(_selectedFormatSystem, value))
+                return;
+
+            _selectedFormatSystem = value;
+
+            RaisePropertyChanged();
+
+            UpdateStringRepresentation();
+        }
+    }
+
+    /// <summary>KML has one system of its own, WGS 84: the choice does not apply to it.</summary>
+    public bool CanChooseFormatSystem => SelectedFormat != "KML";
+
+    /// <summary>
+    /// WGS 84, Web Mercator, and UTM in each zone the geometry lies in, and in the zone the grid shows coordinates in
+    /// when that is another one. A UTM system chosen stays chosen while its zone is listed.
+    /// </summary>
+    private void UpdateFormatSystems()
+    {
+        var zones = UtmZones.ToList();
+
+        if (GeometryEditor?.SrsViewModel?.UtmZone is int gridZone && !zones.Contains(gridZone))
+            zones.Add(gridZone);
+
+        var was = _selectedFormatSystem;
+
+        FormatSystems.Clear();
+
+        FormatSystems.Add(new FormatSystem(Wgs84Name, null));
+        FormatSystems.Add(new FormatSystem(WebMercatorName, null));
+
+        foreach (var zone in zones.Where(z => z is >= 1 and <= 60))
+            FormatSystems.Add(new FormatSystem($"UTM {zone} (EPSG:{SridHelper.GetUtmSrid(zone)} / {32700 + zone})", zone));
+
+        _selectedFormatSystem = FormatSystems.FirstOrDefault(s => s == was)
+                                ?? (was?.UtmZone is not null ? FormatSystems.FirstOrDefault(s => s.UtmZone is not null) : null)
+                                ?? FormatSystems[1];
+
+        RaisePropertyChanged(nameof(SelectedFormatSystem));
+    }
+
+    /// <summary>The geometry in the system of the format text (a copy; Web Mercator as the layer has it).</summary>
+    private Geometry<Point>? GeometryForFormat(Geometry<Point> webMercator, bool forceWgs84)
+    {
+        var system = forceWgs84 ? FormatSystems.FirstOrDefault() : _selectedFormatSystem;
+
+        if (system is null || system.Name == WebMercatorName)
+            return webMercator;
+
+        var geodetic = webMercator.Transform(MapProjects.WebMercatorToGeodeticWgs84, SridHelper.GeodeticWGS84);
+
+        if (system.UtmZone is not int zone)
+            return geodetic;
+
+        var isNorth = geodetic.GetBoundingBox().YMin >= 0;
+
+        return geodetic.Transform(p => MapProjects.GeodeticToUTM(p, Ellipsoids.WGS84, zone, isNorth), isNorth ? SridHelper.GetUtmSrid(zone) : 32700 + zone);
+    }
+
+    #endregion
+
     /// <summary>2D, 3D (Z), 2D + M, 3D + M: said as it is in every language.</summary>
     public string DimensionText => Dimension switch
     {
@@ -198,6 +326,7 @@ public class GeometryDetailsViewModel : Notifier
             {
                 _selectedFormat = value;
                 RaisePropertyChanged();
+                RaisePropertyChanged(nameof(CanChooseFormatSystem));
                 UpdateStringRepresentation();
             }
         }
@@ -275,11 +404,13 @@ public class GeometryDetailsViewModel : Notifier
 
     private void UpdateStringRepresentation()
     {
-        if (_geometry == null)
+        if (this._geometry is not Geometry<Point> webMercator || webMercator.IsNullOrEmpty())
         {
             StringRepresentation = string.Empty;
             return;
         }
+
+        var _geometry = GeometryForFormat(webMercator, forceWgs84: SelectedFormat == "KML") ?? webMercator;
 
         try
         {
@@ -557,11 +688,16 @@ public class GeometryDetailsViewModel : Notifier
         // Calculate UTM zones
         CalculateUtmZones(geodeticGeometry);
 
+        // the format text may be in one of them
+        UpdateFormatSystems();
+
         // Extract points in WGS84 geodetic
         //ExtractPoints(geodeticGeometry);
 
         // Update string representation for selected format
         UpdateStringRepresentation();
+
+        UpdateProblems();
 
     }
 
@@ -677,6 +813,8 @@ public class GeometryDetailsViewModel : Notifier
         //GeometryType = string.Empty;
         //Points = new ObservableCollection<PointInfo>();
         StringRepresentation = string.Empty;
+
+        UpdateProblems();
     }
 
     internal void ChangeCurrentEditingPoint(Point currentWebMercatorEditingPoint)
