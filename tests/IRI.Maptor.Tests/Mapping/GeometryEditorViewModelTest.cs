@@ -271,7 +271,7 @@ public class GeometryEditorViewModelTest
         => Geometry<Point>.Create(points.Select(p => LonLat(p.Lon, p.Lat)).ToList(), GeometryType.LineString, SridHelper.WebMercator);
 
     [Fact]
-    public void AddPoint_ToAPartThatIsNotTheLast_KeepsTheVerticesInOrder_AndShowsItsPage() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    public void AddPoint_ToAPartThatIsNotTheLast_KeepsTheVerticesInOrder_AndSelectsIt() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
     {
         var multiLine = Geometry<Point>.Create(
             new List<Geometry<Point>> { LonLatLine((10, 20), (11, 20)), LonLatLine((10, 30), (11, 30), (12, 30)) },
@@ -280,7 +280,7 @@ public class GeometryEditorViewModelTest
 
         using var layer = Edit(multiLine);
 
-        var editor = new GeometryEditorViewModel(layer) { SelectedPageSize = 2 };
+        var editor = new GeometryEditorViewModel(layer);
 
         editor.SelectedPoint = editor.Points[0];
 
@@ -299,9 +299,8 @@ public class GeometryEditorViewModelTest
         Assert.Same(added, layer.GetVertices().Items[2]);
         Assert.Equal(2, layer.GetVertices().FindSelectedLocatableIndex());
 
-        // selected in the grid, on the page it is on
+        // selected in the grid (which brings the selected row into view)
         Assert.Same(added, editor.SelectedPoint);
-        Assert.Equal(1, editor.CurrentPageIndex);
     });
 
     [Fact]
@@ -311,7 +310,9 @@ public class GeometryEditorViewModelTest
 
         var editor = new GeometryEditorViewModel(layer);
 
-        // nothing selected yet: the boxes are empty
+        editor.SelectedPoint = null;
+
+        // nothing selected: the boxes are empty
         Assert.False(editor.AddPointCommand.CanExecute(null));
         Assert.False(editor.AddPartCommand.CanExecute(null));
 
@@ -354,7 +355,7 @@ public class GeometryEditorViewModelTest
     {
         using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
 
-        var editor = new GeometryEditorViewModel(layer) { SelectedPageSize = 2 };
+        var editor = new GeometryEditorViewModel(layer);
 
         editor.SelectedPoint = editor.Points[1];
 
@@ -363,9 +364,8 @@ public class GeometryEditorViewModelTest
         Assert.Equal(new[] { (0d, 0d), (100d, 0d), (100d, 30d), (100d, 60d) }, Rows(editor));
         Assert.Equal(Rows(editor), layer.GetCurrentGeometry().Points.Select(p => (p.X, p.Y)));
 
-        // the new row: selected in the grid and on the map, on its page, its coordinates in the boxes
+        // the new row: selected in the grid and on the map, its coordinates in the boxes
         Assert.Equal(2, editor.CurrentPointIndex);
-        Assert.Equal(1, editor.CurrentPageIndex);
         Assert.Equal(2, layer.GetVertices().FindSelectedLocatableIndex());
         Assert.Same(editor.SelectedPoint, editor.CurrentPointEditor!.CurrentPoint);
 
@@ -395,6 +395,8 @@ public class GeometryEditorViewModelTest
         using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
 
         var editor = new GeometryEditorViewModel(layer);
+
+        editor.SelectedPoint = null;
 
         // nothing selected
         Assert.False(editor.InsertPointAfterCommand.CanExecute(null));
@@ -457,6 +459,153 @@ public class GeometryEditorViewModelTest
         Assert.Equal((150d, 75d), (editor.SelectedPoint!.X, editor.SelectedPoint.Y));
         Assert.Equal(1, editor.CurrentPointIndex);
     });
+
+    // ---- the rows: every point of the part, no pages ----
+
+    [Fact]
+    public void TheRows_AreAllThePointsOfThePart_AndFirstLastNextPreviousWalkThem() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine(Enumerable.Range(0, 500).Select(i => ((double)i, 0d)).ToArray()));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        Assert.Equal(500, editor.Points.Count);
+        Assert.Equal(500, editor.TotalPointCount);
+
+        // the editor opens on the vertex that is selected on the map (the first one, for a geometry just opened)
+        Assert.Equal(0, editor.CurrentPointIndex);
+
+        editor.SelectedPoint = null;
+
+        // nothing selected: "next" is the first point, and there is no previous
+        Assert.True(editor.GoToNextPointCommand.CanExecute(null));
+        Assert.False(editor.GoToPreviousPointCommand.CanExecute(null));
+
+        editor.GoToNextPointCommand.Execute(null);
+
+        Assert.Equal(0, editor.CurrentPointIndex);
+        Assert.False(editor.GoToFirstPointCommand.CanExecute(null));
+
+        editor.GoToLastPointCommand.Execute(null);
+
+        Assert.Equal(499, editor.CurrentPointIndex);
+        Assert.Equal(499, layer.GetVertices().FindSelectedLocatableIndex());
+        Assert.False(editor.GoToLastPointCommand.CanExecute(null));
+        Assert.False(editor.GoToNextPointCommand.CanExecute(null));
+
+        editor.GoToPreviousPointCommand.Execute(null);
+
+        Assert.Equal(498, editor.CurrentPointIndex);
+
+        editor.GoToFirstPointCommand.Execute(null);
+
+        Assert.Equal(0, editor.CurrentPointIndex);
+    });
+
+    [Fact]
+    public void AMovedPoint_AsksTheRowsToShowTheirValuesAgain() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        var before = editor.RowsVersion;
+
+        // as a drag on the map does
+        editor.Points[1].MoveTo(90, 10);
+
+        Assert.True(editor.RowsVersion > before);
+
+        before = editor.RowsVersion;
+
+        editor.UseDecimalDegreesForAngles = !editor.UseDecimalDegreesForAngles;
+
+        Assert.True(editor.RowsVersion > before);
+    });
+
+    [Fact]
+    public void TheEditor_OpensOnTheVertexSelectedOnTheMap() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
+
+        layer.GetVertices().SelectLocatable(layer.GetVertices().Items[2]);
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        Assert.Equal(2, editor.CurrentPointIndex);
+    });
+
+    [Fact]
+    public void TheGrid_MakesOnlyTheRowsInView_OfAPartOfFiveThousandPoints() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        WpfTestHost.EnsureMahAppsResources();
+
+        // what the view reads from the application, as every view of the library does; taken out again at the end
+        var resources = System.Windows.Application.Current.Resources;
+
+        var converters = new System.Windows.ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/IRI.Maptor.Converters.xaml")
+        };
+
+        var styles = new System.Windows.ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.All.xaml")
+        };
+
+        var hadLocalization = resources.Contains("Localization");
+
+        if (!hadLocalization)
+            resources["Localization"] = IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance;
+
+        resources.MergedDictionaries.Add(converters);
+        resources.MergedDictionaries.Add(styles);
+
+        try
+        {
+            using var layer = Edit(PlainLine(Enumerable.Range(0, 5000).Select(i => ((double)i, 0d)).ToArray()));
+
+            var editor = new GeometryEditorViewModel(layer);
+
+            var view = new IRI.Maptor.Presentation.Wpf.Controls.GeometryEditorView { DataContext = editor };
+
+            // as in the details window: all the height it asks for
+            view.Measure(new System.Windows.Size(760, double.PositiveInfinity));
+            view.Arrange(new System.Windows.Rect(view.DesiredSize));
+            view.UpdateLayout();
+
+            var rows = Descendants<System.Windows.Controls.DataGridRow>(view).ToList();
+
+            Assert.InRange(rows.Count, 5, 40);
+
+            // the first row shows its number
+            var firstRow = rows.First(r => ReferenceEquals(r.Item, editor.Points[0]));
+
+            Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(firstRow), t => t.Text == "1");
+        }
+        finally
+        {
+            resources.MergedDictionaries.Remove(styles);
+            resources.MergedDictionaries.Remove(converters);
+
+            if (!hadLocalization)
+                resources.Remove("Localization");
+        }
+    });
+
+    private static IEnumerable<T> Descendants<T>(System.Windows.DependencyObject root) where T : System.Windows.DependencyObject
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+
+            if (child is T match)
+                yield return match;
+
+            foreach (var deeper in Descendants<T>(child))
+                yield return deeper;
+        }
+    }
 
     // ---- what is said of a geometry that has no parts, or is one polygon ----
 

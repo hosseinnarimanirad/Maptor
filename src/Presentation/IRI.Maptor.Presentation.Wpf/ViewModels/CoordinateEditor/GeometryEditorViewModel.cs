@@ -51,11 +51,8 @@ public class GeometryEditorViewModel : Notifier
                         e.PropertyName == nameof(CoordinateEditorSrsViewModel.UtmZone))
                     {
                         _currentPointEditor?.UpdateFromSelectedPoint();
-                        // Force DataGrid refresh by notifying that CurrentPagePoints has changed
-                        // This will cause all MultiBindings in DataGrid cells to re-evaluate
-                        RaisePropertyChanged(nameof(CurrentPagePoints));
-                        // Also notify that Points collection changed to ensure bindings refresh
-                        RaisePropertyChanged(nameof(Points));
+
+                        RefreshRows();
                     }
                 };
             }
@@ -115,11 +112,12 @@ public class GeometryEditorViewModel : Notifier
             _showInnerAngle = value;
             RaisePropertyChanged();
             // Refresh angle columns when this changes
-            RaisePropertyChanged(nameof(CurrentPagePoints));
+            RefreshRows();
         }
     }
 
-    private bool _useDecimalDegreesForAngles = false;
+    // decimal degrees to begin with: seconds to two decimals are more than the azimuths are worth
+    private bool _useDecimalDegreesForAngles = true;
     public bool UseDecimalDegreesForAngles
     {
         get => _useDecimalDegreesForAngles;
@@ -128,7 +126,7 @@ public class GeometryEditorViewModel : Notifier
             _useDecimalDegreesForAngles = value;
             RaisePropertyChanged();
             // Refresh angle columns when this changes
-            RaisePropertyChanged(nameof(CurrentPagePoints));
+            RefreshRows();
         }
     }
 
@@ -151,11 +149,16 @@ public class GeometryEditorViewModel : Notifier
 
         RefreshPoints();
 
+        var vertices = editableFeatureLayer.GetVertices();
+
+        if (vertices.FindSelectedLocatable() is { } selectedOnMap)
+            UpdateSelectedPoint(selectedOnMap, vertices.FindSelectedLocatableIndex());
+
         this.IsEditable = true;
 
         // Points are already initialized by RefreshPointsFromCurrentPart() called in CurrentPartIndex setter
         // which also subscribes to PropertyChanged events
-        // UpdateValidationState is called by RefreshPointsFromCurrentPart via UpdatePagingProperties
+        // UpdateValidationState is called by RefreshPointsFromCurrentPart via UpdatePointCountProperties
         UpdateValidationState();
 
         RaisePropertyChangedForMultiPartSection();
@@ -163,61 +166,20 @@ public class GeometryEditorViewModel : Notifier
     }
 
 
-    #region Data Grid Paging
+    #region Grid rows
 
-    private ObservableCollection<int> _availablePageSizes = new ObservableCollection<int> { 10, 20, 50, 100 };
-    public ObservableCollection<int> AvailablePageSizes
+    // The grid shows every point of the current part (its rows are made only for what is in view). A row's cells
+    // are worked out from the point and its neighbours, so they are asked again when a point moves or an option
+    // of the grid changes: every cell binds to this number.
+    private int _rowsVersion;
+    public int RowsVersion => _rowsVersion;
+
+    private void RefreshRows()
     {
-        get => _availablePageSizes;
-        set
-        {
-            _availablePageSizes = value ?? new ObservableCollection<int> { 10, 20, 50 };
-            RaisePropertyChanged();
-        }
+        _rowsVersion++;
+
+        RaisePropertyChanged(nameof(RowsVersion));
     }
-
-    private int _selectedPageSize = 10;
-    public int SelectedPageSize
-    {
-        get => _selectedPageSize;
-        set
-        {
-            _selectedPageSize = value;
-            RaisePropertyChanged();
-            UpdatePagingProperties();
-        }
-    }
-
-
-    private int _currentPageIndex = 0;
-    public int CurrentPageIndex
-    {
-        get
-        {
-            return _currentPageIndex;
-        }
-        set
-        {
-            if (value < 0 || (TotalPages > 0 && value >= TotalPages))
-                return;
-
-            _currentPageIndex = value;
-
-            //RaisePropertyChanged();
-            //RaisePropertyChanged(nameof(CurrentPageNumber));
-            //RaisePropertyChanged(nameof(CurrentPagePoints));
-            //RaisePropertyChanged(nameof(PointsOnCurrentPage));
-            //RaisePropertyChanged(nameof(IsLastPage));
-            RaisePropertyChangedForDataGridSection();
-        }
-    }
-
-
-    public int CurrentPageNumber => CurrentPageIndex + 1;
-
-    public int TotalPages => IsEmptyGeometry ? 0 : (int)Math.Ceiling(TotalPointCount / (double)SelectedPageSize);
-
-    public bool IsLastPage => TotalPages > 0 && CurrentPageIndex >= TotalPages - 1;
 
     #endregion
 
@@ -239,8 +201,6 @@ public class GeometryEditorViewModel : Notifier
 
     public int TotalPointCount => Points?.Count ?? 0;
 
-    public int PointsOnCurrentPage => CurrentPagePoints.Count;
-
     public bool IsPreviousPointAvailable
     {
         get
@@ -252,16 +212,8 @@ public class GeometryEditorViewModel : Notifier
         }
     }
 
-    public bool IsNextPointAvailable
-    {
-        get
-        {
-            if (SelectedPoint is null || IsEmptyGeometry)
-                return false;
-
-            return CurrentPointIndex >= 0 && CurrentPointIndex < TotalPointCount - 1;
-        }
-    }
+    // with nothing selected, "next" is the first point
+    public bool IsNextPointAvailable => !IsEmptyGeometry && CurrentPointIndex < TotalPointCount - 1;
 
     #endregion
 
@@ -465,19 +417,11 @@ public class GeometryEditorViewModel : Notifier
     private void RaisePropertyChangedForDataGridSection()
     {
         // Notify that all CurrentPart-dependent properties have changed
-        RaisePropertyChanged(nameof(CurrentPagePoints));
-
         RaisePropertyChanged(nameof(SelectedPoint));
-
-        RaisePropertyChanged(nameof(CurrentPageIndex));
-        RaisePropertyChanged(nameof(CurrentPageNumber));
-        RaisePropertyChanged(nameof(TotalPages));
-        RaisePropertyChanged(nameof(IsLastPage));
 
         RaisePropertyChanged(nameof(CurrentPointIndex));
         RaisePropertyChanged(nameof(CurrentPointNumber));
         RaisePropertyChanged(nameof(TotalPointCount));
-        RaisePropertyChanged(nameof(PointsOnCurrentPage));
         RaisePropertyChanged(nameof(IsPreviousPointAvailable));
         RaisePropertyChanged(nameof(IsNextPointAvailable));
 
@@ -527,22 +471,7 @@ public class GeometryEditorViewModel : Notifier
                 _points.CollectionChanged += Points_CollectionChanged;
 
             RaisePropertyChanged();
-            UpdatePagingProperties();
-        }
-    }
-
-    public ObservableCollection<Locateable> CurrentPagePoints
-    {
-        get
-        {
-            if (IsEmptyGeometry)
-                return new ObservableCollection<Locateable>();
-
-            var startIndex = CurrentPageIndex * SelectedPageSize;
-
-            var count = Math.Min(SelectedPageSize, Points.Count - startIndex);
-
-            return new ObservableCollection<Locateable>(Points.Skip(startIndex).Take(count));
+            UpdatePointCountProperties();
         }
     }
 
@@ -655,9 +584,6 @@ public class GeometryEditorViewModel : Notifier
 
                 // Update CurrentPointEditor when coordinates change (e.g., from map drag)
                 _currentPointEditor?.UpdateFromSelectedPoint();
-
-                // Refresh DataGrid display to show updated coordinates in selected SRS
-                RaisePropertyChanged(nameof(CurrentPagePoints));
             }
         }
     }
@@ -668,6 +594,9 @@ public class GeometryEditorViewModel : Notifier
         {
             UpdateValidationState();
             PointsChanged?.Invoke(Points);
+
+            // the rows of the moved point and of its neighbours (distance, azimuth, angle)
+            RefreshRows();
         }
     }
 
@@ -700,25 +629,17 @@ public class GeometryEditorViewModel : Notifier
 
         UpdateValidationState();
         PointsChanged?.Invoke(Points);
-        UpdatePagingProperties();
+        UpdatePointCountProperties();
 
-        // Refresh DataGrid when Points collection changes to update coordinate display
-        RaisePropertyChanged(nameof(CurrentPagePoints));
+        // the neighbours of an added or removed point
+        RefreshRows();
     }
 
-    private void UpdatePagingProperties()
+    private void UpdatePointCountProperties()
     {
-        RaisePropertyChanged(nameof(TotalPages));
         RaisePropertyChanged(nameof(TotalPointCount));
-        RaisePropertyChanged(nameof(CurrentPagePoints));
-        RaisePropertyChanged(nameof(PointsOnCurrentPage));
-        RaisePropertyChanged(nameof(IsLastPage));
-
-        // Adjust current page if needed
-        if (TotalPages > 0 && CurrentPageIndex >= TotalPages)
-        {
-            CurrentPageIndex = TotalPages - 1;
-        }
+        RaisePropertyChanged(nameof(IsPreviousPointAvailable));
+        RaisePropertyChanged(nameof(IsNextPointAvailable));
 
         UpdateValidationState();
     }
@@ -736,9 +657,6 @@ public class GeometryEditorViewModel : Notifier
 
             // Update CurrentPointEditor when coordinates change from map
             _currentPointEditor?.UpdateFromSelectedPoint();
-
-            // Refresh DataGrid to show updated coordinates in selected SRS
-            RaisePropertyChanged(nameof(CurrentPagePoints));
         }
         finally
         {
@@ -775,13 +693,6 @@ public class GeometryEditorViewModel : Notifier
         // Ensure Points collection is up to date
         if (localIndex < 0 || localIndex >= TotalPointCount)
             return;
-
-        // Navigate to correct page
-        int pageIndex = localIndex / SelectedPageSize;
-        if (pageIndex != CurrentPageIndex)
-        {
-            CurrentPageIndex = pageIndex;
-        }
 
         // Update the selected point and its coordinates
         this.SelectedPoint = Points[localIndex];
@@ -840,8 +751,7 @@ public class GeometryEditorViewModel : Notifier
         // Update Points collection (this will trigger CollectionChanged)
         Points = new ObservableCollection<Locateable>(newPoints);
 
-        // Reset page to first page when switching parts
-        CurrentPageIndex = 0;
+        // the rows are other points now: none of them is selected yet
         SelectedPoint = null;
     }
 
@@ -937,7 +847,7 @@ public class GeometryEditorViewModel : Notifier
 
         this.Points.Add(locatable);
 
-        // selected, and on the page it is on
+        // selected (the grid brings its row into view)
         GoToPoint(this.Points.Count - 1);
 
         RaisePropertyChangedForDataGridSection();
@@ -1027,7 +937,7 @@ public class GeometryEditorViewModel : Notifier
         if (inserted is null)
             return;
 
-        // selected, on its page, with its coordinates in the boxes: ready to be typed over
+        // selected, in view, with its coordinates in the boxes: ready to be typed over
         GoToPoint(Points.IndexOf(inserted));
     }
 
@@ -1068,20 +978,11 @@ public class GeometryEditorViewModel : Notifier
             if (newIndex >= 0)
             {
                 SelectedPoint = Points[newIndex];
-
-                // Adjust page if needed
-                int pageOfNewPoint = newIndex / SelectedPageSize;
-
-                if (pageOfNewPoint != CurrentPageIndex)
-                {
-                    CurrentPageIndex = pageOfNewPoint;
-                }
             }
         }
         else
         {
             SelectedPoint = null;
-            CurrentPageIndex = 0;
         }
     }
 
@@ -1096,14 +997,7 @@ public class GeometryEditorViewModel : Notifier
         if (point == null)
             return;
 
-        // Adjust page if needed
-        int pageOfPoint = (index) / SelectedPageSize;
-
-        if (pageOfPoint != CurrentPageIndex)
-        {
-            CurrentPageIndex = pageOfPoint;
-        }
-
+        // the grid brings the selected row into view
         SelectedPoint = point;
     }
 
@@ -1158,24 +1052,14 @@ public class GeometryEditorViewModel : Notifier
     private bool CanLoseAPoint => TotalPointCount > (IsRingBase ? 3 : 2);
 
 
-    private RelayCommand? _goToNextPageCommand;
-    public RelayCommand GoToNextPageCommand =>
-        _goToNextPageCommand ??= new RelayCommand(param =>
-        {
-            if (CurrentPageIndex < TotalPages - 1)
-                CurrentPageIndex++;
-
-        }, param => CurrentPageIndex < TotalPages - 1 && !HasInvalidPoints);
+    private RelayCommand? _goToFirstPointCommand;
+    public RelayCommand GoToFirstPointCommand =>
+        _goToFirstPointCommand ??= new RelayCommand(param => GoToPoint(0), param => TotalPointCount > 0 && CurrentPointIndex != 0 && !HasInvalidPoints);
 
 
-    private RelayCommand? _goToPreviousPageCommand;
-    public RelayCommand GoToPreviousPageCommand =>
-        _goToPreviousPageCommand ??= new RelayCommand(param =>
-        {
-            if (CurrentPageIndex > 0)
-                CurrentPageIndex--;
-
-        }, param => CurrentPageIndex > 0 && !HasInvalidPoints);
+    private RelayCommand? _goToLastPointCommand;
+    public RelayCommand GoToLastPointCommand =>
+        _goToLastPointCommand ??= new RelayCommand(param => GoToPoint(TotalPointCount - 1), param => TotalPointCount > 0 && CurrentPointIndex != TotalPointCount - 1 && !HasInvalidPoints);
 
 
     private RelayCommand? _panToCurrentPointCommand;
@@ -1207,12 +1091,11 @@ public class GeometryEditorViewModel : Notifier
     public RelayCommand GoToNextPointCommand =>
         _goToNextPointCommand ??= new RelayCommand(param =>
         {
-            if (SelectedPoint == null || IsEmptyGeometry)
+            if (IsEmptyGeometry)
                 return;
 
-            int currentIndex = Points.IndexOf(SelectedPoint);
-
-            GoToPoint(currentIndex + 1);
+            // -1 with nothing selected: the first point then
+            GoToPoint(CurrentPointIndex + 1);
 
             //if (currentIndex < 0 || currentIndex >= TotalPointCount - 1)
             //    return;
@@ -1271,8 +1154,7 @@ public class GeometryEditorViewModel : Notifier
             if (success)
             {
                 // Changes applied successfully, the Locateable has been updated
-                // The DataGrid will refresh automatically through property change notifications
-                RaisePropertyChanged(nameof(CurrentPagePoints));
+                // The DataGrid refreshes through the point's own change (Point_PropertyChanged)
             }
         }, param => CurrentPointEditor != null && CurrentPointEditor.ValidateInput());
 
@@ -1335,13 +1217,6 @@ public class GeometryEditorViewModel : Notifier
                     {
                         // Select the newly added point (first point in the new part)
                         SelectedPoint = refreshedPoints[0];
-
-                        // Calculate which page the new point is on and navigate to it
-                        int pageOfNewPoint = 0 / SelectedPageSize; // First point is on page 0
-                        if (pageOfNewPoint != CurrentPageIndex)
-                        {
-                            CurrentPageIndex = pageOfNewPoint;
-                        }
                     }
                 }
             }

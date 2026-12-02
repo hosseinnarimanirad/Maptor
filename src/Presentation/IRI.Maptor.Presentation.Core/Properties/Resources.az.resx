@@ -803,7 +803,7 @@
     <value>✓ Etibarlı Həndəsə Hissəsi</value>
   </data>
   <data name="geometryDetails_pointCounter_format" xml:space="preserve">
-    <value>{1} nöqtədən {0} nöqtəsi ({3} səhifədən {2}-ci səhifə)</value>
+    <value>Nöqtə {0} / {1}</value>
   </data>
   <data name="geometryDetails_polygon_title" xml:space="preserve">
     <value>Poliqon</value>
@@ -4992,5 +4992,11 @@
   </data>
   <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
     <value>Sonrasına nöqtə əlavə edin</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToFirstPoint" xml:space="preserve">
+    <value>İlk nöqtəyə keçin</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
+    <value>Son nöqtəyə keçin</value>
   </data>
 </root>

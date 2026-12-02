@@ -803,7 +803,7 @@
     <value>✓ 有效的几何零件</value>
   </data>
   <data name="geometryDetails_pointCounter_format" xml:space="preserve">
-    <value>{1} 中的 {0} 点（{3} 中的 {2} 页）</value>
+    <value>第 {0} 点，共 {1} 点</value>
   </data>
   <data name="geometryDetails_polygon_title" xml:space="preserve">
     <value>多边形</value>
@@ -4992,5 +4992,11 @@
   </data>
   <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
     <value>在后面插入点</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToFirstPoint" xml:space="preserve">
+    <value>转到第一点</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
+    <value>转到最后一点</value>
   </data>
 </root>

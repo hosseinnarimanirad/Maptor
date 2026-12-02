@@ -803,7 +803,7 @@
     <value>✓ جزء هندسي صالح</value>
   </data>
   <data name="geometryDetails_pointCounter_format" xml:space="preserve">
-    <value>النقطة {0} من {1} (الصفحة {2} من {3})</value>
+    <value>النقطة {0} من {1}</value>
   </data>
   <data name="geometryDetails_polygon_title" xml:space="preserve">
     <value>مضلع</value>
@@ -4992,5 +4992,11 @@
   </data>
   <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
     <value>إدراج نقطة بعد</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToFirstPoint" xml:space="preserve">
+    <value>انتقل إلى النقطة الأولى</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
+    <value>انتقل إلى النقطة الأخيرة</value>
   </data>
 </root>

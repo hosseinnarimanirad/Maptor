@@ -803,7 +803,7 @@
     <value>✓ Действительная часть геометрии</value>
   </data>
   <data name="geometryDetails_pointCounter_format" xml:space="preserve">
-    <value>Точка {0} из {1} (страница {2} из {3})</value>
+    <value>Точка {0} из {1}</value>
   </data>
   <data name="geometryDetails_polygon_title" xml:space="preserve">
     <value>Полигон</value>
@@ -4992,5 +4992,11 @@
   </data>
   <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
     <value>Вставить точку после</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToFirstPoint" xml:space="preserve">
+    <value>Перейти к первой точке</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
+    <value>Перейти к последней точке</value>
   </data>
 </root>

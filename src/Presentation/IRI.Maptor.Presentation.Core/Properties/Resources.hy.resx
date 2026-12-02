@@ -803,7 +803,7 @@
     <value>✓ Վավեր երկրաչափություն մաս</value>
   </data>
   <data name="geometryDetails_pointCounter_format" xml:space="preserve">
-    <value>Կետ {0} {1}-ից (էջ {2} {3}-ից)</value>
+    <value>Կետ {0} {1}-ից</value>
   </data>
   <data name="geometryDetails_polygon_title" xml:space="preserve">
     <value>Բազմանկյուն</value>
@@ -4992,5 +4992,11 @@
   </data>
   <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
     <value>Զետեղել կետ հետո</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToFirstPoint" xml:space="preserve">
+    <value>Գնացեք առաջին կետ</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
+    <value>Գնացեք վերջին կետ</value>
   </data>
 </root>

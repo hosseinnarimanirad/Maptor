@@ -658,7 +658,7 @@
     <value>✓ Valid Geometry Part</value>
   </data>
   <data name="geometryDetails_pointCounter_format" xml:space="preserve">
-    <value>Point {0} of {1} (Page {2} of {3})</value>
+    <value>Point {0} of {1}</value>
   </data>
   <data name="geometryDetails_polygons_format" xml:space="preserve">
     <value>Polygon {0} of {1}</value>
@@ -5147,5 +5147,11 @@
   </data>
   <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
     <value>Insert Point After</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToFirstPoint" xml:space="preserve">
+    <value>Go to First Point</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
+    <value>Go to Last Point</value>
   </data>
 </root>

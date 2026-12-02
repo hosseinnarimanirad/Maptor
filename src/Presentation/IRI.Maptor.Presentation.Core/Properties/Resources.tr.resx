@@ -803,7 +803,7 @@
     <value>✓ Geçerli Geometri Parçası</value>
   </data>
   <data name="geometryDetails_pointCounter_format" xml:space="preserve">
-    <value>{1} noktasının {0} noktası ({3} sayfasının {2} Sayfası)</value>
+    <value>Nokta {0} / {1}</value>
   </data>
   <data name="geometryDetails_polygon_title" xml:space="preserve">
     <value>Çokgen</value>
@@ -4992,5 +4992,11 @@
   </data>
   <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
     <value>Sonrasına Nokta Ekle</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToFirstPoint" xml:space="preserve">
+    <value>İlk Noktaya Git</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
+    <value>Son Noktaya Git</value>
   </data>
 </root>

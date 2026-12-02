@@ -803,7 +803,7 @@
     <value>✓ Pieza de geometría válida</value>
   </data>
   <data name="geometryDetails_pointCounter_format" xml:space="preserve">
-    <value>Punto {0} de {1} (Página {2} de {3})</value>
+    <value>Punto {0} de {1}</value>
   </data>
   <data name="geometryDetails_polygon_title" xml:space="preserve">
     <value>Polígono</value>
@@ -4992,5 +4992,11 @@
   </data>
   <data name="geometryDetails_currentPoint_insertAfter" xml:space="preserve">
     <value>Insertar punto después</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToFirstPoint" xml:space="preserve">
+    <value>Ir al primer punto</value>
+  </data>
+  <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
+    <value>Ir al último punto</value>
   </data>
 </root>

@@ -3508,6 +3508,24 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Go to First Point.
+        /// </summary>
+        public static string geometryDetails_currentPoint_goToFirstPoint {
+            get {
+                return ResourceManager.GetString("geometryDetails_currentPoint_goToFirstPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Go to Last Point.
+        /// </summary>
+        public static string geometryDetails_currentPoint_goToLastPoint {
+            get {
+                return ResourceManager.GetString("geometryDetails_currentPoint_goToLastPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Go to Next Page.
         /// </summary>
         public static string geometryDetails_currentPoint_goToNextPage {
@@ -3733,7 +3751,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Point {0} of {1} (Page {2} of {3}).
+        ///   Looks up a localized string similar to Point {0} of {1}.
         /// </summary>
         public static string geometryDetails_pointCounter_format {
             get {

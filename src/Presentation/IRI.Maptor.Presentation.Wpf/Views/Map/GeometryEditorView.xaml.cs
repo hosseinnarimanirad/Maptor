@@ -1,7 +1,6 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
-using IRI.Maptor.Presentation.Core.Localization;
 using IRI.Maptor.Presentation.Wpf.ViewModels.CoordinateEditor;
 
 using Point = IRI.Maptor.Core.Common.Primitives.Point;
@@ -14,19 +13,6 @@ namespace IRI.Maptor.Presentation.Wpf.Controls;
 /// </summary>
 public partial class GeometryEditorView : NotifiableUserControl
 {
-    public static readonly DependencyProperty SelectedPageSizeProperty =
-        DependencyProperty.Register(
-            nameof(SelectedPageSize),
-            typeof(int),
-            typeof(GeometryEditorView),
-            new PropertyMetadata(10, OnSelectedPageSizeChanged));
-
-    public int SelectedPageSize
-    {
-        get => (int)GetValue(SelectedPageSizeProperty);
-        set => SetValue(SelectedPageSizeProperty, value);
-    }
-
     public static readonly DependencyProperty IsEditableProperty =
         DependencyProperty.Register(
             nameof(IsEditable),
@@ -38,19 +24,6 @@ public partial class GeometryEditorView : NotifiableUserControl
     {
         get => (bool)GetValue(IsEditableProperty);
         set => SetValue(IsEditableProperty, value);
-    }
-
-    private static void OnSelectedPageSizeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-    {
-        if (d is GeometryEditorView view && view.DataContext is GeometryEditorViewModel presenter)
-        {
-            presenter.SelectedPageSize = (int)e.NewValue;
-            //// Also update CurrentPart if in multi-line mode
-            //if (presenter.CurrentPart != null)
-            //{
-            //    presenter.CurrentPart.SelectedPageSize = (int)e.NewValue;
-            //}
-        }
     }
 
     private static void OnIsEditableChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -95,7 +68,6 @@ public partial class GeometryEditorView : NotifiableUserControl
         if (e.NewValue is GeometryEditorViewModel presenter)
         {
             _currentPresenter = presenter;
-            presenter.SelectedPageSize = SelectedPageSize;
             presenter.IsEditable = IsEditable;
             //presenter.RequestPanToPoint += Presenter_RequestPanToPoint;
             //presenter.RequestZoomToPoint += Presenter_RequestZoomToPoint;
