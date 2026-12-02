@@ -50,7 +50,8 @@ foreach (var cell in voronoi.Cells)
 sphere, so the points must already be projected. The sample generates them directly in Web Mercator
 — the map's own reference system — rather than in longitude and latitude, where "halfway between two
 points" would not mean what the algorithms assume. That is also why the areas in the attribute table
-are labelled as map units: Web Mercator exaggerates area as latitude grows.
+(*Area (km2)*) are measured on the projected plane, not on the ground: Web Mercator exaggerates area
+as latitude grows, so they compare cells with each other only.
 
 **Cells on the hull are unbounded.** A site on the convex hull has no neighbour on one side, so its
 cell runs to infinity: `Cell.IsClosed` is false and the two open sides appear in `Edges` as rays

@@ -82,7 +82,7 @@ var tiles = dataSource.GetTiles(boundingBox, mapScale);
 
 foreach (var tile in tiles)
 {
-    Console.WriteLine($"Tile: {tile.ImageBytes.Length} bytes, Bounds: {tile.BoundingBox}");
+    Console.WriteLine($"Tile: {tile.Image?.Length} bytes, Bounds: {tile.GeodeticWgs84BoundingBox}");
 }
 
 // Get available zoom levels

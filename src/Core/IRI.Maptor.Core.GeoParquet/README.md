@@ -39,9 +39,9 @@ await GeoParquetWriter.WriteFeaturesAsync("out.parquet", features, new GeoParque
   a `NotSupportedException`. Rows with an empty geometry are skipped.
 - **Attributes**: every other column becomes an attribute of the feature.
 - **CRS**: the reader takes the SRID from the column's `crs`: a PROJJSON object (its `id` or `ids`), or a string such as
-  `"EPSG:32639"` or `"OGC:CRS84"`. A file that leaves `crs` out is WGS 84 (4326) by default
+  `"EPSG:32633"` or `"OGC:CRS84"`. A file that leaves `crs` out is WGS 84 (4326) by default
   (`GeoParquetOptions.DefaultSrid`). The writer leaves `crs` out for 4326, as the specification reads that as
-  OGC:CRS84, writes PROJJSON with the EPSG code for other SRIDs Maptor can describe, and the text `"EPSG:n"` otherwise.
+  OGC:CRS84, writes PROJJSON with the EPSG code for other SRIDs Maptor can describe (`ProjJsonWriter` in `IRI.Maptor.Core.Spatial`), and the text `"EPSG:n"` otherwise.
 - **Metadata**: the `geo` key (GeoParquet 1.1.0), with the geometry types and the bounding box when
   `IncludeGeometryTypes` / `IncludeBbox` are on (both default). A Parquet file without `geo` metadata is refused.
 - The writer takes the SRID of the first feature for the whole file and refuses an empty feature list. Compression
@@ -52,7 +52,7 @@ To show a GeoParquet file on a map, use `GeoParquetDataSource` in `IRI.Maptor.Co
 ## Dependencies
 
 - `IRI.Maptor.Core.Spatial`
-- `Parquet.Net`
+- `Parquet.Net` 5.x
 
 ---
 [NuGet package](https://www.nuget.org/packages/IRI.Maptor.Core.GeoParquet/) · [Report issues](https://github.com/hosseinnarimanirad/Maptor/issues) · [Back to IRI.Maptor.Core](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/README.md)

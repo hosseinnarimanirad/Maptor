@@ -32,12 +32,12 @@ Working with bounding boxes:
 ```csharp
 using IRI.Maptor.Core.Common.Primitives;
 
-var bbox = new BoundingBox(xMin: 50.8, yMin: 35.5, xMax: 51.6, yMax: 35.9);
+var bbox = new BoundingBox(xMin: 2.0, yMin: 48.6, xMax: 2.8, yMax: 49.0);
 
-Console.WriteLine(bbox.Center);   // (51.2, 35.7)
+Console.WriteLine(bbox.Center);   // (2.4, 48.8)
 Console.WriteLine(bbox.Width);    // 0.8
 
-var merged = bbox.Add(new BoundingBox(50.0, 35.0, 51.0, 36.0));
+var merged = bbox.Add(new BoundingBox(1.5, 48.0, 2.5, 49.5));
 var grown  = bbox.Expand(1.1);    // scale around the center
 ```
 

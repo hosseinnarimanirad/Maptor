@@ -8,8 +8,8 @@ provider plugins share. To use it, reference the plugin for your database, which
 
 | Database | Package | Plugin call |
 |---|---|---|
-| SQL Server | [IRI.Maptor.Infrastructure.EfCore.SqlServer](../IRI.Maptor.Infrastructure.EfCore.SqlServer/README.md) | `UseSqlServer(cs, x => x.UseMaptor())` |
-| PostgreSQL / PostGIS | [IRI.Maptor.Infrastructure.EfCore.PostgreSql](../IRI.Maptor.Infrastructure.EfCore.PostgreSql/README.md) | `UseNpgsql(cs, x => x.UseMaptor())` |
+| SQL Server | [IRI.Maptor.Infrastructure.EfCore.SqlServer](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Infrastructure/IRI.Maptor.Infrastructure.EfCore.SqlServer/README.md) | `UseSqlServer(cs, x => x.UseMaptor())` |
+| PostgreSQL / PostGIS | [IRI.Maptor.Infrastructure.EfCore.PostgreSql](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Infrastructure/IRI.Maptor.Infrastructure.EfCore.PostgreSql/README.md) | `UseNpgsql(cs, x => x.UseMaptor())` |
 
 ## Installation
 

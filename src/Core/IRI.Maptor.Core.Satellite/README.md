@@ -1,5 +1,6 @@
 # IRI.Maptor.Core.Satellite
 
+[![NuGet](https://img.shields.io/nuget/v/IRI.Maptor.Core.Satellite?logo=nuget)](https://www.nuget.org/packages/IRI.Maptor.Core.Satellite/)
 [![Target](https://img.shields.io/badge/netstandard2.1-512BD4)](https://learn.microsoft.com/dotnet/standard/net-standard)
 
 Satellite orbits for maps:
@@ -8,6 +9,12 @@ Satellite orbits for maps:
 - get the point beneath the satellite, its height and its speed.
 
 It is written from scratch in managed C# and references only `Core.Common` and `Core.Astronomy`. It works fully offline: the elements are the only data it needs, and they come from a file you give it.
+
+## Installation
+
+```bash
+dotnet add package IRI.Maptor.Core.Satellite
+```
 
 ## Usage
 
@@ -71,7 +78,7 @@ foreach (var elements in sets.Where(e => Sgp4Propagator.IsSupported(e)))
 
 ## Accuracy
 
-- **SGP4 itself.** `Sgp4Propagator` is a port of David Vallado's reference implementation (version 2020-03-12), from Vallado, Crawford, Hujsak and Kelso, *Revisiting Spacetrack Report #3*, AIAA 2006-6753 (<https://celestrak.org/publications/AIAA/2006-6753/>). It is checked against the paper's verification output, in `tests/IRI.Maptor.Tests/Assets/Sgp4`:
+- **SGP4 itself.** `Sgp4Propagator` is a port of David Vallado's reference implementation (version 2020-03-12), from Vallado, Crawford, Hujsak and Kelso, *Revisiting Spacetrack Report #3*, AIAA 2006-6753 (<https://celestrak.org/publications/AIAA/2006-6753/>). It is checked against the paper's verification output (the verification set is not shipped in this repository):
   - **Near-Earth:** all 9 cases (158 time steps) agree to within 5 µm and 5×10⁻¹⁰ km/s, the rounding of the printed reference.
   - **Deep space:** 21 cases (454 time steps). Apart from the two below, every step agrees to within 0.2 mm in either mode. They cover 12-hour (GPS, Molniya) and 24-hour (geosynchronous) resonance, other high orbits, and a case running backwards in time. Two cases are special:
     - 23333 (WIND: eccentricity 0.97, a 13.7-day orbit) is 4 mm off in both modes. The last bits of the arithmetic matter for a nearly parabolic orbit.
@@ -91,4 +98,7 @@ foreach (var elements in sets.Where(e => Sgp4Propagator.IsSupported(e)))
 - The verification set's three deliberate error cases (33333–33335) are hand-edited TLEs with stale checksums. `TleReader` rejects them, as it should.
 
 On a map, `SatellitesDataSource` in Core.Persistence turns all of this into one layer at its `Time`: the positions, the past and future track, the footprint and the swath. It also has `HitTest`, which finds the satellite drawn under a click, and `LabelMode`, which decides which satellites are named. In WPF, `SatelliteLayers.Create(source)` and `MapClockBinding` (Presentation.Wpf) draw that source and keep it moving.
+
+---
+[NuGet package](https://www.nuget.org/packages/IRI.Maptor.Core.Satellite/) · [Report issues](https://github.com/hosseinnarimanirad/Maptor/issues) · [Back to IRI.Maptor.Core](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/README.md)
 

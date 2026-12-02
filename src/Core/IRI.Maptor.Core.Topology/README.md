@@ -1,5 +1,8 @@
 # IRI.Maptor.Core.Topology
 
+[![NuGet](https://img.shields.io/nuget/v/IRI.Maptor.Core.Topology?logo=nuget)](https://www.nuget.org/packages/IRI.Maptor.Core.Topology/)
+[![Target](https://img.shields.io/badge/netstandard2.1-512BD4)](https://learn.microsoft.com/dotnet/standard/net-standard)
+
 Checks spatial data against **topology rules** and reports what it finds as **issues**: points that should
 be on lines, line ends that should meet, duplicates, polygons that overlap or leave slivers. An app declares
 its rules once (which layers, which distances, which kinds of finding matter); the library does the checking.
@@ -14,6 +17,12 @@ rule set (in code)  ─┐
 feature sources     ─┼─►  ValidationRunner  ─►  issues + summary
 scope               ─┘         │
                       rule types from the TopologyRuleCatalog
+```
+
+## Installation
+
+```bash
+dotnet add package IRI.Maptor.Core.Topology
 ```
 
 ## Concepts
@@ -130,3 +139,6 @@ boundaries that share edges or vertices. Enclosed gaps come from `EnclosedGaps`,
 polygons' boundaries into loops.
 
 The engine and all version 1 rule types are in place.
+
+---
+[NuGet package](https://www.nuget.org/packages/IRI.Maptor.Core.Topology/) · [Report issues](https://github.com/hosseinnarimanirad/Maptor/issues) · [Back to IRI.Maptor.Core](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/README.md)

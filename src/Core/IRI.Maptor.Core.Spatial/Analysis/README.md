@@ -165,7 +165,7 @@ Hilbert, Z-order (Morton) and other curve orderings that linearize 2-D data whil
 
 ## Network
 
-`LineNetworkBuilder<T>` turns a pile of line features into edge–node topology: coincident endpoints snap together within a tolerance, shared vertices become junctions, and the result bridges straight into the Sta.Graph algorithms.
+`LineNetworkBuilder<T>` turns a pile of line features into edge–node topology: coincident endpoints snap together within a tolerance, shared vertices become junctions, and the result bridges straight into the `IRI.Maptor.Core.Graph` algorithms.
 
 ```csharp
 using IRI.Maptor.Core.Spatial.Analysis.Network;
@@ -174,7 +174,7 @@ var network = new LineNetworkBuilder<Point>(LineNetworkBuilder<Point>.GetDefault
                     .Build(lineFeatures);
 
 var components = network.GetConnectedComponents();  // disconnected islands
-var graph      = network.ToAdjacencyList();         // → Sta.Graph: Dijkstra, BFS, …
+var graph      = network.ToAdjacencyList();         // → IRI.Maptor.Core.Graph: Dijkstra, BFS, …
 ```
 
 ## Points on lines

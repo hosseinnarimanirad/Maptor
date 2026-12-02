@@ -15,7 +15,7 @@ format. Ships in the [IRI.Maptor.Core.Spatial](../../README.md) package; WPF int
 | Write (geometries → DXF) | Yes | `DxfWriter.Write`/`WriteToFile`/`WriteToFileAsync`, `ToDxf`/`SaveAsDxfAsync` extensions |
 | Styling (true color, transparency, line width) | Yes (write) | `DxfColorInfo`, `RgbColor` |
 | CRS embedding/detection (ESRI WKT) | Yes | `DxfWriter` (XRECORD), `DxfReader` (SRID auto-detection) |
-| WPF import dialog / brush-based export | Yes | `DxfOpenDialogView`, `GeometryExtensions` (Jab.Wpf) |
+| WPF import dialog / brush-based export | Yes | `DxfOpenDialogView`, `GeometryExtensions` (Presentation.Wpf) |
 
 All reading logic is centralized in `DxfReader` and all writing logic in `DxfWriter`
 (`IRI.Maptor.Core.Spatial.IO.Dxf`); the WPF extension methods only convert visual parameters to

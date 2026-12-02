@@ -6630,8 +6630,8 @@ public partial class MapViewer : NotifiableUserControl
     }
 
     // The geometry details of the current edit: their view model is the map view model's CurrentGeometryDetails while
-    // they are open. The application shows them where it wants, in a GeometryDetailsPane bound to that property (Saba
-    // and Gas: under the map); an application that does not (ShowsGeometryDetailsWindow, the default) gets the same
+    // they are open. The application shows them where it wants, in a GeometryDetailsPane bound to that property (for
+    // example under the map); an application that does not (ShowsGeometryDetailsWindow, the default) gets the same
     // pane in a window of its own.
     private GeometryDetailsViewModel? _geometryDetails;
 

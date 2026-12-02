@@ -30,7 +30,7 @@ using IRI.Maptor.Core.SpatialReferenceSystem;
 
 var wgs84 = Ellipsoids.WGS84;
 
-var geodetic = new Point(51.123456, 35.123456);   // longitude, latitude in degrees
+var geodetic = new Point(2.352222, 48.856613);     // longitude, latitude in degrees
 
 var cartesian = Transformations.ToCartesian(geodetic, wgs84);
 ```
@@ -41,7 +41,7 @@ Project geodetic coordinates to Mercator:
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
 
-var projected = MapProjects.GeodeticToMercator(new Point(51.4, 35.7));
+var projected = MapProjects.GeodeticToMercator(new Point(2.35, 48.86));
 ```
 
 Work with typed geodetic points:
@@ -53,8 +53,8 @@ using IRI.Maptor.Core.SpatialReferenceSystem;
 var point = new GeodeticPoint<Meter, Degree>(
     Ellipsoids.WGS84,
     new Meter(0),
-    new Degree(51.123456),
-    new Degree(35.123456));
+    new Degree(2.352222),
+    new Degree(48.856613));
 
 var cartesian = point.ToCartesian<Meter>();
 ```

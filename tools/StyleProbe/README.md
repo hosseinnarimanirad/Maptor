@@ -46,8 +46,8 @@ explicit `SetMode` switches it off; a runtime-generated accent yields its mode w
 dictionaries; a throwing `ThemeChanged` subscriber is logged rather than propagated.
 
 **4. Views and styles realise.** The six library views that bind `{StaticResource Localization}`
-without declaring the provider all construct, a styled `Button` lays out, and — README §4.4c, which
-was silently wrong for months — the **element tree and application scope agree** on the status
+without declaring the provider all construct, a styled `Button` lays out, and — a rule that was
+silently wrong for months — the **element tree and application scope agree** on the status
 palette.
 
 ## Adding a check
@@ -74,3 +74,6 @@ A separate, cheaper check runs on every build of `IRI.Maptor.Presentation.Wpf`:
 `build/LiteralColourGuard.targets` fails the build when a view under `Views/` gains a literal
 colour that is not on `build/LiteralColours.allow`. The probe checks that the tokens *work*; the
 guard checks that views *use* them.
+
+---
+[Back to the solution README](../../README.md)

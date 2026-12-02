@@ -20,28 +20,18 @@ Maptor is an open-source .NET library suite for spatial operations, geospatial d
 
 ## Repository layout
 
-```
-IRI.Maptor.sln
-├── src/
-│   ├── Core/   # 17 core spatial libraries (netstandard2.1, UI-free)
-│   ├── Infrastructure/   # 12 infrastructure & persistence adapters (net8.0 / net8.0-windows)
-│   └── Presentation/   # UI tier: WPF MapViewer control, MVVM, symbology, localization; MAUI and Blazor maps
-├── tests/                # xUnit test suite
-├── samples/              # sample code: core cookbook, WPF HelloMap, WPF gallery
-├── research/             # algorithm research prototypes
-├── tools/                # build-time tools (CursorGenerator: the map cursors)
-└── docs/                 # the README style guide
-```
-
-Three library tiers where dependencies flow downward (Jab UI → Ket infrastructure → Sta core):
+`IRI.Maptor.sln` builds everything. Three library tiers where dependencies flow downward (Presentation → Infrastructure → Core):
 
 | Area | Target | Contents |
 |------|--------|----------|
-| [`src/IRI.Maptor.Core`](src/Core/README.md) | netstandard2.1 | Seventeen UI-free core libraries: primitives, spatial engine and format I/O, reference systems, Shapefile, File Geodatabase, GeoParquet, OGC standards, topology checks, versioning, astronomy and satellites, graphs, ML, PDF export, security, persistence abstractions |
-| [`src/IRI.Maptor.Infrastructure`](src/Infrastructure/README.md) | net8.0 / net8.0-windows | Twelve infrastructure and persistence adapters: SQL Server, PostgreSQL/PostGIS, SQLite (MBTiles/GeoPackage), EF Core, Personal GDB, versioning, web APIs, GDI+ raster |
-| [`src/IRI.Maptor.Presentation`](src/Presentation/README.md) | net8.0 / net8.0-windows | UI and presentation: the WPF `MapViewer` control, MVVM infrastructure, layers and symbology, snapping and drawing aids, topology panels, tile services, localization |
-| [`tests/`](tests/) | net8.0 | xUnit test suite |
+| [`src/Core`](src/Core/README.md) | netstandard2.1 | Seventeen UI-free core libraries: primitives, spatial engine and format I/O, reference systems, Shapefile, File Geodatabase, GeoParquet, OGC standards, topology checks, versioning, astronomy and satellites, graphs, ML, PDF export, security, persistence abstractions |
+| [`src/Infrastructure`](src/Infrastructure/README.md) | net8.0 / net8.0-windows | Twelve infrastructure and persistence adapters: SQL Server, PostgreSQL/PostGIS, SQLite (MBTiles/GeoPackage), EF Core, Personal GDB, versioning, web APIs, GDI+ raster |
+| [`src/Presentation`](src/Presentation/README.md) | net8.0 / net8.0-windows | UI and presentation: the WPF `MapViewer` control, MVVM infrastructure, layers and symbology, snapping and drawing aids, topology panels, tile services, localization; MAUI and Blazor maps (not packaged) |
+| [`tests/`](tests/) | net8.0-windows | xUnit test suite |
 | [`samples/`](samples/README.md) | net8.0 / net8.0-windows | Sample code: a console cookbook for the core libraries, a minimal WPF map app, and a WPF gallery with one page per UI feature |
+| [`research/`](research/README.md) | — | Algorithm research prototypes |
+| [`tools/`](tools/) | — | Developer tools: `CursorGenerator` (the map cursors), `GalleryScreenshots`, `StyleProbe` |
+| [`docs/`](docs/readme-style-guide.md) | — | The README style guide |
 
 ## Installation
 
@@ -65,7 +55,7 @@ Frequently used packages:
 > deprecated — switch to [`IRI.Maptor.Presentation.Wpf`](https://www.nuget.org/packages/IRI.Maptor.Presentation.Wpf).
 > The namespace changed accordingly: `IRI.Maptor.Presentation.Controls` is now `IRI.Maptor.Presentation.Wpf.Controls`.
 
-Every library project in the Sta, Ket, and Jab tiers is published to NuGet, except the not-yet-packaged MAUI, Blazor and IranRepo presentation projects — see the per-tier package tables in the [Sta](src/Core/README.md), [Ket](src/Infrastructure/README.md), and [Jab](src/Presentation/README.md) guides, or [browse all packages on NuGet.org](https://www.nuget.org/packages?q=IRI.Maptor).
+Every library project in the Core, Infrastructure, and Presentation tiers is published to NuGet, except the not-yet-packaged MAUI, Blazor and IranRepo presentation projects — see the per-tier package tables in the [Core](src/Core/README.md), [Infrastructure](src/Infrastructure/README.md), and [Presentation](src/Presentation/README.md) guides, or [browse all packages on NuGet.org](https://www.nuget.org/packages?q=IRI.Maptor).
 
 ## Quick start
 
@@ -125,10 +115,14 @@ dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery
 dotnet run --project samples/IRI.Maptor.Samples.Core -- all
 ```
 
+To try the WPF gallery without building, download
+[MaptorGallery-win-x64.zip](https://github.com/hosseinnarimanirad/Maptor/releases/latest/download/MaptorGallery-win-x64.zip)
+from the latest release, unzip it and run `IRI.Maptor.Samples.Wpf.Gallery.exe` (Windows x64, no .NET install needed).
+
 ## Documentation
 
 - [README style guide](docs/readme-style-guide.md) — conventions for documentation in this repo
-- Tier guides: [Sta core libraries](src/Core/README.md) · [Ket adapters](src/Infrastructure/README.md) · [Jab UI libraries](src/Presentation/README.md)
+- Tier guides: [Core libraries](src/Core/README.md) · [Infrastructure adapters](src/Infrastructure/README.md) · [Presentation UI libraries](src/Presentation/README.md)
 - Format deep-dives: each format folder under [`src/Core/IRI.Maptor.Core.Spatial/IO/`](src/Core/IRI.Maptor.Core.Spatial/IO/) has its own README
 - [Samples](samples/README.md) — one folder per sample, each with its own README
 

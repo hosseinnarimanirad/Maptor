@@ -26,7 +26,7 @@ In WMS 1.3.0, `EPSG:4326` means **lat,lon** — the BBOX is flipped relative to 
 
 ```csharp
 var bbx = WmsHelper.ParseCrs(WmsConstants.version130, WmsConstants.Epsg4326,
-                             "35.5,50.8,35.9,51.6");
+                             "48.7,2.2,49.0,2.5");
 // 1.3.0 + EPSG:4326 is lat,lon — ParseCrs swaps it back to x/y for you
 ```
 

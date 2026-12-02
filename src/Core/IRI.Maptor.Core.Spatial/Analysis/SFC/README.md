@@ -14,13 +14,6 @@
   - Works seamlessly with spatial data structures (KD-Trees, R-Trees)
 
 
-## Installation
-
-Via NuGet Package Manager:
-```bash
-dotnet add package IRI.Maptor.Core.Spatial
-```
-
 ## Applications
 
 - **Spatial Indexing**: Accelerate KD-Tree/R-Tree constructions

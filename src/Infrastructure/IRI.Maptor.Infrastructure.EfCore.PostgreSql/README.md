@@ -1,14 +1,15 @@
 # IRI.Maptor.Infrastructure.EfCore.PostgreSql
 
+[![NuGet](https://img.shields.io/nuget/v/IRI.Maptor.Infrastructure.EfCore.PostgreSql?logo=nuget)](https://www.nuget.org/packages/IRI.Maptor.Infrastructure.EfCore.PostgreSql/)
 [![Target](https://img.shields.io/badge/net8.0-512BD4)](https://dotnet.microsoft.com/download/dotnet/8.0)
 
 PostgreSQL/PostGIS support for IRI.Maptor `Geometry<Point>`, for both EF Core and plain Npgsql. It is the PostGIS
-counterpart of [IRI.Maptor.Infrastructure.EfCore.SqlServer](../IRI.Maptor.Infrastructure.EfCore.SqlServer/README.md)
+counterpart of [IRI.Maptor.Infrastructure.EfCore.SqlServer](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Infrastructure/IRI.Maptor.Infrastructure.EfCore.SqlServer/README.md)
 and replaces Npgsql's `UseNetTopologySuite()` without depending on NetTopologySuite. Values move between .NET and
 PostGIS as EWKB, which `IRI.Maptor.Core.Spatial` reads and writes.
 
 The provider-neutral parts (`MaptorGeometryValueComparer`, `ConfigureMaptorGeometry()`, `IsGeography()` /
-`IsGeometry()`) come from [IRI.Maptor.Infrastructure.EfCore](../IRI.Maptor.Infrastructure.EfCore/README.md).
+`IsGeometry()`) come from [IRI.Maptor.Infrastructure.EfCore](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Infrastructure/IRI.Maptor.Infrastructure.EfCore/README.md).
 
 ## Installation
 

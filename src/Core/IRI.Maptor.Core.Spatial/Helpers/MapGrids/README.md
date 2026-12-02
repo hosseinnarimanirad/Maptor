@@ -20,18 +20,13 @@ polygons because an MGRS square is a named region; here a grid line is a line.
 - Intervals chosen from a ladder so they are always round numbers, and never coarsen as the view
   narrows
 
-## Installation
-
-```bash
-dotnet add package IRI.Maptor.Core.Spatial
-```
-
 ## Usage
 
 ```csharp
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Helpers.MapGrids;
 using IRI.Maptor.Core.SpatialReferenceSystem;
+using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;   // SrsBases
 
 // A view around Tehran, in Web Mercator.
 var extent = new BoundingBox(49.4, 33.7, 53.4, 37.7)

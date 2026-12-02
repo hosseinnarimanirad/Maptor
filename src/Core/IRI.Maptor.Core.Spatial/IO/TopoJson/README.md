@@ -102,7 +102,7 @@ if (topology.BBox != null)
 
 ## Limitations
 
-- Arcs use delta encoding; negative arc indices indicate a reversed direction. Points and MultiPoints are stored as absolute coordinates (no arcs).
+- Quantized arcs use delta encoding (arcs without quantization hold the coordinates themselves); negative arc indices indicate a reversed direction. Points and MultiPoints are stored as absolute coordinates (no arcs).
 - Quantization is lossy (within one grid step); without quantization the coordinates are kept as they are.
 - `TopoJsonTopology.Arcs` is `List<List<double[]>>` (it was `int[]`, which could not hold a topology without quantization).
 - Only 2D coordinates are handled — `Z` and `M` are ignored.

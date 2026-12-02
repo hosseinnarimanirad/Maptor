@@ -10,9 +10,9 @@ dependencies from applications. Geometry is read and written in the SQL Server n
 involved.
 
 The provider-neutral parts (`MaptorGeometryValueComparer`, `ConfigureMaptorGeometry()`, `IsGeography()` /
-`IsGeometry()`) live in [IRI.Maptor.Infrastructure.EfCore](../IRI.Maptor.Infrastructure.EfCore/README.md), which
+`IsGeometry()`) live in [IRI.Maptor.Infrastructure.EfCore](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Infrastructure/IRI.Maptor.Infrastructure.EfCore/README.md), which
 this package references. The PostgreSQL/PostGIS counterpart is
-[IRI.Maptor.Infrastructure.EfCore.PostgreSql](../IRI.Maptor.Infrastructure.EfCore.PostgreSql/README.md).
+[IRI.Maptor.Infrastructure.EfCore.PostgreSql](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Infrastructure/IRI.Maptor.Infrastructure.EfCore.PostgreSql/README.md).
 
 ## Installation
 

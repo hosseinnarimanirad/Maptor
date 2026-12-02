@@ -72,7 +72,7 @@ string report = KmlValidator.GenerateValidationReport(kmlContent);
 
 ## Generated schema models
 
-The strongly typed KML 2.2 models under `Generated/` (`IRI.Maptor.Core.Ogc.Kml.Primitives`, `.Atom`, `.Xal`, `.Gx`) are produced with [XmlSchemaClassGenerator](https://github.com/mganss/XmlSchemaClassGenerator) from `tools\schema\kml22.local.xsd`; the validator consumes the compiled schemas embedded from `Schemas/`. Full API inventory and implementation notes: [KML_IMPLEMENTATION_SUMMARY.md](KML_IMPLEMENTATION_SUMMARY.md).
+The strongly typed KML 2.2 models under `Generated/` (`IRI.Maptor.Core.Ogc.Kml.Primitives`, `.Atom`, `.Xal`, `.Gx`) are produced with [XmlSchemaClassGenerator](https://github.com/mganss/XmlSchemaClassGenerator) from a local copy of the KML 2.2 schema (the generator input is not in this repository); the validator consumes the compiled schemas embedded from `Schemas/`. Full API inventory and implementation notes: [KML_IMPLEMENTATION_SUMMARY.md](KML_IMPLEMENTATION_SUMMARY.md).
 
 For KML packed in a zip with its icons and images, see [../KMZ/README.md](../KMZ/README.md).
 

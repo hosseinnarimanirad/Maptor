@@ -40,3 +40,6 @@ The hand shapes come from [Phosphor Icons](https://github.com/phosphor-icons/cor
 
 A new file must also be added to `IRI.Maptor.Presentation.Wpf.csproj` (both the `None Remove` and the
 `Resource` list). This tool is deliberately not in `IRI.Maptor.sln`.
+
+---
+[Back to the solution README](../../README.md)

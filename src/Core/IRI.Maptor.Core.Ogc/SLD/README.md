@@ -8,7 +8,7 @@ An SLD 1.0.0 document is an XML rule tree that tells any OGC server — or clien
 
 ## The object model
 
-The classes (namespace `IRI.Maptor.Core.Ogc.SLD`) mirror the spec: `PointSymbolizer`, `LineSymbolizer`, `PolygonSymbolizer`, `TextSymbolizer` and `RasterSymbolizer` are built from `Fill`, `Stroke`, `Font` and `Mark`, each carrying its settings as a list of `CssParameter` values (with enums `SldFontStyle`, `SldFontWeight`, `SldStrokeLineCap`, `SldStrokeLineJoin` for the fixed vocabularies). A `Rule` adds the `ogc:Filter` condition and min/max scale denominators.
+The classes (namespace `IRI.Maptor.Core.Ogc.SLD`) mirror the spec: `PointSymbolizer`, `LineSymbolizer`, `PolygonSymbolizer`, `TextSymbolizer` and `RasterSymbolizer` are built from `Fill`, `Stroke`, `Font` and `Mark`, each carrying its settings as a list of `CssParameter` values (with enums `Sld_FontStyle`, `Sld_FontWeight`, `Sld_StrokeLineCap`, `Sld_StrokeLineJoin` for the fixed vocabularies). A `Rule` adds the `ogc:Filter` condition and min/max scale denominators.
 
 ```csharp
 using IRI.Maptor.Core.Ogc.SLD;

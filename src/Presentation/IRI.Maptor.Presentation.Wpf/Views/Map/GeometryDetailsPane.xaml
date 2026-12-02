@@ -10,7 +10,7 @@
     x:Name="root"
     helpers:MapKeyScope.IsOwnScope="True">
     <!--The geometry details of the current edit (the map view model's CurrentGeometryDetails), in a pane the
-        application places where it wants, so it never covers what it shows: Saba and Gas put it under the map
+        application places where it wants, so it never covers what it shows, for example under the map
         (MapViewer.ShowsGeometryDetailsWindow="False"); in other applications the map shows it in GeometryDetailsWindow
         (IsDocked false). It was a floating window until 2026-12-02, which the user had to keep moving away.
         Its keys are its own (MapKeyScope): Enter and Delete in its grid do not finish the edit or delete on the map.

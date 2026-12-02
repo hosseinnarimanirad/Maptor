@@ -59,7 +59,7 @@ farther than the 8-neighbourhood from the other raster), `Displacement95`, `Frac
 only: topology is out of the scope of the visual comparison). RDP, NOPW and BOPW in `Simplifications.cs` measure the
 distance to the infinite line through the chord (the definition of Ramer 1972 and Douglas & Peucker 1973; `SpatialUtility.GetPointToLineDistance`,
 named `GetPointToLineSegmentDistance` until 2026-10-06); `SimplifyByRamerDouglasPeuckerSegment` and `SimplifyByBeforeOpeningWindowSegment` are the segment-distance
-variants, used only in E12. Code changes of 2026-10-05: `docs\future-improvements\LR\phase3-2026-10-05.md`.
+variants, used only in E12.
 
 **Metric rendering** (since 2026-10-02): every raster of the visual metric is drawn by
 `MetricRasterizer` (`IRI.Maptor.Infrastructure.GdiPlus`) with `SimplificationHelper.RenderOptions`, by default

@@ -28,9 +28,9 @@ Encode an outgoing SMS as a PDU:
 using IRI.Maptor.Core.GsmGprs;
 using IRI.Maptor.Core.GsmGprs.AddressField;
 
-var destination = new Address(989121234567);
+var destination = new Address(447700900123);
 
-var sms = new SmsSubmit(smscNumber: 989120000000, destination, "Hello from Maptor");
+var sms = new SmsSubmit(smscNumber: 447700900000, destination, "Hello from Maptor");
 
 string pdu = sms.PduCode;   // hex PDU, ready to send with AT+CMGS
 ```

@@ -43,8 +43,8 @@ using IRI.Maptor.Core.SpatialReferenceSystem;
 var point = new GeodeticPoint<Meter, Degree>(
     Ellipsoids.WGS84,
     new Meter(0),                // ellipsoidal height
-    new Degree(51.123456),       // longitude
-    new Degree(35.123456));      // latitude
+    new Degree(2.352222),        // longitude
+    new Degree(48.856613));      // latitude
 
 var cartesian = point.ToCartesian<Meter>();   // geocentric X, Y, Z
 ```

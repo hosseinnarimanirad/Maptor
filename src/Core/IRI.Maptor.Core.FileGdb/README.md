@@ -1,9 +1,16 @@
 # IRI.Maptor.Core.FileGdb
 
+[![NuGet](https://img.shields.io/nuget/v/IRI.Maptor.Core.FileGdb?logo=nuget)](https://www.nuget.org/packages/IRI.Maptor.Core.FileGdb/)
 [![Target](https://img.shields.io/badge/netstandard2.1-512BD4)](https://learn.microsoft.com/dotnet/standard/net-standard)
 
 Read-only support for ESRI File Geodatabases (`.gdb` folders), written from scratch in managed C#
 with no third-party or native dependencies (no GDAL, no Esri FileGDB API).
+
+## Installation
+
+```bash
+dotnet add package IRI.Maptor.Core.FileGdb
+```
 
 ## Usage
 
@@ -87,3 +94,6 @@ https://github.com/rouault/dump_gdbtable/wiki/FGDB-Spec. Where the wiki and GDAL
 driver disagree, it follows GDAL:
 - the Z/M bits of the geometry-field flags
 - when default-value bytes are present
+
+---
+[NuGet package](https://www.nuget.org/packages/IRI.Maptor.Core.FileGdb/) · [Report issues](https://github.com/hosseinnarimanirad/Maptor/issues) · [Back to IRI.Maptor.Core](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/README.md)

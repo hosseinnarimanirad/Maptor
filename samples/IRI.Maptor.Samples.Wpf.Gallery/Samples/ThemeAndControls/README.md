@@ -41,8 +41,8 @@ reported as library bugs by anyone reading a screenshot.
 **1. A page that paints no background is not a dark page.** The first dark-mode render showed dark
 cards floating on a white sheet, because the root panel was transparent and composited onto whatever
 the host painted. Half the text looked broken. The root now paints
-`MahApps.Brushes.ThemeBackground`. This is the same error that once made the legend text invisible —
-see `PROGRESS.md` §5: *score contrast against the surface actually painted behind the element*.
+`MahApps.Brushes.ThemeBackground`. This is the same error that once made the legend text invisible;
+the lesson: *score contrast against the surface actually painted behind the element*.
 
 **2. Five text styles set no `Foreground` and inherit it from the window.**
 `TextBlock.WindowTitle`, `.Title`, `.PanelTitle`, `.CardTitle` and `.Hint` rely on
@@ -65,3 +65,15 @@ page made them visible — which is the argument for the page existing.
 Use a real `IRI.Maptor.Styles.*` key and nothing else; hand-styling defeats the point. Colours go
 through `DynamicResource`, never `StaticResource` — the status palette is swapped at run time and a
 `StaticResource` freezes it at whatever loaded first.
+
+## How to run
+
+```bash
+dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery -- --sample ThemeAndControls
+```
+
+or pick **Theme and controls** in the list. Source: [`ThemeAndControlsSample.xaml`](ThemeAndControlsSample.xaml),
+[`ThemeAndControlsSample.xaml.cs`](ThemeAndControlsSample.xaml.cs).
+
+---
+[Back to the gallery](../../README.md) · [Samples index](../../../README.md)

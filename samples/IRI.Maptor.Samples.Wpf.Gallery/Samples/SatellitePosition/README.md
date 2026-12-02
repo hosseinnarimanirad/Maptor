@@ -68,10 +68,10 @@ presenter.AddLayer(layer);
 
 var binding = new MapClockBinding(presenter, layer, clock, time => source.Time = time);
 
-// passes: visible from Tehran in the next week
-var tehran = PassRegion.FromPoint(new Point(51.389, 35.689));
-var passes = PassFinder.Visible(satellites[0], tehran, DateTime.UtcNow, DateTime.UtcNow.AddDays(7));
-source.Region = tehran;
+// passes: visible from Paris in the next week
+var paris = PassRegion.FromPoint(new Point(2.352, 48.857));
+var passes = PassFinder.Visible(satellites[0], paris, DateTime.UtcNow, DateTime.UtcNow.AddDays(7));
+source.Region = paris;
 source.HighlightedPass = passes.FirstOrDefault();
 
 map.PreviewMouseLeftButtonUp += (_, e) =>
@@ -83,3 +83,17 @@ map.PreviewMouseLeftButtonUp += (_, e) =>
     }
 };
 ```
+
+## How to run
+
+```bash
+dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery -- --sample SatellitePosition
+```
+
+or pick **Satellite positions** in the list. Source: [`SatellitePositionSample.xaml`](SatellitePositionSample.xaml),
+[`SatellitePositionSample.xaml.cs`](SatellitePositionSample.xaml.cs),
+[`SatellitePositionSample.Passes.cs`](SatellitePositionSample.Passes.cs),
+[`SatellitePositionSample.Groups.cs`](SatellitePositionSample.Groups.cs).
+
+---
+[Back to the gallery](../../README.md) · [Samples index](../../../README.md)

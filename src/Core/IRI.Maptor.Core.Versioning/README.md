@@ -1,10 +1,21 @@
 # IRI.Maptor.Core.Versioning
 
+[![NuGet](https://img.shields.io/nuget/v/IRI.Maptor.Core.Versioning?logo=nuget)](https://www.nuget.org/packages/IRI.Maptor.Core.Versioning/)
+[![Target](https://img.shields.io/badge/netstandard2.1-512BD4)](https://learn.microsoft.com/dotnet/standard/net-standard)
+
 Core model for **feature-level spatial versioning with competitive review**: edits to
 individual features are captured as *proposals* grouped in single-editor *sessions*;
 proposals targeting the same feature form a *competition* that a reviewer resolves by
 selecting one winner; an approver commits the winner to the live state, with full
 decision history preserved.
+
+## Installation
+
+```bash
+dotnet add package IRI.Maptor.Core.Versioning
+```
+
+## Features
 
 This project is EF/UI-free (netstandard2.1) and holds:
 
@@ -21,3 +32,6 @@ This project is EF/UI-free (netstandard2.1) and holds:
 Persistence lives in `IRI.Maptor.Infrastructure.Versioning`. The design documents
 (workflow, data model, architecture, UI) are not part of this repository; the `D1`–`D44` and `doc nn §n`
 marks in code comments are their decision and section numbers.
+
+---
+[NuGet package](https://www.nuget.org/packages/IRI.Maptor.Core.Versioning/) · [Report issues](https://github.com/hosseinnarimanirad/Maptor/issues) · [Back to IRI.Maptor.Core](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/README.md)

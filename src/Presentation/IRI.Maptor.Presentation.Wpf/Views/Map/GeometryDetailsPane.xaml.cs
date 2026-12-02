@@ -10,7 +10,7 @@ namespace IRI.Maptor.Presentation.Wpf.Controls;
 /// <summary>
 /// The geometry details of the current edit (a <see cref="ViewModels.CoordinateEditor.GeometryDetailsViewModel"/>).
 /// An application places it where it wants, bound to the map view model's <c>CurrentGeometryDetails</c> and shown while
-/// that is not null, and sets <see cref="MapViewer.ShowsGeometryDetailsWindow"/> to false (Saba and Gas: under the
+/// that is not null, and sets <see cref="MapViewer.ShowsGeometryDetailsWindow"/> to false (for example under the
 /// map, above the attribute table). Docked, it sets its own height with the edge on top (kept while it lives) and has
 /// a close button; in <see cref="Dialogs.GeometryDetailsWindow"/> it is not docked and fills the window.
 /// </summary>

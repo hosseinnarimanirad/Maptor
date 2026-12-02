@@ -58,3 +58,16 @@ binding.Refresh();
 The Sun's position is good to about 0.01°. The overlay treats the Earth as a sphere and samples
 it every 1° of longitude, so the drawn terminator is within about 0.2° of the true one. That is
 invisible at world scale. Near the poles the map stops at ±85.05°, as Web Mercator does.
+
+## How to run
+
+```bash
+dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery -- --sample DayNight
+```
+
+or pick **Day and night** in the list. Source: [`DayNightSample.xaml`](DayNightSample.xaml),
+[`DayNightSample.xaml.cs`](DayNightSample.xaml.cs), [`SunInfoPanel.xaml`](SunInfoPanel.xaml),
+[`SunInfoPanel.xaml.cs`](SunInfoPanel.xaml.cs).
+
+---
+[Back to the gallery](../../README.md) · [Samples index](../../../README.md)

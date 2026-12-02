@@ -17,7 +17,7 @@ Greedy: always settle the unsettled node with the smallest tentative distance. T
 </p>
 
 ```csharp
-var dijkstra = new DijkstraProblem(adjacencyMatrix);   // Matrix (Sta.Mathematics)
+var dijkstra = new DijkstraProblem(adjacencyMatrix);   // Matrix (IRI.Maptor.Core.Common.Mathematics)
 List<int> path = dijkstra.FindShortestPath(0, 4);      // node indexes
 ```
 

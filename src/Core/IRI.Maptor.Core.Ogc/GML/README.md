@@ -31,7 +31,7 @@ text (the types are in the application schema, which is not read). A feature wit
 
 ```csharp
 var features = GmlFeatureReader.ReadFile("parcels.gml");             // List<Feature<Point>>, 2D
-var others   = GmlFeatureReader.Parse(gmlText, fallbackSrid: 32639); // for files that name no CRS
+var others   = GmlFeatureReader.Parse(gmlText, fallbackSrid: 32633); // for files that name no CRS
 int srid     = GmlFeatureReader.FindSrid("parcels.gml");             // the first srsName, 0 if none
 ```
 

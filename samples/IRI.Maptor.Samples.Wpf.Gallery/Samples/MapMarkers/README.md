@@ -33,7 +33,7 @@ dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery
 ```
 
 then pick **Map markers** in the list. Source: [`MapMarkersSample.xaml`](MapMarkersSample.xaml),
-[`MapMarkersSample.xaml.cs`](MapMarkersSample.xaml.cs).
+[`MapMarkersSample.xaml.cs`](MapMarkersSample.xaml.cs), [`MapMarkersViewModel.cs`](MapMarkersViewModel.cs).
 
 ---
 [Back to the gallery](../../README.md) · [Samples index](../../../README.md)

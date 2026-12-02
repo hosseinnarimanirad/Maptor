@@ -1,10 +1,17 @@
 # IRI.Maptor.Core.Astronomy
 
+[![NuGet](https://img.shields.io/nuget/v/IRI.Maptor.Core.Astronomy?logo=nuget)](https://www.nuget.org/packages/IRI.Maptor.Core.Astronomy/)
 [![Target](https://img.shields.io/badge/netstandard2.1-512BD4)](https://learn.microsoft.com/dotnet/standard/net-standard)
 
 Positional astronomy for maps: astronomical time scales, sidereal time, the Sun's position, and
 sunrise, sunset, solar noon and twilight at any place and date. Written from scratch in managed C#
 with no third-party dependencies; it works fully offline.
+
+## Installation
+
+```bash
+dotnet add package IRI.Maptor.Core.Astronomy
+```
 
 ## Usage
 
@@ -12,15 +19,15 @@ with no third-party dependencies; it works fully offline.
 using IRI.Maptor.Core.Astronomy.Solar;
 using IRI.Maptor.Core.Common.Primitives;
 
-var tehran = new Point(51.3890, 35.6892);          // X = longitude, Y = latitude, degrees
+var paris = new Point(2.3522, 48.8566);            // X = longitude, Y = latitude, degrees
 
-var day = Sun.GetSolarDay(tehran, new DateTime(2026, 6, 21), TimeSpan.FromHours(3.5));
+var day = Sun.GetSolarDay(paris, new DateTime(2026, 6, 21), TimeSpan.FromHours(2));
 
 Console.WriteLine($"Sunrise {day.Sunrise:HH:mm}  noon {day.SolarNoon:HH:mm}  sunset {day.Sunset:HH:mm}");
 Console.WriteLine($"Civil twilight {day.CivilTwilight.Rising:HH:mm}–{day.CivilTwilight.Setting:HH:mm}, day length {day.DayLength}");
 
 var now = DateTime.UtcNow;
-var sky = Sun.GetHorizontal(tehran, now);           // azimuth from north, geometric elevation
+var sky = Sun.GetHorizontal(paris, now);            // azimuth from north, geometric elevation
 var subSolar = Sun.GetSubSolarPoint(now);           // where the Sun is at the zenith
 ```
 
@@ -65,3 +72,6 @@ The project is meant to hold the rest of positional astronomy as it is needed:
 - Shadow length and direction, and solar-panel angles.
 
 `IRI.Maptor.Core.Satellite` builds on this project for sidereal time and the Sun.
+
+---
+[NuGet package](https://www.nuget.org/packages/IRI.Maptor.Core.Astronomy/) · [Report issues](https://github.com/hosseinnarimanirad/Maptor/issues) · [Back to IRI.Maptor.Core](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/README.md)
