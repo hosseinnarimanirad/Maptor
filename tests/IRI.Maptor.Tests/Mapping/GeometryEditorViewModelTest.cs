@@ -583,6 +583,17 @@ public class GeometryEditorViewModelTest
 
             Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(firstRow), t => t.Text == "1");
 
+            // the counter under the grid says which point of how many, and the list beside it has the one part
+            var texts = Descendants<System.Windows.Controls.TextBlock>(view).Select(t => t.Text).ToList();
+
+            Assert.Contains(texts, t => t.Contains("1") && t.Contains("5000") && t.Any(char.IsLetter));
+
+            var list = Descendants<System.Windows.Controls.ListBox>(view).Single(l => l.Name == "partList");
+
+            Assert.Equal(1, list.Items.Count);
+            Assert.Same(editor.PartNodes[0], list.SelectedItem);
+            Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(list), t => t.Text.Contains("1") && t.Text.Any(char.IsLetter));
+
             // and the whole window: the strip says the length, and the grid has the height that is left, not all
             // the rows
             var window = new IRI.Maptor.Presentation.Wpf.Controls.Dialogs.GeometryDetailsDialogView { DataContext = Details(layer) };
@@ -597,6 +608,41 @@ public class GeometryEditorViewModelTest
             Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(content), t => t.Text == Details(layer).LengthLabel && t.Text.Length > 0);
 
             window.Close();
+
+            // a picture of the window with a made-up multipolygon, when a folder is given for pictures
+            if (Environment.GetEnvironmentVariable("MAPTOR_UI_TEST_SHOTS") is { Length: > 0 } folder)
+            {
+                using var sample = Edit(SmallThenLargeWithHole());
+
+                var sampleWindow = new IRI.Maptor.Presentation.Wpf.Controls.Dialogs.GeometryDetailsDialogView { DataContext = Details(sample) };
+
+                var sampleContent = (System.Windows.FrameworkElement)sampleWindow.Content;
+
+                var frame = new System.Windows.Controls.Border { Background = Brushes.White, Width = 960, Height = 600, DataContext = sampleWindow.DataContext };
+
+                sampleWindow.Content = null;
+                frame.Child = sampleContent;
+
+                frame.Measure(new System.Windows.Size(960, 600));
+                frame.Arrange(new System.Windows.Rect(0, 0, 960, 600));
+                frame.UpdateLayout();
+
+                var bitmap = new System.Windows.Media.Imaging.RenderTargetBitmap(960, 600, 96, 96, PixelFormats.Pbgra32);
+
+                bitmap.Render(frame);
+
+                var encoder = new System.Windows.Media.Imaging.PngBitmapEncoder();
+
+                encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bitmap));
+
+                System.IO.Directory.CreateDirectory(folder);
+
+                using var file = System.IO.File.Create(System.IO.Path.Combine(folder, "geometry-details.png"));
+
+                encoder.Save(file);
+
+                sampleWindow.Close();
+            }
         }
         finally
         {
@@ -700,6 +746,121 @@ public class GeometryEditorViewModelTest
 
         Assert.Equal(details.AreaLabel, Details(other).AreaLabel);
         Assert.Equal(details.LengthLabel, Details(other).LengthLabel);
+    });
+
+    // ---- the list of polygons, rings and parts ----
+
+    private static string Lines(GeometryEditorViewModel editor)
+        => string.Join(" ", editor.PartNodes.Select(n => $"{n.Kind}{n.Number}:{n.PointCount}"));
+
+    [Fact]
+    public void TheList_OfAMultiPolygon_IsItsPolygonsEachWithItsRings() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(SmallThenLargeWithHole());
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        Assert.Equal("Polygon1:4 OuterRing0:4 Polygon2:8 OuterRing0:4 Hole1:4", Lines(editor));
+
+        Assert.All(editor.PartNodes, n => Assert.True(n.IsValid));
+        Assert.Equal(new[] { false, true, false, true, true }, editor.PartNodes.Select(n => n.IsNested));
+
+        // opened on the outer ring of the first polygon
+        Assert.Same(editor.PartNodes[1], editor.SelectedPartNode);
+    });
+
+    [Fact]
+    public void SelectingALine_ShowsItsPoints_AndAVertexPickedOnTheMapSelectsItsLine() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(SmallThenLargeWithHole());
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        // the hole of the second polygon
+        editor.SelectedPartNode = editor.PartNodes[4];
+
+        Assert.Equal(1, editor.CurrentPolygonIndex);
+        Assert.Equal(1, editor.CurrentPartIndex);
+        Assert.Equal(4, editor.Points.Count);
+        Assert.Same(layer.GetVertices().Items[8], editor.Points[0]);
+
+        // a polygon: its outer ring is shown, and the polygon stays the selected line
+        editor.SelectedPartNode = editor.PartNodes[2];
+
+        Assert.Equal(1, editor.CurrentPolygonIndex);
+        Assert.Equal(0, editor.CurrentPartIndex);
+        Assert.Same(editor.PartNodes[2], editor.SelectedPartNode);
+
+        // a vertex of the first polygon, as picked on the map
+        typeof(GeometryEditorViewModel)
+            .GetMethod("UpdateSelectedPoint", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .Invoke(editor, new object?[] { layer.GetVertices().Items[2], 2 });
+
+        Assert.Same(editor.PartNodes[1], editor.SelectedPartNode);
+
+        // and the old buttons' commands move the selection too
+        editor.GoToNextPolygonCommand.Execute(null);
+        editor.GoToNextPartCommand.Execute(null);
+
+        Assert.Same(editor.PartNodes[4], editor.SelectedPartNode);
+    });
+
+    [Fact]
+    public void DeleteInTheList_DeletesAHoleOrAPolygon_ButNotAnOuterRingByItself() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(SmallThenLargeWithHole());
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SelectedPartNode = editor.PartNodes[3];
+
+        Assert.Equal(GeometryPartKind.OuterRing, editor.SelectedPartNode!.Kind);
+        Assert.False(editor.DeleteSelectedPartNodeCommand.CanExecute(null));
+
+        editor.SelectedPartNode = editor.PartNodes[4];
+
+        Assert.True(editor.DeleteSelectedPartNodeCommand.CanExecute(null));
+
+        editor.DeleteSelectedPartNodeCommand.Execute(null);
+
+        Assert.Equal("Polygon1:4 OuterRing0:4 Polygon2:4 OuterRing0:4", Lines(editor));
+        Assert.NotNull(editor.SelectedPartNode);
+
+        editor.SelectedPartNode = editor.PartNodes[0];
+
+        Assert.True(editor.DeleteSelectedPartNodeCommand.CanExecute(null));
+
+        editor.DeleteSelectedPartNodeCommand.Execute(null);
+
+        Assert.Equal(1, layer.GetCurrentGeometry().Geometries.Count);
+        Assert.Equal("Polygon1:4 OuterRing0:4", Lines(editor));
+
+        // the last polygon is not deleted: nothing would be left to edit
+        editor.SelectedPartNode = editor.PartNodes[0];
+
+        Assert.False(editor.DeleteSelectedPartNodeCommand.CanExecute(null));
+    });
+
+    [Fact]
+    public void APointAddedToAPart_ChangesItsCountInTheList_AndKeepsTheLines() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        Assert.Equal("Part1:3", Lines(editor));
+
+        var line = editor.PartNodes[0];
+
+        editor.SelectedPoint = editor.Points[1];
+        editor.InsertPointAfterCommand.Execute(null);
+
+        Assert.Same(line, editor.PartNodes[0]);
+        Assert.Equal(4, line.PointCount);
+        Assert.Same(line, editor.SelectedPartNode);
+
+        // one line cannot be deleted
+        Assert.False(editor.DeleteSelectedPartNodeCommand.CanExecute(null));
     });
 
     // ---- what is said of a geometry that has no parts, or is one polygon ----

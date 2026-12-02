@@ -46,187 +46,165 @@
         </ResourceDictionary>
     </maptor:NotifiableUserControl.Resources>
     <Grid Margin="0" >
+        <!-- the point being edited (full width)
+             the list of polygons, rings and parts | the points of the selected one
+                                                   | the buttons of the points -->
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-        <!--Polygon section: for a polygon or a multipolygon only-->
-        <Border Grid.Row="0" BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,0,0,1"
-                Visibility="{Binding IsRingBase, Converter={StaticResource boolToVisibilityConverter}}"
+        <!-- What the geometry is made of: the polygons of a multipolygon with their rings under them, the rings of
+             a polygon, the parts of a multi-line. Selecting a line shows its points; a vertex picked on the map
+             selects its line. It took the place of two rows of previous / next buttons with a "2 of 5" counter. -->
+        <Border Grid.Row="1" Grid.RowSpan="2" Grid.Column="0" Width="184" Margin="0,0,6,0"
+                BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="1"
+                CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}"
                 FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="4">
-                <TextBlock Text="{Binding [geometryDetails_polygon_title], Source={StaticResource Localization}}"
-                           FontWeight="Bold" Margin="0,4,10,4" VerticalAlignment="Center" Style="{StaticResource editorTextBlockStyle}"/>
-                <!--navigation | view | add | delete-->
-                <StackPanel Orientation="Horizontal" >
-                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
-                        ToolTip="{Binding [geometryDetails_polygon_goToPreviousPolygon], Source={StaticResource Localization}}"
-                        Command="{Binding GoToPreviousPolygonCommand}"
-                        IsEnabled="{Binding IsPreviousPolygonAvailable, FallbackValue=False}">
-                        <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronPrevious}"/>
-                    </Button>
-                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
-                        ToolTip="{Binding [geometryDetails_polygon_goToNextPolygon], Source={StaticResource Localization}}"
-                        Command="{Binding GoToNextPolygonCommand}"
-                        IsEnabled="{Binding IsNextPolygonAvailable, FallbackValue=False}">
-                        <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronNext}"/>
-                    </Button>
-                    <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
-                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
-                              ToolTip="{Binding [geometryDetails_polygon_zoom], Source={StaticResource Localization}}"
-                              Command="{Binding ZoomToCurrentPolygonCommand}"
-                              IsEnabled="{Binding CurrentPolygon, Converter={StaticResource notNullToBoolConverter}}">
-                        <iconPacks:PackIconMaterial Kind="MagnifyExpand"/>
-                    </Button>
-                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
-                            ToolTip="{Binding [geometryDetails_polygon_add], Source={StaticResource Localization}}"
-                            Command="{Binding AddPolygonCommand}">
-                        <iconPacks:PackIconMaterial Kind="ShapePolygonPlus"/>
-                    </Button>
-                    <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
-                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat}"
-                              ToolTip="{Binding [geometryDetails_polygon_delete], Source={StaticResource Localization}}"
-                              Command="{Binding DeletePolygonCommand}"
-                              CommandParameter="{Binding CurrentPolygon}"
-                              IsEnabled="{Binding CurrentPolygon, Converter={StaticResource notNullToBoolConverter}}">
-                        <iconPacks:PackIconMaterial Kind="TrashCanOutline"/>
-                    </Button>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock VerticalAlignment="Center" 
-                         TextBlock.TextAlignment="Right" Margin="0,0,8,0">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock" BasedOn="{StaticResource editorTextBlockStyle}">
-                                <Setter Property="Text">
-                                    <Setter.Value>
-                                        <MultiBinding Converter="{StaticResource localizedFormatConverter}" ConverterParameter="geometryDetails_polygons_format">
-                                            <Binding Path="PolygonNumberForDisplay"/>
-                                            <Binding Path="PolygonCountForDisplay"/>
+            <DockPanel>
+                <!--add polygon, add ring or part | zoom to the selected | delete the selected-->
+                <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,1,0,0">
+                    <StackPanel Orientation="Horizontal" Margin="2">
+                        <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+                                ToolTip="{Binding [geometryDetails_polygon_add], Source={StaticResource Localization}}"
+                                AutomationProperties.Name="{Binding [geometryDetails_polygon_add], Source={StaticResource Localization}}"
+                                Visibility="{Binding IsRingBase, Converter={StaticResource boolToVisibilityConverter}}"
+                                Command="{Binding AddPolygonCommand}">
+                            <iconPacks:PackIconMaterial Kind="ShapePolygonPlus"/>
+                        </Button>
+                        <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
+                                ToolTip="{Binding [mapPanel_currentPart_add], Source={StaticResource Localization}}"
+                                AutomationProperties.Name="{Binding [mapPanel_currentPart_add], Source={StaticResource Localization}}"
+                                Command="{Binding AddPartCommand}">
+                            <iconPacks:PackIconMaterial Kind="VectorSquarePlus"/>
+                        </Button>
+                        <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
+                        <Button Command="{Binding ZoomToSelectedPartNodeCommand}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}">
+                                    <Setter Property="ToolTip" Value="{Binding [mapPanel_currentPart_zoom], Source={StaticResource Localization}}"/>
+                                    <Setter Property="AutomationProperties.Name" Value="{Binding [mapPanel_currentPart_zoom], Source={StaticResource Localization}}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SelectedPartNode.Kind}" Value="Polygon">
+                                            <Setter Property="ToolTip" Value="{Binding [geometryDetails_polygon_zoom], Source={StaticResource Localization}}"/>
+                                            <Setter Property="AutomationProperties.Name" Value="{Binding [geometryDetails_polygon_zoom], Source={StaticResource Localization}}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <iconPacks:PackIconMaterial Kind="MagnifyExpand"/>
+                        </Button>
+                        <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
+                        <Button Command="{Binding DeleteSelectedPartNodeCommand}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat}">
+                                    <Setter Property="ToolTip" Value="{Binding [mapPanel_currentPart_delete], Source={StaticResource Localization}}"/>
+                                    <Setter Property="AutomationProperties.Name" Value="{Binding [mapPanel_currentPart_delete], Source={StaticResource Localization}}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SelectedPartNode.Kind}" Value="Polygon">
+                                            <Setter Property="ToolTip" Value="{Binding [geometryDetails_polygon_delete], Source={StaticResource Localization}}"/>
+                                            <Setter Property="AutomationProperties.Name" Value="{Binding [geometryDetails_polygon_delete], Source={StaticResource Localization}}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <iconPacks:PackIconMaterial Kind="TrashCanOutline"/>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <ListBox x:Name="partList"
+                         ItemsSource="{Binding PartNodes}"
+                         SelectedItem="{Binding SelectedPartNode, Mode=TwoWay}"
+                         SelectionChanged="PartList_SelectionChanged"
+                         Style="{StaticResource IRI.Maptor.Styles.ListBox.Plain}"
+                         VirtualizingPanel.IsVirtualizing="True"
+                         VirtualizingPanel.VirtualizationMode="Recycling"
+                         ScrollViewer.CanContentScroll="True">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem" BasedOn="{StaticResource IRI.Maptor.Styles.ListBoxItem.Row}">
+                            <!--a part with a point that is not a coordinate has to be put right before another is shown-->
+                            <Setter Property="IsEnabled" Value="True"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding DataContext.HasInvalidPoints, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel x:Name="line" LastChildFill="True">
+                                <!--how many points; then a mark when it cannot be a geometry yet-->
+                                <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Margin="6,0,0,0"
+                                           FlowDirection="LeftToRight"
+                                           FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"
+                                           Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                                           Text="{Binding PointCount, Converter={StaticResource localizedNumberConverter}}"/>
+                                <iconPacks:PackIconMaterial x:Name="invalidMark" DockPanel.Dock="Right" Kind="AlertCircleOutline"
+                                                            Width="12" Height="12" VerticalAlignment="Center" Margin="6,0,0,0"
+                                                            Foreground="{DynamicResource IRI.Maptor.Brushes.Invalid}"
+                                                            ToolTip="{Binding [geometryDetails_parts_invalid], Source={StaticResource Localization}}"
+                                                            Visibility="Collapsed"/>
+                                <iconPacks:PackIconMaterial x:Name="kindIcon" Kind="VectorPolyline"
+                                                            Width="12" Height="12" VerticalAlignment="Center" Margin="0,0,6,0"
+                                                            Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
+                                <TextBlock x:Name="title" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                           Style="{StaticResource editorTextBlockStyle}"
+                                           FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}">
+                                    <TextBlock.Text>
+                                        <MultiBinding Converter="{StaticResource localizedFormatConverter}" ConverterParameter="geometryDetails_tree_part">
+                                            <Binding Path="Number"/>
                                         </MultiBinding>
-                                    </Setter.Value>
-                                </Setter>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding PolygonCountForDisplay}" Value="0">
-                                        <Setter Property="Text" Value="{Binding [geometryDetails_polygons_noPolygon], Source={StaticResource Localization}}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                    <TextBlock VerticalAlignment="Center" FontStyle="Italic" Margin="0,0,0,0">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock" BasedOn="{StaticResource editorTextBlockStyle}">
-                                <Setter Property="Text" Value=""/>
-                                <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Valid}"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding CurrentPolygonIsValid}" Value="True">
-                                        <Setter Property="Text" Value="{Binding [geometryDetails_polygons_valid], Source={StaticResource Localization}}"/>
-                                        <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Valid}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding CurrentPolygonIsValid, FallbackValue=False}" Value="False">
-                                        <Setter Property="Text" Value="{Binding [geometryDetails_polygons_invalid], Source={StaticResource Localization}}"/>
-                                        <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Invalid}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                </StackPanel>
-            </StackPanel>
-        </Border>
-        <!-- Geometry parts -->
-
-        <Border Grid.Row="1" BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,0,0,1"
-                FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="4">
-            <TextBlock Text="{Binding [geometryDetails_parts_title], Source={StaticResource Localization}}" VerticalAlignment="Center" FontWeight="Bold" Margin="0,4,10,4" Style="{StaticResource editorTextBlockStyle}"/>
-            <!--navigation | view | add | delete-->
-            <StackPanel Orientation="Horizontal" >
-                <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
-                            ToolTip="{Binding [mapPanel_currentPart_goToPreviousPart], Source={StaticResource Localization}}"
-                            Command="{Binding GoToPreviousPartCommand}"
-                            IsEnabled="{Binding IsPreviousPartAvailable}">
-                    <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronPrevious}"/>
-                </Button>
-                <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
-                            ToolTip="{Binding [mapPanel_currentPart_goToNextPart], Source={StaticResource Localization}}"
-                            Command="{Binding GoToNextPartCommand}"
-                            IsEnabled="{Binding IsNextPartAvailable}">
-                    <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronNext}"/>
-                </Button>
-                <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
-                <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
-                            ToolTip="{Binding [mapPanel_currentPart_zoom], Source={StaticResource Localization}}"
-                            Command="{Binding ZoomToCurrentPartCommand}"
-                            IsEnabled="{Binding CurrentPart, Converter={StaticResource notNullToBoolConverter}}">
-                    <iconPacks:PackIconMaterial Kind="MagnifyExpand"/>
-                </Button>
-                <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
-                            ToolTip="{Binding [mapPanel_currentPart_add], Source={StaticResource Localization}}"
-                            Command="{Binding AddPartCommand}">
-                    <iconPacks:PackIconMaterial Kind="VectorSquarePlus"/>
-                </Button>
-                <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
-                <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat}"
-                            ToolTip="{Binding [mapPanel_currentPart_delete], Source={StaticResource Localization}}"
-                            Command="{Binding DeletePartCommand}"
-                            CommandParameter="{Binding CurrentPart}"
-                            IsEnabled="{Binding CurrentPart, Converter={StaticResource notNullToBoolConverter}}">
-                    <iconPacks:PackIconMaterial Kind="TrashCanOutline"/>
-                </Button>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock VerticalAlignment="Center" 
-                                    TextBlock.TextAlignment="Right" Margin="0,0,8,0">
-                    <TextBlock.Style>
-                        <Style TargetType="TextBlock" BasedOn="{StaticResource editorTextBlockStyle}">
-                            <Setter Property="Text">
-                                <Setter.Value>
-                                    <MultiBinding Converter="{StaticResource localizedFormatConverter}" ConverterParameter="geometryDetails_parts_format">
-                                        <Binding Path="CurrentPartNumber"/>
-                                        <Binding Path="TotalPartCount"/>
-                                    </MultiBinding>
-                                </Setter.Value>
-                            </Setter>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding TotalPartCount}" Value="0">
-                                    <Setter Property="Text" Value="{Binding [geometryDetails_parts_noParts], Source={StaticResource Localization}}"/>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </DockPanel>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Kind}" Value="Polygon">
+                                    <Setter TargetName="kindIcon" Property="Kind" Value="VectorPolygon"/>
+                                    <Setter TargetName="title" Property="FontWeight" Value="SemiBold"/>
+                                    <Setter TargetName="title" Property="Text">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource localizedFormatConverter}" ConverterParameter="geometryDetails_tree_polygon">
+                                                <Binding Path="Number"/>
+                                            </MultiBinding>
+                                        </Setter.Value>
+                                    </Setter>
                                 </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-                <TextBlock VerticalAlignment="Center" FontStyle="Italic" Margin="0,0,0,0">
-                    <TextBlock.Style>
-                        <Style TargetType="TextBlock" BasedOn="{StaticResource editorTextBlockStyle}">
-                            <Setter Property="Text" Value=""/>
-                            <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Valid}"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding CurrentPartIsValid}" Value="True">
-                                    <Setter Property="Text" Value="{Binding [geometryDetails_parts_valid], Source={StaticResource Localization}}"/>
-                                    <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Valid}"/>
+                                <DataTrigger Binding="{Binding Kind}" Value="OuterRing">
+                                    <Setter TargetName="kindIcon" Property="Kind" Value="VectorSquare"/>
+                                    <Setter TargetName="title" Property="Text" Value="{Binding [geometryDetails_tree_outerRing], Source={StaticResource Localization}}"/>
                                 </DataTrigger>
-                                <DataTrigger Binding="{Binding CurrentPartIsValid}" Value="False">
-                                    <Setter Property="Text" Value="{Binding [geometryDetails_parts_invalid], Source={StaticResource Localization}}"/>
-                                    <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Invalid}"/>
+                                <DataTrigger Binding="{Binding Kind}" Value="Hole">
+                                    <Setter TargetName="kindIcon" Property="Kind" Value="CircleOutline"/>
+                                    <Setter TargetName="title" Property="Text">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource localizedFormatConverter}" ConverterParameter="geometryDetails_tree_hole">
+                                                <Binding Path="Number"/>
+                                            </MultiBinding>
+                                        </Setter.Value>
+                                    </Setter>
                                 </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-            </StackPanel>
-            <iconPacks:PackIconMaterial Kind="{Binding GeometryType, Converter={StaticResource geometryTypeToMaterialIconConverter}, FallbackValue=Null}"
-                                        Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}" Foreground="{DynamicResource MahApps.Brushes.Accent}"
-                                        Width="18" Height="18"/>
-            </StackPanel>
+                                <DataTrigger Binding="{Binding IsNested}" Value="True">
+                                    <Setter TargetName="line" Property="Margin" Value="14,0,0,0"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsValid}" Value="False">
+                                    <Setter TargetName="invalidMark" Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
         </Border>
 
         <!-- SRS Selection and Current Point Editor Section -->
-        <Border Grid.Row="2" BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,0,0,0" Padding="0" Margin="0,0,0,4"
+        <Border Grid.Row="0" Grid.ColumnSpan="2" BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,0,0,0" Padding="0" Margin="0,0,0,4"
                 FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
             <Grid >
                 <StackPanel Margin="0">
@@ -383,7 +361,7 @@
         </Border>
 
         <!-- Coordinate grid -->
-        <DataGrid Grid.Row="3" x:Name="dataGrid"
+        <DataGrid Grid.Row="1" Grid.Column="1" x:Name="dataGrid"
                   FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }"
                   ItemsSource="{Binding Points}"
                   SelectedItem="{Binding SelectedPoint, Mode=TwoWay}"
@@ -584,7 +562,7 @@
 
         <!-- Grid's buttons: first, previous, counter, next, last | zoom, pan, copy | insert | delete.
              Plain background and CircleLight buttons, like the rows above and the feature table footer. -->
-        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Stretch" Margin="0,4,0,0"
+        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Stretch" Margin="0,4,0,0"
                     FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
 
             <ToggleButton Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}" 

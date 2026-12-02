@@ -4999,4 +4999,16 @@
   <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
     <value>انتقل إلى النقطة الأخيرة</value>
   </data>
+  <data name="geometryDetails_tree_polygon" xml:space="preserve">
+    <value>مضلع {0}</value>
+  </data>
+  <data name="geometryDetails_tree_outerRing" xml:space="preserve">
+    <value>الحلقة الخارجية</value>
+  </data>
+  <data name="geometryDetails_tree_hole" xml:space="preserve">
+    <value>الفجوة {0}</value>
+  </data>
+  <data name="geometryDetails_tree_part" xml:space="preserve">
+    <value>الجزء {0}</value>
+  </data>
 </root>

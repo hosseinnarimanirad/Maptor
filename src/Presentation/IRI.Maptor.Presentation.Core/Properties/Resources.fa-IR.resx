@@ -5058,4 +5058,16 @@
   <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
     <value>رفتن به نقطه آخر</value>
   </data>
+  <data name="geometryDetails_tree_polygon" xml:space="preserve">
+    <value>چندضلعی {0}</value>
+  </data>
+  <data name="geometryDetails_tree_outerRing" xml:space="preserve">
+    <value>حلقه بیرونی</value>
+  </data>
+  <data name="geometryDetails_tree_hole" xml:space="preserve">
+    <value>حفره {0}</value>
+  </data>
+  <data name="geometryDetails_tree_part" xml:space="preserve">
+    <value>بخش {0}</value>
+  </data>
 </root>

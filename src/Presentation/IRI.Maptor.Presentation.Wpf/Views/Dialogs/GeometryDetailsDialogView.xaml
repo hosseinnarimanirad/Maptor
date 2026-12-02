@@ -12,7 +12,7 @@
     Style="{StaticResource IRI.Maptor.Styles.MetroWindow.Dialog}"
     Title="{Binding [dialog_geometryDetails_title], Source={StaticResource Localization}}"
     SizeToContent="Manual" ResizeMode="CanResizeWithGrip"
-    Width="780" Height="640" MinWidth="620" MinHeight="480" MaxWidth="1200"
+    Width="960" Height="640" MinWidth="700" MinHeight="480" MaxWidth="1200"
     ShowMaxRestoreButton="True"
     WindowStartupLocation="CenterOwner" >
     <mahApp:MetroWindow.Resources>

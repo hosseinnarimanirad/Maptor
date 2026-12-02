@@ -29,6 +29,7 @@ public class GeometryEditorViewModel : Notifier
             if (_featureLayer != null)
             {
                 _featureLayer.LocateablesReconstructed -= FeatureLayer_LocateablesReconstructed;
+                _featureLayer.OnGeometryChanged -= RefreshPartNodes;
             }
 
             _featureLayer = value;
@@ -37,6 +38,10 @@ public class GeometryEditorViewModel : Notifier
             if (_featureLayer != null)
             {
                 _featureLayer.LocateablesReconstructed += FeatureLayer_LocateablesReconstructed;
+
+                // a point added to or taken from a part changes its line of the list (LocateablesReconstructed is
+                // not raised for a point added at the end)
+                _featureLayer.OnGeometryChanged += RefreshPartNodes;
             }
 
             // Initialize SRS components if not already initialized
@@ -148,6 +153,8 @@ public class GeometryEditorViewModel : Notifier
         SyncPolygonIndex();
 
         RefreshPoints();
+
+        RefreshPartNodes();
 
         var vertices = editableFeatureLayer.GetVertices();
 
@@ -281,6 +288,157 @@ public class GeometryEditorViewModel : Notifier
 
         return Geometry?.HasM() ?? false;
     }
+
+    #endregion
+
+
+    #region The list of polygons, rings and parts
+
+    /// <summary>
+    /// What the geometry is made of, as a list beside the points: the polygons of a multipolygon each followed by
+    /// its rings, the rings of a polygon, or the parts of a multi-line. The selected line is the polygon and part
+    /// whose points are shown; selecting another one shows its points.
+    /// </summary>
+    public ObservableCollection<GeometryPartNode> PartNodes { get; } = new();
+
+    // set while this class itself moves the selection or the indexes, so that one does not answer the other
+    private bool _isSyncingPartNode;
+
+    private GeometryPartNode? _selectedPartNode;
+    public GeometryPartNode? SelectedPartNode
+    {
+        get => _selectedPartNode;
+        set
+        {
+            // a list that is being filled again says "nothing selected" for a moment: the selection is this class's
+            if (value is null || ReferenceEquals(_selectedPartNode, value))
+                return;
+
+            _selectedPartNode = value;
+
+            RaisePropertyChanged();
+
+            if (_isSyncingPartNode)
+                return;
+
+            _isSyncingPartNode = true;
+
+            try
+            {
+                if (value.PolygonIndex is int polygon && polygon != CurrentPolygonIndex)
+                    CurrentPolygonIndex = polygon;
+
+                // a polygon shows its outer ring
+                var part = value.PartIndex ?? 0;
+
+                if (part != CurrentPartIndex)
+                    CurrentPartIndex = part;
+            }
+            finally
+            {
+                _isSyncingPartNode = false;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Brings the list up to date with the geometry. While the geometry keeps its shape (a point was added, removed)
+    /// the lines are kept and only their counts change, so the list does not jump; otherwise it is made again.
+    /// </summary>
+    private void RefreshPartNodes()
+    {
+        var fresh = GeometryPartNode.ListOf(Geometry);
+
+        var sameShape = fresh.Count == PartNodes.Count;
+
+        for (int i = 0; sameShape && i < fresh.Count; i++)
+            sameShape = fresh[i].IsSamePlaceAs(PartNodes[i]);
+
+        if (sameShape)
+        {
+            for (int i = 0; i < fresh.Count; i++)
+            {
+                PartNodes[i].PointCount = fresh[i].PointCount;
+                PartNodes[i].IsValid = fresh[i].IsValid;
+            }
+        }
+        else
+        {
+            _isSyncingPartNode = true;
+
+            try
+            {
+                PartNodes.Clear();
+
+                foreach (var node in fresh)
+                    PartNodes.Add(node);
+            }
+            finally
+            {
+                _isSyncingPartNode = false;
+            }
+        }
+
+        SyncSelectedPartNode();
+    }
+
+    /// <summary>
+    /// Selects the line of the current polygon and part. A selected polygon stays selected while its outer ring is
+    /// the part shown (that is what selecting a polygon shows); in every other case the ring or part itself.
+    /// </summary>
+    private void SyncSelectedPartNode()
+    {
+        if (_isSyncingPartNode)
+            return;
+
+        GeometryPartNode? wanted = null;
+
+        if (_selectedPartNode is { Kind: GeometryPartKind.Polygon } polygon && polygon.PolygonIndex == CurrentPolygonIndex && CurrentPartIndex == 0)
+            wanted = PartNodes.FirstOrDefault(n => n.IsSamePlaceAs(polygon));
+
+        wanted ??= PartNodes.FirstOrDefault(n => n.Kind != GeometryPartKind.Polygon && n.PolygonIndex == CurrentPolygonIndex && n.PartIndex == CurrentPartIndex);
+
+        if (ReferenceEquals(wanted, _selectedPartNode))
+            return;
+
+        _selectedPartNode = wanted;
+
+        RaisePropertyChanged(nameof(SelectedPartNode));
+    }
+
+    private bool SelectedNodeIsPolygon => _selectedPartNode?.Kind == GeometryPartKind.Polygon;
+
+    private RelayCommand? _deleteSelectedPartNodeCommand;
+
+    /// <summary>
+    /// Deletes what is selected in the list: a polygon of a multipolygon, a hole, or a part. An outer ring is not
+    /// deleted by itself (that would make the first hole the polygon): its polygon is.
+    /// </summary>
+    public RelayCommand DeleteSelectedPartNodeCommand =>
+        _deleteSelectedPartNodeCommand ??= new RelayCommand(param =>
+        {
+            if (SelectedNodeIsPolygon)
+                DeletePolygonCommand.Execute(CurrentPolygon);
+            else
+                DeletePartCommand.Execute(CurrentPart);
+        },
+        param => _selectedPartNode is { } node && !HasInvalidPoints && node.Kind switch
+        {
+            GeometryPartKind.Polygon => CurrentPolygon != null && TotalPolygonCount > 1,
+            GeometryPartKind.OuterRing => false,
+            _ => CurrentPart != null && TotalPartCount > 1 && DeletePartCommand.CanExecute(CurrentPart)
+        });
+
+    private RelayCommand? _zoomToSelectedPartNodeCommand;
+    public RelayCommand ZoomToSelectedPartNodeCommand =>
+        _zoomToSelectedPartNodeCommand ??= new RelayCommand(param =>
+        {
+            if (SelectedNodeIsPolygon)
+                ZoomToCurrentPolygonCommand.Execute(null);
+            else
+                ZoomToCurrentPartCommand.Execute(null);
+        },
+        param => _selectedPartNode != null && (SelectedNodeIsPolygon ? CurrentPolygon != null : CurrentPart != null));
 
     #endregion
 
@@ -437,6 +595,8 @@ public class GeometryEditorViewModel : Notifier
         RaisePropertyChanged(nameof(IsNextPartAvailable));
         RaisePropertyChanged(nameof(IsPreviousPartAvailable));
         RaisePropertyChanged(nameof(CurrentPartIsValid));
+
+        SyncSelectedPartNode();
     }
 
     private void RaisePropertyChangedForMultiPolygonSection()
@@ -780,6 +940,7 @@ public class GeometryEditorViewModel : Notifier
             RefreshPoints();
         }
 
+        RefreshPartNodes();
 
         //// Preserve page and selection when refreshing due to reconstruction
         //RefreshPointsFromCurrentPart();

@@ -96,6 +96,13 @@ public partial class GeometryEditorView : NotifiableUserControl
         RequestCopyCoordinate?.Invoke(pointInfo);
     }
 
+    // the line of a vertex picked on the map may be out of sight in a long list
+    private void PartList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (partList.SelectedItem is { } selected)
+            partList.ScrollIntoView(selected);
+    }
+
     //
     private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
     { 

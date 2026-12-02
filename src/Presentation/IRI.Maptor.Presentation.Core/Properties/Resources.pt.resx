@@ -4999,4 +4999,16 @@
   <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
     <value>Ir para o último ponto</value>
   </data>
+  <data name="geometryDetails_tree_polygon" xml:space="preserve">
+    <value>Polígono {0}</value>
+  </data>
+  <data name="geometryDetails_tree_outerRing" xml:space="preserve">
+    <value>Anel exterior</value>
+  </data>
+  <data name="geometryDetails_tree_hole" xml:space="preserve">
+    <value>Furo {0}</value>
+  </data>
+  <data name="geometryDetails_tree_part" xml:space="preserve">
+    <value>Parte {0}</value>
+  </data>
 </root>

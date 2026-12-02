@@ -4999,4 +4999,16 @@
   <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
     <value>آخری پوائنٹ پر جائیں</value>
   </data>
+  <data name="geometryDetails_tree_polygon" xml:space="preserve">
+    <value>کثیر الاضلاع {0}</value>
+  </data>
+  <data name="geometryDetails_tree_outerRing" xml:space="preserve">
+    <value>بیرونی حلقہ</value>
+  </data>
+  <data name="geometryDetails_tree_hole" xml:space="preserve">
+    <value>سوراخ {0}</value>
+  </data>
+  <data name="geometryDetails_tree_part" xml:space="preserve">
+    <value>حصہ {0}</value>
+  </data>
 </root>

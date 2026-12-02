@@ -4999,4 +4999,16 @@
   <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
     <value>Перейти к последней точке</value>
   </data>
+  <data name="geometryDetails_tree_polygon" xml:space="preserve">
+    <value>Полигон {0}</value>
+  </data>
+  <data name="geometryDetails_tree_outerRing" xml:space="preserve">
+    <value>Внешнее кольцо</value>
+  </data>
+  <data name="geometryDetails_tree_hole" xml:space="preserve">
+    <value>Отверстие {0}</value>
+  </data>
+  <data name="geometryDetails_tree_part" xml:space="preserve">
+    <value>Часть {0}</value>
+  </data>
 </root>

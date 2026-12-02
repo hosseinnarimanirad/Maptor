@@ -4999,4 +4999,16 @@
   <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
     <value>بڕۆ بۆ دوایین خال</value>
   </data>
+  <data name="geometryDetails_tree_polygon" xml:space="preserve">
+    <value>بڕگە {0}</value>
+  </data>
+  <data name="geometryDetails_tree_outerRing" xml:space="preserve">
+    <value>ئەڵقەی دەرەکی</value>
+  </data>
+  <data name="geometryDetails_tree_hole" xml:space="preserve">
+    <value>کون {0}</value>
+  </data>
+  <data name="geometryDetails_tree_part" xml:space="preserve">
+    <value>بەش {0}</value>
+  </data>
 </root>

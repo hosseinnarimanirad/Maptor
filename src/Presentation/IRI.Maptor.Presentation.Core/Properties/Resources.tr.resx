@@ -4999,4 +4999,16 @@
   <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
     <value>Son Noktaya Git</value>
   </data>
+  <data name="geometryDetails_tree_polygon" xml:space="preserve">
+    <value>Çokgen {0}</value>
+  </data>
+  <data name="geometryDetails_tree_outerRing" xml:space="preserve">
+    <value>Dış halka</value>
+  </data>
+  <data name="geometryDetails_tree_hole" xml:space="preserve">
+    <value>Delik {0}</value>
+  </data>
+  <data name="geometryDetails_tree_part" xml:space="preserve">
+    <value>Parça {0}</value>
+  </data>
 </root>

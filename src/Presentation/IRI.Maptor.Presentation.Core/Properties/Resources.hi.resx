@@ -4999,4 +4999,16 @@
   <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
     <value>अंतिम बिंदु पर जाएँ</value>
   </data>
+  <data name="geometryDetails_tree_polygon" xml:space="preserve">
+    <value>बहुभुज {0}</value>
+  </data>
+  <data name="geometryDetails_tree_outerRing" xml:space="preserve">
+    <value>बाहरी वलय</value>
+  </data>
+  <data name="geometryDetails_tree_hole" xml:space="preserve">
+    <value>छिद्र {0}</value>
+  </data>
+  <data name="geometryDetails_tree_part" xml:space="preserve">
+    <value>भाग {0}</value>
+  </data>
 </root>

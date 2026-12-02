@@ -4999,4 +4999,16 @@
   <data name="geometryDetails_currentPoint_goToLastPoint" xml:space="preserve">
     <value>转到最后一点</value>
   </data>
+  <data name="geometryDetails_tree_polygon" xml:space="preserve">
+    <value>多边形 {0}</value>
+  </data>
+  <data name="geometryDetails_tree_outerRing" xml:space="preserve">
+    <value>外环</value>
+  </data>
+  <data name="geometryDetails_tree_hole" xml:space="preserve">
+    <value>孔 {0}</value>
+  </data>
+  <data name="geometryDetails_tree_part" xml:space="preserve">
+    <value>第 {0} 部分</value>
+  </data>
 </root>

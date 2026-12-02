@@ -4201,6 +4201,42 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hole {0}.
+        /// </summary>
+        public static string geometryDetails_tree_hole {
+            get {
+                return ResourceManager.GetString("geometryDetails_tree_hole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outer ring.
+        /// </summary>
+        public static string geometryDetails_tree_outerRing {
+            get {
+                return ResourceManager.GetString("geometryDetails_tree_outerRing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Part {0}.
+        /// </summary>
+        public static string geometryDetails_tree_part {
+            get {
+                return ResourceManager.GetString("geometryDetails_tree_part", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Polygon {0}.
+        /// </summary>
+        public static string geometryDetails_tree_polygon {
+            get {
+                return ResourceManager.GetString("geometryDetails_tree_polygon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No geometry.
         /// </summary>
         public static string geometryIssue_kind_noGeometry {
