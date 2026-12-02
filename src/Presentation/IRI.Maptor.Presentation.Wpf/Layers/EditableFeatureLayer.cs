@@ -497,7 +497,10 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         }
         else if (_webMercatorGeometry.Type == GeometryType.MultiPolygon)
         {
-            result = _webMercatorGeometry.Geometries![currentPolygonIndex!.Value].TryAddNewRing();
+            if (currentPolygonIndex is not int polygonIndex || polygonIndex < 0 || polygonIndex >= _webMercatorGeometry.NumberOfGeometries)
+                return false;
+
+            result = _webMercatorGeometry.Geometries![polygonIndex].TryAddNewRing();
         }
 
         if (result)
@@ -1718,12 +1721,25 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         return _webMercatorGeometry;
     }
 
+    /// <summary>
+    /// The geometry as it is being edited: the same object, with its parts and rings in the order the vertices are
+    /// kept in. For reading only; what is shown beside the map (the coordinate grid) addresses the layer by it.
+    /// </summary>
+    public Geometry GetCurrentGeometry() => _webMercatorGeometry;
+
+    /// <summary>
+    /// The geometry as it would be saved: a polygon's rings turned the right way round. A copy when a ring could be
+    /// turned, so the geometry being edited keeps the order of its points (its vertices are addressed by that order);
+    /// the edited geometry itself is turned only when the edit is finished (<see cref="FinishEditing"/>).
+    /// </summary>
     public Geometry GetFinalFixedGeometry()
     {
         var result = GetLastGeometry();
 
         if (result.IsRingBase())
         {
+            result = result.Clone();
+
             result.FixPolygonRingOrientations();
         }
 
@@ -1840,6 +1856,10 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         RemoveMapOptions();
 
         _webMercatorGeometry.ClearEmptyGeometries();
+
+        // only now, when nothing is addressed by the order of the points any more
+        if (_webMercatorGeometry.IsRingBase())
+            _webMercatorGeometry.FixPolygonRingOrientations();
 
         RequestFinishEditing?.Invoke(_webMercatorGeometry);
     }
@@ -2111,15 +2131,20 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         if (_vertices.Values != null)
             return partIndex == 0 ? _vertices.Values.ToList() : new List<Locateable>();
 
-        // Multi-polygon geometry
-        if (polygonIndex != null && _vertices.Collections != null && polygonIndex >= 0 && polygonIndex < _vertices.Collections.Count)
+        // Multi-polygon geometry: a ring of that polygon, or nothing (never the part of the geometry at the ring's index)
+        if (polygonIndex != null)
         {
-            var polygon = _vertices.Collections[polygonIndex.Value];
-
-            if (polygon != null && partIndex >= 0 && partIndex < polygon.Collections?.Count)
+            if (_vertices.Collections != null && polygonIndex >= 0 && polygonIndex < _vertices.Collections.Count)
             {
-                return polygon.Collections[partIndex].GetFlattenCollection();
+                var polygon = _vertices.Collections[polygonIndex.Value];
+
+                if (polygon != null && partIndex >= 0 && partIndex < polygon.Collections?.Count)
+                {
+                    return polygon.Collections[partIndex].GetFlattenCollection();
+                }
             }
+
+            return new List<Locateable>();
         }
 
         // Multi-part geometry
@@ -2242,6 +2267,33 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// Deletes one ring of one polygon of a multipolygon. (<see cref="TryDeletePartByIndex"/> deletes a part of the
+    /// geometry itself: for a multipolygon that is a whole polygon.)
+    /// </summary>
+    public bool TryDeleteRing(int polygonIndex, int ringIndex)
+    {
+        if (_webMercatorGeometry?.Type != GeometryType.MultiPolygon)
+            return false;
+
+        if (polygonIndex < 0 || polygonIndex >= _webMercatorGeometry.NumberOfGeometries)
+            return false;
+
+        var polygon = _webMercatorGeometry.Geometries![polygonIndex];
+
+        if (ringIndex < 0 || ringIndex >= polygon.NumberOfGeometries)
+            return false;
+
+        if (!polygon.TryRemovePart(polygon.Geometries![ringIndex]))
+            return false;
+
+        MakePathGeometry();
+        ReconstructLocateables();
+        RequestRefresh?.Invoke(this);
+
+        return true;
     }
 
     #endregion

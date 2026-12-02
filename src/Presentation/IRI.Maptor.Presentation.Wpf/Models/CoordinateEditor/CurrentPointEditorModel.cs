@@ -360,8 +360,9 @@ public class CurrentPointEditorModel : Notifier
                     return false;
             }
 
-            // Convert to Web Mercator
-            Point webMercatorPoint = SrsViewModel.ConvertToWebMercator(x, y, UtmZone);
+            // Convert to Web Mercator, in the selected UTM zone: the one the boxes were filled in
+            // (UpdateFromSelectedPoint), not the zone the point itself falls in
+            Point webMercatorPoint = SrsViewModel.ConvertToWebMercator(x, y);
 
             // Update Locateable
             CurrentPoint.MoveTo(webMercatorPoint.X, webMercatorPoint.Y);

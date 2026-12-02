@@ -75,7 +75,9 @@ public class GeometryEditorViewModel : Notifier
     }
 
 
-    public Geometry<Point>? Geometry => _featureLayer?.GetFinalFixedGeometry();
+    // the geometry as it is edited, with its polygons, parts and points in the layer's own order: every index here
+    // (polygon, part, point) is an index into the layer
+    public Geometry<Point>? Geometry => _featureLayer?.GetCurrentGeometry();
 
     public bool IsEmptyGeometry => this.Geometry.IsNullOrEmpty() || this.HasNoPoints;
 
@@ -144,6 +146,8 @@ public class GeometryEditorViewModel : Notifier
     public GeometryEditorViewModel(EditableFeatureLayer editableFeatureLayer)
     {
         this.FeatureLayer = editableFeatureLayer;
+
+        SyncPolygonIndex();
 
         RefreshPoints();
 
@@ -421,6 +425,17 @@ public class GeometryEditorViewModel : Notifier
             RaisePropertyChangedForMultiPartSection();
             RaisePropertyChangedForMultiPolygonSection();
         }
+    }
+
+    /// <summary>
+    /// Keeps the polygon index with the geometry: a polygon of a multipolygon (the first one to begin with), and none
+    /// for every other type. The geometry can become a multipolygon, or stop being one, while it is edited.
+    /// </summary>
+    private void SyncPolygonIndex()
+    {
+        var count = TotalPolygonCount;
+
+        _currentPolygonIndex = count > 0 ? Math.Clamp(_currentPolygonIndex ?? 0, 0, count - 1) : null;
     }
 
     public int? CurrentPolygonNumber => CurrentPolygonIndex + 1;
@@ -735,6 +750,10 @@ public class GeometryEditorViewModel : Notifier
         if (partIndex < 0 && localIndex < 0)
             return;
 
+        // in a multipolygon the part is a ring of one polygon: that polygon first
+        if (pointAddress.PolygonIndex is int polygonIndex && polygonIndex != CurrentPolygonIndex)
+            CurrentPolygonIndex = polygonIndex;
+
         // Switch to the correct part if needed
         if (partIndex != CurrentPartIndex)
             CurrentPartIndex = partIndex;
@@ -818,6 +837,10 @@ public class GeometryEditorViewModel : Notifier
     /// </summary>
     private void FeatureLayer_LocateablesReconstructed()
     {
+        SyncPolygonIndex();
+
+        RaisePropertyChangedForMultiPolygonSection();
+
         // Validate and adjust CurrentPartIndex if needed
         if (TotalPartCount == 0 && _currentPartIndex != 0)
         {
@@ -1277,8 +1300,12 @@ public class GeometryEditorViewModel : Notifier
             bool wasCurrentPart = indexToDelete == CurrentPartIndex;
             bool wasLastPart = indexToDelete == TotalPartCount - 1;
 
-            // Delete the part from the geometry - this will trigger ReconstructLocateables()
-            bool success = FeatureLayer.TryDeletePartByIndex(indexToDelete);
+            // Delete the part from the geometry - this will trigger ReconstructLocateables().
+            // The parts listed for a multipolygon are the rings of its current polygon, so there the ring of that
+            // polygon is deleted; a part of the multipolygon itself is a whole polygon (DeletePolygonCommand).
+            bool success = CurrentPolygonIndex is int polygonIndex
+                ? FeatureLayer.TryDeleteRing(polygonIndex, indexToDelete)
+                : FeatureLayer.TryDeletePartByIndex(indexToDelete);
 
             if (success)
             {
@@ -1387,7 +1414,8 @@ public class GeometryEditorViewModel : Notifier
                 int newPolygonIndex = TotalPolygonCount - 1;
                 // Add a point (0,0) to the new part
                 // AddVertexToPart will directly manipulate the geometry and trigger ReconstructLocateables()
-                var newPointLocatable = FeatureLayer.AddVertexToPart(GetNewPoint(), newPolygonIndex, CurrentPartIndex);
+                // the new polygon has one ring, whatever ring of the current polygon is shown
+                var newPointLocatable = FeatureLayer.AddVertexToPart(GetNewPoint(), newPolygonIndex, 0);
 
                 if (newPointLocatable != null)
                 {
@@ -1397,7 +1425,7 @@ public class GeometryEditorViewModel : Notifier
 
                     // After CurrentPartIndex changes, RefreshPointsFromCurrentPart() is called
                     // Wait a moment for the Points collection to refresh, then select the new point
-                    var refreshedPoints = FeatureLayer.GetLocateablesForPart(newPolygonIndex, CurrentPartIndex);
+                    var refreshedPoints = FeatureLayer.GetLocateablesForPart(newPolygonIndex, 0);
                     if (refreshedPoints.Count > 0)
                     {
                         // Select the newly added point (first point in the new part)
@@ -1421,70 +1449,21 @@ public class GeometryEditorViewModel : Notifier
             if (FeatureLayer == null)
                 return;
 
-            int indexToDelete = -1;
-
-            // Extract part index from parameter
-            if (param is IGeometry part)
-            {
-                indexToDelete = Parts?.IndexOf(part) ?? -1;
-            }
-            else if (param is int partIndex)
-            {
-                indexToDelete = partIndex;
-            }
-
-            if (HasNoParts || indexToDelete < 0 || indexToDelete >= TotalPartCount)
+            // the current polygon: a part of the multipolygon itself
+            if (CurrentPolygonIndex is not int indexToDelete || indexToDelete >= TotalPolygonCount)
                 return;
 
-            // Store state before deletion
-            int oldPartCount = TotalPartCount;
-            bool wasCurrentPart = indexToDelete == CurrentPartIndex;
-            bool wasLastPart = indexToDelete == TotalPartCount - 1;
+            // this will trigger ReconstructLocateables(): the polygon index is kept in range there (the polygon
+            // that took the deleted one's place, or the last one)
+            if (!FeatureLayer.TryDeletePartByIndex(indexToDelete))
+                return;
 
-            // Delete the part from the geometry - this will trigger ReconstructLocateables()
-            bool success = FeatureLayer.TryDeletePartByIndex(indexToDelete);
+            // another polygon is shown now: its first ring
+            CurrentPartIndex = 0;
 
-            if (success)
-            {
-                // After LocateablesReconstructed event fires and refreshes Points,
-                // update CurrentPartIndex appropriately
-                int newPartCount = TotalPartCount;
-
-                if (newPartCount == 0)
-                {
-                    // All parts deleted
-                    CurrentPartIndex = 0;
-                }
-                else if (wasCurrentPart)
-                {
-                    // Deleted the current part
-                    if (wasLastPart && CurrentPartIndex > 0)
-                    {
-                        // Was last part, move to previous part
-                        CurrentPartIndex = CurrentPartIndex - 1;
-                    }
-                    else if (!wasLastPart)
-                    {
-                        // Was not last part, stay at same index (which now points to next part)
-                        CurrentPartIndex = CurrentPartIndex;
-                    }
-                    else
-                    {
-                        // Was last part but it was the only part, set to 0
-                        CurrentPartIndex = 0;
-                    }
-                }
-                else if (indexToDelete < CurrentPartIndex)
-                {
-                    // Deleted part was before current part, decrement index
-                    CurrentPartIndex = CurrentPartIndex - 1;
-                }
-                // If deleted part was after current part, CurrentPartIndex stays the same
-
-                // Notify that CurrentPart has changed
-                RaisePropertyChangedForDataGridSection();
-                RaisePropertyChangedForMultiPartSection();
-            }
+            RaisePropertyChangedForDataGridSection();
+            RaisePropertyChangedForMultiPartSection();
+            RaisePropertyChangedForMultiPolygonSection();
         });
 
 

@@ -36,7 +36,7 @@ public class EditableFeatureLayerEditTest
     /// and again afterwards: the vertex marker's animations come from that cache, and ones made on another test's
     /// finished thread cannot be used here (the same reason as in IdentifyGeometryStripViewTest).
     /// </summary>
-    private static void RunWithOwnStyles(Action body)
+    internal static void RunWithOwnStyles(Action body)
     {
         static void ClearCache()
         {

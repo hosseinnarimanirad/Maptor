@@ -423,7 +423,12 @@ public class GeometryDetailsViewModel : Notifier
     public RelayCommand CancelEditingCommand =>
         _cancelEditingCommand ??= new RelayCommand(param =>
         {
-            _editableFeatureLayer.CancelDrawing();
+            // a sketch is cancelled by the map's drawing session, an edit by the layer itself
+            if (_editableFeatureLayer.Options.IsNewDrawing)
+                _editableFeatureLayer.CancelDrawing();
+            else
+                _editableFeatureLayer.CancelEditing();
+
             RequestClose?.Invoke();
         }, param => true);
 
