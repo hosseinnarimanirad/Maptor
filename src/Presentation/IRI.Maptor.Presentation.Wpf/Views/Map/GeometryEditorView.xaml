@@ -138,7 +138,7 @@
         <!-- What the geometry is made of: the polygons of a multipolygon with their rings under them, the rings of
              a polygon, the parts of a multi-line. Selecting a line shows its points; a vertex picked on the map
              selects its line. It took the place of two rows of previous / next buttons with a "2 of 5" counter. -->
-        <Border Grid.Row="0" Grid.Column="0" Width="192" Margin="0,0,6,0"
+        <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Width="192" Margin="0,0,6,0"
                 BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="1"
                 CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}"
                 FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
@@ -450,7 +450,7 @@
         <!-- One row of buttons under the list and the grid (the list had its own row until 2026-12-02): the selected
              polygon, ring or part | undo, redo | first, previous, counter, next, last | zoom, pan, copy | insert | delete.
              Plain background and CircleLight buttons, like the feature table footer. -->
-        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Stretch" Margin="0,2,0,0"
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Stretch" Margin="0,2,0,0"
                     FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
 
             <!--the selected polygon, ring or part: add polygon, add ring or part | zoom to it | delete it | its tools-->

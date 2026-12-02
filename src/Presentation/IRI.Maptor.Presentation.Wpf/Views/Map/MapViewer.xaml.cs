@@ -6661,7 +6661,7 @@ public partial class MapViewer : NotifiableUserControl
             return;
         }
 
-        var details = new GeometryDetailsViewModel(editableFeatureLayer, this._presenter.DialogService);
+        var details = new GeometryDetailsViewModel(editableFeatureLayer, this._presenter.DialogService, this._presenter.CurrentEditSubject);
 
         _geometryDetails = details;
 

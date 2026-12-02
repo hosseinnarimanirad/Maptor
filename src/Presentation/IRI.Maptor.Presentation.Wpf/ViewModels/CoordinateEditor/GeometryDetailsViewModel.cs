@@ -29,8 +29,10 @@ public class GeometryDetailsViewModel : Notifier
 
     private readonly EditableFeatureLayer _editableFeatureLayer;
 
-    public GeometryDetailsViewModel(EditableFeatureLayer editableFeatureLayer, IDialogService dialogService)
+    public GeometryDetailsViewModel(EditableFeatureLayer editableFeatureLayer, IDialogService dialogService, GeometryEditSubject? subject = null)
     {
+        Subject = subject;
+
         _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
 
         _editableFeatureLayer = editableFeatureLayer;
@@ -612,6 +614,9 @@ public class GeometryDetailsViewModel : Notifier
 
         RequestCopyCoordinate?.Invoke(locateable, mode);
     }
+
+    /// <summary>What the edit changes (layer name, feature ID), shown first in the header; null for a sketch.</summary>
+    public GeometryEditSubject? Subject { get; }
 
     /// <summary>Asks whoever shows these details (the map) to close them: their close button, Save and Cancel.</summary>
     public event Action? RequestClose;

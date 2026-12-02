@@ -710,7 +710,11 @@ public class GeometryEditorViewModelTest
 
             // and the whole pane under the map: the strip says the length, and the grid has the height that is
             // left, not all the rows
-            var pane = new IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane { DataContext = Details(layer) };
+            var pane = new IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane
+            {
+                DataContext = new GeometryDetailsViewModel(layer, DispatchProxy.Create<IDialogService, AddDataFromFileTest.DialogRecorder>(),
+                                                           new IRI.Maptor.Presentation.Wpf.Models.GeometryEditSubject("Roads", "7"))
+            };
 
             pane.Measure(new System.Windows.Size(1100, 560));
             pane.Arrange(new System.Windows.Rect(0, 0, 1100, 560));
@@ -720,6 +724,19 @@ public class GeometryEditorViewModelTest
             Assert.Equal(IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane.DefaultHeight, pane.Height);
             Assert.InRange(Descendants<System.Windows.Controls.DataGridRow>(pane).Count(), 1, 40);
             Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(pane), t => t.Text == Details(layer).LengthLabel && t.Text.Length > 0);
+
+            // what is edited comes first in the header: the layer's name and the feature's ID
+            Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(pane), t => t.Text == "Roads" && IsShown(t));
+            Assert.Contains(Descendants<System.Windows.Controls.TextBlock>(pane), t => t.Text == "#7" && IsShown(t));
+
+            // a sketch names nothing: neither shows
+            var sketchPane = new IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane { DataContext = Details(layer) };
+
+            sketchPane.Measure(new System.Windows.Size(1100, 400));
+            sketchPane.Arrange(new System.Windows.Rect(0, 0, 1100, 400));
+            sketchPane.UpdateLayout();
+
+            Assert.DoesNotContain(Descendants<System.Windows.Controls.TextBlock>(sketchPane), t => System.Text.RegularExpressions.Regex.IsMatch(t.Text, @"^#\d+$") && IsShown(t));
 
             // shown while it has details, hidden without; its keys are its own (the map's Enter, Delete and Esc leave
             // its grid alone); in a window of its own it has no resize edge, no close button and no height of its own
@@ -796,7 +813,11 @@ public class GeometryEditorViewModelTest
             {
                 using var sample = Edit(SmallThenLargeWithHole());
 
-                var samplePane = new IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane { DataContext = Details(sample) };
+                var samplePane = new IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane
+                {
+                    DataContext = new GeometryDetailsViewModel(sample, DispatchProxy.Create<IDialogService, AddDataFromFileTest.DialogRecorder>(),
+                                                               new IRI.Maptor.Presentation.Wpf.Models.GeometryEditSubject("Parcels", "1024"))
+                };
 
                 const int width = 1100, height = (int)IRI.Maptor.Presentation.Wpf.Controls.GeometryDetailsPane.DefaultHeight;
 
@@ -846,6 +867,18 @@ public class GeometryEditorViewModelTest
     }
 
     // ---- the summary: length and area ----
+
+    // shown: neither it nor anything it is in is collapsed or hidden (IsVisible needs a window)
+    private static bool IsShown(System.Windows.DependencyObject element)
+    {
+        for (var e = element; e is not null; e = System.Windows.Media.VisualTreeHelper.GetParent(e))
+        {
+            if (e is System.Windows.UIElement ui && ui.Visibility != System.Windows.Visibility.Visible)
+                return false;
+        }
+
+        return true;
+    }
 
     private static GeometryDetailsViewModel Details(EditableFeatureLayer layer)
         => new(layer, DispatchProxy.Create<IDialogService, AddDataFromFileTest.DialogRecorder>());

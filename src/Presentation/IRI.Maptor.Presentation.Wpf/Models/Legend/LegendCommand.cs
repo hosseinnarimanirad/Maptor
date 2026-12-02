@@ -428,7 +428,8 @@ public class LegendCommand : LegendCommandBase
                 return;
             }
 
-            var editResult = await map.EditAsync(geometryToEdit, map.MapSettings.EditingOptions);
+            // a drawing is a layer of its own: its name, no feature ID
+            var editResult = await map.EditAsync(geometryToEdit, map.MapSettings.EditingOptions, new GeometryEditSubject(layer.LayerName, null));
 
             if (!(editResult.IsCanceled == true))
             {

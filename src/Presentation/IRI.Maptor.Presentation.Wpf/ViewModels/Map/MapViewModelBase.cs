@@ -1936,7 +1936,8 @@ public abstract class MapViewModelBase : ViewModelBase
                     return;
                 }
 
-                var editResult = await EditAsync(geometryToEdit, MapSettings.EditingOptions);
+                var editResult = await EditAsync(geometryToEdit, MapSettings.EditingOptions,
+                    new GeometryEditSubject(selectedLayer.AssociatedLayer?.LayerName, oldFeature.Id.ToString(System.Globalization.CultureInfo.InvariantCulture)));
 
                 if (!editResult.HasNotNullResult())
                 {
@@ -3519,7 +3520,13 @@ public abstract class MapViewModelBase : ViewModelBase
         return answer == true ? result.RepairedGeometry : null;
     }
 
-    public Task<Response<Geometry<Point>>> EditAsync(Geometry<Point> geometry, EditableFeatureLayerOptions? options)
+    /// <summary>
+    /// What the current edit changes (layer name, feature ID), for the header of its geometry details; null while no
+    /// edit is on, or when the edit did not say (a sketch). Set by <see cref="EditAsync(Geometry{Point}, EditableFeatureLayerOptions?, GeometryEditSubject?)"/>.
+    /// </summary>
+    public GeometryEditSubject? CurrentEditSubject { get; private set; }
+
+    public Task<Response<Geometry<Point>>> EditAsync(Geometry<Point> geometry, EditableFeatureLayerOptions? options, GeometryEditSubject? subject = null)
     {
         // Editing supersedes any active draw/identify tool and coexists with Pan (see SwitchToMode).
         // Switch to Pan first so the tool's continuous loop fully stops BEFORE the edit starts; otherwise
@@ -3539,13 +3546,31 @@ public abstract class MapViewModelBase : ViewModelBase
 
         if (RequestEdit != null)
         {
-            return RequestEdit(geometry/*, options*/);
+            CurrentEditSubject = subject;
+
+            return ForgetSubjectWhenDone(RequestEdit(geometry/*, options*/));
         }
         else
         {
             return Task.FromResult(Response<Geometry<Point>>.CreateFailed());
             //return new Task<Response<Geometry<Point>>>(() => ResponseFactory.Create<Geometry<Point>>(null));
 
+        }
+    }
+
+    // the subject belongs to its edit only: a later edit that names none (a sketch, Measure) shows none
+    private async Task<Response<Geometry<Point>>> ForgetSubjectWhenDone(Task<Response<Geometry<Point>>> edit)
+    {
+        var subject = CurrentEditSubject;
+
+        try
+        {
+            return await edit;
+        }
+        finally
+        {
+            if (ReferenceEquals(CurrentEditSubject, subject))
+                CurrentEditSubject = null;
         }
     }
 
