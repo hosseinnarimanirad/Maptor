@@ -130,7 +130,8 @@ public static class MapGridLabelFormatter
     #region Metric
 
     /// <summary>
-    /// A projected grid line's value: the whole number of metres, <c>534000</c>.
+    /// A projected grid line's value: the whole number of metres, grouped in thousands,
+    /// <c>534,000</c>.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -143,6 +144,12 @@ public static class MapGridLabelFormatter
     /// Nothing distinguishes an easting from a northing in the text, because their positions already
     /// do: eastings are written along the bottom and top of the view, northings up the sides.
     /// </para>
+    /// <para>
+    /// Grouped in thousands, because a northing has seven digits and an unbroken <c>5260000</c> has
+    /// to be counted to be read. A printed sheet solves the same problem with two sizes of digit;
+    /// a separator is what plain text can do. Always a comma and always Latin digits, whatever the
+    /// culture of the thread.
+    /// </para>
     /// </remarks>
     /// <param name="value">The line's value in metres.</param>
     public static string FormatMetric(double value)
@@ -151,7 +158,7 @@ public static class MapGridLabelFormatter
             return string.Empty;
 
         // The metric ladder stops at 10 m, so every line lands on a whole metre.
-        return Math.Round(value).ToString("F0", CultureInfo.InvariantCulture);
+        return Math.Round(value).ToString("#,##0", CultureInfo.InvariantCulture);
     }
 
     #endregion

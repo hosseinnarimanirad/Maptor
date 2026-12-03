@@ -44,7 +44,7 @@ var grid = MapGridHelper.Create(extent, MapGridDefinition.Geodetic());
 // grid.MinorInterval  -> 0.25     (15 minutes)
 // grid.Lines          -> polylines in Web Mercator, each Major or Minor
 // grid.Labels         -> "5°E" on the first meridian met along an edge, then "30′" …
-//                        (a UTM or projected grid instead writes "534000" on every line)
+//                        (a UTM or projected grid instead writes "534,000" on every line)
 ```
 
 A UTM grid over the same view splits at every zone boundary:
@@ -152,7 +152,7 @@ Only the first grid carries the collar, so a caller that draws each grid separat
 once.
 
 The two families read differently, deliberately. A **metric** value is the whole number of metres,
-written out on every line — `534000` — with no unit, because position already says which axis it
+written out on every line and grouped in thousands — `534,000` — with no unit, because position already says which axis it
 belongs to: eastings along the bottom and top, northings up the sides. A **geodetic** value follows
 the convention a printed sheet uses: `51°10′E` on the first line met along each edge and again when
 the degree rolls over, then `20′ 30′ 40′`. That works only because the short form keeps its own unit

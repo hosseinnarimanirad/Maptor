@@ -175,20 +175,24 @@ public class MapGridTest
     /// <summary>
     /// A metric value is written out in full on every line. The topographic-sheet abbreviation was
     /// built first — <c>⁵34⁰⁰⁰ mE</c> once per edge, then <c>35 36 37</c> — and rejected by the user
-    /// on sight: two bare digits with no unit and no anchor is a puzzle, not an abbreviation.
+    /// on sight: two bare digits with no unit and no anchor is a puzzle, not an abbreviation. The
+    /// digits are grouped in thousands, so a seven-digit northing does not have to be counted.
     /// </summary>
     [Theory]
-    [InlineData(534_000.0, "534000")]
-    [InlineData(535_000.0, "535000")]
-    [InlineData(600_000.0, "600000")]
-    [InlineData(3_950_000.0, "3950000")]
-    [InlineData(534_200.0, "534200")]
+    [InlineData(534_000.0, "534,000")]
+    [InlineData(535_000.0, "535,000")]
+    [InlineData(600_000.0, "600,000")]
+    [InlineData(3_950_000.0, "3,950,000")]
+    [InlineData(534_200.0, "534,200")]
+    [InlineData(500.0, "500")]
+    [InlineData(0.0, "0")]
+    [InlineData(-1_250_000.0, "-1,250,000")]
     public void FormatMetric_WritesTheWholeNumberOfMetres(double value, string expected)
         => Assert.Equal(expected, MapGridLabelFormatter.FormatMetric(value));
 
     /// <summary>
-    /// Culture never leaks in: no thousands separator, no Persian digits. The digits have to survive
-    /// being read off the map and typed back into a coordinate box.
+    /// Culture never leaks in: the separator is a comma and the digits are Latin whatever the
+    /// thread's culture, so a value reads the same on every machine.
     /// </summary>
     [Fact]
     public void FormatMetric_IsCultureInvariant()
@@ -199,7 +203,11 @@ public class MapGridTest
         {
             System.Threading.Thread.CurrentThread.CurrentCulture = new System.Globalization.CultureInfo("fa-IR");
 
-            Assert.Equal("534000", MapGridLabelFormatter.FormatMetric(534_000));
+            Assert.Equal("534,000", MapGridLabelFormatter.FormatMetric(534_000));
+
+            System.Threading.Thread.CurrentThread.CurrentCulture = new System.Globalization.CultureInfo("de-DE");
+
+            Assert.Equal("534,000", MapGridLabelFormatter.FormatMetric(534_000));
         }
         finally
         {
