@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -95,48 +97,62 @@ public class MapGridPictureTest
         });
     }
 
-    /// <summary>Two grids at once: two rings, one inside the other.</summary>
-    [Fact]
-    public void TwoGridsAreDrawnInTwoRings()
+    /// <summary>Several grids at once: one collar, drawn once, with every grid's values in it.</summary>
+    [Theory]
+    [InlineData("two-grids", 0.6, false)]
+    [InlineData("three-grids", 0.6, true)]
+    [InlineData("three-grids-1km", 0.12, true)]
+    public void SeveralGridsAreDrawnInOneCollar(string name, double degreesWide, bool withUtm)
     {
         WpfTestHost.Run(() =>
         {
-            var view = ViewAround(8.5, 47.4, 0.6);
+            var view = ViewAround(8.5, 47.4, degreesWide);
 
-            var outer = MapGridDefinition.Geodetic();
-            var inner = MapGridDefinition.Mgrs();
+            var definitions = new List<MapGridDefinition> { MapGridDefinition.Geodetic() };
 
-            outer.LabelTierCount = inner.LabelTierCount = 2;
-            inner.LabelTier = 1;
+            if (withUtm)
+                definitions.Add(MapGridDefinition.Utm());
 
-            var first = Draw(MapGridLayers.Create(outer), view);
-            var second = Draw(MapGridLayers.Create(inner), view);
+            definitions.Add(MapGridDefinition.Mgrs());
 
-            Assert.NotNull(first);
-            Assert.NotNull(second);
+            var composer = new MapGridComposer();
+
+            composer.SetGrids(definitions);
+
+            var pictures = definitions.Select(definition => Draw(MapGridLayers.Create(definition, composer: composer), view)).ToList();
+
+            Assert.All(pictures, Assert.NotNull);
 
             var options = MapGridOptions.Default;
 
-            // Each grid's band is in its own ring along the bottom and nowhere in the other's.
-            var outerRow = Height - (int)(options.BandDepth / 2);
-            var innerRow = Height - (int)(options.BandDepth * 1.5);
+            // The band is the first grid's to draw and nobody else's: drawn twice it would be twice
+            // as opaque. A point of the bottom band away from any value: its far left, in the corner.
+            var row = Height - 2;
 
-            Assert.True(AlphaAt(first!, Width / 2, outerRow) > 100);
-            Assert.True(AlphaAt(second!, Width / 2, innerRow) > 100);
+            Assert.True(AlphaAt(pictures[0]!, 3, row) > 100, "the first grid draws no band");
 
-            var both = new DrawingVisual();
+            Assert.All(pictures.Skip(1), picture => Assert.True(AlphaAt(picture!, 3, row) < 10, "a second band is drawn"));
 
-            using (var context = both.RenderOpen())
+            // And nothing is drawn a ring further in: the map starts where the one band ends.
+            var inside = Height - (int)(options.BandDepth * 1.5);
+
+            Assert.All(pictures, picture => Assert.True(AlphaAt(picture!, 3 + (int)options.SideBandWidth, inside) < 200));
+
+            var all = new DrawingVisual();
+
+            using (var context = all.RenderOpen())
             {
-                context.DrawImage(first, new Rect(0, 0, Width, Height));
-                context.DrawImage(second, new Rect(0, 0, Width, Height));
+                foreach (var picture in pictures)
+                {
+                    context.DrawImage(picture, new Rect(0, 0, Width, Height));
+                }
             }
 
             var merged = new RenderTargetBitmap(Width, Height, 96, 96, PixelFormats.Pbgra32);
 
-            merged.Render(both);
+            merged.Render(all);
 
-            Save(merged, "two-grids");
+            Save(merged, name);
         });
     }
 

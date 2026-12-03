@@ -206,46 +206,6 @@ public class MapGridCollarTest
         });
     }
 
-    /// <summary>
-    /// Two grids on one map get a ring each, one inside the other, and <em>both</em> stop their
-    /// lines at the inner one: the outer grid's lines must not run through the inner grid's values.
-    /// </summary>
-    [Fact]
-    public void TwoGridsNestAndBothStopAtTheInnerRing()
-    {
-        var extent = Around(8.5, 47.4, 1);
-
-        var pixelSize = PixelSize(extent, 1200);
-
-        var outer = MapGridDefinition.Geodetic();
-        var inner = MapGridDefinition.Utm();
-
-        outer.LabelTier = 0;
-        inner.LabelTier = 1;
-        outer.LabelTierCount = inner.LabelTierCount = 2;
-
-        var outerGrid = MapGridHelper.Create(extent, outer, null, pixelSize);
-        var innerGrid = MapGridHelper.Create(extent, inner, null, pixelSize);
-
-        var tolerance = pixelSize * 0.01;
-
-        // The inner ring lies wholly inside the outer one.
-        Assert.All(innerGrid.Collar!.Bands, band =>
-        {
-            Assert.True(IsInside(outerGrid.Collar!.Inner, new Point(band.XMin, band.YMin), tolerance));
-            Assert.True(IsInside(outerGrid.Collar!.Inner, new Point(band.XMax, band.YMax), tolerance));
-        });
-
-        Assert.All(DrawnLines(outerGrid), line =>
-            Assert.All(line.WebMercatorPoints, point => Assert.True(IsInside(innerGrid.Collar.Inner, point, tolerance))));
-
-        // And the outer grid still writes its values in its own ring.
-        Assert.NotEmpty(outerGrid.Labels);
-
-        Assert.All(outerGrid.Labels, label =>
-            Assert.Contains(outerGrid.Collar!.Bands, band => IsInside(band, label.Position, tolerance)));
-    }
-
     /// <summary>A view too small to frame is laid out the plain way rather than drowned in its collar.</summary>
     [Fact]
     public void AViewTooSmallToFrameGetsNoCollar()

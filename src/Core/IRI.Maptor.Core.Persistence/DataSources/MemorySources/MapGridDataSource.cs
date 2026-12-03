@@ -87,6 +87,13 @@ public class MapGridDataSource : VectorDataSource
 
     public MapGridOptions Options { get; set; } = MapGridOptions.Default;
 
+    /// <summary>
+    /// The grids this one shares its map with. When set, the grid is laid out together with them,
+    /// so they all write in one collar without printing on each other, and the composer's options
+    /// are the ones used. Null for a grid on its own.
+    /// </summary>
+    public MapGridComposer? Composer { get; set; }
+
     public override string SourceAddress => $"Map Grid Data Source ({Definition.Key})";
 
     public override BoundingBox WebMercatorExtent
@@ -109,8 +116,8 @@ public class MapGridDataSource : VectorDataSource
         Definition = definition ?? throw new ArgumentNullException(nameof(definition));
     }
 
-    public static MapGridDataSource Create(MapGridDefinition definition, MapGridOptions? options = null)
-        => new MapGridDataSource(definition) { Options = options ?? MapGridOptions.Default };
+    public static MapGridDataSource Create(MapGridDefinition definition, MapGridOptions? options = null, MapGridComposer? composer = null)
+        => new MapGridDataSource(definition) { Options = options ?? MapGridOptions.Default, Composer = composer };
 
     public override string ToString() => $"{nameof(MapGridDataSource)} {Definition}";
 
@@ -137,10 +144,13 @@ public class MapGridDataSource : VectorDataSource
 
     private FeatureSet<Point> Build(BoundingBox webMercatorExtent, double? pixelSize)
     {
-        var grid = MapGridHelper.Create(webMercatorExtent, Definition, Options, pixelSize);
+        var grid = Composer is not null
+            ? Composer.Create(webMercatorExtent, Definition, pixelSize)
+            : MapGridHelper.Create(webMercatorExtent, Definition, Options, pixelSize);
 
         var features = new List<Feature<Point>>(grid.Lines.Count + grid.Labels.Count + grid.Captions.Count + 5);
 
+        // Of the grids that share a map only one carries the collar, so it is drawn once.
         if (grid.Collar is not null)
         {
             foreach (var band in grid.Collar.Bands)

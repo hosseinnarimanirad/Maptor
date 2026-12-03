@@ -101,17 +101,12 @@ public sealed class MapGridDefinition
     public MapGridSide LabelSides { get; set; } = MapGridSide.All;
 
     /// <summary>
-    /// How far in from the edge this grid's row of values sits: 0 for the first grid on the map,
-    /// 1 for the second, and so on. Two grids at the same tier would print their numbers on top of
-    /// each other.
+    /// For the layout without a collar: how far in from the edge this grid's row of values sits, 0
+    /// for the first grid on the map, 1 for the second, and so on. With a collar every grid writes
+    /// in the same band and this is not used; build the grids with
+    /// <see cref="MapGridHelper.CreateTogether"/> so their values keep clear of each other.
     /// </summary>
     public int LabelTier { get; set; }
-
-    /// <summary>
-    /// How many grids share the map's edge, this one included. With a collar every grid stops its
-    /// lines at the innermost ring, so none runs through another grid's values. 1 by default.
-    /// </summary>
-    public int LabelTierCount { get; set; } = 1;
 
     /// <summary>True when the grid's units are degrees rather than metres.</summary>
     public bool IsAngular => Kind == MapGridKind.Geodetic;

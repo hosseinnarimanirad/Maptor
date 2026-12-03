@@ -42,6 +42,9 @@ public sealed record MapGridStyle(
     public double TickOpacity { get; init; } = 1.0;
 
     /// <summary>The line closing the collar on the inside.</summary>
+    /// <summary>The collar's line. Neutral: the collar belongs to every grid on the map, not to one.</summary>
+    public string FrameHex { get; init; } = "#6B7280";
+
     public double FrameThickness { get; init; } = 0.8;
 
     public double FrameOpacity { get; init; } = 0.7;

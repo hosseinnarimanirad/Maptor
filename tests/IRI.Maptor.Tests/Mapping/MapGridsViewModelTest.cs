@@ -4,7 +4,11 @@ using System.Windows.Media;
 
 using IRI.Maptor.Presentation.Wpf.Cartography.Symbologies;
 
+using IRI.Maptor.Core.Common.Helpers;
+using IRI.Maptor.Core.Common.Primitives;
+using IRI.Maptor.Core.Persistence.DataSources;
 using IRI.Maptor.Core.Spatial.Helpers.MapGrids;
+using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Core.Layers;
 using IRI.Maptor.Presentation.Wpf.Layers;
@@ -286,9 +290,9 @@ public class MapGridsViewModelTest
     }
 
     /// <summary>
-    /// The MGRS grid has its own toggle, but on the map it is a grid like the others: it takes a
-    /// ring of the collar, so its values never print over another grid's. It used to sit at a fixed
-    /// inset of its own, a hair inside the first grid's row.
+    /// The MGRS grid has its own toggle, but on the map it is a grid like the others: it takes its
+    /// place in the order of precedence and is laid out with them, so its values never print over
+    /// another grid's. It used to sit at a fixed inset of its own, a hair inside the first grid's row.
     /// </summary>
     [Fact]
     public void TheMgrsGridTakesATierLikeAnyOtherGrid()
@@ -310,9 +314,9 @@ public class MapGridsViewModelTest
             Assert.Equal(0, geodetic.Definition.LabelTier);
             Assert.Equal(1, mgrs.Definition.LabelTier);
 
-            // Both know there are two rings, so both stop their lines at the inner one.
-            Assert.Equal(2, geodetic.Definition.LabelTierCount);
-            Assert.Equal(2, mgrs.Definition.LabelTierCount);
+            // They are laid out together: one collar, and the grid switched on first carries it.
+            Assert.Equal(1, CollarsDrawnBy(map, geodetic));
+            Assert.Equal(0, CollarsDrawnBy(map, mgrs));
 
             // It is not one of the remembered grids.
             Assert.Equal("geodetic", map.GeneralSettings.MapGrids_SelectedKeys);
@@ -320,7 +324,87 @@ public class MapGridsViewModelTest
             map.ToggleMgrsGridCommand.Execute(null);
 
             Assert.False(map.IsMgrsGridVisible);
-            Assert.Equal(1, geodetic.Definition.LabelTierCount);
+            Assert.Equal(1, CollarsDrawnBy(map, geodetic));
+        });
+    }
+
+    /// <summary>How many collar frames a grid's layer draws for a view over Switzerland, 1100 px wide.</summary>
+    private static int CollarsDrawnBy(TestMap map, MapGridItemViewModel item)
+    {
+        var view = new BoundingBox(8.2, 47.2, 8.8, 47.6).Transform(MapProjects.GeodeticWgs84ToWebMercator);
+
+        var mapScale = ConversionHelper.PixelToMeterFactor / (view.Width / 1100);
+
+        return SourceOf(LayerOf(map, item)).GetAsFeatureSetAsync(mapScale, view).Result.Features
+            .Count(feature => (string)feature.Attributes[MapGridDataSource.KindFieldName] == MapGridDataSource.FrameKind);
+    }
+
+    private static MapGridDataSource SourceOf(VectorLayer layer) => (MapGridDataSource)layer.DataSource;
+
+    private static VectorLayer LayerOf(TestMap map, MapGridItemViewModel item)
+        => map.Layers.OfType<VectorLayer>().Single(layer => (layer.DataSource as MapGridDataSource)?.Definition == item.Definition);
+
+    /// <summary>
+    /// The grid switched on first carries the collar. When it leaves, the next one takes it over,
+    /// and the map is drawn again so that it does.
+    /// </summary>
+    [Fact]
+    public void WhenTheFirstGridLeavesTheNextOneCarriesTheCollar()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var map = new TestMap();
+
+            var first = ItemFor(map.MapGrids, "geodetic");
+            var second = ItemFor(map.MapGrids, "utm");
+
+            first.IsChecked = true;
+            second.IsChecked = true;
+
+            Assert.Equal(1, CollarsDrawnBy(map, first));
+            Assert.Equal(0, CollarsDrawnBy(map, second));
+
+            var before = map.RefreshCount;
+
+            first.IsChecked = false;
+
+            Assert.Equal(1, CollarsDrawnBy(map, second));
+            Assert.True(map.RefreshCount > before);
+        });
+    }
+
+    /// <summary>
+    /// A grid hidden from the legend is still on the map but draws nothing, so it must not keep
+    /// the collar, or the room its values took: the others take both, and give them back when it
+    /// is shown again.
+    /// </summary>
+    [Fact]
+    public void AHiddenGridGivesItsPlaceInTheCollarToTheOthers()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var map = new TestMap();
+
+            var first = ItemFor(map.MapGrids, "geodetic");
+            var second = ItemFor(map.MapGrids, "utm");
+
+            first.IsChecked = true;
+            second.IsChecked = true;
+
+            var before = map.RefreshCount;
+
+            LayerOf(map, first).IsVisible = false;
+
+            Assert.Equal(1, CollarsDrawnBy(map, second));
+            Assert.True(map.RefreshCount > before, "the other grids must be drawn again");
+
+            // Still switched on: hiding is not removing.
+            Assert.True(first.IsChecked);
+
+            LayerOf(map, first).IsVisible = true;
+
+            Assert.Equal(1, CollarsDrawnBy(map, first));
+            Assert.Equal(0, CollarsDrawnBy(map, second));
         });
     }
 
@@ -490,9 +574,9 @@ public class MapGridsViewModelTest
 
             var inTheGridsColour = StrokesInTheGridsColour(lines);
 
-            // The weight the dialog edits, the subdivisions, the principal lines, the seam, the
-            // collar's frame and its ticks.
-            Assert.Equal(6, inTheGridsColour.Count);
+            // The weight the dialog edits, the subdivisions, the principal lines, the seam and the
+            // ticks. Not the collar's frame: the collar is shared by every grid on the map.
+            Assert.Equal(5, inTheGridsColour.Count);
 
             var green = new SolidColorBrush(Colors.Green);
 
@@ -501,8 +585,9 @@ public class MapGridsViewModelTest
 
             Assert.All(inTheGridsColour, symbolizer => Assert.Same(green, symbolizer.Param!.Stroke));
 
-            // The light casing under the lines is not the grid's colour and does not follow it.
-            Assert.Contains(lines.Symbolizers.OfType<SimpleSymbolizer>(), s => s.Param!.Stroke is not null && !ReferenceEquals(s.Param.Stroke, green));
+            // The light casing under the lines and the collar's frame are not the grid's colour and
+            // do not follow it.
+            Assert.Equal(2, lines.Symbolizers.OfType<SimpleSymbolizer>().Count(s => s.Param!.Stroke is not null && !ReferenceEquals(s.Param.Stroke, green)));
         });
     }
 

@@ -73,16 +73,38 @@ var mgrs = MapGridHelper.Create(extent, MapGridDefinition.Mgrs());
 // Zoomed in to 1 km squares, mgrs.Labels -> "32T MT 59" on the first line of an edge, then "60", "61", …
 ```
 
-Pin the interval, choose which edges carry values, or give a second grid its own row so two grids
-can be drawn together:
+Pin the interval, or choose which edges carry values:
 
 ```csharp
 var definition = MapGridDefinition.Utm();
 
 definition.MajorInterval = 10_000;                                  // metres; null follows the zoom
 definition.LabelSides = MapGridSide.Bottom | MapGridSide.Left;      // default is all four
-definition.LabelTier = 1;                                           // the second grid on the map
-definition.LabelTierCount = 2;                                      // set on both: how many grids share the edge
+```
+
+Several grids over one view are built together, so that they write in the same place without
+printing on each other:
+
+```csharp
+var grids = MapGridHelper.CreateTogether(
+    extent,
+    new[] { MapGridDefinition.Geodetic(), MapGridDefinition.Utm(), MapGridDefinition.Mgrs() },
+    null,
+    pixelSize);
+
+// grids[0] keeps every value it would write alone and carries the collar;
+// grids[1] and grids[2] leave out a value where one is already written. Every line is still drawn.
+```
+
+A map that draws each grid as its own layer asks through one `MapGridComposer`, which builds the
+grids of a view together once and hands each layer its part:
+
+```csharp
+var composer = new MapGridComposer();
+
+composer.SetGrids(new[] { geodetic, utm });                         // in order of precedence
+
+var grid = composer.Create(extent, utm, pixelSize);
 ```
 
 For a screen, say how large a pixel is and the values are laid out in a collar:
@@ -109,13 +131,18 @@ five parts: 1 km → 200 m, 2 km → 500 m, 1° → 15′, 10′ → 2′.
 along the line so they stay in a straight row even where the lines themselves bow.
 
 **The collar.** Without a pixel size the anchor is a fraction of the view in from each edge and the
-lines run to the edge. With one, each grid gets a ring of fixed size on the screen: a band 20 px
+lines run to the edge. With one, the view gets a collar of fixed size on the screen: a band 20 px
 deep along the top and bottom and 74 px wide up the sides (`MapGridOptions.BandDepth`,
-`SideBandWidth`). Lines stop at the inside of the ring, a short tick carries each numbered line into
-it, and the value is centred in the rest of the band. Several grids nest, one ring inside the
-other, and every grid stops its lines at the innermost ring (`LabelTierCount`), so none runs through
-another grid's values. Nothing is written in the corners, which belong to two edges. A view too
-small to frame falls back to the layout without a collar.
+`SideBandWidth`). Lines stop at the inside of it, a short tick carries each numbered line into
+it, and the value is centred in the rest of the band. Nothing is written in the corners, which
+belong to two edges. A view too small to frame falls back to the layout without a collar.
+
+**Several grids share the one collar.** It is the same size however many grids there are. What
+keeps their values apart is the room they share (`MapGridLabelRoom`): grids built together are
+placed one after the other, and a value is left out where another grid's already is. So the order
+of the grids is their order of precedence. Grids whose lines fall on each other, as a UTM grid and
+an MGRS grid at the same interval do, are numbered once, by the earlier one. Only the first grid
+carries the collar, so a caller that draws each grid separately draws the band once.
 
 The two families read differently, deliberately. A **metric** value is the whole number of metres,
 written out on every line — `534000` — with no unit, because position already says which axis it

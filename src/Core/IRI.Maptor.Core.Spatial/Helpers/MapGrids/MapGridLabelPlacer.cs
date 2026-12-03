@@ -37,12 +37,6 @@ internal sealed class MapGridLabelPlacer
     /// <summary>The run last written on each (group, axis, side), so a new run can re-spell the value.</summary>
     private readonly Dictionary<string, long> _runs = new Dictionary<string, long>();
 
-    /// <summary>Without a collar: every value already written, in geodetic degrees, so the next one can avoid it.</summary>
-    private readonly List<Point> _placed = new List<Point>();
-
-    /// <summary>With a collar: what each band already holds — where along the edge, and how much room it takes.</summary>
-    private readonly List<(MapGridSide Side, double Along, double Half)> _placedInBands = new List<(MapGridSide, double, double)>();
-
     private readonly double _minSeparationX;
 
     private readonly double _minSeparationY;
@@ -151,26 +145,11 @@ internal sealed class MapGridLabelPlacer
     /// </summary>
     private bool TryTakeRoom(MapGridSide side, Point geodetic, Point webMercator, string label)
     {
+        // The room belongs to the frame, not to this grid: grids built together share it.
         if (!_frame.HasCollar)
-        {
-            // Both axes have to be close for it to count: two values far apart along an edge do not
-            // overlap however near they are to the same latitude.
-            foreach (var placed in _placed)
-            {
-                if (Math.Abs(placed.X - geodetic.X) < _minSeparationX
-                    && Math.Abs(placed.Y - geodetic.Y) < _minSeparationY)
-                {
-                    return false;
-                }
-            }
+            return _frame.Room.TryTakeAround(geodetic, _minSeparationX, _minSeparationY);
 
-            _placed.Add(geodetic);
-
-            return true;
-        }
-
-        // In a band the values of one side sit in a row, so only the distance along that row
-        // matters — measured in pixels, with the width the text will really take.
+        // Measured in pixels, with the width the text will really take.
         var pixelSize = _frame.PixelSize ?? 1.0;
 
         var isHorizontal = side == MapGridSide.Bottom || side == MapGridSide.Top;
@@ -179,17 +158,7 @@ internal sealed class MapGridLabelPlacer
 
         var half = (isHorizontal ? label.Length * _options.LabelCharacterWidth : _options.LabelHeight) * pixelSize / 2;
 
-        var gap = _options.LabelGap * pixelSize;
-
-        foreach (var placed in _placedInBands)
-        {
-            if (placed.Side == side && Math.Abs(placed.Along - along) < placed.Half + half + gap)
-                return false;
-        }
-
-        _placedInBands.Add((side, along, half));
-
-        return true;
+        return _frame.Room.TryTakeInBand(side, along, half, _options.LabelGap * pixelSize);
     }
 
     /// <summary>The piece of the line that crosses into its band on this side.</summary>

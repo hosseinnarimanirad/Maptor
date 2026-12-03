@@ -59,7 +59,12 @@ public static class MapGridLayers
     /// </param>
     /// <param name="style">Colours and weights; the default is chosen from the grid's kind.</param>
     /// <param name="options">The engine's knobs; the shared defaults when omitted.</param>
-    public static VectorLayer Create(MapGridDefinition definition, MapGridStyle? style = null, MapGridOptions? options = null)
+    /// <param name="composer">
+    /// The grids of the map this layer goes on, when it shares the map with others: they are then
+    /// laid out together and write in one collar.
+    /// </param>
+    public static VectorLayer Create(
+        MapGridDefinition definition, MapGridStyle? style = null, MapGridOptions? options = null, MapGridComposer? composer = null)
     {
         if (definition is null)
             throw new ArgumentNullException(nameof(definition));
@@ -102,7 +107,9 @@ public static class MapGridLayers
         seam.Param.DashStyle = SeamDashes;
         seam.Param.PenDashCap = PenLineCap.Flat;
 
-        var frame = CreateStroke(theStyle.Hex, theStyle.FrameThickness, theStyle.FrameOpacity);
+        // The collar is shared by every grid on the map, so its line is not in any grid's colour
+        // and does not follow a recolouring.
+        var frame = CreateStroke(theStyle.FrameHex, theStyle.FrameThickness, theStyle.FrameOpacity);
 
         frame.IsFilterPassed = ByKind(MapGridDataSource.FrameKind);
 
@@ -113,7 +120,7 @@ public static class MapGridLayers
 
         band.IsFilterPassed = ByKind(MapGridDataSource.BandKind);
 
-        MapGridSymbologyLink.Attach(leader.Param, minor.Param, major.Param, block.Param, seam.Param, frame.Param, tick.Param);
+        MapGridSymbologyLink.Attach(leader.Param, minor.Param, major.Param, block.Param, seam.Param, tick.Param);
 
         var values = CreateValues(theStyle, TextRange());
 
@@ -131,7 +138,7 @@ public static class MapGridLayers
 
         return new VectorLayer(
             definition.Title,
-            MapGridDataSource.Create(definition, options),
+            MapGridDataSource.Create(definition, options, composer),
             symbolizers,
             LayerType.VectorLayer,
             RenderMode.Default,

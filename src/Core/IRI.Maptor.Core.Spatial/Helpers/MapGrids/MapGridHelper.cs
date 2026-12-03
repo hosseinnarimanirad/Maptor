@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
@@ -53,7 +54,61 @@ public static class MapGridHelper
         if (definition is null)
             throw new ArgumentNullException(nameof(definition));
 
-        return Build(webMercatorExtent, definition, options ?? MapGridOptions.Default, pixelSize);
+        return Build(webMercatorExtent, definition, options ?? MapGridOptions.Default, pixelSize, new MapGridLabelRoom(), sharesTheView: false);
+    }
+
+    /// <summary>
+    /// Several grids over one view, laid out together so that they can all write in the same place.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The grids share the room along the edges: a value is left out where one is already written,
+    /// whichever grid wrote it. They are built in the order given, so an earlier grid keeps its
+    /// values and a later one gives way. Only values are ever left out; every line is drawn.
+    /// </para>
+    /// <para>
+    /// With a pixel size there is one collar for all of them. Every grid stops its lines at it and
+    /// puts its ticks and values in it; the first grid that has it carries it
+    /// (<see cref="MapGrid.Collar"/>), so that it is drawn once.
+    /// </para>
+    /// </remarks>
+    /// <param name="webMercatorExtent">The visible extent, in EPSG:3857.</param>
+    /// <param name="definitions">The grids, in order of precedence.</param>
+    /// <param name="options">The engine's knobs; <see cref="MapGridOptions.Default"/> when omitted.</param>
+    /// <param name="pixelSize">Web Mercator units per screen pixel; see <see cref="Create"/>.</param>
+    /// <returns>One grid per definition, in the same order.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="definitions"/> or one of them is null.</exception>
+    public static IReadOnlyList<MapGrid> CreateTogether(
+        BoundingBox webMercatorExtent, IReadOnlyList<MapGridDefinition> definitions, MapGridOptions? options = null, double? pixelSize = null)
+    {
+        if (definitions is null)
+            throw new ArgumentNullException(nameof(definitions));
+
+        var room = new MapGridLabelRoom();
+
+        var grids = new List<MapGrid>(definitions.Count);
+
+        var isCollarCarried = false;
+
+        foreach (var definition in definitions)
+        {
+            if (definition is null)
+                throw new ArgumentNullException(nameof(definitions));
+
+            var grid = Build(webMercatorExtent, definition, options ?? MapGridOptions.Default, pixelSize, room, definitions.Count > 1);
+
+            if (grid.Collar is not null)
+            {
+                if (isCollarCarried)
+                    grid.Collar = null;
+
+                isCollarCarried = true;
+            }
+
+            grids.Add(grid);
+        }
+
+        return grids;
     }
 
     /// <summary>
@@ -86,21 +141,26 @@ public static class MapGridHelper
         return new BoundingBox(west, south, east, north);
     }
 
-    private static MapGrid Build(BoundingBox webMercatorExtent, MapGridDefinition definition, MapGridOptions options, double? pixelSize)
+    private static MapGrid Build(
+        BoundingBox webMercatorExtent, MapGridDefinition definition, MapGridOptions options, double? pixelSize, MapGridLabelRoom room, bool sharesTheView)
     {
-        var geodetic = ToClippedGeodetic(webMercatorExtent);
+        var view = ToClippedGeodetic(webMercatorExtent);
 
-        // MGRS stops at 80°S and 84°N; the collar then frames what the grid covers.
-        if (definition.Kind == MapGridKind.Mgrs)
-            geodetic = MgrsGridScheme.ClipToCoverage(geodetic);
+        // MGRS stops at 80°S and 84°N.
+        var geodetic = definition.Kind == MapGridKind.Mgrs ? MgrsGridScheme.ClipToCoverage(view) : view;
 
         if (geodetic.IsNaN())
             return MapGrid.Empty(definition);
 
-        // Too far out for an MGRS grid to write anything: no names, and so no collar to write in.
+        // Too far out for an MGRS grid to write anything: no names.
         var isSilent = definition.Kind == MapGridKind.Mgrs && pixelSize.HasValue && pixelSize.Value > options.MgrsMaxLabelPixelSize;
 
-        var frame = MapGridFrame.Create(geodetic, definition, options, isSilent ? null : pixelSize, isSilent);
+        // A grid on its own is framed by what it covers, and a silent one has no collar to write
+        // in. Grids that share a view share its collar: the same one for each of them, around the
+        // whole view, and a silent grid still stops its lines at it.
+        var frame = sharesTheView
+            ? MapGridFrame.Create(view, definition, options, pixelSize, isSilent, room)
+            : MapGridFrame.Create(geodetic, definition, options, isSilent ? null : pixelSize, isSilent, room);
 
         switch (definition.Kind)
         {

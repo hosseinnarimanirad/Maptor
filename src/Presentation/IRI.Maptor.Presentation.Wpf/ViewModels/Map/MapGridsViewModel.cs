@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 
 using IRI.Maptor.Core.Spatial.Helpers.MapGrids;
@@ -18,10 +19,11 @@ namespace IRI.Maptor.Presentation.Wpf.ViewModels.Map;
 /// <remarks>
 /// <para>
 /// Several grids may be on at once, which is the point of the feature, and the one thing that has
-/// to be managed centrally is where each grid's numbers sit. Every grid writes its values against
-/// the edges of the view, so a second grid at the same inset would print straight over the first.
-/// Tiers are handed out in the order grids are switched on and re-packed when one is switched off,
-/// so the rows stay adjacent with no gap.
+/// to be managed centrally is where each grid's numbers sit. Every grid writes its values in the
+/// same collar along the edges of the view, so the grids are laid out together, through one
+/// <see cref="MapGridComposer"/>: where two values would meet, the grid switched on first keeps
+/// its own. Tiers are that order of precedence; they are handed out as grids are switched on and
+/// re-packed when one is switched off.
 /// </para>
 /// <para>
 /// Checked state is <em>derived</em> from whether the layer is still on the map, never cached as a
@@ -33,6 +35,9 @@ namespace IRI.Maptor.Presentation.Wpf.ViewModels.Map;
 public class MapGridsViewModel : Notifier
 {
     private readonly MapViewModelBase _map;
+
+    /// <summary>The grids drawn on the map, laid out together so they share one collar.</summary>
+    private readonly MapGridComposer _composer = new MapGridComposer();
 
     public MapGridsViewModel(MapViewModelBase map)
     {
@@ -50,8 +55,8 @@ public class MapGridsViewModel : Notifier
 
     /// <summary>
     /// The MGRS grid. It has its own toggle on the ribbon rather than an entry in the drop-down, and
-    /// it is not remembered between runs, but it is a grid like the others on the map: it takes a
-    /// tier of the collar, so its values never print over another grid's.
+    /// it is not remembered between runs, but it is a grid like the others on the map: it writes in
+    /// the same collar and never prints over another grid's values.
     /// </summary>
     public MapGridItemViewModel MgrsItem { get; }
 
@@ -138,29 +143,18 @@ public class MapGridsViewModel : Notifier
         if (item.Layer is not null)
             return;
 
-        var others = GetDrawn();
+        // Last in the order of precedence: the grids already on the map keep the values they have,
+        // so nothing of theirs has to be drawn again.
+        item.Definition.LabelTier = GetDrawn().Count;
 
-        // Assigned before the layer is built so the first render already has it, though the data
-        // source reads the definition live and would pick up a later change anyway.
-        item.Definition.LabelTier = others.Count;
-        item.Definition.LabelTierCount = others.Count + 1;
+        var layer = MapGridLayers.Create(item.Definition, composer: _composer);
 
-        var layer = MapGridLayers.Create(item.Definition);
+        Attach(item, layer);
 
-        item.SetLayer(layer);
+        // Before the layer goes on the map, so its first render is already laid out with the others.
+        Compose();
 
         _map.AddLayer(layer);
-
-        // The grids already on the map make room: their lines now stop at the new, innermost ring.
-        if (others.Count > 0)
-        {
-            foreach (var other in others)
-            {
-                other.Definition.LabelTierCount = others.Count + 1;
-            }
-
-            _map.Refresh(false);
-        }
 
         item.NotifyCheckedChanged();
 
@@ -177,7 +171,7 @@ public class MapGridsViewModel : Notifier
             return;
 
         // Cleared first, so the removal this triggers finds nothing left to reconcile.
-        item.SetLayer(null);
+        Detach(item);
 
         // ClearLayer rather than RequestRemoveLayer: the latter only drops the layer from the layer
         // manager and leaves what is already drawn on the canvas, so the grid stayed visible after
@@ -206,7 +200,7 @@ public class MapGridsViewModel : Notifier
             if (item.Layer is null || _map.Layers?.Contains(item.Layer) == true)
                 continue;
 
-            item.SetLayer(null);
+            Detach(item);
 
             item.NotifyCheckedChanged();
 
@@ -235,14 +229,12 @@ public class MapGridsViewModel : Notifier
 
         var moved = false;
 
-        var drawn = GetDrawn();
-
-        foreach (var item in drawn)
+        // In the order they already have, so the grid that had precedence keeps it.
+        foreach (var item in GetDrawn().OrderBy(item => item.Definition.LabelTier))
         {
-            if (item.Definition.LabelTier != tier || item.Definition.LabelTierCount != drawn.Count)
+            if (item.Definition.LabelTier != tier)
             {
                 item.Definition.LabelTier = tier;
-                item.Definition.LabelTierCount = drawn.Count;
 
                 moved = true;
             }
@@ -250,9 +242,60 @@ public class MapGridsViewModel : Notifier
             tier++;
         }
 
-        // The data sources hold the definitions by reference, so the new tier is already in effect;
-        // the map just has to be asked to draw again. Same extent, so nothing is refetched.
+        Compose();
+
+        // A grid that moved up may now write values it had given way on, and may be the one that
+        // draws the collar; the map just has to be asked to draw again. Same extent, so nothing is
+        // refetched.
         if (moved)
             _map.Refresh(false);
     }
+
+    #region The shared collar
+
+    private void Attach(MapGridItemViewModel item, VectorLayer layer)
+    {
+        item.SetLayer(layer);
+
+        layer.PropertyChanged += OnGridLayerPropertyChanged;
+    }
+
+    private void Detach(MapGridItemViewModel item)
+    {
+        if (item.Layer is not null)
+            item.Layer.PropertyChanged -= OnGridLayerPropertyChanged;
+
+        item.SetLayer(null);
+    }
+
+    /// <summary>
+    /// Tells the composer which grids share the collar: the ones that are drawn and not hidden, in
+    /// their order of precedence.
+    /// </summary>
+    private void Compose()
+    {
+        _composer.SetGrids(GetDrawn()
+            .Where(item => item.Layer!.IsVisible)
+            .OrderBy(item => item.Definition.LabelTier)
+            .Select(item => item.Definition));
+    }
+
+    /// <summary>
+    /// A grid hidden from the legend is still on the map but writes nothing, so it gives its room
+    /// in the collar to the others, and takes it back when it is shown again.
+    /// </summary>
+    private void OnGridLayerPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(VectorLayer.IsVisible) && e.PropertyName != nameof(VectorLayer.Visibility))
+            return;
+
+        var before = _composer.Definitions;
+
+        Compose();
+
+        if (!before.SequenceEqual(_composer.Definitions))
+            _map.Refresh(false);
+    }
+
+    #endregion
 }
