@@ -328,8 +328,20 @@ public class LabelLiteral
 // Supporting classes for symbolizers
 public class Geometry
 {
+    /// <summary>
+    /// The element itself. Typed like a label's PropertyName, because one XML element name in one
+    /// namespace can only map to one type: declared as a string here and as
+    /// <see cref="LabelPropertyName"/> in <see cref="Label"/>, no SLD could be read or written.
+    /// </summary>
     [XmlElement("PropertyName", Namespace = SldNamespaces.OGC)]
-    public string PropertyName { get; set; }
+    public LabelPropertyName PropertyNameElement { get; set; }
+
+    [XmlIgnore]
+    public string PropertyName
+    {
+        get => PropertyNameElement?.Name;
+        set => PropertyNameElement = value is null ? null : new LabelPropertyName { Name = value };
+    }
 }
 
 

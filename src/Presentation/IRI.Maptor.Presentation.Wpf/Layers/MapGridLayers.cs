@@ -96,6 +96,11 @@ public static class MapGridLayers
 
         var minor = CreateStroke(theStyle.Hex, theStyle.MinorThickness, theStyle.MinorOpacity, MapGridLineKind.Minor);
 
+        // Short dashes: a subdivision must not be taken for a numbered line, and thinner and
+        // fainter alone did not say so.
+        minor.Param.DashStyle = MinorDashes;
+        minor.Param.PenDashCap = PenLineCap.Flat;
+
         var major = CreateStroke(theStyle.Hex, theStyle.MajorThickness, theStyle.MajorOpacity, MapGridLineKind.Major);
 
         var block = CreateStroke(theStyle.Hex, theStyle.BlockThickness, theStyle.BlockOpacity, MapGridLineKind.Block);
@@ -150,12 +155,15 @@ public static class MapGridLayers
         };
     }
 
-    private static readonly DashStyle SeamDashes = CreateSeamDashes();
+    // In multiples of the pen's thickness.
+    private static readonly DashStyle SeamDashes = CreateDashes(6, 4);
 
-    private static DashStyle CreateSeamDashes()
+    // About 3 px on, 3 px off at the default weight.
+    private static readonly DashStyle MinorDashes = CreateDashes(5, 5);
+
+    private static DashStyle CreateDashes(double dash, double gap)
     {
-        // In multiples of the pen's thickness.
-        var dashes = new DashStyle(new double[] { 6, 4 }, 0);
+        var dashes = new DashStyle(new double[] { dash, gap }, 0);
 
         dashes.Freeze();
 

@@ -75,6 +75,11 @@ public static class MapGridHelper
     /// do: with one order for all four edges the later of the two would write nothing at all.
     /// </para>
     /// <para>
+    /// Before any value, every grid writes the captions of its seams (<c>32 | 33</c> where a UTM
+    /// grid restarts). A value can be read off its neighbours; the caption naming the two zones
+    /// cannot, so no grid's value takes its place, whatever the order.
+    /// </para>
+    /// <para>
     /// With a pixel size there is one collar for all of them. Every grid stops its lines at it and
     /// puts its ticks and values in it; the first grid that has it carries it
     /// (<see cref="MapGrid.Collar"/>), so that it is drawn once.
@@ -105,15 +110,28 @@ public static class MapGridHelper
         var nearRoom = new MapGridLabelRoom();
         var farRoom = new MapGridLabelRoom();
 
-        var near = definitions
-            .Select(definition => Build(webMercatorExtent, definition, theOptions, pixelSize, nearRoom, true, MapGridSide.Bottom | MapGridSide.Left))
-            .ToList();
+        List<MapGrid> Lay(IEnumerable<MapGridDefinition> inOrder, MapGridLabelRoom room, MapGridSide sides, MapGridFrame.Writing writes)
+            => inOrder
+                .Select(definition => HasSeamCaptions(definition) || writes != MapGridFrame.Writing.SeamCaptionsOnly
+                    ? Build(webMercatorExtent, definition, theOptions, pixelSize, room, true, sides, HasSeamCaptions(definition) ? writes : MapGridFrame.Writing.Everything)
+                    : MapGrid.Empty(definition))
+                .ToList();
 
-        var far = definitions
-            .Reverse()
-            .Select(definition => Build(webMercatorExtent, definition, theOptions, pixelSize, farRoom, true, MapGridSide.Top | MapGridSide.Right))
-            .Reverse()
-            .ToList();
+        const MapGridSide nearSides = MapGridSide.Bottom | MapGridSide.Left;
+        const MapGridSide farSides = MapGridSide.Top | MapGridSide.Right;
+
+        var backwards = definitions.Reverse().ToList();
+
+        // The seams' captions first, on every edge, then the values.
+        var nearSeams = Lay(definitions, nearRoom, nearSides, MapGridFrame.Writing.SeamCaptionsOnly);
+        var farSeams = Lay(backwards, farRoom, farSides, MapGridFrame.Writing.SeamCaptionsOnly);
+
+        farSeams.Reverse();
+
+        var near = Lay(definitions, nearRoom, nearSides, MapGridFrame.Writing.ValuesOnly);
+        var far = Lay(backwards, farRoom, farSides, MapGridFrame.Writing.ValuesOnly);
+
+        far.Reverse();
 
         var grids = new List<MapGrid>(definitions.Count);
 
@@ -124,11 +142,14 @@ public static class MapGridHelper
             // The lines are the same in both passes; the second adds only what it wrote.
             var lines = near[i].Lines;
 
-            lines.AddRange(far[i].Lines.Where(line => line.Kind == MapGridLineKind.Tick));
-
             var labels = near[i].Labels;
 
-            labels.AddRange(far[i].Labels);
+            foreach (var pass in new[] { nearSeams[i], farSeams[i], far[i] })
+            {
+                lines.AddRange(pass.Lines.Where(line => line.Kind == MapGridLineKind.Tick));
+
+                labels.AddRange(pass.Labels);
+            }
 
             var collar = isCollarCarried ? null : near[i].Collar;
 
@@ -170,6 +191,9 @@ public static class MapGridHelper
         return new BoundingBox(west, south, east, north);
     }
 
+    /// <summary>Whether a grid of this kind writes captions on its seams. Only a UTM grid does.</summary>
+    private static bool HasSeamCaptions(MapGridDefinition definition) => definition.Kind == MapGridKind.Utm;
+
     private static MapGrid Build(
         BoundingBox webMercatorExtent,
         MapGridDefinition definition,
@@ -177,7 +201,8 @@ public static class MapGridHelper
         double? pixelSize,
         MapGridLabelRoom room,
         bool sharesTheView,
-        MapGridSide sides)
+        MapGridSide sides,
+        MapGridFrame.Writing writes = MapGridFrame.Writing.Everything)
     {
         var view = ToClippedGeodetic(webMercatorExtent);
 
@@ -194,8 +219,8 @@ public static class MapGridHelper
         // in. Grids that share a view share its collar: the same one for each of them, around the
         // whole view, and a silent grid still stops its lines at it.
         var frame = sharesTheView
-            ? MapGridFrame.Create(view, definition, options, pixelSize, isSilent, room, sides)
-            : MapGridFrame.Create(geodetic, definition, options, isSilent ? null : pixelSize, isSilent, room, sides);
+            ? MapGridFrame.Create(view, definition, options, pixelSize, isSilent, room, sides, writes)
+            : MapGridFrame.Create(geodetic, definition, options, isSilent ? null : pixelSize, isSilent, room, sides, writes);
 
         switch (definition.Kind)
         {

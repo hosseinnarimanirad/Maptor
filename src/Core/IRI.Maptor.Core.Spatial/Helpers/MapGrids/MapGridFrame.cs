@@ -26,6 +26,19 @@ namespace IRI.Maptor.Core.Spatial.Helpers.MapGrids;
 /// </remarks>
 internal sealed class MapGridFrame
 {
+    /// <summary>What a build writes against the edges.</summary>
+    internal enum Writing
+    {
+        /// <summary>Every value: a grid built on its own.</summary>
+        Everything,
+
+        /// <summary>Only the captions of the seams, where a grid restarts.</summary>
+        SeamCaptionsOnly,
+
+        /// <summary>The values of the lines; the seams' captions are already written.</summary>
+        ValuesOnly,
+    }
+
     /// <summary>Tiers are pushed inward and would eventually meet in the middle; this stops them well short.</summary>
     private const double MaxInset = 0.4;
 
@@ -49,6 +62,16 @@ internal sealed class MapGridFrame
     /// except for grids built together, which are laid out one pair of edges at a time.
     /// </summary>
     internal MapGridSide Sides { get; private set; } = MapGridSide.All;
+
+    /// <summary>
+    /// What is written in this pass. Grids built together write the captions of their seams first,
+    /// all of them, and their values after: a value can be read off its neighbours, the caption
+    /// naming two zones cannot.
+    /// </summary>
+    internal Writing Writes { get; private set; } = Writing.Everything;
+
+    internal bool IsWritten(MapGridLineKind kind)
+        => Writes == Writing.Everything || (Writes == Writing.SeamCaptionsOnly) == (kind == MapGridLineKind.ZoneSeam);
 
     /// <summary>The view, in geodetic degrees, already clipped to what the grid can cover.</summary>
     internal BoundingBox View { get; }
@@ -84,9 +107,10 @@ internal sealed class MapGridFrame
         double? pixelSize,
         bool isSilent = false,
         MapGridLabelRoom? room = null,
-        MapGridSide sides = MapGridSide.All)
+        MapGridSide sides = MapGridSide.All,
+        Writing writes = Writing.Everything)
     {
-        var frame = new MapGridFrame(geodeticView, room ?? new MapGridLabelRoom()) { IsSilent = isSilent, Sides = sides };
+        var frame = new MapGridFrame(geodeticView, room ?? new MapGridLabelRoom()) { IsSilent = isSilent, Sides = sides, Writes = writes };
 
         var usable = pixelSize.HasValue && pixelSize.Value > 0
             && !double.IsNaN(pixelSize.Value) && !double.IsInfinity(pixelSize.Value);

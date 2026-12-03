@@ -236,6 +236,58 @@ public class MapGridSharedCollarTest
             Assert.Contains(label.Side + "|" + label.Value + "|" + label.Position.X.ToString("F3"), alone));
     }
 
+    /// <summary>
+    /// The caption on a zone seam, <c>32 | 33</c>, is the one thing written on a map that cannot be
+    /// read off its neighbours. Whatever the order of the grids, it is written: a value of a grid
+    /// that comes before gives way to it, not the other way round.
+    /// </summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ASeamCaptionIsWrittenWhateverTheOrderOfTheGrids(bool utmFirst)
+    {
+        // Across 12°E, where zone 32 meets zone 33, with a graticule line on the seam itself: the
+        // meridian of 12°E is a line of both grids.
+        var extent = new BoundingBox(11.4, 47.2, 12.6, 47.75).Transform(MapProjects.GeodeticWgs84ToWebMercator);
+
+        var pixelSize = PixelSize(extent);
+
+        var graticule = MapGridDefinition.Geodetic();
+        var utm = MapGridDefinition.Utm();
+
+        var alone = MapGridHelper.Create(extent, MapGridDefinition.Utm(), null, pixelSize);
+
+        var seams = alone.Labels.Where(label => label.Kind == MapGridLineKind.ZoneSeam).Select(Describe).OrderBy(text => text).ToList();
+
+        // One on the bottom, one on the top.
+        Assert.Equal(2, seams.Count);
+
+        // The graticule alone does write on the seam's meridian, so there is something to give way.
+        Assert.Contains(
+            MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, pixelSize).Labels,
+            label => label.Axis == MapGridAxis.X && Math.Abs(label.Value - 12.0) < 1e-9);
+
+        var definitions = utmFirst ? new[] { utm, graticule } : new[] { graticule, utm };
+
+        var grids = MapGridHelper.CreateTogether(extent, definitions, null, pixelSize);
+
+        var together = grids[utmFirst ? 0 : 1];
+
+        Assert.Equal(
+            seams,
+            together.Labels.Where(label => label.Kind == MapGridLineKind.ZoneSeam).Select(Describe).OrderBy(text => text));
+
+        // Written once each, with a tick each, and the seam itself drawn once.
+        Assert.Equal(together.Labels.Count, together.Lines.Count(line => line.Kind == MapGridLineKind.Tick));
+
+        Assert.Single(together.ZoneSeams);
+
+        // And the graticule's value on that meridian is the one left out.
+        Assert.DoesNotContain(
+            grids[utmFirst ? 1 : 0].Labels,
+            label => label.Axis == MapGridAxis.X && Math.Abs(label.Value - 12.0) < 1e-9);
+    }
+
     /// <summary>Without a screen there is no collar, but the grids still keep clear of each other.</summary>
     [Fact]
     public void WithoutAPixelSizeTheSameGridTwiceStillWritesEachValueOnce()

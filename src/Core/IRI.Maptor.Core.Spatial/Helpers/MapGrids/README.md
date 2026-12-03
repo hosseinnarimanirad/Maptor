@@ -146,6 +146,8 @@ along the top and up the right in the opposite order. Of any two grids, then, ea
 which it never gives way to the other. Grids whose lines fall on each other, as a UTM grid and an
 MGRS grid at the same interval do, split the edges that way: UTM along the bottom and the left,
 MGRS along the top and the right. With one order for all four edges the later grid wrote nothing.
+Before any value is placed, every grid writes the captions of its zone seams (`32 | 33`): a value
+can be read off its neighbours, that caption cannot, so no grid's value takes its place.
 Only the first grid carries the collar, so a caller that draws each grid separately draws the band
 once.
 

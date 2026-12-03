@@ -69,7 +69,10 @@ internal static class UtmGridScheme
         // Past a few zones the view is a continent: a metric grid there is noise, and the line
         // budget would be spent on the western zones before the eastern ones got any. Only the
         // seams and the zone numbers are left, which is what such a view can use.
-        var drawsLines = lastZone - firstZone + 1 <= options.MaxUtmZonesWithLines;
+        var drawsLines = lastZone - firstZone + 1 <= options.MaxUtmZonesWithLines
+
+            // A pass that writes only the seams' captions has no use for the lines.
+            && frame.Writes != MapGridFrame.Writing.SeamCaptionsOnly;
 
         for (var zone = firstZone; drawsLines && zone <= lastZone && lines.Count < options.MaxLines; zone++)
         {

@@ -94,7 +94,7 @@ internal sealed class MapGridLabelPlacer
         if (kind == MapGridLineKind.Minor && !_options.LabelMinorLines)
             return;
 
-        if (parts.Count == 0 || IsFull)
+        if (parts.Count == 0 || IsFull || !_frame.IsWritten(kind))
             return;
 
         foreach (var side in GetSides(axis))

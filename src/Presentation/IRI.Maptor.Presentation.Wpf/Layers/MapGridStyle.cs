@@ -27,7 +27,7 @@ public sealed record MapGridStyle(
     double MinorThickness = 0.6,
     double SeamThickness = 1.6,
     double MajorOpacity = 0.6,
-    double MinorOpacity = 0.32,
+    double MinorOpacity = 0.45,
     double SeamOpacity = 0.75,
     int FontSize = 11)
 {
