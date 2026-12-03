@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
@@ -54,7 +55,7 @@ public static class MapGridHelper
         if (definition is null)
             throw new ArgumentNullException(nameof(definition));
 
-        return Build(webMercatorExtent, definition, options ?? MapGridOptions.Default, pixelSize, new MapGridLabelRoom(), sharesTheView: false);
+        return Build(webMercatorExtent, definition, options ?? MapGridOptions.Default, pixelSize, new MapGridLabelRoom(), sharesTheView: false, MapGridSide.All);
     }
 
     /// <summary>
@@ -63,8 +64,15 @@ public static class MapGridHelper
     /// <remarks>
     /// <para>
     /// The grids share the room along the edges: a value is left out where one is already written,
-    /// whichever grid wrote it. They are built in the order given, so an earlier grid keeps its
-    /// values and a later one gives way. Only values are ever left out; every line is drawn.
+    /// whichever grid wrote it. Only values are ever left out; every line is drawn.
+    /// </para>
+    /// <para>
+    /// Who gives way depends on the edge. Along the bottom and up the left the grids take their
+    /// room in the order given, so the first keeps every value it would write alone. Along the top
+    /// and up the right they take it in the opposite order, so there the last one does. Of any two
+    /// grids, then, each has two edges on which it is never the one to give way. That matters for
+    /// grids whose lines fall on each other, as a UTM grid and an MGRS grid at the same interval
+    /// do: with one order for all four edges the later of the two would write nothing at all.
     /// </para>
     /// <para>
     /// With a pixel size there is one collar for all of them. Every grid stops its lines at it and
@@ -84,28 +92,49 @@ public static class MapGridHelper
         if (definitions is null)
             throw new ArgumentNullException(nameof(definitions));
 
-        var room = new MapGridLabelRoom();
+        if (definitions.Any(definition => definition is null))
+            throw new ArgumentNullException(nameof(definitions));
+
+        var theOptions = options ?? MapGridOptions.Default;
+
+        if (definitions.Count == 1)
+            return new List<MapGrid> { Build(webMercatorExtent, definitions[0], theOptions, pixelSize, new MapGridLabelRoom(), false, MapGridSide.All) };
+
+        // Two passes, each with a room of its own: the two pairs of edges never meet (the corners
+        // are left empty), and each pair is filled in its own order.
+        var nearRoom = new MapGridLabelRoom();
+        var farRoom = new MapGridLabelRoom();
+
+        var near = definitions
+            .Select(definition => Build(webMercatorExtent, definition, theOptions, pixelSize, nearRoom, true, MapGridSide.Bottom | MapGridSide.Left))
+            .ToList();
+
+        var far = definitions
+            .Reverse()
+            .Select(definition => Build(webMercatorExtent, definition, theOptions, pixelSize, farRoom, true, MapGridSide.Top | MapGridSide.Right))
+            .Reverse()
+            .ToList();
 
         var grids = new List<MapGrid>(definitions.Count);
 
         var isCollarCarried = false;
 
-        foreach (var definition in definitions)
+        for (var i = 0; i < definitions.Count; i++)
         {
-            if (definition is null)
-                throw new ArgumentNullException(nameof(definitions));
+            // The lines are the same in both passes; the second adds only what it wrote.
+            var lines = near[i].Lines;
 
-            var grid = Build(webMercatorExtent, definition, options ?? MapGridOptions.Default, pixelSize, room, definitions.Count > 1);
+            lines.AddRange(far[i].Lines.Where(line => line.Kind == MapGridLineKind.Tick));
 
-            if (grid.Collar is not null)
-            {
-                if (isCollarCarried)
-                    grid.Collar = null;
+            var labels = near[i].Labels;
 
-                isCollarCarried = true;
-            }
+            labels.AddRange(far[i].Labels);
 
-            grids.Add(grid);
+            var collar = isCollarCarried ? null : near[i].Collar;
+
+            isCollarCarried |= collar is not null;
+
+            grids.Add(new MapGrid(definitions[i], near[i].MajorInterval, near[i].MinorInterval, lines, labels, collar, near[i].Captions));
         }
 
         return grids;
@@ -142,7 +171,13 @@ public static class MapGridHelper
     }
 
     private static MapGrid Build(
-        BoundingBox webMercatorExtent, MapGridDefinition definition, MapGridOptions options, double? pixelSize, MapGridLabelRoom room, bool sharesTheView)
+        BoundingBox webMercatorExtent,
+        MapGridDefinition definition,
+        MapGridOptions options,
+        double? pixelSize,
+        MapGridLabelRoom room,
+        bool sharesTheView,
+        MapGridSide sides)
     {
         var view = ToClippedGeodetic(webMercatorExtent);
 
@@ -159,8 +194,8 @@ public static class MapGridHelper
         // in. Grids that share a view share its collar: the same one for each of them, around the
         // whole view, and a silent grid still stops its lines at it.
         var frame = sharesTheView
-            ? MapGridFrame.Create(view, definition, options, pixelSize, isSilent, room)
-            : MapGridFrame.Create(geodetic, definition, options, isSilent ? null : pixelSize, isSilent, room);
+            ? MapGridFrame.Create(view, definition, options, pixelSize, isSilent, room, sides)
+            : MapGridFrame.Create(geodetic, definition, options, isSilent ? null : pixelSize, isSilent, room, sides);
 
         switch (definition.Kind)
         {

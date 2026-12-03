@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Windows.Threading;
 
+using IRI.Maptor.Core.Persistence.DataSources;
 using IRI.Maptor.Core.Spatial.Helpers.MapGrids;
 
 using IRI.Maptor.Presentation.Core;
@@ -191,6 +193,13 @@ public class MapGridsViewModel : Notifier
     /// Called when the map's layer collection changes, so a grid deleted from the legend unchecks
     /// itself here.
     /// </summary>
+    /// <remarks>
+    /// This runs <em>inside</em> the collection's change event, where the collection must not be
+    /// touched: a redraw adds and removes layers, so it is never asked for from here directly, only
+    /// posted. And a layer that leaves may be on its way back: the symbology dialog applies a
+    /// change by taking the layer off the map and putting the same one on again. That grid is taken
+    /// up again in the place it had, so it stays checked and keeps its precedence.
+    /// </remarks>
     internal void OnLayersChanged()
     {
         var changed = false;
@@ -207,10 +216,32 @@ public class MapGridsViewModel : Notifier
             changed = true;
         }
 
+        foreach (var item in AllItems)
+        {
+            if (item.Layer is not null || FindOwnLayerOnTheMap(item) is not { } layer)
+                continue;
+
+            // Back in at the tier it left from: the grids that closed the gap move out again.
+            var tier = Math.Min(Math.Max(0, item.Definition.LabelTier), GetDrawn().Count);
+
+            foreach (var other in GetDrawn().Where(other => other.Definition.LabelTier >= tier))
+            {
+                other.Definition.LabelTier++;
+            }
+
+            item.Definition.LabelTier = tier;
+
+            Attach(item, layer);
+
+            item.NotifyCheckedChanged();
+
+            changed = true;
+        }
+
         if (!changed)
             return;
 
-        RepackTiers();
+        RepackTiers(isInsideALayerChange: true);
 
         RaisePropertyChanged(nameof(ActiveCount));
 
@@ -223,7 +254,7 @@ public class MapGridsViewModel : Notifier
     /// Closes the gap a removed grid leaves in the tiers, so the remaining rows of numbers sit
     /// against the edge rather than floating one row in.
     /// </summary>
-    private void RepackTiers()
+    private void RepackTiers(bool isInsideALayerChange = false)
     {
         var tier = 0;
 
@@ -247,9 +278,43 @@ public class MapGridsViewModel : Notifier
         // A grid that moved up may now write values it had given way on, and may be the one that
         // draws the collar; the map just has to be asked to draw again. Same extent, so nothing is
         // refetched.
-        if (moved)
+        if (!moved)
+            return;
+
+        if (isInsideALayerChange)
+            RefreshLater();
+        else
             _map.Refresh(false);
     }
+
+    private bool _isRefreshPosted;
+
+    /// <summary>
+    /// Asks the map to draw again once the current layer change is over. A redraw changes the
+    /// layer collection, and that throws while the collection is still reporting a change.
+    /// </summary>
+    private void RefreshLater()
+    {
+        if (_isRefreshPosted)
+            return;
+
+        _isRefreshPosted = true;
+
+        Dispatcher.CurrentDispatcher.BeginInvoke(new Action(() =>
+        {
+            _isRefreshPosted = false;
+
+            _map.Refresh(false);
+        }));
+    }
+
+    /// <summary>A layer on the map that this view model made for the grid, and no longer holds.</summary>
+    private VectorLayer? FindOwnLayerOnTheMap(MapGridItemViewModel item)
+        => _map.Layers?
+            .OfType<VectorLayer>()
+            .FirstOrDefault(layer => layer.DataSource is MapGridDataSource source
+                && ReferenceEquals(source.Composer, _composer)
+                && ReferenceEquals(source.Definition, item.Definition));
 
     #region The shared collar
 

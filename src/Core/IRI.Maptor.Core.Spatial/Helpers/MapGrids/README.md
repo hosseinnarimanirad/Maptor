@@ -92,8 +92,9 @@ var grids = MapGridHelper.CreateTogether(
     null,
     pixelSize);
 
-// grids[0] keeps every value it would write alone and carries the collar;
-// grids[1] and grids[2] leave out a value where one is already written. Every line is still drawn.
+// A value is left out where another grid's is already written; every line is still drawn.
+// Along the bottom and the left grids[0] keeps all its values, along the top and the right
+// grids[2] does. grids[0] carries the collar.
 ```
 
 A map that draws each grid as its own layer asks through one `MapGridComposer`, which builds the
@@ -139,10 +140,14 @@ belong to two edges. A view too small to frame falls back to the layout without 
 
 **Several grids share the one collar.** It is the same size however many grids there are. What
 keeps their values apart is the room they share (`MapGridLabelRoom`): grids built together are
-placed one after the other, and a value is left out where another grid's already is. So the order
-of the grids is their order of precedence. Grids whose lines fall on each other, as a UTM grid and
-an MGRS grid at the same interval do, are numbered once, by the earlier one. Only the first grid
-carries the collar, so a caller that draws each grid separately draws the band once.
+placed one after the other, and a value is left out where another grid's already is. Who gives way
+depends on the edge: along the bottom and up the left the grids take their room in the order given,
+along the top and up the right in the opposite order. Of any two grids, then, each has two edges on
+which it never gives way to the other. Grids whose lines fall on each other, as a UTM grid and an
+MGRS grid at the same interval do, split the edges that way: UTM along the bottom and the left,
+MGRS along the top and the right. With one order for all four edges the later grid wrote nothing.
+Only the first grid carries the collar, so a caller that draws each grid separately draws the band
+once.
 
 The two families read differently, deliberately. A **metric** value is the whole number of metres,
 written out on every line — `534000` — with no unit, because position already says which axis it

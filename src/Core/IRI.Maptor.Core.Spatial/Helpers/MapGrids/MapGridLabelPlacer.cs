@@ -99,7 +99,7 @@ internal sealed class MapGridLabelPlacer
 
         foreach (var side in GetSides(axis))
         {
-            if ((_definition.LabelSides & side) == 0)
+            if ((_definition.LabelSides & _frame.Sides & side) == 0)
                 continue;
 
             var position = FindCrossing(parts, axis, side);

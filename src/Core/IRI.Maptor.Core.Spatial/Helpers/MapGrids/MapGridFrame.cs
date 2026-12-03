@@ -44,6 +44,12 @@ internal sealed class MapGridFrame
     /// <summary>The room values are written in; shared by the grids that are built together.</summary>
     internal MapGridLabelRoom Room { get; }
 
+    /// <summary>
+    /// The edges values are written on in this pass, whatever the definition asks for. All four,
+    /// except for grids built together, which are laid out one pair of edges at a time.
+    /// </summary>
+    internal MapGridSide Sides { get; private set; } = MapGridSide.All;
+
     /// <summary>The view, in geodetic degrees, already clipped to what the grid can cover.</summary>
     internal BoundingBox View { get; }
 
@@ -77,9 +83,10 @@ internal sealed class MapGridFrame
         MapGridOptions options,
         double? pixelSize,
         bool isSilent = false,
-        MapGridLabelRoom? room = null)
+        MapGridLabelRoom? room = null,
+        MapGridSide sides = MapGridSide.All)
     {
-        var frame = new MapGridFrame(geodeticView, room ?? new MapGridLabelRoom()) { IsSilent = isSilent };
+        var frame = new MapGridFrame(geodeticView, room ?? new MapGridLabelRoom()) { IsSilent = isSilent, Sides = sides };
 
         var usable = pixelSize.HasValue && pixelSize.Value > 0
             && !double.IsNaN(pixelSize.Value) && !double.IsInfinity(pixelSize.Value);

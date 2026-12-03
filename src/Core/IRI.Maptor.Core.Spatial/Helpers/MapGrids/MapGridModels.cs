@@ -196,7 +196,7 @@ public sealed class MapGrid
     public List<MapGridLabel> Labels { get; }
 
     /// <summary>The band the values are written in, or null when the grid was laid out without one.</summary>
-    public MapGridCollar? Collar { get; internal set; }
+    public MapGridCollar? Collar { get; }
 
     /// <summary>Names written inside the grid; only an MGRS grid has any.</summary>
     public List<MapGridCaption> Captions { get; }

@@ -374,6 +374,62 @@ public class MapGridsViewModelTest
     }
 
     /// <summary>
+    /// The symbology dialog applies a change by taking the layer off the map and putting the same
+    /// one on again. The real layer list throws when it is changed while it reports a change, and a
+    /// redraw changes it: with two grids on, restyling the first one crashed the application. The
+    /// grid must also still be checked afterwards, in the place it had.
+    /// </summary>
+    [Fact]
+    public void RestylingAGridTakesItOffAndOnAgain_WithoutARedrawInsideTheChange()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var map = new TestMap();
+
+            var first = ItemFor(map.MapGrids, "geodetic");
+            var second = ItemFor(map.MapGrids, "utm");
+
+            first.IsChecked = true;
+            second.IsChecked = true;
+
+            var layer = LayerOf(map, first);
+
+            var refreshesInsideAChange = 0;
+
+            var isChanging = false;
+
+            // What MapViewer.Refresh does to the list, which is what threw.
+            map.RequestRefresh = _ =>
+            {
+                if (isChanging)
+                    refreshesInsideAChange++;
+            };
+
+            // Exactly what DefaultActions.GetDefaultShowSymbologyView does on Apply.
+            isChanging = true;
+
+            map.ClearLayer(layer, remove: true, forceRemove: true, keepEmptyParentGroup: true);
+
+            map.AddLayer(layer);
+
+            isChanging = false;
+
+            Assert.Equal(0, refreshesInsideAChange);
+
+            Assert.True(first.IsChecked);
+            Assert.True(second.IsChecked);
+
+            Assert.Equal(0, first.Definition.LabelTier);
+            Assert.Equal(1, second.Definition.LabelTier);
+
+            Assert.Equal(1, CollarsDrawnBy(map, first));
+            Assert.Equal(0, CollarsDrawnBy(map, second));
+
+            Assert.Equal("geodetic,utm", map.GeneralSettings.MapGrids_SelectedKeys);
+        });
+    }
+
+    /// <summary>
     /// A grid hidden from the legend is still on the map but draws nothing, so it must not keep
     /// the collar, or the room its values took: the others take both, and give them back when it
     /// is shown again.

@@ -133,11 +133,12 @@ public class MapGridSharedCollarTest
     }
 
     /// <summary>
-    /// The order the grids are given in is their order of precedence: the first writes exactly what
-    /// it would have written alone, and a later one gives way.
+    /// Two grids whose lines fall on each other split the edges: the first keeps the bottom and the
+    /// left, the second the top and the right. With one order for all four edges the second wrote
+    /// nothing at all, which is what a UTM grid did to an MGRS grid at the same interval.
     /// </summary>
     [Fact]
-    public void TheFirstGridKeepsItsValuesAndALaterOneGivesWay()
+    public void TwoGridsOnTheSameLinesSplitTheEdges()
     {
         var extent = Around(8.5, 47.4, 0.6);
 
@@ -152,12 +153,64 @@ public class MapGridSharedCollarTest
 
         var alone = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, pixelSize);
 
-        Assert.Equal(alone.Labels.Select(Describe), grids[0].Labels.Select(Describe));
+        static bool IsNear(MapGridLabel label) => label.Side == MapGridSide.Bottom || label.Side == MapGridSide.Left;
 
-        Assert.Empty(grids[1].Labels);
+        // On its two edges each writes exactly what it would have written alone, and nothing on
+        // the other two.
+        Assert.Equal(alone.Labels.Where(IsNear).Select(Describe), grids[0].Labels.Select(Describe));
 
-        // Only the values give way. The lines are all still there.
-        Assert.Equal(DrawnLines(alone).Count(), DrawnLines(grids[1]).Count());
+        Assert.Equal(alone.Labels.Where(label => !IsNear(label)).Select(Describe), grids[1].Labels.Select(Describe));
+
+        Assert.NotEmpty(grids[0].Labels);
+        Assert.NotEmpty(grids[1].Labels);
+
+        // Every value has its tick, and only the values give way: the lines are all still there.
+        Assert.All(grids, grid =>
+        {
+            Assert.Equal(grid.Labels.Count, grid.Lines.Count(line => line.Kind == MapGridLineKind.Tick));
+
+            Assert.Equal(DrawnLines(alone).Count(), DrawnLines(grid).Count());
+        });
+    }
+
+    /// <summary>
+    /// The case it is for: UTM and MGRS at the same interval are the same lines. Both are numbered, UTM along
+    /// the bottom and the left, MGRS along the top and the right, and the graticule, first of the
+    /// three, loses nothing along the bottom and the left.
+    /// </summary>
+    [Fact]
+    public void UtmAndMgrsOnTheSameLinesAreBothNumbered()
+    {
+        // A view the shape of a screen, about 45 km by 29 km: both grids choose 10 km.
+        var extent = new BoundingBox(8.2, 47.27, 8.8, 47.53).Transform(MapProjects.GeodeticWgs84ToWebMercator);
+
+        var pixelSize = PixelSize(extent);
+
+        var grids = MapGridHelper.CreateTogether(extent, ThreeGrids(), null, pixelSize);
+
+        // The same interval, so the same lines.
+        Assert.Equal(grids[1].MajorInterval, grids[2].MajorInterval);
+
+        Assert.Contains(grids[1].Labels, label => label.Side == MapGridSide.Bottom);
+        Assert.Contains(grids[1].Labels, label => label.Side == MapGridSide.Left);
+
+        Assert.Contains(grids[2].Labels, label => label.Side == MapGridSide.Top);
+        Assert.Contains(grids[2].Labels, label => label.Side == MapGridSide.Right);
+
+        static bool IsNear(MapGridLabel label) => label.Side == MapGridSide.Bottom || label.Side == MapGridSide.Left;
+
+        var graticuleAlone = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, pixelSize);
+
+        Assert.Equal(
+            graticuleAlone.Labels.Where(IsNear).Select(Describe),
+            grids[0].Labels.Where(IsNear).Select(Describe));
+
+        // And the last grid loses nothing along the top and the right.
+        var mgrsAlone = MapGridHelper.Create(extent, MapGridDefinition.Mgrs(), null, pixelSize);
+
+        Assert.Equal(
+            mgrsAlone.Labels.Where(label => !IsNear(label)).Select(Describe),
+            grids[2].Labels.Where(label => !IsNear(label)).Select(Describe));
     }
 
     /// <summary>A grid further down the order writes what there is room for, never more than it would alone.</summary>
@@ -185,7 +238,7 @@ public class MapGridSharedCollarTest
 
     /// <summary>Without a screen there is no collar, but the grids still keep clear of each other.</summary>
     [Fact]
-    public void WithoutAPixelSizeTheSameGridTwiceStillWritesOnce()
+    public void WithoutAPixelSizeTheSameGridTwiceStillWritesEachValueOnce()
     {
         var extent = Around(8.5, 47.4, 0.6);
 
@@ -194,7 +247,10 @@ public class MapGridSharedCollarTest
         Assert.All(grids, grid => Assert.Null(grid.Collar));
 
         Assert.NotEmpty(grids[0].Labels);
-        Assert.Empty(grids[1].Labels);
+        Assert.NotEmpty(grids[1].Labels);
+
+        Assert.All(grids[0].Labels, label => Assert.True(label.Side == MapGridSide.Bottom || label.Side == MapGridSide.Left));
+        Assert.All(grids[1].Labels, label => Assert.True(label.Side == MapGridSide.Top || label.Side == MapGridSide.Right));
     }
 
     /// <summary>
