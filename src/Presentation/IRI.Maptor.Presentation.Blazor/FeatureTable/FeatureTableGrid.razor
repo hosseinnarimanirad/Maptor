@@ -324,15 +324,7 @@ else
 
     private static string ValueOf(Feature<Point> feature, FeatureTableColumn column)
     {
-        var value = ValueFor(feature, column.Name);
-
-        return value switch
-        {
-            null => "—",
-            DateTime date => ToPersianDigits(date.ToString("yyyy/MM/dd", System.Globalization.CultureInfo.InvariantCulture)),
-            IFormattable formattable => ToPersianDigits(formattable.ToString(null, System.Globalization.CultureInfo.InvariantCulture)),
-            _ => ToPersianDigits(value.ToString() ?? string.Empty),
-        };
+        return FeatureValueFormatter.Format(ValueFor(feature, column.Name));
     }
 
     private static string ToPersianDigits(int value) =>

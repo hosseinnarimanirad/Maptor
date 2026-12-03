@@ -36,9 +36,9 @@ public static class VectorHitTester
 
         foreach (var layer in candidates)
         {
-            var features = layer.Features?.Features;
+            var features = layer.FeatureList;
 
-            if (features is null || features.Count == 0)
+            if (features.Count == 0)
                 continue;
 
             var category = layer.Features!.GeometryType.GetCategory();

@@ -1,29 +1,38 @@
 using IRI.Maptor.Presentation.Blazor.Rendering;
-using IRI.Maptor.Presentation.Core.TileServices;
 using IRI.Maptor.Core.Common.Primitives;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
 
 namespace IRI.Maptor.Presentation.Blazor;
 
 /// <summary>
-/// Step-1 vertical slice: a pannable/zoomable OSM raster basemap on a plain HTML canvas.
-/// No layers, no auth, no API calls yet — this component exists to prove the WASM-canvas
-/// rendering loop before the layer/symbology stack is built
-/// on top of it.
+/// A pannable, zoomable map on a plain HTML canvas: a raster base map with vector layers and a
+/// selection highlight drawn over it.
+///
+/// <para>The split with <c>mapCanvas.js</c>: this class owns the map math (what is visible, where
+/// each tile and vertex lands) and sends ready draw lists; the script paints them, caches tile
+/// pictures and reads the pointer. A drag is painted by the script alone and reported here through
+/// <see cref="OnPanned"/>; see the script's header for how the two stay in step.</para>
 /// </summary>
 public partial class MapCanvas : ComponentBase, IAsyncDisposable
 {
+    /// <summary>
+    /// How far beyond the edge of the screen tiles and vectors are prepared, in pixels. While the
+    /// user drags, the script shifts the last picture and this class catches up a few times per
+    /// second; the margin is what is shown at the edge in between.
+    /// </summary>
+    private const double DrawMarginPixels = 160;
+
     private readonly MapViewport _viewport = new(centerLongitude: 51.389, centerLatitude: 35.6892, zoomLevel: 5); // Tehran
 
     private ElementReference _canvasRef;
     private CanvasTileRenderer? _renderer;
     private DotNetObjectReference<MapCanvas>? _selfRef;
 
-    private bool _isDragging;
-    private double _lastPointerX;
-    private double _lastPointerY;
+    /// <summary>Total drag, in screen pixels, already applied to the viewport. The script keeps the
+    /// same total for what the user has actually dragged; the difference is what it shifts by.</summary>
+    private double _panX;
+    private double _panY;
 
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
@@ -35,6 +44,9 @@ public partial class MapCanvas : ComponentBase, IAsyncDisposable
     [Parameter] public EventCallback<int> ZoomLevelChanged { get; set; }
 
     public int ZoomLevel => _viewport.ZoomLevel;
+
+    /// <summary>The raster map under the layers. Null draws OpenStreetMap from its public server.</summary>
+    [Parameter] public MapBaseMap? BaseMap { get; set; }
 
     /// <summary>
     /// Vector layers drawn over the basemap, in DrawOrder. The host owns fetching and mutating
@@ -53,33 +65,34 @@ public partial class MapCanvas : ComponentBase, IAsyncDisposable
     /// </summary>
     [Parameter] public MapHighlight? Highlight { get; set; }
 
-    /// <summary>Pixel slop allowed between pointer down and up before it counts as a drag.</summary>
-    private const double ClickMovementTolerance = 4;
-
-    private double _pointerDownX;
-    private double _pointerDownY;
-    private bool _hasDraggedSincePointerDown;
-
-    /// <summary>Last VectorLayers/Highlight instances actually drawn, so a re-render that did not
-    /// replace either can be told apart from one that did.</summary>
+    /// <summary>Last parameter instances actually drawn, so a re-render that did not replace any of
+    /// them can be told apart from one that did.</summary>
     private IReadOnlyList<MapVectorLayer>? _drawnVectorLayers;
     private MapHighlight? _drawnHighlight;
+    private MapBaseMap? _drawnBaseMap;
 
     /// <summary>
-    /// Picks up a <em>replaced</em> VectorLayers list. In-place edits to an existing list are
-    /// invisible to Blazor's parameter diffing, which is why <see cref="RedrawVectorsAsync"/> is
-    /// public.
+    /// Picks up a <em>replaced</em> base map, VectorLayers list or highlight. In-place edits to an
+    /// existing list are invisible to Blazor's parameter diffing, which is why
+    /// <see cref="RedrawVectorsAsync"/> is public.
     ///
-    /// <para>The reference check is not an optimisation, it is the difference between a responsive
-    /// map and a freezing one: the host re-renders for reasons that have nothing to do with the map
-    /// — opening the identify card, a loading counter ticking, the TOC collapsing — and every one
-    /// of those re-runs OnParametersSetAsync. Redrawing unconditionally meant re-projecting every
-    /// vertex of every layer and re-marshalling the whole path set over JS interop each time.</para>
+    /// <para>The reference checks are not an optimisation, they are the difference between a
+    /// responsive map and a freezing one: the host re-renders for reasons that have nothing to do
+    /// with the map — opening the identify card, a loading counter ticking, the TOC collapsing — and
+    /// every one of those re-runs OnParametersSetAsync. Redrawing unconditionally meant re-projecting
+    /// every vertex of every layer and re-marshalling the whole path set over JS interop each time.</para>
     /// </summary>
     protected override async Task OnParametersSetAsync()
     {
         if (_renderer is null)
             return;
+
+        if (!ReferenceEquals(BaseMap, _drawnBaseMap))
+        {
+            await RenderAsync();
+
+            return;
+        }
 
         if (ReferenceEquals(VectorLayers, _drawnVectorLayers) && ReferenceEquals(Highlight, _drawnHighlight))
             return;
@@ -109,100 +122,77 @@ public partial class MapCanvas : ComponentBase, IAsyncDisposable
         await ZoomLevelChanged.InvokeAsync(_viewport.ZoomLevel);
     }
 
-    private void OnPointerDown(PointerEventArgs e)
+    /// <summary>
+    /// The script's report of how far the user has dragged in total. Sent a few times per second
+    /// during a drag and once at its end, not per mouse move.
+    /// </summary>
+    [JSInvokable]
+    public async Task OnPanned(double totalPanX, double totalPanY)
     {
-        _isDragging = true;
-        _lastPointerX = e.OffsetX;
-        _lastPointerY = e.OffsetY;
-
-        _pointerDownX = e.OffsetX;
-        _pointerDownY = e.OffsetY;
-        _hasDraggedSincePointerDown = false;
+        if (CatchUpWithPan(totalPanX, totalPanY))
+            await RenderAsync();
     }
 
-    private async Task OnPointerMove(PointerEventArgs e)
+    /// <summary>
+    /// A wheel step, a double-click or a pinch step: one zoom level in (+1) or out (-1), anchored
+    /// at a screen point — the map coordinate under it stays on that exact pixel afterwards.
+    /// </summary>
+    [JSInvokable]
+    public async Task OnZoomGesture(int levelDelta, double screenX, double screenY, double totalPanX, double totalPanY)
     {
-        if (!_isDragging) return;
+        // The screen point means something only against the map as the user sees it, drag included.
+        var hasPanned = CatchUpWithPan(totalPanX, totalPanY);
 
-        var dx = e.OffsetX - _lastPointerX;
-        var dy = e.OffsetY - _lastPointerY;
-        _lastPointerX = e.OffsetX;
-        _lastPointerY = e.OffsetY;
+        var levelBefore = _viewport.ZoomLevel;
 
-        if (Math.Abs(e.OffsetX - _pointerDownX) > ClickMovementTolerance
-            || Math.Abs(e.OffsetY - _pointerDownY) > ClickMovementTolerance)
-        {
-            _hasDraggedSincePointerDown = true;
-        }
+        _viewport.ZoomAtScreenPoint(Math.Sign(levelDelta), screenX, screenY);
 
-        _viewport.PanByPixels(dx, dy);
+        var hasZoomed = _viewport.ZoomLevel != levelBefore;
+
+        // Clamped at a limit and not dragged: nothing moved, so skip the render and the host
+        // notification rather than re-rendering the host's chrome on every wheel tick at full zoom.
+        if (!hasZoomed && !hasPanned) return;
+
         await RenderAsync();
+
+        if (hasZoomed)
+            await ZoomLevelChanged.InvokeAsync(_viewport.ZoomLevel);
     }
 
-    private async Task OnPointerUp(PointerEventArgs e)
+    /// <summary>A press and release in one place (never the end of a drag, never the second press
+    /// of a double-click): ask what is under it.</summary>
+    [JSInvokable]
+    public async Task OnCanvasClicked(double screenX, double screenY, double totalPanX, double totalPanY)
     {
-        _isDragging = false;
+        if (CatchUpWithPan(totalPanX, totalPanY))
+            await RenderAsync();
 
-        if (_hasDraggedSincePointerDown || !FeatureClicked.HasDelegate)
+        if (!FeatureClicked.HasDelegate)
             return;
 
-        // The second release of a double-click is a zoom gesture, not a selection — Detail carries
-        // the browser's click count, so the zoom does not also re-raise FeatureClicked.
-        if (e.Detail > 1)
-            return;
-
-        // Releasing where the press started is a click, not the end of a pan — only then does it
-        // make sense to ask what is under the cursor.
         var hit = VectorLayers is null
             ? null
-            : VectorHitTester.HitTest(VectorLayers, _viewport, e.OffsetX, e.OffsetY);
+            : VectorHitTester.HitTest(VectorLayers, _viewport, screenX, screenY);
 
         await FeatureClicked.InvokeAsync(hit);
     }
 
-    /// <summary>Leaving the canvas ends a drag but is never a click.</summary>
-    private void OnPointerLeave(PointerEventArgs e)
+    /// <summary>Moves the viewport by whatever part of the user's drag it has not seen yet.
+    /// Returns false when there was none.</summary>
+    private bool CatchUpWithPan(double totalPanX, double totalPanY)
     {
-        _isDragging = false;
-    }
+        var dx = totalPanX - _panX;
+        var dy = totalPanY - _panY;
 
-    private async Task OnWheel(WheelEventArgs e)
-    {
-        // Horizontal-only scrolling (trackpad shift-scroll) is not a zoom gesture.
-        if (e.DeltaY == 0) return;
+        if (dx == 0 && dy == 0)
+            return false;
 
-        await ZoomStepAsync(e.DeltaY < 0 ? 1 : -1, e.OffsetX, e.OffsetY);
-    }
+        _panX = totalPanX;
+        _panY = totalPanY;
 
-    /// <summary>Double-click zooms one level in at the cursor, mirroring the WPF MapViewer's
-    /// MapView_MouseDownForDoubleClickZoom.</summary>
-    private async Task OnDoubleClick(MouseEventArgs e)
-    {
-        // A double-click is never the tail of a pan, but the pointer handlers may still have a
-        // drag flagged from the two presses; clear it so the next click hit-tests normally.
-        _isDragging = false;
-        _hasDraggedSincePointerDown = false;
+        _viewport.PanByPixels(dx, dy);
 
-        await ZoomStepAsync(1, e.OffsetX, e.OffsetY);
-    }
-
-    /// <summary>
-    /// One zoom step anchored at a screen point: the map coordinate under (screenX, screenY) stays
-    /// on that exact pixel afterwards. Shared by the wheel and double-click gestures.
-    /// </summary>
-    private async Task ZoomStepAsync(int levelDelta, double screenX, double screenY)
-    {
-        var levelBefore = _viewport.ZoomLevel;
-
-        _viewport.ZoomAtScreenPoint(levelDelta, screenX, screenY);
-
-        // Clamped at a limit: nothing moved, so skip the render and the host notification rather
-        // than re-rendering the host's chrome on every wheel tick at full zoom.
-        if (_viewport.ZoomLevel == levelBefore) return;
-
-        await RenderAsync();
-
-        await ZoomLevelChanged.InvokeAsync(_viewport.ZoomLevel);
+        return true;
     }
 
     /// <summary>
@@ -219,13 +209,13 @@ public partial class MapCanvas : ComponentBase, IAsyncDisposable
 
         var commands = VectorLayers is null
             ? []
-            : VectorProjector.Project(VectorLayers, _viewport);
+            : VectorProjector.Project(VectorLayers, _viewport, DrawMarginPixels);
 
         // Appended last so the selection paints over every layer.
         if (Highlight is { Geometries.Count: > 0 })
             commands.AddRange(VectorProjector.ProjectHighlight(Highlight, _viewport));
 
-        await _renderer.DrawVectorsAsync(commands);
+        await _renderer.DrawVectorsAsync(commands, _panX, _panY);
     }
 
     /// <summary>
@@ -264,22 +254,26 @@ public partial class MapCanvas : ComponentBase, IAsyncDisposable
     {
         if (_renderer is null) return;
 
-        var makeUrl = TileMapWebUrlFactory.GetMakeUrlFunc("tile_provider_osm", "tile_mapType_street");
-        if (makeUrl is null) return;
+        _drawnBaseMap = BaseMap;
 
-        var tiles = _viewport.GetVisibleTiles();
+        var baseMap = BaseMap ?? MapBaseMap.OpenStreetMap;
+
+        var tiles = _viewport.GetVisibleTiles(DrawMarginPixels);
         var commands = new List<TileDrawCommand>(tiles.Count);
 
         foreach (var tile in tiles)
         {
-            var url = makeUrl(tile);
+            var url = baseMap.MakeUrl(tile);
             if (url is null) continue;
 
             var rect = _viewport.GetScreenRect(tile);
-            commands.Add(new TileDrawCommand(tile.ToShortString(), url, rect.x, rect.y, rect.width, rect.height));
+
+            // Keyed by base map as well as by tile: the script caches pictures by this key, and the
+            // same tile of two base maps is two different pictures.
+            commands.Add(new TileDrawCommand($"{baseMap.Key}/{tile.ToShortString()}", url, rect.x, rect.y, rect.width, rect.height));
         }
 
-        await _renderer.DrawAsync(commands);
+        await _renderer.DrawAsync(commands, _panX, _panY);
     }
 
     public async ValueTask DisposeAsync()

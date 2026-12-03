@@ -39,6 +39,13 @@ public sealed class TocLayerNode
     /// <summary>0..1.</summary>
     public double Opacity { get; set; } = 1;
 
+    /// <summary>
+    /// Why this layer shows nothing although it is switched on (its data could not be fetched, the
+    /// user may not see it, …), in the host's own words. Null when there is nothing to report. The
+    /// row shows it as a warning mark with this text as its hint.
+    /// </summary>
+    public string? Problem { get; set; }
+
     public bool IsWithinZoomRange(int zoomLevel) =>
         (MinZoomLevel is null || zoomLevel >= MinZoomLevel)
         && (MaxZoomLevel is null || zoomLevel <= MaxZoomLevel);

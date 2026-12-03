@@ -24,6 +24,7 @@ public sealed class MapVectorLayer
     public required string Title { get; init; }
 
     private FeatureSet<Point>? _features;
+    private IReadOnlyList<Feature<Point>> _featureList = [];
     private BoundingBox[]? _featureExtents;
 
     /// <summary>
@@ -36,12 +37,22 @@ public sealed class MapVectorLayer
         set
         {
             _features = value;
+            _featureList = value?.Features ?? [];
             _featureExtents = null;
+            _ruleFeatures = null;
+            _labelAnchors = null;
         }
     }
 
     /// <summary>
-    /// Per-feature Web Mercator extents, positionally aligned with <c>Features.Features</c>; an
+    /// The features as one fixed list, taken once when <see cref="Features"/> is set.
+    /// <c>FeatureSet.Features</c> builds a new filtered list on every read, which the draw and click
+    /// paths would otherwise pay for on every repaint and every click, per layer.
+    /// </summary>
+    public IReadOnlyList<Feature<Point>> FeatureList => _featureList;
+
+    /// <summary>
+    /// Per-feature Web Mercator extents, positionally aligned with <see cref="FeatureList"/>; an
     /// empty or undecodable geometry gets <see cref="BoundingBox.NaN"/>.
     ///
     /// <para>Computed once per fetch and cached. <c>Geometry.GetBoundingBox()</c> runs
@@ -54,9 +65,9 @@ public sealed class MapVectorLayer
 
     private BoundingBox[] BuildFeatureExtents()
     {
-        var features = _features?.Features;
+        var features = _featureList;
 
-        if (features is null || features.Count == 0)
+        if (features.Count == 0)
             return [];
 
         var extents = new BoundingBox[features.Count];
@@ -87,6 +98,122 @@ public sealed class MapVectorLayer
     public string? StrokeColor { get; init; }
 
     public double StrokeThickness { get; init; } = 1;
+
+    /// <summary>
+    /// Drawing rules (from an SLD, see <see cref="SldStyleReader"/>). Null draws every feature with
+    /// <see cref="FillColor"/>, <see cref="StrokeColor"/> and <see cref="StrokeThickness"/>.
+    /// </summary>
+    public IReadOnlyList<MapStyleRule>? Rules { get; init; }
+
+    /// <summary>How labels are written, or null for a layer without labels.</summary>
+    public MapLabelStyle? Labels { get; init; }
+
+    /// <summary>The user's switch for this layer's labels.</summary>
+    public bool IsLabelVisible { get; set; } = true;
+
+    private int[][]? _ruleFeatures;
+    private Point?[]? _labelAnchors;
+
+    /// <summary>
+    /// For each rule of <see cref="Rules"/>, the positions in <see cref="FeatureList"/> of the
+    /// features it draws. Worked out once per fetch: a filter reads attributes, which do not change
+    /// while the map is panned, so evaluating it per repaint would be wasted work.
+    /// </summary>
+    public int[][] RuleFeatures => _ruleFeatures ??= BuildRuleFeatures();
+
+    private int[][] BuildRuleFeatures()
+    {
+        var rules = Rules;
+
+        if (rules is null || rules.Count == 0)
+            return [];
+
+        var features = _featureList;
+
+        var matches = new List<int>[rules.Count];
+
+        for (var r = 0; r < rules.Count; r++)
+            matches[r] = [];
+
+        for (var i = 0; i < features.Count; i++)
+        {
+            var matchedAny = false;
+
+            for (var r = 0; r < rules.Count; r++)
+            {
+                if (rules[r].IsElse)
+                    continue;
+
+                if (Passes(rules[r], features[i]))
+                {
+                    matches[r].Add(i);
+                    matchedAny = true;
+                }
+            }
+
+            if (matchedAny)
+                continue;
+
+            for (var r = 0; r < rules.Count; r++)
+            {
+                if (rules[r].IsElse)
+                    matches[r].Add(i);
+            }
+        }
+
+        return matches.Select(list => list.ToArray()).ToArray();
+    }
+
+    private static bool Passes(MapStyleRule rule, Feature<Point> feature)
+    {
+        if (rule.Filter is null)
+            return true;
+
+        try
+        {
+            return rule.Filter(feature);
+        }
+        catch (Exception)
+        {
+            // A value the filter cannot compare (text where a number is expected) is "no match".
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Where each feature's label is centred, in Web Mercator, positionally aligned with
+    /// <see cref="FeatureList"/>; null for a feature with no usable geometry. Worked out once per
+    /// fetch, on first use.
+    /// </summary>
+    public Point?[] LabelAnchors => _labelAnchors ??= BuildLabelAnchors();
+
+    private Point?[] BuildLabelAnchors()
+    {
+        var features = _featureList;
+        var anchors = new Point?[features.Count];
+
+        for (var i = 0; i < features.Count; i++)
+        {
+            var geometry = features[i].TheGeometry;
+
+            if (geometry is null || geometry.IsNullOrEmpty())
+                continue;
+
+            try
+            {
+                var anchor = geometry.GetCentroidPlusPoint();
+
+                if (anchor is not null && !double.IsNaN(anchor.X) && !double.IsNaN(anchor.Y))
+                    anchors[i] = anchor;
+            }
+            catch (Exception)
+            {
+                // A damaged geometry loses its label, not the layer's.
+            }
+        }
+
+        return anchors;
+    }
 
     /// <summary>Drawing order — lower draws first, so higher numbers land on top.</summary>
     public int DrawOrder { get; init; }

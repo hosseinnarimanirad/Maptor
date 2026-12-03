@@ -36,24 +36,26 @@ public sealed class CanvasTileRenderer : IAsyncDisposable
         await _module.InvokeVoidAsync("resize", _canvasHandle, width, height);
     }
 
-    public async Task DrawAsync(IReadOnlyList<TileDrawCommand> tiles)
+    /// <summary><paramref name="panX"/>/<paramref name="panY"/> say which pan total the list was
+    /// computed for; the canvas shifts it by however far the user has dragged since.</summary>
+    public async Task DrawAsync(IReadOnlyList<TileDrawCommand> tiles, double panX, double panY)
     {
         if (_module is null || _canvasHandle is null) return;
 
-        await _module.InvokeVoidAsync("drawTiles", _canvasHandle, tiles);
+        await _module.InvokeVoidAsync("drawTiles", _canvasHandle, tiles, panX, panY);
     }
 
     /// <summary>
     /// Hands over every visible vector layer as one batched call, for the same reason tiles are
     /// batched: per-layer interop would put the marshaling cost back in the frame loop.
     /// </summary>
-    public async Task DrawVectorsAsync(IReadOnlyList<VectorDrawCommand> layers)
+    public async Task DrawVectorsAsync(IReadOnlyList<VectorDrawCommand> layers, double panX, double panY)
     {
         if (_module is null || _canvasHandle is null) return;
 
         try
         {
-            await _module.InvokeVoidAsync("drawVectors", _canvasHandle, layers);
+            await _module.InvokeVoidAsync("drawVectors", _canvasHandle, layers, panX, panY);
         }
         catch (JSException ex)
         {

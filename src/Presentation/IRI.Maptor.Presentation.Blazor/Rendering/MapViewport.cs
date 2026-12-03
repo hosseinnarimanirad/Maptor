@@ -126,9 +126,9 @@ public sealed class MapViewport
         return MinZoomLevel;
     }
 
-    public List<TileInfo> GetVisibleTiles()
+    public List<TileInfo> GetVisibleTiles(double marginPixels = 0)
     {
-        var extent = GetVisibleWebMercatorExtent();
+        var extent = GetVisibleWebMercatorExtent(marginPixels);
 
         return WebMercatorUtility.WebMercatorBoundingBoxToGoogleTileRegions(extent, ZoomLevel);
     }
@@ -145,11 +145,14 @@ public sealed class MapViewport
     /// <summary>
     /// The map area currently on screen. Public because vector drawing culls against it: paths
     /// fully outside the view must never be projected, let alone handed to the canvas.
+    ///
+    /// <para><paramref name="marginPixels"/> widens it on every side. A map that is dragged
+    /// without being redrawn on every move needs a strip of picture beyond the edge to drag in.</para>
     /// </summary>
-    public BoundingBox GetVisibleWebMercatorExtent()
+    public BoundingBox GetVisibleWebMercatorExtent(double marginPixels = 0)
     {
-        var halfWidthWm = ScreenWidth / 2.0 / _pixelsPerMapUnit;
-        var halfHeightWm = ScreenHeight / 2.0 / _pixelsPerMapUnit;
+        var halfWidthWm = (ScreenWidth / 2.0 + marginPixels) / _pixelsPerMapUnit;
+        var halfHeightWm = (ScreenHeight / 2.0 + marginPixels) / _pixelsPerMapUnit;
 
         return new BoundingBox(
             _centerWm.X - halfWidthWm,

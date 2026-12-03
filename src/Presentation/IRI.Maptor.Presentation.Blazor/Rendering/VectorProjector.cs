@@ -2,6 +2,7 @@ using IRI.Maptor.Extensions;
 using IRI.Maptor.Presentation.Blazor.Toc;
 using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Common.Primitives;
+using IRI.Maptor.Core.Spatial.Helpers;
 using IRI.Maptor.Core.Spatial.Primitives;
 
 namespace IRI.Maptor.Presentation.Blazor.Rendering;
@@ -27,65 +28,227 @@ public static class VectorProjector
     private const double HighlightCoreWidthPixels = 2.5;
     private const double HighlightPointRadiusPixels = 6;
 
-    public static List<VectorDrawCommand> Project(IEnumerable<MapVectorLayer> layers, MapViewport viewport)
+    public static List<VectorDrawCommand> Project(IEnumerable<MapVectorLayer> layers, MapViewport viewport, double marginPixels = 0)
     {
         var commands = new List<VectorDrawCommand>();
 
-        var visibleExtent = viewport.GetVisibleWebMercatorExtent();
+        var visibleExtent = viewport.GetVisibleWebMercatorExtent(marginPixels);
+
+        // Rules are limited by scale denominator (the x of 1:x), which follows from the zoom level.
+        var scaleDenominator = 1.0 / WebMercatorUtility.GetGoogleMapScale(viewport.ZoomLevel);
 
         foreach (var layer in layers.Where(l => l.IsDrawnAt(viewport.ZoomLevel)).OrderBy(l => l.DrawOrder))
         {
-            var features = layer.Features?.Features;
+            var features = layer.FeatureList;
 
-            if (features is null || features.Count == 0)
+            if (features.Count == 0)
                 continue;
 
-            var category = layer.Features!.GeometryType.GetCategory();
-
-            var paths = new List<double[]>();
-
-            // Cached, computed once per fetch — see MapVectorLayer.FeatureExtents. Recomputing a
-            // bounding box here meant walking (and allocating a flat list of) every vertex in the
-            // layer on every frame, just to decide which features to skip.
-            var extents = layer.FeatureExtents;
-
-            for (var i = 0; i < features.Count; i++)
+            var kind = layer.Features!.GeometryType.GetCategory() switch
             {
-                // Cull before projecting: a national layer is mostly off-screen at city zooms,
-                // and projecting what will never be painted is the single easiest waste to avoid.
-                if (!Intersects(extents[i], visibleExtent))
-                    continue;
+                GeometryCategory.Point => "point",
+                GeometryCategory.Polyline => "polyline",
+                GeometryCategory.Polygon => "polygon",
+                _ => "polyline",
+            };
 
-                var geometry = features[i].TheGeometry;
+            var alpha = Math.Clamp(layer.Opacity, 0, 1);
 
-                if (geometry is null)
-                    continue;
+            if (layer.Rules is { Count: > 0 } rules)
+            {
+                var ruleFeatures = layer.RuleFeatures;
 
-                AppendPaths(geometry, viewport, paths);
+                for (var r = 0; r < rules.Count; r++)
+                {
+                    var rule = rules[r];
+
+                    if (!rule.IsInScaleRange(scaleDenominator))
+                        continue;
+
+                    var paths = CollectPaths(layer, ruleFeatures[r], viewport, visibleExtent);
+
+                    if (paths.Count == 0)
+                        continue;
+
+                    commands.Add(new VectorDrawCommand
+                    {
+                        Key = $"{layer.Id}/{r}",
+                        Kind = kind,
+                        Fill = rule.Fill,
+                        Stroke = rule.Stroke,
+                        LineWidth = rule.LineWidth,
+                        Dash = rule.Dash,
+                        PointRadius = rule.PointRadius,
+                        PointShape = rule.PointShape,
+                        Alpha = alpha,
+                        Paths = paths,
+                    });
+                }
+            }
+            else
+            {
+                var paths = CollectPaths(layer, null, viewport, visibleExtent);
+
+                if (paths.Count > 0)
+                {
+                    commands.Add(new VectorDrawCommand
+                    {
+                        Key = layer.Id,
+                        Kind = kind,
+                        Fill = HexColor.ToCss(layer.FillColor, "transparent"),
+                        Stroke = HexColor.ToCss(layer.StrokeColor, "transparent"),
+                        LineWidth = Math.Clamp(layer.StrokeThickness <= 0 ? 1 : layer.StrokeThickness, 0.5, 12),
+                        Alpha = alpha,
+                        Paths = paths,
+                    });
+                }
             }
 
-            if (paths.Count == 0)
-                continue;
+            var labels = CollectLabels(layer, viewport, visibleExtent);
 
-            commands.Add(new VectorDrawCommand
+            if (labels is not null)
             {
-                Key = layer.Id,
-                Kind = category switch
+                commands.Add(new VectorDrawCommand
                 {
-                    GeometryCategory.Point => "point",
-                    GeometryCategory.Polyline => "polyline",
-                    GeometryCategory.Polygon => "polygon",
-                    _ => "polyline",
-                },
-                Fill = HexColor.ToCss(layer.FillColor, "transparent"),
-                Stroke = HexColor.ToCss(layer.StrokeColor, "transparent"),
-                LineWidth = Math.Clamp(layer.StrokeThickness <= 0 ? 1 : layer.StrokeThickness, 0.5, 12),
-                Alpha = Math.Clamp(layer.Opacity, 0, 1),
-                Paths = paths,
-            });
+                    Key = $"{layer.Id}/labels",
+                    Kind = "labels",
+                    Alpha = alpha,
+                    Paths = [],
+                    Labels = labels,
+                });
+            }
         }
 
         return commands;
+    }
+
+    /// <summary>
+    /// Screen paths of the features at <paramref name="indexes"/> (every feature when null) that
+    /// are in or near the view.
+    /// </summary>
+    private static List<double[]> CollectPaths(MapVectorLayer layer, int[]? indexes, MapViewport viewport, BoundingBox visibleExtent)
+    {
+        var features = layer.FeatureList;
+
+        // Cached, computed once per fetch — see MapVectorLayer.FeatureExtents. Recomputing a
+        // bounding box here meant walking (and allocating a flat list of) every vertex in the
+        // layer on every frame, just to decide which features to skip.
+        var extents = layer.FeatureExtents;
+
+        var paths = new List<double[]>();
+
+        var count = indexes?.Length ?? features.Count;
+
+        for (var n = 0; n < count; n++)
+        {
+            var i = indexes is null ? n : indexes[n];
+
+            // Cull before projecting: a national layer is mostly off-screen at city zooms,
+            // and projecting what will never be painted is the single easiest waste to avoid.
+            if (!Intersects(extents[i], visibleExtent))
+                continue;
+
+            var geometry = features[i].TheGeometry;
+
+            if (geometry is null)
+                continue;
+
+            AppendPaths(geometry, viewport, paths);
+        }
+
+        return paths;
+    }
+
+    /// <summary>No more labels than this per layer and repaint: past it a map is unreadable anyway,
+    /// and every label is a text-drawing call.</summary>
+    private const int MaximumLabelsPerLayer = 400;
+
+    /// <summary>
+    /// The layer's labels that are in view and do not sit on top of one another, or null when the
+    /// layer writes none at this zoom level.
+    /// </summary>
+    private static VectorLabelBatch? CollectLabels(MapVectorLayer layer, MapViewport viewport, BoundingBox visibleExtent)
+    {
+        if (layer.Labels is not { } style
+            || !layer.IsLabelVisible
+            || string.IsNullOrWhiteSpace(style.Column)
+            || !style.IsWithinZoomRange(viewport.ZoomLevel))
+        {
+            return null;
+        }
+
+        var features = layer.FeatureList;
+        var extents = layer.FeatureExtents;
+        var anchors = layer.LabelAnchors;
+
+        var size = Math.Clamp(style.SizePixels, 6, 48);
+
+        // Labels are kept apart with a coarse grid: a label claims the cells its text covers, and a
+        // label that needs a claimed cell is left out. First come, first written.
+        var cellSize = size * 1.4;
+        var claimed = new HashSet<(int, int)>();
+
+        var items = new List<VectorLabel>();
+
+        for (var i = 0; i < features.Count && items.Count < MaximumLabelsPerLayer; i++)
+        {
+            var anchor = anchors[i];
+
+            if (anchor is null || !Intersects(extents[i], visibleExtent))
+                continue;
+
+            var attributes = features[i].Attributes;
+
+            if (attributes is null || !attributes.TryGetValue(style.Column, out var value))
+                continue;
+
+            var text = LabelText(value);
+
+            if (text.Length == 0)
+                continue;
+
+            var (x, y) = viewport.WebMercatorToScreen(anchor);
+
+            // Text width is estimated (the real measure lives in the browser); a little generous,
+            // so neighbours keep a gap.
+            var halfWidth = text.Length * size * 0.3 + 2;
+
+            var firstColumn = (int)Math.Floor((x - halfWidth) / cellSize);
+            var lastColumn = (int)Math.Floor((x + halfWidth) / cellSize);
+            var row = (int)Math.Floor(y / cellSize);
+
+            var isFree = true;
+
+            for (var column = firstColumn; column <= lastColumn && isFree; column++)
+                isFree = !claimed.Contains((column, row));
+
+            if (!isFree)
+                continue;
+
+            for (var column = firstColumn; column <= lastColumn; column++)
+                claimed.Add((column, row));
+
+            items.Add(new VectorLabel(Math.Round(x, 1), Math.Round(y, 1), text));
+        }
+
+        return items.Count == 0
+            ? null
+            : new VectorLabelBatch(size, HexColor.ToCss(style.Color, "#202020"), items);
+    }
+
+    /// <summary>A label's text: numbers in Persian digits, anything else as it is.</summary>
+    private static string LabelText(object? value)
+    {
+        if (value is null)
+            return string.Empty;
+
+        var text = (value is IFormattable formattable
+            ? formattable.ToString(null, System.Globalization.CultureInfo.InvariantCulture)
+            : value.ToString() ?? string.Empty).Trim();
+
+        return double.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out _)
+            ? FeatureTable.FeatureValueFormatter.ToPersianDigits(text)
+            : text;
     }
 
     /// <summary>

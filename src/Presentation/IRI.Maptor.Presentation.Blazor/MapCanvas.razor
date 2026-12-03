@@ -1,11 +1,7 @@
 <div class="jab-map-canvas">
-    <canvas @ref="_canvasRef"
-            @onpointerdown="OnPointerDown"
-            @onpointermove="OnPointerMove"
-            @onpointerup="OnPointerUp"
-            @onpointerleave="OnPointerLeave"
-            @onwheel="OnWheel" @onwheel:preventDefault="true"
-            @ondblclick="OnDoubleClick" @ondblclick:preventDefault="true"
-            style="touch-action:none; user-select:none;">
+    @* No pointer or wheel handlers here: mapCanvas.js reads the gestures itself, so a drag is
+       painted without a round trip to .NET on every mouse move, and reports back through the
+       JSInvokable methods of this component. *@
+    <canvas @ref="_canvasRef" style="touch-action:none; user-select:none;">
     </canvas>
 </div>

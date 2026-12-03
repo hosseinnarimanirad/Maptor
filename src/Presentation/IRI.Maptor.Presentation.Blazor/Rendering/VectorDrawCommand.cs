@@ -27,5 +27,23 @@ public sealed class VectorDrawCommand
     /// <summary>Radius in pixels for "point" kind; ignored otherwise.</summary>
     public double PointRadius { get; init; } = 4;
 
+    /// <summary>Symbol for "point" kind: "circle", "square", "triangle", "star", "cross" or "x".</summary>
+    public string PointShape { get; init; } = "circle";
+
+    /// <summary>Dash and gap lengths in pixels, or null for a solid line.</summary>
+    public double[]? Dash { get; init; }
+
+    /// <summary>May be empty when the command only carries <see cref="Labels"/>.</summary>
     public required IReadOnlyList<double[]> Paths { get; init; }
+
+    /// <summary>Label texts of the layer, written after every layer's shapes; null for none.</summary>
+    public VectorLabelBatch? Labels { get; init; }
 }
+
+/// <summary>The labels of one layer, already placed in screen pixels.</summary>
+/// <param name="Size">Text height in pixels.</param>
+/// <param name="Color">CSS colour of the text.</param>
+/// <param name="Items">Each label's centre and text.</param>
+public sealed record VectorLabelBatch(double Size, string Color, IReadOnlyList<VectorLabel> Items);
+
+public readonly record struct VectorLabel(double X, double Y, string Text);

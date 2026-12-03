@@ -68,6 +68,13 @@
                 </MudTooltip>
             }
 
+            @if (Node.Problem is not null)
+            {
+                <MudTooltip Text="@Node.Problem" Placement="Placement.Top">
+                    <MudIcon Icon="@Icons.Material.Rounded.ErrorOutline" Size="Size.Small" Class="toc-row__warn" />
+                </MudTooltip>
+            }
+
             @if (TableRequested.HasDelegate)
             {
                 <button type="button"
