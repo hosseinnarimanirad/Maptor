@@ -50,6 +50,12 @@ public class WebApiSourceParameter
     /// <summary>The layer's query endpoint, <c>{base}/LayerQuery/{layerSettingId}</c>; used in Live mode.</summary>
     public string? QueryUrl { get; set; }
 
+    /// <summary>
+    /// The kind of geometry the layer holds, from the application's layer definition when it has one. Only an
+    /// empty layer needs it (its first feature is drawn as this kind); a layer with features says it itself.
+    /// </summary>
+    public IRI.Maptor.Core.Common.Enums.GeometryType? GeometryType { get; set; }
+
     public WebApiSourceParameter(
         string listUrl,
         string syncUrl,

@@ -967,6 +967,7 @@ public class SelectedLayer : Notifier
         RaisePropertyChanged(nameof(UnsavedChangesCount));
         RaisePropertyChanged(nameof(ShowUnsavedChangesNote));
         RaisePropertyChanged(nameof(UnsavedChangesNote));
+        RaisePropertyChanged(nameof(AsksGeometryType));
 
         CommandManager.InvalidateRequerySuggested();
     }
@@ -1043,7 +1044,15 @@ public class SelectedLayer : Notifier
     }
 
 
-    private async Task AddAsync()
+    /// <summary>
+    /// True while the layer cannot say what kind of geometry it holds: it is empty and its definition does not
+    /// say either. The table then asks the user (point, line or polygon) before the first feature is drawn.
+    /// </summary>
+    public bool AsksGeometryType =>
+        AssociatedLayer?.DataSource is IEditableVectorDataSource && (AssociatedLayer.DataSource as VectorDataSource)?.GeometryType is null;
+
+    /// <param name="chosenType">The kind the user picked, for a layer that does not know its own.</param>
+    private async Task AddAsync(GeometryType? chosenType = null)
     {
         try
         {
@@ -1052,10 +1061,13 @@ public class SelectedLayer : Notifier
             if (dataSource is null || RequestDrawAsync is null)
                 return;
 
-            RequestCommitEdit?.Invoke();
-
             var vectorDataSource = AssociatedLayer?.DataSource as VectorDataSource;
-            var geometryType = vectorDataSource?.GeometryType ?? GeometryType.Point;
+
+            // the layer's own kind wins; without it nothing is drawn until the user has picked one
+            if ((vectorDataSource?.GeometryType ?? chosenType) is not GeometryType geometryType)
+                return;
+
+            RequestCommitEdit?.Invoke();
             //var srid = AssociatedLayer?.DataSource?.Srid ?? 0;
 
             // todo
@@ -1299,7 +1311,7 @@ public class SelectedLayer : Notifier
             if (_addCommand is null)
             {
                 _addCommand = new RelayCommand(
-                    async param => await this.AddAsync(),
+                    async param => await this.AddAsync(param as GeometryType?),
                     param => this.CanExecuteAddFeature());
             }
 

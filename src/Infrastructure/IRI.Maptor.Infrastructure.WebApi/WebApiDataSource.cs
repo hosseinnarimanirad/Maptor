@@ -51,6 +51,7 @@ public partial class WebApiDataSource : MemoryDataSource
     {
         _parameters = parameters;
         IdColumnName = parameters.IdColumnName;
+        GeometryType = parameters.GeometryType;
     }
 
     public WebApiDataSource(
@@ -108,6 +109,13 @@ public partial class WebApiDataSource : MemoryDataSource
             {
                 _webMercatorFeatureSet = FeatureSet<Point>.Empty;
                 WebMercatorExtent = BoundingBox.NaN;
+
+                // an empty layer still has its columns (the server sends them with no feature) and, when the
+                // application knows it, its kind of geometry: the first feature added needs both
+                if (featureSetDto?.Fields is { Count: > 0 } fields)
+                    this.Fields = fields;
+
+                this.GeometryType = _parameters?.GeometryType;
             }
             else
             {

@@ -7,6 +7,7 @@
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              xmlns:local ="clr-namespace:IRI.Maptor.Presentation.Wpf.Behaviors"
              xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:geometryEnums="clr-namespace:IRI.Maptor.Core.Common.Enums;assembly=IRI.Maptor.Core.Common"
              Background="Transparent">
     <UserControl.Resources>
         <ResourceDictionary>
@@ -24,6 +25,39 @@
                 which the geometry details pane's toolbar uses too.-->
             <Style x:Key="FeatureTable.Button" TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"/>
             <Style x:Key="FeatureTable.ToggleButton" TargetType="ToggleButton" BasedOn="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat.Compact}"/>
+            <!--a line of the "which kind of geometry" menu of Add: icon (Tag) and name, as the legend's import menu-->
+            <Style x:Key="FeatureTable.KindMenuItem" TargetType="Button">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="MinWidth" Value="140"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}" Padding="6,4" Margin="0,1">
+                                <DockPanel>
+                                    <iconPacks:PackIconMaterial DockPanel.Dock="Left" VerticalAlignment="Center" Width="14" Height="14"
+                                                                Kind="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                Foreground="{TemplateBinding Foreground}"/>
+                                    <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </DockPanel>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Highlight}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.IdealForeground}"/>
+                    </Trigger>
+                    <Trigger Property="IsKeyboardFocused" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Highlight}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.IdealForeground}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
             <Style x:Key="FeatureTable.DangerButton" TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.CircleDanger.Flat.Compact}"/>
             <DataTemplate DataType="{x:Type model:FeatureTableToggleCommand}">
                 <ToggleButton Focusable="False" ToolTip="{Binding ToolTip}"
@@ -277,12 +311,53 @@
             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"
                        Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}"/>
 
+            <!--Add: the layer's own kind of geometry is drawn. An empty layer whose definition does not say its kind
+                (AsksGeometryType) gets the second button instead, which asks point, line or polygon first.-->
             <Button Command="{Binding AddCommand}"
                     Style="{StaticResource FeatureTable.Button}"
-                    ToolTip="{Binding [featureTable_addNew], Source={StaticResource Localization}}"
-                    Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}">
+                    ToolTip="{Binding [featureTable_addNew], Source={StaticResource Localization}}">
+                <Button.Visibility>
+                    <MultiBinding Converter="{StaticResource multiBooleanToVisibilityConverter}">
+                        <Binding ElementName="root" Path="CanUserEditGeometry"/>
+                        <Binding Path="AsksGeometryType" Converter="{StaticResource notConverter}"/>
+                    </MultiBinding>
+                </Button.Visibility>
                 <iconPacks:PackIconMaterial Kind="Plus" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
             </Button>
+            <ToggleButton x:Name="addKindToggle"
+                          Style="{StaticResource FeatureTable.ToggleButton}"
+                          ToolTip="{Binding [featureTable_addNew], Source={StaticResource Localization}}">
+                <ToggleButton.Visibility>
+                    <MultiBinding Converter="{StaticResource multiBooleanToVisibilityConverter}">
+                        <Binding ElementName="root" Path="CanUserEditGeometry"/>
+                        <Binding Path="AsksGeometryType"/>
+                    </MultiBinding>
+                </ToggleButton.Visibility>
+                <iconPacks:PackIconMaterial Kind="Plus" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+            </ToggleButton>
+            <Popup IsOpen="{Binding IsChecked, ElementName=addKindToggle}"
+                   PlacementTarget="{Binding ElementName=addKindToggle}"
+                   Placement="Top" StaysOpen="False" AllowsTransparency="True"
+                   PopupAnimation="Fade"
+                   local:PopupMenuBehavior.IsMenu="True">
+                <Border Style="{StaticResource IRI.Maptor.Styles.Border.Popup}"
+                        FlowDirection="{Binding Path=CurrentFlowDirection, Source={x:Static localization:LocalizationManager.Instance}}">
+                    <Border.Effect>
+                        <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <Button Style="{StaticResource FeatureTable.KindMenuItem}" Tag="{x:Static iconPacks:PackIconMaterialKind.VectorPoint}"
+                                Command="{Binding AddCommand}" CommandParameter="{x:Static geometryEnums:GeometryType.Point}"
+                                Content="{Binding [common_geometryType_point], Source={StaticResource Localization}}"/>
+                        <Button Style="{StaticResource FeatureTable.KindMenuItem}" Tag="{x:Static iconPacks:PackIconMaterialKind.VectorPolyline}"
+                                Command="{Binding AddCommand}" CommandParameter="{x:Static geometryEnums:GeometryType.LineString}"
+                                Content="{Binding [common_geometryType_polyline], Source={StaticResource Localization}}"/>
+                        <Button Style="{StaticResource FeatureTable.KindMenuItem}" Tag="{x:Static iconPacks:PackIconMaterialKind.VectorPolygon}"
+                                Command="{Binding AddCommand}" CommandParameter="{x:Static geometryEnums:GeometryType.Polygon}"
+                                Content="{Binding [common_geometryType_polygon], Source={StaticResource Localization}}"/>
+                    </StackPanel>
+                </Border>
+            </Popup>
             <Button Command="{Binding EditCommand}"
                     Style="{StaticResource FeatureTable.Button}"
                     ToolTip="{Binding [featureTable_editGeometry], Source={StaticResource Localization}}"

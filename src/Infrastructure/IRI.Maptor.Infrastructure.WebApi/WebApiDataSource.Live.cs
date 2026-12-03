@@ -280,7 +280,8 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
         var fields = response.Result.Fields ?? Field.FromDictionary(probe.FirstOrDefault()?.Attributes);
 
-        var geometryType = probe.FirstOrDefault()?.GeometryType;
+        // no feature to tell the kind of geometry: the layer definition says it, when the application gave it
+        var geometryType = probe.FirstOrDefault()?.GeometryType ?? _parameters.GeometryType;
 
         lock (_liveSync)
         {
