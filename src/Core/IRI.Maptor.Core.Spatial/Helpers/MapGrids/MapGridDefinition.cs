@@ -20,6 +20,13 @@ public enum MapGridKind
 
     /// <summary>Constant x and y in one named projection, over the whole view.</summary>
     Projected,
+
+    /// <summary>
+    /// The Military Grid Reference System: grid zone cells, their 100 km squares, and the 10 km to
+    /// 10 m lines inside them. The same UTM planes as <see cref="Utm"/>, cut at the grid zone cells
+    /// and numbered with the digits of a reference rather than whole metres.
+    /// </summary>
+    Mgrs,
 }
 
 /// <summary>
@@ -100,6 +107,12 @@ public sealed class MapGridDefinition
     /// </summary>
     public int LabelTier { get; set; }
 
+    /// <summary>
+    /// How many grids share the map's edge, this one included. With a collar every grid stops its
+    /// lines at the innermost ring, so none runs through another grid's values. 1 by default.
+    /// </summary>
+    public int LabelTierCount { get; set; } = 1;
+
     /// <summary>True when the grid's units are degrees rather than metres.</summary>
     public bool IsAngular => Kind == MapGridKind.Geodetic;
 
@@ -110,6 +123,13 @@ public sealed class MapGridDefinition
     /// <summary>The UTM grid of whichever zones are in view.</summary>
     public static MapGridDefinition Utm(string? title = null)
         => new MapGridDefinition(MapGridKind.Utm, null, "utm", title ?? "UTM");
+
+    /// <summary>
+    /// The MGRS grid. <see cref="MajorInterval"/> pins the square size in metres (100 000 down to
+    /// 10); anything coarser than a 100 km square means grid zone cells only.
+    /// </summary>
+    public static MapGridDefinition Mgrs(string? title = null)
+        => new MapGridDefinition(MapGridKind.Mgrs, null, "mgrs", title ?? "MGRS");
 
     /// <summary>A grid of constant x and y in one projection.</summary>
     /// <exception cref="ArgumentNullException"><paramref name="srs"/> or <paramref name="key"/> is null.</exception>

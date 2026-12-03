@@ -64,6 +64,47 @@ public sealed class MapGridOptions
     /// <summary>How much of the view two values must be apart vertically. See <see cref="MinLabelSeparationX"/>.</summary>
     public double MinLabelSeparationY { get; set; } = 0.035;
 
+    /// <summary>
+    /// The height of the band along the top and bottom of the view, in pixels: one row of values
+    /// and the tick under it. Only used when the caller says how large a pixel is.
+    /// </summary>
+    public double BandDepth { get; set; } = 20;
+
+    /// <summary>
+    /// The width of the band up each side, in pixels. Wider than <see cref="BandDepth"/> because the
+    /// values there are written level: it has to hold <c>36°30′15″N</c> or a spelled-out MGRS value.
+    /// </summary>
+    public double SideBandWidth { get; set; } = 74;
+
+    /// <summary>How far a numbered line runs into the band, in pixels.</summary>
+    public double TickLength { get; set; } = 5;
+
+    /// <summary>Roughly how wide one character of a value is, in pixels. Used to keep values apart, not to draw them.</summary>
+    public double LabelCharacterWidth { get; set; } = 6.5;
+
+    /// <summary>Roughly how tall a value is, in pixels.</summary>
+    public double LabelHeight { get; set; } = 14;
+
+    /// <summary>The clear space two values in the band keep between them, in pixels.</summary>
+    public double LabelGap { get; set; } = 8;
+
+    /// <summary>
+    /// The most UTM zones a view may hold and still get grid lines. Past it only the zone seams and
+    /// their captions are drawn: a metric grid over a continent is noise, and the line budget would
+    /// be spent on the western zones before the eastern ones got any.
+    /// </summary>
+    public int MaxUtmZonesWithLines { get; set; } = 3;
+
+    /// <summary>
+    /// The coarsest pixel, in Web Mercator units, at which an MGRS grid still writes anything.
+    /// Past it the view holds a continent, where even the grid zone names run into each other: the
+    /// cells are drawn and nothing else, with no collar. About halfway between zoom levels 3 and 4.
+    /// </summary>
+    public double MgrsMaxLabelPixelSize { get; set; } = 14000;
+
+    /// <summary>How many MGRS squares may cross the view before the grid steps up to a coarser square.</summary>
+    public int MgrsMaxCellsAcross { get; set; } = MgrsGridHelper.DefaultMaxCellsAcross;
+
     /// <summary>Whether the subdivisions between major lines are drawn at all.</summary>
     public bool ShowMinorLines { get; set; } = true;
 

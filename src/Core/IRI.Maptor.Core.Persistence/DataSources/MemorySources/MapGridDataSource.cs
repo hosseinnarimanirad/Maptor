@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 
 using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Common.Primitives;
+using IRI.Maptor.Core.Spatial.Helpers;
 using IRI.Maptor.Core.Spatial.Helpers.MapGrids;
 using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
@@ -12,8 +13,8 @@ using IRI.Maptor.Core.SpatialReferenceSystem;
 namespace IRI.Maptor.Core.Persistence.DataSources;
 
 /// <summary>
-/// A whole map grid as one layer's worth of features: a polyline per line, and a point per value
-/// written against the edges.
+/// A whole map grid as one layer's worth of features: a polyline per line, a point per value
+/// written against the edges, and — for a map at a known scale — the collar those values sit in.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -37,13 +38,24 @@ namespace IRI.Maptor.Core.Persistence.DataSources;
 public class MapGridDataSource : VectorDataSource
 {
     /// <summary>
-    /// Major, Minor, ZoneSeam or Label — what every symbolizer filters on, so the three line weights
-    /// and the values can share one layer.
+    /// A line's <see cref="MapGridLineKind"/> (Major, Minor, ZoneSeam, Block, Tick), or one of
+    /// <see cref="LabelKind"/>, <see cref="CaptionKind"/>, <see cref="BandKind"/> and
+    /// <see cref="FrameKind"/> — what every symbolizer filters on, so the line weights, the values
+    /// and the collar can share one layer.
     /// </summary>
     public const string KindFieldName = "Kind";
 
     /// <summary>The value of <see cref="KindFieldName"/> on the point features that carry the text.</summary>
     public const string LabelKind = "Label";
+
+    /// <summary>A name written inside the grid — an MGRS grid zone or 100 km square. A point feature.</summary>
+    public const string CaptionKind = "Caption";
+
+    /// <summary>One strip of the collar the values are written in. The only polygon features a grid has.</summary>
+    public const string BandKind = "Band";
+
+    /// <summary>The line closing the collar on the inside.</summary>
+    public const string FrameKind = "Frame";
 
     /// <summary>The text itself; the label attribute of a label feature.</summary>
     public const string LabelFieldName = "Label";
@@ -102,20 +114,47 @@ public class MapGridDataSource : VectorDataSource
 
     public override string ToString() => $"{nameof(MapGridDataSource)} {Definition}";
 
+    /// <summary>The grid with no screen to lay it out for: values a fraction of the view in from each edge, no collar.</summary>
     public override Task<FeatureSet<Point>> GetAsFeatureSetAsync(BoundingBox boundingBox)
-        => Task.FromResult(Build(boundingBox));
+        => Task.FromResult(Build(boundingBox, pixelSize: null));
 
     public override Task<FeatureSet<Point>> GetAsFeatureSetAsync(Geometry<Point>? geometry)
-        => Task.FromResult(Build(geometry?.GetBoundingBox() ?? WebMercatorExtent));
+        => Task.FromResult(Build(geometry?.GetBoundingBox() ?? WebMercatorExtent, pixelSize: null));
+
+    /// <summary>
+    /// The grid for a map at a known scale, which is what the map layer asks for: the values go in a
+    /// collar of fixed size on the screen.
+    /// </summary>
+    public override Task<FeatureSet<Point>> GetAsFeatureSetAsync(double mapScale, BoundingBox boundingBox)
+    {
+        var usable = mapScale > 0 && !double.IsNaN(mapScale) && !double.IsInfinity(mapScale);
+
+        return Task.FromResult(Build(boundingBox, usable ? WebMercatorUtility.CalculateGroundResolution(mapScale) : (double?)null));
+    }
 
     /// <summary>A grid has nothing to search: its lines are generated, not stored.</summary>
     public override Task<FeatureSet<Point>> SearchAsync(string searchText) => throw new NotImplementedException();
 
-    private FeatureSet<Point> Build(BoundingBox webMercatorExtent)
+    private FeatureSet<Point> Build(BoundingBox webMercatorExtent, double? pixelSize)
     {
-        var grid = MapGridHelper.Create(webMercatorExtent, Definition, Options);
+        var grid = MapGridHelper.Create(webMercatorExtent, Definition, Options, pixelSize);
 
-        var features = new List<Feature<Point>>(grid.Lines.Count + grid.Labels.Count);
+        var features = new List<Feature<Point>>(grid.Lines.Count + grid.Labels.Count + grid.Captions.Count + 5);
+
+        if (grid.Collar is not null)
+        {
+            foreach (var band in grid.Collar.Bands)
+            {
+                features.Add(CreatePlain(features.Count, BandKind, GetCorners(band), Common.Enums.GeometryType.Polygon));
+            }
+
+            // A line string, so the first corner is repeated to close it.
+            var frame = GetCorners(grid.Collar.Inner);
+
+            frame.Add(new Point(frame[0].X, frame[0].Y));
+
+            features.Add(CreatePlain(features.Count, FrameKind, frame, Common.Enums.GeometryType.LineString));
+        }
 
         foreach (var line in grid.Lines)
         {
@@ -160,6 +199,54 @@ public class MapGridDataSource : VectorDataSource
             });
         }
 
+        foreach (var caption in grid.Captions)
+        {
+            features.Add(new Feature<Point>
+            {
+                Id = features.Count,
+                LabelAttribute = LabelFieldName,
+                TheGeometry = Geometry<Point>.Create(
+                    new List<Point> { caption.Position }, Common.Enums.GeometryType.Point, SridHelper.WebMercator),
+                Attributes = new Dictionary<string, object>
+                {
+                    { KindFieldName, CaptionKind },
+                    { AxisFieldName, string.Empty },
+                    { ValueFieldName, 0.0 },
+                    { ZoneFieldName, 0 },
+                    { LabelFieldName, caption.Text },
+                    { SideFieldName, string.Empty },
+                },
+            });
+        }
+
         return FeatureSet<Point>.Create(string.Empty, features);
     }
+
+    /// <summary>A feature of the collar: a shape with a kind and nothing else to say.</summary>
+    private static Feature<Point> CreatePlain(int id, string kind, List<Point> points, GeometryType type)
+    {
+        return new Feature<Point>
+        {
+            Id = id,
+            TheGeometry = Geometry<Point>.Create(points, type, SridHelper.WebMercator),
+            Attributes = new Dictionary<string, object>
+            {
+                { KindFieldName, kind },
+                { AxisFieldName, string.Empty },
+                { ValueFieldName, 0.0 },
+                { ZoneFieldName, 0 },
+                { LabelFieldName, string.Empty },
+                { SideFieldName, string.Empty },
+            },
+        };
+    }
+
+    /// <summary>The corners of a box as a ring; a ring never repeats its first point.</summary>
+    private static List<Point> GetCorners(BoundingBox box) => new List<Point>
+    {
+        new Point(box.XMin, box.YMin),
+        new Point(box.XMin, box.YMax),
+        new Point(box.XMax, box.YMax),
+        new Point(box.XMax, box.YMin),
+    };
 }

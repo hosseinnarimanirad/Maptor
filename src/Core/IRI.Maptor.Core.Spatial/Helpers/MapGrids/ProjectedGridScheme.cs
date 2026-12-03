@@ -17,7 +17,7 @@ namespace IRI.Maptor.Core.Spatial.Helpers.MapGrids;
 /// </remarks>
 internal static class ProjectedGridScheme
 {
-    internal static MapGrid Create(BoundingBox geodeticView, MapGridDefinition definition, MapGridOptions options)
+    internal static MapGrid Create(BoundingBox geodeticView, MapGridDefinition definition, MapGridOptions options, MapGridFrame frame)
     {
         var srs = definition.Srs;
 
@@ -41,10 +41,12 @@ internal static class ProjectedGridScheme
 
         var lines = new List<MapGridLine>();
 
-        var placer = new MapGridLabelPlacer(geodeticView, definition, options);
+        var placer = new MapGridLabelPlacer(definition, options, frame);
 
-        MapGridPlaneWalker.Walk(geodeticView, planeBounds, Inverse, major, minor, zone: null, groupKey: string.Empty, options, lines, placer);
+        MapGridPlaneWalker.Walk(geodeticView, planeBounds, Inverse, major, minor, zone: null, groupKey: string.Empty, options, frame, lines, placer);
 
-        return new MapGrid(definition, major, minor, lines, placer.Labels);
+        lines.AddRange(placer.Ticks);
+
+        return new MapGrid(definition, major, minor, lines, placer.Labels, frame.Collar);
     }
 }

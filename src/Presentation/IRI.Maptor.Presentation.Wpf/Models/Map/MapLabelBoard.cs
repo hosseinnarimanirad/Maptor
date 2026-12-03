@@ -34,8 +34,8 @@ public sealed class MapLabelBoard
         _sets[layer] = set;
     }
 
-    /// <summary>True when the layer had a set.</summary>
-    public bool Remove(ILayer layer) => _sets.Remove(layer);
+    /// <summary>True when the layer had a set. A null layer has none: callers clear a layer that may not exist yet.</summary>
+    public bool Remove(ILayer? layer) => layer is not null && _sets.Remove(layer);
 
     public void Clear() => _sets.Clear();
 

@@ -79,8 +79,9 @@ public static class MapGridLabelFormatter
     }
 
     /// <summary>
-    /// The part of a geodetic value that sits <em>above</em> the changing digits. A label is
-    /// spelled out in full whenever this differs from the previous line's.
+    /// Identifies the run of lines a geodetic value is abbreviated within: the lines that share the
+    /// printed degrees (or minutes) above the changing digits. A label is spelled out in full
+    /// whenever this differs from the previous line's.
     /// </summary>
     /// <remarks>
     /// At a whole-degree interval or coarser every line gets a distinct value here, which is the
@@ -94,10 +95,25 @@ public static class MapGridLabelFormatter
         if (interval >= 1.0 - IntervalEpsilon)
             return (long)Math.Round(degrees / interval);
 
-        return interval >= OneMinute - IntervalEpsilon
-            ? (long)Math.Floor(degrees)
-            : (long)Math.Floor(degrees * 60.0);
+        // Counted on the printed value, not the signed one. West and south the printed degrees grow
+        // as the signed value falls, so flooring the signed value put 50°45′W in the same run as
+        // 51°W and it was written as a bare 45′ right after it.
+        var magnitude = Math.Abs(degrees) * (interval >= OneMinute - IntervalEpsilon ? 1.0 : 60.0);
+
+        var whole = Math.Floor(magnitude + RunEpsilon);
+
+        if (degrees >= 0)
+            return (long)whole + 1;
+
+        // The round line itself ends a run on this side of zero: 51°W is spelled out, and so is
+        // the 50°45′W after it, because that one is read against 50° and not against 51°.
+        var isRound = Math.Abs(magnitude - whole) <= RunEpsilon;
+
+        return isRound ? -(2 * (long)whole + 1) : -(2 * (long)whole + 2);
     }
+
+    /// <summary>Tolerance for telling a whole degree (or minute) from the line just short of it.</summary>
+    private const double RunEpsilon = 1e-7;
 
     private static string GetHemisphere(double degrees, bool isLatitude)
     {

@@ -10,7 +10,7 @@ using Xunit;
 namespace IRI.Maptor.Tests.Mapping;
 
 /// <summary>
-/// When the MGRS overlay writes on itself. The squares are drawn at every zoom; the text is not.
+/// When the MGRS grid writes on itself. Its lines are drawn at every zoom; the text is not.
 /// </summary>
 /// <remarks>
 /// The gate is a <c>ScaleInterval</c> on each label symbolizer, which the render strategies test
@@ -51,22 +51,41 @@ public class MgrsGridLayerTest
     }
 
     /// <summary>
-    /// The squares themselves are not gated: the grid stays on the map at every zoom, it simply
+    /// The lines themselves are not gated: the grid stays on the map at every zoom, it simply
     /// goes unnamed at the far end.
     /// </summary>
     [Theory]
     [InlineData(1)]
     [InlineData(3)]
     [InlineData(16)]
-    public void TheSquaresAreDrawnAtEveryZoomLevel(int zoomLevel)
+    public void TheLinesAreDrawnAtEveryZoomLevel(int zoomLevel)
     {
         WpfTestHost.Run(() =>
         {
             var layer = MgrsGridLayers.Create();
 
-            var cells = layer.Symbolizers.OfType<SimpleSymbolizer>().Single();
+            var strokes = layer.Symbolizers.OfType<SimpleSymbolizer>().ToList();
 
-            Assert.True(cells.Param!.IsInScaleRangeAndSelected(InverseMapScaleAt(zoomLevel)));
+            Assert.NotEmpty(strokes);
+
+            Assert.All(strokes, stroke => Assert.True(stroke.Param!.IsInScaleRangeAndSelected(InverseMapScaleAt(zoomLevel))));
+        });
+    }
+
+    /// <summary>
+    /// The grid is drawn as lines by the map-grid engine, not as the square polygons it used to be:
+    /// a shared edge drawn by both its squares came out twice as dark as the rest.
+    /// </summary>
+    [Fact]
+    public void TheGridIsAMapGridOfTheMgrsKind()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var layer = MgrsGridLayers.Create();
+
+            var source = Assert.IsType<IRI.Maptor.Core.Persistence.DataSources.MapGridDataSource>(layer.DataSource);
+
+            Assert.Equal(IRI.Maptor.Core.Spatial.Helpers.MapGrids.MapGridKind.Mgrs, source.Definition.Kind);
         });
     }
 }

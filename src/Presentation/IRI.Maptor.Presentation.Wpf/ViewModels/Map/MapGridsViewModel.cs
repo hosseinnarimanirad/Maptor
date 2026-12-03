@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
@@ -39,13 +40,29 @@ public class MapGridsViewModel : Notifier
 
         Items = new ObservableCollection<MapGridItemViewModel>(
             MapGridCatalog.CreateDefaults().Select(definition => new MapGridItemViewModel(this, definition)));
+
+        MgrsItem = new MapGridItemViewModel(
+            this, MapGridDefinition.Mgrs(Core.Localization.LocalizationManager.Instance["layer_mgrsGrid_title"]));
     }
 
     /// <summary>One entry per offered grid, checked when it is on the map.</summary>
     public ObservableCollection<MapGridItemViewModel> Items { get; }
 
-    /// <summary>The grids currently drawn.</summary>
+    /// <summary>
+    /// The MGRS grid. It has its own toggle on the ribbon rather than an entry in the drop-down, and
+    /// it is not remembered between runs, but it is a grid like the others on the map: it takes a
+    /// tier of the collar, so its values never print over another grid's.
+    /// </summary>
+    public MapGridItemViewModel MgrsItem { get; }
+
+    /// <summary>The grids of the drop-down currently drawn.</summary>
     public int ActiveCount => Items.Count(item => item.Layer is not null);
+
+    /// <summary>Every grid that can be on the map: the drop-down's, then MGRS.</summary>
+    private IEnumerable<MapGridItemViewModel> AllItems => Items.Append(MgrsItem);
+
+    /// <summary>Every grid on the map right now.</summary>
+    private List<MapGridItemViewModel> GetDrawn() => AllItems.Where(item => item.Layer is not null).ToList();
 
     #region Persistence
 
@@ -121,15 +138,29 @@ public class MapGridsViewModel : Notifier
         if (item.Layer is not null)
             return;
 
+        var others = GetDrawn();
+
         // Assigned before the layer is built so the first render already has it, though the data
         // source reads the definition live and would pick up a later change anyway.
-        item.Definition.LabelTier = ActiveCount;
+        item.Definition.LabelTier = others.Count;
+        item.Definition.LabelTierCount = others.Count + 1;
 
         var layer = MapGridLayers.Create(item.Definition);
 
         item.SetLayer(layer);
 
         _map.AddLayer(layer);
+
+        // The grids already on the map make room: their lines now stop at the new, innermost ring.
+        if (others.Count > 0)
+        {
+            foreach (var other in others)
+            {
+                other.Definition.LabelTierCount = others.Count + 1;
+            }
+
+            _map.Refresh(false);
+        }
 
         item.NotifyCheckedChanged();
 
@@ -170,7 +201,7 @@ public class MapGridsViewModel : Notifier
     {
         var changed = false;
 
-        foreach (var item in Items)
+        foreach (var item in AllItems)
         {
             if (item.Layer is null || _map.Layers?.Contains(item.Layer) == true)
                 continue;
@@ -204,14 +235,14 @@ public class MapGridsViewModel : Notifier
 
         var moved = false;
 
-        foreach (var item in Items)
-        {
-            if (item.Layer is null)
-                continue;
+        var drawn = GetDrawn();
 
-            if (item.Definition.LabelTier != tier)
+        foreach (var item in drawn)
+        {
+            if (item.Definition.LabelTier != tier || item.Definition.LabelTierCount != drawn.Count)
             {
                 item.Definition.LabelTier = tier;
+                item.Definition.LabelTierCount = drawn.Count;
 
                 moved = true;
             }

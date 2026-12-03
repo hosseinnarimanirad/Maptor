@@ -36,27 +36,24 @@ public static class MapGridHelper
     /// <param name="webMercatorExtent">The visible extent, in EPSG:3857.</param>
     /// <param name="definition">What kind of grid, and how it is labelled.</param>
     /// <param name="options">The engine's knobs; <see cref="MapGridOptions.Default"/> when omitted.</param>
+    /// <param name="pixelSize">
+    /// Web Mercator units per screen pixel, when the grid is for a screen. With it the values are
+    /// written in a collar of fixed size along the edges, each numbered line gets a tick into it,
+    /// and values keep clear of each other by their real width. Without it the values sit a
+    /// fraction of the view in from each edge and the lines run to the edge.
+    /// </param>
     /// <returns>
     /// A grid, possibly empty — an extent that is NaN, degenerate, or entirely outside Web
     /// Mercator's latitude range yields <see cref="MapGrid.Empty"/> rather than an exception. A
     /// grid layer is asked for an extent on every pan; throwing there would be the wrong contract.
     /// </returns>
     /// <exception cref="ArgumentNullException"><paramref name="definition"/> is null.</exception>
-    public static MapGrid Create(BoundingBox webMercatorExtent, MapGridDefinition definition, MapGridOptions? options = null)
+    public static MapGrid Create(BoundingBox webMercatorExtent, MapGridDefinition definition, MapGridOptions? options = null, double? pixelSize = null)
     {
         if (definition is null)
             throw new ArgumentNullException(nameof(definition));
 
-        var theOptions = options ?? MapGridOptions.Default;
-
-        if (TryGetCached(webMercatorExtent, definition, theOptions, out var cached))
-            return cached!;
-
-        var result = Build(webMercatorExtent, definition, theOptions);
-
-        Cache(webMercatorExtent, definition, theOptions, result);
-
-        return result;
+        return Build(webMercatorExtent, definition, options ?? MapGridOptions.Default, pixelSize);
     }
 
     /// <summary>
@@ -89,100 +86,38 @@ public static class MapGridHelper
         return new BoundingBox(west, south, east, north);
     }
 
-    private static MapGrid Build(BoundingBox webMercatorExtent, MapGridDefinition definition, MapGridOptions options)
+    private static MapGrid Build(BoundingBox webMercatorExtent, MapGridDefinition definition, MapGridOptions options, double? pixelSize)
     {
         var geodetic = ToClippedGeodetic(webMercatorExtent);
+
+        // MGRS stops at 80°S and 84°N; the collar then frames what the grid covers.
+        if (definition.Kind == MapGridKind.Mgrs)
+            geodetic = MgrsGridScheme.ClipToCoverage(geodetic);
 
         if (geodetic.IsNaN())
             return MapGrid.Empty(definition);
 
+        // Too far out for an MGRS grid to write anything: no names, and so no collar to write in.
+        var isSilent = definition.Kind == MapGridKind.Mgrs && pixelSize.HasValue && pixelSize.Value > options.MgrsMaxLabelPixelSize;
+
+        var frame = MapGridFrame.Create(geodetic, definition, options, isSilent ? null : pixelSize, isSilent);
+
         switch (definition.Kind)
         {
             case MapGridKind.Geodetic:
-                return GeodeticGridScheme.Create(geodetic, definition, options);
+                return GeodeticGridScheme.Create(geodetic, definition, options, frame);
 
             case MapGridKind.Utm:
-                return UtmGridScheme.Create(geodetic, definition, options);
+                return UtmGridScheme.Create(geodetic, definition, options, frame);
 
             case MapGridKind.Projected:
-                return ProjectedGridScheme.Create(geodetic, definition, options);
+                return ProjectedGridScheme.Create(geodetic, definition, options, frame);
+
+            case MapGridKind.Mgrs:
+                return MgrsGridScheme.Create(geodetic, definition, options, frame);
 
             default:
                 return MapGrid.Empty(definition);
         }
     }
-
-    #region Cache
-
-    // One entry, because the two data sources behind a grid layer — the lines and the labels — are
-    // asked for the same extent one after the other, so this halves the work for free. Anything
-    // larger would need eviction and would not pay for itself: a grid is cheap to build and the
-    // extent changes on every pan.
-    private static readonly object _cacheLock = new object();
-
-    private static BoundingBox _cachedExtent = BoundingBox.NaN;
-
-    private static MapGridDefinition? _cachedDefinition;
-
-    private static MapGridOptions? _cachedOptions;
-
-    private static double? _cachedInterval;
-
-    private static MapGridSide _cachedSides;
-
-    private static int _cachedTier;
-
-    private static MapGrid? _cachedGrid;
-
-    private static bool TryGetCached(BoundingBox extent, MapGridDefinition definition, MapGridOptions options, out MapGrid? grid)
-    {
-        lock (_cacheLock)
-        {
-            // The definition is compared by reference plus its mutable parts: a caller holds one
-            // instance per grid and edits its interval or label sides in place, which must miss.
-            var hit = _cachedGrid is not null
-                && ReferenceEquals(_cachedDefinition, definition)
-                && ReferenceEquals(_cachedOptions, options)
-                && _cachedInterval == definition.MajorInterval
-                && _cachedSides == definition.LabelSides
-                && _cachedTier == definition.LabelTier
-                && !extent.IsNaN()
-                && _cachedExtent == extent;
-
-            grid = hit ? _cachedGrid : null;
-
-            return hit;
-        }
-    }
-
-    private static void Cache(BoundingBox extent, MapGridDefinition definition, MapGridOptions options, MapGrid grid)
-    {
-        lock (_cacheLock)
-        {
-            _cachedExtent = extent;
-            _cachedDefinition = definition;
-            _cachedOptions = options;
-            _cachedInterval = definition.MajorInterval;
-            _cachedSides = definition.LabelSides;
-            _cachedTier = definition.LabelTier;
-            _cachedGrid = grid;
-        }
-    }
-
-    /// <summary>
-    /// Drops the cached grid. Only tests need this — production callers cannot observe the cache,
-    /// because a hit is by construction the same answer a miss would compute.
-    /// </summary>
-    public static void ClearCache()
-    {
-        lock (_cacheLock)
-        {
-            _cachedGrid = null;
-            _cachedDefinition = null;
-            _cachedOptions = null;
-            _cachedExtent = BoundingBox.NaN;
-        }
-    }
-
-    #endregion
 }

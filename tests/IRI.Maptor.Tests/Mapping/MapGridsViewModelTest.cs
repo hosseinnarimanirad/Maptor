@@ -109,8 +109,9 @@ public class MapGridsViewModelTest
             Assert.False(layer.IsGroupLayer, "a grid must not be a group layer; groups cannot be removed by identity");
             Assert.True(layer.CanUserDelete);
 
-            // Three line weights and the values, all on the one layer.
-            Assert.Equal(4, layer.Symbolizers.Count);
+            // All on the one layer: the weight the dialog edits, the casing, the subdivisions, the
+            // principal lines, the seam, the collar's band, frame and ticks, and the values.
+            Assert.Equal(9, layer.Symbolizers.Count);
         });
     }
 
@@ -284,6 +285,45 @@ public class MapGridsViewModelTest
         });
     }
 
+    /// <summary>
+    /// The MGRS grid has its own toggle, but on the map it is a grid like the others: it takes a
+    /// ring of the collar, so its values never print over another grid's. It used to sit at a fixed
+    /// inset of its own, a hair inside the first grid's row.
+    /// </summary>
+    [Fact]
+    public void TheMgrsGridTakesATierLikeAnyOtherGrid()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var map = new TestMap();
+
+            var geodetic = ItemFor(map.MapGrids, "geodetic");
+
+            geodetic.IsChecked = true;
+
+            map.ToggleMgrsGridCommand.Execute(null);
+
+            var mgrs = map.MapGrids.MgrsItem;
+
+            Assert.Equal(2, map.Layers.Count);
+
+            Assert.Equal(0, geodetic.Definition.LabelTier);
+            Assert.Equal(1, mgrs.Definition.LabelTier);
+
+            // Both know there are two rings, so both stop their lines at the inner one.
+            Assert.Equal(2, geodetic.Definition.LabelTierCount);
+            Assert.Equal(2, mgrs.Definition.LabelTierCount);
+
+            // It is not one of the remembered grids.
+            Assert.Equal("geodetic", map.GeneralSettings.MapGrids_SelectedKeys);
+
+            map.ToggleMgrsGridCommand.Execute(null);
+
+            Assert.False(map.IsMgrsGridVisible);
+            Assert.Equal(1, geodetic.Definition.LabelTierCount);
+        });
+    }
+
     #region Persistence
 
     /// <summary>
@@ -397,6 +437,20 @@ public class MapGridsViewModelTest
 
     #region Recolouring
 
+    /// <summary>
+    /// The symbolizers drawn in the grid's own colour: every stroke but the light casing under the
+    /// lines. Found by colour, taken before a test changes it.
+    /// </summary>
+    private static System.Collections.Generic.List<SimpleSymbolizer> StrokesInTheGridsColour(VectorLayer layer)
+    {
+        var colour = ((SolidColorBrush)layer.GetMainOrDefaultSymbology().Stroke).Color;
+
+        return layer.Symbolizers
+            .OfType<SimpleSymbolizer>()
+            .Where(s => s.Param!.Stroke is SolidColorBrush brush && brush.Color == colour)
+            .ToList();
+    }
+
     private static VectorLayer LineLayerOf(TestMap map, string key)
     {
         ItemFor(map.MapGrids, key).IsChecked = true;
@@ -434,15 +488,21 @@ public class MapGridsViewModelTest
         {
             var lines = LineLayerOf(new TestMap(), "geodetic");
 
+            var inTheGridsColour = StrokesInTheGridsColour(lines);
+
+            // The weight the dialog edits, the subdivisions, the principal lines, the seam, the
+            // collar's frame and its ticks.
+            Assert.Equal(6, inTheGridsColour.Count);
+
             var green = new SolidColorBrush(Colors.Green);
 
             // Exactly what DefaultActions.GetDefaultShowSymbologyView does on Apply.
             lines.GetMainOrDefaultSymbology().Stroke = green;
 
-            var strokes = lines.Symbolizers.OfType<SimpleSymbolizer>().Select(s => s.Param!.Stroke).ToList();
+            Assert.All(inTheGridsColour, symbolizer => Assert.Same(green, symbolizer.Param!.Stroke));
 
-            Assert.Equal(3, strokes.Count);
-            Assert.All(strokes, stroke => Assert.Same(green, stroke));
+            // The light casing under the lines is not the grid's colour and does not follow it.
+            Assert.Contains(lines.Symbolizers.OfType<SimpleSymbolizer>(), s => s.Param!.Stroke is not null && !ReferenceEquals(s.Param.Stroke, green));
         });
     }
 
@@ -459,18 +519,26 @@ public class MapGridsViewModelTest
 
             var style = MapGridStyle.Utm;
 
+            var inTheGridsColour = StrokesInTheGridsColour(lines);
+
+            var before = inTheGridsColour.Select(s => s.Param!.StrokeThickness).ToList();
+
             var main = lines.GetMainOrDefaultSymbology();
 
             main.StrokeThickness = style.MajorThickness * 2;
 
-            var thicknesses = lines.Symbolizers.OfType<SimpleSymbolizer>().Select(s => s.Param!.StrokeThickness).ToList();
+            var after = inTheGridsColour.Select(s => s.Param!.StrokeThickness).ToList();
 
-            Assert.Equal(style.MajorThickness * 2, thicknesses[0], 6);
-            Assert.Equal(style.MinorThickness * 2, thicknesses[1], 6);
-            Assert.Equal(style.SeamThickness * 2, thicknesses[2], 6);
+            for (var i = 0; i < before.Count; i++)
+            {
+                Assert.Equal(before[i] * 2, after[i], 6);
+            }
 
-            // The subdivisions stay lighter than the principal lines, which is the whole point.
-            Assert.True(thicknesses[1] < thicknesses[0]);
+            // The subdivisions stay lighter than the principal lines and the seam heavier, which is
+            // the whole point.
+            Assert.Contains(style.MinorThickness * 2, after);
+            Assert.Contains(style.MajorThickness * 2, after);
+            Assert.Contains(style.SeamThickness * 2, after);
         });
     }
 
@@ -482,13 +550,17 @@ public class MapGridsViewModelTest
         {
             var lines = LineLayerOf(new TestMap(), "geodetic");
 
+            var before = lines.Symbolizers.OfType<SimpleSymbolizer>().Select(s => s.Param!.Opacity).ToList();
+
             lines.GetMainOrDefaultSymbology().Stroke = new SolidColorBrush(Colors.Red);
 
-            var opacities = lines.Symbolizers.OfType<SimpleSymbolizer>().Select(s => s.Param!.Opacity).ToList();
+            var after = lines.Symbolizers.OfType<SimpleSymbolizer>().Select(s => s.Param!.Opacity).ToList();
 
-            Assert.Equal(MapGridStyle.Geodetic.MajorOpacity, opacities[0]);
-            Assert.Equal(MapGridStyle.Geodetic.MinorOpacity, opacities[1]);
-            Assert.Equal(MapGridStyle.Geodetic.SeamOpacity, opacities[2]);
+            Assert.Equal(before, after);
+
+            Assert.Contains(MapGridStyle.Geodetic.MajorOpacity, after);
+            Assert.Contains(MapGridStyle.Geodetic.MinorOpacity, after);
+            Assert.Contains(MapGridStyle.Geodetic.SeamOpacity, after);
         });
     }
 

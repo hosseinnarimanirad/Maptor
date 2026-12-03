@@ -36,8 +36,17 @@ internal static class MapGridPlaneWalker
     /// <param name="zone">The UTM zone these lines belong to, or null for a single-plane grid.</param>
     /// <param name="groupKey">Identifies the numbering run; per zone and hemisphere for UTM.</param>
     /// <param name="options">The engine's knobs.</param>
+    /// <param name="frame">Where the grid sits in the view; cuts the drawn lines at the inside of the collar.</param>
     /// <param name="lines">Collects the lines produced.</param>
     /// <param name="placer">Collects the values written against the edges.</param>
+    /// <param name="kindOf">
+    /// The weight of a numbered line, by its value; <see cref="MapGridLineKind.Major"/> for every
+    /// one when omitted. MGRS uses it to draw the edges of its 100 km squares heavier.
+    /// </param>
+    /// <param name="labelOf">
+    /// What is written on a numbered line: the run it is abbreviated within and the text itself.
+    /// Null for one line leaves that line unnumbered. When omitted, the whole number of metres.
+    /// </param>
     internal static void Walk(
         BoundingBox clipBox,
         BoundingBox plane,
@@ -47,22 +56,25 @@ internal static class MapGridPlaneWalker
         int? zone,
         string groupKey,
         MapGridOptions options,
+        MapGridFrame frame,
         List<MapGridLine> lines,
-        MapGridLabelPlacer placer)
+        MapGridLabelPlacer placer,
+        Func<double, MapGridLineKind>? kindOf = null,
+        Func<MapGridAxis, double, (long HighPart, Func<bool, Point, string> Text)?>? labelOf = null)
     {
         if (plane.IsNaN() || !plane.IsValid() || major <= 0)
             return;
 
         // Major lines first, so that a truncated result still carries the ones that matter and
         // their values, rather than a screenful of unnumbered subdivisions.
-        WalkAxis(MapGridAxis.X, MapGridLineKind.Major, major, clipBox, plane, inverse, zone, groupKey, major, options, lines, placer);
-        WalkAxis(MapGridAxis.Y, MapGridLineKind.Major, major, clipBox, plane, inverse, zone, groupKey, major, options, lines, placer);
+        WalkAxis(MapGridAxis.X, MapGridLineKind.Major, major, clipBox, plane, inverse, zone, groupKey, major, options, frame, lines, placer, kindOf, labelOf);
+        WalkAxis(MapGridAxis.Y, MapGridLineKind.Major, major, clipBox, plane, inverse, zone, groupKey, major, options, frame, lines, placer, kindOf, labelOf);
 
         if (!minor.HasValue || !options.ShowMinorLines)
             return;
 
-        WalkAxis(MapGridAxis.X, MapGridLineKind.Minor, minor.Value, clipBox, plane, inverse, zone, groupKey, major, options, lines, placer);
-        WalkAxis(MapGridAxis.Y, MapGridLineKind.Minor, minor.Value, clipBox, plane, inverse, zone, groupKey, major, options, lines, placer);
+        WalkAxis(MapGridAxis.X, MapGridLineKind.Minor, minor.Value, clipBox, plane, inverse, zone, groupKey, major, options, frame, lines, placer, kindOf, labelOf);
+        WalkAxis(MapGridAxis.Y, MapGridLineKind.Minor, minor.Value, clipBox, plane, inverse, zone, groupKey, major, options, frame, lines, placer, kindOf, labelOf);
     }
 
     private static void WalkAxis(
@@ -76,8 +88,11 @@ internal static class MapGridPlaneWalker
         string groupKey,
         double major,
         MapGridOptions options,
+        MapGridFrame frame,
         List<MapGridLine> lines,
-        MapGridLabelPlacer placer)
+        MapGridLabelPlacer placer,
+        Func<double, MapGridLineKind>? kindOf,
+        Func<MapGridAxis, double, (long HighPart, Func<bool, Point, string> Text)?>? labelOf)
     {
         var from = axis == MapGridAxis.X ? plane.XMin : plane.YMin;
         var to = axis == MapGridAxis.X ? plane.XMax : plane.YMax;
@@ -127,12 +142,32 @@ internal static class MapGridPlaneWalker
             if (parts.Count == 0)
                 continue;
 
+            var theKind = kind == MapGridLineKind.Major && kindOf is not null ? kindOf(value) : kind;
+
             foreach (var part in parts)
             {
-                lines.Add(new MapGridLine(axis, kind, value, MapGridGeometry.ToWebMercator(part), zone));
+                // The parts reach the edge of the view, which is where a value is found; what is
+                // drawn stops at the inside of the collar.
+                foreach (var drawn in frame.ClipForDrawing(part))
+                {
+                    lines.Add(new MapGridLine(axis, theKind, value, MapGridGeometry.ToWebMercator(drawn), zone));
+
+                    if (lines.Count >= options.MaxLines)
+                        break;
+                }
 
                 if (lines.Count >= options.MaxLines)
                     break;
+            }
+
+            if (labelOf is not null)
+            {
+                var label = labelOf(axis, value);
+
+                if (label.HasValue)
+                    placer.Place(parts, axis, theKind, value, zone, label.Value.HighPart, label.Value.Text, groupKey);
+
+                continue;
             }
 
             var text = MapGridLabelFormatter.FormatMetric(value);
@@ -140,7 +175,7 @@ internal static class MapGridPlaneWalker
             // highPart 0 for every line: a metric value is written out in full on every line, so
             // there is no abbreviated form for a rollover to interrupt. IsFull then marks simply
             // the first value written on each edge.
-            placer.Place(parts, axis, kind, value, zone, highPart: 0, _ => text, groupKey);
+            placer.Place(parts, axis, theKind, value, zone, highPart: 0, (_, _) => text, groupKey);
         }
     }
 

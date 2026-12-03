@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Media;
 
 using IRI.Maptor.Core.Common.Primitives;
@@ -21,11 +22,12 @@ namespace IRI.Maptor.Presentation.Wpf.Layers;
 /// </summary>
 /// <remarks>
 /// <para>
-/// Everything a grid draws — the principal lines, their subdivisions, the UTM zone seam and the
-/// values written against the edges — comes from one data source and one layer, told apart by the
-/// <c>Kind</c> attribute that each symbolizer filters on. The renderer computes its filtered feature
-/// list once per symbolizer and uses it for shapes and labels alike, so this costs one pass per
-/// weight and gives the legend a single row for the grid.
+/// Everything a grid draws — its lines in every weight, the collar along the edges of the view, the
+/// ticks and the values in it, and for MGRS the names of the squares — comes from one data source
+/// and one layer, told apart by the <c>Kind</c> attribute that each symbolizer filters on. The
+/// renderer computes its filtered feature list once per symbolizer and uses it for shapes and
+/// labels alike, so this costs one pass per symbolizer and gives the legend a single row for the
+/// grid.
 /// </para>
 /// <para>
 /// <strong>Why not a group of layers.</strong> Two earlier shapes were tried and both failed. A
@@ -40,8 +42,16 @@ namespace IRI.Maptor.Presentation.Wpf.Layers;
 public static class MapGridLayers
 {
     /// <summary>
-    /// The grid, as one layer: its lines in three weights, and the values written on them at the
-    /// edges of the view.
+    /// The zoom level an MGRS grid starts writing at. Below it the view holds a continent, where
+    /// even the grid zone names run into each other, so nothing is written: the grid zone cells
+    /// still draw, they simply go unnamed until level <c>4</c>. The engine leaves the collar out at
+    /// the same point (<see cref="MapGridOptions.MgrsMaxLabelPixelSize"/>).
+    /// </summary>
+    internal const int MgrsMinLabelZoomLevel = 4;
+
+    /// <summary>
+    /// The grid, as one layer: its lines, and the values written in the collar along the edges of
+    /// the view.
     /// </summary>
     /// <param name="definition">
     /// The grid. Held by reference by the data source, so later edits to its interval, label sides
@@ -56,23 +66,68 @@ public static class MapGridLayers
 
         var theStyle = style ?? MapGridStyle.For(definition);
 
-        var major = CreateStroke(theStyle.Hex, theStyle.MajorThickness, theStyle.MajorOpacity, MapGridLineKind.Major);
+        var isMgrs = definition.Kind == MapGridKind.Mgrs;
+
+        // A fresh interval per symbolizer - the type is mutable, and two symbolizers sharing one
+        // instance would let a later edit move both.
+        ScaleInterval TextRange() => isMgrs ? ScaleInterval.Create(MgrsMinLabelZoomLevel) : ScaleInterval.All;
+
+        // The first symbolizer is the one the symbology dialog edits:
+        // SymbolizableLayer.GetMainOrDefaultSymbology() returns it and nothing else. It also draws
+        // first, at the bottom — where the casing has to be. So the first one draws nothing: it only
+        // holds the principal weight's colour and thickness for the dialog and the legend, and every
+        // stroke that is drawn follows it. One edit recolours the whole grid.
+        var leader = CreateStroke(theStyle.Hex, theStyle.MajorThickness, theStyle.MajorOpacity);
+
+        leader.IsFilterPassed = _ => false;
+
+        var casing = CreateStroke(
+            theStyle.CasingHex,
+            theStyle.MajorThickness + theStyle.CasingExtraThickness,
+            theStyle.CasingOpacity,
+            MapGridLineKind.Major,
+            MapGridLineKind.Block,
+            MapGridLineKind.ZoneSeam);
 
         var minor = CreateStroke(theStyle.Hex, theStyle.MinorThickness, theStyle.MinorOpacity, MapGridLineKind.Minor);
 
+        var major = CreateStroke(theStyle.Hex, theStyle.MajorThickness, theStyle.MajorOpacity, MapGridLineKind.Major);
+
+        var block = CreateStroke(theStyle.Hex, theStyle.BlockThickness, theStyle.BlockOpacity, MapGridLineKind.Block);
+
         var seam = CreateStroke(theStyle.Hex, theStyle.SeamThickness, theStyle.SeamOpacity, MapGridLineKind.ZoneSeam);
 
-        // The principal weight goes first, because that is the one the symbology dialog edits:
-        // SymbolizableLayer.GetMainOrDefaultSymbology() returns the first symbolizer, and seeding
-        // the dialog from the faintest subdivision made a colour change look like it had done
-        // nothing. The others then follow its colour, so one edit recolours the whole grid.
-        MapGridSymbologyLink.Attach(major.Param, minor.Param, seam.Param);
+        // Dashed: where the grid restarts is a boundary, not a line of the grid, and a dash says so
+        // without the weight a solid line that heavy would have. There are only a few on screen.
+        seam.Param.DashStyle = SeamDashes;
+        seam.Param.PenDashCap = PenLineCap.Flat;
 
-        // Stacking follows the same order: subdivisions and the seam draw over the principal lines,
-        // and the values over everything. Subdivisions never coincide with a principal line — only
-        // cross one — and at 50% opacity a crossing is a faint dot, while the seam and the numbers
-        // genuinely belong on top.
-        var symbolizers = new List<ISymbolizer> { major, minor, seam, CreateLabels(theStyle) };
+        var frame = CreateStroke(theStyle.Hex, theStyle.FrameThickness, theStyle.FrameOpacity);
+
+        frame.IsFilterPassed = ByKind(MapGridDataSource.FrameKind);
+
+        var tick = CreateStroke(theStyle.Hex, theStyle.TickThickness, theStyle.TickOpacity, MapGridLineKind.Tick);
+
+        // Fill only: the band is a plate under the values, and its edge is the frame's to draw.
+        var band = SimpleSymbolizer.Create(hexFill: theStyle.BandHex, hexStroke: null, strokeThickness: 0, opacity: theStyle.BandOpacity);
+
+        band.IsFilterPassed = ByKind(MapGridDataSource.BandKind);
+
+        MapGridSymbologyLink.Attach(leader.Param, minor.Param, major.Param, block.Param, seam.Param, frame.Param, tick.Param);
+
+        var values = CreateValues(theStyle, TextRange());
+
+        // Drawn in this order, bottom to top: the casing under every line it backs, the lines from
+        // lightest to heaviest, then the collar over the ends of the lines, and the writing last.
+        var symbolizers = new List<ISymbolizer> { leader, casing, minor, major };
+
+        if (isMgrs)
+            symbolizers.Add(block);
+
+        symbolizers.AddRange(new ISymbolizer[] { seam, band, frame, tick, values });
+
+        if (isMgrs)
+            symbolizers.Add(CreateCaptions(theStyle, TextRange()));
 
         return new VectorLayer(
             definition.Title,
@@ -88,32 +143,43 @@ public static class MapGridLayers
         };
     }
 
-    /// <summary>One line weight: a stroke, matched to the features that carry that weight.</summary>
-    private static SimpleSymbolizer CreateStroke(string hex, double thickness, double opacity, MapGridLineKind kind)
+    private static readonly DashStyle SeamDashes = CreateSeamDashes();
+
+    private static DashStyle CreateSeamDashes()
+    {
+        // In multiples of the pen's thickness.
+        var dashes = new DashStyle(new double[] { 6, 4 }, 0);
+
+        dashes.Freeze();
+
+        return dashes;
+    }
+
+    /// <summary>One line weight: a stroke, matched to the lines that carry that weight.</summary>
+    private static SimpleSymbolizer CreateStroke(string hex, double thickness, double opacity, params MapGridLineKind[] kinds)
     {
         // Stroke only, never a fill: these are lines, and a fill on an unclosed polyline would be
         // drawn as though it were closed.
         var symbolizer = SimpleSymbolizer.Create(hexFill: null, hexStroke: hex, strokeThickness: thickness, opacity: opacity);
 
-        symbolizer.IsFilterPassed = ByKind(kind.ToString());
+        if (kinds.Length > 0)
+            symbolizer.IsFilterPassed = ByKind(kinds.Select(kind => kind.ToString()).ToArray());
 
         return symbolizer;
     }
 
     /// <summary>
-    /// The values on the lines. Filtered to the point features that carry text, so the line
+    /// The values on the lines. Filtered to the point features that carry them, so the line
     /// symbolizers never see them and this never sees a line.
     /// </summary>
-    private static LabelSymbolizer CreateLabels(MapGridStyle style)
+    private static LabelSymbolizer CreateValues(MapGridStyle style, ScaleInterval visibleRange)
     {
         var labels = LabelSymbolizer.Create(
             fontSize: style.FontSize,
             foreground: BrushHelper.CreateBrush(style.Hex) ?? Brushes.Black,
-            // A grid value is a number read digit by digit; a monospaced face keeps the column of
-            // them aligned down the margin, and carries the superscripts the full form uses.
-            fontFamily: new FontFamily("Consolas"),
+            fontFamily: new FontFamily(style.FontFamilyName),
             positionFunc: geometry => geometry.GetCentroidPlusPoint(),
-            visibleRange: ScaleInterval.All,
+            visibleRange: visibleRange,
             isRtl: false);
 
         labels.IsFilterPassed = ByKind(MapGridDataSource.LabelKind);
@@ -124,9 +190,40 @@ public static class MapGridLayers
         return labels;
     }
 
-    /// <summary>Matches the features of one kind, by the attribute the data source writes.</summary>
-    private static Func<Feature<Point>, bool> ByKind(string expected)
+    /// <summary>
+    /// The names inside an MGRS grid — <c>39S</c>, or <c>39S WV</c>. Larger and fainter than the
+    /// values: a name is the context they are read against, not a reading itself, and a paper sheet
+    /// would carry it in the collar rather than on the map at all.
+    /// </summary>
+    private static LabelSymbolizer CreateCaptions(MapGridStyle style, ScaleInterval visibleRange)
+    {
+        var colour = (BrushHelper.CreateBrush(style.Hex) as SolidColorBrush)?.Color ?? Colors.Black;
+
+        var foreground = new SolidColorBrush(Color.FromArgb(style.CaptionAlpha, colour.R, colour.G, colour.B));
+
+        foreground.Freeze();
+
+        var captions = LabelSymbolizer.Create(
+            fontSize: style.CaptionFontSize,
+            foreground: foreground,
+            fontFamily: new FontFamily(style.FontFamilyName),
+            positionFunc: geometry => geometry.GetCentroidPlusPoint(),
+            visibleRange: visibleRange,
+            isRtl: false);
+
+        captions.IsFilterPassed = ByKind(MapGridDataSource.CaptionKind);
+
+        captions.Param!.FontWeight = System.Windows.FontWeights.SemiBold;
+
+        captions.Param.LabelPlacement = LabelPlacementOptions.CreateExact();
+
+        return captions;
+    }
+
+    /// <summary>Matches the features of the given kinds, by the attribute the data source writes.</summary>
+    private static Func<Feature<Point>, bool> ByKind(params string[] expected)
         => feature => feature?.Attributes is not null
             && feature.Attributes.TryGetValue(MapGridDataSource.KindFieldName, out var value)
-            && string.Equals(expected, value as string, StringComparison.Ordinal);
+            && value is string kind
+            && Array.IndexOf(expected, kind) >= 0;
 }

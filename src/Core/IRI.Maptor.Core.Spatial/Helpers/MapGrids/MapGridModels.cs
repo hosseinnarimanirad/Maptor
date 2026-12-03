@@ -24,8 +24,20 @@ public enum MapGridLineKind
     /// <summary>A subdivision of the major interval, drawn lighter and left unnumbered.</summary>
     Minor,
 
-    /// <summary>A UTM zone boundary. Not a grid line at all — the meridian where the grid restarts.</summary>
+    /// <summary>
+    /// A boundary where the grid restarts: a UTM zone meridian, or the edge of an MGRS grid zone
+    /// cell. Not a grid line at all.
+    /// </summary>
     ZoneSeam,
+
+    /// <summary>The edge of a named block — an MGRS 100 km square. Carries a value like a major line, drawn heavier.</summary>
+    Block,
+
+    /// <summary>
+    /// The short piece of a numbered line that crosses the collar, drawn heavier where the line
+    /// meets its value. Only produced when the grid is laid out with a collar.
+    /// </summary>
+    Tick,
 }
 
 /// <summary>
@@ -104,16 +116,66 @@ public sealed class MapGridLabel
     public int? Zone { get; }
 }
 
+/// <summary>
+/// A name written inside the grid rather than against its edge: an MGRS grid zone (<c>39S</c>) or
+/// 100 km square (<c>39S WV</c>), placed in the middle of the part of it that is in view.
+/// </summary>
+public sealed class MapGridCaption
+{
+    public MapGridCaption(string text, Point position)
+    {
+        Text = text;
+        Position = position;
+    }
+
+    public string Text { get; }
+
+    /// <summary>Where to draw it, in Web Mercator.</summary>
+    public Point Position { get; }
+}
+
+/// <summary>
+/// The frame a grid's values are written in: a band along each edge of the view, and the line that
+/// closes it on the inside. In Web Mercator.
+/// </summary>
+/// <remarks>
+/// Only produced when the caller says how large a pixel is, because a collar is a thing of fixed
+/// size on the screen. Several grids on one map nest: each has its own ring, one inside the other.
+/// </remarks>
+public sealed class MapGridCollar
+{
+    public MapGridCollar(List<BoundingBox> bands, BoundingBox inner)
+    {
+        Bands = bands;
+        Inner = inner;
+    }
+
+    /// <summary>The four strips of this grid's ring — bottom, top, left, right — which never overlap.</summary>
+    public List<BoundingBox> Bands { get; }
+
+    /// <summary>The inside edge of the ring: the neat line.</summary>
+    public BoundingBox Inner { get; }
+}
+
 /// <summary>The lines and numbers of one grid over one view.</summary>
 public sealed class MapGrid
 {
-    public MapGrid(MapGridDefinition definition, double majorInterval, double? minorInterval, List<MapGridLine> lines, List<MapGridLabel> labels)
+    public MapGrid(
+        MapGridDefinition definition,
+        double majorInterval,
+        double? minorInterval,
+        List<MapGridLine> lines,
+        List<MapGridLabel> labels,
+        MapGridCollar? collar = null,
+        List<MapGridCaption>? captions = null)
     {
         Definition = definition;
         MajorInterval = majorInterval;
         MinorInterval = minorInterval;
         Lines = lines;
         Labels = labels;
+        Collar = collar;
+        Captions = captions ?? new List<MapGridCaption>();
     }
 
     public MapGridDefinition Definition { get; }
@@ -132,6 +194,12 @@ public sealed class MapGrid
     public List<MapGridLine> Lines { get; }
 
     public List<MapGridLabel> Labels { get; }
+
+    /// <summary>The band the values are written in, or null when the grid was laid out without one.</summary>
+    public MapGridCollar? Collar { get; }
+
+    /// <summary>Names written inside the grid; only an MGRS grid has any.</summary>
+    public List<MapGridCaption> Captions { get; }
 
     public IEnumerable<MapGridLine> MajorLines => Lines.Where(l => l.Kind == MapGridLineKind.Major);
 

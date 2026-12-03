@@ -912,11 +912,11 @@ public class MapGridTest
     }
 
     /// <summary>
-    /// The cache is keyed on the definition's mutable parts too, because a caller edits one
-    /// definition instance in place when the user changes the interval.
+    /// A caller edits one definition instance in place when the user changes the interval, and the
+    /// next grid built from it must follow. (This once guarded a cache, which is gone.)
     /// </summary>
     [Fact]
-    public void Create_CacheNoticesAnIntervalChangeOnTheSameDefinition()
+    public void Create_NoticesAnIntervalChangeOnTheSameDefinition()
     {
         var extent = Around(51.4, 35.7, 1);
 
@@ -924,13 +924,11 @@ public class MapGridTest
 
         var first = MapGridHelper.Create(extent, definition);
 
-        Assert.Same(first, MapGridHelper.Create(extent, definition));
-
         definition.MajorInterval = 5_000;
 
         var second = MapGridHelper.Create(extent, definition);
 
-        Assert.NotSame(first, second);
+        Assert.NotEqual(5_000, first.MajorInterval);
         Assert.Equal(5_000, second.MajorInterval);
     }
 

@@ -1,20 +1,26 @@
 # Map grids
 
 Builds a cartographic grid over a map view: the lines, and the values written against the edges.
-Three kinds — a geographic graticule, a UTM grid, and a grid of any projection — each of which
-picks how fine to draw itself from how much ground is on screen.
+Four kinds — a geographic graticule, a UTM grid, an MGRS grid, and a grid of any projection — each
+of which picks how fine to draw itself from how much ground is on screen.
 
-Everything produced is a **polyline**. That is the difference from `MgrsGridHelper`, which emits
-polygons because an MGRS square is a named region; here a grid line is a line.
+Every grid line is a **polyline**. `MgrsGridHelper` still builds MGRS squares as polygons, for a
+caller that needs to ask which square a position is in; a grid drawn on a map is lines.
 
 ## Features
 
 - **Geodetic** — meridians and parallels, labelled in degrees/minutes/seconds
 - **UTM** — constant easting and northing, walked per zone strip and hemisphere, cut at the zone
   boundary, with the seam meridian drawn where the grid restarts
+- **MGRS** — the grid zone cells, their 100 km squares and the 10 km to 10 m lines inside them, cut
+  at the grid zone cells (the widened ones off Norway and Svalbard included), with every square in
+  view named
 - **Projected** — constant x and y in any `SrsBase`: Web Mercator, Mercator, transverse Mercator,
   Lambert conformal conic, cylindrical equal-area
-- Two weights: principal lines at the chosen interval, and round subdivisions between them
+- Weights: principal lines at the chosen interval, round subdivisions between them, the edges of
+  named blocks (MGRS 100 km squares), and the seams where a grid restarts
+- A **collar** for a grid drawn on a screen: a band of fixed pixel size along each edge that the
+  values are written in, with a tick where each numbered line meets it
 - Values written against all four edges: metric grids write the whole number of metres on every
   line, a graticule spells out the first value on each edge and abbreviates the rest
 - Intervals chosen from a ladder so they are always round numbers, and never coarsen as the view
@@ -58,8 +64,17 @@ var lambert = MapGridDefinition.Projected(SrsBases.LccNiocWithClarke1880Rgs, "lc
 var grid = MapGridHelper.Create(extent, lambert);
 ```
 
-Pin the interval, choose which edges carry values, or push a second grid's numbers further in so two
-grids can be drawn together:
+An MGRS grid names its squares and numbers its lines with the digits of a reference:
+
+```csharp
+var mgrs = MapGridHelper.Create(extent, MapGridDefinition.Mgrs());
+
+// mgrs.Captions -> "32T LR", "32T MR", … one per 100 km square in view, in the middle of its visible part
+// Zoomed in to 1 km squares, mgrs.Labels -> "32T MT 59" on the first line of an edge, then "60", "61", …
+```
+
+Pin the interval, choose which edges carry values, or give a second grid its own row so two grids
+can be drawn together:
 
 ```csharp
 var definition = MapGridDefinition.Utm();
@@ -67,6 +82,19 @@ var definition = MapGridDefinition.Utm();
 definition.MajorInterval = 10_000;                                  // metres; null follows the zoom
 definition.LabelSides = MapGridSide.Bottom | MapGridSide.Left;      // default is all four
 definition.LabelTier = 1;                                           // the second grid on the map
+definition.LabelTierCount = 2;                                      // set on both: how many grids share the edge
+```
+
+For a screen, say how large a pixel is and the values are laid out in a collar:
+
+```csharp
+var pixelSize = extent.Width / 1200;     // Web Mercator units per pixel, for a view 1200 px wide
+
+var framed = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, pixelSize);
+
+// framed.Collar.Bands -> four boxes, the band along each edge
+// framed.Collar.Inner -> the inside edge of the band; no grid line runs past it
+// framed.Lines        -> also the Tick of every numbered line, inside the band
 ```
 
 ## How it works
@@ -80,12 +108,23 @@ five parts: 1 km → 200 m, 2 km → 500 m, 1° → 15′, 10′ → 2′.
 **Labels** are placed where a line crosses an anchor just inside the edge of the view, interpolated
 along the line so they stay in a straight row even where the lines themselves bow.
 
+**The collar.** Without a pixel size the anchor is a fraction of the view in from each edge and the
+lines run to the edge. With one, each grid gets a ring of fixed size on the screen: a band 20 px
+deep along the top and bottom and 74 px wide up the sides (`MapGridOptions.BandDepth`,
+`SideBandWidth`). Lines stop at the inside of the ring, a short tick carries each numbered line into
+it, and the value is centred in the rest of the band. Several grids nest, one ring inside the
+other, and every grid stops its lines at the innermost ring (`LabelTierCount`), so none runs through
+another grid's values. Nothing is written in the corners, which belong to two edges. A view too
+small to frame falls back to the layout without a collar.
+
 The two families read differently, deliberately. A **metric** value is the whole number of metres,
 written out on every line — `534000` — with no unit, because position already says which axis it
 belongs to: eastings along the bottom and top, northings up the sides. A **geodetic** value follows
 the convention a printed sheet uses: `51°10′E` on the first line met along each edge and again when
 the degree rolls over, then `20′ 30′ 40′`. That works only because the short form keeps its own unit
-mark. The metric grid was built the same way first — `⁵34⁰⁰⁰ mE` then `35 36 37`, with the digits a
+mark. The degree a short value is read against is the *printed* one: west of Greenwich and south of
+the equator the printed degrees grow as the signed value falls, so `105°W` is followed by a
+spelled-out `104°40′W`, not by a bare `40′`. The metric grid was built the same way first — `⁵34⁰⁰⁰ mE` then `35 36 37`, with the digits a
 sheet prints small as Unicode superscripts — and it was rejected on sight: two bare digits with no
 unit and no anchor is a puzzle, not an abbreviation.
 
@@ -97,16 +136,28 @@ parallels are straight in Web Mercator and use two.
 lines are *cut* at the boundary — not clamped, which would draw a spurious segment along the
 meridian. North and south of the equator are walked apart, being different origins. The nominal 6°
 strips are used, not the widened Norway and Svalbard cells: those change which zone a position is
-reported in, which is an MGRS concern.
+reported in, which is an MGRS concern. A view holding more than three zones
+(`MapGridOptions.MaxUtmZonesWithLines`) gets the seams and their captions only: a metric grid over a
+continent is noise, and the line budget would be spent on the western zones first.
+
+**MGRS is the same walk, cut at the grid zone cells.** Each cell in view (a UTM zone by a latitude
+band, with the widened cells where they apply) is walked in its own UTM plane at the square size the
+view calls for. Lines on a multiple of 100 km are the edges of the named squares and are marked
+`Block`; the cell edges are `ZoneSeam`. A line is known by its digits inside the 100 km square
+(`59`, `60`, …), spelled out with the square's name on the first line met in each square
+(`32T MT 59`). Every 100 km square in view is named in the middle of the part of it that can be
+seen (`MapGrid.Captions`); from far out only the grid zone cells are drawn and named, and past
+`MgrsMaxLabelPixelSize` nothing is written at all.
 
 **Accuracy.** A sampled vertex sits on its line to within a few micrometres — double-precision noise.
 Only a cut point carries error, because the crossing is interpolated along a sampled chord: at worst
 about 2 m on a 4° view, which is a twentieth of a pixel at that zoom, and it falls away
 quadratically as the samples shorten.
 
-**Crowded margins thin out.** A value that would print within about a label's width and height of one
-already written is dropped — the cases that forces are a UTM zone seam and the corners, both
-accidents of where the view sits rather than of the interval. Only numbers are dropped; every line is
+**Crowded margins thin out.** A value that would print on one already written is dropped — the cases
+that forces are a UTM zone seam and the corners, both accidents of where the view sits rather than of
+the interval. In a collar the test is in pixels, on the width the text will take; without a pixel
+size it is a share of the view. Only numbers are dropped; every line is
 still drawn. Two orderings matter: the collision test runs before the spelled-out/abbreviated state
 is updated, so whichever value survives first on an edge carries the full reference; and zone seams
 are placed before grid lines, so a crowded margin gives up a grid value rather than the caption
@@ -115,7 +166,8 @@ naming the two zones.
 ## Limits
 
 - Labels are produced for principal lines only; `MapGridOptions.LabelMinorLines` turns the rest on.
-- Views are clipped to ±180° and ±85.05°, beyond which Web Mercator is undefined.
+- Views are clipped to ±180° and ±85.05°, beyond which Web Mercator is undefined. An MGRS grid is
+  clipped to 80°S and 84°N; the polar caps need UPS.
 - A definition built with `MapGridDefinition.Projected` rejects a geographic system — its
   coordinates are degrees, and every label would call them metres. Use `Geodetic()`.
 - An unusable extent yields an empty grid rather than an exception: a grid layer is asked for one on
@@ -123,7 +175,7 @@ naming the two zones.
 
 ## See also
 
-- [MGRS](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/IRI.Maptor.Core.SpatialReferenceSystem/MapProjections/README.md) — the military grid, which is drawn as named squares rather than lines
+- [MGRS](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/IRI.Maptor.Core.SpatialReferenceSystem/MapProjections/README.md) — the military grid reference system and its converter
 - [Spatial reference systems](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/IRI.Maptor.Core.SpatialReferenceSystem/README.md)
 
 ---

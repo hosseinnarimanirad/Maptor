@@ -16,7 +16,7 @@ namespace IRI.Maptor.Core.Spatial.Helpers.MapGrids;
 /// </remarks>
 internal static class GeodeticGridScheme
 {
-    internal static MapGrid Create(BoundingBox geodeticView, MapGridDefinition definition, MapGridOptions options)
+    internal static MapGrid Create(BoundingBox geodeticView, MapGridDefinition definition, MapGridOptions options, MapGridFrame frame)
     {
         var ladder = MapGridLadders.Degrees;
 
@@ -28,18 +28,20 @@ internal static class GeodeticGridScheme
 
         var lines = new List<MapGridLine>();
 
-        var placer = new MapGridLabelPlacer(geodeticView, definition, options);
+        var placer = new MapGridLabelPlacer(definition, options, frame);
 
-        AddLines(MapGridAxis.X, MapGridLineKind.Major, major, major, geodeticView, options, lines, placer);
-        AddLines(MapGridAxis.Y, MapGridLineKind.Major, major, major, geodeticView, options, lines, placer);
+        AddLines(MapGridAxis.X, MapGridLineKind.Major, major, major, geodeticView, options, frame, lines, placer);
+        AddLines(MapGridAxis.Y, MapGridLineKind.Major, major, major, geodeticView, options, frame, lines, placer);
 
         if (minor.HasValue)
         {
-            AddLines(MapGridAxis.X, MapGridLineKind.Minor, minor.Value, major, geodeticView, options, lines, placer);
-            AddLines(MapGridAxis.Y, MapGridLineKind.Minor, minor.Value, major, geodeticView, options, lines, placer);
+            AddLines(MapGridAxis.X, MapGridLineKind.Minor, minor.Value, major, geodeticView, options, frame, lines, placer);
+            AddLines(MapGridAxis.Y, MapGridLineKind.Minor, minor.Value, major, geodeticView, options, frame, lines, placer);
         }
 
-        return new MapGrid(definition, major, minor, lines, placer.Labels);
+        lines.AddRange(placer.Ticks);
+
+        return new MapGrid(definition, major, minor, lines, placer.Labels, frame.Collar);
     }
 
     private static void AddLines(
@@ -49,6 +51,7 @@ internal static class GeodeticGridScheme
         double major,
         BoundingBox view,
         MapGridOptions options,
+        MapGridFrame frame,
         List<MapGridLine> lines,
         MapGridLabelPlacer placer)
     {
@@ -78,7 +81,14 @@ internal static class GeodeticGridScheme
                 ? new List<Point> { new Point(value, view.YMin), new Point(value, view.YMax) }
                 : new List<Point> { new Point(view.XMin, value), new Point(view.XMax, value) };
 
-            lines.Add(new MapGridLine(axis, kind, value, MapGridGeometry.ToWebMercator(geodetic)));
+            // With a collar the line stops at its inside edge, and one that falls under a side band
+            // is not drawn at all.
+            var drawn = frame.ClipForDrawing(geodetic);
+
+            if (drawn.Count == 0)
+                continue;
+
+            lines.Add(new MapGridLine(axis, kind, value, MapGridGeometry.ToWebMercator(drawn[0])));
 
             placer.Place(
                 new List<List<Point>> { geodetic },
@@ -87,7 +97,7 @@ internal static class GeodeticGridScheme
                 value,
                 zone: null,
                 MapGridLabelFormatter.GetGeodeticHighPart(value, major),
-                full => MapGridLabelFormatter.FormatGeodetic(value, isLatitude: !isMeridian, major, full),
+                (full, _) => MapGridLabelFormatter.FormatGeodetic(value, isLatitude: !isMeridian, major, full),
                 groupKey: string.Empty);
         }
     }

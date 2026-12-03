@@ -38,7 +38,7 @@ internal static class UtmGridScheme
     /// <summary>The eastmost longitude of a zone's nominal strip.</summary>
     private static double GetStripEast(int zone) => 6.0 * zone - 180.0;
 
-    internal static MapGrid Create(BoundingBox geodeticView, MapGridDefinition definition, MapGridOptions options)
+    internal static MapGrid Create(BoundingBox geodeticView, MapGridDefinition definition, MapGridOptions options, MapGridFrame frame)
     {
         var ellipsoid = Ellipsoids.WGS84;
 
@@ -53,20 +53,25 @@ internal static class UtmGridScheme
 
         var lines = new List<MapGridLine>();
 
-        var placer = new MapGridLabelPlacer(geodeticView, definition, options);
+        var placer = new MapGridLabelPlacer(definition, options, frame);
 
         // Seams first, so that where the margin is crowded it is a grid value that gives way and not
         // the caption naming the two zones — the one label on the map a reader cannot infer from the
         // others. Drawing order is unaffected: the renderer stacks by symbolizer, and the seam's is
         // last.
         if (options.ShowZoneSeams)
-            AddZoneSeams(geodeticView, definition, options, lines, placer);
+            AddZoneSeams(geodeticView, definition, options, frame, lines, placer);
 
         var firstZone = (int)MapProjects.FindUtmZone(geodeticView.XMin);
 
         var lastZone = (int)MapProjects.FindUtmZone(Math.Min(geodeticView.XMax, MaxLongitude));
 
-        for (var zone = firstZone; zone <= lastZone && lines.Count < options.MaxLines; zone++)
+        // Past a few zones the view is a continent: a metric grid there is noise, and the line
+        // budget would be spent on the western zones before the eastern ones got any. Only the
+        // seams and the zone numbers are left, which is what such a view can use.
+        var drawsLines = lastZone - firstZone + 1 <= options.MaxUtmZonesWithLines;
+
+        for (var zone = firstZone; drawsLines && zone <= lastZone && lines.Count < options.MaxLines; zone++)
         {
             var west = Math.Max(geodeticView.XMin, GetStripWest(zone));
             var east = Math.Min(geodeticView.XMax, GetStripEast(zone));
@@ -104,6 +109,7 @@ internal static class UtmGridScheme
                     zone,
                     zone.ToString(CultureInfo.InvariantCulture) + (isNorth ? "N" : "S"),
                     options,
+                    frame,
                     lines,
                     placer);
 
@@ -112,7 +118,9 @@ internal static class UtmGridScheme
             }
         }
 
-        return new MapGrid(definition, major, minor, lines, placer.Labels);
+        lines.AddRange(placer.Ticks);
+
+        return new MapGrid(definition, major, minor, lines, placer.Labels, frame.Collar);
     }
 
     private const double MaxLongitude = 179.999999;
@@ -130,6 +138,7 @@ internal static class UtmGridScheme
         BoundingBox geodeticView,
         MapGridDefinition definition,
         MapGridOptions options,
+        MapGridFrame frame,
         List<MapGridLine> lines,
         MapGridLabelPlacer placer)
     {
@@ -161,7 +170,12 @@ internal static class UtmGridScheme
                 new Point(longitude, geodeticView.YMax),
             };
 
-            lines.Add(new MapGridLine(MapGridAxis.X, MapGridLineKind.ZoneSeam, longitude, MapGridGeometry.ToWebMercator(geodetic), westZone));
+            var drawn = frame.ClipForDrawing(geodetic);
+
+            if (drawn.Count == 0)
+                continue;
+
+            lines.Add(new MapGridLine(MapGridAxis.X, MapGridLineKind.ZoneSeam, longitude, MapGridGeometry.ToWebMercator(drawn[0]), westZone));
 
             var text = FormattableString.Invariant($"{westZone} | {eastZone}");
 
@@ -172,7 +186,7 @@ internal static class UtmGridScheme
                 longitude,
                 westZone,
                 highPart: index,
-                full => text,
+                (full, _) => text,
                 groupKey: "seam");
         }
     }

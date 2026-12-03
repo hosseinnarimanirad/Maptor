@@ -5638,6 +5638,9 @@ public abstract class MapViewModelBase : ViewModelBase
         }
         else
         {
+            // the dialog only says "unknown error": the log is the one place the cause can be read
+            System.Diagnostics.Trace.TraceError($"Unexpected error: {ex}");
+
             await this.DialogService.ShowErrorMessage(new MaptorUnknownException(ex.Message));
         }
     }

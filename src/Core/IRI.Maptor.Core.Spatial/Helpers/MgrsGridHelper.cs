@@ -602,7 +602,7 @@ public static class MgrsGridHelper
     /// resolution. A 1 km line reads as two digits, a 10 km line as one — exactly the digits the
     /// same position contributes to a full reference.
     /// </summary>
-    private static string GetPrincipalDigits(double value, double size, int digits)
+    internal static string GetPrincipalDigits(double value, double size, int digits)
     {
         var withinSquare = ((value % MgrsBands100Km) + MgrsBands100Km) % MgrsBands100Km;
 
