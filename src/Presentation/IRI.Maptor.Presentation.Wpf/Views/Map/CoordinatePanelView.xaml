@@ -4,13 +4,18 @@
                 xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers" 
                 xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
                 xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"                 
-                xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls" 
-                x:Name="root" Height="auto" Width="auto" MouseLeave="UserControl_MouseLeave"
+                xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+                xmlns:behaviors="clr-namespace:IRI.Maptor.Presentation.Wpf.Behaviors"
+                x:Name="root" Height="auto" Width="auto"
                 Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}">
     <maptor:NotifiableUserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/IRI.Maptor.Converters.xaml"/>
+                <!--Only the two token dictionaries, not Controls.All.xaml: they stand alone, so the
+                    panel still loads in a host that has not merged the MahApps control styles.-->
+                <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Common.Metrics.xaml"/>
+                <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Common.Effects.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
             <!--Field labels (X, Y, Zone, Height, title). These used to be hardcoded White on the
@@ -40,9 +45,88 @@
                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
                 <Setter Property="Padding" Value="4,2"/>
             </Style>
+            <!--The name of the coordinate system in use, with a chevron: the button that opens the
+                list of systems. It looks like a label until the pointer or the keyboard reaches it,
+                so the panel stays quiet on the map.-->
+            <Style TargetType="ToggleButton" x:Key="systemToggle">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Padding" Value="6,2"/>
+                <Setter Property="Margin" Value="0,1,4,1"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Border x:Name="chrome" Background="{TemplateBinding Background}"
+                                    BorderBrush="Transparent" BorderThickness="1"
+                                    CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}"
+                                    Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="chrome" Property="Background" Value="{DynamicResource IRI.Maptor.Brushes.Surface.Hover}"/>
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="chrome" Property="Background" Value="{DynamicResource MahApps.Brushes.Accent4}"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="chrome" Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <!--One line of the list of systems: a tick on the one in use, then its full name. A
+                RadioButton, so the pop-up menu behaviour counts it as a row (it walks ButtonBase)
+                and a click on the system already in use still closes the list. Hover and keyboard
+                focus use the neutral hover surface, not the accent: white on amber is unreadable
+                (see the note on staticText).-->
+            <Style TargetType="RadioButton" x:Key="systemRow">
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="MinWidth" Value="180"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <!--Enter picks the row, as Space does. Only Button accepts Enter by default.-->
+                <Setter Property="KeyboardNavigation.AcceptsReturn" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="row" Background="Transparent" BorderBrush="Transparent" BorderThickness="1"
+                                    CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}"
+                                    Padding="6,4" Margin="0,1" SnapsToDevicePixels="True">
+                                <DockPanel>
+                                    <iconPacks:PackIconMaterial x:Name="tick" DockPanel.Dock="Left" Kind="Check"
+                                                                Width="12" Height="12" VerticalAlignment="Center"
+                                                                Visibility="Hidden"
+                                                                Foreground="{DynamicResource MahApps.Brushes.Accent}"/>
+                                    <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </DockPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="row" Property="Background" Value="{DynamicResource IRI.Maptor.Brushes.Surface.Hover}"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="row" Property="Background" Value="{DynamicResource IRI.Maptor.Brushes.Surface.Hover}"/>
+                                    <Setter TargetName="row" Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </maptor:NotifiableUserControl.Resources>
-    <Border BorderThickness="1" CornerRadius="3" Padding="8,1,1,1"
+    <Border BorderThickness="1" CornerRadius="3" Padding="2,1,1,1"
             FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization}}"
             MinWidth="460">
         <Border.Style>
@@ -61,15 +145,8 @@
             </Style>
         </Border.Style>
         <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Name="optionsRow" Height="0"/>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Name="optionsRow2" Height="0"/>
-            </Grid.RowDefinitions>
-      
-            <DockPanel Grid.Row="2" VerticalAlignment="Center" MouseDown="options_MouseDown" Cursor="Hand" LastChildFill="True" Background="Transparent">
-                
+            <DockPanel VerticalAlignment="Center" LastChildFill="True">
+
                 <!--MGRS. Optional in exactly the way Height is: a value plus a gate, both bound
                     through ElementName=root, and hidden unless the host opts in. Declared first
                     among the right-docked children so it reads last on the line. One alphanumeric
@@ -111,26 +188,63 @@
                 <TextBlock DockPanel.Dock="Right" Style="{StaticResource dynamicText}" Text="{Binding SelectedItem.XValue}"/>
                 <TextBlock DockPanel.Dock="Right" Style="{StaticResource staticText}" Text="{Binding SelectedItem.XLabelItem}"/>
 
-                <!--Title-->
-                <TextBlock DockPanel.Dock="Left" Margin="0,0,1,0" Style="{StaticResource staticText}" Text="{Binding SelectedItem.SubTitleItem}"/>
+                <!--The system in use; opens the list of systems. Last child, so it takes what is left
+                    of the line and sits at its start.
+                    Not hit-testable while the list is open: the list closes on the mouse going down
+                    outside it, and the button's own click would then open it again.-->
+                <ToggleButton x:Name="systemToggle" DockPanel.Dock="Left"
+                              Style="{StaticResource systemToggle}"
+                              ToolTip="{Binding SelectedItem.TitleItem}"
+                              AutomationProperties.Name="{Binding SelectedItem.TitleItem}"
+                              IsHitTestVisible="{Binding IsOpen, ElementName=systemsPopup, Converter={StaticResource notConverter}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock VerticalAlignment="Center" Text="{Binding SelectedItem.SubTitleItem}"/>
+                        <!--Points up: the list opens above the panel, which sits at the bottom of the map.-->
+                        <iconPacks:PackIconMaterial Width="9" Height="9" Margin="6,1,0,0" VerticalAlignment="Center"
+                                                    Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                            <iconPacks:PackIconMaterial.Style>
+                                <Style TargetType="iconPacks:PackIconMaterial">
+                                    <Setter Property="Kind" Value="ChevronUp"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsChecked, ElementName=systemToggle}" Value="True">
+                                            <Setter Property="Kind" Value="ChevronDown"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </iconPacks:PackIconMaterial.Style>
+                        </iconPacks:PackIconMaterial>
+                    </StackPanel>
+                </ToggleButton>
             </DockPanel>
-            <ItemsControl Grid.Row="3" ItemsSource="{Binding SpatialReferences}">
-                <ItemsControl.Template>
-                    <ControlTemplate>
-                        <StackPanel IsItemsHost="True"/>
-                    </ControlTemplate>
-                </ItemsControl.Template>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <RadioButton GroupName="A" IsChecked="{Binding IsSelected, Mode=TwoWay}" Background="Transparent"
-                                     Margin="6 2" Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
-                                     HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center"
-                                     Cursor="Hand">
-                            <Label Content="{Binding TitleItem}" Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
-                        </RadioButton>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+
+            <!--The list of systems, above the panel so the line that was clicked stays where it is.
+                PopupMenuBehavior gives the keys (Up/Down/Home/End, Esc back to the button) and
+                closes the list when a row is picked.-->
+            <Popup x:Name="systemsPopup"
+                   IsOpen="{Binding IsChecked, ElementName=systemToggle}"
+                   PlacementTarget="{Binding ElementName=systemToggle}"
+                   Placement="Top" StaysOpen="False" AllowsTransparency="True"
+                   PopupAnimation="Fade"
+                   behaviors:PopupMenuBehavior.IsMenu="True">
+                <!--Margin: room for the shadow, and a gap between the list and the panel.-->
+                <Border Margin="6,6,6,4" Padding="6" BorderThickness="1"
+                        Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+                        BorderBrush="{DynamicResource MahApps.Brushes.Accent}"
+                        CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Surface}"
+                        Effect="{StaticResource IRI.Maptor.Effects.Elevation.Floating}"
+                        FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization}}">
+                    <ItemsControl ItemsSource="{Binding SpatialReferences}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <RadioButton Style="{StaticResource systemRow}"
+                                             IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                             Content="{Binding TitleItem}"
+                                             AutomationProperties.Name="{Binding TitleItem}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+            </Popup>
         </Grid>
     </Border>
 </maptor:NotifiableUserControl>

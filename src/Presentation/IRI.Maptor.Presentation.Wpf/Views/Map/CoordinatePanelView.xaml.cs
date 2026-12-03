@@ -21,21 +21,6 @@ public partial class CoordinatePanelView : NotifiableUserControl
         InitializeComponent();
     }
      
-    private void options_MouseDown(object sender, MouseButtonEventArgs e)
-    {
-        this.optionsRow.Height = new GridLength(1, GridUnitType.Auto);
-
-        this.optionsRow2.Height = new GridLength(1, GridUnitType.Auto); 
-    }
-
-    private void UserControl_MouseLeave(object sender, MouseEventArgs e)
-    {
-        this.optionsRow.Height = new GridLength(0, GridUnitType.Pixel);
-
-        this.optionsRow2.Height = new GridLength(0, GridUnitType.Pixel); 
-    }
-
-
     /// <summary>
     /// Sets the x,y coordinates from ellipsoidal mercator. ellipsoid: WGS84
     /// </summary>
