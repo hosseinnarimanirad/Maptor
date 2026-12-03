@@ -1414,6 +1414,15 @@ public abstract class MapViewModelBase : ViewModelBase
 
         CoordinatePanel = new CoordinatePanelViewModel();
 
+        // The user's choice of coordinate system goes to the settings, which the host saves off
+        // their PropertyChanged. GeneralSettings is read at the time of the change because
+        // InitializeSettings replaces it.
+        CoordinatePanel.PreferredModeChanged += mode =>
+        {
+            if (GeneralSettings is not null && GeneralSettings.CoordinatePanel_DisplayMode != mode)
+                GeneralSettings.CoordinatePanel_DisplayMode = mode;
+        };
+
         RequestSelectedLocatableChanged = (l, index) =>
         {
             if (l is null)
@@ -1441,6 +1450,10 @@ public abstract class MapViewModelBase : ViewModelBase
         this.MapSettings = new MapSettingsModel(mapSettings ?? Core.Data.MapSettings.Default);
 
         this.GeneralSettings = new GeneralSettingsModel(generalSettings ?? Core.Data.GeneralSettings.Default);
+
+        // The coordinate system picked last time. A host may add its extra systems after this
+        // call: the panel switches to the stored one as soon as it is offered.
+        this.CoordinatePanel.PreferredMode = this.GeneralSettings.CoordinatePanel_DisplayMode;
 
         this.MapProviders = BaseMapSettings.MapProviders;
 
@@ -9007,26 +9020,26 @@ public abstract class MapViewModelBase : ViewModelBase
         }
     }
 
-    private ILayer? _mgrsGridLayer;
-
     /// <summary>Whether the MGRS grid layer is on the map right now.</summary>
-    public bool IsMgrsGridVisible => _mgrsGridLayer is not null;
+    public bool IsMgrsGridVisible => _mapGrids?.MgrsItem.IsChecked == true;
+
+    /// <summary>What <see cref="IsMgrsGridVisible"/> was when it was last announced.</summary>
+    private bool _wasMgrsGridVisible;
 
     /// <summary>
-    /// Forgets the MGRS grid layer once it is no longer on the map.
+    /// Tells the ribbon toggle when the MGRS grid has left the map behind its back.
     /// </summary>
     /// <remarks>
-    /// The group is <c>CanUserDelete = true</c>, so the legend can remove it behind the ribbon
-    /// toggle's back. Without this the field kept pointing at the removed layer, the toggle went on
-    /// reporting the grid as visible, and clicking it removed a layer that was already gone instead
-    /// of putting the grid back.
+    /// The layer is <c>CanUserDelete = true</c>, so the legend can remove it without the toggle
+    /// knowing. <see cref="MapGridsViewModel.OnLayersChanged"/> has already noticed by the time
+    /// this runs; what is left is to raise the change for the binding.
     /// </remarks>
     private void ReconcileMgrsGridLayer()
     {
-        if (_mgrsGridLayer is null || Layers?.Contains(_mgrsGridLayer) == true)
+        if (_wasMgrsGridVisible == IsMgrsGridVisible)
             return;
 
-        _mgrsGridLayer = null;
+        _wasMgrsGridVisible = IsMgrsGridVisible;
 
         RaisePropertyChanged(nameof(IsMgrsGridVisible));
     }
@@ -9060,24 +9073,11 @@ public abstract class MapViewModelBase : ViewModelBase
             {
                 _toggleMgrsGridCommand = new RelayCommand(param =>
                 {
-                    if (_mgrsGridLayer is null)
-                    {
-                        // fully qualified: `Layers` alone binds to this class's layer collection
-                        _mgrsGridLayer = global::IRI.Maptor.Presentation.Wpf.Layers.MgrsGridLayers.Create();
+                    // Through the grids' view model, which gives every grid on the map its own ring
+                    // of the collar; a grid added behind its back would print over the others.
+                    MapGrids.MgrsItem.IsChecked = !MapGrids.MgrsItem.IsChecked;
 
-                        AddLayer(_mgrsGridLayer);
-                    }
-                    else
-                    {
-                        // ClearLayer, not RequestRemoveLayer: the latter drops the layer from the
-                        // layer manager but leaves what is already drawn on the canvas, so the grid
-                        // stayed visible after being switched off.
-                        ClearLayer(_mgrsGridLayer, remove: true, forceRemove: true);
-
-                        _mgrsGridLayer = null;
-                    }
-
-                    RaisePropertyChanged(nameof(IsMgrsGridVisible));
+                    ReconcileMgrsGridLayer();
                 });
             }
 

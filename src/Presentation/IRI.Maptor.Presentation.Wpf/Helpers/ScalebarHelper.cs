@@ -1,6 +1,7 @@
 ﻿using IRI.Maptor.Core.Common.Helpers;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -51,8 +52,26 @@ public static class ScalebarHelper
 
     public static string GetGroundLengthLabel(double groundLengthInMeter)
     {
-        return (groundLengthInMeter / 1000.0 >= 1) ?
-                string.Format("{0:f0} km", groundLengthInMeter / 1000) :
-                string.Format("{0} m", groundLengthInMeter);          
+        GetTickLabels(groundLengthInMeter, out _, out var end);
+
+        return end;
+    }
+
+    /// <summary>
+    /// The numbers of a ruler that runs from 0 to <paramref name="groundLengthInMeter"/>: the one at
+    /// its middle and the one at its end. Both are in the end's unit (kilometres from 1000 m up), and
+    /// only the end carries it: "0.5" and "1 km", "250" and "500 m". Latin digits, "." and ",".
+    /// </summary>
+    public static void GetTickLabels(double groundLengthInMeter, out string middle, out string end)
+    {
+        var isKilometer = groundLengthInMeter >= 1000;
+
+        var length = isKilometer ? groundLengthInMeter / 1000.0 : groundLengthInMeter;
+
+        const string format = "#,0.###";
+
+        middle = (length / 2).ToString(format, CultureInfo.InvariantCulture);
+
+        end = $"{length.ToString(format, CultureInfo.InvariantCulture)} {(isKilometer ? "km" : "m")}";
     }
 }

@@ -1,3 +1,4 @@
+using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Presentation.Core.Data;
 using IRI.Maptor.Presentation.Core.Localization;
 
@@ -85,6 +86,16 @@ public class GeneralSettingsModel : Notifier, IGeneralSettings
         set
         {
             _settings.CoordinatePanel_ShowMgrs = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    public CoordinateDisplayMode CoordinatePanel_DisplayMode
+    {
+        get => _settings.CoordinatePanel_DisplayMode;
+        set
+        {
+            _settings.CoordinatePanel_DisplayMode = value;
             RaisePropertyChanged();
         }
     }
