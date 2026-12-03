@@ -1,3 +1,4 @@
+using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Presentation.Core.Localization;
 using IRI.Maptor.Presentation.Core.Models;
 using System.Collections.Generic;
@@ -27,6 +28,12 @@ public interface IGeneralSettings
     /// default: MGRS is a military grid, not something most maps need on screen.
     /// </summary>
     bool CoordinatePanel_ShowMgrs { get; set; }
+
+    /// <summary>
+    /// The coordinate system the coordinate panel shows, as the user last picked it. A system the
+    /// host does not offer is ignored and the panel shows its first one.
+    /// </summary>
+    CoordinateDisplayMode CoordinatePanel_DisplayMode { get; set; }
 
     /// <summary>
     /// Which map grids were switched on, as their keys joined by commas — <c>geodetic,utm</c>.

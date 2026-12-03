@@ -1,4 +1,5 @@
 
+using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Presentation.Core.Localization;
 using IRI.Maptor.Presentation.Core.Models;
 
@@ -21,6 +22,8 @@ public class GeneralSettings : IGeneralSettings
     public bool CoordinatePanel_ShowCoordinatePanel { get; set; } = true;
 
     public bool CoordinatePanel_ShowMgrs { get; set; } = false;
+
+    public CoordinateDisplayMode CoordinatePanel_DisplayMode { get; set; } = CoordinateDisplayMode.GeodeticDecimal;
 
     public string MapGrids_SelectedKeys { get; set; } = string.Empty;
 

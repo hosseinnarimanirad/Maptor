@@ -43,10 +43,7 @@ public partial class CoordinatePanelView : NotifiableUserControl
     /// <param name="mercatorY"></param>
     public void SetCoordinates(Point geodeticPoint)
     {
-        if (Presenter is null)
-            return;
-         
-        Presenter.SelectedItem?.Update(geodeticPoint.AsPoint());
+        Presenter?.SetPosition(geodeticPoint.AsPoint());
 
         UpdateMgrs(geodeticPoint);
     }
@@ -78,14 +75,9 @@ public partial class CoordinatePanelView : NotifiableUserControl
     public static readonly DependencyProperty PositionProperty =
         DependencyProperty.Register(nameof(Position), typeof(Point), typeof(CoordinatePanelView), new PropertyMetadata(new PropertyChangedCallback((d, dp) =>
         {
-            try
-            {
-                ((CoordinatePanelView)d).SetCoordinates((Point)dp.NewValue);
-            }
-            catch (Exception ex)
-            {
-                return;
-            }
+            // No catch here: the view model empties the fields for a position it cannot show, and
+            // the MGRS reference is computed with a Try method.
+            ((CoordinatePanelView)d).SetCoordinates((Point)dp.NewValue);
         })));
      
     public double? CurrentHeight

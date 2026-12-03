@@ -22,8 +22,6 @@ public class SpatialReferenceItem : Notifier, IDisposable
     }
 
 
-    public Action<SpatialReferenceItem> FireIsSelectedChanged;
-
     public SpatialReferenceItem(
         CoordinateDisplayMode coordinateDisplayMode,
         string titleItemResourceKey,
@@ -78,6 +76,14 @@ public class SpatialReferenceItem : Notifier, IDisposable
             YValue = YValue.LatinNumbersToFarsiNumbers();
             ZoneNumber = ZoneNumber.LatinNumbersToFarsiNumbers();
         }
+    }
+
+    /// <summary>Empties the values, for a position that cannot be shown.</summary>
+    public void Clear()
+    {
+        XValue = string.Empty;
+        YValue = string.Empty;
+        ZoneNumber = string.Empty;
     }
 
 
@@ -162,6 +168,11 @@ public class SpatialReferenceItem : Notifier, IDisposable
 
 
     private bool _isSelected;
+
+    /// <summary>
+    /// Whether this is the system its panel shows. The panel's view model keeps the flags of its
+    /// items in step and listens to this property for the user's choice.
+    /// </summary>
     public bool IsSelected
     {
         get { return _isSelected; }
@@ -172,12 +183,6 @@ public class SpatialReferenceItem : Notifier, IDisposable
 
             _isSelected = value;
             RaisePropertyChanged();
-
-            if (value)
-            {
-                FireIsSelectedChanged?.Invoke(this);
-            }
-
         }
     }
 
