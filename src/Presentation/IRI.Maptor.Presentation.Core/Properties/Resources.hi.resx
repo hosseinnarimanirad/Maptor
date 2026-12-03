@@ -289,58 +289,58 @@
   <data name="dialog_changePassword_title" xml:space="preserve">
     <value>पासवर्ड बदलें</value>
   </data>
-  <data name="dialog_common_areYouSure" xml:space="preserve">
+  <data name="common_areYouSure" xml:space="preserve">
     <value>क्या आप निश्चित हैं?</value>
   </data>
-  <data name="dialog_common_browse" xml:space="preserve">
+  <data name="common_browse" xml:space="preserve">
     <value>ब्राउज़ करें...</value>
   </data>
-  <data name="dialog_common_browseFolder" xml:space="preserve">
+  <data name="common_browseFolder" xml:space="preserve">
     <value>फ़ोल्डर ब्राउज़ करें...</value>
   </data>
-  <data name="dialog_common_cancel" xml:space="preserve">
+  <data name="common_cancel" xml:space="preserve">
     <value>रद्द करें</value>
   </data>
-  <data name="dialog_common_close" xml:space="preserve">
+  <data name="common_close" xml:space="preserve">
     <value>बंद करें</value>
   </data>
-  <data name="dialog_common_confirmTitle" xml:space="preserve">
+  <data name="common_confirmTitle" xml:space="preserve">
     <value>पुष्टिकरण</value>
   </data>
-  <data name="dialog_common_eastingFirst" xml:space="preserve">
+  <data name="common_eastingFirst" xml:space="preserve">
     <value>पहले X फिर Y</value>
   </data>
-  <data name="dialog_common_export" xml:space="preserve">
+  <data name="common_export" xml:space="preserve">
     <value>निर्यात करें</value>
   </data>
-  <data name="dialog_common_fileWatermark" xml:space="preserve">
+  <data name="common_fileWatermark" xml:space="preserve">
     <value>फ़ाइल</value>
   </data>
-  <data name="dialog_common_formatJson" xml:space="preserve">
+  <data name="common_formatJson" xml:space="preserve">
     <value>JSON फ़ॉर्मैट करें</value>
   </data>
-  <data name="dialog_common_minifiedJson" xml:space="preserve">
+  <data name="common_minifiedJson" xml:space="preserve">
     <value>संक्षिप्त JSON</value>
   </data>
-  <data name="dialog_common_no" xml:space="preserve">
+  <data name="common_no" xml:space="preserve">
     <value>नहीं</value>
   </data>
-  <data name="dialog_common_ok" xml:space="preserve">
+  <data name="common_ok" xml:space="preserve">
     <value>ठीक है</value>
   </data>
-  <data name="dialog_common_prettyJson" xml:space="preserve">
+  <data name="common_prettyJson" xml:space="preserve">
     <value>सुंदर JSON</value>
   </data>
-  <data name="dialog_common_removeFile" xml:space="preserve">
+  <data name="common_removeFile" xml:space="preserve">
     <value>फ़ाइल हटाएँ</value>
   </data>
-  <data name="dialog_common_save" xml:space="preserve">
+  <data name="common_save" xml:space="preserve">
     <value>सहेजें</value>
   </data>
-  <data name="dialog_common_xyOrder" xml:space="preserve">
+  <data name="common_xyOrder" xml:space="preserve">
     <value>एक्स/वाई ऑर्डर</value>
   </data>
-  <data name="dialog_common_yes" xml:space="preserve">
+  <data name="common_yes" xml:space="preserve">
     <value>हाँ</value>
   </data>
   <data name="dialog_csvTsvOpen_formatCsv" xml:space="preserve">
@@ -427,19 +427,19 @@
   <data name="dialog_geoJsonTopoJsonOpen_samplePoints" xml:space="preserve">
     <value>नमूना बिंदु (पहले 50)</value>
   </data>
-  <data name="dialog_geometryDetails_copy" xml:space="preserve">
+  <data name="geometryDetails_copy" xml:space="preserve">
     <value>कॉपी करें</value>
   </data>
-  <data name="dialog_geometryDetails_format" xml:space="preserve">
+  <data name="geometryDetails_format" xml:space="preserve">
     <value>प्रारूप</value>
   </data>
-  <data name="dialog_geometryDetails_numberOfGeometries" xml:space="preserve">
+  <data name="geometryDetails_numberOfGeometries" xml:space="preserve">
     <value>ज्यामितियों की संख्या</value>
   </data>
-  <data name="dialog_geometryDetails_numberOfPoints" xml:space="preserve">
+  <data name="geometryDetails_numberOfPoints" xml:space="preserve">
     <value>बिंदुओं की संख्या</value>
   </data>
-  <data name="dialog_geometryDetails_title" xml:space="preserve">
+  <data name="geometryDetails_title" xml:space="preserve">
     <value>ज्यामिति विवरण</value>
   </data>
   <data name="dialog_goto_addToDrawing" xml:space="preserve">
@@ -688,49 +688,49 @@
   <data name="geometryDetails_polygon_title" xml:space="preserve">
     <value>बहुभुज</value>
   </data>
-  <data name="index_100k_title" xml:space="preserve">
+  <data name="layer_index_100k" xml:space="preserve">
     <value>सूचकांक 100k</value>
   </data>
-  <data name="index_10k_title" xml:space="preserve">
+  <data name="layer_index_10k" xml:space="preserve">
     <value>सूचकांक 10k</value>
   </data>
-  <data name="index_1kUtm_title" xml:space="preserve">
+  <data name="layer_index_1kUtm" xml:space="preserve">
     <value>सूचकांक 1000</value>
   </data>
-  <data name="index_250k_title" xml:space="preserve">
+  <data name="layer_index_250k" xml:space="preserve">
     <value>सूचकांक 250k</value>
   </data>
-  <data name="index_25k_title" xml:space="preserve">
+  <data name="layer_index_25k" xml:space="preserve">
     <value>सूचकांक 25k</value>
   </data>
-  <data name="index_2kUtm_title" xml:space="preserve">
+  <data name="layer_index_2kUtm" xml:space="preserve">
     <value>सूचकांक 2000</value>
   </data>
-  <data name="index_2kblocks_title" xml:space="preserve">
+  <data name="layer_index_2kblocks" xml:space="preserve">
     <value>सूचकांक 2000 ब्लॉक</value>
   </data>
-  <data name="index_500Utm_title" xml:space="preserve">
+  <data name="layer_index_500Utm" xml:space="preserve">
     <value>सूचकांक 500</value>
   </data>
-  <data name="index_50k_title" xml:space="preserve">
+  <data name="layer_index_50k" xml:space="preserve">
     <value>सूचकांक 50k</value>
   </data>
-  <data name="index_5k_title" xml:space="preserve">
+  <data name="layer_index_5k" xml:space="preserve">
     <value>सूचकांक 5k</value>
   </data>
-  <data name="input_coordinateNote" xml:space="preserve">
+  <data name="mapPanel_input_coordinateNote" xml:space="preserve">
     <value>नोट: निर्देशांक देशांतर और अक्षांश प्रारूप में हैं</value>
   </data>
-  <data name="input_drawFeatureOnMap" xml:space="preserve">
+  <data name="mapPanel_input_drawFeatureOnMap" xml:space="preserve">
     <value>मानचित्र पर विशेषता बनाएं</value>
   </data>
-  <data name="input_geodetic" xml:space="preserve">
+  <data name="mapPanel_input_geodetic" xml:space="preserve">
     <value>जियोडेटिक</value>
   </data>
-  <data name="input_utm" xml:space="preserve">
+  <data name="mapPanel_input_utm" xml:space="preserve">
     <value>UTM</value>
   </data>
-  <data name="languageSelector_title" xml:space="preserve">
+  <data name="common_language" xml:space="preserve">
     <value>भाषा</value>
   </data>
   <data name="layerSettings_analysis_title" xml:space="preserve">
@@ -799,25 +799,25 @@
   <data name="layer_leveling3_title" xml:space="preserve">
     <value>समतल करना 3</value>
   </data>
-  <data name="legendItem_layerTitle" xml:space="preserve">
+  <data name="legend_item_layerTitle" xml:space="preserve">
     <value>शीर्षक</value>
   </data>
-  <data name="legendItem_pendingChanges_added" xml:space="preserve">
+  <data name="legend_pendingChanges_added" xml:space="preserve">
     <value>जोड़ा गया:</value>
   </data>
-  <data name="legendItem_pendingChanges_deleted" xml:space="preserve">
+  <data name="legend_pendingChanges_deleted" xml:space="preserve">
     <value>हटाया गया:</value>
   </data>
-  <data name="legendItem_pendingChanges_save" xml:space="preserve">
+  <data name="legend_pendingChanges_save" xml:space="preserve">
     <value>परिवर्तनों को सुरक्षित करें</value>
   </data>
-  <data name="legendItem_pendingChanges_undo" xml:space="preserve">
+  <data name="legend_pendingChanges_undo" xml:space="preserve">
     <value>परिवर्तन पूर्ववत करें</value>
   </data>
-  <data name="legendItem_pendingChanges_updated" xml:space="preserve">
+  <data name="legend_pendingChanges_updated" xml:space="preserve">
     <value>अद्यतन:</value>
   </data>
-  <data name="legendItem_reloadData" xml:space="preserve">
+  <data name="legend_item_reloadData" xml:space="preserve">
     <value>डेटा पुनः लोड करें</value>
   </data>
   <data name="legend_clearAll" xml:space="preserve">
@@ -835,7 +835,7 @@
   <data name="legend_selectAll" xml:space="preserve">
     <value>सभी चुनें</value>
   </data>
-  <data name="manageAccount_changePassword" xml:space="preserve">
+  <data name="common_changePassword" xml:space="preserve">
     <value>पासवर्ड बदलें</value>
   </data>
   <data name="mapExtent_common_title" xml:space="preserve">
@@ -1366,25 +1366,25 @@
   <data name="tile_provider_waze" xml:space="preserve">
     <value>वेज़</value>
   </data>
-  <data name="ui_header_attributeTable" xml:space="preserve">
+  <data name="common_header_attributeTable" xml:space="preserve">
     <value>एट्रिब्यूट तालिका</value>
   </data>
-  <data name="ui_header_baseMaps" xml:space="preserve">
+  <data name="common_header_baseMaps" xml:space="preserve">
     <value>आधार मानचित्र</value>
   </data>
-  <data name="ui_header_drawingLegend" xml:space="preserve">
+  <data name="common_header_drawingLegend" xml:space="preserve">
     <value>चित्र</value>
   </data>
-  <data name="ui_header_layerLegend" xml:space="preserve">
+  <data name="common_header_layerLegend" xml:space="preserve">
     <value>परतें</value>
   </data>
-  <data name="validation_msg_invalidEmail" xml:space="preserve">
+  <data name="message_validation_invalidEmail" xml:space="preserve">
     <value>अमान्य ईमेल पता</value>
   </data>
-  <data name="validation_msg_nullOrEmptyString" xml:space="preserve">
+  <data name="message_validation_nullOrEmptyString" xml:space="preserve">
     <value>खाली या रिक्त नहीं हो सकता</value>
   </data>
-  <data name="validation_msg_unknownError" xml:space="preserve">
+  <data name="message_validation_unknownError" xml:space="preserve">
     <value>अज्ञात अपवाद</value>
   </data>
   <data name="dialog_printPdf_title" xml:space="preserve">
@@ -1501,16 +1501,16 @@
   <data name="cmd_general_saveProjectAs" xml:space="preserve">
     <value>प्रोजेक्ट इस रूप में सहेजें</value>
   </data>
-  <data name="msg_project_confirmReplace" xml:space="preserve">
+  <data name="message_project_confirmReplace" xml:space="preserve">
     <value>प्रोजेक्ट खोलने पर वर्तमान परतें और आरेखण बदल जाएँगे। जारी रखें?</value>
   </data>
-  <data name="msg_project_skippedLayers" xml:space="preserve">
+  <data name="message_project_skippedLayers" xml:space="preserve">
     <value>निम्न आइटम छोड़ दिए गए क्योंकि उनकी स्रोत फ़ाइलें नहीं मिलीं: {0}</value>
   </data>
-  <data name="msg_project_unsupportedVersion" xml:space="preserve">
+  <data name="message_project_unsupportedVersion" xml:space="preserve">
     <value>यह प्रोजेक्ट फ़ाइल नए संस्करण से बनाई गई है और खोली नहीं जा सकती।</value>
   </data>
-  <data name="dialog_common_sectionCoordinateSystem" xml:space="preserve">
+  <data name="common_sectionCoordinateSystem" xml:space="preserve">
     <value>निर्देशांक प्रणाली</value>
   </data>
   <data name="dialog_printPdf_sectionDecorations" xml:space="preserve">
@@ -1519,19 +1519,19 @@
   <data name="dialog_printPdf_sectionPage" xml:space="preserve">
     <value>पृष्ठ सेटअप</value>
   </data>
-  <data name="dialog_geometryDetails_alsoZones" xml:space="preserve">
+  <data name="geometryDetails_alsoZones" xml:space="preserve">
     <value>(साथ ही: {0})</value>
   </data>
-  <data name="dialog_common_validationNoData" xml:space="preserve">
+  <data name="common_validationNoData" xml:space="preserve">
     <value>पहले डेटा पेस्ट करें या फ़ाइल चुनें</value>
   </data>
-  <data name="dialog_common_validationNoFile" xml:space="preserve">
+  <data name="common_validationNoFile" xml:space="preserve">
     <value>पहले एक फ़ाइल चुनें</value>
   </data>
-  <data name="dialog_common_validationNoSrs" xml:space="preserve">
+  <data name="common_validationNoSrs" xml:space="preserve">
     <value>निर्देशांक प्रणाली चुनें</value>
   </data>
-  <data name="dialog_common_validationUtmZone" xml:space="preserve">
+  <data name="common_validationUtmZone" xml:space="preserve">
     <value>UTM ज़ोन 1 और 60 के बीच होना चाहिए</value>
   </data>
   <data name="theme_mode_title" xml:space="preserve">
@@ -1543,7 +1543,7 @@
   <data name="theme_mode_dark" xml:space="preserve">
     <value>गहरा</value>
   </data>
-  <data name="dialog_common_apply" xml:space="preserve">
+  <data name="common_apply" xml:space="preserve">
     <value>लागू करें</value>
   </data>
   <data name="dialog_symbology_resetToDefault" xml:space="preserve">
@@ -1612,7 +1612,7 @@
   <data name="featureTable_showUnsavedChanges" xml:space="preserve">
     <value>केवल असहेजे परिवर्तन दिखाएँ</value>
   </data>
-  <data name="legendItem_zoomInToSeeAllFeatures" xml:space="preserve">
+  <data name="legend_item_zoomInToSeeAllFeatures" xml:space="preserve">
     <value>सभी फ़ीचर नहीं दिखाए गए हैं: इस क्षेत्र में एक बार में लोड हो सकने से अधिक फ़ीचर हैं। सभी देखने के लिए ज़ूम इन करें</value>
   </data>
   <data name="serverLayerSettings_title" xml:space="preserve">
@@ -2347,7 +2347,7 @@
   <data name="textMarker_color_taupe" xml:space="preserve">
     <value>टौप</value>
   </data>
-  <data name="msg_drawingFile_openFailed" xml:space="preserve">
+  <data name="message_drawingFile_openFailed" xml:space="preserve">
     <value>इन फ़ाइलों को आरेखण के रूप में नहीं खोला जा सका: {0}</value>
   </data>
   <data name="textMarker_tooltip_rotation" xml:space="preserve">
@@ -2647,10 +2647,10 @@
   <data name="dialog_generatedPassword_note" xml:space="preserve">
     <value>उपयोगकर्ता से कहें कि साइन इन करने के बाद यह पासवर्ड बदल दें।</value>
   </data>
-  <data name="notification_geometryIssues_found" xml:space="preserve">
+  <data name="message_geometryIssues_found" xml:space="preserve">
     <value>"{1}" में {0} फ़ीचर की ज्यामिति में समस्याएँ हैं। लेयर सेटिंग्स › ज्यामिति देखें।</value>
   </data>
-  <data name="notification_geometryIssues_orientationFixed" xml:space="preserve">
+  <data name="message_geometryIssues_orientationFixed" xml:space="preserve">
     <value>"{1}" के {0} फ़ीचर में रिंग की दिशा ठीक की गई।</value>
   </data>
   <data name="layerSettings_geometry_title" xml:space="preserve">
@@ -2758,10 +2758,10 @@
   <data name="geometryIssue_featureLabel" xml:space="preserve">
     <value>फ़ीचर {0}</value>
   </data>
-  <data name="msg_geometryIssues_fixAndEdit" xml:space="preserve">
+  <data name="message_geometryIssues_fixAndEdit" xml:space="preserve">
     <value>इस ज्यामिति में समस्याएँ हैं: {0}। इसे ठीक करके संपादन शुरू करें? सुधार संपादन पूरा होने पर लागू होता है।</value>
   </data>
-  <data name="msg_geometryIssues_cannotEdit" xml:space="preserve">
+  <data name="message_geometryIssues_cannotEdit" xml:space="preserve">
     <value>इस ज्यामिति को संपादित नहीं किया जा सकता क्योंकि इसे ठीक नहीं किया जा सकता: {0}।</value>
   </data>
   <data name="dialog_goto_quickEntryTooltip" xml:space="preserve">
@@ -2896,10 +2896,10 @@
   <data name="ribbon_vector_addFileGdbTooltip" xml:space="preserve">
     <value>Esri फ़ाइल जियोडेटाबेस (.gdb फ़ोल्डर) की परतें जोड़ें।</value>
   </data>
-  <data name="msg_fileGdb_skipped" xml:space="preserve">
+  <data name="message_fileGdb_skipped" xml:space="preserve">
     <value>ये परतें नहीं जोड़ी गईं:</value>
   </data>
-  <data name="msg_fileGdb_nothingAdded" xml:space="preserve">
+  <data name="message_fileGdb_nothingAdded" xml:space="preserve">
     <value>इस जियोडेटाबेस की कोई भी परत नहीं जोड़ी जा सकी।</value>
   </data>
   <data name="dialog_fileGdbPicker_title" xml:space="preserve">
@@ -4411,10 +4411,10 @@
   <data name="sketchBar_snapping_tooMany" xml:space="preserve">
     <value>दृश्य में स्नैप करने के लिए बहुत अधिक फ़ीचर हैं। ज़ूम इन करें।</value>
   </data>
-  <data name="settings_snapping_header" xml:space="preserve">
+  <data name="sketchBar_snapping_settingsHeader" xml:space="preserve">
     <value>स्नैपिंग</value>
   </data>
-  <data name="settings_snapping_toleranceLabel" xml:space="preserve">
+  <data name="sketchBar_snapping_toleranceLabel" xml:space="preserve">
     <value>स्नैप दूरी (पिक्सेल)</value>
   </data>
   <data name="sketchBar_snapping_toVertices" xml:space="preserve">
@@ -4477,7 +4477,7 @@
   <data name="sketchBar_aids_cursorBox_tip" xml:space="preserve">
     <value>बिंदु के पास लंबाई, कोण और दिशा दिखाता है। L, A या B दबाएँ और मान लिखें; Enter बिंदु रखता है</value>
   </data>
-  <data name="notification_editVertices_zoomIn" xml:space="preserve">
+  <data name="message_editVertices_zoomIn" xml:space="preserve">
     <value>दृश्य में {0} से अधिक शीर्ष हैं, इसलिए उनके हैंडल छिपा दिए गए हैं। उन्हें संपादित करने के लिए ज़ूम इन करें।</value>
   </data>
   <data name="map_draw_notEnoughPoints" xml:space="preserve">

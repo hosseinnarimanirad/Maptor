@@ -659,7 +659,7 @@
                         <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="ProgressAlert" Width="16" Height="16"
                                                     VerticalAlignment="Center" Margin="4,0" Background="Transparent"
                                                     Foreground="{DynamicResource MahApps.Brushes.Accent}"
-                                                    ToolTip="{Binding [legendItem_zoomInToSeeAllFeatures], Source={StaticResource Localization}}"
+                                                    ToolTip="{Binding [legend_item_zoomInToSeeAllFeatures], Source={StaticResource Localization}}"
                                                     Visibility="{Binding IsDataTruncatedInView, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}"/>
 
                         <!--layer title (textbox)-->
@@ -669,7 +669,7 @@
                             Text="{Binding LayerName, Mode=TwoWay}" 
                             FontSize="{Binding ElementName=root, Path=TitleFontSize}"
                             Visibility="{Binding ElementName=root, Path=IsEditable, Converter={StaticResource boolToVisibilityConverter}}"
-                            mahApp:TextBoxHelper.Watermark="{Binding [legendItem_layerTitle], Source={StaticResource Localization}}"
+                            mahApp:TextBoxHelper.Watermark="{Binding [legend_item_layerTitle], Source={StaticResource Localization}}"
                             mahApp:TextBoxHelper.SelectAllOnFocus="True"
                          KeyDown="layerTitle_KeyDown">
                             <TextBox.Resources>
@@ -702,7 +702,7 @@
                         <!--reload data-->
                         <Button DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" Width="24" Height="24" Focusable="True" Margin="0"
                                 Command="{Binding ReloadDataCommand}"
-                                ToolTip="{Binding [legendItem_reloadData], Source={StaticResource Localization}}"
+                                ToolTip="{Binding [legend_item_reloadData], Source={StaticResource Localization}}"
                                 Visibility="Collapsed">
                             <!--Visibility="{Binding IsMouseOver, ElementName=root, Converter={StaticResource boolToVisibilityConverter}}">-->
                             <!--<Button.Visibility>
@@ -719,7 +719,7 @@
                         <!--pending changes with hover popup-->
                         <Button DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" Width="24" Height="24" Focusable="True"
                                 Command="{Binding SaveChangesCommand}"
-                                ToolTip="{Binding [legendItem_pendingChanges_save], Source={StaticResource Localization}}"
+                                ToolTip="{Binding [legend_pendingChanges_save], Source={StaticResource Localization}}"
                                 Visibility="{Binding HasPendingChanges, Converter={StaticResource boolToVisibilityConverter}}">
                             <Viewbox Margin="4">
                                 <iconPacks:PackIconMaterial Kind="ContentSave" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
@@ -728,7 +728,7 @@
 
                         <Button DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" Width="24" Height="24" Focusable="True"  
                                 Command="{Binding UndoAllChangesCommand}"
-                                ToolTip="{Binding [legendItem_pendingChanges_undo], Source={StaticResource Localization}}"
+                                ToolTip="{Binding [legend_pendingChanges_undo], Source={StaticResource Localization}}"
                                 Visibility="{Binding HasPendingChanges, Converter={StaticResource boolToVisibilityConverter}}">
                             <Viewbox Margin="4">
                                 <iconPacks:PackIconMaterial Kind="UndoVariant" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
@@ -796,14 +796,14 @@
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.ColumnSpan="3" Visibility="Collapsed">
                                         <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" Width="24" Height="24" Focusable="True"
                                         Command="{Binding SaveChangesCommand}"
-                                        ToolTip="{Binding [legendItem_pendingChanges_save], Source={StaticResource Localization}}">
+                                        ToolTip="{Binding [legend_pendingChanges_save], Source={StaticResource Localization}}">
                                             <Viewbox Margin="4">
                                                 <iconPacks:PackIconMaterial Kind="ContentSave" Foreground="White" FlowDirection="LeftToRight"/>
                                             </Viewbox>
                                         </Button>
                                         <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"   
                                         Command="{Binding UndoAllChangesCommand}"
-                                        ToolTip="{Binding [legendItem_pendingChanges_undo], Source={StaticResource Localization}}">
+                                        ToolTip="{Binding [legend_pendingChanges_undo], Source={StaticResource Localization}}">
                                             <Viewbox Margin="4">
                                                 <iconPacks:PackIconMaterial Kind="UndoVariant" Foreground="White" FlowDirection="LeftToRight"/>
                                             </Viewbox>
@@ -819,7 +819,7 @@
                                         </iconPacks:PackIconMaterial.Kind>
                                     </iconPacks:PackIconMaterial>
                                     <TextBlock Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,2,0"
-                                            Text="{Binding [legendItem_pendingChanges_added], Source={StaticResource Localization}, Mode=OneWay}"
+                                            Text="{Binding [legend_pendingChanges_added], Source={StaticResource Localization}, Mode=OneWay}"
                                             Foreground="{Binding Source={x:Static enums:FeatureStatus.New}, Converter={StaticResource featureStatusToBrushConverter}}"
                                             Visibility="{Binding NumberOfAddedFeatures, Converter={StaticResource intGreaterThanIntParameterToVisibilityConverter}, ConverterParameter=0}"/>
                                     <TextBlock Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"
@@ -836,7 +836,7 @@
                                         </iconPacks:PackIconMaterial.Kind>
                                     </iconPacks:PackIconMaterial>
                                     <TextBlock Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,2,0"
-                                            Text="{Binding [legendItem_pendingChanges_deleted], Source={StaticResource Localization}, Mode=OneWay}"
+                                            Text="{Binding [legend_pendingChanges_deleted], Source={StaticResource Localization}, Mode=OneWay}"
                                             Foreground="{Binding Source={x:Static enums:FeatureStatus.Removed}, Converter={StaticResource featureStatusToBrushConverter}}"
                                             Visibility="{Binding NumberOfDeletedFeatures, Converter={StaticResource intGreaterThanIntParameterToVisibilityConverter}, ConverterParameter=0}"/>
                                     <TextBlock Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"
@@ -853,7 +853,7 @@
                                         </iconPacks:PackIconMaterial.Kind>
                                     </iconPacks:PackIconMaterial>
                                     <TextBlock Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,2,0"
-                                            Text="{Binding [legendItem_pendingChanges_updated], Source={StaticResource Localization}, Mode=OneWay}"
+                                            Text="{Binding [legend_pendingChanges_updated], Source={StaticResource Localization}, Mode=OneWay}"
                                             Foreground="{Binding Source={x:Static enums:FeatureStatus.Updated}, Converter={StaticResource featureStatusToBrushConverter}}"
                                             Visibility="{Binding NumberOfUpdatedFeatures, Converter={StaticResource intGreaterThanIntParameterToVisibilityConverter}, ConverterParameter=0}"/>
                                     <TextBlock Grid.Row="4" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"

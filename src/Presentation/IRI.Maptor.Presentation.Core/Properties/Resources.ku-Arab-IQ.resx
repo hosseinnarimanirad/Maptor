@@ -289,58 +289,58 @@
   <data name="dialog_changePassword_title" xml:space="preserve">
     <value>گۆڕینی وشەی نهێنی</value>
   </data>
-  <data name="dialog_common_areYouSure" xml:space="preserve">
+  <data name="common_areYouSure" xml:space="preserve">
     <value>دڵنیایت؟</value>
   </data>
-  <data name="dialog_common_browse" xml:space="preserve">
+  <data name="common_browse" xml:space="preserve">
     <value>گەڕان...</value>
   </data>
-  <data name="dialog_common_browseFolder" xml:space="preserve">
+  <data name="common_browseFolder" xml:space="preserve">
     <value>گەڕانی فۆڵدەر...</value>
   </data>
-  <data name="dialog_common_cancel" xml:space="preserve">
+  <data name="common_cancel" xml:space="preserve">
     <value>هەڵوەشاندنەوە</value>
   </data>
-  <data name="dialog_common_close" xml:space="preserve">
+  <data name="common_close" xml:space="preserve">
     <value>داخستن</value>
   </data>
-  <data name="dialog_common_confirmTitle" xml:space="preserve">
+  <data name="common_confirmTitle" xml:space="preserve">
     <value>پشتڕاستکردنەوە</value>
   </data>
-  <data name="dialog_common_eastingFirst" xml:space="preserve">
+  <data name="common_eastingFirst" xml:space="preserve">
     <value>X پاشان Y</value>
   </data>
-  <data name="dialog_common_export" xml:space="preserve">
+  <data name="common_export" xml:space="preserve">
     <value>هەناردەکردن</value>
   </data>
-  <data name="dialog_common_fileWatermark" xml:space="preserve">
+  <data name="common_fileWatermark" xml:space="preserve">
     <value>فایل</value>
   </data>
-  <data name="dialog_common_formatJson" xml:space="preserve">
+  <data name="common_formatJson" xml:space="preserve">
     <value>فۆڕماتی Json</value>
   </data>
-  <data name="dialog_common_minifiedJson" xml:space="preserve">
+  <data name="common_minifiedJson" xml:space="preserve">
     <value>Json بچووککراوە</value>
   </data>
-  <data name="dialog_common_no" xml:space="preserve">
+  <data name="common_no" xml:space="preserve">
     <value>نەخێر</value>
   </data>
-  <data name="dialog_common_ok" xml:space="preserve">
+  <data name="common_ok" xml:space="preserve">
     <value>باشە</value>
   </data>
-  <data name="dialog_common_prettyJson" xml:space="preserve">
+  <data name="common_prettyJson" xml:space="preserve">
     <value>Json ڕێکخراو</value>
   </data>
-  <data name="dialog_common_removeFile" xml:space="preserve">
+  <data name="common_removeFile" xml:space="preserve">
     <value>لابردنی فایل</value>
   </data>
-  <data name="dialog_common_save" xml:space="preserve">
+  <data name="common_save" xml:space="preserve">
     <value>پاشەکەوتکردن</value>
   </data>
-  <data name="dialog_common_xyOrder" xml:space="preserve">
+  <data name="common_xyOrder" xml:space="preserve">
     <value>ڕیزبەندی X/Y</value>
   </data>
-  <data name="dialog_common_yes" xml:space="preserve">
+  <data name="common_yes" xml:space="preserve">
     <value>بەڵێ</value>
   </data>
   <data name="dialog_csvTsvOpen_formatCsv" xml:space="preserve">
@@ -427,19 +427,19 @@
   <data name="dialog_geoJsonTopoJsonOpen_samplePoints" xml:space="preserve">
     <value>خاڵەکانی نموونە (٥٠ یەکەم)</value>
   </data>
-  <data name="dialog_geometryDetails_copy" xml:space="preserve">
+  <data name="geometryDetails_copy" xml:space="preserve">
     <value>کۆپی</value>
   </data>
-  <data name="dialog_geometryDetails_format" xml:space="preserve">
+  <data name="geometryDetails_format" xml:space="preserve">
     <value>شێواز</value>
   </data>
-  <data name="dialog_geometryDetails_numberOfGeometries" xml:space="preserve">
+  <data name="geometryDetails_numberOfGeometries" xml:space="preserve">
     <value>ژمارەی جیۆمەترییەکان</value>
   </data>
-  <data name="dialog_geometryDetails_numberOfPoints" xml:space="preserve">
+  <data name="geometryDetails_numberOfPoints" xml:space="preserve">
     <value>ژمارەی خالەکان</value>
   </data>
-  <data name="dialog_geometryDetails_title" xml:space="preserve">
+  <data name="geometryDetails_title" xml:space="preserve">
     <value>وردەکارییەکانی جیۆمەتری</value>
   </data>
   <data name="dialog_goto_addToDrawing" xml:space="preserve">
@@ -688,49 +688,49 @@
   <data name="geometryDetails_polygon_title" xml:space="preserve">
     <value>بڕگە</value>
   </data>
-  <data name="index_100k_title" xml:space="preserve">
+  <data name="layer_index_100k" xml:space="preserve">
     <value>ئیندێکس 100k</value>
   </data>
-  <data name="index_10k_title" xml:space="preserve">
+  <data name="layer_index_10k" xml:space="preserve">
     <value>ئیندێکس 10k</value>
   </data>
-  <data name="index_1kUtm_title" xml:space="preserve">
+  <data name="layer_index_1kUtm" xml:space="preserve">
     <value>ئیندێکس 1000</value>
   </data>
-  <data name="index_250k_title" xml:space="preserve">
+  <data name="layer_index_250k" xml:space="preserve">
     <value>ئیندێکس 250k</value>
   </data>
-  <data name="index_25k_title" xml:space="preserve">
+  <data name="layer_index_25k" xml:space="preserve">
     <value>ئیندێکس 25k</value>
   </data>
-  <data name="index_2kUtm_title" xml:space="preserve">
+  <data name="layer_index_2kUtm" xml:space="preserve">
     <value>ئیندێکس ٢٠٠٠</value>
   </data>
-  <data name="index_2kblocks_title" xml:space="preserve">
+  <data name="layer_index_2kblocks" xml:space="preserve">
     <value>ئیندێکس ٢٠٠٠ بلۆک</value>
   </data>
-  <data name="index_500Utm_title" xml:space="preserve">
+  <data name="layer_index_500Utm" xml:space="preserve">
     <value>ئیندێکس 500</value>
   </data>
-  <data name="index_50k_title" xml:space="preserve">
+  <data name="layer_index_50k" xml:space="preserve">
     <value>ئیندێکس 50k</value>
   </data>
-  <data name="index_5k_title" xml:space="preserve">
+  <data name="layer_index_5k" xml:space="preserve">
     <value>ئیندێکس 5k</value>
   </data>
-  <data name="input_coordinateNote" xml:space="preserve">
+  <data name="mapPanel_input_coordinateNote" xml:space="preserve">
     <value>تێبینی: کۆئۆردینیاتەکان بە شێوەی درێژی و پانین</value>
   </data>
-  <data name="input_drawFeatureOnMap" xml:space="preserve">
+  <data name="mapPanel_input_drawFeatureOnMap" xml:space="preserve">
     <value>تایبەتمەندی کێشان لەسەر نەخشە</value>
   </data>
-  <data name="input_geodetic" xml:space="preserve">
+  <data name="mapPanel_input_geodetic" xml:space="preserve">
     <value>جیۆدێتیک</value>
   </data>
-  <data name="input_utm" xml:space="preserve">
+  <data name="mapPanel_input_utm" xml:space="preserve">
     <value>UTM</value>
   </data>
-  <data name="languageSelector_title" xml:space="preserve">
+  <data name="common_language" xml:space="preserve">
     <value>زمان</value>
   </data>
   <data name="layerSettings_analysis_title" xml:space="preserve">
@@ -799,25 +799,25 @@
   <data name="layer_leveling3_title" xml:space="preserve">
     <value>ئاستکردن ٣</value>
   </data>
-  <data name="legendItem_layerTitle" xml:space="preserve">
+  <data name="legend_item_layerTitle" xml:space="preserve">
     <value>ناونیشان</value>
   </data>
-  <data name="legendItem_pendingChanges_added" xml:space="preserve">
+  <data name="legend_pendingChanges_added" xml:space="preserve">
     <value>زیادکرا:</value>
   </data>
-  <data name="legendItem_pendingChanges_deleted" xml:space="preserve">
+  <data name="legend_pendingChanges_deleted" xml:space="preserve">
     <value>سڕدراوە:</value>
   </data>
-  <data name="legendItem_pendingChanges_save" xml:space="preserve">
+  <data name="legend_pendingChanges_save" xml:space="preserve">
     <value>گۆڕانکارییەکان پاشەکەوت بکە</value>
   </data>
-  <data name="legendItem_pendingChanges_undo" xml:space="preserve">
+  <data name="legend_pendingChanges_undo" xml:space="preserve">
     <value>گۆڕانکارییەکان پووچ بکەرەوە</value>
   </data>
-  <data name="legendItem_pendingChanges_updated" xml:space="preserve">
+  <data name="legend_pendingChanges_updated" xml:space="preserve">
     <value>نوێکراوە:</value>
   </data>
-  <data name="legendItem_reloadData" xml:space="preserve">
+  <data name="legend_item_reloadData" xml:space="preserve">
     <value>بارکردنەوەی داتا</value>
   </data>
   <data name="legend_clearAll" xml:space="preserve">
@@ -835,7 +835,7 @@
   <data name="legend_selectAll" xml:space="preserve">
     <value>هەڵبژاردنی هەموو</value>
   </data>
-  <data name="manageAccount_changePassword" xml:space="preserve">
+  <data name="common_changePassword" xml:space="preserve">
     <value>گۆڕینی وشەی نهێنی</value>
   </data>
   <data name="mapExtent_common_title" xml:space="preserve">
@@ -1366,25 +1366,25 @@
   <data name="tile_provider_waze" xml:space="preserve">
     <value>WAZE</value>
   </data>
-  <data name="ui_header_attributeTable" xml:space="preserve">
+  <data name="common_header_attributeTable" xml:space="preserve">
     <value>خشتەی تایبەتمەندییەکان</value>
   </data>
-  <data name="ui_header_baseMaps" xml:space="preserve">
+  <data name="common_header_baseMaps" xml:space="preserve">
     <value>نەخشە بنەڕەتییەکان</value>
   </data>
-  <data name="ui_header_drawingLegend" xml:space="preserve">
+  <data name="common_header_drawingLegend" xml:space="preserve">
     <value>کێشانەکان</value>
   </data>
-  <data name="ui_header_layerLegend" xml:space="preserve">
+  <data name="common_header_layerLegend" xml:space="preserve">
     <value>قەتەکان</value>
   </data>
-  <data name="validation_msg_invalidEmail" xml:space="preserve">
+  <data name="message_validation_invalidEmail" xml:space="preserve">
     <value>ناونیشانی ئیمەیڵی نادروست</value>
   </data>
-  <data name="validation_msg_nullOrEmptyString" xml:space="preserve">
+  <data name="message_validation_nullOrEmptyString" xml:space="preserve">
     <value>ناتوانێت بەتاڵ یان پووچ بێت</value>
   </data>
-  <data name="validation_msg_unknownError" xml:space="preserve">
+  <data name="message_validation_unknownError" xml:space="preserve">
     <value>هەڵەی نەزانراو</value>
   </data>
   <data name="dialog_printPdf_title" xml:space="preserve">
@@ -1501,16 +1501,16 @@
   <data name="cmd_general_saveProjectAs" xml:space="preserve">
     <value>پاشەکەوتکردنی پڕۆژە وەک</value>
   </data>
-  <data name="msg_project_confirmReplace" xml:space="preserve">
+  <data name="message_project_confirmReplace" xml:space="preserve">
     <value>بە کردنەوەی پڕۆژە، چین و وێنەکێشانە ئێستاکان دەگۆڕدرێن. بەردەوام دەبیت؟</value>
   </data>
-  <data name="msg_project_skippedLayers" xml:space="preserve">
+  <data name="message_project_skippedLayers" xml:space="preserve">
     <value>ئەم بڕگانەی خوارەوە پەڕێنران چونکە فایلە سەرچاوەکانیان نەدۆزرانەوە: {0}</value>
   </data>
-  <data name="msg_project_unsupportedVersion" xml:space="preserve">
+  <data name="message_project_unsupportedVersion" xml:space="preserve">
     <value>ئەم فایلی پڕۆژەیە بە وەشانێکی نوێتر دروستکراوە و ناکرێت بکرێتەوە.</value>
   </data>
-  <data name="dialog_common_sectionCoordinateSystem" xml:space="preserve">
+  <data name="common_sectionCoordinateSystem" xml:space="preserve">
     <value>سیستەمی کۆردینات</value>
   </data>
   <data name="dialog_printPdf_sectionDecorations" xml:space="preserve">
@@ -1519,19 +1519,19 @@
   <data name="dialog_printPdf_sectionPage" xml:space="preserve">
     <value>ڕێکخستنی لاپەڕە</value>
   </data>
-  <data name="dialog_geometryDetails_alsoZones" xml:space="preserve">
+  <data name="geometryDetails_alsoZones" xml:space="preserve">
     <value>(هەروەها: {0})</value>
   </data>
-  <data name="dialog_common_validationNoData" xml:space="preserve">
+  <data name="common_validationNoData" xml:space="preserve">
     <value>سەرەتا داتا بلکێنە یان فایلێک هەڵبژێرە</value>
   </data>
-  <data name="dialog_common_validationNoFile" xml:space="preserve">
+  <data name="common_validationNoFile" xml:space="preserve">
     <value>سەرەتا فایلێک هەڵبژێرە</value>
   </data>
-  <data name="dialog_common_validationNoSrs" xml:space="preserve">
+  <data name="common_validationNoSrs" xml:space="preserve">
     <value>سیستەمی کۆردینات هەڵبژێرە</value>
   </data>
-  <data name="dialog_common_validationUtmZone" xml:space="preserve">
+  <data name="common_validationUtmZone" xml:space="preserve">
     <value>زۆنی UTM دەبێت لە نێوان ١ و ٦٠ بێت</value>
   </data>
   <data name="theme_mode_title" xml:space="preserve">
@@ -1543,7 +1543,7 @@
   <data name="theme_mode_dark" xml:space="preserve">
     <value>تاریک</value>
   </data>
-  <data name="dialog_common_apply" xml:space="preserve">
+  <data name="common_apply" xml:space="preserve">
     <value>جێبەجێکردن</value>
   </data>
   <data name="dialog_symbology_resetToDefault" xml:space="preserve">
@@ -1612,7 +1612,7 @@
   <data name="featureTable_showUnsavedChanges" xml:space="preserve">
     <value>تەنها گۆڕانکارییە پاشەکەوتنەکراوەکان پیشان بدە</value>
   </data>
-  <data name="legendItem_zoomInToSeeAllFeatures" xml:space="preserve">
+  <data name="legend_item_zoomInToSeeAllFeatures" xml:space="preserve">
     <value>هەموو تایبەتمەندییەکان پیشان نادرێن: لەم ناوچەیەدا زیاترن لەوەی بە یەکجار باربکرێن. بۆ بینینی هەموویان نزیک بکەرەوە</value>
   </data>
   <data name="serverLayerSettings_title" xml:space="preserve">
@@ -2347,7 +2347,7 @@
   <data name="textMarker_color_taupe" xml:space="preserve">
     <value>خۆڵەمێشیی قاوەیی</value>
   </data>
-  <data name="msg_drawingFile_openFailed" xml:space="preserve">
+  <data name="message_drawingFile_openFailed" xml:space="preserve">
     <value>ئەم فایلانە وەک وێنەی کێشان نەکرانەوە: {0}</value>
   </data>
   <data name="textMarker_tooltip_rotation" xml:space="preserve">
@@ -2647,10 +2647,10 @@
   <data name="dialog_generatedPassword_note" xml:space="preserve">
     <value>داوا لە بەکارهێنەر بکە دوای چوونەژوورەوە ئەم وشە نهێنییە بگۆڕێت.</value>
   </data>
-  <data name="notification_geometryIssues_found" xml:space="preserve">
+  <data name="message_geometryIssues_found" xml:space="preserve">
     <value>{0} دیاردە لە «{1}» کێشەی ئەندازەییان هەیە. سەیری ڕێکخستنەکانی چین › ئەندازە بکە.</value>
   </data>
-  <data name="notification_geometryIssues_orientationFixed" xml:space="preserve">
+  <data name="message_geometryIssues_orientationFixed" xml:space="preserve">
     <value>ئاراستەی ئەڵقەکان لە {0} دیاردەی «{1}» ڕاست کرایەوە.</value>
   </data>
   <data name="layerSettings_geometry_title" xml:space="preserve">
@@ -2758,10 +2758,10 @@
   <data name="geometryIssue_featureLabel" xml:space="preserve">
     <value>دیاردە {0}</value>
   </data>
-  <data name="msg_geometryIssues_fixAndEdit" xml:space="preserve">
+  <data name="message_geometryIssues_fixAndEdit" xml:space="preserve">
     <value>ئەم ئەندازەیە کێشەی هەیە: {0}. ڕاست بکرێتەوە و دەستکاری دەست پێ بکات؟ ڕاستکردنەوەکە لە کۆتایی دەستکارییەکەدا جێبەجێ دەکرێت.</value>
   </data>
-  <data name="msg_geometryIssues_cannotEdit" xml:space="preserve">
+  <data name="message_geometryIssues_cannotEdit" xml:space="preserve">
     <value>ئەم ئەندازەیە دەستکاری ناکرێت، چونکە ڕاست ناکرێتەوە: {0}.</value>
   </data>
   <data name="dialog_goto_quickEntryTooltip" xml:space="preserve">
@@ -2896,10 +2896,10 @@
   <data name="ribbon_vector_addFileGdbTooltip" xml:space="preserve">
     <value>زیادکردنی چینەکانی جیۆداتابەیسی فایلی Esri (بوخچەی .gdb).</value>
   </data>
-  <data name="msg_fileGdb_skipped" xml:space="preserve">
+  <data name="message_fileGdb_skipped" xml:space="preserve">
     <value>ئەم چینانە زیاد نەکران:</value>
   </data>
-  <data name="msg_fileGdb_nothingAdded" xml:space="preserve">
+  <data name="message_fileGdb_nothingAdded" xml:space="preserve">
     <value>هیچ چینێکی ئەم جیۆداتابەیسە زیاد نەکرا.</value>
   </data>
   <data name="dialog_fileGdbPicker_title" xml:space="preserve">
@@ -4411,10 +4411,10 @@
   <data name="sketchBar_snapping_tooMany" xml:space="preserve">
     <value>دیاردەکانی ناو دیمەنەکە بۆ لکاندن زۆرن. نزیک بکەرەوە.</value>
   </data>
-  <data name="settings_snapping_header" xml:space="preserve">
+  <data name="sketchBar_snapping_settingsHeader" xml:space="preserve">
     <value>لکاندن</value>
   </data>
-  <data name="settings_snapping_toleranceLabel" xml:space="preserve">
+  <data name="sketchBar_snapping_toleranceLabel" xml:space="preserve">
     <value>دووری لکاندن (پیکسڵ)</value>
   </data>
   <data name="sketchBar_snapping_toVertices" xml:space="preserve">
@@ -4477,7 +4477,7 @@
   <data name="sketchBar_aids_cursorBox_tip" xml:space="preserve">
     <value>درێژی، گۆشە و ئاڕاستە لە تەنیشت خاڵەکە پیشان دەدات. L، A یان B دابگرە و بەهاکە بنووسە؛ Enter خاڵەکە دادەنێت</value>
   </data>
-  <data name="notification_editVertices_zoomIn" xml:space="preserve">
+  <data name="message_editVertices_zoomIn" xml:space="preserve">
     <value>زیاتر لە {0} لووتکە لە دیمەندایە، بۆیە دەستگرەکانیان شاردراونەتەوە. بۆ دەستکاریکردنیان نزیک بکەرەوە.</value>
   </data>
   <data name="map_draw_notEnoughPoints" xml:space="preserve">

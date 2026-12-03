@@ -189,9 +189,9 @@
         </Border>
 
         <dialogs:DialogFooterView Grid.Row="2"
-                                  SecondaryText="{Binding [dialog_common_cancel], Source={StaticResource Localization}}"
+                                  SecondaryText="{Binding [common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CancelCommand}"
-                                  PrimaryText="{Binding [dialog_common_save], Source={StaticResource Localization}}"
+                                  PrimaryText="{Binding [common_save], Source={StaticResource Localization}}"
                                   PrimaryIconKind="ContentSave"
                                   PrimaryCommand="{Binding SaveCommand}"/>
     </Grid>

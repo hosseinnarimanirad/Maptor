@@ -2473,7 +2473,7 @@ public partial class MapViewer : NotifiableUserControl
         _handleLimitNotified = true;
 
         var message = string.Format(
-            IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance["notification_editVertices_zoomIn"],
+            IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance["message_editVertices_zoomIn"],
             IRI.Maptor.Presentation.Core.Localization.LocalizationManager.GetLocalizedNumberString(EditableFeatureLayer.MaxHandlesInView));
 
         _presenter?.DialogService?.ShowNotification(message, Window.GetWindow(this));
@@ -5846,7 +5846,7 @@ public partial class MapViewer : NotifiableUserControl
 
         var source = _snapper?.SourceOf(snap) switch
         {
-            DrawingItemLayer => localization["ui_header_drawingLegend"],
+            DrawingItemLayer => localization["common_header_drawingLegend"],
             { } layer => layer.LayerName,
             null => null,
         };
@@ -5922,7 +5922,7 @@ public partial class MapViewer : NotifiableUserControl
 
         var source = _snapper?.SourceOf(result.GeometryIndex) switch
         {
-            DrawingItemLayer => localization["ui_header_drawingLegend"],
+            DrawingItemLayer => localization["common_header_drawingLegend"],
             { } layer => layer.LayerName,
             null => null,
         };

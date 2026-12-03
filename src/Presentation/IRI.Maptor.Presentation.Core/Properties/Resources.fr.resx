@@ -289,58 +289,58 @@
   <data name="dialog_changePassword_title" xml:space="preserve">
     <value>Changer le mot de passe</value>
   </data>
-  <data name="dialog_common_areYouSure" xml:space="preserve">
+  <data name="common_areYouSure" xml:space="preserve">
     <value>Êtes-vous sûr ?</value>
   </data>
-  <data name="dialog_common_browse" xml:space="preserve">
+  <data name="common_browse" xml:space="preserve">
     <value>Parcourir...</value>
   </data>
-  <data name="dialog_common_browseFolder" xml:space="preserve">
+  <data name="common_browseFolder" xml:space="preserve">
     <value>Parcourir le dossier...</value>
   </data>
-  <data name="dialog_common_cancel" xml:space="preserve">
+  <data name="common_cancel" xml:space="preserve">
     <value>Annuler</value>
   </data>
-  <data name="dialog_common_close" xml:space="preserve">
+  <data name="common_close" xml:space="preserve">
     <value>Fermer</value>
   </data>
-  <data name="dialog_common_confirmTitle" xml:space="preserve">
+  <data name="common_confirmTitle" xml:space="preserve">
     <value>Confirmation</value>
   </data>
-  <data name="dialog_common_eastingFirst" xml:space="preserve">
+  <data name="common_eastingFirst" xml:space="preserve">
     <value>X puis Y</value>
   </data>
-  <data name="dialog_common_export" xml:space="preserve">
+  <data name="common_export" xml:space="preserve">
     <value>Exporter</value>
   </data>
-  <data name="dialog_common_fileWatermark" xml:space="preserve">
+  <data name="common_fileWatermark" xml:space="preserve">
     <value>Fichier</value>
   </data>
-  <data name="dialog_common_formatJson" xml:space="preserve">
+  <data name="common_formatJson" xml:space="preserve">
     <value>Formater le JSON</value>
   </data>
-  <data name="dialog_common_minifiedJson" xml:space="preserve">
+  <data name="common_minifiedJson" xml:space="preserve">
     <value>JSON minifié</value>
   </data>
-  <data name="dialog_common_no" xml:space="preserve">
+  <data name="common_no" xml:space="preserve">
     <value>Non</value>
   </data>
-  <data name="dialog_common_ok" xml:space="preserve">
+  <data name="common_ok" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="dialog_common_prettyJson" xml:space="preserve">
+  <data name="common_prettyJson" xml:space="preserve">
     <value>JSON formaté</value>
   </data>
-  <data name="dialog_common_removeFile" xml:space="preserve">
+  <data name="common_removeFile" xml:space="preserve">
     <value>Supprimer le fichier</value>
   </data>
-  <data name="dialog_common_save" xml:space="preserve">
+  <data name="common_save" xml:space="preserve">
     <value>Enregistrer</value>
   </data>
-  <data name="dialog_common_xyOrder" xml:space="preserve">
+  <data name="common_xyOrder" xml:space="preserve">
     <value>Ordre X/Y</value>
   </data>
-  <data name="dialog_common_yes" xml:space="preserve">
+  <data name="common_yes" xml:space="preserve">
     <value>Oui</value>
   </data>
   <data name="dialog_csvTsvOpen_formatCsv" xml:space="preserve">
@@ -427,19 +427,19 @@
   <data name="dialog_geoJsonTopoJsonOpen_samplePoints" xml:space="preserve">
     <value>Points d'échantillon (50 premiers)</value>
   </data>
-  <data name="dialog_geometryDetails_copy" xml:space="preserve">
+  <data name="geometryDetails_copy" xml:space="preserve">
     <value>Copier</value>
   </data>
-  <data name="dialog_geometryDetails_format" xml:space="preserve">
+  <data name="geometryDetails_format" xml:space="preserve">
     <value>Format</value>
   </data>
-  <data name="dialog_geometryDetails_numberOfGeometries" xml:space="preserve">
+  <data name="geometryDetails_numberOfGeometries" xml:space="preserve">
     <value>Nombre de géométries</value>
   </data>
-  <data name="dialog_geometryDetails_numberOfPoints" xml:space="preserve">
+  <data name="geometryDetails_numberOfPoints" xml:space="preserve">
     <value>Nombre de points</value>
   </data>
-  <data name="dialog_geometryDetails_title" xml:space="preserve">
+  <data name="geometryDetails_title" xml:space="preserve">
     <value>Détails de la géométrie</value>
   </data>
   <data name="dialog_goto_addToDrawing" xml:space="preserve">
@@ -688,49 +688,49 @@
   <data name="geometryDetails_polygon_title" xml:space="preserve">
     <value>Polygone</value>
   </data>
-  <data name="index_100k_title" xml:space="preserve">
+  <data name="layer_index_100k" xml:space="preserve">
     <value>Indice 100k</value>
   </data>
-  <data name="index_10k_title" xml:space="preserve">
+  <data name="layer_index_10k" xml:space="preserve">
     <value>Indice 10k</value>
   </data>
-  <data name="index_1kUtm_title" xml:space="preserve">
+  <data name="layer_index_1kUtm" xml:space="preserve">
     <value>Indice 1000</value>
   </data>
-  <data name="index_250k_title" xml:space="preserve">
+  <data name="layer_index_250k" xml:space="preserve">
     <value>Indice 250k</value>
   </data>
-  <data name="index_25k_title" xml:space="preserve">
+  <data name="layer_index_25k" xml:space="preserve">
     <value>Indice 25k</value>
   </data>
-  <data name="index_2kUtm_title" xml:space="preserve">
+  <data name="layer_index_2kUtm" xml:space="preserve">
     <value>Indice 2000</value>
   </data>
-  <data name="index_2kblocks_title" xml:space="preserve">
+  <data name="layer_index_2kblocks" xml:space="preserve">
     <value>Indexer 2000 blocs</value>
   </data>
-  <data name="index_500Utm_title" xml:space="preserve">
+  <data name="layer_index_500Utm" xml:space="preserve">
     <value>Indice 500</value>
   </data>
-  <data name="index_50k_title" xml:space="preserve">
+  <data name="layer_index_50k" xml:space="preserve">
     <value>Indice 50k</value>
   </data>
-  <data name="index_5k_title" xml:space="preserve">
+  <data name="layer_index_5k" xml:space="preserve">
     <value>Indice 5k</value>
   </data>
-  <data name="input_coordinateNote" xml:space="preserve">
+  <data name="mapPanel_input_coordinateNote" xml:space="preserve">
     <value>Remarque : les coordonnées sont au format longitude et latitude</value>
   </data>
-  <data name="input_drawFeatureOnMap" xml:space="preserve">
+  <data name="mapPanel_input_drawFeatureOnMap" xml:space="preserve">
     <value>Dessiner l'entité sur la carte</value>
   </data>
-  <data name="input_geodetic" xml:space="preserve">
+  <data name="mapPanel_input_geodetic" xml:space="preserve">
     <value>Géodésique</value>
   </data>
-  <data name="input_utm" xml:space="preserve">
+  <data name="mapPanel_input_utm" xml:space="preserve">
     <value>UTM</value>
   </data>
-  <data name="languageSelector_title" xml:space="preserve">
+  <data name="common_language" xml:space="preserve">
     <value>Langue</value>
   </data>
   <data name="layerSettings_analysis_title" xml:space="preserve">
@@ -799,25 +799,25 @@
   <data name="layer_leveling3_title" xml:space="preserve">
     <value>Nivellement 3</value>
   </data>
-  <data name="legendItem_layerTitle" xml:space="preserve">
+  <data name="legend_item_layerTitle" xml:space="preserve">
     <value>Titre</value>
   </data>
-  <data name="legendItem_pendingChanges_added" xml:space="preserve">
+  <data name="legend_pendingChanges_added" xml:space="preserve">
     <value>Ajouté : </value>
   </data>
-  <data name="legendItem_pendingChanges_deleted" xml:space="preserve">
+  <data name="legend_pendingChanges_deleted" xml:space="preserve">
     <value>Supprimé : </value>
   </data>
-  <data name="legendItem_pendingChanges_save" xml:space="preserve">
+  <data name="legend_pendingChanges_save" xml:space="preserve">
     <value>Enregistrer les modifications</value>
   </data>
-  <data name="legendItem_pendingChanges_undo" xml:space="preserve">
+  <data name="legend_pendingChanges_undo" xml:space="preserve">
     <value>Annuler les modifications</value>
   </data>
-  <data name="legendItem_pendingChanges_updated" xml:space="preserve">
+  <data name="legend_pendingChanges_updated" xml:space="preserve">
     <value>Mis à jour : </value>
   </data>
-  <data name="legendItem_reloadData" xml:space="preserve">
+  <data name="legend_item_reloadData" xml:space="preserve">
     <value>Recharger les données</value>
   </data>
   <data name="legend_clearAll" xml:space="preserve">
@@ -835,7 +835,7 @@
   <data name="legend_selectAll" xml:space="preserve">
     <value>Tout sélectionner</value>
   </data>
-  <data name="manageAccount_changePassword" xml:space="preserve">
+  <data name="common_changePassword" xml:space="preserve">
     <value>Changer le mot de passe</value>
   </data>
   <data name="mapExtent_common_title" xml:space="preserve">
@@ -1366,25 +1366,25 @@
   <data name="tile_provider_waze" xml:space="preserve">
     <value>WAZE</value>
   </data>
-  <data name="ui_header_attributeTable" xml:space="preserve">
+  <data name="common_header_attributeTable" xml:space="preserve">
     <value>Table attributaire</value>
   </data>
-  <data name="ui_header_baseMaps" xml:space="preserve">
+  <data name="common_header_baseMaps" xml:space="preserve">
     <value>Cartes de base</value>
   </data>
-  <data name="ui_header_drawingLegend" xml:space="preserve">
+  <data name="common_header_drawingLegend" xml:space="preserve">
     <value>Dessins</value>
   </data>
-  <data name="ui_header_layerLegend" xml:space="preserve">
+  <data name="common_header_layerLegend" xml:space="preserve">
     <value>Couches</value>
   </data>
-  <data name="validation_msg_invalidEmail" xml:space="preserve">
+  <data name="message_validation_invalidEmail" xml:space="preserve">
     <value>Adresse e-mail invalide</value>
   </data>
-  <data name="validation_msg_nullOrEmptyString" xml:space="preserve">
+  <data name="message_validation_nullOrEmptyString" xml:space="preserve">
     <value>Ne peut pas être nul ou vide</value>
   </data>
-  <data name="validation_msg_unknownError" xml:space="preserve">
+  <data name="message_validation_unknownError" xml:space="preserve">
     <value>Exception inconnue</value>
   </data>
   <data name="dialog_printPdf_title" xml:space="preserve">
@@ -1501,16 +1501,16 @@
   <data name="cmd_general_saveProjectAs" xml:space="preserve">
     <value>Enregistrer le projet sous</value>
   </data>
-  <data name="msg_project_confirmReplace" xml:space="preserve">
+  <data name="message_project_confirmReplace" xml:space="preserve">
     <value>L'ouverture d'un projet remplacera les couches et dessins actuels. Continuer ?</value>
   </data>
-  <data name="msg_project_skippedLayers" xml:space="preserve">
+  <data name="message_project_skippedLayers" xml:space="preserve">
     <value>Les éléments suivants ont été ignorés car leurs fichiers sources sont introuvables : {0}</value>
   </data>
-  <data name="msg_project_unsupportedVersion" xml:space="preserve">
+  <data name="message_project_unsupportedVersion" xml:space="preserve">
     <value>Ce fichier de projet a été créé avec une version plus récente et ne peut pas être ouvert.</value>
   </data>
-  <data name="dialog_common_sectionCoordinateSystem" xml:space="preserve">
+  <data name="common_sectionCoordinateSystem" xml:space="preserve">
     <value>Système de coordonnées</value>
   </data>
   <data name="dialog_printPdf_sectionDecorations" xml:space="preserve">
@@ -1519,19 +1519,19 @@
   <data name="dialog_printPdf_sectionPage" xml:space="preserve">
     <value>Mise en page</value>
   </data>
-  <data name="dialog_geometryDetails_alsoZones" xml:space="preserve">
+  <data name="geometryDetails_alsoZones" xml:space="preserve">
     <value>(aussi : {0})</value>
   </data>
-  <data name="dialog_common_validationNoData" xml:space="preserve">
+  <data name="common_validationNoData" xml:space="preserve">
     <value>Collez des données ou choisissez un fichier</value>
   </data>
-  <data name="dialog_common_validationNoFile" xml:space="preserve">
+  <data name="common_validationNoFile" xml:space="preserve">
     <value>Choisissez d'abord un fichier</value>
   </data>
-  <data name="dialog_common_validationNoSrs" xml:space="preserve">
+  <data name="common_validationNoSrs" xml:space="preserve">
     <value>Choisissez un système de coordonnées</value>
   </data>
-  <data name="dialog_common_validationUtmZone" xml:space="preserve">
+  <data name="common_validationUtmZone" xml:space="preserve">
     <value>La zone UTM doit être comprise entre 1 et 60</value>
   </data>
   <data name="theme_mode_title" xml:space="preserve">
@@ -1543,7 +1543,7 @@
   <data name="theme_mode_dark" xml:space="preserve">
     <value>Sombre</value>
   </data>
-  <data name="dialog_common_apply" xml:space="preserve">
+  <data name="common_apply" xml:space="preserve">
     <value>Appliquer</value>
   </data>
   <data name="dialog_symbology_resetToDefault" xml:space="preserve">
@@ -1612,7 +1612,7 @@
   <data name="featureTable_showUnsavedChanges" xml:space="preserve">
     <value>Afficher uniquement les modifications non enregistrées</value>
   </data>
-  <data name="legendItem_zoomInToSeeAllFeatures" xml:space="preserve">
+  <data name="legend_item_zoomInToSeeAllFeatures" xml:space="preserve">
     <value>Toutes les entités ne sont pas affichées : cette zone en contient plus qu’il n’est possible d’en charger en une fois. Zoomez pour les voir toutes</value>
   </data>
   <data name="serverLayerSettings_title" xml:space="preserve">
@@ -2347,7 +2347,7 @@
   <data name="textMarker_color_taupe" xml:space="preserve">
     <value>Taupe</value>
   </data>
-  <data name="msg_drawingFile_openFailed" xml:space="preserve">
+  <data name="message_drawingFile_openFailed" xml:space="preserve">
     <value>Ces fichiers ne peuvent pas être ouverts comme dessins : {0}</value>
   </data>
   <data name="textMarker_tooltip_rotation" xml:space="preserve">
@@ -2647,10 +2647,10 @@
   <data name="dialog_generatedPassword_note" xml:space="preserve">
     <value>Demandez à l'utilisateur de changer ce mot de passe après sa connexion.</value>
   </data>
-  <data name="notification_geometryIssues_found" xml:space="preserve">
+  <data name="message_geometryIssues_found" xml:space="preserve">
     <value>{0} entités de « {1} » ont des problèmes de géométrie. Voir Paramètres de la couche › Géométrie.</value>
   </data>
-  <data name="notification_geometryIssues_orientationFixed" xml:space="preserve">
+  <data name="message_geometryIssues_orientationFixed" xml:space="preserve">
     <value>Sens des anneaux corrigé pour {0} entités de « {1} ».</value>
   </data>
   <data name="layerSettings_geometry_title" xml:space="preserve">
@@ -2758,10 +2758,10 @@
   <data name="geometryIssue_featureLabel" xml:space="preserve">
     <value>Entité {0}</value>
   </data>
-  <data name="msg_geometryIssues_fixAndEdit" xml:space="preserve">
+  <data name="message_geometryIssues_fixAndEdit" xml:space="preserve">
     <value>Cette géométrie présente des problèmes : {0}. La corriger et commencer la modification ? La correction s'applique à la fin de la modification.</value>
   </data>
-  <data name="msg_geometryIssues_cannotEdit" xml:space="preserve">
+  <data name="message_geometryIssues_cannotEdit" xml:space="preserve">
     <value>Cette géométrie ne peut pas être modifiée, car elle ne peut pas être réparée : {0}.</value>
   </data>
   <data name="dialog_goto_quickEntryTooltip" xml:space="preserve">
@@ -2896,10 +2896,10 @@
   <data name="ribbon_vector_addFileGdbTooltip" xml:space="preserve">
     <value>Ajouter les couches d'une géodatabase fichier Esri (un dossier .gdb).</value>
   </data>
-  <data name="msg_fileGdb_skipped" xml:space="preserve">
+  <data name="message_fileGdb_skipped" xml:space="preserve">
     <value>Ces couches n'ont pas été ajoutées :</value>
   </data>
-  <data name="msg_fileGdb_nothingAdded" xml:space="preserve">
+  <data name="message_fileGdb_nothingAdded" xml:space="preserve">
     <value>Aucune couche de cette géodatabase n'a pu être ajoutée.</value>
   </data>
   <data name="dialog_fileGdbPicker_title" xml:space="preserve">
@@ -4411,10 +4411,10 @@
   <data name="sketchBar_snapping_tooMany" xml:space="preserve">
     <value>Trop d'entités dans la vue pour l'accrochage. Zoomez.</value>
   </data>
-  <data name="settings_snapping_header" xml:space="preserve">
+  <data name="sketchBar_snapping_settingsHeader" xml:space="preserve">
     <value>Accrochage</value>
   </data>
-  <data name="settings_snapping_toleranceLabel" xml:space="preserve">
+  <data name="sketchBar_snapping_toleranceLabel" xml:space="preserve">
     <value>Distance d'accrochage (pixels)</value>
   </data>
   <data name="sketchBar_snapping_toVertices" xml:space="preserve">
@@ -4477,7 +4477,7 @@
   <data name="sketchBar_aids_cursorBox_tip" xml:space="preserve">
     <value>Affiche la longueur, l'angle et l'azimut près du point. Appuyez sur L, A ou B et saisissez une valeur ; Entrée place le point</value>
   </data>
-  <data name="notification_editVertices_zoomIn" xml:space="preserve">
+  <data name="message_editVertices_zoomIn" xml:space="preserve">
     <value>Plus de {0} sommets sont visibles : leurs poignées sont masquées. Zoomez pour les modifier.</value>
   </data>
   <data name="map_draw_notEnoughPoints" xml:space="preserve">

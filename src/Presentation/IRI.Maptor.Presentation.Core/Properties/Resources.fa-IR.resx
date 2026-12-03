@@ -243,19 +243,19 @@
   <data name="cmd_legendItem_toggleLayerLabel" xml:space="preserve">
     <value>نمایش برچسب عوارض</value>
   </data>
-  <data name="legendItem_pendingChanges_added" xml:space="preserve">
+  <data name="legend_pendingChanges_added" xml:space="preserve">
     <value>اضافه شده:</value>
   </data>
-  <data name="legendItem_pendingChanges_deleted" xml:space="preserve">
+  <data name="legend_pendingChanges_deleted" xml:space="preserve">
     <value>حذف شده:</value>
   </data>
-  <data name="legendItem_pendingChanges_updated" xml:space="preserve">
+  <data name="legend_pendingChanges_updated" xml:space="preserve">
     <value>ویرایش شده:</value>
   </data>
-  <data name="legendItem_pendingChanges_save" xml:space="preserve">
+  <data name="legend_pendingChanges_save" xml:space="preserve">
     <value>ذخیره تغییرات</value>
   </data>
-  <data name="legendItem_pendingChanges_undo" xml:space="preserve">
+  <data name="legend_pendingChanges_undo" xml:space="preserve">
     <value>بازگردانی</value>
   </data>
   <data name="cmd_legend_moveUp" xml:space="preserve">
@@ -291,22 +291,22 @@
   <data name="dialog_symbology_title" xml:space="preserve">
     <value>سمبل لایه</value>
   </data>
-  <data name="dialog_geometryDetails_title" xml:space="preserve">
+  <data name="geometryDetails_title" xml:space="preserve">
     <value>جزئیات هندسه</value>
   </data>
-  <data name="dialog_geometryDetails_numberOfPoints" xml:space="preserve">
+  <data name="geometryDetails_numberOfPoints" xml:space="preserve">
     <value>تعداد نقاط</value>
   </data>
-  <data name="dialog_geometryDetails_numberOfGeometries" xml:space="preserve">
+  <data name="geometryDetails_numberOfGeometries" xml:space="preserve">
     <value>تعداد هندسه‌ها</value>
   </data>
-  <data name="dialog_geometryDetails_format" xml:space="preserve">
+  <data name="geometryDetails_format" xml:space="preserve">
     <value>فرمت</value>
   </data>
-  <data name="dialog_common_fileWatermark" xml:space="preserve">
+  <data name="common_fileWatermark" xml:space="preserve">
     <value>فایل</value>
   </data>
-  <data name="dialog_common_browse" xml:space="preserve">
+  <data name="common_browse" xml:space="preserve">
     <value>انتخاب فایل...</value>
   </data>
   <data name="dialog_dxfOpen_hemisphereTooltip" xml:space="preserve">
@@ -357,13 +357,13 @@
   <data name="dialog_geoJsonTopoJsonOpen_samplePoints" xml:space="preserve">
     <value>نقاط نمونه (۵۰ نقطه اول)</value>
   </data>
-  <data name="languageSelector_title" xml:space="preserve">
+  <data name="common_language" xml:space="preserve">
     <value>زبان</value>
   </data>
-  <data name="dialog_common_cancel" xml:space="preserve">
+  <data name="common_cancel" xml:space="preserve">
     <value>لغو</value>
   </data>
-  <data name="dialog_common_save" xml:space="preserve">
+  <data name="common_save" xml:space="preserve">
     <value>ذخیره</value>
   </data>
   <data name="common_open" xml:space="preserve">
@@ -432,7 +432,7 @@
   <data name="dialog_themeSelection_windowTitle" xml:space="preserve">
     <value>تنظیمات ظاهر</value>
   </data>
-  <data name="manageAccount_changePassword" xml:space="preserve">
+  <data name="common_changePassword" xml:space="preserve">
     <value>تغییر رمز</value>
   </data>
   <data name="dialog_userSignUp_bannerNewUser" xml:space="preserve">
@@ -534,34 +534,34 @@
   <data name="dialog_openfile_title" xml:space="preserve">
     <value>انتخاب فایل</value>
   </data>
-  <data name="index_100k_title" xml:space="preserve">
+  <data name="layer_index_100k" xml:space="preserve">
     <value>اندکس ۱۰۰ هزار</value>
   </data>
-  <data name="index_10k_title" xml:space="preserve">
+  <data name="layer_index_10k" xml:space="preserve">
     <value>اندکس ۱۰ هزار</value>
   </data>
-  <data name="index_1kUtm_title" xml:space="preserve">
+  <data name="layer_index_1kUtm" xml:space="preserve">
     <value>اندکس ۱ هزار</value>
   </data>
-  <data name="index_250k_title" xml:space="preserve">
+  <data name="layer_index_250k" xml:space="preserve">
     <value>اندکس ۲۵۰ هزار</value>
   </data>
-  <data name="index_25k_title" xml:space="preserve">
+  <data name="layer_index_25k" xml:space="preserve">
     <value>اندکس ۲۵ هزار</value>
   </data>
-  <data name="index_2kblocks_title" xml:space="preserve">
+  <data name="layer_index_2kblocks" xml:space="preserve">
     <value>بلوک‌های ۲ هزار</value>
   </data>
-  <data name="index_2kUtm_title" xml:space="preserve">
+  <data name="layer_index_2kUtm" xml:space="preserve">
     <value>اندکس ۲ هزار</value>
   </data>
-  <data name="index_500Utm_title" xml:space="preserve">
+  <data name="layer_index_500Utm" xml:space="preserve">
     <value>اندکس ۵۰۰</value>
   </data>
-  <data name="index_50k_title" xml:space="preserve">
+  <data name="layer_index_50k" xml:space="preserve">
     <value>اندکس ۵۰ هزار</value>
   </data>
-  <data name="index_5k_title" xml:space="preserve">
+  <data name="layer_index_5k" xml:space="preserve">
     <value>اندکس ۵ هزار</value>
   </data>
   <data name="layer_geodesy1_title" xml:space="preserve">
@@ -867,13 +867,13 @@
   <data name="tile_provider_waze" xml:space="preserve">
     <value>ویز</value>
   </data>
-  <data name="ui_header_baseMaps" xml:space="preserve">
+  <data name="common_header_baseMaps" xml:space="preserve">
     <value>نقشه‌های پایه</value>
   </data>
-  <data name="ui_header_drawingLegend" xml:space="preserve">
+  <data name="common_header_drawingLegend" xml:space="preserve">
     <value>عوارض ترسیمی</value>
   </data>
-  <data name="ui_header_layerLegend" xml:space="preserve">
+  <data name="common_header_layerLegend" xml:space="preserve">
     <value>لایه‌ها</value>
   </data>
   <data name="dialog_showMessage_title" xml:space="preserve">
@@ -951,7 +951,7 @@
   <data name="theme_color_yellow" xml:space="preserve">
     <value>زرد</value>
   </data>
-  <data name="dialog_geometryDetails_copy" xml:space="preserve">
+  <data name="geometryDetails_copy" xml:space="preserve">
     <value>کپی</value>
   </data>
   <data name="featureChanges_title" xml:space="preserve">
@@ -1050,7 +1050,7 @@
   <data name="legend_clearAll" xml:space="preserve">
     <value>پاک کردن همه</value>
   </data>
-  <data name="legendItem_layerTitle" xml:space="preserve">
+  <data name="legend_item_layerTitle" xml:space="preserve">
     <value>عنوان</value>
   </data>
   <data name="mapPanel_measure_generalTitle" xml:space="preserve">
@@ -1095,16 +1095,16 @@
   <data name="mapPanel_measure_groundArea" xml:space="preserve">
     <value>روی زمین:</value>
   </data>
-  <data name="input_drawFeatureOnMap" xml:space="preserve">
+  <data name="mapPanel_input_drawFeatureOnMap" xml:space="preserve">
     <value>ویژگی ترسیم روی نقشه</value>
   </data>
-  <data name="input_geodetic" xml:space="preserve">
+  <data name="mapPanel_input_geodetic" xml:space="preserve">
     <value>ژئودتیک</value>
   </data>
-  <data name="input_utm" xml:space="preserve">
+  <data name="mapPanel_input_utm" xml:space="preserve">
     <value>UTM</value>
   </data>
-  <data name="input_coordinateNote" xml:space="preserve">
+  <data name="mapPanel_input_coordinateNote" xml:space="preserve">
     <value>توجه: مختصات در قالب طول و عرض جغرافیایی هستند</value>
   </data>
   <data name="sldEditor_common_editorTitle" xml:space="preserve">
@@ -1194,7 +1194,7 @@
   <data name="dialog_csvTsvOpen_geometryType" xml:space="preserve">
     <value>نوع هندسه</value>
   </data>
-  <data name="dialog_common_xyOrder" xml:space="preserve">
+  <data name="common_xyOrder" xml:space="preserve">
     <value>ترتیب X/Y</value>
   </data>
   <data name="srs_northernHemisphere" xml:space="preserve">
@@ -1203,7 +1203,7 @@
   <data name="srs_southernHemisphere" xml:space="preserve">
     <value>نیم‌کره جنوبی</value>
   </data>
-  <data name="dialog_common_removeFile" xml:space="preserve">
+  <data name="common_removeFile" xml:space="preserve">
     <value>حذف فایل</value>
   </data>
   <data name="cmd_security_resetPassword" xml:space="preserve">
@@ -1212,10 +1212,10 @@
   <data name="cmd_drawingLegendItem_exportAsCsv" xml:space="preserve">
     <value>خروجی در قالب csv</value>
   </data>
-  <data name="dialog_common_eastingFirst" xml:space="preserve">
+  <data name="common_eastingFirst" xml:space="preserve">
     <value>اول X بعد Y</value>
   </data>
-  <data name="ui_header_attributeTable" xml:space="preserve">
+  <data name="common_header_attributeTable" xml:space="preserve">
     <value>جدول اطلاعات توصیفی</value>
   </data>
   <data name="dialog_dxfOpen_title" xml:space="preserve">
@@ -1290,7 +1290,7 @@
   <data name="mapExtent_currentView_inverseMapScaleNearestGoogleZoomLevelCurrentPoint" xml:space="preserve">
     <value>مقیاس نزدیک‌ترین سطح گوگل (نقطه جاری):</value>
   </data>
-  <data name="legendItem_reloadData" xml:space="preserve">
+  <data name="legend_item_reloadData" xml:space="preserve">
     <value>دریافت مجدد داده‌ها</value>
   </data>
   <data name="message_error_concurrencyConflict" xml:space="preserve">
@@ -1302,10 +1302,10 @@
   <data name="message_error_userEmailAlreadyVerified" xml:space="preserve">
     <value>ایمیل کاربر قبلا تایید شده است</value>
   </data>
-  <data name="dialog_common_ok" xml:space="preserve">
+  <data name="common_ok" xml:space="preserve">
     <value>تایید</value>
   </data>
-  <data name="dialog_common_apply" xml:space="preserve">
+  <data name="common_apply" xml:space="preserve">
     <value>اعمال</value>
   </data>
   <data name="sldEditor_common_preservedContentNotice" xml:space="preserve">
@@ -1335,7 +1335,7 @@
   <data name="cmd_drawingLegend_saveAll" xml:space="preserve">
     <value>ذخیره‌سازی همه</value>
   </data>
-  <data name="dialog_common_export" xml:space="preserve">
+  <data name="common_export" xml:space="preserve">
     <value>خروجی گرفتن</value>
   </data>
   <data name="dialog_export_exportModeAll" xml:space="preserve">
@@ -1410,16 +1410,16 @@
   <data name="layerSettings_trackChanges_title" xml:space="preserve">
     <value>تغییرات ذخیره نشده</value>
   </data>
-  <data name="dialog_common_formatJson" xml:space="preserve">
+  <data name="common_formatJson" xml:space="preserve">
     <value>مرتب‌سازی ساختار درختی json</value>
   </data>
-  <data name="dialog_common_minifiedJson" xml:space="preserve">
+  <data name="common_minifiedJson" xml:space="preserve">
     <value>ساختار فشرده</value>
   </data>
-  <data name="dialog_common_prettyJson" xml:space="preserve">
+  <data name="common_prettyJson" xml:space="preserve">
     <value>ساختار خوش‌فرمت</value>
   </data>
-  <data name="dialog_common_close" xml:space="preserve">
+  <data name="common_close" xml:space="preserve">
     <value>بستن</value>
   </data>
   <data name="mapPanel_edit_showGeometryDetails" xml:space="preserve">
@@ -1428,25 +1428,25 @@
   <data name="common_meter" xml:space="preserve">
     <value>متر</value>
   </data>
-  <data name="dialog_common_areYouSure" xml:space="preserve">
+  <data name="common_areYouSure" xml:space="preserve">
     <value>مطمئن هستی؟</value>
   </data>
-  <data name="dialog_common_confirmTitle" xml:space="preserve">
+  <data name="common_confirmTitle" xml:space="preserve">
     <value>تاییدیه</value>
   </data>
-  <data name="dialog_common_no" xml:space="preserve">
+  <data name="common_no" xml:space="preserve">
     <value>خیر</value>
   </data>
-  <data name="dialog_common_yes" xml:space="preserve">
+  <data name="common_yes" xml:space="preserve">
     <value>بله</value>
   </data>
-  <data name="validation_msg_invalidEmail" xml:space="preserve">
+  <data name="message_validation_invalidEmail" xml:space="preserve">
     <value>ادرس ایمیل نامعتبر است</value>
   </data>
-  <data name="validation_msg_unknownError" xml:space="preserve">
+  <data name="message_validation_unknownError" xml:space="preserve">
     <value>خطای ناشناخته</value>
   </data>
-  <data name="validation_msg_nullOrEmptyString" xml:space="preserve">
+  <data name="message_validation_nullOrEmptyString" xml:space="preserve">
     <value>فیلد نمی‌تواند خالی باشد</value>
   </data>
   <data name="dialog_msg_discardPendingChanges" xml:space="preserve">
@@ -1479,7 +1479,7 @@
   <data name="dialog_export_targetSrs" xml:space="preserve">
     <value>سیستم مختصات خروجی</value>
   </data>
-  <data name="dialog_common_browseFolder" xml:space="preserve">
+  <data name="common_browseFolder" xml:space="preserve">
     <value>باز کردن پوشه...</value>
   </data>
   <data name="layerSettings_general_sourceAddress" xml:space="preserve">
@@ -1584,16 +1584,16 @@
   <data name="cmd_general_saveProjectAs" xml:space="preserve">
     <value>ذخیره پروژه با نام</value>
   </data>
-  <data name="msg_project_confirmReplace" xml:space="preserve">
+  <data name="message_project_confirmReplace" xml:space="preserve">
     <value>با باز کردن پروژه، لایه‌ها و ترسیم‌های فعلی جایگزین می‌شوند. ادامه می‌دهید؟</value>
   </data>
-  <data name="msg_project_skippedLayers" xml:space="preserve">
+  <data name="message_project_skippedLayers" xml:space="preserve">
     <value>موارد زیر به دلیل یافت نشدن فایل منبع نادیده گرفته شدند: {0}</value>
   </data>
-  <data name="msg_project_unsupportedVersion" xml:space="preserve">
+  <data name="message_project_unsupportedVersion" xml:space="preserve">
     <value>این فایل پروژه با نسخه جدیدتری ایجاد شده و قابل باز کردن نیست.</value>
   </data>
-  <data name="dialog_common_sectionCoordinateSystem" xml:space="preserve">
+  <data name="common_sectionCoordinateSystem" xml:space="preserve">
     <value>سیستم مختصات</value>
   </data>
   <data name="dialog_printPdf_sectionDecorations" xml:space="preserve">
@@ -1602,19 +1602,19 @@
   <data name="dialog_printPdf_sectionPage" xml:space="preserve">
     <value>تنظیمات صفحه</value>
   </data>
-  <data name="dialog_geometryDetails_alsoZones" xml:space="preserve">
+  <data name="geometryDetails_alsoZones" xml:space="preserve">
     <value>(همچنین: {0})</value>
   </data>
-  <data name="dialog_common_validationNoData" xml:space="preserve">
+  <data name="common_validationNoData" xml:space="preserve">
     <value>ابتدا داده را جای‌گذاری کنید یا فایلی انتخاب کنید</value>
   </data>
-  <data name="dialog_common_validationNoFile" xml:space="preserve">
+  <data name="common_validationNoFile" xml:space="preserve">
     <value>ابتدا یک فایل انتخاب کنید</value>
   </data>
-  <data name="dialog_common_validationNoSrs" xml:space="preserve">
+  <data name="common_validationNoSrs" xml:space="preserve">
     <value>سیستم مختصات را انتخاب کنید</value>
   </data>
-  <data name="dialog_common_validationUtmZone" xml:space="preserve">
+  <data name="common_validationUtmZone" xml:space="preserve">
     <value>زون UTM باید بین ۱ تا ۶۰ باشد</value>
   </data>
   <data name="theme_mode_title" xml:space="preserve">
@@ -2163,7 +2163,7 @@
   <data name="featureTable_showUnsavedChanges" xml:space="preserve">
     <value>نمایش فقط تغییرات ذخیره نشده</value>
   </data>
-  <data name="legendItem_zoomInToSeeAllFeatures" xml:space="preserve">
+  <data name="legend_item_zoomInToSeeAllFeatures" xml:space="preserve">
     <value>همهٔ عوارض نمایش داده نشده است: تعداد عوارض این محدوده بیش از حدی است که یکجا بارگذاری می‌شود. برای دیدن همهٔ عوارض بزرگ‌نمایی کنید</value>
   </data>
   <data name="serverLayerSettings_title" xml:space="preserve">
@@ -3297,7 +3297,7 @@
   <data name="textMarker_color_taupe" xml:space="preserve">
     <value>خاکستری قهوه‌ای</value>
   </data>
-  <data name="msg_drawingFile_openFailed" xml:space="preserve">
+  <data name="message_drawingFile_openFailed" xml:space="preserve">
     <value>این فایل‌ها به‌عنوان ترسیم باز نشدند: {0}</value>
   </data>
   <data name="textMarker_tooltip_rotation" xml:space="preserve">
@@ -3597,10 +3597,10 @@
   <data name="dialog_generatedPassword_note" xml:space="preserve">
     <value>از کاربر بخواهید پس از ورود، این رمز عبور را تغییر دهد.</value>
   </data>
-  <data name="notification_geometryIssues_found" xml:space="preserve">
+  <data name="message_geometryIssues_found" xml:space="preserve">
     <value>{0} عارضه در «{1}» مشکل هندسی دارند. به تنظیمات لایه › هندسه مراجعه کنید.</value>
   </data>
-  <data name="notification_geometryIssues_orientationFixed" xml:space="preserve">
+  <data name="message_geometryIssues_orientationFixed" xml:space="preserve">
     <value>جهت حلقه‌ها در {0} عارضهٔ «{1}» اصلاح شد.</value>
   </data>
   <data name="layerSettings_geometry_title" xml:space="preserve">
@@ -3708,10 +3708,10 @@
   <data name="geometryIssue_featureLabel" xml:space="preserve">
     <value>عارضه {0}</value>
   </data>
-  <data name="msg_geometryIssues_fixAndEdit" xml:space="preserve">
+  <data name="message_geometryIssues_fixAndEdit" xml:space="preserve">
     <value>این هندسه مشکل دارد: {0}. اصلاح شود و ویرایش آغاز شود؟ اصلاح با پایان ویرایش اعمال می‌شود.</value>
   </data>
-  <data name="msg_geometryIssues_cannotEdit" xml:space="preserve">
+  <data name="message_geometryIssues_cannotEdit" xml:space="preserve">
     <value>این هندسه قابل ویرایش نیست، چون قابل اصلاح نیست: {0}.</value>
   </data>
   <data name="dialog_goto_quickEntryTipTitle" xml:space="preserve">
@@ -4392,10 +4392,10 @@
   <data name="ribbon_vector_addFileGdbTooltip" xml:space="preserve">
     <value>افزودن لایه‌های یک ژئودیتابیس فایلی Esri (پوشهٔ .gdb).</value>
   </data>
-  <data name="msg_fileGdb_skipped" xml:space="preserve">
+  <data name="message_fileGdb_skipped" xml:space="preserve">
     <value>این لایه‌ها افزوده نشدند:</value>
   </data>
-  <data name="msg_fileGdb_nothingAdded" xml:space="preserve">
+  <data name="message_fileGdb_nothingAdded" xml:space="preserve">
     <value>هیچ لایه‌ای از این ژئودیتابیس افزوده نشد.</value>
   </data>
   <data name="dialog_fileGdbPicker_title" xml:space="preserve">
@@ -4470,10 +4470,10 @@
   <data name="sketchBar_snapping_tooMany" xml:space="preserve">
     <value>عارضه‌های این محدوده برای چسبیدن بیش از حد زیاد است. بزرگ‌نمایی کنید.</value>
   </data>
-  <data name="settings_snapping_header" xml:space="preserve">
+  <data name="sketchBar_snapping_settingsHeader" xml:space="preserve">
     <value>چسبیدن</value>
   </data>
-  <data name="settings_snapping_toleranceLabel" xml:space="preserve">
+  <data name="sketchBar_snapping_toleranceLabel" xml:space="preserve">
     <value>فاصلهٔ چسبیدن (پیکسل)</value>
   </data>
   <data name="sketchBar_snapping_toVertices" xml:space="preserve">
@@ -4536,7 +4536,7 @@
   <data name="sketchBar_aids_cursorBox_tip" xml:space="preserve">
     <value>طول، زاویه و آزیموت را کنار نقطه نشان می‌دهد. کلید L، A یا B را بزنید و مقدار را وارد کنید؛ Enter نقطه را ثبت می‌کند</value>
   </data>
-  <data name="notification_editVertices_zoomIn" xml:space="preserve">
+  <data name="message_editVertices_zoomIn" xml:space="preserve">
     <value>بیش از {0} رأس در دید است و دستگیره‌های آن‌ها پنهان شده است. برای ویرایش آن‌ها بزرگ‌نمایی کنید.</value>
   </data>
   <data name="map_draw_notEnoughPoints" xml:space="preserve">

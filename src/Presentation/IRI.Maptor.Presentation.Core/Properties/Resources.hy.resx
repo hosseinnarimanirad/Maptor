@@ -289,58 +289,58 @@
   <data name="dialog_changePassword_title" xml:space="preserve">
     <value>Փոխել գաղտնաբառը</value>
   </data>
-  <data name="dialog_common_areYouSure" xml:space="preserve">
+  <data name="common_areYouSure" xml:space="preserve">
     <value>Վստա՞հ եք:</value>
   </data>
-  <data name="dialog_common_browse" xml:space="preserve">
+  <data name="common_browse" xml:space="preserve">
     <value>Ընտրել...</value>
   </data>
-  <data name="dialog_common_browseFolder" xml:space="preserve">
+  <data name="common_browseFolder" xml:space="preserve">
     <value>Ընտրել թղթապանակ...</value>
   </data>
-  <data name="dialog_common_cancel" xml:space="preserve">
+  <data name="common_cancel" xml:space="preserve">
     <value>Չեղարկել</value>
   </data>
-  <data name="dialog_common_close" xml:space="preserve">
+  <data name="common_close" xml:space="preserve">
     <value>Փակել</value>
   </data>
-  <data name="dialog_common_confirmTitle" xml:space="preserve">
+  <data name="common_confirmTitle" xml:space="preserve">
     <value>Հաստատում</value>
   </data>
-  <data name="dialog_common_eastingFirst" xml:space="preserve">
+  <data name="common_eastingFirst" xml:space="preserve">
     <value>Նախ X, ապա Y</value>
   </data>
-  <data name="dialog_common_export" xml:space="preserve">
+  <data name="common_export" xml:space="preserve">
     <value>Արտահանել</value>
   </data>
-  <data name="dialog_common_fileWatermark" xml:space="preserve">
+  <data name="common_fileWatermark" xml:space="preserve">
     <value>Ֆայլ</value>
   </data>
-  <data name="dialog_common_formatJson" xml:space="preserve">
+  <data name="common_formatJson" xml:space="preserve">
     <value>Ձևաչափել Json-ը</value>
   </data>
-  <data name="dialog_common_minifiedJson" xml:space="preserve">
+  <data name="common_minifiedJson" xml:space="preserve">
     <value>Սեղմված Json</value>
   </data>
-  <data name="dialog_common_no" xml:space="preserve">
+  <data name="common_no" xml:space="preserve">
     <value>Ոչ</value>
   </data>
-  <data name="dialog_common_ok" xml:space="preserve">
+  <data name="common_ok" xml:space="preserve">
     <value>Լավ</value>
   </data>
-  <data name="dialog_common_prettyJson" xml:space="preserve">
+  <data name="common_prettyJson" xml:space="preserve">
     <value>Ընթեռնելի Json</value>
   </data>
-  <data name="dialog_common_removeFile" xml:space="preserve">
+  <data name="common_removeFile" xml:space="preserve">
     <value>Հեռացնել ֆայլը</value>
   </data>
-  <data name="dialog_common_save" xml:space="preserve">
+  <data name="common_save" xml:space="preserve">
     <value>Պահպանել</value>
   </data>
-  <data name="dialog_common_xyOrder" xml:space="preserve">
+  <data name="common_xyOrder" xml:space="preserve">
     <value>X/Y հերթականություն</value>
   </data>
-  <data name="dialog_common_yes" xml:space="preserve">
+  <data name="common_yes" xml:space="preserve">
     <value>Այո</value>
   </data>
   <data name="dialog_csvTsvOpen_formatCsv" xml:space="preserve">
@@ -427,19 +427,19 @@
   <data name="dialog_geoJsonTopoJsonOpen_samplePoints" xml:space="preserve">
     <value>Նմուշի կետեր (առաջին 50)</value>
   </data>
-  <data name="dialog_geometryDetails_copy" xml:space="preserve">
+  <data name="geometryDetails_copy" xml:space="preserve">
     <value>Պատճենել</value>
   </data>
-  <data name="dialog_geometryDetails_format" xml:space="preserve">
+  <data name="geometryDetails_format" xml:space="preserve">
     <value>Ձևաչափ</value>
   </data>
-  <data name="dialog_geometryDetails_numberOfGeometries" xml:space="preserve">
+  <data name="geometryDetails_numberOfGeometries" xml:space="preserve">
     <value>Երկրաչափությունների թիվը</value>
   </data>
-  <data name="dialog_geometryDetails_numberOfPoints" xml:space="preserve">
+  <data name="geometryDetails_numberOfPoints" xml:space="preserve">
     <value>Միավորների քանակը</value>
   </data>
-  <data name="dialog_geometryDetails_title" xml:space="preserve">
+  <data name="geometryDetails_title" xml:space="preserve">
     <value>Երկրաչափության մանրամասները</value>
   </data>
   <data name="dialog_goto_addToDrawing" xml:space="preserve">
@@ -688,49 +688,49 @@
   <data name="geometryDetails_polygon_title" xml:space="preserve">
     <value>Բազմանկյուն</value>
   </data>
-  <data name="index_100k_title" xml:space="preserve">
+  <data name="layer_index_100k" xml:space="preserve">
     <value>Ինդեքս 100կ</value>
   </data>
-  <data name="index_10k_title" xml:space="preserve">
+  <data name="layer_index_10k" xml:space="preserve">
     <value>Ինդեքս 10կ</value>
   </data>
-  <data name="index_1kUtm_title" xml:space="preserve">
+  <data name="layer_index_1kUtm" xml:space="preserve">
     <value>Ինդեքս 1000</value>
   </data>
-  <data name="index_250k_title" xml:space="preserve">
+  <data name="layer_index_250k" xml:space="preserve">
     <value>Ինդեքս 250կ</value>
   </data>
-  <data name="index_25k_title" xml:space="preserve">
+  <data name="layer_index_25k" xml:space="preserve">
     <value>Ինդեքս 25կ</value>
   </data>
-  <data name="index_2kUtm_title" xml:space="preserve">
+  <data name="layer_index_2kUtm" xml:space="preserve">
     <value>Ինդեքս 2000</value>
   </data>
-  <data name="index_2kblocks_title" xml:space="preserve">
+  <data name="layer_index_2kblocks" xml:space="preserve">
     <value>Ինդեքսավորել 2000 բլոկ</value>
   </data>
-  <data name="index_500Utm_title" xml:space="preserve">
+  <data name="layer_index_500Utm" xml:space="preserve">
     <value>Ինդեքս 500</value>
   </data>
-  <data name="index_50k_title" xml:space="preserve">
+  <data name="layer_index_50k" xml:space="preserve">
     <value>Ինդեքս 50կ</value>
   </data>
-  <data name="index_5k_title" xml:space="preserve">
+  <data name="layer_index_5k" xml:space="preserve">
     <value>Ինդեքս 5կ</value>
   </data>
-  <data name="input_coordinateNote" xml:space="preserve">
+  <data name="mapPanel_input_coordinateNote" xml:space="preserve">
     <value>Նշում. կոորդինատները երկայնության և լայնության ձևաչափով են</value>
   </data>
-  <data name="input_drawFeatureOnMap" xml:space="preserve">
+  <data name="mapPanel_input_drawFeatureOnMap" xml:space="preserve">
     <value>Քարտեզի վրա նկարել հատկանիշը</value>
   </data>
-  <data name="input_geodetic" xml:space="preserve">
+  <data name="mapPanel_input_geodetic" xml:space="preserve">
     <value>Գեոդեզիական</value>
   </data>
-  <data name="input_utm" xml:space="preserve">
+  <data name="mapPanel_input_utm" xml:space="preserve">
     <value>UTM</value>
   </data>
-  <data name="languageSelector_title" xml:space="preserve">
+  <data name="common_language" xml:space="preserve">
     <value>Լեզու</value>
   </data>
   <data name="layerSettings_analysis_title" xml:space="preserve">
@@ -799,25 +799,25 @@
   <data name="layer_leveling3_title" xml:space="preserve">
     <value>Նիվելիրացում 3</value>
   </data>
-  <data name="legendItem_layerTitle" xml:space="preserve">
+  <data name="legend_item_layerTitle" xml:space="preserve">
     <value>Վերնագիր</value>
   </data>
-  <data name="legendItem_pendingChanges_added" xml:space="preserve">
+  <data name="legend_pendingChanges_added" xml:space="preserve">
     <value>Ավելացված: </value>
   </data>
-  <data name="legendItem_pendingChanges_deleted" xml:space="preserve">
+  <data name="legend_pendingChanges_deleted" xml:space="preserve">
     <value>Ջնջված: </value>
   </data>
-  <data name="legendItem_pendingChanges_save" xml:space="preserve">
+  <data name="legend_pendingChanges_save" xml:space="preserve">
     <value>Պահպանել փոփոխությունները</value>
   </data>
-  <data name="legendItem_pendingChanges_undo" xml:space="preserve">
+  <data name="legend_pendingChanges_undo" xml:space="preserve">
     <value>Չեղարկել փոփոխությունները</value>
   </data>
-  <data name="legendItem_pendingChanges_updated" xml:space="preserve">
+  <data name="legend_pendingChanges_updated" xml:space="preserve">
     <value>Թարմացված: </value>
   </data>
-  <data name="legendItem_reloadData" xml:space="preserve">
+  <data name="legend_item_reloadData" xml:space="preserve">
     <value>Վերաբեռնել տվյալները</value>
   </data>
   <data name="legend_clearAll" xml:space="preserve">
@@ -835,7 +835,7 @@
   <data name="legend_selectAll" xml:space="preserve">
     <value>Ընտրել բոլորը</value>
   </data>
-  <data name="manageAccount_changePassword" xml:space="preserve">
+  <data name="common_changePassword" xml:space="preserve">
     <value>Փոխել գաղտնաբառը</value>
   </data>
   <data name="mapExtent_common_title" xml:space="preserve">
@@ -1366,25 +1366,25 @@
   <data name="tile_provider_waze" xml:space="preserve">
     <value>WAZE</value>
   </data>
-  <data name="ui_header_attributeTable" xml:space="preserve">
+  <data name="common_header_attributeTable" xml:space="preserve">
     <value>Ատրիբուտների աղյուսակ</value>
   </data>
-  <data name="ui_header_baseMaps" xml:space="preserve">
+  <data name="common_header_baseMaps" xml:space="preserve">
     <value>Հիմնական քարտեզներ</value>
   </data>
-  <data name="ui_header_drawingLegend" xml:space="preserve">
+  <data name="common_header_drawingLegend" xml:space="preserve">
     <value>Գծագրեր</value>
   </data>
-  <data name="ui_header_layerLegend" xml:space="preserve">
+  <data name="common_header_layerLegend" xml:space="preserve">
     <value>Շերտեր</value>
   </data>
-  <data name="validation_msg_invalidEmail" xml:space="preserve">
+  <data name="message_validation_invalidEmail" xml:space="preserve">
     <value>Անվավեր էլ. փոստի հասցե</value>
   </data>
-  <data name="validation_msg_nullOrEmptyString" xml:space="preserve">
+  <data name="message_validation_nullOrEmptyString" xml:space="preserve">
     <value>Չի կարող լինել դատարկ</value>
   </data>
-  <data name="validation_msg_unknownError" xml:space="preserve">
+  <data name="message_validation_unknownError" xml:space="preserve">
     <value>Անհայտ բացառություն</value>
   </data>
   <data name="dialog_printPdf_title" xml:space="preserve">
@@ -1501,16 +1501,16 @@
   <data name="cmd_general_saveProjectAs" xml:space="preserve">
     <value>Պահպանել նախագիծը որպես</value>
   </data>
-  <data name="msg_project_confirmReplace" xml:space="preserve">
+  <data name="message_project_confirmReplace" xml:space="preserve">
     <value>Նախագիծը բացելիս ընթացիկ շերտերը և գծագրերը կփոխարինվեն։ Շարունակե՞լ:</value>
   </data>
-  <data name="msg_project_skippedLayers" xml:space="preserve">
+  <data name="message_project_skippedLayers" xml:space="preserve">
     <value>Հետևյալ տարրերը բաց են թողնվել, քանի որ դրանց աղբյուր ֆայլերը չեն գտնվել. {0}</value>
   </data>
-  <data name="msg_project_unsupportedVersion" xml:space="preserve">
+  <data name="message_project_unsupportedVersion" xml:space="preserve">
     <value>Այս նախագծի ֆայլը ստեղծվել է ավելի նոր տարբերակով և հնարավոր չէ բացել:</value>
   </data>
-  <data name="dialog_common_sectionCoordinateSystem" xml:space="preserve">
+  <data name="common_sectionCoordinateSystem" xml:space="preserve">
     <value>Կոորդինատային համակարգ</value>
   </data>
   <data name="dialog_printPdf_sectionDecorations" xml:space="preserve">
@@ -1519,19 +1519,19 @@
   <data name="dialog_printPdf_sectionPage" xml:space="preserve">
     <value>Էջի կարգավորում</value>
   </data>
-  <data name="dialog_geometryDetails_alsoZones" xml:space="preserve">
+  <data name="geometryDetails_alsoZones" xml:space="preserve">
     <value>(նաև՝ {0})</value>
   </data>
-  <data name="dialog_common_validationNoData" xml:space="preserve">
+  <data name="common_validationNoData" xml:space="preserve">
     <value>Նախ տեղադրեք տվյալները կամ ընտրեք ֆայլ</value>
   </data>
-  <data name="dialog_common_validationNoFile" xml:space="preserve">
+  <data name="common_validationNoFile" xml:space="preserve">
     <value>Նախ ընտրեք ֆայլ</value>
   </data>
-  <data name="dialog_common_validationNoSrs" xml:space="preserve">
+  <data name="common_validationNoSrs" xml:space="preserve">
     <value>Ընտրեք կոորդինատային համակարգ</value>
   </data>
-  <data name="dialog_common_validationUtmZone" xml:space="preserve">
+  <data name="common_validationUtmZone" xml:space="preserve">
     <value>UTM գոտին պետք է լինի 1-ի և 60-ի միջև</value>
   </data>
   <data name="theme_mode_title" xml:space="preserve">
@@ -1543,7 +1543,7 @@
   <data name="theme_mode_dark" xml:space="preserve">
     <value>Մուգ</value>
   </data>
-  <data name="dialog_common_apply" xml:space="preserve">
+  <data name="common_apply" xml:space="preserve">
     <value>Կիրառել</value>
   </data>
   <data name="dialog_symbology_resetToDefault" xml:space="preserve">
@@ -1612,7 +1612,7 @@
   <data name="featureTable_showUnsavedChanges" xml:space="preserve">
     <value>Ցույց տալ միայն չպահպանված փոփոխությունները</value>
   </data>
-  <data name="legendItem_zoomInToSeeAllFeatures" xml:space="preserve">
+  <data name="legend_item_zoomInToSeeAllFeatures" xml:space="preserve">
     <value>Ոչ բոլոր օբյեկտներն են ցուցադրված. այս տարածքում դրանք ավելի շատ են, քան կարելի է բեռնել միանգամից։ Բոլորը տեսնելու համար մեծացրեք</value>
   </data>
   <data name="serverLayerSettings_title" xml:space="preserve">
@@ -2347,7 +2347,7 @@
   <data name="textMarker_color_taupe" xml:space="preserve">
     <value>Մոխրաշագանակագույն</value>
   </data>
-  <data name="msg_drawingFile_openFailed" xml:space="preserve">
+  <data name="message_drawingFile_openFailed" xml:space="preserve">
     <value>Այս ֆայլերը հնարավոր չեղավ բացել որպես գծագրեր՝ {0}</value>
   </data>
   <data name="textMarker_tooltip_rotation" xml:space="preserve">
@@ -2647,10 +2647,10 @@
   <data name="dialog_generatedPassword_note" xml:space="preserve">
     <value>Խնդրեք օգտատիրոջը մուտք գործելուց հետո փոխել այս գաղտնաբառը։</value>
   </data>
-  <data name="notification_geometryIssues_found" xml:space="preserve">
+  <data name="message_geometryIssues_found" xml:space="preserve">
     <value>«{1}»-ում {0} օբյեկտ ունի երկրաչափական խնդիրներ։ Տե՛ս Շերտի կարգավորումներ › Երկրաչափություն։</value>
   </data>
-  <data name="notification_geometryIssues_orientationFixed" xml:space="preserve">
+  <data name="message_geometryIssues_orientationFixed" xml:space="preserve">
     <value>«{1}»-ի {0} օբյեկտում օղակների ուղղությունը շտկվեց։</value>
   </data>
   <data name="layerSettings_geometry_title" xml:space="preserve">
@@ -2758,10 +2758,10 @@
   <data name="geometryIssue_featureLabel" xml:space="preserve">
     <value>Օբյեկտ {0}</value>
   </data>
-  <data name="msg_geometryIssues_fixAndEdit" xml:space="preserve">
+  <data name="message_geometryIssues_fixAndEdit" xml:space="preserve">
     <value>Այս երկրաչափությունն ունի խնդիրներ՝ {0}։ Ուղղե՞լ և սկսել խմբագրումը։ Ուղղումը կիրառվում է խմբագրումն ավարտելիս։</value>
   </data>
-  <data name="msg_geometryIssues_cannotEdit" xml:space="preserve">
+  <data name="message_geometryIssues_cannotEdit" xml:space="preserve">
     <value>Այս երկրաչափությունը հնարավոր չէ խմբագրել, քանի որ այն հնարավոր չէ ուղղել՝ {0}։</value>
   </data>
   <data name="dialog_goto_quickEntryTooltip" xml:space="preserve">
@@ -2896,10 +2896,10 @@
   <data name="ribbon_vector_addFileGdbTooltip" xml:space="preserve">
     <value>Ավելացնել Esri ֆայլային գեոտվյալների բազայի (.gdb թղթապանակ) շերտերը։</value>
   </data>
-  <data name="msg_fileGdb_skipped" xml:space="preserve">
+  <data name="message_fileGdb_skipped" xml:space="preserve">
     <value>Այս շերտերը չեն ավելացվել՝</value>
   </data>
-  <data name="msg_fileGdb_nothingAdded" xml:space="preserve">
+  <data name="message_fileGdb_nothingAdded" xml:space="preserve">
     <value>Այս գեոտվյալների բազայից ոչ մի շերտ հնարավոր չեղավ ավելացնել։</value>
   </data>
   <data name="dialog_fileGdbPicker_title" xml:space="preserve">
@@ -4411,10 +4411,10 @@
   <data name="sketchBar_snapping_tooMany" xml:space="preserve">
     <value>Տեսադաշտում կպցման համար չափազանց շատ օբյեկտներ կան։ Մոտեցրեք։</value>
   </data>
-  <data name="settings_snapping_header" xml:space="preserve">
+  <data name="sketchBar_snapping_settingsHeader" xml:space="preserve">
     <value>Կպցում</value>
   </data>
-  <data name="settings_snapping_toleranceLabel" xml:space="preserve">
+  <data name="sketchBar_snapping_toleranceLabel" xml:space="preserve">
     <value>Կպցման հեռավորություն (պիքսել)</value>
   </data>
   <data name="sketchBar_snapping_toVertices" xml:space="preserve">
@@ -4477,7 +4477,7 @@
   <data name="sketchBar_aids_cursorBox_tip" xml:space="preserve">
     <value>Կետի կողքին ցույց է տալիս երկարությունը, անկյունը և ազիմուտը։ Սեղմեք L, A կամ B և մուտքագրեք արժեքը. Enter-ը դնում է կետը</value>
   </data>
-  <data name="notification_editVertices_zoomIn" xml:space="preserve">
+  <data name="message_editVertices_zoomIn" xml:space="preserve">
     <value>Տեսադաշտում {0}-ից ավելի գագաթ կա, ուստի դրանց բռնակները թաքցված են։ Խմբագրելու համար մեծացրեք։</value>
   </data>
   <data name="map_draw_notEnoughPoints" xml:space="preserve">

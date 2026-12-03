@@ -178,7 +178,7 @@
                                   PrimaryText="{Binding [sldGenerator_generate], Source={StaticResource Localization}}"
                                   PrimaryIconKind="AutoFix"
                                   PrimaryCommand="{Binding GenerateCommand}"
-                                  SecondaryText="{Binding [dialog_common_cancel], Source={StaticResource Localization}}"
+                                  SecondaryText="{Binding [common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CancelCommand}"/>
     </Grid>
 </maptor:LocalizedMetroWindow>

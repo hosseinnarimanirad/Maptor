@@ -176,9 +176,9 @@
                                   TertiaryText="{Binding [dialog_symbology_editInSld], Source={StaticResource Localization}}"
                                   TertiaryIconKind="Tune"
                                   TertiaryCommand="{Binding ShowAdvancedCommand}"
-                                  SecondaryText="{Binding [dialog_common_cancel], Source={StaticResource Localization}}"
+                                  SecondaryText="{Binding [common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CloseCommand}"
-                                  PrimaryText="{Binding [dialog_common_save], Source={StaticResource Localization}}"
+                                  PrimaryText="{Binding [common_save], Source={StaticResource Localization}}"
                                   PrimaryIconKind="CheckBold"
                                   PrimaryCommand="{Binding ApplyCommand}"/>
     </Grid>

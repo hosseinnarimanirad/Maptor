@@ -6,7 +6,7 @@
     xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
     xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
     Style="{StaticResource IRI.Maptor.Styles.MetroWindow.Dialog}"
-    Title="{Binding [dialog_geometryDetails_title], Source={StaticResource Localization}}"
+    Title="{Binding [geometryDetails_title], Source={StaticResource Localization}}"
     SizeToContent="Manual" ResizeMode="CanResizeWithGrip"
     Width="1000" Height="340" MinWidth="700" MinHeight="220"
     ShowMaxRestoreButton="True"

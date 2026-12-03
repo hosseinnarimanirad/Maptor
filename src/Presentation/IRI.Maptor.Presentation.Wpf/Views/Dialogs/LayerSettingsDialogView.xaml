@@ -92,7 +92,7 @@
 
         <!--settings apply live, so Close is the only action-->
         <dialogs:DialogFooterView Grid.Row="1" ShowSecondary="False"
-                                  PrimaryText="{Binding [dialog_common_close], Source={StaticResource Localization}}"
+                                  PrimaryText="{Binding [common_close], Source={StaticResource Localization}}"
                                   PrimaryIconKind="Close"/>
     </Grid>
 </mahApp:MetroWindow>

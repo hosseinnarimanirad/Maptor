@@ -296,7 +296,7 @@
                         <StackPanel Orientation="Horizontal">
                             <iconPacks:PackIconMaterial Kind="Close" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
-                                       Text="{Binding [dialog_common_cancel], Source={StaticResource Localization}}"/>
+                                       Text="{Binding [common_cancel], Source={StaticResource Localization}}"/>
                         </StackPanel>
                     </Button>
                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Primary}" Margin="0"

@@ -131,20 +131,20 @@
                         <!--Save and Cancel finish and cancel the edit, like the sketch bar's buttons-->
                         <Button DockPanel.Dock="Right" Margin="4,0,0,0"
                                 Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
-                                Content="{Binding [dialog_common_cancel], Source={StaticResource Localization}}"
+                                Content="{Binding [common_cancel], Source={StaticResource Localization}}"
                                 Command="{Binding CancelEditingCommand}"/>
                         <Button DockPanel.Dock="Right" Margin="8,0,0,0"
                                 Style="{StaticResource IRI.Maptor.Styles.Button.Primary.Small}"
-                                Content="{Binding [dialog_common_save], Source={StaticResource Localization}}"
+                                Content="{Binding [common_save], Source={StaticResource Localization}}"
                                 Command="{Binding SaveGeometryCommand}"/>
 
                         <!--the geometry as text (WKT, GeoJSON, KML, ...), in a pop-up: which format, which coordinate
                             system, the text, copy-->
                         <ToggleButton x:Name="formatToggle" DockPanel.Dock="Right" Style="{StaticResource headerToggle}"
-                                      ToolTip="{Binding [dialog_geometryDetails_format], Source={StaticResource Localization}}">
+                                      ToolTip="{Binding [geometryDetails_format], Source={StaticResource Localization}}">
                             <StackPanel Orientation="Horizontal">
                                 <iconPacks:PackIconMaterial Kind="CodeBraces" Style="{StaticResource headerToggleIcon}"/>
-                                <TextBlock Text="{Binding [dialog_geometryDetails_format], Source={StaticResource Localization}}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [geometryDetails_format], Source={StaticResource Localization}}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </ToggleButton>
                         <Popup IsOpen="{Binding IsChecked, ElementName=formatToggle}"
@@ -158,8 +158,8 @@
                                 <StackPanel>
                                     <DockPanel Margin="0,0,0,6">
                                         <Button DockPanel.Dock="Right" Command="{Binding CopySelectedFormat}"
-                                                ToolTip="{Binding [dialog_geometryDetails_copy], Source={StaticResource Localization}}"
-                                                AutomationProperties.Name="{Binding [dialog_geometryDetails_copy], Source={StaticResource Localization}}"
+                                                ToolTip="{Binding [geometryDetails_copy], Source={StaticResource Localization}}"
+                                                AutomationProperties.Name="{Binding [geometryDetails_copy], Source={StaticResource Localization}}"
                                                 Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}">
                                             <iconPacks:PackIconMaterial Kind="ContentCopy"/>
                                         </Button>
@@ -172,7 +172,7 @@
                                                   Style="{StaticResource IRI.Maptor.Styles.ComboBox.Small.Latin}"
                                                   VerticalAlignment="Center" Margin="6,0"
                                                   IsEnabled="{Binding CanChooseFormatSystem}"
-                                                  ToolTip="{Binding [dialog_common_sectionCoordinateSystem], Source={StaticResource Localization}}"
+                                                  ToolTip="{Binding [common_sectionCoordinateSystem], Source={StaticResource Localization}}"
                                                   SelectedItem="{Binding SelectedFormatSystem, Mode=TwoWay}"/>
                                     </DockPanel>
                                     <!--read-only but selectable, so it can be copied by hand as well as with the button-->
@@ -349,7 +349,7 @@
 
                         <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="VectorPolygon"
                                                     Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CardHeader}"
-                                                    ToolTip="{Binding [dialog_geometryDetails_title], Source={StaticResource Localization}}"/>
+                                                    ToolTip="{Binding [geometryDetails_title], Source={StaticResource Localization}}"/>
 
                         <!--the summary; area and length follow a vertex while it is dragged-->
                         <StackPanel Orientation="Horizontal" ClipToBounds="True" VerticalAlignment="Center" Margin="4,0,0,0">
@@ -371,12 +371,12 @@
                             </TextBlock>
 
                             <TextBlock Style="{StaticResource GeometryStatLabel}"
-                                       Text="{Binding [dialog_geometryDetails_numberOfPoints], Source={StaticResource Localization}}"/>
+                                       Text="{Binding [geometryDetails_numberOfPoints], Source={StaticResource Localization}}"/>
                             <TextBlock Style="{StaticResource GeometryStatValue}"
                                        Text="{Binding NumberOfPoints, Converter={StaticResource localizedNumberConverter}}"/>
 
                             <TextBlock Style="{StaticResource GeometryStatLabel}"
-                                       Text="{Binding [dialog_geometryDetails_numberOfGeometries], Source={StaticResource Localization}}"/>
+                                       Text="{Binding [geometryDetails_numberOfGeometries], Source={StaticResource Localization}}"/>
                             <TextBlock Style="{StaticResource GeometryStatValue}"
                                        Text="{Binding NumberOfGeometries, Converter={StaticResource localizedNumberConverter}}"/>
 
@@ -413,7 +413,7 @@
                                 <TextBlock.Text>
                                     <MultiBinding Converter="{StaticResource localizedFormatConverter}">
                                         <Binding Path="UtmZones" Converter="{StaticResource collectionToStringConverter}"/>
-                                        <Binding Path="[dialog_geometryDetails_alsoZones]" Source="{StaticResource Localization}"/>
+                                        <Binding Path="[geometryDetails_alsoZones]" Source="{StaticResource Localization}"/>
                                     </MultiBinding>
                                 </TextBlock.Text>
                             </TextBlock>

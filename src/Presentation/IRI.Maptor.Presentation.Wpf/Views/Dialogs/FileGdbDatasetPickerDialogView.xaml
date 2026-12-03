@@ -119,7 +119,7 @@
 
         <dialogs:DialogFooterView Grid.Row="3"
                                   StatusText="{Binding StatusText}"
-                                  SecondaryText="{Binding [dialog_common_cancel], Source={StaticResource Localization}}"
+                                  SecondaryText="{Binding [common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CancelCommand}"
                                   PrimaryText="{Binding [dialog_fileGdbPicker_add], Source={StaticResource Localization}}"
                                   PrimaryIconKind="Plus"

@@ -48,18 +48,18 @@
                 </Grid.ColumnDefinitions>
                 <iconPacks:PackIconMaterial Kind="File" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}"/>
                 <TextBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal.En}"
-                         mahApp:TextBoxHelper.Watermark="{Binding [dialog_common_fileWatermark], Source={StaticResource Localization}}"
+                         mahApp:TextBoxHelper.Watermark="{Binding [common_fileWatermark], Source={StaticResource Localization}}"
                          Text="{Binding FilePath, Mode=OneWay}" IsReadOnly="True"/>
                 <Button Grid.Column="2" x:Name="browseButton"
-                        ToolTip="{Binding [dialog_common_browse], Source={StaticResource Localization}}"
-                        AutomationProperties.Name="{Binding [dialog_common_browse], Source={StaticResource Localization}}"
+                        ToolTip="{Binding [common_browse], Source={StaticResource Localization}}"
+                        AutomationProperties.Name="{Binding [common_browse], Source={StaticResource Localization}}"
                         Command="{Binding BrowseCommand}"
                         Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}">
                     <iconPacks:PackIconMaterial Kind="FileSearchOutline"/>
                 </Button>
                 <Button Grid.Column="3"
-                         ToolTip="{Binding [dialog_common_removeFile], Source={StaticResource Localization}}"
-                         AutomationProperties.Name="{Binding [dialog_common_removeFile], Source={StaticResource Localization}}"
+                         ToolTip="{Binding [common_removeFile], Source={StaticResource Localization}}"
+                         AutomationProperties.Name="{Binding [common_removeFile], Source={StaticResource Localization}}"
                          Command="{Binding RemoveFileCommand}"
                          Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
                          >
@@ -196,9 +196,9 @@
         <Border Grid.Row="4" Style="{StaticResource IRI.Maptor.Styles.Border.Card}">
             <StackPanel Orientation="Horizontal">
                 <iconPacks:PackIconPhosphorIcons Kind="ListNumbers" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"/>
-                <TextBlock Text="{Binding [dialog_common_xyOrder], Source={StaticResource Localization}}"
+                <TextBlock Text="{Binding [common_xyOrder], Source={StaticResource Localization}}"
                             VerticalAlignment="Center" Margin="8,0,0,0" FontWeight="Bold"/>
-                <CheckBox Content="{Binding [dialog_common_eastingFirst], Source={StaticResource Localization}}"
+                <CheckBox Content="{Binding [common_eastingFirst], Source={StaticResource Localization}}"
                             IsChecked="{Binding IsLongitudeFirst, Mode=TwoWay}"
                           Style="{StaticResource IRI.Maptor.Styles.CheckBox.Normal}"/>
             </StackPanel>
@@ -240,7 +240,7 @@
         <!-- Buttons -->
         <dialogs:DialogFooterView Grid.Row="7"
                                   StatusText="{Binding ValidationMessage}"
-                                  SecondaryText="{Binding [dialog_common_cancel], Source={StaticResource Localization}}"
+                                  SecondaryText="{Binding [common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CancelCommand}"
                                   PrimaryText="{Binding [common_open], Source={StaticResource Localization}}"
                                   PrimaryIconKind="FolderOpen"

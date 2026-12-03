@@ -36,7 +36,7 @@
         <Button Grid.ColumnSpan="7" Margin="4" Command="{Binding DrawGeometryCommand}"  HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0">
                 <iconPacks:PackIconMaterial Kind="FountainPenTip" Width="16" Foreground="{DynamicResource MahApps.Brushes.Accent}" />
-                <TextBlock Text="{Binding [input_drawFeatureOnMap], Source={StaticResource Localization}}" VerticalAlignment="Center" Margin="2,0"/>
+                <TextBlock Text="{Binding [mapPanel_input_drawFeatureOnMap], Source={StaticResource Localization}}" VerticalAlignment="Center" Margin="2,0"/>
             </StackPanel>
         </Button>
 
@@ -48,8 +48,8 @@
         <ComboBox Name="coordinateType" Grid.Column="0" HorizontalAlignment="Left" FontWeight="Bold" VerticalAlignment="Center" SelectedIndex="0"
                   Width="100" SelectionChanged="coordinateType_SelectionChanged" 
                   IsEnabled="{Binding PointCollection.Count, Converter={StaticResource isLessThanConverter}, ConverterParameter=1}" Grid.Row="1" >
-            <ComboBoxItem Content="{Binding [input_geodetic], Source={StaticResource Localization}}"/>
-            <ComboBoxItem Content="{Binding [input_utm], Source={StaticResource Localization}}"/>
+            <ComboBoxItem Content="{Binding [mapPanel_input_geodetic], Source={StaticResource Localization}}"/>
+            <ComboBoxItem Content="{Binding [mapPanel_input_utm], Source={StaticResource Localization}}"/>
         </ComboBox>
         <TextBox Name="x" Grid.Column="1" FlowDirection="LeftToRight" VerticalAlignment="Center" MinWidth="72" Grid.Row="1"></TextBox>
         <Label Grid.Column="2" VerticalAlignment="Center" Grid.Row="1">Y:</Label>
@@ -62,7 +62,7 @@
                 Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}">
             <iconPacks:PackIconMaterial Kind="Plus" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
         </Button>
-        <Label Name="note" Grid.Row="4" Grid.ColumnSpan="5" FontStyle="Italic" Foreground="DarkGray" Content="{Binding [input_coordinateNote], Source={StaticResource Localization}}"/>
+        <Label Name="note" Grid.Row="4" Grid.ColumnSpan="5" FontStyle="Italic" Foreground="DarkGray" Content="{Binding [mapPanel_input_coordinateNote], Source={StaticResource Localization}}"/>
         <DataGrid Name="pointList" AutoGenerateColumns="False" AlternatingRowBackground="LightBlue" ItemsSource="{Binding PointCollection}"
                   Grid.ColumnSpan="7" CanUserDeleteRows="True" Grid.Row="3" IsReadOnly="True" CanUserSortColumns="False">
             <DataGrid.Columns>

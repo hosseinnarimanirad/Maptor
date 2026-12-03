@@ -2979,7 +2979,7 @@ public abstract class MapViewModelBase : ViewModelBase
         }
 
         if (failed.Count > 0)
-            await DialogService.ShowMessageAsync(string.Format(LocalizationManager.Instance["msg_drawingFile_openFailed"], string.Join(", ", failed)), null, owner);
+            await DialogService.ShowMessageAsync(string.Format(LocalizationManager.Instance["message_drawingFile_openFailed"], string.Join(", ", failed)), null, owner);
     }
 
     // writes every drawing, geometry and text, as its own .mtd file
@@ -3510,12 +3510,12 @@ public abstract class MapViewModelBase : ViewModelBase
 
         if (result.Outcome != GeometryRepairOutcome.Repaired)
         {
-            await DialogService.ShowMessageAsync(string.Format(LocalizationManager.Instance["msg_geometryIssues_cannotEdit"], problems), null);
+            await DialogService.ShowMessageAsync(string.Format(LocalizationManager.Instance["message_geometryIssues_cannotEdit"], problems), null);
 
             return null;
         }
 
-        var answer = await DialogService.ShowYesNoDialogAsync(string.Format(LocalizationManager.Instance["msg_geometryIssues_fixAndEdit"], problems));
+        var answer = await DialogService.ShowYesNoDialogAsync(string.Format(LocalizationManager.Instance["message_geometryIssues_fixAndEdit"], problems));
 
         return answer == true ? result.RepairedGeometry : null;
     }
@@ -5587,8 +5587,8 @@ public abstract class MapViewModelBase : ViewModelBase
 
         // the notification draws text as given, so the counts are localized here (Persian digits in Persian)
         var message = report.NeedsUserDecision
-            ? string.Format(LocalizationManager.Instance["notification_geometryIssues_found"], LocalizationManager.GetLocalizedNumberString(report.InvalidFeatureCount), layerName)
-            : string.Format(LocalizationManager.Instance["notification_geometryIssues_orientationFixed"], LocalizationManager.GetLocalizedNumberString(report.AutomaticallyFixedFeatureCount), layerName);
+            ? string.Format(LocalizationManager.Instance["message_geometryIssues_found"], LocalizationManager.GetLocalizedNumberString(report.InvalidFeatureCount), layerName)
+            : string.Format(LocalizationManager.Instance["message_geometryIssues_orientationFixed"], LocalizationManager.GetLocalizedNumberString(report.AutomaticallyFixedFeatureCount), layerName);
 
         DialogService.ShowNotification(message);
 
@@ -5715,7 +5715,7 @@ public abstract class MapViewModelBase : ViewModelBase
         if (string.IsNullOrWhiteSpace(fileName) || !File.Exists(fileName))
             return;
 
-        var confirmed = await DialogService.ShowYesNoDialogAsync(IRI.Maptor.Presentation.Core.Properties.Resources.msg_project_confirmReplace, owner);
+        var confirmed = await DialogService.ShowYesNoDialogAsync(IRI.Maptor.Presentation.Core.Properties.Resources.message_project_confirmReplace, owner);
 
         if (confirmed != true)
             return;
@@ -5733,7 +5733,7 @@ public abstract class MapViewModelBase : ViewModelBase
 
             if (project is null || project.FormatVersion > MapProjectFile.SupportedFormatVersion)
             {
-                await DialogService.ShowMessageAsync(IRI.Maptor.Presentation.Core.Properties.Resources.msg_project_unsupportedVersion, null, owner);
+                await DialogService.ShowMessageAsync(IRI.Maptor.Presentation.Core.Properties.Resources.message_project_unsupportedVersion, null, owner);
 
                 return;
             }
@@ -5747,7 +5747,7 @@ public abstract class MapViewModelBase : ViewModelBase
             if (result.SkippedLayers.Count > 0)
             {
                 var message = string.Format(
-                    IRI.Maptor.Presentation.Core.Properties.Resources.msg_project_skippedLayers,
+                    IRI.Maptor.Presentation.Core.Properties.Resources.message_project_skippedLayers,
                     string.Join(", ", result.SkippedLayers));
 
                 await DialogService.ShowMessageAsync(message, null, owner);
@@ -7644,7 +7644,7 @@ public abstract class MapViewModelBase : ViewModelBase
 
         var lines = new List<string>
         {
-            LocalizationManager.Instance[addedCount == 0 ? "msg_fileGdb_nothingAdded" : "msg_fileGdb_skipped"]
+            LocalizationManager.Instance[addedCount == 0 ? "message_fileGdb_nothingAdded" : "message_fileGdb_skipped"]
         };
 
         if (skipped.Count > 0)

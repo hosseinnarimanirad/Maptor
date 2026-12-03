@@ -59,7 +59,7 @@
                 <Button Margin="4" Content="{Binding [dialog_userSignUp_createUser], Source={StaticResource Localization}}"
                         Style="{StaticResource IRI.Maptor.Styles.Button.Primary.Large}" FontSize="16"
                         Command="{Binding SignUpCommand}" CommandParameter="{Binding ElementName=userNameSignUpView}"/>
-                <Button Margin="4" Content="{Binding [dialog_common_cancel], Source={StaticResource Localization}}" FontSize="16" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Large}"
+                <Button Margin="4" Content="{Binding [common_cancel], Source={StaticResource Localization}}" FontSize="16" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Large}"
                         Command="{Binding CancelCommand}">
 
                 </Button>

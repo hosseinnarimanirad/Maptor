@@ -61,7 +61,7 @@
                     <Expander.Header>
                         <StackPanel Orientation="Horizontal">
                             <iconPacks:PackIconMaterial Kind="Map" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CardHeader}" />
-                            <TextBlock Text="{Binding [ui_header_baseMaps], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderTitle}" />
+                            <TextBlock Text="{Binding [common_header_baseMaps], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderTitle}" />
                         </StackPanel>
                     </Expander.Header>
                     <!-- ComboBox.Normal switches to the Persian font when the language is Persian -->
@@ -72,7 +72,7 @@
                     <Expander.Header>
                         <StackPanel Orientation="Horizontal">
                             <iconPacks:PackIconPhosphorIcons Kind="MapPinPlusFill" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.CardHeader}" />
-                            <TextBlock Text="{Binding [ui_header_drawingLegend], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderTitle}" />
+                            <TextBlock Text="{Binding [common_header_drawingLegend], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderTitle}" />
                         </StackPanel>
                     </Expander.Header>
                     <maptor:MapDrawingLegendView MinHeight="90" />
@@ -82,7 +82,7 @@
                     <Expander.Header>
                         <StackPanel Orientation="Horizontal">
                             <iconPacks:PackIconPhosphorIcons Kind="StackFill" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.CardHeader}" />
-                            <TextBlock Text="{Binding [ui_header_layerLegend], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderTitle}" />
+                            <TextBlock Text="{Binding [common_header_layerLegend], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderTitle}" />
                         </StackPanel>
                     </Expander.Header>
                     <maptor:MapLegendView LegendViewModel="{Binding LegendViewModel}" />

@@ -260,7 +260,7 @@
 
                                     <!--the user's drawings: one entry for all of them, above the layers-->
                                     <CheckBox IsChecked="{Binding IsDrawingsChecked, Mode=TwoWay}"
-                                              Content="{Binding [ui_header_drawingLegend], Source={StaticResource Localization}}"/>
+                                              Content="{Binding [common_header_drawingLegend], Source={StaticResource Localization}}"/>
 
                                     <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto"
                                                   HorizontalScrollBarVisibility="Disabled" Focusable="False">

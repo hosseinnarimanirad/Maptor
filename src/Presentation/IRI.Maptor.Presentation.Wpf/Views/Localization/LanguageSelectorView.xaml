@@ -18,7 +18,7 @@
     <Border Background="{DynamicResource MahApps.Brushes.ThemeBackground}" Padding="8" FlowDirection="LeftToRight"  
             Effect="{DynamicResource MahApps.Effects.DropShadow}"> 
         <StackPanel>
-            <TextBlock Text="{Binding [languageSelector_title], Source={StaticResource Localization}}" FontWeight="SemiBold" Margin="0,0,0,8"
+            <TextBlock Text="{Binding [common_language], Source={StaticResource Localization}}" FontWeight="SemiBold" Margin="0,0,0,8"
                        FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.BodyLarge}"/>
             <!--Buttons, not a ListBox: a ListBox selects on mouse-down and keeps selecting while the button is held,
                 so when the new language mirrors the window (and moves this pop-up) the item that lands under the

@@ -91,12 +91,12 @@
         <!--footer: [Apply][Cancel][OK]-->
         <dialogs:DialogFooterView Grid.Row="2"
                                   ShowTertiary="True"
-                                  TertiaryText="{Binding [dialog_common_apply], Source={StaticResource Localization}}"
+                                  TertiaryText="{Binding [common_apply], Source={StaticResource Localization}}"
                                   TertiaryIconKind="Check"
                                   TertiaryCommand="{Binding ApplyCommand}"
-                                  SecondaryText="{Binding [dialog_common_cancel], Source={StaticResource Localization}}"
+                                  SecondaryText="{Binding [common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CancelCommand}"
-                                  PrimaryText="{Binding [dialog_common_ok], Source={StaticResource Localization}}"
+                                  PrimaryText="{Binding [common_ok], Source={StaticResource Localization}}"
                                   PrimaryIconKind="CheckBold"
                                   PrimaryCommand="{Binding OkCommand}"/>
     </Grid>

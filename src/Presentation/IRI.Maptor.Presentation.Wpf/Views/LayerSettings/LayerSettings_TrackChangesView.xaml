@@ -179,7 +179,7 @@
                     <StackPanel Orientation="Horizontal">
                         <iconPacks:PackIconMaterial Kind="ContentSave" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
-                                   Text="{Binding [dialog_common_save], Source={StaticResource Localization}}"/>
+                                   Text="{Binding [common_save], Source={StaticResource Localization}}"/>
                     </StackPanel>
                 </Button>
             </StackPanel>

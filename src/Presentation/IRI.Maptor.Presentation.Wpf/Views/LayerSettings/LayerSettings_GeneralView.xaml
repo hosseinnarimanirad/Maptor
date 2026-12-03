@@ -58,7 +58,7 @@
                     <StackPanel Orientation="Horizontal">
                         <iconPacks:PackIconMaterial Kind="FolderOpen" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"  />
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
-                                   Text="{Binding [dialog_common_browseFolder], Source={StaticResource Localization}}"/>
+                                   Text="{Binding [common_browseFolder], Source={StaticResource Localization}}"/>
                     </StackPanel>
                 </Button>
                 <TextBlock Text="{Binding DataSource.SourceAddress}" HorizontalAlignment="Stretch" Width="auto"
@@ -77,7 +77,7 @@
                     <StackPanel Orientation="Horizontal">
                         <iconPacks:PackIconMaterial Kind="Refresh" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"  />
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
-                                   Text="{Binding [legendItem_reloadData], Source={StaticResource Localization}}"/>
+                                   Text="{Binding [legend_item_reloadData], Source={StaticResource Localization}}"/>
                     </StackPanel>
                 </Button>
                 <TextBlock Text="{Binding DataSource.DataSourceKind}" HorizontalAlignment="Left"/>

@@ -12,7 +12,7 @@
                 d:DataContext="{d:DesignInstance Type=viewModel:DialogViewModel, IsDesignTimeCreatable=True}"
                 Style="{StaticResource IRI.Maptor.Styles.MetroWindow.Dialog}"
                 ShowCloseButton="False" MinWidth="400"
-                Title="{Binding [dialog_common_confirmTitle], Source={StaticResource Localization}}"
+                Title="{Binding [common_confirmTitle], Source={StaticResource Localization}}"
                 WindowStartupLocation="CenterOwner">
     <Grid Margin="{StaticResource IRI.Maptor.Styles.Thickness.DialogContent}">
         <Grid.Resources>
@@ -44,15 +44,15 @@
             <TextBlock Text="{Binding Message}"
                        Visibility="{Binding HasMessage, Converter={StaticResource boolToVisibilityConverter}}"
                        VerticalAlignment="Center" MaxWidth="500" TextWrapping="Wrap"/>
-            <TextBlock Text="{Binding [dialog_common_areYouSure], Source={StaticResource Localization}}"
+            <TextBlock Text="{Binding [common_areYouSure], Source={StaticResource Localization}}"
                        VerticalAlignment="Center" MaxWidth="500" TextWrapping="Wrap" 
                        Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
         </StackPanel>
          
         <dialogs:DialogFooterView Grid.Row="1" Grid.ColumnSpan="2"
-                                  SecondaryText="{Binding [dialog_common_no], Source={StaticResource Localization}}"
+                                  SecondaryText="{Binding [common_no], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding SecondOptionCommand}"
-                                  PrimaryText="{Binding [dialog_common_yes], Source={StaticResource Localization}}"
+                                  PrimaryText="{Binding [common_yes], Source={StaticResource Localization}}"
                                   PrimaryIconKind="CheckBold"
                                   PrimaryCommand="{Binding FirstOptionCommand}"/>
     </Grid>

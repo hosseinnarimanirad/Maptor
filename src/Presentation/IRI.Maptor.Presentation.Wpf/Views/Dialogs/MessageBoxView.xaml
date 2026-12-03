@@ -65,7 +65,7 @@
                           Margin="0,0,8,0" VerticalAlignment="Center" 
                           Fill="{DynamicResource MahApps.Brushes.IdealForeground}"-->
                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
-                               Text="{Binding [dialog_common_ok], Source={StaticResource Localization}}"/>
+                               Text="{Binding [common_ok], Source={StaticResource Localization}}"/>
                 </StackPanel>
             </Button>
         </StackPanel>

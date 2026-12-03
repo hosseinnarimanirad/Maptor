@@ -242,17 +242,17 @@
                 </Expander>
 
                 <!--drawing legend-->
-                <Expander x:Name="drawingsExpander" Grid.Row="4" Header="{Binding [ui_header_drawingLegend], Source={StaticResource Localization}}">
+                <Expander x:Name="drawingsExpander" Grid.Row="4" Header="{Binding [common_header_drawingLegend], Source={StaticResource Localization}}">
                     <maptor:MapDrawingLegendView MinHeight="90"  />
                 </Expander>
 
                 <!--layer legend-->
-                <Expander Grid.Row="5" Header="{Binding [ui_header_layerLegend], Source={StaticResource Localization}}">
+                <Expander Grid.Row="5" Header="{Binding [common_header_layerLegend], Source={StaticResource Localization}}">
                     <maptor:MapLegendView LegendViewModel="{Binding LegendViewModel}"  />
                 </Expander>
 
                 <!--attribute table-->
-                <Expander Grid.Row="6" Header="{Binding [ui_header_attributeTable], Source={StaticResource Localization}}" MaxHeight="260">
+                <Expander Grid.Row="6" Header="{Binding [common_header_attributeTable], Source={StaticResource Localization}}" MaxHeight="260">
                     <maptor:FeatureTabControl/>
                 </Expander>
 

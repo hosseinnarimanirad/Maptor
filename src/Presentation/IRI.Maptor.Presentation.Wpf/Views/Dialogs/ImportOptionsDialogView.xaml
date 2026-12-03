@@ -159,17 +159,17 @@
 
                 <ToggleButton DockPanel.Dock="Right" IsChecked="{Binding IsPrettyJson, Mode=TwoWay}"
                               Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}" FlowDirection="LeftToRight"
-                              ToolTip="{Binding [dialog_common_formatJson], Source={StaticResource Localization}}"
-                              AutomationProperties.Name="{Binding [dialog_common_formatJson], Source={StaticResource Localization}}"
+                              ToolTip="{Binding [common_formatJson], Source={StaticResource Localization}}"
+                              AutomationProperties.Name="{Binding [common_formatJson], Source={StaticResource Localization}}"
                               Visibility="{Binding ShowsPrettyJson, Converter={StaticResource boolToVisibilityConverter}}">
                     <iconPacks:PackIconMaterial Kind="FileTree" Margin="0" Width="24" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                 </ToggleButton>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
                             Visibility="{Binding ShowsLongitudeFirst, Converter={StaticResource boolToVisibilityConverter}}">
-                    <TextBlock Text="{Binding [dialog_common_xyOrder], Source={StaticResource Localization}}"
+                    <TextBlock Text="{Binding [common_xyOrder], Source={StaticResource Localization}}"
                                VerticalAlignment="Center" Margin="8,0" FontWeight="Bold"/>
-                    <CheckBox Content="{Binding [dialog_common_eastingFirst], Source={StaticResource Localization}}"
+                    <CheckBox Content="{Binding [common_eastingFirst], Source={StaticResource Localization}}"
                               Style="{StaticResource IRI.Maptor.Styles.CheckBox.Normal}"
                               IsChecked="{Binding IsLongitudeFirst, Mode=TwoWay}"/>
                 </StackPanel>
@@ -338,7 +338,7 @@
 
         <dialogs:DialogFooterView Grid.Row="7"
                                   StatusText="{Binding ValidationMessage}"
-                                  SecondaryText="{Binding [dialog_common_cancel], Source={StaticResource Localization}}"
+                                  SecondaryText="{Binding [common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CancelCommand}"
                                   PrimaryText="{Binding [common_open], Source={StaticResource Localization}}"
                                   PrimaryIconKind="FolderOpen"

@@ -35,8 +35,8 @@
                                         Foreground="{DynamicResource MahApps.Brushes.Accent}"/>
             <Button x:Name="closeButton" DockPanel.Dock="Right" Margin="10,0,0,0" VerticalAlignment="Center"
                     Style="{StaticResource IRI.Maptor.Styles.Button.IconSquare}" Focusable="False"
-                    ToolTip="{Binding [dialog_common_close], Source={StaticResource Localization}}"
-                    AutomationProperties.Name="{Binding [dialog_common_close], Source={StaticResource Localization}}"
+                    ToolTip="{Binding [common_close], Source={StaticResource Localization}}"
+                    AutomationProperties.Name="{Binding [common_close], Source={StaticResource Localization}}"
                     Click="OnCloseClick">
                 <iconPacks:PackIconMaterial Kind="Close" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}" Margin="0"/>
             </Button>

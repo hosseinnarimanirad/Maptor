@@ -545,7 +545,7 @@
                                    Text="{Binding [geometryDetails_tools_simplify], Source={StaticResource Localization}}"/>
                         <DockPanel Margin="6,0,6,0">
                             <Button DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Button.Primary.Small}" Margin="6,0,0,0"
-                                    Content="{Binding [dialog_common_apply], Source={StaticResource Localization}}"
+                                    Content="{Binding [common_apply], Source={StaticResource Localization}}"
                                     Command="{Binding SimplifyCommand}"/>
                             <mahApp:NumericUpDown DockPanel.Dock="Right" Width="90" Minimum="0" Interval="0.5"
                                                   Value="{Binding SimplifyTolerance, Mode=TwoWay}"
@@ -591,7 +591,7 @@
                         </Grid>
                         <DockPanel Margin="6,6,6,2">
                             <Button DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Button.Primary.Small}" Margin="6,0,0,0" VerticalAlignment="Top"
-                                    Content="{Binding [dialog_common_apply], Source={StaticResource Localization}}"
+                                    Content="{Binding [common_apply], Source={StaticResource Localization}}"
                                     Command="{Binding MoveCommand}"/>
                             <TextBlock Style="{StaticResource toolLabel}" TextWrapping="Wrap"
                                        FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"
