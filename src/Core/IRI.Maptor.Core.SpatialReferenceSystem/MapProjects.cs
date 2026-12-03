@@ -871,7 +871,11 @@ public static class MapProjects
     {
         int centralMeridian = CalculateCentralMeridian(zone);
 
-        double tempLongitude = geodeticPoint.X - centralMeridian;
+        // The difference the short way round. A longitude a hair past the antimeridian (180.0000001,
+        // or -180.0000001) or a whole turn away is in zone 60 or 1 by FindUtmZone, but a plain
+        // subtraction puts it some 357 degrees from that zone's central meridian, and the series
+        // below then gives an easting tens of thousands of kilometres off.
+        double tempLongitude = NormalizeLongitude(geodeticPoint.X - centralMeridian);
 
         Point result = GeodeticToTransverseMercator(new Point(tempLongitude, geodeticPoint.Y), ellipsoid);
 

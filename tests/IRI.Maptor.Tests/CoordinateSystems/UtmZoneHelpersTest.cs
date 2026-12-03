@@ -1,5 +1,6 @@
 using System;
 
+using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
 
 using Xunit;
@@ -173,6 +174,60 @@ public class UtmZoneHelpersTest
     public void NormalizeLongitude_NonFinite_IsNaN(double longitude)
     {
         Assert.True(double.IsNaN(MapProjects.NormalizeLongitude(longitude)));
+    }
+
+    #endregion
+
+    #region GeodeticToUTM at the antimeridian
+
+    /// <summary>
+    /// The antimeridian is the west edge of zone 1 and the east edge of zone 60, three degrees
+    /// from either central meridian, so its easting is the edge value of a zone. A longitude that
+    /// reaches it a hair past ±180 (a round trip through web Mercator does that) or a whole turn
+    /// away used to be measured from the central meridian the long way round, about 357 degrees,
+    /// and came out tens of thousands of kilometres off.
+    /// </summary>
+    [Theory]
+    [InlineData(-180.0)]
+    [InlineData(-180.00000000001)]
+    [InlineData(-179.99999999999)]
+    [InlineData(180.0)]
+    [InlineData(180.00000000001)]
+    [InlineData(179.99999999999)]
+    [InlineData(540.0)]
+    [InlineData(-540.0)]
+    public void GeodeticToUTM_AtTheAntimeridian_GivesAZoneEdgeEasting(double longitude)
+    {
+        foreach (var latitude in new[] { 0.0, 40.0, -40.0 })
+        {
+            var edge = MapProjects.GeodeticToUTM(new Point(-174.0 - 1e-9, latitude), Ellipsoids.WGS84, latitude >= 0);
+
+            var utm = MapProjects.GeodeticToUTM(new Point(longitude, latitude), Ellipsoids.WGS84, latitude >= 0);
+
+            // west edge of zone 1, or its mirror image, the east edge of zone 60
+            var expected = MapProjects.FindUtmZone(longitude) == 1 ? 1_000_000 - edge.X : edge.X;
+
+            Assert.Equal(expected, utm.X, 2);
+            Assert.Equal(edge.Y, utm.Y, 2);
+        }
+    }
+
+    /// <summary>A position given a whole turn away is the same position.</summary>
+    [Theory]
+    [InlineData(51.3, 35.7)]
+    [InlineData(-74.0, 40.7)]
+    [InlineData(2.3, -48.9)]
+    public void GeodeticToUTM_IgnoresWholeTurns(double longitude, double latitude)
+    {
+        var expected = MapProjects.GeodeticToUTM(new Point(longitude, latitude), Ellipsoids.WGS84, latitude >= 0);
+
+        foreach (var turned in new[] { longitude + 360, longitude - 360 })
+        {
+            var utm = MapProjects.GeodeticToUTM(new Point(turned, latitude), Ellipsoids.WGS84, latitude >= 0);
+
+            Assert.Equal(expected.X, utm.X, 3);
+            Assert.Equal(expected.Y, utm.Y, 3);
+        }
     }
 
     #endregion

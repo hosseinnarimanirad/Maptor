@@ -320,9 +320,8 @@ public class CoordinatePanelViewModelTest
             Assert.NotEmpty(item.YWidthText);
             Assert.DoesNotContain(item.XWidthText, c => char.IsDigit(c) && c != '8');
 
-            // Not from exactly -180: UTM there comes out as an easting of -61 million, a fault of the
-            // projection at the antimeridian, not of the panel.
-            for (var longitude = -179.95; longitude < 180.0; longitude += 7.3)
+            // From the antimeridian itself: UTM used to come out there as an easting of -61 million.
+            for (var longitude = -180.0; longitude < 180.0; longitude += 7.3)
             {
                 for (var latitude = -84.0; latitude <= 84.0; latitude += 5.9)
                 {
