@@ -280,10 +280,49 @@ public class RasterSymbolizer : Symbolizer
     public bool ShouldSerializeOpacity() => Opacity.HasValue;
 }
 
+/// <summary>
+/// A label's content: one PropertyName, or fixed text mixed with PropertyName (and Literal)
+/// elements, in the order written. <see cref="SldLabelTemplate"/> turns it into a label template and back.
+/// </summary>
 public class Label
 {
-    [XmlElement("PropertyName", Namespace = SldNamespaces.OGC)]
-    public string PropertyName { get; set; }
+    /// <summary>In document order: a <see cref="string"/> (text), a <see cref="LabelPropertyName"/> or a <see cref="LabelLiteral"/>.</summary>
+    [XmlElement("PropertyName", typeof(LabelPropertyName), Namespace = SldNamespaces.OGC)]
+    [XmlElement("Literal", typeof(LabelLiteral), Namespace = SldNamespaces.OGC)]
+    [XmlText(typeof(string))]
+    public object[] Items { get; set; }
+
+    /// <summary>The first (usually the only) property the label names. Setting it makes the label that property alone.</summary>
+    [XmlIgnore]
+    public string PropertyName
+    {
+        get
+        {
+            if (Items is null)
+                return null;
+
+            foreach (var item in Items)
+            {
+                if (item is LabelPropertyName property)
+                    return property.Name;
+            }
+
+            return null;
+        }
+        set { Items = value is null ? null : new object[] { new LabelPropertyName { Name = value } }; }
+    }
+}
+
+public class LabelPropertyName
+{
+    [XmlText]
+    public string Name { get; set; }
+}
+
+public class LabelLiteral
+{
+    [XmlText]
+    public string Text { get; set; }
 }
 
 // Supporting classes for symbolizers

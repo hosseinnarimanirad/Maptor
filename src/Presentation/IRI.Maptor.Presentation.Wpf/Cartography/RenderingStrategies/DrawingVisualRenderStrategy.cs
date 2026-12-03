@@ -391,7 +391,17 @@ public class DrawingVisualRenderStrategy : RenderStrategy
 
                 laidOutText = text;
 
-                return laidOut = new FormattedText(text, culture, flowDirection, typeface, fontSize, foreground, pixelsPerDip: 96);
+                laidOut = new FormattedText(text, culture, flowDirection, typeface, fontSize, foreground, pixelsPerDip: 96);
+
+                // the lines of a wrapped label are centred in its box; the box keeps the width of the longest line
+                if (text.IndexOf('\n') >= 0)
+                {
+                    laidOut.MaxTextWidth = Math.Ceiling(laidOut.WidthIncludingTrailingWhitespace) + 1;
+
+                    laidOut.TextAlignment = TextAlignment.Center;
+                }
+
+                return laidOut;
             }
         }
 

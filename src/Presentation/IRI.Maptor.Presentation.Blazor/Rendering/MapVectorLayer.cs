@@ -41,6 +41,7 @@ public sealed class MapVectorLayer
             _featureExtents = null;
             _ruleFeatures = null;
             _labelAnchors = null;
+            _hasLabelOrder = false;
         }
     }
 
@@ -213,6 +214,41 @@ public sealed class MapVectorLayer
         }
 
         return anchors;
+    }
+
+    private bool _hasLabelOrder;
+    private string? _labelOrderAttribute;
+    private int[]? _labelOrder;
+
+    /// <summary>
+    /// The order the features are labelled in (positions in <see cref="FeatureList"/>): higher
+    /// values of <paramref name="priorityAttribute"/> first, else larger features first; null for
+    /// the data's own order. Worked out once per fetch and attribute.
+    /// </summary>
+    public int[]? GetLabelOrder(string? priorityAttribute)
+    {
+        if (!_hasLabelOrder || _labelOrderAttribute != priorityAttribute)
+        {
+            _labelOrder = IRI.Maptor.Core.Spatial.Labeling.LabelOrder.Create(_featureList, priorityAttribute);
+            _labelOrderAttribute = priorityAttribute;
+            _hasLabelOrder = true;
+        }
+
+        return _labelOrder;
+    }
+
+    /// <summary>The radius of the largest point symbol the layer draws: a label beside a point clears it.</summary>
+    public double LargestPointRadius
+    {
+        get
+        {
+            var largest = 0.0;
+
+            foreach (var rule in Rules ?? [])
+                largest = Math.Max(largest, rule.PointRadius);
+
+            return largest > 0 ? largest : 4;
+        }
     }
 
     /// <summary>Drawing order — lower draws first, so higher numbers land on top.</summary>

@@ -4903,10 +4903,41 @@ public abstract class MapViewModelBase : ViewModelBase
                         var labels = BuildPdfLabels(allFeatures, labelSymbolizer);
                         if (labels.Count > 0)
                         {
+                            var labelParam = labelSymbolizer.Param;
+
+                            // as on the screen: half the largest point symbol or the widest line, which a label keeps clear of
+                            var largestSymbol = 0.0;
+                            var widestLine = 0.0;
+
+                            foreach (var other in layer.Symbolizers)
+                            {
+                                if (other is not SimpleSymbolizer { Param: { } otherParam })
+                                    continue;
+
+                                widestLine = Math.Max(widestLine, otherParam.StrokeThickness);
+
+                                if (otherParam.PointSymbol is { } symbol)
+                                    largestSymbol = Math.Max(largestSymbol, Math.Max(symbol.SymbolWidth, symbol.SymbolHeight));
+                            }
+
+                            RgbColor? halo = null;
+
+                            if (labelParam.HaloRadius > 0)
+                            {
+                                var haloColor = Cartography.RenderStrategy.GetHaloColor(labelParam);
+
+                                halo = new RgbColor(haloColor.R, haloColor.G, haloColor.B, haloColor.A);
+                            }
+
                             layerPdfDataList.Add(new PdfWriter.LayerPdfData
                             {
                                 Features = new List<Feature<Point>>(),
                                 Labels = labels,
+                                LabelPlacement = labelParam.LabelPlacement ?? new IRI.Maptor.Core.Spatial.Labeling.LabelPlacementOptions(),
+                                LabelPointDistance = largestSymbol / 2.0 + 2,
+                                LabelLineDistance = widestLine / 2.0,
+                                LabelHalo = halo,
+                                LabelHaloRadius = labelParam.HaloRadius,
                                 ZIndex = layer.ZIndex,
                                 Opacity = layer.Opacity,
                                 LayerName = layer.LayerName
@@ -5386,22 +5417,44 @@ public abstract class MapViewModelBase : ViewModelBase
         // Shape each distinct label string once; reuse the glyph outlines at every anchor.
         var glyphCache = new Dictionary<string, PdfVectorLogo?>();
 
-        foreach (var feature in features)
+        var placement = param.LabelPlacement ?? new IRI.Maptor.Core.Spatial.Labeling.LabelPlacementOptions();
+
+        // a label longer than the wrap width is broken into lines, as on the screen
+        double? wrapWidth = placement.WrapWidth > 0 ? placement.WrapWidth : null;
+
+        // the order the labels are placed in: the first ones take the room they need
+        var order = placement.AllowOverlap ? null : IRI.Maptor.Core.Spatial.Labeling.LabelOrder.Create(features, placement.PriorityAttribute);
+
+        for (var n = 0; n < features.Count; n++)
         {
+            var feature = features[order?[n] ?? n];
+
             if (feature?.TheGeometry == null || feature.TheGeometry.IsEmpty())
                 continue;
 
-            if (!string.IsNullOrWhiteSpace(labelSymbolizer.LabelAttribute))
-                feature.LabelAttribute = labelSymbolizer.LabelAttribute;
-
-            var text = feature.Label;
+            // the symbolizer's own text: a field, or a template of text and fields
+            var text = labelSymbolizer.GetText(feature);
             if (string.IsNullOrWhiteSpace(text))
                 continue;
 
-            if (!glyphCache.TryGetValue(text, out var glyphs))
+            var geometryType = feature.TheGeometry.Type;
+
+            var isPoint = geometryType == GeometryType.Point || geometryType == GeometryType.MultiPoint;
+
+            var isLine = geometryType == GeometryType.LineString || geometryType == GeometryType.MultiLineString;
+
+            // a label turned along a line stays on one line
+            var isOneLine = wrapWidth is null || (placement.AutoPosition && isLine && placement.FollowLine);
+
+            var key = isOneLine ? text : "\n" + text;
+
+            if (!glyphCache.TryGetValue(key, out var glyphs))
             {
-                glyphs = PdfDecorationHelper.RenderTextToVector(text, fontSizePx, fontFamily, isRtl);
-                glyphCache[text] = glyphs;
+                glyphs = isOneLine
+                    ? PdfDecorationHelper.RenderTextToVector(text.Replace('\n', ' '), fontSizePx, fontFamily, isRtl)
+                    : PdfDecorationHelper.RenderTextToVector(text, fontSizePx, fontFamily, isRtl, wrapWidth, maxLines: 4);
+
+                glyphCache[key] = glyphs;
             }
 
             if (glyphs == null)
@@ -5420,7 +5473,15 @@ public abstract class MapViewModelBase : ViewModelBase
             if (anchor == null)
                 continue;
 
-            result.Add(new PdfWriter.PdfFeatureLabel { Glyphs = glyphs, Anchor = anchor, Color = color });
+            result.Add(new PdfWriter.PdfFeatureLabel
+            {
+                Glyphs = glyphs,
+                Anchor = anchor,
+                Color = color,
+                Text = text,
+                IsPoint = isPoint,
+                Geometry = isPoint ? null : feature.TheGeometry,
+            });
         }
 
         return result;

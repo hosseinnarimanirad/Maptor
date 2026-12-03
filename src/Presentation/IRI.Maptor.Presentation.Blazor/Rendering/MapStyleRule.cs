@@ -49,13 +49,20 @@ public sealed class MapStyleRule
 /// How a layer's labels are written: which attribute is the text, how large, in which colour, and at
 /// which zoom levels.
 /// </summary>
-/// <param name="Column">Attribute whose value is the label text.</param>
+/// <param name="Column">Attribute whose value is the label text, or a template of text and fields in braces
+/// (<see cref="IRI.Maptor.Core.Spatial.Labeling.LabelTemplate"/>), like <c>{number} / {line}</c>.</param>
 /// <param name="SizePixels">Text height in pixels.</param>
 /// <param name="Color">Text colour in the stack's stored <c>#AARRGGBB</c> form.</param>
 /// <param name="MinZoomLevel">First zoom level labels are written at; null means no limit.</param>
 /// <param name="MaxZoomLevel">Last zoom level labels are written at; null means no limit.</param>
 public sealed record MapLabelStyle(string Column, double SizePixels, string? Color, int? MinZoomLevel, int? MaxZoomLevel)
 {
+    /// <summary>Where the labels go and how they give way; null places them automatically.</summary>
+    public IRI.Maptor.Core.Spatial.Labeling.LabelPlacementOptions? Placement { get; init; }
+
+    /// <summary>A CSS font-family for the labels; null uses the font of the page the map is on.</summary>
+    public string? FontFamily { get; init; }
+
     public bool IsWithinZoomRange(int zoomLevel) =>
         (MinZoomLevel is null || zoomLevel >= MinZoomLevel)
         && (MaxZoomLevel is null || zoomLevel <= MaxZoomLevel);

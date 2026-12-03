@@ -4922,4 +4922,13 @@
   <data name="sldEditor_field_allowOverlap" xml:space="preserve">
     <value>Always show (may overlap other labels)</value>
   </data>
+  <data name="sldEditor_field_addField" xml:space="preserve">
+    <value>Add a field</value>
+  </data>
+  <data name="sldEditor_field_labelTextHint" xml:space="preserve">
+    <value>For more than one field, write each in braces: {number} / {line}. Write \n for a new line</value>
+  </data>
+  <data name="sldEditor_field_wrapWidth" xml:space="preserve">
+    <value>Wrap at</value>
+  </data>
 </root>

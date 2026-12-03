@@ -58,6 +58,49 @@ public static class SldStyleReader
         return rules.Count == 0 ? null : rules;
     }
 
+    /// <summary>
+    /// A label style with what the SLD's first TextSymbolizer says about the label's text (a field
+    /// or a template) and its placement; the size, colour and zoom levels stay as they are. The
+    /// style unchanged when the SLD has no TextSymbolizer or cannot be read.
+    /// </summary>
+    public static MapLabelStyle? ApplyLabelOptions(MapLabelStyle? style, string? sldXml, string? styleName = null)
+    {
+        if (style is null || string.IsNullOrWhiteSpace(sldXml))
+            return style;
+
+        try
+        {
+            if (!SldHelper.TryParse(sldXml, out var sld, out _) || sld is null)
+                return style;
+
+            foreach (var styles in StyleLists(sld))
+            {
+                var text = SelectStyle(styles, styleName)?.FeatureTypeStyles?
+                    .SelectMany(featureTypeStyle => featureTypeStyle.Rules ?? [])
+                    .SelectMany(rule => rule.Symbolizers ?? [])
+                    .OfType<TextSymbolizer>()
+                    .FirstOrDefault();
+
+                if (text is null)
+                    continue;
+
+                var labelText = SldLabelTemplate.Read(text);
+
+                return style with
+                {
+                    Column = string.IsNullOrWhiteSpace(labelText) ? style.Column : labelText,
+                    Placement = SldLabelPlacement.Read(text) ?? style.Placement,
+                };
+            }
+        }
+        catch (Exception)
+        {
+            // A style that cannot be read must cost the layer its style, not the page its map.
+        }
+
+        return style;
+    }
+
     private static IEnumerable<List<UserStyle>?> StyleLists(StyledLayerDescriptor sld)
     {
         foreach (var layer in sld.NamedLayers ?? [])

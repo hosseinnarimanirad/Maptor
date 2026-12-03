@@ -4771,4 +4771,13 @@
   <data name="sldEditor_field_allowOverlap" xml:space="preserve">
     <value>Միշտ ցուցադրել (կարող է ծածկել այլ պիտակներ)</value>
   </data>
+  <data name="sldEditor_field_addField" xml:space="preserve">
+    <value>Ավելացնել դաշտ</value>
+  </data>
+  <data name="sldEditor_field_labelTextHint" xml:space="preserve">
+    <value>Մեկից ավելի դաշտի համար յուրաքանչյուրը գրեք ձևավոր փակագծերում՝ {number} / {line}. Նոր տողի համար գրեք \n</value>
+  </data>
+  <data name="sldEditor_field_wrapWidth" xml:space="preserve">
+    <value>Տողադարձ</value>
+  </data>
 </root>

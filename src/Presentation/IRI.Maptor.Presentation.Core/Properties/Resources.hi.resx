@@ -4771,4 +4771,13 @@
   <data name="sldEditor_field_allowOverlap" xml:space="preserve">
     <value>हमेशा दिखाएँ (दूसरे लेबल पर आ सकता है)</value>
   </data>
+  <data name="sldEditor_field_addField" xml:space="preserve">
+    <value>फ़ील्ड जोड़ें</value>
+  </data>
+  <data name="sldEditor_field_labelTextHint" xml:space="preserve">
+    <value>एक से अधिक फ़ील्ड के लिए हर फ़ील्ड को धनु कोष्ठक में लिखें: {number} / {line}. नई पंक्ति के लिए \n लिखें</value>
+  </data>
+  <data name="sldEditor_field_wrapWidth" xml:space="preserve">
+    <value>पाठ यहाँ तोड़ें</value>
+  </data>
 </root>

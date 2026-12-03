@@ -35,6 +35,25 @@ public static class PdfWriter
         public List<PdfFeatureLabel>? Labels { get; set; }
 
         /// <summary>
+        /// How the labels are placed and give way to each other, as on the screen; the labels of
+        /// all the layers that set it are placed together (<see cref="PdfLabelLayout"/>). Null
+        /// draws every label beside its anchor on a white box, as before.
+        /// </summary>
+        public IRI.Maptor.Core.Spatial.Labeling.LabelPlacementOptions? LabelPlacement { get; set; }
+
+        /// <summary>The gap (pixels) between a point and a label beside it: half the point symbol plus a little air.</summary>
+        public double LabelPointDistance { get; set; } = 6;
+
+        /// <summary>Half the width (pixels) of the line a label is written along.</summary>
+        public double LabelLineDistance { get; set; }
+
+        /// <summary>The colour of the outline around the letters; null writes none.</summary>
+        public IRI.Maptor.Core.Spatial.IO.Dxf.RgbColor? LabelHalo { get; set; }
+
+        /// <summary>How far (pixels) the outline reaches around the letters.</summary>
+        public double LabelHaloRadius { get; set; } = 1;
+
+        /// <summary>
         /// Text-on-map labels (user-placed text drawings) to draw on top of this layer's geometry and
         /// labels. Null/empty means none. Kept in the layer's toggleable content group.
         /// </summary>
@@ -53,6 +72,24 @@ public static class PdfWriter
 
         /// <summary>Text color; null draws black.</summary>
         public IRI.Maptor.Core.Spatial.IO.Dxf.RgbColor? Color { get; set; }
+
+        /// <summary>The label's text: labels with the same text along lines are kept apart.</summary>
+        public string Text { get; set; } = string.Empty;
+
+        /// <summary>The feature's geometry (map coordinates) when it is a line or a polygon: the label is placed along or inside it.</summary>
+        public Geometry<Point>? Geometry { get; set; }
+
+        /// <summary>True for a point feature: its label goes beside the point.</summary>
+        public bool IsPoint { get; set; }
+
+        // where PdfLabelLayout put the label (page coordinates), or that it left it out
+        internal bool HasLayout { get; set; }
+
+        internal bool IsLeftOut { get; set; }
+
+        internal XPoint PageCentre { get; set; }
+
+        internal double Angle { get; set; }
     }
 
     /// <summary>
@@ -616,6 +653,12 @@ public static class PdfWriter
 
         // Group layers into render units; each unit becomes one toggleable PDF layer.
         var units = BuildRenderUnits(layers, rasterLayers, GroupByLayerName, IsTextPrinted);
+
+        // Where every feature label goes is decided here, for all the layers together and the top
+        // one first, so labels keep clear of each other across layers. Each label is still drawn
+        // with its own layer, inside that layer's toggleable group.
+        PdfLabelLayout.Place(
+            Enumerable.Reverse(units).SelectMany(unit => Enumerable.Reverse(unit.Vectors)), pageTransform, printedArea);
 
         void DrawClippedUnit(XGraphics target, RenderUnit unit)
         {
@@ -1239,6 +1282,14 @@ public static class PdfWriter
                 {
                     if (label?.Glyphs is not { IsValid: true } || label.Anchor == null)
                         continue;
+
+                    if (label.HasLayout)
+                    {
+                        if (!label.IsLeftOut)
+                            PdfMapComposer.DrawPlacedFeatureLabel(target, label.Glyphs, label.PageCentre, label.Angle, label.Color, layerData.LabelHalo, layerData.LabelHaloRadius);
+
+                        continue;
+                    }
 
                     var anchor = pageTransform.ToPage(label.Anchor);
                     PdfMapComposer.DrawFeatureLabel(target, label.Glyphs, anchor, label.Color);

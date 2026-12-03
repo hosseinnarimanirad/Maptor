@@ -4771,4 +4771,13 @@
   <data name="sldEditor_field_allowOverlap" xml:space="preserve">
     <value>Her zaman göster (diğer etiketlerle çakışabilir)</value>
   </data>
+  <data name="sldEditor_field_addField" xml:space="preserve">
+    <value>Alan ekle</value>
+  </data>
+  <data name="sldEditor_field_labelTextHint" xml:space="preserve">
+    <value>Birden çok alan için her birini süslü parantez içinde yazın: {number} / {line}. Yeni satır için \n yazın</value>
+  </data>
+  <data name="sldEditor_field_wrapWidth" xml:space="preserve">
+    <value>Şurada kaydır</value>
+  </data>
 </root>

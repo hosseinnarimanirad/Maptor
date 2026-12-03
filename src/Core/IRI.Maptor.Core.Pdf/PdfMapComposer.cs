@@ -127,6 +127,43 @@ internal static class PdfMapComposer
     }
 
     /// <summary>
+    /// Draws a feature label where the label layout put it: vector glyph outlines centred on
+    /// <paramref name="centre"/> (page coordinates), turned by <paramref name="angle"/> (degrees,
+    /// clockwise) around it, over an outline in the halo colour instead of a box.
+    /// </summary>
+    internal static void DrawPlacedFeatureLabel(XGraphics gfx, PdfVectorLogo glyphs, XPoint centre, double angle, IRI.Maptor.Core.Spatial.IO.Dxf.RgbColor? color, IRI.Maptor.Core.Spatial.IO.Dxf.RgbColor? halo, double haloRadiusPx)
+    {
+        if (!glyphs.IsValid)
+            return;
+
+        var w = glyphs.SourceWidth * LabelPxToPoint;
+        var h = glyphs.SourceHeight * LabelPxToPoint;
+
+        gfx.Save();
+
+        gfx.TranslateTransform(centre.X, centre.Y);
+
+        if (angle != 0)
+            gfx.RotateTransform(angle);
+
+        var path = CreateVectorPath(glyphs, -w / 2, -h / 2, LabelPxToPoint);
+
+        if (halo is { } outline && haloRadiusPx > 0)
+        {
+            // the outline is stroked on both sides of the letters' edge: twice the radius wide
+            var pen = new XPen(XColor.FromArgb(outline.A, outline.R, outline.G, outline.B), 2 * haloRadiusPx * LabelPxToPoint) { LineJoin = XLineJoin.Round };
+
+            gfx.DrawPath(pen, path);
+        }
+
+        var fill = color is { } c ? XColor.FromArgb(c.A, c.R, c.G, c.B) : XColors.Black;
+
+        gfx.DrawPath(new XSolidBrush(fill), path);
+
+        gfx.Restore();
+    }
+
+    /// <summary>
     /// Draws a text-on-map label's parts in order, at its on-screen physical size, with the block's
     /// bottom-centre on <paramref name="anchor"/> (page coordinates). Opacity below 1 fades each part
     /// on its own (PdfSharpCore has no group opacity), so overlapping parts show through each other.
@@ -168,6 +205,11 @@ internal static class PdfMapComposer
     /// </summary>
     private static void FillVectorFigures(XGraphics gfx, PdfVectorLogo vector, double originX, double originY, double scale, XColor color)
     {
+        gfx.DrawPath(new XSolidBrush(color), CreateVectorPath(vector, originX, originY, scale));
+    }
+
+    private static XGraphicsPath CreateVectorPath(PdfVectorLogo vector, double originX, double originY, double scale)
+    {
         var path = new XGraphicsPath { FillMode = XFillMode.Alternate };
 
         foreach (var figure in vector.Figures)
@@ -182,7 +224,7 @@ internal static class PdfMapComposer
             path.AddPolygon(pts);
         }
 
-        gfx.DrawPath(new XSolidBrush(color), path);
+        return path;
     }
 
     /// <summary>

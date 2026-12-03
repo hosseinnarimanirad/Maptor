@@ -333,6 +333,49 @@ public class LabelRenderTest
 
     #endregion
 
+    #region Templates and wrapping (step 6)
+
+    /// <summary>A label of two fields is written, and is wider than the label of one of them.</summary>
+    [Theory]
+    [InlineData(Strategy.Gdi)]
+    [InlineData(Strategy.DrawingVisual)]
+    public void ATemplate_WritesItsFieldsAndItsText(Strategy strategy)
+    {
+        var feature = new Feature<Point>(Geometry<Point>.Create(200, 100), new Dictionary<string, object> { ["number"] = "152", ["line"] = "North" });
+
+        var one = PaintedColumns(Render(strategy, Labels("number"), feature));
+        var both = PaintedColumns(Render(strategy, Labels("{number} / {line}"), feature));
+
+        Assert.True(both.Right - both.Left > one.Right - one.Left + 20);
+    }
+
+    /// <summary>A long label with a wrap width is narrower and taller than without one.</summary>
+    [Theory]
+    [InlineData(Strategy.Gdi)]
+    [InlineData(Strategy.DrawingVisual)]
+    public void AWrapWidth_BreaksALongLabelIntoLines(Strategy strategy)
+    {
+        var feature = At(200, 100, "name", "North four hundred kilovolt substation");
+
+        var placement = LabelPlacementOptions.CreateFixed(0.5, 0.5);
+
+        var wrapped = LabelPlacementOptions.CreateFixed(0.5, 0.5);
+
+        wrapped.WrapWidth = 120;
+
+        var oneLine = Render(strategy, Labels("name", placement: placement), feature);
+        var lines = Render(strategy, Labels("name", placement: wrapped), feature);
+
+        var (left, right) = PaintedColumns(lines);
+        var (top, bottom) = PaintedRows(lines);
+        var (oneTop, oneBottom) = PaintedRows(oneLine);
+
+        Assert.True(right - left <= 130);
+        Assert.True(bottom - top > (oneBottom - oneTop) * 1.8);
+    }
+
+    #endregion
+
     #region Lines and polygons (step 4)
 
     private static Feature<Point> Named(Geometry<Point> geometry, string value)

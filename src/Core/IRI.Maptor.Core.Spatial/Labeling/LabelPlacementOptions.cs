@@ -61,6 +61,12 @@ public sealed class LabelPlacementOptions
 
     public const double DefaultLineRepeatDistance = 300;
 
+    /// <summary>
+    /// The width (pixels) past which a label is broken into lines at its spaces; 0 keeps it on
+    /// one line. A label turned along a line is never broken.
+    /// </summary>
+    public double WrapWidth { get; set; }
+
     /// <summary>Centred on the label point and never left out: for labels whose points are already laid out (grid values).</summary>
     public static LabelPlacementOptions CreateExact() => new LabelPlacementOptions { AutoPosition = false, AllowOverlap = true };
 

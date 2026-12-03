@@ -58,6 +58,43 @@
             </Grid>
         </Border>
 
+        <!--a label of more than one field: picking a field here adds it, in braces, to the text above-->
+        <Border Style="{StaticResource sld.FieldCard}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                           Text="{Binding [sldEditor_field_addField], Source={StaticResource Localization}}"/>
+                <ComboBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}"
+                          ItemsSource="{Binding DataContext.FieldNames, RelativeSource={RelativeSource AncestorType=sldViews:SldEditorView}}"
+                          SelectedItem="{Binding FieldToAdd, Mode=TwoWay}"/>
+                <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource sld.Unit}" TextWrapping="Wrap" Margin="0,4,0,0"
+                           Text="{Binding [sldEditor_field_labelTextHint], Source={StaticResource Localization}}"/>
+            </Grid>
+        </Border>
+
+        <!--0 keeps a label on one line-->
+        <Border Style="{StaticResource sld.FieldCard}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                           Text="{Binding [sldEditor_field_wrapWidth], Source={StaticResource Localization}}"/>
+                <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" Value="{Binding WrapWidth, Mode=TwoWay}"
+                                      Minimum="0" Maximum="1000" Interval="10"/>
+                <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
+            </Grid>
+        </Border>
+
         <!--the installed fonts, each drawn in itself; a font that is not installed can still be typed-->
         <Border Style="{StaticResource sld.FieldCard}">
             <Grid>

@@ -500,12 +500,17 @@ function addBar(path2d, x, y, r, t, angle) {
   path2d.closePath();
 }
 
-// Label text with a light outline under it, so it reads on any base map.
+// Label text with a light outline under it, so it reads on any base map. Where each label goes
+// is decided in C# (VectorLabelProjector); here a label is written centred on its point, turned
+// by its angle (a label along a line) and in as many lines as its text has.
 function drawLabels(ctx, labels) {
   const items = labels.items;
   if (!items || items.length === 0) return;
 
-  ctx.font = `${labels.size}px ${labels.font || "Vazirmatn, Tahoma, sans-serif"}`;
+  // the font of the page the map is on, unless the layer names one
+  const family = labels.font || getComputedStyle(ctx.canvas).fontFamily || "Tahoma, sans-serif";
+
+  ctx.font = `${labels.size}px ${family}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.direction = "rtl";
@@ -515,8 +520,36 @@ function drawLabels(ctx, labels) {
   ctx.lineWidth = 3;
   ctx.fillStyle = labels.color;
 
+  // the same line height the placement counted with (VectorLabelProjector.LineHeightFactor)
+  const lineHeight = labels.size * 1.3;
+
   for (const item of items) {
-    ctx.strokeText(item.text, item.x, item.y);
-    ctx.fillText(item.text, item.x, item.y);
+    if (item.angle) {
+      ctx.save();
+      ctx.translate(item.x, item.y);
+      ctx.rotate((item.angle * Math.PI) / 180);
+      writeLabel(ctx, item.text, 0, 0, lineHeight);
+      ctx.restore();
+    } else {
+      writeLabel(ctx, item.text, item.x, item.y, lineHeight);
+    }
+  }
+}
+
+function writeLabel(ctx, text, x, y, lineHeight) {
+  if (text.indexOf("\n") < 0) {
+    ctx.strokeText(text, x, y);
+    ctx.fillText(text, x, y);
+    return;
+  }
+
+  const lines = text.split("\n");
+
+  let lineY = y - ((lines.length - 1) * lineHeight) / 2;
+
+  for (const line of lines) {
+    ctx.strokeText(line, x, lineY);
+    ctx.fillText(line, x, lineY);
+    lineY += lineHeight;
   }
 }

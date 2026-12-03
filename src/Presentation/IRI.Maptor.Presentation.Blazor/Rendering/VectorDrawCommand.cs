@@ -44,6 +44,8 @@ public sealed class VectorDrawCommand
 /// <param name="Size">Text height in pixels.</param>
 /// <param name="Color">CSS colour of the text.</param>
 /// <param name="Items">Each label's centre and text.</param>
-public sealed record VectorLabelBatch(double Size, string Color, IReadOnlyList<VectorLabel> Items);
+/// <param name="Font">CSS font-family, or null for the font of the page.</param>
+public sealed record VectorLabelBatch(double Size, string Color, IReadOnlyList<VectorLabel> Items, string? Font = null);
 
-public readonly record struct VectorLabel(double X, double Y, string Text);
+/// <summary>One label: its centre, its text (lines separated by a line feed) and the angle (degrees, clockwise) it is turned by around that centre.</summary>
+public readonly record struct VectorLabel(double X, double Y, string Text, double Angle = 0);

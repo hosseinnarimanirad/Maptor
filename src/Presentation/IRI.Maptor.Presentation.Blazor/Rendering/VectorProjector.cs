@@ -103,21 +103,12 @@ public static class VectorProjector
                     });
                 }
             }
-
-            var labels = CollectLabels(layer, viewport, visibleExtent);
-
-            if (labels is not null)
-            {
-                commands.Add(new VectorDrawCommand
-                {
-                    Key = $"{layer.Id}/labels",
-                    Kind = "labels",
-                    Alpha = alpha,
-                    Paths = [],
-                    Labels = labels,
-                });
-            }
         }
+
+        // The labels of all the layers are placed together, the top layer first, so they keep
+        // clear of each other across layers. The script writes them after every layer's shapes.
+        commands.AddRange(VectorLabelProjector.Project(
+            layers.Where(l => l.IsDrawnAt(viewport.ZoomLevel)).OrderByDescending(l => l.DrawOrder), viewport, visibleExtent));
 
         return commands;
     }
@@ -159,85 +150,8 @@ public static class VectorProjector
         return paths;
     }
 
-    /// <summary>No more labels than this per layer and repaint: past it a map is unreadable anyway,
-    /// and every label is a text-drawing call.</summary>
-    private const int MaximumLabelsPerLayer = 400;
-
-    /// <summary>
-    /// The layer's labels that are in view and do not sit on top of one another, or null when the
-    /// layer writes none at this zoom level.
-    /// </summary>
-    private static VectorLabelBatch? CollectLabels(MapVectorLayer layer, MapViewport viewport, BoundingBox visibleExtent)
-    {
-        if (layer.Labels is not { } style
-            || !layer.IsLabelVisible
-            || string.IsNullOrWhiteSpace(style.Column)
-            || !style.IsWithinZoomRange(viewport.ZoomLevel))
-        {
-            return null;
-        }
-
-        var features = layer.FeatureList;
-        var extents = layer.FeatureExtents;
-        var anchors = layer.LabelAnchors;
-
-        var size = Math.Clamp(style.SizePixels, 6, 48);
-
-        // Labels are kept apart with a coarse grid: a label claims the cells its text covers, and a
-        // label that needs a claimed cell is left out. First come, first written.
-        var cellSize = size * 1.4;
-        var claimed = new HashSet<(int, int)>();
-
-        var items = new List<VectorLabel>();
-
-        for (var i = 0; i < features.Count && items.Count < MaximumLabelsPerLayer; i++)
-        {
-            var anchor = anchors[i];
-
-            if (anchor is null || !Intersects(extents[i], visibleExtent))
-                continue;
-
-            var attributes = features[i].Attributes;
-
-            if (attributes is null || !attributes.TryGetValue(style.Column, out var value))
-                continue;
-
-            var text = LabelText(value);
-
-            if (text.Length == 0)
-                continue;
-
-            var (x, y) = viewport.WebMercatorToScreen(anchor);
-
-            // Text width is estimated (the real measure lives in the browser); a little generous,
-            // so neighbours keep a gap.
-            var halfWidth = text.Length * size * 0.3 + 2;
-
-            var firstColumn = (int)Math.Floor((x - halfWidth) / cellSize);
-            var lastColumn = (int)Math.Floor((x + halfWidth) / cellSize);
-            var row = (int)Math.Floor(y / cellSize);
-
-            var isFree = true;
-
-            for (var column = firstColumn; column <= lastColumn && isFree; column++)
-                isFree = !claimed.Contains((column, row));
-
-            if (!isFree)
-                continue;
-
-            for (var column = firstColumn; column <= lastColumn; column++)
-                claimed.Add((column, row));
-
-            items.Add(new VectorLabel(Math.Round(x, 1), Math.Round(y, 1), text));
-        }
-
-        return items.Count == 0
-            ? null
-            : new VectorLabelBatch(size, HexColor.ToCss(style.Color, "#202020"), items);
-    }
-
     /// <summary>A label's text: numbers in Persian digits, anything else as it is.</summary>
-    private static string LabelText(object? value)
+    internal static string LabelText(object? value)
     {
         if (value is null)
             return string.Empty;
@@ -388,7 +302,7 @@ public static class VectorProjector
     /// extent (an empty feature set, or a geometry that failed to decode) must read as "no
     /// overlap" instead of throwing or, worse, silently passing.
     /// </summary>
-    private static bool Intersects(BoundingBox a, BoundingBox b)
+    internal static bool Intersects(BoundingBox a, BoundingBox b)
     {
         if (double.IsNaN(a.XMin) || double.IsNaN(b.XMin))
             return false;

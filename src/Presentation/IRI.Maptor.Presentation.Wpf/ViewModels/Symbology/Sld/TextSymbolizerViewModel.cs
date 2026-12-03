@@ -21,6 +21,33 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
         }
     }
 
+    private string? _fieldToAdd;
+    /// <summary>
+    /// A field picked to go into the label's text: it is added to <see cref="LabelPropertyName"/>
+    /// in braces (a text that was one plain field becomes a template of both), and the pick is cleared.
+    /// </summary>
+    public string? FieldToAdd
+    {
+        get => _fieldToAdd;
+        set
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                var current = LabelPropertyName.Trim();
+
+                if (current.Length == 0)
+                    LabelPropertyName = value;
+                else if (LabelTemplate.IsTemplate(current))
+                    LabelPropertyName = current + " " + LabelTemplate.ForField(value);
+                else
+                    LabelPropertyName = LabelTemplate.ForField(current) + " " + LabelTemplate.ForField(value);
+            }
+
+            _fieldToAdd = null;
+            RaisePropertyChanged();
+        }
+    }
+
     private string _fontFamily = "Arial";
     public string FontFamily
     {
@@ -276,6 +303,18 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
         }
     }
 
+    private double _wrapWidth;
+    /// <summary>Pixels; 0 keeps a label on one line.</summary>
+    public double WrapWidth
+    {
+        get => _wrapWidth;
+        set
+        {
+            _wrapWidth = Math.Max(0, value);
+            RaisePropertyChanged();
+        }
+    }
+
     private bool _allowOverlap;
     public bool AllowOverlap
     {
@@ -300,6 +339,7 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
         PriorityAttribute = string.IsNullOrWhiteSpace(PriorityField) ? null : PriorityField.Trim(),
         LineRepeatDistance = RepeatDistance,
         AllowOverlap = AllowOverlap,
+        WrapWidth = WrapWidth,
     };
 
     // a placement that says nothing: left out of the SLD, which then stays as short as it was
@@ -311,6 +351,7 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
                placement.FollowLine &&
                !placement.AllowOverlap &&
                placement.PriorityAttribute is null &&
+               placement.WrapWidth == standard.WrapWidth &&
                placement.Margin == standard.Margin &&
                placement.LineRepeatDistance == standard.LineRepeatDistance;
     }
@@ -331,6 +372,7 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
         PriorityField = placement.PriorityAttribute ?? "";
         RepeatDistance = placement.LineRepeatDistance;
         AllowOverlap = placement.AllowOverlap;
+        WrapWidth = placement.WrapWidth;
     }
 
     #endregion
@@ -385,11 +427,13 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
 
         var symbolizer = new TextSymbolizer
         {
-            Label = new Label { PropertyName = LabelPropertyName },
             Font = font,
             Fill = fill,
             VendorOptions = new System.Collections.Generic.List<VendorOption>(_vendorOptions),
         };
+
+        // a field name, or a template of text and fields
+        SldLabelTemplate.Write(symbolizer, LabelPropertyName);
 
         var placement = CreatePlacement();
 
@@ -441,7 +485,7 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
             return;
 
         GeometryPropertyName = textSymbolizer.Geometry?.PropertyName;
-        LabelPropertyName = textSymbolizer.Label?.PropertyName ?? "";
+        LabelPropertyName = SldLabelTemplate.Read(textSymbolizer);
 
         ReadPlacement(SldExtensions.ParseLabelPlacement(textSymbolizer) ?? new LabelPlacementOptions());
 
@@ -449,6 +493,7 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
 
         _vendorOptions = textSymbolizer.VendorOptions?
             .Where(option => !SldExtensions.PlacementVendorOptions.Contains(option.Name, StringComparer.OrdinalIgnoreCase))
+            .Where(option => !string.Equals(option.Name, SldLabelTemplate.VendorOptionName, StringComparison.OrdinalIgnoreCase))
             .ToList() ?? new();
 
         if (textSymbolizer.Font != null)

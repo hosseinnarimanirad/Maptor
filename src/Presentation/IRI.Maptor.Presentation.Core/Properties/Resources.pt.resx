@@ -4771,4 +4771,13 @@
   <data name="sldEditor_field_allowOverlap" xml:space="preserve">
     <value>Mostrar sempre (pode sobrepor outras etiquetas)</value>
   </data>
+  <data name="sldEditor_field_addField" xml:space="preserve">
+    <value>Adicionar um campo</value>
+  </data>
+  <data name="sldEditor_field_labelTextHint" xml:space="preserve">
+    <value>Para mais de um campo, escreva cada um entre chavetas: {number} / {line}. Escreva \n para uma nova linha</value>
+  </data>
+  <data name="sldEditor_field_wrapWidth" xml:space="preserve">
+    <value>Quebrar em</value>
+  </data>
 </root>

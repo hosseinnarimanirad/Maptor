@@ -203,14 +203,27 @@ public abstract class RenderStrategy
 
             var isLine = geometry.Type == GeometryType.LineString || geometry.Type == GeometryType.MultiLineString;
 
+            if (placement.AutoPosition && isLine && placement.FollowLine)
+            {
+                // a label turned along a line stays on one line
+                if (text.IndexOf('\n') >= 0)
+                    text = text.Replace('\n', ' ');
+            }
+            else if (placement.WrapWidth > 0 && estimateMinWidth(text) * 2 > placement.WrapWidth)
+            {
+                // the estimate is at least half the real width: a text it puts under half the
+                // wrap width certainly fits and is not measured here
+                text = LabelTextWrapper.Wrap(text, placement.WrapWidth, line => measure(line).Width);
+            }
+
             double x, y;
 
             if (placement.AutoPosition && isArea)
             {
-                var minWidth = estimateMinWidth(text);
+                var minWidth = GetMinWidth(text);
 
                 // the search for the inner point is made only when the polygon can hold the label
-                if (!PolygonLabelPoint.TryFind(geometry, view, minWidth, minHeight, out x, out y))
+                if (!PolygonLabelPoint.TryFind(geometry, view, minWidth, GetMinHeight(text), out x, out y))
                     continue;
 
                 LayOutLevelLabel(text, x, y, null, minWidth);
@@ -242,11 +255,38 @@ public abstract class RenderStrategy
             }
         }
 
+        // the least width and height of a text of one or more lines
+        double GetMinWidth(string text)
+        {
+            if (text.IndexOf('\n') < 0)
+                return estimateMinWidth(text);
+
+            var widest = 0.0;
+
+            foreach (var line in text.Split('\n'))
+                widest = Math.Max(widest, estimateMinWidth(line));
+
+            return widest;
+        }
+
+        double GetMinHeight(string text)
+        {
+            var lines = 1;
+
+            foreach (var character in text)
+            {
+                if (character == '\n')
+                    lines++;
+            }
+
+            return minHeight * lines;
+        }
+
         bool LayOutLevelLabel(string text, double x, double y, double? distance, double? minWidth = null)
         {
             // measuring a text is the expensive step: it is done only for a label that has room
             // even at the least width it can have
-            if (!placer.CanPlace(x, y, minWidth ?? estimateMinWidth(text), minHeight, placement, distance))
+            if (!placer.CanPlace(x, y, minWidth ?? GetMinWidth(text), GetMinHeight(text), placement, distance))
                 return false;
 
             var size = measure(text);
@@ -332,7 +372,7 @@ public abstract class RenderStrategy
     private const byte AutomaticHaloAlpha = 216;
 
     /// <summary>The halo's colour: the one asked for, else the one that contrasts with the text, slightly see-through.</summary>
-    protected static Color GetHaloColor(VisualParameters labels)
+    protected internal static Color GetHaloColor(VisualParameters labels)
     {
         if (labels.Halo is SolidColorBrush halo)
             return Color.FromArgb((byte)Math.Round(halo.Color.A * halo.Opacity), halo.Color.R, halo.Color.G, halo.Color.B);

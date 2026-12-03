@@ -4771,4 +4771,13 @@
   <data name="sldEditor_field_allowOverlap" xml:space="preserve">
     <value>ہمیشہ دکھائیں (دوسرے لیبل پر آ سکتا ہے)</value>
   </data>
+  <data name="sldEditor_field_addField" xml:space="preserve">
+    <value>فیلڈ شامل کریں</value>
+  </data>
+  <data name="sldEditor_field_labelTextHint" xml:space="preserve">
+    <value>ایک سے زیادہ فیلڈ کے لیے ہر فیلڈ کو خمدار قوسین میں لکھیں: {number} / {line}. نئی سطر کے لیے \n لکھیں</value>
+  </data>
+  <data name="sldEditor_field_wrapWidth" xml:space="preserve">
+    <value>متن یہاں توڑیں</value>
+  </data>
 </root>

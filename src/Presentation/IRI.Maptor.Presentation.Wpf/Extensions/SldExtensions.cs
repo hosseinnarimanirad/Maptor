@@ -273,22 +273,25 @@ public static class SldExtensions
     }
 
     /// <summary>GeoServer's option: "false" lets the label overlap others (and be overlapped).</summary>
-    public const string VendorConflictResolution = "conflictResolution";
+    public const string VendorConflictResolution = SldLabelPlacement.VendorConflictResolution;
 
     /// <summary>GeoServer's option: the free space, in pixels, a label keeps around itself.</summary>
-    public const string VendorSpaceAround = "spaceAround";
+    public const string VendorSpaceAround = SldLabelPlacement.VendorSpaceAround;
 
     /// <summary>"true": when the label's position is taken, the positions around the point are tried.</summary>
-    public const string VendorOtherPositions = "maptor:otherPositions";
+    public const string VendorOtherPositions = SldLabelPlacement.VendorOtherPositions;
 
     /// <summary>"false": a line's label is level and centred on the line instead of following it.</summary>
-    public const string VendorFollowLine = "maptor:followLine";
+    public const string VendorFollowLine = SldLabelPlacement.VendorFollowLine;
 
     /// <summary>The attribute whose higher values are labelled first.</summary>
-    public const string VendorPriority = "maptor:priority";
+    public const string VendorPriority = SldLabelPlacement.VendorPriority;
 
     /// <summary>How far apart, in pixels, line labels with the same text must be; 0 lets them repeat.</summary>
-    public const string VendorLineRepeatDistance = "maptor:repeatDistance";
+    public const string VendorLineRepeatDistance = SldLabelPlacement.VendorLineRepeatDistance;
+
+    /// <summary>The width in pixels past which a label is broken into lines (the name GeoServer uses).</summary>
+    public const string VendorAutoWrap = SldLabelPlacement.VendorAutoWrap;
 
     public static ISymbolizer Parse(TextSymbolizer textSymbolizer)
     {
@@ -321,66 +324,14 @@ public static class SldExtensions
 
         labelParameters.LabelPlacement = ParseLabelPlacement(textSymbolizer);
 
-        var labelAttribute = textSymbolizer.Label?.PropertyName ?? string.Empty;
+        // the name of a field, or a template of text and fields
+        var labelAttribute = SldLabelTemplate.Read(textSymbolizer);
 
         return new LabelSymbolizer(labelParameters, labelAttribute);
     }
 
-    /// <summary>
-    /// The placement a TextSymbolizer asks for: PointPlacement's AnchorPoint and Displacement
-    /// (a fixed position), LinePlacement (along the line, which is also what an automatic
-    /// placement does), and the vendor options above. Null when it says nothing, which leaves
-    /// the placement automatic. LinePlacement's PerpendicularOffset and Rotation are not drawn yet.
-    /// </summary>
-    internal static LabelPlacementOptions? ParseLabelPlacement(TextSymbolizer textSymbolizer)
-    {
-        var point = textSymbolizer.LabelPlacement?.PointPlacement;
-        var line = textSymbolizer.LabelPlacement?.LinePlacement;
-
-        var conflictResolution = GetVendorOption(textSymbolizer, VendorConflictResolution);
-        var spaceAround = ReadNumber(GetVendorOption(textSymbolizer, VendorSpaceAround));
-        var otherPositions = GetVendorOption(textSymbolizer, VendorOtherPositions);
-        var followLine = GetVendorOption(textSymbolizer, VendorFollowLine);
-        var priority = GetVendorOption(textSymbolizer, VendorPriority);
-        var repeatDistance = ReadNumber(GetVendorOption(textSymbolizer, VendorLineRepeatDistance));
-
-        if (point is null && line is null && conflictResolution is null && spaceAround is null && otherPositions is null &&
-            followLine is null && priority is null && repeatDistance is null)
-        {
-            return null;
-        }
-
-        var result = new LabelPlacementOptions();
-
-        if (point is not null)
-        {
-            result.AutoPosition = false;
-
-            // SLD's default anchor: the middle of the label's left edge
-            result.AnchorX = ReadNumber(point.AnchorPoint?.AnchorPointX?.Value) ?? 0;
-            result.AnchorY = ReadNumber(point.AnchorPoint?.AnchorPointY?.Value) ?? 0.5;
-
-            result.DisplacementX = ReadNumber(point.Displacement?.DisplacementX?.Value) ?? 0;
-            result.DisplacementY = ReadNumber(point.Displacement?.DisplacementY?.Value) ?? 0;
-        }
-
-        result.AllowOverlap = string.Equals(conflictResolution, "false", StringComparison.OrdinalIgnoreCase);
-
-        result.TryOtherPositions = string.Equals(otherPositions, "true", StringComparison.OrdinalIgnoreCase);
-
-        if (spaceAround is { } margin)
-            result.Margin = margin;
-
-        // a LinePlacement asks for labels along the line whatever the vendor option says
-        result.FollowLine = line is not null || !string.Equals(followLine, "false", StringComparison.OrdinalIgnoreCase);
-
-        result.PriorityAttribute = string.IsNullOrWhiteSpace(priority) ? null : priority;
-
-        if (repeatDistance is { } distance)
-            result.LineRepeatDistance = Math.Max(0, distance);
-
-        return result;
-    }
+    /// <summary>The placement a TextSymbolizer asks for (see <see cref="SldLabelPlacement.Read"/>).</summary>
+    internal static LabelPlacementOptions? ParseLabelPlacement(TextSymbolizer textSymbolizer) => SldLabelPlacement.Read(textSymbolizer);
 
     private static string? GetVendorOption(TextSymbolizer textSymbolizer, string name)
         => textSymbolizer.VendorOptions?.LastOrDefault(o => string.Equals(o.Name, name, StringComparison.OrdinalIgnoreCase))?.Value?.Trim();
@@ -624,7 +575,6 @@ public static class SldExtensions
 
         var result = new TextSymbolizer
         {
-            Label = new Label { PropertyName = symbolizer.LabelAttribute ?? string.Empty },
             Font = CreateFont(param),
             Fill = new Fill
             {
@@ -645,63 +595,19 @@ public static class SldExtensions
             };
         }
 
+        SldLabelTemplate.Write(result, symbolizer.LabelAttribute);
+
         if (param.LabelPlacement is { } placement)
             WriteLabelPlacement(result, placement);
 
         return result;
     }
 
-    /// <summary>The vendor options this class reads and writes for a label's placement.</summary>
-    internal static readonly string[] PlacementVendorOptions =
-    [
-        VendorConflictResolution, VendorSpaceAround, VendorOtherPositions, VendorFollowLine, VendorPriority, VendorLineRepeatDistance,
-    ];
+    /// <summary>The vendor options read and written for a label's placement.</summary>
+    internal static readonly string[] PlacementVendorOptions = SldLabelPlacement.VendorOptions;
 
-    /// <summary>
-    /// Writes a placement into a TextSymbolizer: PointPlacement for a fixed position, and the
-    /// vendor options. The one place a placement becomes SLD, for the map's styles and the editor alike.
-    /// </summary>
-    internal static void WriteLabelPlacement(TextSymbolizer result, LabelPlacementOptions placement)
-    {
-        result.VendorOptions ??= new List<VendorOption>();
-
-        if (!placement.AutoPosition)
-        {
-            result.LabelPlacement = new LabelPlacement
-            {
-                PointPlacement = new PointPlacement
-                {
-                    AnchorPoint = new AnchorPoint
-                    {
-                        AnchorPointX = new ParameterValueType { Value = FormatNumber(placement.AnchorX) },
-                        AnchorPointY = new ParameterValueType { Value = FormatNumber(placement.AnchorY) },
-                    },
-                    Displacement = new Displacement
-                    {
-                        DisplacementX = new ParameterValueType { Value = FormatNumber(placement.DisplacementX) },
-                        DisplacementY = new ParameterValueType { Value = FormatNumber(placement.DisplacementY) },
-                    },
-                }
-            };
-        }
-
-        if (placement.AllowOverlap)
-            result.VendorOptions.Add(new VendorOption { Name = VendorConflictResolution, Value = "false" });
-
-        if (placement.TryOtherPositions)
-            result.VendorOptions.Add(new VendorOption { Name = VendorOtherPositions, Value = "true" });
-
-        result.VendorOptions.Add(new VendorOption { Name = VendorSpaceAround, Value = FormatNumber(placement.Margin) });
-
-        if (!placement.FollowLine)
-            result.VendorOptions.Add(new VendorOption { Name = VendorFollowLine, Value = "false" });
-
-        if (!string.IsNullOrWhiteSpace(placement.PriorityAttribute))
-            result.VendorOptions.Add(new VendorOption { Name = VendorPriority, Value = placement.PriorityAttribute });
-
-        if (placement.LineRepeatDistance != LabelPlacementOptions.DefaultLineRepeatDistance)
-            result.VendorOptions.Add(new VendorOption { Name = VendorLineRepeatDistance, Value = FormatNumber(placement.LineRepeatDistance) });
-    }
+    /// <summary>Writes a placement into a TextSymbolizer (see <see cref="SldLabelPlacement.Write"/>).</summary>
+    internal static void WriteLabelPlacement(TextSymbolizer result, LabelPlacementOptions placement) => SldLabelPlacement.Write(result, placement);
 
     private static string FormatNumber(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
 

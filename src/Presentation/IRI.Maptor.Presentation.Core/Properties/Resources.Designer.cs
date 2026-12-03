@@ -9205,6 +9205,33 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add a field.
+        /// </summary>
+        public static string sldEditor_field_addField {
+            get {
+                return ResourceManager.GetString("sldEditor_field_addField", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For more than one field, write each in braces: {number} / {line}. Write \n for a new line.
+        /// </summary>
+        public static string sldEditor_field_labelTextHint {
+            get {
+                return ResourceManager.GetString("sldEditor_field_labelTextHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wrap at.
+        /// </summary>
+        public static string sldEditor_field_wrapWidth {
+            get {
+                return ResourceManager.GetString("sldEditor_field_wrapWidth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Draw a halo around the text.
         /// </summary>
         public static string sldEditor_field_haloOn {
