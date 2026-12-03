@@ -242,4 +242,152 @@ public class MapUiRenderJobsTest
             Assert.Equal(0, JobCount(host.Map));
         });
     }
+    // a tiled layer whose one polygon covers the whole view and more, so every tile of the view has a picture
+    private static VectorLayer TiledCover(MapUiHost host)
+    {
+        var corners = new[] { new WpfPoint(-2000, -2000), new WpfPoint(3000, -2000), new WpfPoint(3000, 3000), new WpfPoint(-2000, 3000) };
+
+        var polygon = Geometry<Point>.CreatePolygon(corners.Select(host.ToMap).ToList(), SridHelper.WebMercator);
+
+        return new VectorLayer(
+            layerName: "Tiled cover",
+            dataSource: new MemoryDataSource(new List<Feature<Point>> { new(polygon, new Dictionary<string, object> { ["Zone"] = "1" }) }),
+            parameters: new VisualParameters(fill: Colors.LightSteelBlue, stroke: Colors.SteelBlue, strokeThickness: 1, opacity: 0.5),
+            type: LayerType.VectorLayer,
+            renderMode: RenderMode.Tiled,
+            rasterizationMethod: RasterizationMethod.GdiPlus,
+            visibleRange: ScaleInterval.All);
+    }
+
+    // the pictures of the layer's tiles on the map, by tile
+    private static Dictionary<string, int> TilePictures(MapUiHost host, VectorLayer layer)
+    {
+        var pictures = new Dictionary<string, int>();
+
+        host.CountInMap<Path>(path =>
+        {
+            if (path.Tag is LayerTag tag && ReferenceEquals(tag.Layer, layer) && tag.Tile is { } tile)
+                pictures[tile.ToShortString()] = pictures.GetValueOrDefault(tile.ToShortString()) + 1;
+
+            return false;
+        });
+
+        return pictures;
+    }
+
+    private static void AssertEveryTileOnce(MapUiHost host, VectorLayer layer)
+    {
+        var pictures = TilePictures(host, layer);
+
+        var wanted = host.Map.CurrentTileInfos.Select(tile => tile.ToShortString()).ToList();
+
+        var missing = wanted.Where(tile => !pictures.ContainsKey(tile)).ToList();
+
+        var twice = pictures.Where(p => p.Value > 1).Select(p => p.Key).ToList();
+
+        Assert.True(missing.Count == 0, $"{missing.Count} of {wanted.Count} tiles of the view have no picture: {string.Join(", ", missing)}");
+        Assert.True(twice.Count == 0, $"drawn more than once: {string.Join(", ", twice)}");
+    }
+
+    [Fact]
+    public void ATiledLayerShownJustBeforeARefresh_IsDrawn()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            var layer = TiledCover(host);
+
+            host.ViewModel.AddLayer(layer);
+
+            host.Pump(300);
+
+            // shown (as the legend's toggle does), and a refresh before the dispatcher ran the layer's pass:
+            // that pass used to be dropped, and the layer stayed undrawn until its tiles left the view
+            host.ViewModel.RefreshLayerVisibility(layer);
+            host.Map.Refresh(isNewExtent: false);
+
+            host.WaitFor(() => JobCount(host.Map) == 0, "the render jobs did not come to an end");
+
+            host.Pump(300);
+
+            AssertEveryTileOnce(host, layer);
+        });
+    }
+
+    [Fact]
+    public void ATiledLayer_UnderZoomsPansAndRefreshes_HasEachTileOfTheViewOnce()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            var layer = TiledCover(host);
+
+            host.ViewModel.AddLayer(layer);
+
+            host.ViewModel.RefreshLayerVisibility(layer);
+
+            for (int i = 0; i < 3; i++)
+            {
+                host.Map.ZoomAtViewCenter(zoomIn: true);
+                host.Map.Refresh(isNewExtent: false);
+                host.Pump(30);
+            }
+
+            // shown again in between: a new pass, while pictures of the old one are on their way
+            host.ViewModel.RefreshLayerVisibility(layer);
+
+            for (int i = 0; i < 3; i++)
+            {
+                host.Map.Pan(120, 60);
+                host.Pump(30);
+            }
+
+            host.Map.ZoomAtViewCenter(zoomIn: false);
+
+            host.Pump(1500);
+
+            host.WaitFor(() => JobCount(host.Map) == 0, "the render jobs did not come to an end");
+
+            host.Pump(300);
+
+            host.Snapshot("render-jobs-tiled-layer");
+
+            AssertEveryTileOnce(host, layer);
+        });
+    }
+
+    [Fact]
+    public void ATiledLayerHiddenRightAfterItWasShown_StaysUndrawn()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            var layer = TiledCover(host);
+
+            host.ViewModel.AddLayer(layer);
+
+            host.Pump(300);
+
+            host.ViewModel.RefreshLayerVisibility(layer);
+
+            host.Pump(15);
+
+            layer.IsVisible = false;
+            host.ViewModel.RefreshLayerVisibility(layer);
+
+            host.Pump(1000);
+
+            host.WaitFor(() => JobCount(host.Map) == 0, "the render jobs did not come to an end");
+
+            host.Pump(300);
+
+            Assert.Empty(TilePictures(host, layer));
+        });
+    }
 }

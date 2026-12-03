@@ -12,6 +12,9 @@ public class Tile : TileInfo, INotifyPropertyChanged
 
     public bool IsProcessing { get; set; }
 
+    /// <summary>The drawing of the layer (<see cref="TileManager.DrawGeneration"/>) the picture in progress is for.</summary>
+    public int ProcessingGeneration { get; set; }
+
     public Tile(int row, int column, int zoomLevel) : base(row, column, zoomLevel)
     {
         this.IsValid = false;

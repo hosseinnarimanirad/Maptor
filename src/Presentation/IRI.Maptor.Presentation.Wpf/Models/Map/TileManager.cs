@@ -39,6 +39,15 @@ public class TileManager : Notifier
     //    }
     //}
 
+    /// <summary>
+    /// Counts the times the layer's tiles were wiped from the map. A tile picture that was started under an
+    /// earlier count belongs to a drawing that is gone (old data, old style, a hidden layer) and is not drawn.
+    /// </summary>
+    public int DrawGeneration { get; private set; }
+
+    /// <summary>The layer's tiles were wiped from the map: what is still being drawn for them is stale.</summary>
+    public void StartNewDrawing() => DrawGeneration++;
+
     public void Update(List<Tile> newTiles)
     {
         var toBeRemoved = this._currentTiles.Except(newTiles).ToList();

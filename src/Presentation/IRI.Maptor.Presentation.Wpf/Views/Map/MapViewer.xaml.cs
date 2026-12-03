@@ -1534,6 +1534,10 @@ public partial class MapViewer : NotifiableUserControl
         if (layer is null)
             return;
 
+        // a newer pass of the layer replaces an older one (and hiding the layer ends it): it stops between two
+        // tiles, and the tile it was drawing is finished by it, as the new pass skips a tile in progress
+        RenderJobs.CancelWhere(job => IsTiledLayerPass(job, layer));
+
         var mapScale = MapScale;
 
         if (!layer.CanRenderLayer(mapScale))
@@ -1543,24 +1547,49 @@ public partial class MapViewer : NotifiableUserControl
             return;
         }
 
-        // the token is not used: nothing queues this pass again, and a tile that is being rendered is
-        // skipped by the next one (IsProcessing), so stopping it half way would leave tiles undrawn
-        Func<CancellationToken, Task> action = async _ =>
+        // Not cancelled by Refresh (StopUnnecessaryJobs): nothing queues it again, so a pass that had not
+        // started left the layer undrawn until its tiles left the view and came back. It reads the tiles of the
+        // view when it runs, and a tile that is already drawn is skipped, so running late does no harm.
+        Func<CancellationToken, Task> action = async cancellationToken =>
         {
-            if (this.CurrentTileInfos is null)
+            var tiles = this.CurrentTileInfos;
+
+            if (tiles is null || !layer.CanRenderLayer(this.MapScale))
                 return;
 
-            layer.TileManager.Update(CurrentTileInfos.Select(i => i.Parse()).ToList());
+            layer.TileManager.Update(tiles.Select(i => i.Parse()).ToList());
 
-            foreach (var region in CurrentTileInfos)
+            foreach (var region in tiles)
             {
+                if (cancellationToken.IsCancellationRequested)
+                    return;
+
                 await AddTiledLayerAsync(layer, region);
             }
         };
 
         var extent = this.CurrentExtent;
 
-        RenderJobs.Enqueue(new LayerTag(mapScale) { LayerType = layer.Type, BoundingBox = extent }, action);
+        RenderJobs.Enqueue(new LayerTag(mapScale) { Layer = layer, BoundingBox = extent }, action);
+    }
+
+    // the job of AddTiledLayer: the only job tagged with a layer and no tile
+    private static bool IsTiledLayerPass(Job job, ILayer? layer = null)
+        => job.Tag.Tile is null &&
+           job.Tag.Layer is VectorLayer { RenderMode: RenderMode.Tiled } passLayer &&
+           (layer is null || ReferenceEquals(passLayer, layer));
+
+    // a picture of this tile of the layer is on the map (all of them are of the current drawing: an older one is
+    // never added, and wiping the layer's tiles starts a new drawing)
+    private bool HasTilePicture(VectorLayer layer, TileInfo tile)
+    {
+        foreach (var child in this.mapView.Children)
+        {
+            if (child is FrameworkElement { Tag: LayerTag tag } && ReferenceEquals(tag.Layer, layer) && tile.Equals(tag.Tile))
+                return true;
+        }
+
+        return false;
     }
 
 
@@ -1641,16 +1670,19 @@ public partial class MapViewer : NotifiableUserControl
 
         var layerTile = layer.TileManager.Find(tile);
 
-        if (layerTile is null || layerTile.IsProcessing)
+        var drawGeneration = layer.TileManager.DrawGeneration;
+
+        // the same picture is on its way (one of an older drawing is not: it will not be drawn)
+        if (layerTile is null || (layerTile.IsProcessing && layerTile.ProcessingGeneration == drawGeneration))
             return;
 
-        if (tile.ZoomLevel != this.TileZoomLevel)
-        {
-            layerTile.IsProcessing = false;
+        // nothing to do; the flag is left alone, as it may belong to a picture of an older drawing in progress
+        if (tile.ZoomLevel != this.TileZoomLevel || HasTilePicture(layer, tile))
             return;
-        }
 
         layerTile.IsProcessing = true;
+
+        layerTile.ProcessingGeneration = drawGeneration;
 
         try
         {
@@ -1675,6 +1707,11 @@ public partial class MapViewer : NotifiableUserControl
 
             var imageBrush = await RenderToBrushAsync(
                 renderingStrategy, feature, _vt, shiftX, shiftY, null, mapScale, tileScreenWidth, tileScreenHeight);
+
+            // drawGeneration: the layer's tiles were wiped while this picture was made (restyle, new data, hidden);
+            // HasTilePicture: another job drew this tile meanwhile (the pass of the layer and the job of the tile)
+            if (drawGeneration != layer.TileManager.DrawGeneration || HasTilePicture(layer, tile))
+                return;
 
             if (tile.ZoomLevel != this.TileZoomLevel || generation != _tiledGeneration)
             {
@@ -1701,8 +1738,10 @@ public partial class MapViewer : NotifiableUserControl
         finally
         {
             // every exit has to clear this: the guard above skips a tile whose IsProcessing is
-            // still set, so an early return used to leave that tile permanently unrenderable
-            layerTile.IsProcessing = false;
+            // still set, so an early return used to leave that tile permanently unrenderable.
+            // Unless a picture of a newer drawing has started meanwhile: the flag is that one's now.
+            if (layerTile.ProcessingGeneration == drawGeneration)
+                layerTile.IsProcessing = false;
         }
     }
 
@@ -3147,7 +3186,9 @@ public partial class MapViewer : NotifiableUserControl
         // a pan made the tile leave and re-enter the extent.
         // Jobs without a Tile (the non-tiled layer renders) are still always cancelled;
         // the Refresh that triggered this re-queues them right after.
+        // The pass of a tiled layer (AddTiledLayer) is kept too: Refresh does not queue it again.
         RenderJobs.CancelWhere(job =>
+            !IsTiledLayerPass(job) &&
             !(job.Tag.Tile != null
                 && currentTiles?.Contains(job.Tag.Tile) == true
                 && job.Tag.Tile.ZoomLevel == tileZoomLevel));
@@ -3277,6 +3318,10 @@ public partial class MapViewer : NotifiableUserControl
 
     public void ClearLayer(ILayer layer, bool remove, bool forceRemove = false, bool keepEmptyParentGroup = false)
     {
+        // a tile picture of this layer that is still being made belongs to what is wiped here
+        if (layer is VectorLayer vectorLayer)
+            vectorLayer.TileManager.StartNewDrawing();
+
         Clear(new Predicate<LayerTag>(tag => tag.Layer == layer), remove, forceRemove, keepEmptyParentGroup);
 
         //in the case of image pyramids, the actual layer will not be remove
