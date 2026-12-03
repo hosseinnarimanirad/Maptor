@@ -33,7 +33,7 @@ public class IdentifyResultsViewModel : Notifier
 
     // the drawing legend's own header, so the group reads exactly like the legend section a
     // selected drawing is shown in
-    private const string DrawingsGroupTitleKey = "ui_header_drawingLegend";
+    private const string DrawingsGroupTitleKey = "common_header_drawingLegend";
 
     private bool _isSyncingSelection;
 

@@ -6,6 +6,7 @@ using System.Windows.Media;
 using System.Collections.Generic;
 
 using IRI.Maptor.Extensions;
+using IRI.Maptor.Core.Spatial.Labeling;
 using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Presentation.Wpf.Models;
 using IRI.Maptor.Presentation.Wpf.Helpers;
@@ -35,7 +36,7 @@ public class DrawingVisualRenderStrategy : RenderStrategy
         //if (features.IsNullOrEmpty())
         //    return null;
 
-        var drawingVisuals = AsDrawingVisual(features, mapScale);
+        var drawingVisuals = AsDrawingVisual(features, mapScale, screenWidth, screenHeight);
 
         if (drawingVisuals.IsNullOrEmpty())
             return null;
@@ -45,12 +46,16 @@ public class DrawingVisualRenderStrategy : RenderStrategy
         return new ImageBrush(image);
     }
 
-    public List<DrawingVisual> AsDrawingVisual(IEnumerable<Feature<Point>> features, double mapScale)
+    /// <summary>The layer as visuals. With the picture's size given, a label wholly outside it is left out.</summary>
+    public List<DrawingVisual> AsDrawingVisual(IEnumerable<Feature<Point>> features, double mapScale, double screenWidth = 0, double screenHeight = 0)
     {
         var result = new List<DrawingVisual>();
 
         if (features.IsNullOrEmpty())
             return result;
+
+        // one for the whole picture: the labels of every label symbolizer keep clear of each other
+        LabelPlacer? labelPlacer = null;
 
         foreach (var symbolizer in _symbolizers)
         {
@@ -98,7 +103,9 @@ public class DrawingVisualRenderStrategy : RenderStrategy
 
                     if (labelSymbolizer.Param?.IsInScaleRangeAndSelected(1.0 / mapScale) == true)
                     {
-                        var renderedLabels = DrawLabels(filteredFeatures, labelSymbolizer.Param);
+                        labelPlacer ??= new LabelPlacer(screenWidth, screenHeight);
+
+                        var renderedLabels = DrawLabels(filteredFeatures, labelSymbolizer, labelPlacer);
 
                         if (renderedLabels is not null)
                         {
@@ -295,62 +302,112 @@ public class DrawingVisualRenderStrategy : RenderStrategy
         }
     }
 
-    private DrawingVisual? DrawLabels(IEnumerable<Feature<Point>> features, VisualParameters labels)
+    /// <summary>
+    /// Writes the labels of one label symbolizer, each where <paramref name="placer"/> finds room
+    /// for it (see GdiBitmapRenderStrategy.DrawLabels: the same steps with wpf text).
+    /// </summary>
+    private DrawingVisual? DrawLabels(List<Feature<Point>> features, LabelSymbolizer symbolizer, LabelPlacer placer)
     {
-        var featureList = features.ToList();
-        if (featureList.IsNullOrEmpty())
-            return null;
+        var labels = symbolizer.Param;
 
-        var mapCoordinates = featureList.Select(g => labels.PositionFunc(g.TheGeometry).AsWpfPoint()).ToList();
+        if (features.Count == 0 || labels?.FontFamily is null)
+            return null;
 
         DrawingVisual drawingVisual = new DrawingVisual();
 
         using (DrawingContext drawingContext = drawingVisual.RenderOpen())
         {
-            var typeface = new Typeface(labels.FontFamily, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
-
-            var flowDirection = labels.IsRtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            var typeface = new Typeface(labels.FontFamily, labels.FontStyle, labels.FontWeight ?? FontWeights.Normal, FontStretches.Normal);
 
             var culture = System.Globalization.CultureInfo.CurrentCulture;
 
-            var backgroundBrush = new SolidColorBrush(Color.FromArgb(200, 255, 255, 255));
+            var foreground = labels.Foreground ?? Brushes.Black;
 
-            for (int i = 0; i < featureList.Count; i++)
+            var fontSize = Math.Max(1, labels.FontSize);
+
+            var haloPen = CreateHaloPen(labels);
+
+            var placement = GetPlacement(symbolizer);
+
+            var pointDistance = GetPointLabelDistance();
+
+            var lineHeight = labels.FontFamily.LineSpacing * fontSize;
+
+            // the width of each letter alone, for the estimate that comes before the text is laid out
+            var advances = new Dictionary<char, double>();
+
+            typeface.TryGetGlyphTypeface(out var glyphTypeface);
+
+            Func<char, double> measureAdvance = character =>
+                glyphTypeface is not null && glyphTypeface.CharacterToGlyphMap.TryGetValue(character, out var glyph)
+                    ? glyphTypeface.AdvanceWidths[glyph] * fontSize
+                    : 0;
+
+            for (int i = 0; i < features.Count; i++)
             {
-                var label = featureList[i].Label;
-
-                if (string.IsNullOrEmpty(label))
+                if (!TryGetLabelPoint(features[i], labels, out var labelPoint, out var isPoint))
                     continue;
 
+                double? distance = isPoint ? pointDistance : null;
+
+                var text = symbolizer.GetText(features[i]);
+
+                if (text.Length == 0)
+                    continue;
+
+                // laying a text out is the expensive step: it is done only for a label that has
+                // room even at the least width it can have
+                if (!placer.CanPlace(labelPoint.X, labelPoint.Y, EstimateMinLabelWidth(text, lineHeight, advances, measureAdvance), lineHeight * 0.9, placement, distance))
+                    continue;
+
+                var flowDirection = labels.IsRtl || text.HasRtlCharacters() ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+
                 FormattedText formattedText =
-                    new FormattedText(label,
+                    new FormattedText(text,
                                         culture,
                                         flowDirection,
                                         typeface,
-                                        labels.FontSize,
-                                        labels.Foreground,
+                                        fontSize,
+                                        foreground,
                                         pixelsPerDip: 96);
 
-                WpfPoint location = mapCoordinates[i];
+                if (!placer.TryPlace(labelPoint.X, labelPoint.Y, formattedText.WidthIncludingTrailingWhitespace, formattedText.Height, placement, distance, out var box))
+                    continue;
 
-                // The label is centred on its position. DrawText takes the top-LEFT corner for
-                // left-to-right text and the top-RIGHT for right-to-left, so the plate behind it
-                // has to be placed from the same origin or it drifts off the text: the
-                // left-to-right case used to draw the plate at the centre point itself, leaving a
-                // white box half a label down and to the right of what it was meant to back.
-                var textOrigin = new WpfPoint(location.X - formattedText.Width / 2.0, location.Y - formattedText.Height / 2.0);
+                // DrawText takes the top-LEFT corner for left-to-right text and the top-RIGHT for
+                // right-to-left
+                var textOrigin = flowDirection == FlowDirection.LeftToRight
+                    ? new WpfPoint(box.XMin, box.YMin)
+                    : new WpfPoint(box.XMax, box.YMin);
 
-                var plateTopLeft = flowDirection == FlowDirection.LeftToRight
-                    ? textOrigin
-                    : new WpfPoint(textOrigin.X - formattedText.Width, textOrigin.Y);
+                if (labels.Background is not null)
+                    drawingContext.DrawRectangle(labels.Background, null, new Rect(box.XMin, box.YMin, box.Width, box.Height));
 
-                drawingContext.DrawRectangle(backgroundBrush, null, new Rect(plateTopLeft, new Size(formattedText.Width, formattedText.Height)));
+                if (haloPen is not null)
+                    drawingContext.DrawGeometry(null, haloPen, formattedText.BuildGeometry(textOrigin));
 
                 drawingContext.DrawText(formattedText, textOrigin);
             }
         }
 
         return drawingVisual;
+    }
+
+    private static Pen? CreateHaloPen(VisualParameters labels)
+    {
+        if (!(labels.HaloRadius > 0))
+            return null;
+
+        var brush = new SolidColorBrush(GetHaloColor(labels));
+
+        brush.Freeze();
+
+        // round joins: a mitred outline grows spikes at the sharp corners of letters
+        var pen = new Pen(brush, labels.HaloRadius * 2) { LineJoin = PenLineJoin.Round };
+
+        pen.Freeze();
+
+        return pen;
     }
 
     #endregion

@@ -6,6 +6,7 @@ using System.Windows.Media;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Persistence.DataSources;
 using IRI.Maptor.Core.Satellite.Propagation;
+using IRI.Maptor.Core.Spatial.Labeling;
 using IRI.Maptor.Core.Spatial.Primitives;
 
 using IRI.Maptor.Presentation.Core;
@@ -74,6 +75,9 @@ public static class SatelliteLayers
         // pixels: the name goes a fixed number of pixels above the marker, not across it
         var labels = LabelSymbolizer.Create(style.LabelSize, Brush(style.LabelColor), style.LabelFont,
             geometry => Above(geometry.GetCentroidPlusPoint(), style.LabelOffset), ScaleInterval.All, isRtl: false);
+
+        // the position function has already put the name above the marker
+        labels.Param!.LabelPlacement = LabelPlacementOptions.CreateExact();
 
         // the source names only the satellites its LabelMode asks for
         labels.IsFilterPassed = feature => feature?.LabelAttribute == SatellitesDataSource.NameFieldName;

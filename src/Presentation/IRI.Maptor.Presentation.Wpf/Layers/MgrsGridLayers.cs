@@ -5,6 +5,7 @@ using System.Windows.Media;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Persistence.DataSources;
 using IRI.Maptor.Core.Spatial.Helpers;
+using IRI.Maptor.Core.Spatial.Labeling;
 using IRI.Maptor.Core.Spatial.Primitives;
 
 using IRI.Maptor.Presentation.Core;
@@ -118,6 +119,9 @@ public static class MgrsGridLayers
 
         symbolizer.IsFilterPassed = ByKind(MgrsGridDataSource.SquareIdKind);
 
+        // the data source has already laid the names out: each is written exactly on its point
+        symbolizer.Param!.LabelPlacement = LabelPlacementOptions.CreateExact();
+
         return symbolizer;
     }
 
@@ -136,6 +140,8 @@ public static class MgrsGridLayers
             isRtl: false);
 
         symbolizer.IsFilterPassed = ByKind(MgrsGridDataSource.AxisValueKind);
+
+        symbolizer.Param!.LabelPlacement = LabelPlacementOptions.CreateExact();
 
         return symbolizer;
     }

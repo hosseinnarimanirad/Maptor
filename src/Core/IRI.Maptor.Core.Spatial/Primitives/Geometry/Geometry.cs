@@ -455,7 +455,15 @@ public class Geometry<T> : IGeometry where T : IPoint, new()
         return Geometry<T>.CreatePointOrLineString(new List<T>() { centroidPoint }, this.Srid);
     }
 
-    public T GetCentroidPlusPoint() => GetCentroidPlus().AsPoint();
+    public T GetCentroidPlusPoint()
+    {
+        // a point is its own centroid; the general path builds a list and a geometry to say so,
+        // which is what a label layer with many points spent most of its time on
+        if (Type == GeometryType.Point && Points is { Count: 1 })
+            return new T() { X = Points[0].X, Y = Points[0].Y };
+
+        return GetCentroidPlus().AsPoint();
+    }
 
     public bool Contains(T point)
     {

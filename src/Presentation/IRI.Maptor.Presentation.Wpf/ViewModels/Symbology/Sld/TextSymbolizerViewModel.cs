@@ -143,6 +143,12 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
         }
     }
 
+    // What the editor has no fields for (the label's placement, vendor options): kept as read, so
+    // opening an SLD in the editor and saving it does not drop them.
+    private LabelPlacement? _labelPlacement;
+
+    private System.Collections.Generic.List<VendorOption> _vendorOptions = new();
+
     public override Symbolizer ToSymbolizer()
     {
         var font = new Font
@@ -188,7 +194,9 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
         {
             Label = new Label { PropertyName = LabelPropertyName },
             Font = font,
-            Fill = fill
+            Fill = fill,
+            LabelPlacement = _labelPlacement,
+            VendorOptions = new System.Collections.Generic.List<VendorOption>(_vendorOptions),
         };
 
         if (EnableHalo)
@@ -233,6 +241,9 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
 
         GeometryPropertyName = textSymbolizer.Geometry?.PropertyName;
         LabelPropertyName = textSymbolizer.Label?.PropertyName ?? "";
+
+        _labelPlacement = textSymbolizer.LabelPlacement;
+        _vendorOptions = textSymbolizer.VendorOptions?.ToList() ?? new();
 
         if (textSymbolizer.Font != null)
         {

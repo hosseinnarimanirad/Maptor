@@ -13,6 +13,7 @@ using IRI.Maptor.Presentation.Wpf.Cartography.Symbologies;
 
 using Sb = IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Presentation.Core.Models;
+using IRI.Maptor.Core.Spatial.Labeling;
 
 namespace IRI.Maptor.Presentation.Wpf;
 
@@ -271,6 +272,33 @@ public class VisualParameters : /*DependencyObject,*/ INotifyPropertyChanged
         }
     }
 
+    /// <summary>
+    /// The label's weight. Null when it was never said: each render strategy then keeps the weight
+    /// it always drew with (GDI+ bold, DrawingVisual normal), so labels made before this existed
+    /// look the same.
+    /// </summary>
+    public FontWeight? FontWeight { get; set; }
+
+    public FontStyle FontStyle { get; set; } = FontStyles.Normal;
+
+    /// <summary>The halo drawn by labels that do not say otherwise, in pixels.</summary>
+    public const double DefaultHaloRadius = 1.5;
+
+    /// <summary>
+    /// The width of the outline drawn around the label's letters so they stay readable on any
+    /// background, in pixels; 0 for none.
+    /// </summary>
+    public double HaloRadius { get; set; }
+
+    /// <summary>The halo's colour; null for the colour that contrasts with <see cref="Foreground"/> (white around dark text).</summary>
+    public Brush? Halo { get; set; }
+
+    /// <summary>
+    /// Where the label sits against its feature and what happens when the place is taken; null
+    /// for the automatic placement (<see cref="LabelPlacementOptions"/>' defaults).
+    /// </summary>
+    public LabelPlacementOptions? LabelPlacement { get; set; }
+
     #endregion
 
 
@@ -516,6 +544,7 @@ public class VisualParameters : /*DependencyObject,*/ INotifyPropertyChanged
             && TryFreeze(Stroke)
             && TryFreeze(Foreground)
             && TryFreeze(Background)
+            && TryFreeze(Halo)
             && TryFreeze(DashStyle)
             && TryFreeze(PointSymbol?.GeometrySymbol);
     }
@@ -592,6 +621,11 @@ public class VisualParameters : /*DependencyObject,*/ INotifyPropertyChanged
         this.Foreground = labelParameters.Foreground;
         this.PositionFunc = labelParameters.PositionFunc;
         this.IsRtl = labelParameters.IsRtl;
+        this.FontWeight = labelParameters.FontWeight;
+        this.FontStyle = labelParameters.FontStyle;
+        this.HaloRadius = labelParameters.HaloRadius;
+        this.Halo = labelParameters.Halo;
+        this.LabelPlacement = labelParameters.LabelPlacement;
     }
 
     #endregion
@@ -634,6 +668,7 @@ public class VisualParameters : /*DependencyObject,*/ INotifyPropertyChanged
             FontFamily = fontFamily,
             PositionFunc = positionFunc,
             IsRtl = isRtl,
+            HaloRadius = DefaultHaloRadius,
             // Both render strategies gate labels on IsInScaleRangeAndSelected, which is
             // VisibleRange && IsSelected. This factory builds through an object initializer rather
             // than the constructor that every other factory uses with isOn: true, so IsSelected
@@ -812,7 +847,8 @@ public class VisualParameters : /*DependencyObject,*/ INotifyPropertyChanged
             FontSize = 13,
             Foreground = foreground,
             FontFamily = new FontFamily("Times New Roman"),
-            PositionFunc = i => i.GetCentroidPlusPoint()
+            PositionFunc = i => i.GetCentroidPlusPoint(),
+            HaloRadius = DefaultHaloRadius,
         };//
     }
 

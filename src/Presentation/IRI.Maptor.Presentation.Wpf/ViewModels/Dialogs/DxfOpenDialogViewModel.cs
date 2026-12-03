@@ -271,13 +271,13 @@ public class DxfOpenDialogViewModel : DialogViewModelBase
         get
         {
             if (string.IsNullOrWhiteSpace(FilePath))
-                return LocalizationManager.Instance["dialog_common_validationNoFile"];
+                return LocalizationManager.Instance["common_validationNoFile"];
 
             if (EffectiveSelectedSrid <= 0)
-                return LocalizationManager.Instance["dialog_common_validationNoSrs"];
+                return LocalizationManager.Instance["common_validationNoSrs"];
 
             if (IsUtmSelected && (UtmZone < 1 || UtmZone > 60))
-                return LocalizationManager.Instance["dialog_common_validationUtmZone"];
+                return LocalizationManager.Instance["common_validationUtmZone"];
 
             return null;
         }

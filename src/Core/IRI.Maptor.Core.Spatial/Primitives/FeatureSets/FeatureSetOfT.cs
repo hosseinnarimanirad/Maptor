@@ -48,7 +48,7 @@ public class FeatureSet<T> where T : IPoint, new()
 
     public BoundingBox Extent => BoundingBox.GetMergedBoundingBox(Features.Select(f => f.TheGeometry.GetBoundingBox()));
 
-    public bool IsLabeled() => string.IsNullOrEmpty(this.Features?.FirstOrDefault().LabelAttribute) == true;
+    public bool IsLabeled() => !string.IsNullOrEmpty(this.Features?.FirstOrDefault()?.LabelAttribute);
 
     public List<string> GetAttributeNames()
     {

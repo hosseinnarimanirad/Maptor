@@ -13,6 +13,8 @@ using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.Common.Primitives;
 using System.Globalization;
 using IRI.Maptor.Presentation.Core.Models;
+using IRI.Maptor.Core.Spatial.Labeling;
+using IRI.Maptor.Presentation.Wpf.Converters;
 
 namespace IRI.Maptor.Extensions;
 
@@ -270,45 +272,96 @@ public static class SldExtensions
         return new SimpleSymbolizer(visualParameters);
     }
 
+    /// <summary>GeoServer's option: "false" lets the label overlap others (and be overlapped).</summary>
+    public const string VendorConflictResolution = "conflictResolution";
+
+    /// <summary>GeoServer's option: the free space, in pixels, a label keeps around itself.</summary>
+    public const string VendorSpaceAround = "spaceAround";
+
+    /// <summary>"true": when the label's position is taken, the positions around the point are tried.</summary>
+    public const string VendorOtherPositions = "maptor:otherPositions";
+
     public static ISymbolizer Parse(TextSymbolizer textSymbolizer)
     {
-        var fontFamilyValue = textSymbolizer.Font.FontFamilyValue;
-        var fontSize = (int)textSymbolizer.Font.FontSizeValue;
-        var fontWeight = textSymbolizer.Font.FontWeightValue;
-        var fontStyle = textSymbolizer.Font.FontStyleValue;
+        var font = textSymbolizer.Font ?? new Font();
+        var fill = textSymbolizer.Fill ?? new Fill();
 
-        var fill = textSymbolizer.Fill.FillValue;
-        var fillOpacity = textSymbolizer.Fill.FillOpacityValue;
+        var fillColor = ColorHelper.ToWpfColor(fill.FillValue, fill.FillOpacityValue);
 
-        var fillColor = ColorHelper.ToWpfColor(fill, fillOpacity);
+        // the label point of any geometry: AsPoint() threw for a line or a polygon, which took
+        // the whole layer's picture with it
+        var labelParameters = VisualParameters.CreateLabel(ScaleInterval.All, (int)font.FontSizeValue, new SolidColorBrush(fillColor), new FontFamily(font.FontFamilyValue), geometry => geometry.GetCentroidPlusPoint(), isRtl: false);
 
-        var fontFamily = new FontFamily(fontFamilyValue);
+        // a font that does not say its weight keeps the render strategy's own (see VisualParameters.FontWeight)
+        if (font.GetParameter(SldHelper.CssParameter_FontWeight) is not null)
+            labelParameters.FontWeight = font.FontWeightValue.Parse();
 
-        if (textSymbolizer.LabelPlacement?.PointPlacement != null)
+        labelParameters.FontStyle = font.FontStyleValue.Parse();
+
+        // SLD: a label has a halo only when it asks for one. Radius 1 and white are SLD's defaults.
+        labelParameters.HaloRadius = 0;
+
+        if (textSymbolizer.Halo is { } halo)
         {
-            // todo
+            labelParameters.HaloRadius = ReadNumber(halo.Radius?.Value) ?? 1;
+
+            labelParameters.Halo = BrushHelper.CreateBrush(
+                halo.Fill?.GetParameter(SldHelper.CssParameter_Fill)?.Value ?? "#FFFFFF",
+                halo.Fill?.FillOpacityValue ?? 1);
         }
 
-        if (textSymbolizer.LabelPlacement?.LinePlacement != null)
-        {
-            // todo
-        }
-
-        // A halo creates a colored background around the label text,
-        // which improves readability in low contrast situations.
-        // Within the <Halo> element there are two sub-elements which
-        // control the appearance of the halo: Radius, Fill
-        if (textSymbolizer.Halo != null)
-        {
-            // todo
-        }
-
-        var labelParameters = VisualParameters.CreateLabel(ScaleInterval.All, fontSize, new SolidColorBrush(fillColor), fontFamily, p => p.AsPoint(), isRtl: false);
+        labelParameters.LabelPlacement = ParseLabelPlacement(textSymbolizer);
 
         var labelAttribute = textSymbolizer.Label?.PropertyName ?? string.Empty;
 
         return new LabelSymbolizer(labelParameters, labelAttribute);
     }
+
+    /// <summary>
+    /// The placement a TextSymbolizer asks for: PointPlacement's AnchorPoint and Displacement
+    /// (a fixed position), and the vendor options above. Null when it says nothing, which leaves
+    /// the placement automatic. LinePlacement and Rotation are not drawn yet.
+    /// </summary>
+    private static LabelPlacementOptions? ParseLabelPlacement(TextSymbolizer textSymbolizer)
+    {
+        var point = textSymbolizer.LabelPlacement?.PointPlacement;
+
+        var conflictResolution = GetVendorOption(textSymbolizer, VendorConflictResolution);
+        var spaceAround = ReadNumber(GetVendorOption(textSymbolizer, VendorSpaceAround));
+        var otherPositions = GetVendorOption(textSymbolizer, VendorOtherPositions);
+
+        if (point is null && conflictResolution is null && spaceAround is null && otherPositions is null)
+            return null;
+
+        var result = new LabelPlacementOptions();
+
+        if (point is not null)
+        {
+            result.AutoPosition = false;
+
+            // SLD's default anchor: the middle of the label's left edge
+            result.AnchorX = ReadNumber(point.AnchorPoint?.AnchorPointX?.Value) ?? 0;
+            result.AnchorY = ReadNumber(point.AnchorPoint?.AnchorPointY?.Value) ?? 0.5;
+
+            result.DisplacementX = ReadNumber(point.Displacement?.DisplacementX?.Value) ?? 0;
+            result.DisplacementY = ReadNumber(point.Displacement?.DisplacementY?.Value) ?? 0;
+        }
+
+        result.AllowOverlap = string.Equals(conflictResolution, "false", StringComparison.OrdinalIgnoreCase);
+
+        result.TryOtherPositions = string.Equals(otherPositions, "true", StringComparison.OrdinalIgnoreCase);
+
+        if (spaceAround is { } margin)
+            result.Margin = margin;
+
+        return result;
+    }
+
+    private static string? GetVendorOption(TextSymbolizer textSymbolizer, string name)
+        => textSymbolizer.VendorOptions?.LastOrDefault(o => string.Equals(o.Name, name, StringComparison.OrdinalIgnoreCase))?.Value?.Trim();
+
+    private static double? ReadNumber(string? value)
+        => double.TryParse(value?.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var number) && double.IsFinite(number) ? number : null;
 
     #region Helper methods
 
@@ -544,7 +597,7 @@ public static class SldExtensions
         var param = symbolizer.Param ?? VisualParameters.CreateLabel(ScaleInterval.All, 10, Brushes.Black, new FontFamily("Arial"), p => p.AsPoint(), isRtl: false);
         var fontColor = (param.Foreground as SolidColorBrush)?.Color ?? Colors.Black;
 
-        return new TextSymbolizer
+        var result = new TextSymbolizer
         {
             Label = new Label { PropertyName = symbolizer.LabelAttribute ?? string.Empty },
             Font = CreateFont(param),
@@ -556,7 +609,52 @@ public static class SldExtensions
                 }
             }
         };
+
+        // the automatic halo colour is written out, so another tool draws the same halo
+        if (param.HaloRadius > 0)
+        {
+            result.Halo = new Halo
+            {
+                Radius = new ParameterValueType { Value = FormatNumber(param.HaloRadius) },
+                Fill = CreateFill(param.Halo ?? new SolidColorBrush(ColorToContrastBrushConverter.GetContrastColor(fontColor))),
+            };
+        }
+
+        if (param.LabelPlacement is { } placement)
+        {
+            if (!placement.AutoPosition)
+            {
+                result.LabelPlacement = new LabelPlacement
+                {
+                    PointPlacement = new PointPlacement
+                    {
+                        AnchorPoint = new AnchorPoint
+                        {
+                            AnchorPointX = new ParameterValueType { Value = FormatNumber(placement.AnchorX) },
+                            AnchorPointY = new ParameterValueType { Value = FormatNumber(placement.AnchorY) },
+                        },
+                        Displacement = new Displacement
+                        {
+                            DisplacementX = new ParameterValueType { Value = FormatNumber(placement.DisplacementX) },
+                            DisplacementY = new ParameterValueType { Value = FormatNumber(placement.DisplacementY) },
+                        },
+                    }
+                };
+            }
+
+            if (placement.AllowOverlap)
+                result.VendorOptions.Add(new VendorOption { Name = VendorConflictResolution, Value = "false" });
+
+            if (placement.TryOtherPositions)
+                result.VendorOptions.Add(new VendorOption { Name = VendorOtherPositions, Value = "true" });
+
+            result.VendorOptions.Add(new VendorOption { Name = VendorSpaceAround, Value = FormatNumber(placement.Margin) });
+        }
+
+        return result;
     }
+
+    private static string FormatNumber(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
 
     internal static Fill CreateFill(Brush? brush)
     {
@@ -607,16 +705,29 @@ public static class SldExtensions
 
     private static Font CreateFont(VisualParameters param)
     {
-        return new Font
+        var style = param.FontStyle == System.Windows.FontStyles.Italic ? Sld_FontStyle.Italic
+            : param.FontStyle == System.Windows.FontStyles.Oblique ? Sld_FontStyle.Oblique
+            : Sld_FontStyle.Normal;
+
+        var result = new Font
         {
             CssParameters = new List<CssParameter>
             {
                 new CssParameter { Name = SldHelper.CssParameter_FontFamily, Value = param.FontFamily?.Source ?? "Arial" },
                 new CssParameter { Name = SldHelper.CssParameter_FontSize, Value = Math.Max(1, param.FontSize).ToString("0.##", CultureInfo.InvariantCulture) },
-                new CssParameter { Name = SldHelper.CssParameter_FontStyle, Value = Sld_FontStyle.Normal.ToString().ToLowerInvariant() },
-                new CssParameter { Name = SldHelper.CssParameter_FontWeight, Value = Sld_FontWeight.Normal.ToString().ToLowerInvariant() }
+                new CssParameter { Name = SldHelper.CssParameter_FontStyle, Value = style.ToString().ToLowerInvariant() },
             }
         };
+
+        // a weight that was never said is left out, so reading the SLD back leaves it unsaid too
+        if (param.FontWeight is { } weight)
+        {
+            var isBold = weight.ToOpenTypeWeight() >= System.Windows.FontWeights.SemiBold.ToOpenTypeWeight();
+
+            result.CssParameters.Add(new CssParameter { Name = SldHelper.CssParameter_FontWeight, Value = (isBold ? Sld_FontWeight.Bold : Sld_FontWeight.Normal).ToString().ToLowerInvariant() });
+        }
+
+        return result;
     }
 
     private static string ToRgbHex(Color color)

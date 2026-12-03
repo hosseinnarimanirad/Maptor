@@ -196,7 +196,7 @@ public static class PdfDecorationHelper
     {
         try
         {
-            var flowDirection = HasRtlCharacters(text) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            var flowDirection = text.HasRtlCharacters() ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 
             var typeface = new Typeface(fontFamily ?? IriFonts.IranSans, FontStyles.Normal, FontWeights.Bold, FontStretches.Normal);
 
@@ -259,7 +259,7 @@ public static class PdfDecorationHelper
             if (string.IsNullOrWhiteSpace(text))
                 return null;
 
-            var isRtl = forceRightToLeft ?? HasRtlCharacters(text);
+            var isRtl = forceRightToLeft ?? text.HasRtlCharacters();
             var flowDirection = isRtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             var typeface = new Typeface(fontFamily ?? IriFonts.IranSans, FontStyles.Normal, FontWeights.Bold, FontStretches.Normal);
 
@@ -541,7 +541,4 @@ public static class PdfDecorationHelper
             return null;
         }
     }
-
-    private static bool HasRtlCharacters(string text)
-        => text.Any(c => (c >= 0x0590 && c <= 0x08FF) || (c >= 0xFB1D && c <= 0xFDFF) || (c >= 0xFE70 && c <= 0xFEFF));
 }

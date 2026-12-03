@@ -856,10 +856,10 @@ public class ImportOptionsDialogViewModel : DialogViewModelBase
                 return _previewError;
 
             if (EffectiveSelectedSrid <= 0)
-                return loc["dialog_common_validationNoSrs"];
+                return loc["common_validationNoSrs"];
 
             if (IsUtmSelected && (UtmZone < 1 || UtmZone > 60))
-                return loc["dialog_common_validationUtmZone"];
+                return loc["common_validationUtmZone"];
 
             if (IsDelimited)
                 return ValidateDelimitedText();

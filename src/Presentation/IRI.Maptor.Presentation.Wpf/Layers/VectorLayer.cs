@@ -435,7 +435,7 @@ public class VectorLayer : SymbolizableLayer
         //if (features.IsNullOrEmpty())
         //    return [];
 
-        return new DrawingVisualRenderStrategy(Symbolizers).AsDrawingVisual(features, mapScale);
+        return new DrawingVisualRenderStrategy(Symbolizers).AsDrawingVisual(features, mapScale, imageWidth, imageHeight);
     }
 
     #endregion

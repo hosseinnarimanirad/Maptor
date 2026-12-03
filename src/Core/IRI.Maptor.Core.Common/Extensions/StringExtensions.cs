@@ -46,6 +46,21 @@ public static class StringExtensions
         //return new string(result);
     }
 
+    /// <summary>True when the text has a right-to-left letter (Hebrew, Arabic, Persian and their presentation forms).</summary>
+    public static bool HasRtlCharacters(this string? value)
+    {
+        if (string.IsNullOrEmpty(value))
+            return false;
+
+        foreach (var c in value)
+        {
+            if ((c >= 0x0590 && c <= 0x08FF) || (c >= 0xFB1D && c <= 0xFDFF) || (c >= 0xFE70 && c <= 0xFEFF))
+                return true;
+        }
+
+        return false;
+    }
+
     public static string LatinNumbersToFarsiNumbers(this string value)
     {
         return value.Replace('1', '۱')

@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Windows.Media.Imaging;
 
 using IRI.Maptor.Extensions;
+using IRI.Maptor.Core.Spatial.Labeling;
 using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Presentation.Wpf.Cartography.Symbologies;
 using IRI.Maptor.Presentation.Wpf.Helpers;
@@ -19,8 +20,6 @@ namespace IRI.Maptor.Presentation.Wpf.Cartography;
 
 public class GdiBitmapRenderStrategy : RenderStrategy
 {
-    static readonly Drawing.Color _labelBackgroundColor = Drawing.Color.FromArgb(150, 255, 255, 255);
-
     // Serializes cloning of a symbolizer's shared point-symbol image. See CloneSymbolImage.
     static readonly object _symbolImageCloneLock = new object();
 
@@ -93,6 +92,9 @@ public class GdiBitmapRenderStrategy : RenderStrategy
         {
             graphics.SmoothingMode = Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
+            // one for the whole picture: the labels of every label symbolizer keep clear of each other
+            LabelPlacer? labelPlacer = null;
+
             foreach (var symbolizer in _symbolizers)
             {
                 // check scale
@@ -135,7 +137,9 @@ public class GdiBitmapRenderStrategy : RenderStrategy
                     case LabelSymbolizer labelSymbolizer:
                         if (labelSymbolizer.Param?.IsInScaleRangeAndSelected(1.0 / mapScale) == true)
                         {
-                            DrawLabels(filteredFeatures, graphics, labelSymbolizer.Param, labelSymbolizer.LabelAttribute);
+                            labelPlacer ??= new LabelPlacer(imageWidth, imageHeight);
+
+                            DrawLabels(filteredFeatures, graphics, labelSymbolizer, labelPlacer);
                         }
                         break;
 
@@ -349,13 +353,18 @@ public class GdiBitmapRenderStrategy : RenderStrategy
         }
     }
 
-    private void DrawLabels(IEnumerable<Feature<Point>> features, Drawing.Graphics graphic, VisualParameters labelParameters, string? labelAttribute = null)
+    /// <summary>
+    /// Writes the labels of one label symbolizer. A label is written only where
+    /// <paramref name="placer"/> finds room for it, so labels never sit on one another; the text is
+    /// read and measured only for a feature that still has a chance, which is what keeps a layer
+    /// with far more features than the picture has room for cheap.
+    /// </summary>
+    private void DrawLabels(List<Feature<Point>> features, Drawing.Graphics graphic, LabelSymbolizer symbolizer, LabelPlacer placer)
     {
-        var featureList = features.ToList();
-        if (featureList.IsNullOrEmpty())
-            return;
+        var labels = symbolizer.Param;
 
-        var mapCoordinates = featureList.Select(g => labelParameters.PositionFunc(g.TheGeometry).AsWpfPoint()).ToList();
+        if (features.Count == 0 || labels?.FontFamily is null)
+            return;
 
         graphic.SmoothingMode = Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
@@ -363,50 +372,104 @@ public class GdiBitmapRenderStrategy : RenderStrategy
 
         graphic.PixelOffsetMode = Drawing.Drawing2D.PixelOffsetMode.HighQuality;
 
-        graphic.TextRenderingHint = Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit;
+        // anti-aliased, not ClearType: the picture is transparent, and ClearType needs to know
+        // the colour behind the letters
+        graphic.TextRenderingHint = Drawing.Text.TextRenderingHint.AntiAliasGridFit;
 
         // GDI+ objects have no thread safety, and rendering runs on thread pool threads
-        // (CanRenderOffUiThread). Every drawing object here must therefore be created per call:
-        // the label background used to be a shared static SolidBrush, which threw
-        // "Object is currently in use elsewhere" as soon as two layers drew labels at the same
-        // time - which zooming does constantly. They are also disposed, which the font and the
-        // string format previously were not.
-        using var labelBackground = new Drawing.SolidBrush(_labelBackgroundColor);
+        // (CanRenderOffUiThread). Every drawing object here must therefore be created per call
+        // and disposed: a shared static brush threw "Object is currently in use elsewhere" as soon
+        // as two layers drew labels at the same time - which zooming does constantly.
+        using var font = CreateLabelFont(labels);
 
-        using var font = new Drawing.Font(labelParameters.FontFamily.FamilyNames.First().Value, labelParameters.FontSize, Drawing.FontStyle.Bold);
+        using var brush = labels.Foreground?.AsGdiBrush() ?? new Drawing.SolidBrush(Drawing.Color.Black);
 
-        using var brush = labelParameters.Foreground.AsGdiBrush();
+        using var plate = labels.Background?.AsGdiBrush();
 
-        using var format = new Drawing.StringFormat();
+        using var haloPen = CreateHaloPen(labels);
 
-        if (labelParameters.IsRtl)
+        // the text is centred in the box the placer gives, whatever its direction: with a point
+        // as the origin, right-to-left text hangs to the left of it instead
+        const Drawing.StringFormatFlags flags = Drawing.StringFormatFlags.NoWrap | Drawing.StringFormatFlags.NoClip;
+
+        using var format = new Drawing.StringFormat
         {
-            format.FormatFlags = Drawing.StringFormatFlags.DirectionRightToLeft;
-        }
+            Alignment = Drawing.StringAlignment.Center,
+            LineAlignment = Drawing.StringAlignment.Center,
+            FormatFlags = flags,
+        };
 
-        for (int i = 0; i < featureList.Count; i++)
+        var placement = GetPlacement(symbolizer);
+
+        var pointDistance = GetPointLabelDistance();
+
+        var lineHeight = font.GetHeight(graphic);
+
+        // a path takes the size in the picture's units (pixels), the font holds it in points
+        var emSize = font.SizeInPoints * graphic.DpiY / 72f;
+
+        // the same value is often written many times (a voltage, a type): measured once
+        var sizes = new Dictionary<string, Drawing.SizeF>();
+
+        // the width of each letter alone, for the estimate that comes before the real measure
+        var advances = new Dictionary<char, double>();
+
+        using var typographic = (Drawing.StringFormat)Drawing.StringFormat.GenericTypographic.Clone();
+
+        Func<char, double> measureAdvance = character => graphic.MeasureString(character.ToString(), font, Drawing.PointF.Empty, typographic).Width;
+
+        for (int i = 0; i < features.Count; i++)
         {
-            var location = mapCoordinates[i];
-
-            var labelValue = (string.IsNullOrEmpty(labelAttribute) ? featureList[i]?.Label : featureList[i]?.Attributes[labelAttribute]?.ToString()) ?? string.Empty;
-
-            if (string.IsNullOrWhiteSpace(labelValue))
+            if (!TryGetLabelPoint(features[i], labels, out var labelPoint, out var isPoint))
                 continue;
 
-            if (labelParameters.IsRtl && double.TryParse(labelValue, out double doubleValue))
-                labelValue = labelValue.LatinNumbersToFarsiNumbers();
+            double? distance = isPoint ? pointDistance : null;
 
-            var stringSize = graphic.MeasureString(/*features[i].Label*/labelValue, font);
+            var text = symbolizer.GetText(features[i]);
 
-            Drawing.PointF locationF = new Drawing.PointF((float)(location.X - stringSize.Width / 2.0), (float)(location.Y - stringSize.Height / 2.0));
+            if (text.Length == 0)
+                continue;
 
-            var rectangleF = labelParameters.IsRtl ?
-                 new Drawing.RectangleF(locationF.X - stringSize.Width, locationF.Y, stringSize.Width, stringSize.Height) :
-                 new Drawing.RectangleF(locationF.X, locationF.Y, stringSize.Width, stringSize.Height);
+            // measuring a text is the expensive step: it is done only for a label that has room
+            // even at the least width it can have
+            if (!placer.CanPlace(labelPoint.X, labelPoint.Y, EstimateMinLabelWidth(text, lineHeight, advances, measureAdvance), lineHeight * 0.9, placement, distance))
+                continue;
 
-            graphic.FillRectangle(labelBackground, rectangleF);
+            if (!sizes.TryGetValue(text, out var size))
+            {
+                if (sizes.Count > 4096)
+                    sizes.Clear();
 
-            graphic.DrawString(/*features[i].Label*/labelValue, font, brush, locationF, format);
+                sizes[text] = size = graphic.MeasureString(text, font);
+            }
+
+            if (!placer.TryPlace(labelPoint.X, labelPoint.Y, size.Width, size.Height, placement, distance, out var box))
+                continue;
+
+            var rectangle = new Drawing.RectangleF((float)box.XMin, (float)box.YMin, (float)box.Width, (float)box.Height);
+
+            format.FormatFlags = labels.IsRtl || text.HasRtlCharacters() ? flags | Drawing.StringFormatFlags.DirectionRightToLeft : flags;
+
+            if (plate is not null)
+                graphic.FillRectangle(plate, rectangle);
+
+            if (haloPen is null)
+            {
+                graphic.DrawString(text, font, brush, rectangle, format);
+
+                continue;
+            }
+
+            // the halo is the outline of the letters drawn wide, so the letters themselves are
+            // filled from the same outline: DrawString lays its glyphs out a little differently
+            // and would not sit in the middle of it
+            using var path = new Drawing.Drawing2D.GraphicsPath();
+
+            path.AddString(text, font.FontFamily, (int)font.Style, emSize, rectangle, format);
+
+            graphic.DrawPath(haloPen, path);
+
+            graphic.FillPath(brush, path);
         }
 
         graphic.Flush();
@@ -414,6 +477,44 @@ public class GdiBitmapRenderStrategy : RenderStrategy
         // deliberately not disposed here: AsGdiBitmap owns this Graphics through a using block and
         // keeps drawing the remaining symbolizers on it. Disposing it meant every symbolizer that
         // happened to come after a label one drew on a disposed Graphics.
+    }
+
+    /// <summary>
+    /// The GDI+ font of a label: its family, size, weight and style. A label that never said its
+    /// weight is bold, as every label of this strategy was before the weight could be chosen.
+    /// </summary>
+    internal static Drawing.Font CreateLabelFont(VisualParameters labels, string? fallbackFamily = null)
+    {
+        var family = labels.FontFamily?.FamilyNames?.Values?.FirstOrDefault() ?? fallbackFamily ?? Drawing.SystemFonts.DefaultFont.Name;
+
+        return new Drawing.Font(family, Math.Max(1, labels.FontSize), GetLabelFontStyle(labels));
+    }
+
+    internal static Drawing.FontStyle GetLabelFontStyle(VisualParameters? labels)
+    {
+        var style = Drawing.FontStyle.Regular;
+
+        if (labels?.FontWeight is not { } weight || weight.ToOpenTypeWeight() >= System.Windows.FontWeights.SemiBold.ToOpenTypeWeight())
+            style |= Drawing.FontStyle.Bold;
+
+        if (labels is not null && labels.FontStyle != System.Windows.FontStyles.Normal)
+            style |= Drawing.FontStyle.Italic;
+
+        return style;
+    }
+
+    private static Drawing.Pen? CreateHaloPen(VisualParameters labels)
+    {
+        if (!(labels.HaloRadius > 0))
+            return null;
+
+        var color = GetHaloColor(labels);
+
+        // round joins: a mitred outline grows spikes at the sharp corners of letters
+        return new Drawing.Pen(Drawing.Color.FromArgb(color.A, color.R, color.G, color.B), (float)(labels.HaloRadius * 2))
+        {
+            LineJoin = Drawing.Drawing2D.LineJoin.Round,
+        };
     }
 
     //internal Drawing.Bitmap ParseSqlGeometry(

@@ -26,18 +26,18 @@ namespace IRI.Maptor.Presentation.Wpf.ValidationRules
 
                     var isValid = regex.IsMatch(stringValue);
 
-                    var errorContent = LocalizationManager.Instance["validation_msg_invalidEmail"];
+                    var errorContent = LocalizationManager.Instance["message_validation_invalidEmail"];
 
                     return new ValidationResult(isValid, isValid ? null : errorContent);
                 }
 
-                var content = LocalizationManager.Instance["validation_msg_nullOrEmptyString"];
+                var content = LocalizationManager.Instance["message_validation_nullOrEmptyString"];
 
                 return new ValidationResult(false, content);
             }
             catch
             {
-                var error = LocalizationManager.Instance["validation_msg_unknownError"];
+                var error = LocalizationManager.Instance["message_validation_unknownError"];
 
                 return new ValidationResult(false, error);
             }

@@ -179,7 +179,7 @@ internal static class LegendSwatchFactory
             float size = param is not null ? param.FontSize : options.FontSize;
             Drawing.Brush brush = (param?.Foreground)?.AsGdiBrush() ?? new Drawing.SolidBrush(options.TextColor);
 
-            using (var font = new Drawing.Font(family, size, Drawing.FontStyle.Bold))
+            using (var font = new Drawing.Font(family, size, GdiBitmapRenderStrategy.GetLabelFontStyle(param)))
             {
                 const string sample = "Abc";
                 var stringSize = graphics.MeasureString(sample, font);

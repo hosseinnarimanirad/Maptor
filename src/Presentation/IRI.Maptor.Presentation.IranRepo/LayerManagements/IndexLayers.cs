@@ -58,7 +58,7 @@ public static class IndexLayers
 
         //"اندکس ۲۵۰ هزار", 
         return new VectorLayer(
-            IRI.Maptor.Presentation.Core.Properties.Resources.index_250k_title,
+            IRI.Maptor.Presentation.Core.Properties.Resources.layer_index_250k,
             source,
             [symbolizer, index250kLabels],
             LayerType.VectorLayer,
@@ -85,7 +85,7 @@ public static class IndexLayers
 
         return new VectorLayer(
             //"اندکس ۱۰۰ هزار", 
-            IRI.Maptor.Presentation.Core.Properties.Resources.index_100k_title,
+            IRI.Maptor.Presentation.Core.Properties.Resources.layer_index_100k,
             source,
              [symbolizer, index100kLabels],
             LayerType.VectorLayer,
@@ -111,7 +111,7 @@ public static class IndexLayers
 
         return new VectorLayer(
             //"اندکس ۵۰ هزار", 
-            IRI.Maptor.Presentation.Core.Properties.Resources.index_50k_title,
+            IRI.Maptor.Presentation.Core.Properties.Resources.layer_index_50k,
             source,
             [symbolizer,],
             LayerType.VectorLayer,
@@ -138,7 +138,7 @@ public static class IndexLayers
 
         return new VectorLayer(
             //"اندکس ۲۵ هزار", 
-            IRI.Maptor.Presentation.Core.Properties.Resources.index_25k_title,
+            IRI.Maptor.Presentation.Core.Properties.Resources.layer_index_25k,
             source,
             [symbolizer,],
             LayerType.VectorLayer,
@@ -221,7 +221,7 @@ public static class IndexLayers
         var layer =
             new VectorLayer(
                 //"بلوک‌های ۲ هزار",
-                IRI.Maptor.Presentation.Core.Properties.Resources.index_2kblocks_title,
+                IRI.Maptor.Presentation.Core.Properties.Resources.layer_index_2kblocks,
                 source,
                 [symbolizer, label],
                 LayerType.VectorLayer,
@@ -253,7 +253,7 @@ public static class IndexLayers
         var layer =
             new VectorLayer(
                 //"اندکس ۲ هزار",
-                IRI.Maptor.Presentation.Core.Properties.Resources.index_2kUtm_title,
+                IRI.Maptor.Presentation.Core.Properties.Resources.layer_index_2kUtm,
                 source,
                 [symbolizer, label],
                 LayerType.VectorLayer,
@@ -285,7 +285,7 @@ public static class IndexLayers
         var layer =
             new VectorLayer(
                 //"اندکس ۱ هزار",
-                IRI.Maptor.Presentation.Core.Properties.Resources.index_1kUtm_title,
+                IRI.Maptor.Presentation.Core.Properties.Resources.layer_index_1kUtm,
                 source,
                 [symbolizer, label],
                 LayerType.VectorLayer,
@@ -317,7 +317,7 @@ public static class IndexLayers
         var layer =
             new VectorLayer(
                 //"اندکس ۵۰۰",
-                IRI.Maptor.Presentation.Core.Properties.Resources.index_500Utm_title,
+                IRI.Maptor.Presentation.Core.Properties.Resources.layer_index_500Utm,
                 source,
                 [symbolizer, label],
                 LayerType.VectorLayer,
@@ -353,7 +353,7 @@ public static class IndexLayers
         var layer50k =
             new VectorLayer(
                 //"اندکس ۵۰ هزار",
-                IRI.Maptor.Presentation.Core.Properties.Resources.index_50k_title,
+                IRI.Maptor.Presentation.Core.Properties.Resources.layer_index_50k,
                 source50k,
                 [symbolizer, label],
                 LayerType.VectorLayer,
@@ -386,7 +386,7 @@ public static class IndexLayers
         var layer25k =
             new VectorLayer(
                 //"اندکس ۲۵ هزار",
-                IRI.Maptor.Presentation.Core.Properties.Resources.index_25k_title,
+                IRI.Maptor.Presentation.Core.Properties.Resources.layer_index_25k,
                 source25k,
                 [symbolizer, label],
                 LayerType.VectorLayer,
@@ -416,7 +416,7 @@ public static class IndexLayers
         var layer10k =
             new VectorLayer(
                 //"اندکس ۱۰ هزار",
-                IRI.Maptor.Presentation.Core.Properties.Resources.index_10k_title,
+                IRI.Maptor.Presentation.Core.Properties.Resources.layer_index_10k,
                 GeodeticGridDataSource.Create(GeodeticIndexType.Ncc10k),
                 [symbolizer, label],
                 LayerType.VectorLayer,
@@ -446,7 +446,7 @@ public static class IndexLayers
         var layer5k =
             new VectorLayer(
                 //"اندکس ۵ هزار",
-                IRI.Maptor.Presentation.Core.Properties.Resources.index_5k_title,
+                IRI.Maptor.Presentation.Core.Properties.Resources.layer_index_5k,
                 GeodeticGridDataSource.Create(GeodeticIndexType.Ncc5k),
                 [symbolizer, label],
                 LayerType.VectorLayer,

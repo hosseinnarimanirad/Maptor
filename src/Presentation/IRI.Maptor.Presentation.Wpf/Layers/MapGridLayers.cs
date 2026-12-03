@@ -5,6 +5,7 @@ using System.Windows.Media;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Persistence.DataSources;
 using IRI.Maptor.Core.Spatial.Helpers.MapGrids;
+using IRI.Maptor.Core.Spatial.Labeling;
 using IRI.Maptor.Core.Spatial.Primitives;
 
 using IRI.Maptor.Presentation.Core;
@@ -116,6 +117,9 @@ public static class MapGridLayers
             isRtl: false);
 
         labels.IsFilterPassed = ByKind(MapGridDataSource.LabelKind);
+
+        // the data source has already laid the values out: each is written exactly on its point
+        labels.Param!.LabelPlacement = LabelPlacementOptions.CreateExact();
 
         return labels;
     }

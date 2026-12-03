@@ -271,13 +271,13 @@ public class CsvTsvOpenDialogViewModel : DialogViewModelBase
         get
         {
             if (string.IsNullOrWhiteSpace(RawText))
-                return LocalizationManager.Instance["dialog_common_validationNoData"];
+                return LocalizationManager.Instance["common_validationNoData"];
 
             if (EffectiveSelectedSrid <= 0)
-                return LocalizationManager.Instance["dialog_common_validationNoSrs"];
+                return LocalizationManager.Instance["common_validationNoSrs"];
 
             if (IsUtmSelected && (UtmZone < 1 || UtmZone > 60))
-                return LocalizationManager.Instance["dialog_common_validationUtmZone"];
+                return LocalizationManager.Instance["common_validationUtmZone"];
 
             return ValidateContent();
         }
