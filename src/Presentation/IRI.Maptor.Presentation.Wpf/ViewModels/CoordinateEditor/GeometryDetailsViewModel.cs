@@ -115,13 +115,25 @@ public class GeometryDetailsViewModel : Notifier
     private int _refreshRequest;
 
     // Each move asks again and only the last request, once nothing has asked after it for a while, does the work.
-    // Continues on the thread that asked (the UI thread), with no timer of the UI.
+    // The work is done on the thread that asked (the UI thread), with no timer of the UI.
     private async void RefreshWhenAtRest()
     {
         var request = ++_refreshRequest;
 
+        // the thread that asked: asked from outside the dispatcher's loop there is no synchronization context,
+        // the wait ends on a pool thread, and the collections here belong to the thread of the view
+        var dispatcher = System.Windows.Threading.Dispatcher.CurrentDispatcher;
+
         await Task.Delay(RestBeforeRefresh);
 
+        if (dispatcher.CheckAccess())
+            RefreshIfLast(request);
+        else
+            _ = dispatcher.BeginInvoke(new Action(() => RefreshIfLast(request)));
+    }
+
+    private void RefreshIfLast(int request)
+    {
         if (request != _refreshRequest)
             return;
 

@@ -897,6 +897,45 @@ public class GeometryEditorViewModelTest
     }
 
     [Fact]
+    public void TheFormatText_IsWorkedOutOnTheThreadThatMovedTheVertex_AlsoWithNoSynchronizationContext() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        // as a caller outside the dispatcher's loop: the wait would end on a pool thread, and a view bound to
+        // the collections of the view model then brought the process down
+        System.Threading.SynchronizationContext.SetSynchronizationContext(null);
+
+        using var layer = Edit(LonLatLine((10, 50), (11, 50), (12, 50)));
+
+        var details = Details(layer);
+
+        var text = details.StringRepresentation;
+
+        var here = Environment.CurrentManagedThreadId;
+
+        var threads = new List<int>();
+
+        details.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(GeometryDetailsViewModel.StringRepresentation))
+                lock (threads) threads.Add(Environment.CurrentManagedThreadId);
+        };
+
+        var far = LonLat(14, 50);
+
+        layer.GetVertices().Items[2].MoveTo(far.X, far.Y);
+
+        // longer than the rest time, with the dispatcher standing still: nothing may be done from another thread
+        System.Threading.Thread.Sleep(600);
+
+        lock (threads) Assert.Empty(threads);
+
+        PumpUntil(() => details.StringRepresentation != text);
+
+        Assert.NotEqual(text, details.StringRepresentation);
+
+        lock (threads) Assert.All(threads, thread => Assert.Equal(here, thread));
+    });
+
+    [Fact]
     public void ALine_HasALength_ThatFollowsAMovedVertexAtOnce_AndTheFormatTextOnceItRests() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
     {
         System.Threading.SynchronizationContext.SetSynchronizationContext(

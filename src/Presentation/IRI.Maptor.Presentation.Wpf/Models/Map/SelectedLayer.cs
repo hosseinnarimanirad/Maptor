@@ -1464,7 +1464,10 @@ public class SelectedLayer : Notifier
     private static Task DispatcherInvokeAsync(Action action)
     {
         var app = System.Windows.Application.Current;
-        if (app?.Dispatcher == null || app.Dispatcher.HasShutdownStarted || app.Dispatcher.HasShutdownFinished)
+
+        // a dispatcher whose thread has ended never runs what it is given, and the caller would wait for ever
+        // (unit tests: the application object outlives the thread of the test that made it)
+        if (app?.Dispatcher == null || app.Dispatcher.HasShutdownStarted || app.Dispatcher.HasShutdownFinished || !app.Dispatcher.Thread.IsAlive)
         {
             action();
             return Task.CompletedTask;
