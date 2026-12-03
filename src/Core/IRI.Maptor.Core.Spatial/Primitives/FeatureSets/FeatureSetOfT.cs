@@ -144,6 +144,16 @@ public class FeatureSet<T> where T : IPoint, new()
         if (feature is null)
             return;
 
+        if (ReferenceEquals(this, Empty))
+            throw new InvalidOperationException("FeatureSet.Empty is shared and cannot be changed; use CreateEmpty.");
+
+        // a set that never held a feature does not know its SRID or its geometry type yet: the first feature says
+        if (this.Srid == 0 && feature.TheGeometry != null)
+            this.Srid = feature.TheGeometry.Srid;
+
+        if (this.GeometryType == GeometryType.None && feature.TheGeometry != null)
+            this.GeometryType = feature.GeometryType;
+
         if (feature.TheGeometry?.Srid != this.Srid)
             throw new NotImplementedException("FeatureSetOfT > Add > wrong SRID");
 

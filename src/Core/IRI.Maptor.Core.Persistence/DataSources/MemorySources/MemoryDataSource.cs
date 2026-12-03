@@ -151,7 +151,16 @@ public class MemoryDataSource : VectorDataSource, IEditableVectorDataSource
 
     public virtual void Add(Feature<Point> feature)
     {
+        // a source that was loaded empty holds the shared FeatureSet.Empty, which must not change: the first
+        // feature gets the source a set of its own, with the source's fields and (when it is known) geometry type
+        if (ReferenceEquals(_webMercatorFeatureSet, FeatureSet<Point>.Empty) && feature?.TheGeometry != null)
+            _webMercatorFeatureSet = FeatureSet<Point>.CreateEmpty(feature.TheGeometry.Srid, GeometryType ?? IRI.Maptor.Core.Common.Enums.GeometryType.None, Fields);
+
         _webMercatorFeatureSet.Add(feature);
+
+        // the kind of an empty source is known from its first feature on (the table draws that kind next time)
+        if (GeometryType is null && feature?.TheGeometry != null)
+            GeometryType = feature.GeometryType;
 
         UpdateExtent();
 
