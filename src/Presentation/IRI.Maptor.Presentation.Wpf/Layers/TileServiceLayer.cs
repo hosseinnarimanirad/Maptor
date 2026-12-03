@@ -3,6 +3,7 @@ using System.Net;
 using System.Windows;
 using System.Diagnostics;
 using System.Windows.Media;
+using System.Threading;
 using System.Threading.Tasks;
 
 using IRI.Maptor.Core.Common.Model;
@@ -188,7 +189,15 @@ public class TileServiceLayer : BaseLayer
         }
     }
 
-    public async Task<GeoReferencedImage> GetTileAsync(TileInfo tile, IHttpProtocol client)
+    public Task<GeoReferencedImage> GetTileAsync(TileInfo tile, IHttpProtocol client)
+        => GetTileAsync(tile, client, CancellationToken.None);
+
+    /// <summary>
+    /// The tile from the cache, else from the provider. When <paramref name="cancellationToken"/> is
+    /// cancelled while the tile is downloading, the download is given up and an
+    /// <see cref="OperationCanceledException"/> is thrown; nothing is written to the cache for it.
+    /// </summary>
+    public async Task<GeoReferencedImage> GetTileAsync(TileInfo tile, IHttpProtocol client, CancellationToken cancellationToken)
     {
         GeoReferencedImage result;
 
@@ -198,7 +207,7 @@ public class TileServiceLayer : BaseLayer
 
             if (!result.IsValid)
             {
-                result = await DownloadTileAsync(tile, client);
+                result = await DownloadTileAsync(tile, client, cancellationToken);
 
                 //Do not save imageNotFound
                 if (result.IsValid)
@@ -209,7 +218,7 @@ public class TileServiceLayer : BaseLayer
         }
         else
         {
-            result = await DownloadTileAsync(tile, client);
+            result = await DownloadTileAsync(tile, client, cancellationToken);
         }
 
         return result;
@@ -217,7 +226,10 @@ public class TileServiceLayer : BaseLayer
 
     public GeoReferencedImage GetCachedTileAsync(TileInfo tile) => _cache?.GetTile(tile) ?? GeoReferencedImage.NaN;
 
-    public async Task<GeoReferencedImage> DownloadTileAsync(TileInfo tile, IHttpProtocol client)
+    public Task<GeoReferencedImage> DownloadTileAsync(TileInfo tile, IHttpProtocol client)
+        => DownloadTileAsync(tile, client, CancellationToken.None);
+
+    public async Task<GeoReferencedImage> DownloadTileAsync(TileInfo tile, IHttpProtocol client, CancellationToken cancellationToken)
     {
         try
         {
@@ -233,12 +245,20 @@ public class TileServiceLayer : BaseLayer
 
             //var response = await client.GetAsync(url);
             //var byteImage = await response.Content.ReadAsByteArrayAsync();
-            var byteImage = await client.GetByteArrayAsync(url);
+            // without a token that can be cancelled this is the call it always was
+            var byteImage = cancellationToken.CanBeCanceled
+                ? await client.GetByteArrayAsync(url, cancellationToken)
+                : await client.GetByteArrayAsync(url);
 
             if (ImageUtility.CreateBitmapImage(byteImage) == null)
                 return GetNotFoundImage(tile);
 
             return new GeoReferencedImage(byteImage, tile.GeodeticExtent);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // given up by the caller, which is not "the tile was not found" (a time-out still is: its token is not ours)
+            throw;
         }
         catch (Exception)
         {

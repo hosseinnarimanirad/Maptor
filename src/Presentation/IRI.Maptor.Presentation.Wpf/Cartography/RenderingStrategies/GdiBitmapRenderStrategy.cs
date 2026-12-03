@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Linq;
 using System.IO;
 using System.Windows.Media;
@@ -58,11 +59,22 @@ public class GdiBitmapRenderStrategy : RenderStrategy
     public override bool CanRenderOffUiThread => true;
 
     public override ImageBrush? Render(IEnumerable<Feature<Point>> features, double mapScale, double screenWidth, double screenHeight)
+        => Render(features, mapScale, screenWidth, screenHeight, CancellationToken.None);
+
+    // the token is looked at between the symbolizers and before the png encode: the two expensive parts
+    public override ImageBrush? Render(IEnumerable<Feature<Point>> features, double mapScale, double screenWidth, double screenHeight, CancellationToken cancellationToken)
     {
-        var bitmap = AsGdiBitmap(features, mapScale, screenWidth, screenHeight);
+        var bitmap = AsGdiBitmap(features, mapScale, screenWidth, screenHeight, cancellationToken);
 
         if (bitmap is null)
             return null;
+
+        if (cancellationToken.IsCancellationRequested)
+        {
+            bitmap.Dispose();
+
+            return null;
+        }
 
         BitmapImage image = ImageUtility.CreateBitmapImage(bitmap, Drawing.Imaging.ImageFormat.Png);
 
@@ -82,9 +94,15 @@ public class GdiBitmapRenderStrategy : RenderStrategy
     }
 
     public Drawing.Bitmap? AsGdiBitmap(IEnumerable<Feature<Point>> features, double mapScale, double imageWidth, double imageHeight)
+        => AsGdiBitmap(features, mapScale, imageWidth, imageHeight, CancellationToken.None);
+
+    /// <summary>Null when <paramref name="cancellationToken"/> is cancelled before the picture is finished.</summary>
+    public Drawing.Bitmap? AsGdiBitmap(IEnumerable<Feature<Point>> features, double mapScale, double imageWidth, double imageHeight, CancellationToken cancellationToken)
     {
-        if (features.IsNullOrEmpty())
+        if (features.IsNullOrEmpty() || cancellationToken.IsCancellationRequested)
             return null;
+
+        var cancelled = false;
 
         Drawing.Bitmap image = new Drawing.Bitmap((int)imageWidth, (int)imageHeight);
 
@@ -97,6 +115,13 @@ public class GdiBitmapRenderStrategy : RenderStrategy
 
             foreach (var symbolizer in _symbolizers)
             {
+                if (cancellationToken.IsCancellationRequested)
+                {
+                    cancelled = true;
+
+                    break;
+                }
+
                 // check scale
                 if (!symbolizer.IsInScaleRange(mapScale))
                     continue;
@@ -147,6 +172,13 @@ public class GdiBitmapRenderStrategy : RenderStrategy
                         break;
                 }
             }
+        }
+
+        if (cancelled)
+        {
+            image.Dispose();
+
+            return null;
         }
 
         return image;

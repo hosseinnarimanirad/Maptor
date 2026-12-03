@@ -1,10 +1,10 @@
 using System;
 using System.Linq;
+using System.Threading;
 using System.Windows.Media;
 using System.Collections.Generic;
 
-using IRI.Maptor.Extensions;
-using IRI.Maptor.Extensions;
+using IRI.Maptor.Extensions; 
 using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Labeling;
@@ -54,6 +54,15 @@ public abstract class RenderStrategy
     }
 
     public abstract ImageBrush? Render(IEnumerable<Feature<Point>> features, double mapScale, double screenWidth, double screenHeight);
+
+    /// <summary>
+    /// <see cref="Render(IEnumerable{Feature{Point}}, double, double, double)"/> for a caller that may stop
+    /// wanting the picture: null when <paramref name="cancellationToken"/> is cancelled. Here the token is
+    /// looked at once, before the drawing; a strategy that draws off the ui thread overrides this to look
+    /// at it while drawing as well.
+    /// </summary>
+    public virtual ImageBrush? Render(IEnumerable<Feature<Point>> features, double mapScale, double screenWidth, double screenHeight, CancellationToken cancellationToken)
+        => cancellationToken.IsCancellationRequested ? null : Render(features, mapScale, screenWidth, screenHeight);
 
     #region Labels (what every strategy decides the same way)
 

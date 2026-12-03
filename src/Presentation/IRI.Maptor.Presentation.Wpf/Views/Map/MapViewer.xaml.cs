@@ -122,13 +122,13 @@ public partial class MapViewer : NotifiableUserControl
 
     int minBoundingBoxSize = 10;
 
-    private readonly object locker = new object();
 
     ExtentManager extentManager = new ExtentManager();
 
     LayerManager _layerManager = new LayerManager();
 
-    List<Job> jobs = new List<Job>();
+    // the render work that is queued or running
+    private readonly RenderJobQueue RenderJobs;
 
     //used to handle concurrent changes of zoomTransform.ScaleX/Y
     double _theScreenScale;
@@ -497,6 +497,8 @@ public partial class MapViewer : NotifiableUserControl
 
     public MapViewer()
     {
+        RenderJobs = new RenderJobQueue(this.Dispatcher);
+
         InitializeComponent();
 
         this.CursorSettings = new Dictionary<MapAction, Cursor>() {
@@ -1375,16 +1377,7 @@ public partial class MapViewer : NotifiableUserControl
                 AddComplexLayer((layer as ClusteredPointLayer).GetLayer(mapScale));
             };
 
-            Task.Run(() =>
-            {
-                var operation = Dispatcher.BeginInvoke(action, DispatcherPriority.Background, null);
-
-                // jobs is also enumerated/removed under this lock on the ui thread
-                lock (locker)
-                {
-                    this.jobs.Add(new Job(new LayerTag(mapScale) { LayerType = LayerType.Complex, Tile = null }, operation));
-                }
-            });
+            RenderJobs.Enqueue(new LayerTag(mapScale) { LayerType = LayerType.Complex, Tile = null }, action);
         }
         // لایه‌ای که عارضه زمان
         // انجام عملیات ترسیم 
@@ -1412,22 +1405,15 @@ public partial class MapViewer : NotifiableUserControl
         }
         else if (layer is GridLayer)
         {
-            Action action = async () =>
+            // not cancelled through the token: a grid is cheap, and a grid layer need not be one that Refresh queues again
+            Func<CancellationToken, Task> action = async _ =>
             {
                 await AddGridLayer(layer as GridLayer);
             };
 
             var extent = this.CurrentExtent;
 
-            Task.Run(() =>
-            {
-                var operation = Dispatcher.BeginInvoke(action, DispatcherPriority.Background, null);
-
-                lock (locker)
-                {
-                    this.jobs.Add(new Job(new LayerTag(mapScale) { LayerType = LayerType.VectorLayer, BoundingBox = extent }, operation));
-                }
-            });
+            RenderJobs.Enqueue(new LayerTag(mapScale) { LayerType = LayerType.VectorLayer, BoundingBox = extent }, action);
         }
         else if (layer.Type == LayerType.Complex /*|| layer.Type == LayerType.MoveableItem*/)
         {
@@ -1447,15 +1433,7 @@ public partial class MapViewer : NotifiableUserControl
             {
                 Action action = () => AddComplexLayer(specialPointLayer);
 
-                Task.Run(() =>
-                {
-                    var operation = Dispatcher.BeginInvoke(action, DispatcherPriority.Background, null);
-
-                    lock (locker)
-                    {
-                        this.jobs.Add(new Job(new LayerTag(mapScale) { LayerType = LayerType.Complex, Tile = null }, operation));
-                    }
-                });
+                RenderJobs.Enqueue(new LayerTag(mapScale) { LayerType = LayerType.Complex, Tile = null }, action);
             }
         }
         else if (layer is TileServiceLayer)
@@ -1470,24 +1448,17 @@ public partial class MapViewer : NotifiableUserControl
         {
             VectorLayer vectorLayer = (VectorLayer)layer;
 
-            Action action = async () =>
+            // cancelled by the Refresh that queues this layer again (StopUnnecessaryJobs): the render then stops early
+            Func<CancellationToken, Task> action = async cancellationToken =>
             {
                 //AddTiledLayer(vectorLayer);
-                await AddNonTiledLayer(vectorLayer);
+                await AddNonTiledLayer(vectorLayer, cancellationToken);
                 //ClearBasemap();
             };
 
             var extent = this.CurrentExtent;
 
-            Task.Run(() =>
-            {
-                var operation = Dispatcher.BeginInvoke(action, DispatcherPriority.Background, null);
-
-                lock (locker)
-                {
-                    this.jobs.Add(new Job(new LayerTag(mapScale) { LayerType = LayerType.VectorLayer, BoundingBox = extent }, operation));
-                }
-            });
+            RenderJobs.Enqueue(new LayerTag(mapScale) { LayerType = LayerType.VectorLayer, BoundingBox = extent }, action);
 
         }
         else if (layer.Type != LayerType.Label)
@@ -1517,15 +1488,7 @@ public partial class MapViewer : NotifiableUserControl
                     ClearOutOfExtent(false);
                 };
 
-                Task.Run(() =>
-                {
-                    var operation = Dispatcher.BeginInvoke(action, DispatcherPriority.Background, null);
-
-                    lock (locker)
-                    {
-                        this.jobs.Add(new Job(new LayerTag(mapScale) { LayerType = layer.Type, BoundingBox = extent }, operation));
-                    }
-                });
+                RenderJobs.Enqueue(new LayerTag(mapScale) { LayerType = layer.Type, BoundingBox = extent }, action);
             }
         }
         else
@@ -1580,7 +1543,9 @@ public partial class MapViewer : NotifiableUserControl
             return;
         }
 
-        Action action = async () =>
+        // the token is not used: nothing queues this pass again, and a tile that is being rendered is
+        // skipped by the next one (IsProcessing), so stopping it half way would leave tiles undrawn
+        Func<CancellationToken, Task> action = async _ =>
         {
             if (this.CurrentTileInfos is null)
                 return;
@@ -1595,15 +1560,7 @@ public partial class MapViewer : NotifiableUserControl
 
         var extent = this.CurrentExtent;
 
-        Task.Run(() =>
-        {
-            var operation = Dispatcher.BeginInvoke(action, DispatcherPriority.Background, null);
-
-            lock (locker)
-            {
-                this.jobs.Add(new Job(new LayerTag(mapScale) { LayerType = layer.Type, BoundingBox = extent }, operation));
-            }
-        });
+        RenderJobs.Enqueue(new LayerTag(mapScale) { LayerType = layer.Type, BoundingBox = extent }, action);
     }
 
 
@@ -1637,10 +1594,16 @@ public partial class MapViewer : NotifiableUserControl
         int? newSrid,
         double mapScale,
         double screenWidth,
-        double screenHeight)
+        double screenHeight,
+        CancellationToken cancellationToken = default)
     {
+        // A cancelled render gives no brush, as an empty one does. The token is looked at before each
+        // expensive part (the projection of every vertex, then the drawing) and inside the drawing.
         ImageBrush? Render()
         {
+            if (cancellationToken.IsCancellationRequested)
+                return null;
+
             Func<sb.Point, sb.Point> transform = p =>
             {
                 var screen = mapToScreen.Transform(new Point(p.X - offsetX, p.Y - offsetY));
@@ -1650,7 +1613,10 @@ public partial class MapViewer : NotifiableUserControl
 
             var features = featureSet.Transform(transform, newSrid).Features;
 
-            return strategy.Render(features, mapScale, screenWidth, screenHeight);
+            if (cancellationToken.IsCancellationRequested)
+                return null;
+
+            return strategy.Render(features, mapScale, screenWidth, screenHeight, cancellationToken);
         }
 
         // TryPrepareForOffUiThread has to run here, on the ui thread, before any worker touches
@@ -1742,11 +1708,14 @@ public partial class MapViewer : NotifiableUserControl
 
 
     // todo: consider if layer was Labeled
-    private async Task AddNonTiledLayer(VectorLayer layer)
+    // cancellationToken: cancelled when the job of this render is no longer wanted. That happens only in
+    // Refresh, which clears the non-tiled layers right after (a new generation), so a cancelled render is one
+    // whose result would have been thrown away below anyway; the token only makes it stop sooner.
+    private async Task AddNonTiledLayer(VectorLayer layer, CancellationToken cancellationToken = default)
     {
         try
         {
-            if (this.CurrentTileInfos == null)
+            if (this.CurrentTileInfos == null || cancellationToken.IsCancellationRequested)
                 return;
 
             var extent = this.CurrentExtent;
@@ -1760,7 +1729,7 @@ public partial class MapViewer : NotifiableUserControl
             if (feature is null || feature.Features.IsNullOrEmpty())
                 return;
 
-            if (this.MapScale != mapScale || this.CurrentExtent != extent)
+            if (cancellationToken.IsCancellationRequested || this.MapScale != mapScale || this.CurrentExtent != extent)
                 return;
 
             // capture everything ui-affine before the render leaves the dispatcher: a plain
@@ -1775,9 +1744,9 @@ public partial class MapViewer : NotifiableUserControl
             var renderingStrategy = RenderStrategyContext.Create(layer);
 
             var imageBrush = await RenderToBrushAsync(
-                renderingStrategy, feature, mapToScreen, 0, 0, 0, mapScale, screenWidth, screenHeight);
+                renderingStrategy, feature, mapToScreen, 0, 0, 0, mapScale, screenWidth, screenHeight, cancellationToken);
 
-            if (imageBrush is null || this.MapScale != mapScale || this.CurrentExtent != extent || generation != _nonTiledGeneration)
+            if (imageBrush is null || cancellationToken.IsCancellationRequested || this.MapScale != mapScale || this.CurrentExtent != extent || generation != _nonTiledGeneration)
                 return;
 
             // built on the ui thread: it attaches the live viewTransform
@@ -1921,11 +1890,14 @@ public partial class MapViewer : NotifiableUserControl
         }
     }
 
-    private async Task AddTileServiceLayerAsync(TileServiceLayer layer, TileInfo tile)
+    // cancellationToken: cancelled when the tile left the view or the zoom level. The tile is reported
+    // again (ExtentManager) and gets a new job when it comes back, so a cancelled one just stops: its
+    // download is given up and nothing is drawn.
+    private async Task AddTileServiceLayerAsync(TileServiceLayer layer, TileInfo tile, CancellationToken cancellationToken = default)
     {
         try
         {
-            if (_presenter == null)
+            if (_presenter == null || cancellationToken.IsCancellationRequested)
                 return;
 
             // HasLayer: a base map layer replaced by RequestSetTileService (which runs twice at
@@ -1936,9 +1908,9 @@ public partial class MapViewer : NotifiableUserControl
                 return;
 
             // 1401.11.07
-            var geoImage = await layer.GetTileAsync(tile, _presenter.HttpClient);
+            var geoImage = await layer.GetTileAsync(tile, _presenter.HttpClient, cancellationToken);
 
-            if (tile.ZoomLevel != TileZoomLevel || !layer.HasTheSameMapProvider(this._presenter.SelectedMapProvider) || !_layerManager.HasLayer(layer.LayerId))
+            if (cancellationToken.IsCancellationRequested || tile.ZoomLevel != TileZoomLevel || !layer.HasTheSameMapProvider(this._presenter.SelectedMapProvider) || !_layerManager.HasLayer(layer.LayerId))
                 return;
 
             var webMercatorExtent = geoImage.GeodeticWgs84BoundingBox.Transform(MapProjects.GeodeticWgs84ToWebMercator);
@@ -2013,6 +1985,10 @@ public partial class MapViewer : NotifiableUserControl
                 this.mapView.Children.Add(path);
             }
         }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // the tile is no longer wanted: the expected end of a cancelled download
+        }
         catch (Exception ex)
         {
             // still swallowed so one bad tile cannot take the whole map down, but no longer modal:
@@ -2049,7 +2025,8 @@ public partial class MapViewer : NotifiableUserControl
     {
         double mapScale = MapScale;
 
-        Action action = async () =>
+        // cancelled when the tile leaves the view or the zoom level (StopUnnecessaryJobs, ExtentManager_OnTilesRemoved)
+        Func<CancellationToken, Task> action = async cancellationToken =>
         {
             var tasks = new List<Task>();
 
@@ -2075,11 +2052,13 @@ public partial class MapViewer : NotifiableUserControl
                     {
                         vectorLayer.TileManager.TryAdd(tile);
 
+                        // without the token: when the tile comes back while this render is still running, the
+                        // new job skips it (IsProcessing) and this one has to finish the drawing
                         tasks.Add(AddTiledLayerAsync(vectorLayer, tile));
                     }
                     else if (item is TileServiceLayer tileServiceLayer)
                     {
-                        tasks.Add(AddTileServiceLayerAsync(tileServiceLayer, tile));
+                        tasks.Add(AddTileServiceLayerAsync(tileServiceLayer, tile, cancellationToken));
                     }
                     else
                     {
@@ -2101,18 +2080,7 @@ public partial class MapViewer : NotifiableUserControl
             }
         };
 
-        Task.Run(() =>
-        {
-            var operation = Dispatcher.BeginInvoke(action, DispatcherPriority.Background);
-
-            // jobs is enumerated and Remove'd under this lock on the ui thread
-            // (StopUnnecessaryJobs, ExtentManager_OnTilesRemoved); adding from a pool
-            // thread without it corrupts the list and races the abort pass
-            lock (locker)
-            {
-                this.jobs.Add(new Job(new LayerTag(mapScale) { LayerType = LayerType.None, Tile = tile }, operation));
-            }
-        });
+        RenderJobs.Enqueue(new LayerTag(mapScale) { LayerType = LayerType.None, Tile = tile }, action);
 
     }
 
@@ -3166,40 +3134,23 @@ public partial class MapViewer : NotifiableUserControl
 
     private void StopUnnecessaryJobs()
     {
-        lock (locker)
-        {
-            for (int i = this.jobs.Count - 1; i >= 0; i--)
-            {
-                var currentJob = this.jobs[i];
+        var currentTiles = this.CurrentTileInfos;
 
-                if (currentJob == null)
-                {
-                    this.jobs.Remove(currentJob);
+        var tileZoomLevel = this.TileZoomLevel;
 
-                    continue;
-                }
-
-                // A tile job stays valid across free-scale zooming as long as its tile is
-                // still wanted: tiles depend only on the zoom level, and the drawn Path is
-                // positioned by the live viewTransform. The previous exact MapScale test
-                // aborted every pending tile job on each wheel tick, and ExtentManager never
-                // re-reports a tile it has already recorded as added (Update() diffs against
-                // _currentTiles) - so fast zooming left permanent holes in the basemap until
-                // a pan made the tile leave and re-enter the extent.
-                // Jobs without a Tile (the non-tiled layer renders) are still always aborted;
-                // the Refresh that triggered this abort re-queues them right after.
-                if (currentJob.Tag.Tile != null
-                    && this.CurrentTileInfos?.Contains(currentJob.Tag.Tile) == true
-                    && currentJob.Tag.Tile.ZoomLevel == this.TileZoomLevel)
-                    continue;
-
-                //Debug.WriteLine($"Job Stopped [@StopUnnecessaryJobs]; tile: {currentJob.Tag.Tile?.ToShortString()} jobScale:{currentJob.Tag.Scale} expectedScale:{MapScale}");
-
-                currentJob.Operation.Abort();
-
-                this.jobs.Remove(currentJob);
-            }
-        }
+        // A tile job stays valid across free-scale zooming as long as its tile is
+        // still wanted: tiles depend only on the zoom level, and the drawn Path is
+        // positioned by the live viewTransform. The previous exact MapScale test
+        // aborted every pending tile job on each wheel tick, and ExtentManager never
+        // re-reports a tile it has already recorded as added (Update() diffs against
+        // _currentTiles) - so fast zooming left permanent holes in the basemap until
+        // a pan made the tile leave and re-enter the extent.
+        // Jobs without a Tile (the non-tiled layer renders) are still always cancelled;
+        // the Refresh that triggered this re-queues them right after.
+        RenderJobs.CancelWhere(job =>
+            !(job.Tag.Tile != null
+                && currentTiles?.Contains(job.Tag.Tile) == true
+                && job.Tag.Tile.ZoomLevel == tileZoomLevel));
     }
 
     private void ClearOutOfExtent(bool justTiled)
@@ -4289,27 +4240,9 @@ public partial class MapViewer : NotifiableUserControl
 
     private void ExtentManager_OnTilesRemoved(object sender, CustomEventArgs<List<TileInfo>> e)
     {
-        lock (locker)
-        {
-            for (int i = jobs.Count - 1; i >= 0; i--)
-            {
-                var currentJob = jobs[i];
+        var currentTiles = this.CurrentTileInfos;
 
-                if (currentJob == null)
-                {
-                    this.jobs.Remove(currentJob);
-
-                    continue;
-                }
-
-                if (e.Arg.Contains(currentJob.Tag.Tile) && !this.CurrentTileInfos.Contains(currentJob.Tag.Tile))
-                {
-                    currentJob.Operation.Abort();
-
-                    this.jobs.Remove(currentJob);
-                }
-            }
-        }
+        RenderJobs.CancelWhere(job => e.Arg.Contains(job.Tag.Tile) && currentTiles?.Contains(job.Tag.Tile) != true);
 
         ClearOutOfExtent(true);
     }
