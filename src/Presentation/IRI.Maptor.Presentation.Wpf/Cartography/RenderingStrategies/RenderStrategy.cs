@@ -185,10 +185,13 @@ public abstract class RenderStrategy
 
             if (placement.AutoPosition && isArea)
             {
-                if (!PolygonLabelPoint.TryFind(geometry, view, out x, out y))
+                var minWidth = estimateMinWidth(text);
+
+                // the search for the inner point is made only when the polygon can hold the label
+                if (!PolygonLabelPoint.TryFind(geometry, view, minWidth, minHeight, out x, out y))
                     continue;
 
-                LayOutLevelLabel(text, x, y, null);
+                LayOutLevelLabel(text, x, y, null, minWidth);
             }
             else if (placement.AutoPosition && isLine)
             {
@@ -217,11 +220,11 @@ public abstract class RenderStrategy
             }
         }
 
-        bool LayOutLevelLabel(string text, double x, double y, double? distance)
+        bool LayOutLevelLabel(string text, double x, double y, double? distance, double? minWidth = null)
         {
             // measuring a text is the expensive step: it is done only for a label that has room
             // even at the least width it can have
-            if (!placer.CanPlace(x, y, estimateMinWidth(text), minHeight, placement, distance))
+            if (!placer.CanPlace(x, y, minWidth ?? estimateMinWidth(text), minHeight, placement, distance))
                 return false;
 
             var size = measure(text);

@@ -101,6 +101,23 @@ public class LabelGeometryTest
         Assert.False(PolygonLabelPoint.TryFind(Polygon(Square(1000, 100, 40)), View, out _, out _));
     }
 
+    /// <summary>A polygon smaller than its label is not searched: the label goes at the mean of its corners.</summary>
+    [Fact]
+    public void PolygonSmallerThanItsLabel_IsLabelledAtTheMeanOfItsCorners()
+    {
+        var u = Polygon(P(100, 20), P(300, 20), P(300, 180), P(260, 180), P(260, 60), P(140, 60), P(140, 180), P(100, 180));
+
+        Assert.True(PolygonLabelPoint.TryFind(u, View, minWidth: 250, minHeight: 16, out var x, out var y));
+
+        Assert.Equal(200, x, 6);
+        Assert.Equal(110, y, 6);
+
+        // one that can hold it is searched
+        Assert.True(PolygonLabelPoint.TryFind(u, View, minWidth: 30, minHeight: 16, out x, out y));
+
+        Assert.True(Contains(u, x, y));
+    }
+
     [Fact]
     public void LongThinPolygon_IsLabelledOnItsMiddleLine()
     {

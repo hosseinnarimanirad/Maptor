@@ -18,14 +18,19 @@ namespace IRI.Maptor.Core.Spatial.Labeling;
 /// U-shaped polygon or one with a hole in the middle. The visible part is used, so a polygon
 /// larger than the picture is labelled in the picture; a multipolygon is labelled on its largest
 /// visible part.
+/// <para>
+/// The search is the costly part, so it is made only for a polygon that can hold the label: one
+/// smaller than the label on either side has it at the mean of its visible corners, and the
+/// label covers the polygon anyway.
+/// </para>
 /// </remarks>
 public static class PolygonLabelPoint
 {
-    // below this size (pixels) the box's centre is good enough: no label fits inside anyway
+    // below this size (pixels) no label fits inside, whatever its text
     private const double SmallPolygon = 8;
 
-    // how close to the best possible point the search stops, in pixels
-    private const double Precision = 1;
+    // how close to the best possible point the search stops, in pixels, at the least
+    private const double MinPrecision = 1;
 
     // a bound on the work for one polygon, whatever its shape
     private const int MaxCells = 4000;
@@ -35,6 +40,15 @@ public static class PolygonLabelPoint
     /// in <paramref name="view"/>.
     /// </summary>
     public static bool TryFind(Geometry<Point> geometry, BoundingBox view, out double x, out double y)
+        => TryFind(geometry, view, 0, 0, out x, out y);
+
+    /// <summary>
+    /// The label point for a label of at least <paramref name="minWidth"/> x
+    /// <paramref name="minHeight"/> pixels: a polygon smaller than that has it at the mean of its
+    /// visible corners (no search), and the search stops a quarter of the label's height from the
+    /// best point, closer than anyone sees.
+    /// </summary>
+    public static bool TryFind(Geometry<Point> geometry, BoundingBox view, double minWidth, double minHeight, out double x, out double y)
     {
         x = y = double.NaN;
 
@@ -63,11 +77,11 @@ public static class PolygonLabelPoint
         if (best is null)
             return false;
 
-        return TryFindInside(best, out x, out y);
+        return TryFindInside(best, minWidth, minHeight, out x, out y);
     }
 
     /// <summary>The pole of inaccessibility of rings already in pixels: the first is the outer one, the rest are holes.</summary>
-    internal static bool TryFindInside(List<List<ScreenPoint>> rings, out double x, out double y)
+    internal static bool TryFindInside(List<List<ScreenPoint>> rings, double minWidth, double minHeight, out double x, out double y)
     {
         x = y = double.NaN;
 
@@ -81,13 +95,15 @@ public static class PolygonLabelPoint
         if (!(width >= 0) || !(height >= 0))
             return false;
 
-        if (Math.Max(width, height) < SmallPolygon)
+        // too small to hold the label: no search
+        if (Math.Max(width, height) < SmallPolygon || width < minWidth || height < minHeight)
         {
-            x = minX + width / 2;
-            y = minY + height / 2;
+            GetMean(outer, out x, out y);
 
             return true;
         }
+
+        var precision = Math.Max(MinPrecision, minHeight / 4);
 
         var cellSize = Math.Min(width, height);
 
@@ -136,7 +152,7 @@ public static class PolygonLabelPoint
                 bestCell = cell;
 
             // nothing inside this cell can be better by more than the precision
-            if (cell.Max - bestCell.Distance <= Precision)
+            if (cell.Max - bestCell.Distance <= precision)
                 continue;
 
             var quarter = cell.Half / 2;
@@ -279,6 +295,20 @@ public static class PolygonLabelPoint
         y = area == 0 ? double.NaN : sumY / area;
 
         return area != 0 && !double.IsNaN(x) && !double.IsNaN(y);
+    }
+
+    private static void GetMean(List<ScreenPoint> ring, out double x, out double y)
+    {
+        double sumX = 0, sumY = 0;
+
+        foreach (var point in ring)
+        {
+            sumX += point.X;
+            sumY += point.Y;
+        }
+
+        x = sumX / ring.Count;
+        y = sumY / ring.Count;
     }
 
     private static void GetBounds(List<ScreenPoint> ring, out double minX, out double minY, out double maxX, out double maxY)
