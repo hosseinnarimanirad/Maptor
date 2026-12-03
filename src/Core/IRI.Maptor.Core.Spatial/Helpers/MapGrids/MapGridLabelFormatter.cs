@@ -211,6 +211,60 @@ public static class MapGridLabelFormatter
         return hasPrincipalDigit ? index : text.Length;
     }
 
+    /// <summary>
+    /// A metric value the way a chart's border writes it: the two digits that tell one line from
+    /// the next full size, the digits before them and everything after them small.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The last large digit is the one the grid's interval steps in, and the large part is that
+    /// digit and the one before it: on a 10 km grid northing 4 150 000 is small <c>4</c>, large
+    /// <c>15</c>; on a 1 km grid small <c>41</c>, large <c>50</c>. So the convention of a chart of
+    /// one scale follows a map of any scale. An interval of 2 or 5 steps in the same digit as 1.
+    /// </para>
+    /// <para>
+    /// The full form, for the first value on an edge, adds what the others leave out: the zeros,
+    /// and <c>mE</c> or <c>mN</c>. The letter names the axis, an easting or a northing, in either
+    /// hemisphere. No thousands separator: the two sizes do the grouping.
+    /// </para>
+    /// </remarks>
+    /// <param name="value">The line's value in metres.</param>
+    /// <param name="interval">The spacing of the numbered lines, in metres.</param>
+    /// <param name="isFull">True for the full form.</param>
+    /// <param name="isNorthing">True for a northing, false for an easting.</param>
+    /// <param name="principalStart">Where the large part begins in the text.</param>
+    /// <param name="principalLength">How many characters the large part has.</param>
+    public static string FormatMetricReference(double value, double interval, bool isFull, bool isNorthing, out int principalStart, out int principalLength)
+    {
+        principalStart = 0;
+        principalLength = 0;
+
+        if (double.IsNaN(value) || double.IsInfinity(value))
+            return string.Empty;
+
+        var rounded = Math.Round(value);
+
+        var sign = rounded < 0 ? "-" : string.Empty;
+
+        var digits = Math.Abs(rounded).ToString("0", CultureInfo.InvariantCulture);
+
+        // 10 000 -> 4, 20 000 -> 4, 500 -> 2.
+        var zeros = interval >= 10 && !double.IsInfinity(interval) ? (int)Math.Floor(Math.Log10(interval) + 1e-9) : 0;
+
+        // A value with no digit above the interval's place (0, on the equator) is all large.
+        var end = digits.Length > zeros ? digits.Length - zeros : digits.Length;
+
+        var start = Math.Max(0, end - 2);
+
+        var suffix = isFull ? digits.Substring(end) + (isNorthing ? "mN" : "mE") : string.Empty;
+
+        // the sign goes with whatever comes first
+        principalStart = start == 0 ? 0 : sign.Length + start;
+        principalLength = sign.Length + end - principalStart;
+
+        return sign + digits.Substring(0, end) + suffix;
+    }
+
     #endregion
 
 }

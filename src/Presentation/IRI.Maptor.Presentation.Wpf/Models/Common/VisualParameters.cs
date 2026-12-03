@@ -294,13 +294,14 @@ public class VisualParameters : /*DependencyObject,*/ INotifyPropertyChanged
     public Brush? Halo { get; set; }
 
     /// <summary>
-    /// A character that, inside a label's text, marks where its smaller part begins: what follows
-    /// it is written at <see cref="SmallTextScale"/> of the font size, on the same baseline, and
-    /// the character itself is not written. Null (the default) for labels of one size.
+    /// A character that, inside a label's text, marks each place where the writing changes size: a
+    /// text starts full size, is written at <see cref="SmallTextScale"/> of the font size after the
+    /// first one, full size again after the second, and so on, all on one baseline. The character
+    /// itself is not written. Null (the default) for labels of one size.
     /// </summary>
     public char? SmallTextMarker { get; set; }
 
-    /// <summary>The size of the part after <see cref="SmallTextMarker"/>, as a share of the font size.</summary>
+    /// <summary>The size of the small parts (see <see cref="SmallTextMarker"/>), as a share of the font size.</summary>
     public double SmallTextScale { get; set; } = 0.75;
 
     /// <summary>

@@ -529,8 +529,9 @@ public class GdiBitmapRenderStrategy : RenderStrategy
             ? new Drawing.Font(font.FontFamily, (float)Math.Max(1, font.Size * labels.SmallTextScale), font.Style, font.Unit)
             : null;
 
-        // where the small part of a text begins, or -1 for a text of one size
-        int SmallFrom(string text) => smallFont is null ? -1 : text.IndexOf(labels.SmallTextMarker!.Value);
+        // the runs of a text in two sizes, or null for a text of one size
+        List<SizedTextRun>? RunsOf(string text)
+            => smallFont is null || text.IndexOf(labels.SmallTextMarker!.Value) < 0 ? null : SizedTextRun.Split(text, labels.SmallTextMarker);
 
         float WidthOf(string part, Drawing.Font partFont)
             => part.Length == 0 ? 0 : graphic.MeasureString(part, partFont, Drawing.PointF.Empty, typographic).Width;
@@ -556,13 +557,11 @@ public class GdiBitmapRenderStrategy : RenderStrategy
                 if (sizes.Count > 4096)
                     sizes.Clear();
 
-                var smallFrom = SmallFrom(text);
+                var sized = RunsOf(text);
 
-                sizes[text] = size = smallFrom < 0
+                sizes[text] = size = sized is null
                     ? graphic.MeasureString(text, font)
-                    : new Drawing.SizeF(
-                        WidthOf(text.Substring(0, smallFrom), font) + WidthOf(text.Substring(smallFrom + 1), smallFont!),
-                        lineHeight);
+                    : new Drawing.SizeF(sized.Sum(run => WidthOf(run.Text, run.IsSmall ? smallFont! : font)), lineHeight);
             }
 
             return (size.Width, size.Height);
@@ -591,25 +590,27 @@ public class GdiBitmapRenderStrategy : RenderStrategy
             if (plate is not null)
                 graphic.FillRectangle(plate, rectangle);
 
-            var smallFrom = SmallFrom(text);
+            var sized = RunsOf(text);
 
-            if (smallFrom >= 0)
+            if (sized is not null)
             {
-                // two runs side by side, centred together in the box, the small one lowered so
-                // that both stand on one baseline
-                var principal = text.Substring(0, smallFrom);
-                var small = text.Substring(smallFrom + 1);
-
-                var principalWidth = WidthOf(principal, font);
-
-                var left = rectangle.X + (rectangle.Width - principalWidth - WidthOf(small, smallFont!)) / 2;
+                // the runs side by side, centred together in the box, the small ones lowered so
+                // that all stand on one baseline
+                var left = rectangle.X + (rectangle.Width - sized.Sum(run => WidthOf(run.Text, run.IsSmall ? smallFont! : font))) / 2;
                 var top = rectangle.Y + (rectangle.Height - lineHeight) / 2;
 
-                var runs = new[]
+                var smallDrop = AscentOf(font) - AscentOf(smallFont!);
+
+                var runs = new List<(string Text, Drawing.Font Font, Drawing.PointF Origin)>();
+
+                foreach (var run in sized)
                 {
-                    (Text: principal, Font: font, Origin: new Drawing.PointF(left, top)),
-                    (Text: small, Font: smallFont!, Origin: new Drawing.PointF(left + principalWidth, top + AscentOf(font) - AscentOf(smallFont!))),
-                };
+                    var runFont = run.IsSmall ? smallFont! : font;
+
+                    runs.Add((run.Text, runFont, new Drawing.PointF(left, run.IsSmall ? top + smallDrop : top)));
+
+                    left += WidthOf(run.Text, runFont);
+                }
 
                 if (haloPen is not null)
                 {

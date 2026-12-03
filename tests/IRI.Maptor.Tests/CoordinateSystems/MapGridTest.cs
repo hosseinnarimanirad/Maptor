@@ -493,11 +493,15 @@ public class MapGridTest
 
             Assert.NotEmpty(labels);
 
-            // Every value in full, on every line: no unit, no abbreviation, and the same form
-            // whichever edge it is written against.
-            Assert.All(labels, label => Assert.Equal(MapGridLabelFormatter.FormatMetric(label.Value), label.Text));
+            // As on a chart's border: the first value on the edge spelled out with its zeros and
+            // mE or mN, the rest without them; the same form whichever edge it is written against.
+            Assert.All(labels, label => Assert.Equal(
+                MapGridLabelFormatter.FormatMetricReference(label.Value, grid.MajorInterval, label.IsFull, axis == MapGridAxis.Y, out _, out _),
+                label.Text));
 
-            Assert.All(labels, label => Assert.DoesNotContain("m", label.Text));
+            Assert.EndsWith(axis == MapGridAxis.Y ? "mN" : "mE", labels[0].Text);
+
+            Assert.All(labels.Skip(1), label => Assert.Matches("^[0-9]+$", label.Text));
         }
     }
 

@@ -20,7 +20,7 @@ public class MapGridSharedCollarTest
     #region Helpers
 
     /// <summary>The layout with a band drawn along the edges, which is not the default.</summary>
-    private static readonly MapGridOptions Banded = new MapGridOptions { ShowBand = true, TurnSideValues = false };
+    private static readonly MapGridOptions Banded = new MapGridOptions { ShowBand = true, TurnSideValues = false, GraticuleTicks = false };
 
     private const double WidthInPixels = 1200;
 
@@ -357,7 +357,9 @@ public class MapGridSharedCollarTest
         {
             Assert.Null(grid.Collar);
 
-            Assert.DoesNotContain(grid.Lines, line => line.Kind == MapGridLineKind.Tick);
+            // The only ticks left are the graticule's own, along its lines.
+            if (grid.Definition.Kind != MapGridKind.Geodetic)
+                Assert.DoesNotContain(grid.Lines, line => line.Kind == MapGridLineKind.Tick);
 
             Assert.NotEmpty(grid.Labels);
         });
@@ -425,9 +427,104 @@ public class MapGridSharedCollarTest
 
         Assert.DoesNotContain(MapGridDataSource.BandKind, kinds);
         Assert.DoesNotContain(MapGridDataSource.FrameKind, kinds);
-        Assert.DoesNotContain(nameof(MapGridLineKind.Tick), kinds);
 
         Assert.Contains(MapGridDataSource.LabelKind, kinds);
+    }
+
+    #endregion
+
+    #region Ticks along the graticule
+
+    /// <summary>
+    /// On a screen the graticule draws no finer lines: every subdivision is a tick across each of
+    /// its lines, long at the subdivisions and short at the step below, and none where two lines
+    /// cross.
+    /// </summary>
+    [Fact]
+    public void TheGraticuleMarksItsSubdivisionsWithTicksAlongItsLines()
+    {
+        var extent = Around(8.5, 47.4, 1.2);
+
+        var pixelSize = PixelSize(extent);
+
+        var options = MapGridOptions.Default;
+
+        var grid = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, pixelSize);
+
+        Assert.Empty(grid.MinorLines);
+
+        Assert.NotNull(grid.MinorInterval);
+
+        var majors = grid.Lines.Where(line => line.Kind == MapGridLineKind.Major).ToList();
+
+        var ticks = grid.Lines.Where(line => line.Kind == MapGridLineKind.Tick).ToList();
+
+        Assert.NotEmpty(ticks);
+
+        Assert.Equal(majors.Count + ticks.Count, grid.Lines.Count);
+
+        var lengths = new HashSet<double>();
+
+        Assert.All(ticks, tick =>
+        {
+            var from = tick.WebMercatorPoints[0];
+            var to = tick.WebMercatorPoints[1];
+
+            // A tick that marks a latitude lies level, across a meridian; one that marks a
+            // longitude stands upright, across a parallel.
+            var marksLatitude = tick.Axis == MapGridAxis.Y;
+
+            Assert.Equal(0, marksLatitude ? to.Y - from.Y : to.X - from.X, 6);
+
+            var length = Math.Round((marksLatitude ? to.X - from.X : to.Y - from.Y) / pixelSize, 3);
+
+            lengths.Add(length);
+
+            // Long exactly at the subdivisions.
+            var isSubdivision = Math.Abs(tick.Value / grid.MinorInterval!.Value - Math.Round(tick.Value / grid.MinorInterval.Value)) < 1e-6;
+
+            Assert.Equal(isSubdivision ? options.LongTickLength : options.ShortTickLength, length);
+
+            // Never where a line of the other direction crosses.
+            Assert.False(Math.Abs(tick.Value / grid.MajorInterval - Math.Round(tick.Value / grid.MajorInterval)) < 1e-6);
+
+            // And centred on a line that is drawn.
+            var middle = marksLatitude ? (from.X + to.X) / 2 : (from.Y + to.Y) / 2;
+
+            Assert.Contains(majors, line => line.Axis != tick.Axis
+                && Math.Abs((marksLatitude ? line.WebMercatorPoints[0].X : line.WebMercatorPoints[0].Y) - middle) < pixelSize / 100);
+        });
+
+        Assert.Equal(2, lengths.Count);
+    }
+
+    /// <summary>With no screen to measure a tick against, and when asked, the subdivisions are lines as before.</summary>
+    [Fact]
+    public void WithoutAScreenOrWhenAskedTheSubdivisionsAreLines()
+    {
+        var extent = Around(8.5, 47.4, 1.2);
+
+        var plain = MapGridHelper.Create(extent, MapGridDefinition.Geodetic());
+
+        Assert.NotEmpty(plain.MinorLines);
+        Assert.DoesNotContain(plain.Lines, line => line.Kind == MapGridLineKind.Tick);
+
+        var asked = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), new MapGridOptions { GraticuleTicks = false }, PixelSize(extent));
+
+        Assert.NotEmpty(asked.MinorLines);
+        Assert.DoesNotContain(asked.Lines, line => line.Kind == MapGridLineKind.Tick);
+    }
+
+    /// <summary>A metric grid keeps its finer lines: the ticks are the graticule's.</summary>
+    [Fact]
+    public void AMetricGridKeepsItsMinorLines()
+    {
+        var extent = Around(8.5, 47.4, 0.6);
+
+        var utm = MapGridHelper.Create(extent, MapGridDefinition.Utm(), null, PixelSize(extent));
+
+        Assert.NotEmpty(utm.MinorLines);
+        Assert.DoesNotContain(utm.Lines, line => line.Kind == MapGridLineKind.Tick);
     }
 
     #endregion
@@ -491,7 +588,38 @@ public class MapGridSharedCollarTest
     public void TheZerosOfTheIntervalAreTheSmallPart(string text, double interval, string principal)
         => Assert.Equal(principal, text.Substring(0, MapGridLabelFormatter.GetMetricPrincipalLength(text, interval)));
 
-    /// <summary>On a UTM grid every value is split; on a graticule and an MGRS grid none is.</summary>
+    /// <summary>
+    /// A metric value as a chart's border writes it: the pair of digits that tells one line from
+    /// the next large, the digits before it small, and for the first value on an edge the zeros
+    /// and mE or mN small after it. Which pair is large follows the interval.
+    /// </summary>
+    [Theory]
+    [InlineData(4_150_000.0, 10_000.0, true, true, "4", "15", "0000mN")]
+    [InlineData(4_150_000.0, 10_000.0, false, true, "4", "15", "")]
+    [InlineData(4_150_000.0, 1_000.0, false, true, "41", "50", "")]
+    [InlineData(4_150_000.0, 1_000.0, true, true, "41", "50", "000mN")]
+    [InlineData(4_152_000.0, 2_000.0, false, true, "41", "52", "")]
+    [InlineData(4_150_300.0, 100.0, false, true, "415", "03", "")]
+    [InlineData(4_150_500.0, 500.0, true, true, "415", "05", "00mN")]
+    [InlineData(4_100_000.0, 100_000.0, false, true, "", "41", "")]
+    [InlineData(246_000.0, 1_000.0, true, false, "2", "46", "000mE")]
+    [InlineData(246_000.0, 1_000.0, false, false, "2", "46", "")]
+    [InlineData(460_000.0, 10_000.0, false, false, "", "46", "")]
+    [InlineData(500_000.0, 100_000.0, true, false, "", "5", "00000mE")]
+    [InlineData(0.0, 10_000.0, true, true, "", "0", "mN")]
+    [InlineData(-20_000.0, 10_000.0, false, true, "", "-2", "")]
+    [InlineData(-1_230_000.0, 10_000.0, false, true, "-1", "23", "")]
+    public void AMetricValueIsSmallLargeSmall(double value, double interval, bool isFull, bool isNorthing, string before, string large, string after)
+    {
+        var text = MapGridLabelFormatter.FormatMetricReference(value, interval, isFull, isNorthing, out var start, out var length);
+
+        Assert.Equal(before + large + after, text);
+
+        Assert.Equal(before, text.Substring(0, start));
+        Assert.Equal(large, text.Substring(start, length));
+    }
+
+    /// <summary>On a UTM grid every value has its large pair; a graticule and an MGRS grid are written in one size.</summary>
     [Fact]
     public void OnlyMetricValuesAreWrittenInTwoSizes()
     {
@@ -507,11 +635,25 @@ public class MapGridSharedCollarTest
 
         Assert.All(values, label =>
         {
-            Assert.InRange(label.PrincipalLength, 1, label.Text.Length - 1);
+            var large = label.Text.Substring(label.PrincipalStart, label.PrincipalLength);
 
-            // What is small is zeros and their separators, and nothing else.
-            Assert.Matches("^[0,]+$", label.Text.Substring(label.PrincipalLength));
+            Assert.Matches("^[0-9]{1,2}$", large);
+
+            // Northings here have a digit above the pair, eastings do not.
+            Assert.Equal(label.Axis == MapGridAxis.Y ? 1 : 0, label.PrincipalStart);
+
+            // Only the first value on an edge carries what comes after the pair.
+            var after = label.Text.Substring(label.PrincipalStart + label.PrincipalLength);
+
+            if (label.IsFull)
+                Assert.Matches(label.Axis == MapGridAxis.Y ? "^0+mN$" : "^0+mE$", after);
+            else
+                Assert.Equal(string.Empty, after);
         });
+
+        // One spelled-out value on each edge that carries any.
+        foreach (var onTheEdge in values.GroupBy(label => label.Side))
+            Assert.Single(onTheEdge, label => label.IsFull);
 
         foreach (var definition in new[] { MapGridDefinition.Geodetic(), MapGridDefinition.Mgrs() })
         {
@@ -519,32 +661,59 @@ public class MapGridSharedCollarTest
 
             Assert.NotEmpty(grid.Labels);
 
-            Assert.All(grid.Labels, label => Assert.Equal(label.Text.Length, label.PrincipalLength));
+            Assert.All(grid.Labels, label =>
+            {
+                Assert.Equal(0, label.PrincipalStart);
+                Assert.Equal(label.Text.Length, label.PrincipalLength);
+            });
         }
     }
 
-    /// <summary>The map layer is told where the small part begins by a marker in the text, which is not itself written.</summary>
+    /// <summary>
+    /// The map layer is told where the writing changes size by markers in the text, which are not
+    /// themselves written: small, large, small.
+    /// </summary>
     [Fact]
-    public void TheDataSourceMarksWhereTheSmallPartBegins()
+    public void TheDataSourceMarksWhereTheSizeChanges()
     {
         var extent = Around(8.5, 47.4, 0.6);
 
         var mapScale = Core.Common.Helpers.ConversionHelper.PixelToMeterFactor / PixelSize(extent);
 
-        var texts = MapGridDataSource.Create(MapGridDefinition.Utm())
+        var labels = MapGridDataSource.Create(MapGridDefinition.Utm())
             .GetAsFeatureSetAsync(mapScale, extent).Result.Features
             .Where(feature => (string)feature.Attributes[MapGridDataSource.KindFieldName] == MapGridDataSource.LabelKind)
-            .Select(feature => (string)feature.Attributes[MapGridDataSource.LabelFieldName])
             .ToList();
 
-        Assert.NotEmpty(texts);
+        Assert.NotEmpty(labels);
 
-        Assert.All(texts, text =>
+        var marker = MapGridDataSource.SmallTextMarker;
+
+        Assert.All(labels, feature =>
         {
-            Assert.Equal(1, text.Count(character => character == MapGridDataSource.SmallTextMarker));
+            var text = (string)feature.Attributes[MapGridDataSource.LabelFieldName];
 
-            Assert.Matches("^[0,]+$", text.Substring(text.IndexOf(MapGridDataSource.SmallTextMarker) + 1));
+            var pieces = text.Split(marker);
+
+            var isNorthing = (string)feature.Attributes[MapGridDataSource.AxisFieldName] == nameof(MapGridAxis.Y);
+
+            if (isNorthing)
+            {
+                // small lead, large pair, and for the spelled-out value a small tail
+                Assert.Equal(string.Empty, pieces[0]);
+                Assert.Matches("^[0-9]$", pieces[1]);
+                Assert.Matches("^[0-9]{2}$", pieces[2]);
+                Assert.InRange(pieces.Length, 3, 4);
+            }
+            else
+            {
+                Assert.Matches("^[0-9]{2}$", pieces[0]);
+                Assert.InRange(pieces.Length, 1, 2);
+            }
         });
+
+        Assert.Contains(labels, feature => ((string)feature.Attributes[MapGridDataSource.LabelFieldName]).EndsWith("mN"));
+        Assert.Contains(labels, feature => ((string)feature.Attributes[MapGridDataSource.LabelFieldName]).EndsWith("mE"));
     }
 
     #endregion

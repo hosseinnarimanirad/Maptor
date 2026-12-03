@@ -35,8 +35,9 @@ public enum MapGridLineKind
     Block,
 
     /// <summary>
-    /// The short piece of a numbered line that crosses the collar, drawn heavier where the line
-    /// meets its value. Only produced when the grid is laid out with a collar.
+    /// A short mark: across a line of the graticule where a subdivision meets it (its
+    /// <c>Axis</c> and <c>Value</c> are the subdivision's), or the piece of a numbered line that
+    /// crosses the collar. Only produced for a grid laid out on a screen.
     /// </summary>
     Tick,
 }
@@ -85,7 +86,7 @@ public sealed class MapGridLine
 /// </remarks>
 public sealed class MapGridLabel
 {
-    public MapGridLabel(string text, Point position, MapGridAxis axis, MapGridSide side, MapGridLineKind kind, bool isFull, double value, int? zone = null, int? principalLength = null)
+    public MapGridLabel(string text, Point position, MapGridAxis axis, MapGridSide side, MapGridLineKind kind, bool isFull, double value, int? zone = null, int? principalLength = null, int principalStart = 0)
     {
         Text = text;
         Position = position;
@@ -95,18 +96,23 @@ public sealed class MapGridLabel
         IsFull = isFull;
         Value = value;
         Zone = zone;
-        PrincipalLength = Math.Min(Math.Max(principalLength ?? text.Length, 0), text.Length);
+        PrincipalStart = Math.Min(Math.Max(principalStart, 0), text.Length);
+        PrincipalLength = Math.Min(Math.Max(principalLength ?? text.Length, 0), text.Length - PrincipalStart);
     }
 
     public string Text { get; }
 
     /// <summary>
-    /// How many of <see cref="Text"/>'s leading characters are written full size. The rest, the
-    /// zeros a metric value ends in at the grid's interval, are written smaller, as a printed sheet
-    /// does: in <c>5,260,000</c> on a 10 km grid, <c>5,26</c> is the value and <c>0,000</c> only
-    /// its scale. Equal to the length of the text when it is all one size.
+    /// How many characters of <see cref="Text"/>, from <see cref="PrincipalStart"/>, are written
+    /// full size. What comes before and after is written smaller, as a chart's border does: of
+    /// northing 4 150 000 on a 10 km grid, <c>15</c> is what tells the line from its neighbours,
+    /// the <c>4</c> before it and the zeros after it only place it. Equal to the length of the text
+    /// when it is all one size.
     /// </summary>
     public int PrincipalLength { get; }
+
+    /// <summary>Where the full-size part of <see cref="Text"/> begins; 0 unless leading digits are written small.</summary>
+    public int PrincipalStart { get; }
 
     /// <summary>Where to draw it, in Web Mercator.</summary>
     public Point Position { get; }

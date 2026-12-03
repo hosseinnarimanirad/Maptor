@@ -81,9 +81,9 @@ internal sealed class MapGridLabelPlacer
     /// Which run the line belongs to. Empty for a single-plane grid; per zone and hemisphere for
     /// UTM, where the numbering genuinely restarts.
     /// </param>
-    /// <param name="principalLengthOf">
-    /// For a value written in two sizes: how many of the text's leading characters are full size.
-    /// Null when all of it is.
+    /// <param name="principalOf">
+    /// For a value written in two sizes: where its full-size part begins and how long it is, for
+    /// the spelled-out form (true) or the short one. Null when all of it is full size.
     /// </param>
     internal void Place(
         List<List<Point>> parts,
@@ -94,7 +94,7 @@ internal sealed class MapGridLabelPlacer
         long highPart,
         Func<bool, Point, string> text,
         string groupKey,
-        Func<string, int>? principalLengthOf = null)
+        Func<bool, (int Start, int Length)>? principalOf = null)
     {
         if (kind == MapGridLineKind.Minor && !_options.LabelMinorLines)
             return;
@@ -135,7 +135,9 @@ internal sealed class MapGridLabelPlacer
 
             _runs[key] = highPart;
 
-            Labels.Add(new MapGridLabel(label, webMercator, axis, side, kind, isFull, value, zone, principalLengthOf?.Invoke(label)));
+            var principal = principalOf?.Invoke(isFull);
+
+            Labels.Add(new MapGridLabel(label, webMercator, axis, side, kind, isFull, value, zone, principal?.Length, principal?.Start ?? 0));
 
             AddTick(parts, axis, side, value, zone);
 

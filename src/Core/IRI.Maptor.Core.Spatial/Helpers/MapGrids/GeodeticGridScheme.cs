@@ -33,7 +33,12 @@ internal static class GeodeticGridScheme
         AddLines(MapGridAxis.X, MapGridLineKind.Major, major, major, geodeticView, options, frame, lines, placer);
         AddLines(MapGridAxis.Y, MapGridLineKind.Major, major, major, geodeticView, options, frame, lines, placer);
 
-        if (minor.HasValue)
+        // On a screen the subdivisions are ticks along the lines, not lines of their own.
+        if (minor.HasValue && options.GraticuleTicks && frame.PixelSize.HasValue)
+        {
+            AddTicks(major, minor.Value, ladder, geodeticView, options, frame, lines);
+        }
+        else if (minor.HasValue)
         {
             AddLines(MapGridAxis.X, MapGridLineKind.Minor, minor.Value, major, geodeticView, options, frame, lines, placer);
             AddLines(MapGridAxis.Y, MapGridLineKind.Minor, minor.Value, major, geodeticView, options, frame, lines, placer);
@@ -42,6 +47,77 @@ internal static class GeodeticGridScheme
         lines.AddRange(placer.Ticks);
 
         return new MapGrid(definition, major, minor, lines, placer.Labels, frame.Collar);
+    }
+
+    /// <summary>
+    /// The subdivisions as ticks across every meridian and parallel drawn: long at each multiple of
+    /// <paramref name="minor"/>, short at the next finer step of the ladder where that leaves them
+    /// room. None where two lines cross: the crossing is the mark.
+    /// </summary>
+    private static void AddTicks(
+        double major,
+        double minor,
+        IReadOnlyList<double> ladder,
+        BoundingBox view,
+        MapGridOptions options,
+        MapGridFrame frame,
+        List<MapGridLine> lines)
+    {
+        var pixelSize = frame.PixelSize!.Value;
+
+        // Along a parallel a degree is the same number of pixels everywhere; up a meridian it is
+        // more, never less, so what has room along a parallel has room everywhere.
+        var pixelsPerDegree = (MapGridGeometry.ToWebMercator(view.XMax, 0).X - MapGridGeometry.ToWebMercator(view.XMin, 0).X) / view.Width / pixelSize;
+
+        if (minor * pixelsPerDegree < options.MinTickSpacing)
+            return;
+
+        var fine = MapGridLadders.MinorOf(minor, ladder);
+
+        var step = fine.HasValue && fine.Value * pixelsPerDegree >= options.MinTickSpacing ? fine.Value : minor;
+
+        var box = frame.LineBox;
+
+        var limit = lines.Count + options.MaxLines * 8;
+
+        foreach (var lineAxis in new[] { MapGridAxis.X, MapGridAxis.Y })
+        {
+            var isMeridian = lineAxis == MapGridAxis.X;
+
+            // the lines the ticks sit on, and the values the ticks mark along them
+            var firstLine = Math.Ceiling((isMeridian ? box.XMin : box.YMin) / major) * major;
+            var lastLine = isMeridian ? box.XMax : box.YMax;
+
+            var firstTick = Math.Ceiling((isMeridian ? box.YMin : box.XMin) / step) * step;
+            var lastTick = isMeridian ? box.YMax : box.XMax;
+
+            for (var line = firstLine; line <= lastLine; line += major)
+            {
+                for (var i = 0; ; i++)
+                {
+                    var value = firstTick + i * step;
+
+                    if (value > lastTick || lines.Count >= limit)
+                        break;
+
+                    if (MapGridPlaneWalker.IsMultipleOf(value, major))
+                        continue;
+
+                    var length = MapGridPlaneWalker.IsMultipleOf(value, minor) ? options.LongTickLength : options.ShortTickLength;
+
+                    var half = length * pixelSize / 2;
+
+                    var centre = isMeridian ? MapGridGeometry.ToWebMercator(line, value) : MapGridGeometry.ToWebMercator(value, line);
+
+                    var ends = isMeridian
+                        ? new List<Point> { new Point(centre.X - half, centre.Y), new Point(centre.X + half, centre.Y) }
+                        : new List<Point> { new Point(centre.X, centre.Y - half), new Point(centre.X, centre.Y + half) };
+
+                    // a tick on a meridian marks a latitude, and the other way round
+                    lines.Add(new MapGridLine(isMeridian ? MapGridAxis.Y : MapGridAxis.X, MapGridLineKind.Tick, value, ends));
+                }
+            }
+        }
     }
 
     private static void AddLines(

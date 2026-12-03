@@ -170,13 +170,25 @@ internal static class MapGridPlaneWalker
                 continue;
             }
 
-            var text = MapGridLabelFormatter.FormatMetric(value);
+            // A subdivision, where those are numbered too, is written whole and in one size.
+            if (theKind == MapGridLineKind.Minor)
+            {
+                var whole = MapGridLabelFormatter.FormatMetric(value);
 
-            // highPart 0 for every line: a metric value is written out in full on every line, so
-            // there is no abbreviated form for a rollover to interrupt. IsFull then marks simply
-            // the first value written on each edge.
-            // The zeros every numbered line ends in are written small. A subdivision, where those
-            // are numbered too, does not end in them.
+                placer.Place(parts, axis, theKind, value, zone, highPart: 0, (_, _) => whole, groupKey);
+
+                continue;
+            }
+
+            // As on a chart's border: small leading digits and the large pair on every line, and
+            // the first value on each edge spelled out, with its zeros and mE or mN. highPart 0
+            // for every line: the leading digits are on every value, so nothing rolls over, and
+            // IsFull marks simply the first value written on each edge.
+            var isNorthing = axis == MapGridAxis.Y;
+
+            var full = MapGridLabelFormatter.FormatMetricReference(value, major, true, isNorthing, out var fullStart, out var fullLength);
+            var brief = MapGridLabelFormatter.FormatMetricReference(value, major, false, isNorthing, out var briefStart, out var briefLength);
+
             placer.Place(
                 parts,
                 axis,
@@ -184,9 +196,9 @@ internal static class MapGridPlaneWalker
                 value,
                 zone,
                 highPart: 0,
-                (_, _) => text,
+                (isFull, _) => isFull ? full : brief,
                 groupKey,
-                theKind == MapGridLineKind.Minor ? null : written => MapGridLabelFormatter.GetMetricPrincipalLength(written, major));
+                isFull => isFull ? (fullStart, fullLength) : (briefStart, briefLength));
         }
     }
 

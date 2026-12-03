@@ -37,7 +37,7 @@ public sealed record MapGridStyle(
     public double BlockOpacity { get; init; } = 0.7;
 
     /// <summary>The piece of a numbered line inside the collar, at full strength so it ties the number to its line.</summary>
-    public double TickThickness { get; init; } = 1.4;
+    public double TickThickness { get; init; } = 1.0;
 
     public double TickOpacity { get; init; } = 1.0;
 

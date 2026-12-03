@@ -50,6 +50,14 @@ public static class MapGridLayers
     internal const int MgrsMinLabelZoomLevel = 4;
 
     /// <summary>
+    /// The UTM grid is not drawn below this zoom level. Further out a screen holds twenty zones or
+    /// more, each a strip a few dozen pixels wide: no metric line could be drawn, and the zone
+    /// boundaries alone are the graticule's 6° meridians over again. From here the zones are wide
+    /// enough to name, and two levels on the metric lines begin.
+    /// </summary>
+    internal const int UtmMinZoomLevel = 5;
+
+    /// <summary>
     /// The grid, as one layer: its lines, and the values written in the collar along the edges of
     /// the view.
     /// </summary>
@@ -151,7 +159,7 @@ public static class MapGridLayers
             LayerType.VectorLayer,
             RenderMode.Default,
             RasterizationMethod.DrawingVisual,
-            ScaleInterval.All,
+            definition.Kind == MapGridKind.Utm ? ScaleInterval.Create(UtmMinZoomLevel) : ScaleInterval.All,
             LegendViewModel.DefaultTocGroup)
         {
             CanUserDelete = true,

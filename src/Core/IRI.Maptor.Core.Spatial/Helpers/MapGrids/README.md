@@ -157,11 +157,21 @@ strips are a drawn collar instead (`MapGrid.Collar`): the lines stop at the insi
 tick carries each numbered line into it. The band covers the map under it, which is why it is not
 the default.
 
-**Metric values come in two parts.** On a 10 km grid every value ends in four zeros, which say
-nothing a neighbouring line does not also say; a printed sheet sets them small. A label carries how
-many of its leading characters are the value proper (`PrincipalLength`): `5,26` of `5,260,000`. The
-zeros are the ones the interval puts there, not the ones the value happens to end in, so the split
-is in the same place on every line.
+**The graticule's subdivisions are ticks.** On a screen (with a pixel size) the graticule draws no
+finer lines. Each of its lines carries a tick where a subdivision meets it, as an aeronautical chart
+does: 9 px at the subdivisions, 5 px at the next finer step of the ladder where those are at least
+5 px apart (`LongTickLength`, `ShortTickLength`, `MinTickSpacing`). They are lines of kind `Tick`
+whose `Axis` and `Value` are the subdivision's. `GraticuleTicks = false`, or no pixel size, gives
+minor lines instead. Metric grids keep their minor lines.
+
+**Metric values are written as a chart's border writes them.** The pair of digits that tells one
+line from the next is full size, the digits before it small, and the first value on each edge is
+spelled out with its zeros and `mE` or `mN`, small too: northing 4 150 000 on a 10 km grid is small
+`4`, large `15`, and on the first line small `0000mN` after it. The last large digit is the one the
+interval steps in, so the same value on a 1 km grid is small `41`, large `50`: the convention of a
+fixed-scale chart follows any scale. A label says which part is large with `PrincipalStart` and
+`PrincipalLength` (`MapGridLabelFormatter.FormatMetricReference`). No thousands separator: the two
+sizes do the grouping. The letter names the axis, in either hemisphere.
 
 **Several grids share the same strips.** They are the same size however many grids there are. What
 keeps their values apart is the room they share (`MapGridLabelRoom`): grids built together are

@@ -131,6 +131,24 @@ public sealed class MapGridOptions
     public bool ShowMinorLines { get; set; } = true;
 
     /// <summary>
+    /// Whether the graticule on a screen marks its subdivisions with ticks along its lines, as an
+    /// aeronautical chart does, instead of drawing a finer line for each: a long tick at every
+    /// subdivision and, where there is room, a short one at the next finer step. Far less ink on
+    /// the map, and minutes can still be read off any line. Without a pixel size there is no
+    /// length to give a tick, and the subdivisions are lines.
+    /// </summary>
+    public bool GraticuleTicks { get; set; } = true;
+
+    /// <summary>The length of a graticule tick at a subdivision, in pixels, across its line.</summary>
+    public double LongTickLength { get; set; } = 9;
+
+    /// <summary>The length of a graticule tick between two subdivisions, in pixels.</summary>
+    public double ShortTickLength { get; set; } = 5;
+
+    /// <summary>Ticks closer together than this, in pixels, are not drawn.</summary>
+    public double MinTickSpacing { get; set; } = 5;
+
+    /// <summary>
     /// Whether minor lines are numbered too. Off, and deliberately so: a topographic sheet numbers
     /// the principal lines only, and numbering five times as many would crowd the margin into
     /// illegibility.

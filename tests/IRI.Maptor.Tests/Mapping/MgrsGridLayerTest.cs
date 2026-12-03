@@ -1,6 +1,7 @@
 using System.Linq;
 
 using IRI.Maptor.Core.Spatial.Helpers;
+using IRI.Maptor.Core.Spatial.Helpers.MapGrids;
 using IRI.Maptor.Presentation.Wpf.Cartography.Symbologies;
 using IRI.Maptor.Presentation.Wpf.Layers;
 using IRI.Maptor.Tests.Common;
@@ -50,6 +51,28 @@ public class MgrsGridLayerTest
             {
                 Assert.Equal(expected, label.Param!.IsInScaleRangeAndSelected(InverseMapScaleAt(zoomLevel)));
             }
+        });
+    }
+
+    /// <summary>
+    /// From far out the UTM grid has nothing to draw but its zone boundaries, twenty or more of
+    /// them on a screen, so the whole layer is switched off below zoom level 5. The graticule is
+    /// drawn at every level.
+    /// </summary>
+    [Theory]
+    [InlineData(1, false)]
+    [InlineData(4, false)]
+    [InlineData(5, true)]
+    [InlineData(12, true)]
+    public void TheUtmGridIsDrawnOnlyFromZoomLevelFive(int zoomLevel, bool expected)
+    {
+        WpfTestHost.Run(() =>
+        {
+            var inverseScale = InverseMapScaleAt(zoomLevel);
+
+            Assert.Equal(expected, MapGridLayers.Create(MapGridDefinition.Utm()).VisibleRange.IsInRange(inverseScale));
+
+            Assert.True(MapGridLayers.Create(MapGridDefinition.Geodetic()).VisibleRange.IsInRange(inverseScale));
         });
     }
 

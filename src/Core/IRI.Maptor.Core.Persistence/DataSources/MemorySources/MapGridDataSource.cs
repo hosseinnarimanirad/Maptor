@@ -61,11 +61,33 @@ public class MapGridDataSource : VectorDataSource
     public const string LabelFieldName = "Label";
 
     /// <summary>
-    /// Marks, inside a label's text, where the part written smaller begins (the zeros a metric
-    /// value ends in; see <see cref="MapGridLabel.PrincipalLength"/>). A zero-width space: a
-    /// renderer that knows nothing of it draws the value in one size and no worse.
+    /// Marks, inside a label's text, each place where the writing changes size: a text starts full
+    /// size, turns small at the first marker, full size again at the second, and so on (the small
+    /// digits around a metric value's large pair; see <see cref="MapGridLabel.PrincipalLength"/>).
+    /// A zero-width space: a renderer that knows nothing of it draws the value in one size and no
+    /// worse.
     /// </summary>
     public const char SmallTextMarker = '\u200B';
+
+    /// <summary>A label's text with a marker wherever its writing changes size.</summary>
+    private static string MarkSizes(MapGridLabel label)
+    {
+        var text = label.Text;
+
+        var marker = SmallTextMarker.ToString();
+
+        var end = label.PrincipalStart + label.PrincipalLength;
+
+        // from the back, so the earlier positions stay where they are
+        if (end < text.Length)
+            text = text.Insert(end, marker);
+
+        // a text starts full size: small leading digits take one marker to begin and one to end
+        if (label.PrincipalStart > 0)
+            text = text.Insert(label.PrincipalStart, marker).Insert(0, marker);
+
+        return text;
+    }
 
     /// <summary>Bottom, Top, Left or Right for a label; empty for a line.</summary>
     public const string SideFieldName = "Side";
@@ -210,7 +232,7 @@ public class MapGridDataSource : VectorDataSource
                     { AxisFieldName, label.Axis.ToString() },
                     { ValueFieldName, label.Value },
                     { ZoneFieldName, label.Zone ?? 0 },
-                    { LabelFieldName, label.PrincipalLength < label.Text.Length ? label.Text.Insert(label.PrincipalLength, SmallTextMarker.ToString()) : label.Text },
+                    { LabelFieldName, MarkSizes(label) },
                     { SideFieldName, label.Side.ToString() },
                 },
             });

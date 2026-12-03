@@ -22,7 +22,7 @@ public class MapGridCollarTest
     #region Helpers
 
     /// <summary>The layout with a band drawn along the edges, which is not the default.</summary>
-    private static readonly MapGridOptions Banded = new MapGridOptions { ShowBand = true, TurnSideValues = false };
+    private static readonly MapGridOptions Banded = new MapGridOptions { ShowBand = true, TurnSideValues = false, GraticuleTicks = false };
 
     private static BoundingBox WebMercator(double west, double south, double east, double north)
         => new BoundingBox(west, south, east, north).Transform(MapProjects.GeodeticWgs84ToWebMercator);
