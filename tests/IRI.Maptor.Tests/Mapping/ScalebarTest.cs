@@ -10,28 +10,24 @@ using IRI.Maptor.Tests.Common;
 namespace IRI.Maptor.Tests.Mapping;
 
 /// <summary>
-/// The scale bar: the numbers on its ruler (<see cref="ScalebarHelper.GetTickLabels"/>) and the
+/// The scale bar: its length label (<see cref="ScalebarHelper.GetGroundLengthLabel"/>) and the
 /// <see cref="Scalebar"/> control in a real (off-screen) window.
 /// </summary>
 [Collection(WpfCollection.Name)]
 public class ScalebarTest
 {
     [Theory]
-    [InlineData(0.1, "0.05", "0.1 m")]
-    [InlineData(0.5, "0.25", "0.5 m")]
-    [InlineData(5, "2.5", "5 m")]
-    [InlineData(500, "250", "500 m")]
-    [InlineData(1_000, "0.5", "1 km")]
-    [InlineData(5_000, "2.5", "5 km")]
-    [InlineData(5_000_000, "2,500", "5,000 km")]
-    [InlineData(20_000_000, "10,000", "20,000 km")]
-    public void TickLabels_ShareTheUnitOfTheEnd(double groundLength, string middle, string end)
+    [InlineData(0.1, "0.1 m")]
+    [InlineData(0.5, "0.5 m")]
+    [InlineData(5, "5 m")]
+    [InlineData(500, "500 m")]
+    [InlineData(1_000, "1 km")]
+    [InlineData(5_000, "5 km")]
+    [InlineData(5_000_000, "5,000 km")]
+    [InlineData(20_000_000, "20,000 km")]
+    public void GroundLengthLabel_IsInKilometresFrom1000m(double groundLength, string label)
     {
-        ScalebarHelper.GetTickLabels(groundLength, out var actualMiddle, out var actualEnd);
-
-        Assert.Equal(middle, actualMiddle);
-        Assert.Equal(end, actualEnd);
-        Assert.Equal(end, ScalebarHelper.GetGroundLengthLabel(groundLength));
+        Assert.Equal(label, ScalebarHelper.GetGroundLengthLabel(groundLength));
     }
 
     [Theory]
@@ -83,12 +79,11 @@ public class ScalebarTest
                 Assert.True(scalebar.IsZoomLevelShown);
                 Assert.Equal("1:25,000", scalebar.CurrentScaleText);
                 Assert.Equal("14", scalebar.ZoomLevelText);
-                Assert.Equal("0", scalebar.StartLabel);
                 Assert.EndsWith(" km", scalebar.GroundLength);
                 Assert.InRange(scalebar.ScaleBarLength, 100, 250);
                 Assert.True(scalebar.ActualWidth > scalebar.ScaleBarLength);
 
-                SaveShot(window, $"scalebar-{(isGoogleStyle ? "line" : "alternating")}.png");
+                SaveShot(window, $"scalebar-{(isGoogleStyle ? "line" : "chequered")}.png");
 
                 // a scale that cannot be drawn hides the bar instead of leaving the last one
                 scalebar.CurrentScale = double.NaN;

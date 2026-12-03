@@ -7,7 +7,7 @@ using IRI.Maptor.Presentation.Wpf.Helpers;
 namespace IRI.Maptor.Presentation.Wpf.Controls;
 
 /// <summary>
-/// The map's scale bar: a ruler with a round ground length and, optionally, the scale (1:n) and the
+/// The map's scale bar: a bar of a round ground length and, optionally, the scale (1:n) and the
 /// zoom level. The host gives <see cref="CurrentScale"/> (and <see cref="ZoomLevel"/>); everything
 /// that is drawn is worked out here.
 /// </summary>
@@ -71,12 +71,8 @@ public partial class Scalebar : NotifiableUserControl
             return;
         }
 
-        ScalebarHelper.GetTickLabels(groundLength, out var middleLabel, out var endLabel);
-
         this.ScaleBarLength = ScalebarHelper.GetScalebarLength(groundLength, mapScale, unitDistance);
-        this.StartLabel = LocalizationManager.GetLocalizedNumberString("0");
-        this.MiddleLabel = LocalizationManager.GetLocalizedNumberString(middleLabel);
-        this.GroundLength = LocalizationManager.GetLocalizedNumberString(endLabel);
+        this.GroundLength = LocalizationManager.GetLocalizedNumberString(ScalebarHelper.GetGroundLengthLabel(groundLength));
         this.CurrentScaleText = LocalizationManager.GetLocalizedNumberString($"1:{(1 / mapScale):N0}");
         this.HasScale = true;
     }
@@ -162,8 +158,7 @@ public partial class Scalebar : NotifiableUserControl
 
 
     /// <summary>
-    /// True: one length above a bracket, as on the web maps. False (default): an alternating bar
-    /// with 0, half and full length.
+    /// True: a plain bracket, as on the web maps. False (default): a chequered bar.
     /// </summary>
     public bool IsGoogleStyle
     {
@@ -202,34 +197,6 @@ public partial class Scalebar : NotifiableUserControl
                 return;
 
             _currentScaleText = value;
-            RaisePropertyChanged();
-        }
-    }
-
-    private string _startLabel = string.Empty;
-    public string StartLabel
-    {
-        get { return _startLabel; }
-        private set
-        {
-            if (_startLabel == value)
-                return;
-
-            _startLabel = value;
-            RaisePropertyChanged();
-        }
-    }
-
-    private string _middleLabel = string.Empty;
-    public string MiddleLabel
-    {
-        get { return _middleLabel; }
-        private set
-        {
-            if (_middleLabel == value)
-                return;
-
-            _middleLabel = value;
             RaisePropertyChanged();
         }
     }

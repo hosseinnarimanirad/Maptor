@@ -50,28 +50,16 @@ public static class ScalebarHelper
         return (mapLength * mapScale) / unitDistance;
     }
 
-    public static string GetGroundLengthLabel(double groundLengthInMeter)
-    {
-        GetTickLabels(groundLengthInMeter, out _, out var end);
-
-        return end;
-    }
-
     /// <summary>
-    /// The numbers of a ruler that runs from 0 to <paramref name="groundLengthInMeter"/>: the one at
-    /// its middle and the one at its end. Both are in the end's unit (kilometres from 1000 m up), and
-    /// only the end carries it: "0.5" and "1 km", "250" and "500 m". Latin digits, "." and ",".
+    /// The ground length with its unit, kilometres from 1000 m up: "500 m", "2 km", "5,000 km".
+    /// Latin digits, "." and ",".
     /// </summary>
-    public static void GetTickLabels(double groundLengthInMeter, out string middle, out string end)
+    public static string GetGroundLengthLabel(double groundLengthInMeter)
     {
         var isKilometer = groundLengthInMeter >= 1000;
 
         var length = isKilometer ? groundLengthInMeter / 1000.0 : groundLengthInMeter;
 
-        const string format = "#,0.###";
-
-        middle = (length / 2).ToString(format, CultureInfo.InvariantCulture);
-
-        end = $"{length.ToString(format, CultureInfo.InvariantCulture)} {(isKilometer ? "km" : "m")}";
+        return $"{length.ToString("#,0.###", CultureInfo.InvariantCulture)} {(isKilometer ? "km" : "m")}";
     }
 }

@@ -6,8 +6,7 @@
                               xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
                               xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                               Background="Transparent"
-                              Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
-                              UseLayoutRounding="True" SnapsToDevicePixels="True">
+                              Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}">
     <maptor:NotifiableUserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -16,38 +15,6 @@
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.All.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
-
-            <!--a number on the ruler-->
-            <Style x:Key="tickLabel" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"/>
-                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
-                <Setter Property="HorizontalAlignment" Value="Center"/>
-            </Style>
-
-            <!--"SCALE", "Level": the quiet half of a caption and value pair-->
-            <Style x:Key="readoutCaption" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"/>
-                <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Muted}"/>
-                <Setter Property="VerticalAlignment" Value="Center"/>
-            </Style>
-
-            <Style x:Key="readoutValue" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"/>
-                <Setter Property="FontWeight" Value="SemiBold"/>
-                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
-                <Setter Property="VerticalAlignment" Value="Center"/>
-                <Setter Property="Margin" Value="4,0,0,0"/>
-            </Style>
-
-            <!--the ruler's ink: ticks, outline and the filled divisions-->
-            <Style x:Key="ink" TargetType="Rectangle">
-                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
-            </Style>
-
-            <Style x:Key="tick" TargetType="Rectangle" BasedOn="{StaticResource ink}">
-                <Setter Property="Width" Value="1"/>
-                <Setter Property="Height" Value="4"/>
-            </Style>
         </ResourceDictionary>
     </maptor:NotifiableUserControl.Resources>
 
@@ -62,7 +29,7 @@
                 BorderBrush="{DynamicResource MahApps.Brushes.Accent}">
             <Border.Style>
                 <Style TargetType="Border">
-                    <Setter Property="Opacity" Value="0.85"/>
+                    <Setter Property="Opacity" Value="0.8"/>
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding ElementName=layoutRoot, Path=IsMouseOver}" Value="True">
                             <Setter Property="Opacity" Value="1"/>
@@ -72,7 +39,7 @@
             </Border.Style>
         </Border>
 
-        <Grid Margin="6,3,6,5">
+        <Grid Margin="3">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -82,71 +49,61 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <!--The ruler. Always left to right, also in a right-to-left window: zero is on the left,
-                as on a printed map. A number is centred on its tick by centring it in a box whose
-                middle is the tick: 52 wide at either end of the bar (26 = the bar's side margin),
-                the full width for the middle one.-->
-            <Grid Grid.Row="0" FlowDirection="LeftToRight" HorizontalAlignment="Center">
-
-                <!--alternating bar: 0, half and full length-->
-                <StackPanel Visibility="{Binding ElementName=layoutRoot, Path=IsGoogleStyle, Converter={StaticResource boolToVisibilityConverter}, ConverterParameter=false}">
-                    <Grid>
-                        <Border Width="52" HorizontalAlignment="Left">
-                            <TextBlock Style="{StaticResource tickLabel}" Text="{Binding ElementName=layoutRoot, Path=StartLabel}"/>
-                        </Border>
-                        <TextBlock Style="{StaticResource tickLabel}" Text="{Binding ElementName=layoutRoot, Path=MiddleLabel}"/>
-                        <Border Width="52" HorizontalAlignment="Right">
-                            <TextBlock Style="{StaticResource tickLabel}" Text="{Binding ElementName=layoutRoot, Path=GroundLength}"/>
-                        </Border>
-                    </Grid>
-                    <Grid Margin="26,1,26,0" Width="{Binding ElementName=layoutRoot, Path=ScaleBarLength}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="4"/>
-                            <RowDefinition Height="7"/>
-                        </Grid.RowDefinitions>
-                        <Rectangle Style="{StaticResource tick}" HorizontalAlignment="Left"/>
-                        <Rectangle Style="{StaticResource tick}" HorizontalAlignment="Center"/>
-                        <Rectangle Style="{StaticResource tick}" HorizontalAlignment="Right"/>
-                        <Border Grid.Row="1" BorderThickness="1"
-                                BorderBrush="{DynamicResource MahApps.Brushes.ThemeForeground}"
-                                Background="{DynamicResource MahApps.Brushes.ThemeBackground}">
-                            <UniformGrid Rows="1" Columns="4">
-                                <Rectangle Style="{StaticResource ink}"/>
-                                <Rectangle/>
-                                <Rectangle Style="{StaticResource ink}"/>
-                                <Rectangle/>
-                            </UniformGrid>
-                        </Border>
-                    </Grid>
-                </StackPanel>
-
-                <!--line: one length above a bracket, as on the web maps-->
-                <StackPanel Visibility="{Binding ElementName=layoutRoot, Path=IsGoogleStyle, Converter={StaticResource boolToVisibilityConverter}, ConverterParameter=true}">
-                    <TextBlock Style="{StaticResource tickLabel}" Text="{Binding ElementName=layoutRoot, Path=GroundLength}"/>
-                    <Border Margin="4,1,4,0" Height="7" BorderThickness="2,0,2,2"
-                            BorderBrush="{DynamicResource MahApps.Brushes.ThemeForeground}"
-                            Width="{Binding ElementName=layoutRoot, Path=ScaleBarLength}"/>
-                </StackPanel>
-            </Grid>
-
             <!--scale and zoom level, each one optional-->
-            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
-                <StackPanel Orientation="Horizontal" Margin="5,3,5,0"
+            <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Center">
+                <StackPanel Orientation="Horizontal"
                             Visibility="{Binding ElementName=layoutRoot, Path=ShowScaleValue, Converter={StaticResource boolToVisibilityConverter}}">
-                    <TextBlock Style="{StaticResource readoutCaption}" Text="{Binding [map_scalebar_content], Source={StaticResource Localization}}"/>
-                    <TextBlock Style="{StaticResource readoutValue}" FlowDirection="LeftToRight" Text="{Binding ElementName=layoutRoot, Path=CurrentScaleText}"/>
+                    <TextBlock Text="{Binding [map_scalebar_content], Source={StaticResource Localization}, StringFormat={}{0}:}"/>
+                    <TextBlock FlowDirection="LeftToRight" Text="{Binding ElementName=layoutRoot, Path=CurrentScaleText}" Margin="2,0,0,0"/>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="5,3,5,0"
+                <StackPanel Orientation="Horizontal" Margin="4,0"
                             Visibility="{Binding ElementName=layoutRoot, Path=IsZoomLevelShown, Converter={StaticResource boolToVisibilityConverter}}">
-                    <TextBlock Style="{StaticResource readoutCaption}" Text="{Binding [map_scalebar_zoomLevel], Source={StaticResource Localization}}"/>
-                    <TextBlock Style="{StaticResource readoutValue}" Text="{Binding ElementName=layoutRoot, Path=ZoomLevelText}"/>
+                    <TextBlock Text="("/>
+                    <TextBlock Text="{Binding [map_scalebar_zoomLevel], Source={StaticResource Localization}}"/>
+                    <TextBlock Text="{Binding ElementName=layoutRoot, Path=ZoomLevelText}" Margin="4,0,0,0"/>
+                    <TextBlock Text=")"/>
                 </StackPanel>
             </StackPanel>
 
+            <!--the bar and, beside it, the ground length it stands for-->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="1">
+                <StackPanel VerticalAlignment="Center">
+                    <Border BorderBrush="{DynamicResource MahApps.Brushes.Accent}" BorderThickness="2,0,2,2" Height="8" CornerRadius="1"
+                            Width="{Binding ElementName=layoutRoot, Path=ScaleBarLength}"
+                            Visibility="{Binding ElementName=layoutRoot, Path=IsGoogleStyle, Converter={StaticResource boolToVisibilityConverter}, ConverterParameter=true}"/>
+                    <Border BorderBrush="{DynamicResource MahApps.Brushes.Highlight}" BorderThickness="0.5" VerticalAlignment="Center"
+                            Visibility="{Binding ElementName=layoutRoot, Path=IsGoogleStyle, Converter={StaticResource boolToVisibilityConverter}, ConverterParameter=false}">
+                        <Grid Width="{Binding ElementName=layoutRoot, Path=ScaleBarLength}" Height="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Border Background="{DynamicResource MahApps.Brushes.Highlight}" Grid.Row="0" Grid.Column="0"/>
+                            <Border Background="{DynamicResource MahApps.Brushes.Highlight}" Grid.Row="1" Grid.Column="1"/>
+                            <Border Background="{DynamicResource MahApps.Brushes.Highlight}" Grid.Row="0" Grid.Column="2"/>
+                            <Border Background="{DynamicResource MahApps.Brushes.Highlight}" Grid.Row="1" Grid.Column="3"/>
+
+                            <Border Background="{DynamicResource MahApps.Brushes.Highlight}" Grid.Row="0" Grid.Column="4" Grid.ColumnSpan="4"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+                <TextBlock Text="{Binding ElementName=layoutRoot, Path=GroundLength}" FlowDirection="LeftToRight" Margin="4,0,2,0"/>
+            </StackPanel>
+
             <!--Options. Only for a host that has something to open (ShowOptionsButton). It keeps its
-                place and is only faint at rest, so the control no longer changes width under the
+                place and is only faint at rest, so the control does not change width under the
                 mouse, and it stays lit while the options are open.-->
-            <ToggleButton Grid.Column="1" Grid.RowSpan="2" VerticalAlignment="Center" Margin="4,0,0,0"
+            <ToggleButton Grid.Column="1" Grid.RowSpan="2" VerticalAlignment="Bottom" Margin="2,0,0,0"
                           Height="18" Width="18"
                           Visibility="{Binding ElementName=layoutRoot, Path=ShowOptionsButton, Converter={StaticResource boolToVisibilityConverter}}"
                           IsChecked="{Binding ElementName=layoutRoot, Path=ShowOptions, Mode=TwoWay}">
