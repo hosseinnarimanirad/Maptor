@@ -64,9 +64,6 @@
   <data name="cmd_contextMenu_cut" xml:space="preserve">
     <value>بڕین</value>
   </data>
-  <data name="cmd_contextMenu_delete" xml:space="preserve">
-    <value>سڕینەوە</value>
-  </data>
   <data name="cmd_contextMenu_paste" xml:space="preserve">
     <value>لکاندن</value>
   </data>
@@ -127,9 +124,6 @@
   <data name="cmd_drawingLegend_openAll" xml:space="preserve">
     <value>کردنەوەی هەموو</value>
   </data>
-  <data name="cmd_drawingLegend_removeAll" xml:space="preserve">
-    <value>هەموو بسڕەوە</value>
-  </data>
   <data name="cmd_drawingLegend_saveAll" xml:space="preserve">
     <value>پاشەکەوتکردنی هەموو</value>
   </data>
@@ -141,9 +135,6 @@
   </data>
   <data name="cmd_general_addTextToMap" xml:space="preserve">
     <value>دەق زیاد بکە</value>
-  </data>
-  <data name="cmd_general_clearAll" xml:space="preserve">
-    <value>هەموو پاک بکەرەوە</value>
   </data>
   <data name="cmd_general_drawPoint" xml:space="preserve">
     <value>خال بکێشە</value>
@@ -223,47 +214,11 @@
   <data name="cmd_legendItem_toggleLayerLabel" xml:space="preserve">
     <value>نیشانەی قەت بگۆڕە</value>
   </data>
-  <data name="cmd_legendItem_zoomToExtent" xml:space="preserve">
-    <value>زووم بۆ گەورەیی</value>
-  </data>
-  <data name="cmd_legend_addCsv" xml:space="preserve">
-    <value>CSV زیاد بکە</value>
-  </data>
-  <data name="cmd_legend_addDxf" xml:space="preserve">
-    <value>DXF زیاد بکە</value>
-  </data>
-  <data name="cmd_legend_addEsriJson" xml:space="preserve">
-    <value>زیادکردنی EsriJson</value>
-  </data>
-  <data name="cmd_legend_addGpx" xml:space="preserve">
-    <value>GPX زیاد بکە</value>
-  </data>
-  <data name="cmd_legend_addKml" xml:space="preserve">
-    <value>KML زیاد بکە</value>
-  </data>
-  <data name="cmd_legend_addKmz" xml:space="preserve">
-    <value>KMZ زیاد بکە</value>
-  </data>
-  <data name="cmd_legend_addLatLongTxt" xml:space="preserve">
-    <value>دەق لات/لۆنگ زیاد بکە</value>
-  </data>
-  <data name="cmd_legend_addTopoJson" xml:space="preserve">
-    <value>TopoJSON زیاد بکە</value>
-  </data>
-  <data name="cmd_legend_addTsv" xml:space="preserve">
-    <value>TSV زیاد بکە</value>
-  </data>
   <data name="cmd_legend_importLayer" xml:space="preserve">
     <value>قەت بگەڕێنە</value>
   </data>
-  <data name="cmd_legend_moveDown" xml:space="preserve">
-    <value>خوارەوە بجوڵێنە</value>
-  </data>
   <data name="cmd_legend_moveUp" xml:space="preserve">
     <value>سەرەوە بجوڵێنە</value>
-  </data>
-  <data name="cmd_legend_removeAll" xml:space="preserve">
-    <value>هەموو بسڕەوە</value>
   </data>
   <data name="cmd_security_resetPassword" xml:space="preserve">
     <value>ڕێکخستنەوەی وشەی نهێنی</value>
@@ -295,9 +250,6 @@
   <data name="common_geometryType_polyline" xml:space="preserve">
     <value>تایبەتمەندی چەندهێڵ</value>
   </data>
-  <data name="common_kilometer" xml:space="preserve">
-    <value>کیلۆمەتر</value>
-  </data>
   <data name="common_loadingText" xml:space="preserve">
     <value>بارکردن...</value>
   </data>
@@ -324,9 +276,6 @@
   </data>
   <data name="common_register" xml:space="preserve">
     <value>تۆمارکردن</value>
-  </data>
-  <data name="common_save" xml:space="preserve">
-    <value>پاشەکەوت</value>
   </data>
   <data name="common_squareMeter" xml:space="preserve">
     <value>مەتر چوارگۆشە</value>
@@ -403,12 +352,6 @@
   <data name="dialog_csvTsvOpen_geometryType" xml:space="preserve">
     <value>جۆری شێوەناسی</value>
   </data>
-  <data name="dialog_csvTsvOpen_orderXY" xml:space="preserve">
-    <value>یەکەم ستوون = X (درێژایی/خۆرهەڵات)، دووەم = Y (پانی/باکور)</value>
-  </data>
-  <data name="dialog_csvTsvOpen_orderYX" xml:space="preserve">
-    <value>یەکەم ستوون = Y (پانی/باکور)، دووەم = X (درێژایی/خۆرهەڵات)</value>
-  </data>
   <data name="dialog_csvTsvOpen_pasteWatermark" xml:space="preserve">
     <value>داتا paste بکە یان پیشبینینی فایلی هەڵبژێردراو (٥٠ ڕیزی یەکەم)</value>
   </data>
@@ -438,9 +381,6 @@
   </data>
   <data name="dialog_emailSignUp_or" xml:space="preserve">
     <value>یان</value>
-  </data>
-  <data name="dialog_emailSignUp_signInGoogle" xml:space="preserve">
-    <value>چوونەژوورەوە بە Google</value>
   </data>
   <data name="dialog_emailSignUp_signUpGoogle" xml:space="preserve">
     <value>تۆمارکردن بە Google</value>
@@ -487,44 +427,11 @@
   <data name="dialog_geoJsonTopoJsonOpen_samplePoints" xml:space="preserve">
     <value>خاڵەکانی نموونە (٥٠ یەکەم)</value>
   </data>
-  <data name="dialog_geometryDetails_addPart" xml:space="preserve">
-    <value>بەش زیاد بکە</value>
-  </data>
-  <data name="dialog_geometryDetails_addPoint" xml:space="preserve">
-    <value>خال زیاد بکە</value>
-  </data>
-  <data name="dialog_geometryDetails_addPolygon" xml:space="preserve">
-    <value>بڕگە زیاد بکە</value>
-  </data>
-  <data name="dialog_geometryDetails_basicInfo" xml:space="preserve">
-    <value>زانیاری بنەڕەتی</value>
-  </data>
   <data name="dialog_geometryDetails_copy" xml:space="preserve">
     <value>لەبەربکەرەوە</value>
   </data>
-  <data name="dialog_geometryDetails_deletePart" xml:space="preserve">
-    <value>بەش بسڕەوە</value>
-  </data>
-  <data name="dialog_geometryDetails_dimension" xml:space="preserve">
-    <value>ڕەهەند</value>
-  </data>
-  <data name="dialog_geometryDetails_editCoordinates" xml:space="preserve">
-    <value>کۆردیناتەکان دەستکاری بکە</value>
-  </data>
-  <data name="dialog_geometryDetails_export" xml:space="preserve">
-    <value>دەرەوە بکە</value>
-  </data>
-  <data name="dialog_geometryDetails_exteriorRing" xml:space="preserve">
-    <value>خەلەکەی دەرەوە</value>
-  </data>
   <data name="dialog_geometryDetails_format" xml:space="preserve">
     <value>شێواز</value>
-  </data>
-  <data name="dialog_geometryDetails_geometryType" xml:space="preserve">
-    <value>جۆری جیۆمەتری</value>
-  </data>
-  <data name="dialog_geometryDetails_interiorRings" xml:space="preserve">
-    <value>خەلەکەکانی ناوەوە</value>
   </data>
   <data name="dialog_geometryDetails_numberOfGeometries" xml:space="preserve">
     <value>ژمارەی جیۆمەترییەکان</value>
@@ -532,14 +439,8 @@
   <data name="dialog_geometryDetails_numberOfPoints" xml:space="preserve">
     <value>ژمارەی خالەکان</value>
   </data>
-  <data name="dialog_geometryDetails_points" xml:space="preserve">
-    <value>خالەکان</value>
-  </data>
   <data name="dialog_geometryDetails_title" xml:space="preserve">
     <value>وردەکارییەکانی جیۆمەتری</value>
-  </data>
-  <data name="dialog_geometryDetails_zoomToPoint" xml:space="preserve">
-    <value>زووم بۆ خال</value>
   </data>
   <data name="dialog_goto_addToDrawing" xml:space="preserve">
     <value>زیادکردن بۆ وێنەکان</value>
@@ -679,12 +580,6 @@
   <data name="featureTable_editGeometry" xml:space="preserve">
     <value>دەستکاری ئەندازەیی بکە</value>
   </data>
-  <data name="featureTable_rowHeader_hour" xml:space="preserve">
-    <value>کاتژمێر</value>
-  </data>
-  <data name="featureTable_rowHeader_minute" xml:space="preserve">
-    <value>خولەک</value>
-  </data>
   <data name="featureTable_saveChanges" xml:space="preserve">
     <value>گۆڕانکارییەکان پاشەکەوت بکە</value>
   </data>
@@ -745,12 +640,6 @@
   <data name="geometryDetails_currentPoint_goToPreviousPoint" xml:space="preserve">
     <value>بڕۆ بۆ خالی پێشوو</value>
   </data>
-  <data name="geometryDetails_currentPoint_x" xml:space="preserve">
-    <value>X:</value>
-  </data>
-  <data name="geometryDetails_currentPoint_y" xml:space="preserve">
-    <value>ی: .</value>
-  </data>
   <data name="geometryDetails_currentPoint_zoom" xml:space="preserve">
     <value>جێبەجێ بۆ خال</value>
   </data>
@@ -768,9 +657,6 @@
   </data>
   <data name="geometryDetails_options_showInnerAngle" xml:space="preserve">
     <value>گۆشەی ناوەوە پیشان بدە</value>
-  </data>
-  <data name="geometryDetails_options_showZColumn" xml:space="preserve">
-    <value>ستوونی Z پیشان بدە</value>
   </data>
   <data name="geometryDetails_options_srs" xml:space="preserve">
     <value>SRS:</value>
@@ -793,32 +679,14 @@
   <data name="geometryDetails_parts_invalid" xml:space="preserve">
     <value>✗ بەشی جیۆمەتری نادروستە</value>
   </data>
-  <data name="geometryDetails_parts_noParts" xml:space="preserve">
-    <value>هیچ بەشێک نییە</value>
-  </data>
   <data name="geometryDetails_parts_title" xml:space="preserve">
     <value>بەشەکان</value>
-  </data>
-  <data name="geometryDetails_parts_valid" xml:space="preserve">
-    <value>✓ بەشی جیۆمەتری دروستە</value>
   </data>
   <data name="geometryDetails_pointCounter_format" xml:space="preserve">
     <value>خال {0} لە {1}</value>
   </data>
   <data name="geometryDetails_polygon_title" xml:space="preserve">
     <value>بڕگە</value>
-  </data>
-  <data name="geometryDetails_polygons_format" xml:space="preserve">
-    <value>بڕگە {0} لە {1}</value>
-  </data>
-  <data name="geometryDetails_polygons_invalid" xml:space="preserve">
-    <value>✗ بڕگە نادروستە</value>
-  </data>
-  <data name="geometryDetails_polygons_noPolygon" xml:space="preserve">
-    <value>هیچ بڕگەیەک نییە</value>
-  </data>
-  <data name="geometryDetails_polygons_valid" xml:space="preserve">
-    <value>✓ بڕگە دروستە</value>
   </data>
   <data name="index_100k_title" xml:space="preserve">
     <value>ئیندێکس 100k</value>
@@ -895,9 +763,6 @@
   <data name="layerSettings_general_title" xml:space="preserve">
     <value>گشتی</value>
   </data>
-  <data name="layerSettings_labeling" xml:space="preserve">
-    <value>ناونیشانگوزاری</value>
-  </data>
   <data name="layerSettings_security_title" xml:space="preserve">
     <value>ئاسایش</value>
   </data>
@@ -972,21 +837,6 @@
   </data>
   <data name="manageAccount_changePassword" xml:space="preserve">
     <value>گۆڕینی وشەی نهێنی</value>
-  </data>
-  <data name="manageAccount_logOut" xml:space="preserve">
-    <value>چوونەدەرەوە</value>
-  </data>
-  <data name="manageAccount_manageUsers" xml:space="preserve">
-    <value>بەڕێوەبردنی بەکارهێنەران</value>
-  </data>
-  <data name="manageAccount_newPassword" xml:space="preserve">
-    <value>وشەی نهێنی نوێ</value>
-  </data>
-  <data name="manageAccount_newUsername" xml:space="preserve">
-    <value>ناوی بەکارهێنەری نوێ</value>
-  </data>
-  <data name="manageAccount_userName" xml:space="preserve">
-    <value>ناوی بەکارهێنەر</value>
   </data>
   <data name="mapExtent_common_title" xml:space="preserve">
     <value>بەڕێوەبەری سنوور</value>
@@ -1114,9 +964,6 @@
   <data name="mapPanel_measure_groundArea" xml:space="preserve">
     <value>ڕووبەری زەوی:</value>
   </data>
-  <data name="mapPanel_measure_groundLength" xml:space="preserve">
-    <value>درێژی زەوی:</value>
-  </data>
   <data name="mapPanel_measure_karneyArea" xml:space="preserve">
     <value>ناوچەی کارنێی:</value>
   </data>
@@ -1150,15 +997,6 @@
   <data name="dialog_mgrs_tooltip" xml:space="preserve">
     <value>زۆن، زۆنی تۆڕ، چوارگۆشەی ۱۰۰ کیلۆمەتری یان ئاماژەی تەواو. هەر چەندە کورتتر بێت، ناوچەکە گەورەترە.</value>
   </data>
-  <data name="layer_mgrsGrid_cells" xml:space="preserve">
-    <value>چوارگۆشەکان</value>
-  </data>
-  <data name="layer_mgrsGrid_labels" xml:space="preserve">
-    <value>بەهاکانی تۆڕ</value>
-  </data>
-  <data name="layer_mgrsGrid_squares" xml:space="preserve">
-    <value>ناوی چوارگۆشەکان</value>
-  </data>
   <data name="cmd_general_mapGrids" xml:space="preserve">
     <value>تۆڕەکان</value>
   </data>
@@ -1167,12 +1005,6 @@
   </data>
   <data name="layer_mapGrid_utm" xml:space="preserve">
     <value>تۆڕی UTM</value>
-  </data>
-  <data name="layer_mapGrid_lines" xml:space="preserve">
-    <value>هێڵەکانی تۆڕ</value>
-  </data>
-  <data name="layer_mapGrid_labels" xml:space="preserve">
-    <value>بەهاکانی تۆڕ</value>
   </data>
   <data name="layer_mgrsGrid_title" xml:space="preserve">
     <value>تۆڕی MGRS</value>
@@ -1246,9 +1078,6 @@
   <data name="message_info_title" xml:space="preserve">
     <value>پەیام</value>
   </data>
-  <data name="ribbon_header_drawing" xml:space="preserve">
-    <value>کێشان</value>
-  </data>
   <data name="ribbon_header_help" xml:space="preserve">
     <value>یارمەتی</value>
   </data>
@@ -1282,23 +1111,8 @@
   <data name="sldEditor_common_abstract" xml:space="preserve">
     <value>پوختە:</value>
   </data>
-  <data name="sldEditor_common_addLineSymbolizer" xml:space="preserve">
-    <value>هێمای هێڵ زیاد بکە</value>
-  </data>
-  <data name="sldEditor_common_addPointSymbolizer" xml:space="preserve">
-    <value>هێماکەری خاڵ زیاد بکە</value>
-  </data>
-  <data name="sldEditor_common_addPolygonSymbolizer" xml:space="preserve">
-    <value>هێمای فرەگۆشە زیاد بکە</value>
-  </data>
   <data name="sldEditor_common_addRule" xml:space="preserve">
     <value>زیادکردنی یاسا</value>
-  </data>
-  <data name="sldEditor_common_addTextSymbolizer" xml:space="preserve">
-    <value>زیادکردنی Text Symbolizer</value>
-  </data>
-  <data name="sldEditor_common_editorBanner" xml:space="preserve">
-    <value>سەرنوسەری OGC SLD 1.0.0</value>
   </data>
   <data name="sldEditor_common_editorTitle" xml:space="preserve">
     <value>دەستکاریکەری شێوازی SLD</value>
@@ -1306,23 +1120,11 @@
   <data name="sldEditor_common_export" xml:space="preserve">
     <value>هەناردە</value>
   </data>
-  <data name="sldEditor_common_exportToFile" xml:space="preserve">
-    <value>هەناردەکردن بۆ فایل...</value>
-  </data>
   <data name="sldEditor_common_exportTooltip" xml:space="preserve">
     <value>هەناردەکردنی SLD بۆ فایل</value>
   </data>
-  <data name="sldEditor_common_fillColor" xml:space="preserve">
-    <value>ڕەنگی پڕکردنەوە:</value>
-  </data>
-  <data name="sldEditor_common_fillOpacity" xml:space="preserve">
-    <value>ناڕوونی پڕکردنەوە:</value>
-  </data>
   <data name="sldEditor_common_filter" xml:space="preserve">
     <value>فلتەر</value>
-  </data>
-  <data name="sldEditor_common_general" xml:space="preserve">
-    <value>گشتی</value>
   </data>
   <data name="sldEditor_common_geometryProperty" xml:space="preserve">
     <value>تایبەتمەندی ئەندازەیی:</value>
@@ -1330,62 +1132,20 @@
   <data name="sldEditor_common_import" xml:space="preserve">
     <value>هاوردەکردن</value>
   </data>
-  <data name="sldEditor_common_importFromFile" xml:space="preserve">
-    <value>هاوردەکردن لە فایلەوە...</value>
-  </data>
   <data name="sldEditor_common_importTooltip" xml:space="preserve">
     <value>هاوردەکردنی SLD لە فایلەوە</value>
   </data>
   <data name="sldEditor_common_layerName" xml:space="preserve">
     <value>ناوی چین:</value>
   </data>
-  <data name="sldEditor_common_lineCap" xml:space="preserve">
-    <value>هێڵ کاپ:</value>
-  </data>
-  <data name="sldEditor_common_lineJoin" xml:space="preserve">
-    <value>پەیوەندی هێڵ:</value>
-  </data>
-  <data name="sldEditor_common_moveDown" xml:space="preserve">
-    <value>بجوڵێ بۆ خوارەوە</value>
-  </data>
-  <data name="sldEditor_common_moveUp" xml:space="preserve">
-    <value>بەرەو سەرەوە بڕۆ</value>
-  </data>
   <data name="sldEditor_common_name" xml:space="preserve">
     <value>ناو:</value>
-  </data>
-  <data name="sldEditor_common_removeRule" xml:space="preserve">
-    <value>یاسا لاببە</value>
-  </data>
-  <data name="sldEditor_common_removeSymbolizer" xml:space="preserve">
-    <value>سیمبۆلایزەر لاببە</value>
-  </data>
-  <data name="sldEditor_common_ruleProperties" xml:space="preserve">
-    <value>تایبەتمەندیەکانی یاسا</value>
   </data>
   <data name="sldEditor_common_rules" xml:space="preserve">
     <value>ڕێساکان</value>
   </data>
-  <data name="sldEditor_common_rulesLabel" xml:space="preserve">
-    <value>ڕێساکان:</value>
-  </data>
   <data name="sldEditor_common_scaleRange" xml:space="preserve">
     <value>مەودای پێوەر</value>
-  </data>
-  <data name="sldEditor_common_selected" xml:space="preserve">
-    <value>هەڵبژێردراو:</value>
-  </data>
-  <data name="sldEditor_common_strokeColor" xml:space="preserve">
-    <value>ڕەنگی جەڵتەی مێشک:</value>
-  </data>
-  <data name="sldEditor_common_strokeOpacity" xml:space="preserve">
-    <value>جەڵتەی مێشک ناڕوون:</value>
-  </data>
-  <data name="sldEditor_common_strokeWidth" xml:space="preserve">
-    <value>پانایی جەڵتەی مێشک:</value>
-  </data>
-  <data name="sldEditor_common_styleInformation" xml:space="preserve">
-    <value>زانیاری ستایل</value>
   </data>
   <data name="sldEditor_common_styleName" xml:space="preserve">
     <value>ناوی ستایل:</value>
@@ -1393,86 +1153,11 @@
   <data name="sldEditor_common_styleTitle" xml:space="preserve">
     <value>ناونیشانی ستایل:</value>
   </data>
-  <data name="sldEditor_common_symbolizerProperties" xml:space="preserve">
-    <value>تایبەتمەندیەکانی هێمادار</value>
-  </data>
-  <data name="sldEditor_common_symbolizers" xml:space="preserve">
-    <value>هێمادارەکان</value>
-  </data>
   <data name="sldEditor_common_title" xml:space="preserve">
     <value>ناونیشان:</value>
   </data>
   <data name="sldEditor_common_xmlPreview" xml:space="preserve">
     <value>پێشبینی XML</value>
-  </data>
-  <data name="sldEditor_common_xmlPreviewPlaceholder" xml:space="preserve">
-    <value>پێشبینی XML لێرەدا پیشان دەدرێت</value>
-  </data>
-  <data name="sldEditor_filter_enableFilter" xml:space="preserve">
-    <value>فلتەر چالاک بکە</value>
-  </data>
-  <data name="sldEditor_filter_filterExpression" xml:space="preserve">
-    <value>دەربڕینی فلتەر:</value>
-  </data>
-  <data name="sldEditor_filter_filterSettings" xml:space="preserve">
-    <value>ڕێکخستنەکانی فلتەر</value>
-  </data>
-  <data name="sldEditor_filter_simplifiedViewNote" xml:space="preserve">
-    <value>تێبینی: ئەمە ڕوانگەیەکی سادەکراوە. بۆ فلتەرە ئاڵۆزەکان، ڕاستەوخۆ دەستکاری XML بکە یان دروستکەری فلتەری تایبەتمەند بەکاربهێنە.</value>
-  </data>
-  <data name="sldEditor_lineSymbolizer_dashArray" xml:space="preserve">
-    <value>داش ئارای:</value>
-  </data>
-  <data name="sldEditor_lineSymbolizer_dashArrayWatermark" xml:space="preserve">
-    <value>بۆ نموونە، 5 5 یان 10 5 3 5</value>
-  </data>
-  <data name="sldEditor_pointSymbolizer_markType" xml:space="preserve">
-    <value>جۆری نمرەکان:</value>
-  </data>
-  <data name="sldEditor_pointSymbolizer_rotation" xml:space="preserve">
-    <value>خولانەوەی:</value>
-  </data>
-  <data name="sldEditor_pointSymbolizer_size" xml:space="preserve">
-    <value>قەبارە:</value>
-  </data>
-  <data name="sldEditor_scaleRange_maxScale" xml:space="preserve">
-    <value>زۆرترین پێوەر:</value>
-  </data>
-  <data name="sldEditor_scaleRange_maxWatermark" xml:space="preserve">
-    <value>ئیختیاری - بە بەتاڵی بەجێی بهێڵە بۆ ئەوەی هیچ زۆرترین</value>
-  </data>
-  <data name="sldEditor_scaleRange_minScale" xml:space="preserve">
-    <value>کەمترین پێوەر:</value>
-  </data>
-  <data name="sldEditor_scaleRange_minWatermark" xml:space="preserve">
-    <value>ئیختیاری - بە بەتاڵی بەجێبهێڵە بۆ هیچ کەمترین ئاست</value>
-  </data>
-  <data name="sldEditor_textSymbolizer_enableHalo" xml:space="preserve">
-    <value>چالاککردنی Halo (هێڵکاری دەق)</value>
-  </data>
-  <data name="sldEditor_textSymbolizer_fontColor" xml:space="preserve">
-    <value>ڕەنگی فۆنت:</value>
-  </data>
-  <data name="sldEditor_textSymbolizer_fontFamily" xml:space="preserve">
-    <value>خێزانی فۆنت:</value>
-  </data>
-  <data name="sldEditor_textSymbolizer_fontSize" xml:space="preserve">
-    <value>قەبارەی فۆنت:</value>
-  </data>
-  <data name="sldEditor_textSymbolizer_fontStyle" xml:space="preserve">
-    <value>شێوازی فۆنت:</value>
-  </data>
-  <data name="sldEditor_textSymbolizer_fontWeight" xml:space="preserve">
-    <value>کێشی فۆنت:</value>
-  </data>
-  <data name="sldEditor_textSymbolizer_haloColor" xml:space="preserve">
-    <value>ڕەنگی هالۆ:</value>
-  </data>
-  <data name="sldEditor_textSymbolizer_haloRadius" xml:space="preserve">
-    <value>تیژڕەوی هالۆ:</value>
-  </data>
-  <data name="sldEditor_textSymbolizer_labelProperty" xml:space="preserve">
-    <value>تایبەتمەندی لیبێڵ:</value>
   </data>
   <data name="srs_ceaSubTitle" xml:space="preserve">
     <value>ناوچەی یەکسانە ستوونییە</value>
@@ -1675,17 +1360,11 @@
   <data name="tile_provider_mapbox" xml:space="preserve">
     <value>MAPBOX</value>
   </data>
-  <data name="tile_provider_nokia" xml:space="preserve">
-    <value>نۆکیا</value>
-  </data>
   <data name="tile_provider_osm" xml:space="preserve">
     <value>OPENSTREETMAP</value>
   </data>
   <data name="tile_provider_waze" xml:space="preserve">
     <value>WAZE</value>
-  </data>
-  <data name="tile_provider_yandex" xml:space="preserve">
-    <value>YANDEX</value>
   </data>
   <data name="ui_header_attributeTable" xml:space="preserve">
     <value>خشتەی تایبەتمەندییەکان</value>
@@ -1740,21 +1419,6 @@
   </data>
   <data name="dialog_printPdf_print" xml:space="preserve">
     <value>چاپکردن</value>
-  </data>
-  <data name="sldEditor_common_refreshPreview" xml:space="preserve">
-    <value>نوێکردنەوە</value>
-  </data>
-  <data name="sldEditor_common_addRasterSymbolizer" xml:space="preserve">
-    <value>زیادکردنی سیمبۆلایزەری ڕاستەر</value>
-  </data>
-  <data name="sldEditor_lineSymbolizer_dashOffset" xml:space="preserve">
-    <value>لادانی داش:</value>
-  </data>
-  <data name="sldEditor_textSymbolizer_haloOpacity" xml:space="preserve">
-    <value>ناڕوونی هالۆ:</value>
-  </data>
-  <data name="sldEditor_raster_opacity" xml:space="preserve">
-    <value>ناڕوونی:</value>
   </data>
   <data name="sldEditor_raster_colorMap" xml:space="preserve">
     <value>نەخشەی ڕەنگ</value>
@@ -1849,12 +1513,6 @@
   <data name="dialog_common_sectionCoordinateSystem" xml:space="preserve">
     <value>سیستەمی کۆردینات</value>
   </data>
-  <data name="dialog_common_sectionOptions" xml:space="preserve">
-    <value>هەڵبژاردەکان</value>
-  </data>
-  <data name="dialog_common_sectionData" xml:space="preserve">
-    <value>داتا</value>
-  </data>
   <data name="dialog_printPdf_sectionDecorations" xml:space="preserve">
     <value>ڕازاندنەوەکان</value>
   </data>
@@ -1887,9 +1545,6 @@
   </data>
   <data name="dialog_common_apply" xml:space="preserve">
     <value>جێبەجێکردن</value>
-  </data>
-  <data name="dialog_symbology_advanced" xml:space="preserve">
-    <value>پێشکەوتوو (SLD)</value>
   </data>
   <data name="dialog_symbology_resetToDefault" xml:space="preserve">
     <value>گەڕاندنەوە بۆ بنەڕەت</value>
@@ -2023,12 +1678,6 @@
   <data name="serverLayerSettings_section_source" xml:space="preserve">
     <value>سەرچاوەی داتا</value>
   </data>
-  <data name="serverLayerSettings_section_zoom" xml:space="preserve">
-    <value>مەودای زووم بۆ دەرکەوتن</value>
-  </data>
-  <data name="serverLayerSettings_section_style" xml:space="preserve">
-    <value>شێواز</value>
-  </data>
   <data name="serverLayerSettings_field_title" xml:space="preserve">
     <value>ناونیشان</value>
   </data>
@@ -2070,18 +1719,6 @@
   </data>
   <data name="serverLayerSettings_hint_zoom" xml:space="preserve">
     <value>ئاست بەتاڵ بهێڵەوە بۆ بێ سنووری. ئاستی 0 هەموو جیهان پیشان دەدات؛ ئاستی 18 وردەکاری شەقامەکان.</value>
-  </data>
-  <data name="serverLayerSettings_sld_none" xml:space="preserve">
-    <value>بە شێوازی سادەی خوارەوە دەکێشرێت.</value>
-  </data>
-  <data name="serverLayerSettings_sld_active" xml:space="preserve">
-    <value>بە شێوازی SLD دەکێشرێت. تا ئەو کاتەی دیاریکراوە ڕەنگەکانی خوارەوە بەکارنایەن.</value>
-  </data>
-  <data name="serverLayerSettings_sld_edit" xml:space="preserve">
-    <value>دەستکاریکردنی SLD…</value>
-  </data>
-  <data name="serverLayerSettings_sld_remove" xml:space="preserve">
-    <value>لابردنی SLD</value>
   </data>
   <data name="serverLayerSettings_field_fill" xml:space="preserve">
     <value>پڕکردنەوە</value>
@@ -2259,9 +1896,6 @@
   </data>
   <data name="serverLayerSettings_hint_dragDrop" xml:space="preserve">
     <value>چینەکان ڕابکێشە بۆ گۆڕینی ڕیزبەندییان یان گواستنەوەیان بۆ گرووپێکی تر.</value>
-  </data>
-  <data name="serverLayerSettings_cmd_open" xml:space="preserve">
-    <value>ڕێکخستنەکانی ڕاژەکار…</value>
   </data>
   <data name="serverLayerSettings_reloadMapConfirm" xml:space="preserve">
     <value>ڕێکخستنەکانی چین پاشەکەوت کران. ئێستا چینەکانی ڕاژەکاری نەخشە دووبارە بار بکرێنەوە بۆ بینینیان؟ دەستکارییە پاشەکەوت نەکراوەکانی تایبەتمەندییەکان لەدەست دەچن.</value>
@@ -2553,18 +2187,6 @@
   </data>
   <data name="sldEditor_rule_newTitle" xml:space="preserve">
     <value>یاسای {0}</value>
-  </data>
-  <data name="legend_import_gisFiles" xml:space="preserve">
-    <value>فایلەکانی GIS/CAD</value>
-  </data>
-  <data name="legend_import_googleEarth" xml:space="preserve">
-    <value>Google Earth</value>
-  </data>
-  <data name="legend_import_tables" xml:space="preserve">
-    <value>خشتەکان</value>
-  </data>
-  <data name="legend_import_json" xml:space="preserve">
-    <value>JSON</value>
   </data>
   <data name="legend_filter_groupVector" xml:space="preserve">
     <value>ڤێکتەری</value>
@@ -2923,12 +2545,6 @@
   <data name="mapPanel_currentPart_goToNextPart" xml:space="preserve">
     <value>بەشی دواتر</value>
   </data>
-  <data name="geometryDetails_polygon_goToPreviousPolygon" xml:space="preserve">
-    <value>فرەگۆشەی پێشوو</value>
-  </data>
-  <data name="geometryDetails_polygon_goToNextPolygon" xml:space="preserve">
-    <value>فرەگۆشەی دواتر</value>
-  </data>
   <data name="geometryDetails_polygon_add" xml:space="preserve">
     <value>فرەگۆشەی نوێ زیاد بکە</value>
   </data>
@@ -2937,9 +2553,6 @@
   </data>
   <data name="geometryDetails_polygon_zoom" xml:space="preserve">
     <value>زووم بۆ فرەگۆشەی ئێستا</value>
-  </data>
-  <data name="geometryDetails_currentPoint_apply" xml:space="preserve">
-    <value>کۆردینات جێبەجێ بکە</value>
   </data>
   <data name="mapPanel_currentPart_pan" xml:space="preserve">
     <value>جوڵاندن بۆ بەشی ئێستا</value>
@@ -3700,9 +3313,6 @@
   <data name="versioning_inbox_empty" xml:space="preserve">
     <value>هیچ ئاگادارکردنەوەیەکت نییە.</value>
   </data>
-  <data name="versioning_compare_empty" xml:space="preserve">
-    <value>کێبڕکێیەک لە ڕیزی پشکنین هەڵبژێرە بۆ بەراوردکردنی پێشنیارەکانی.</value>
-  </data>
   <data name="versioning_submit_confirm" xml:space="preserve">
     <value>{0} گۆڕانکاری لەسەر چینی {1} بۆ پشکنین دەنێردرێن، نەک ڕاستەوخۆ پاشەکەوت بکرێن. نەخشەکە هەر باری پەسەندکراو پیشان دەدات تا پەسەندکەرێک جێگیریان دەکات. ئێستا بنێردرێن؟</value>
   </data>
@@ -3736,12 +3346,6 @@
   <data name="dialog_goto_tabUtm" xml:space="preserve">
     <value>UTM</value>
   </data>
-  <data name="dialog_goto_tabProjected" xml:space="preserve">
-    <value>پرۆجێکتکراو</value>
-  </data>
-  <data name="dialog_goto_format" xml:space="preserve">
-    <value>فۆرمات</value>
-  </data>
   <data name="dialog_goto_datum" xml:space="preserve">
     <value>داتۆم (ئێلیپسۆید)</value>
   </data>
@@ -3762,9 +3366,6 @@
   </data>
   <data name="dialog_goto_northing" xml:space="preserve">
     <value>باکووری (Northing)</value>
-  </data>
-  <data name="dialog_goto_projection" xml:space="preserve">
-    <value>پرۆجێکشن</value>
   </data>
   <data name="dialog_goto_projectionCustom" xml:space="preserve">
     <value>تایبەت</value>
@@ -3795,12 +3396,6 @@
   </data>
   <data name="dialog_goto_y" xml:space="preserve">
     <value>Y (باکووری)</value>
-  </data>
-  <data name="dialog_goto_position" xml:space="preserve">
-    <value>شوێن</value>
-  </data>
-  <data name="dialog_goto_positionSubtitle" xml:space="preserve">
-    <value>WGS 84 · پانی، درێژی</value>
   </data>
   <data name="dialog_goto_copy" xml:space="preserve">
     <value>کۆپیکردنی کۆردینات</value>
@@ -3843,9 +3438,6 @@
   </data>
   <data name="layerSettings_statistics_compute" xml:space="preserve">
     <value>ژماردن</value>
-  </data>
-  <data name="layerSettings_statistics_liveNotSupported" xml:space="preserve">
-    <value>ئەم چینە لە دۆخی Live دایە: دیاردەکانی لەسەر ڕاژەکار دەمێننەوە، بۆیە ئامارەکانی هێشتا بەردەست نین. بۆ بینینیان چینەکە بگۆڕە بۆ دۆخی Cache.</value>
   </data>
   <data name="layerSettings_statistics_emptyState" xml:space="preserve">
     <value>خانەیەک هەڵبژێرە و ژماردن دابگرە</value>
@@ -4072,9 +3664,6 @@
   <data name="layerSettings_general_featureCount" xml:space="preserve">
     <value>دیاردەکان:</value>
   </data>
-  <data name="layerSettings_general_featureCountLive" xml:space="preserve">
-    <value>لە دۆخی Live دا بەردەست نییە (تەنها ناوچەی دیار بار دەکرێت)</value>
-  </data>
   <data name="layerSettings_general_fieldCount" xml:space="preserve">
     <value>خانەکان:</value>
   </data>
@@ -4107,9 +3696,6 @@
   </data>
   <data name="layerStyles_copyTitle" xml:space="preserve">
     <value>{0} (کۆپی)</value>
-  </data>
-  <data name="layerStyles_addFirst" xml:space="preserve">
-    <value>شێوازێک زیاد بکە</value>
   </data>
   <data name="layerStyles_adminBanner" xml:space="preserve">
     <value>بەکارهێنەران بە شێوازی بنەڕەتی دەست پێدەکەن و دەتوانن لە تابی هێماسازی یان لە ڕێبەری نەخشەوە بگۆڕن بۆ شێوازەکانی تر.</value>
@@ -4149,9 +3735,6 @@
   </data>
   <data name="layerStyles_tab_styles" xml:space="preserve">
     <value>شێوازەکان</value>
-  </data>
-  <data name="layerStyles_tab_singleStyle" xml:space="preserve">
-    <value>ئەم چینە یەک شێوازی هەیە. بەڕێوەبەر دەتوانێت لە ڕێکخستنەکانی چینی ڕاژەکاردا زیاتر زیاد بکات.</value>
   </data>
   <data name="layerStyles_tab_legend" xml:space="preserve">
     <value>ڕێبەری نەخشە</value>
