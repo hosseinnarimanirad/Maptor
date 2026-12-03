@@ -191,9 +191,9 @@ public class SldTextSymbolizerTest
         Assert.True(back.Param.LabelPlacement.AllowOverlap);
     }
 
-    /// <summary>The editor has no fields for the placement or vendor options; it must hand them back as it got them.</summary>
+    /// <summary>The editor shows the placement in its fields and writes it back; an option it does not know is kept.</summary>
     [Fact]
-    public void Editor_KeepsThePlacementAndVendorOptionsItCannotEdit()
+    public void Editor_ReadsAndWritesThePlacement_AndKeepsWhatItDoesNotKnow()
     {
         var symbolizer = Create();
 
@@ -206,15 +206,67 @@ public class SldTextSymbolizerTest
         };
 
         symbolizer.VendorOptions.Add(new VendorOption { Name = SldExtensions.VendorOtherPositions, Value = "true" });
+        symbolizer.VendorOptions.Add(new VendorOption { Name = "autoWrap", Value = "60" });
 
         var editor = new TextSymbolizerViewModel();
 
         editor.FromSymbolizer(symbolizer);
 
+        Assert.True(editor.IsFixedPosition);
+        Assert.Equal(LabelAnchorCell.Above, editor.Anchor);
+        Assert.True(editor.TryOtherSides);
+
+        editor.Anchor = LabelAnchorCell.BelowRight;
+        editor.PriorityField = "voltage";
+
         var saved = Assert.IsType<TextSymbolizer>(editor.ToSymbolizer());
 
-        Assert.Equal("0.5", saved.LabelPlacement.PointPlacement.AnchorPoint.AnchorPointX.Value);
-        Assert.Equal(SldExtensions.VendorOtherPositions, Assert.Single(saved.VendorOptions).Name);
+        // below and to the right of the point: the label's upper-left corner is on it
+        Assert.Equal("0", saved.LabelPlacement.PointPlacement.AnchorPoint.AnchorPointX.Value);
+        Assert.Equal("1", saved.LabelPlacement.PointPlacement.AnchorPoint.AnchorPointY.Value);
+
+        Assert.Equal("60", Assert.Single(saved.VendorOptions, option => option.Name == "autoWrap").Value);
+        Assert.Equal("true", Assert.Single(saved.VendorOptions, option => option.Name == SldExtensions.VendorOtherPositions).Value);
+        Assert.Equal("voltage", Assert.Single(saved.VendorOptions, option => option.Name == SldExtensions.VendorPriority).Value);
+    }
+
+    /// <summary>A style whose placement was never touched gets nothing about placement written into it.</summary>
+    [Fact]
+    public void Editor_WritesNoPlacement_WhenEverythingIsAtItsDefault()
+    {
+        var editor = new TextSymbolizerViewModel();
+
+        editor.FromSymbolizer(Create());
+
+        var saved = Assert.IsType<TextSymbolizer>(editor.ToSymbolizer());
+
+        Assert.Null(saved.LabelPlacement);
+        Assert.Empty(saved.VendorOptions);
+    }
+
+    /// <summary>An SLD anchor that is on none of the nine cells survives the editor untouched.</summary>
+    [Fact]
+    public void Editor_KeepsAnAnchorThatIsOnNoCell()
+    {
+        var symbolizer = Create();
+
+        symbolizer.LabelPlacement = new LabelPlacement
+        {
+            PointPlacement = new PointPlacement
+            {
+                AnchorPoint = new AnchorPoint { AnchorPointX = new ParameterValueType { Value = "0.3" }, AnchorPointY = new ParameterValueType { Value = "0.5" } },
+            }
+        };
+
+        var editor = new TextSymbolizerViewModel();
+
+        editor.FromSymbolizer(symbolizer);
+
+        Assert.Equal(LabelAnchorCell.Custom, editor.Anchor);
+
+        var saved = Assert.IsType<TextSymbolizer>(editor.ToSymbolizer());
+
+        Assert.Equal("0.3", saved.LabelPlacement.PointPlacement.AnchorPoint.AnchorPointX.Value);
     }
 
     [Fact]

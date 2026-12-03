@@ -9025,6 +9025,186 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Placement.
+        /// </summary>
+        public static string sldEditor_section_placement {
+            get {
+                return ResourceManager.GetString("sldEditor_section_placement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose the position automatically.
+        /// </summary>
+        public static string sldEditor_field_autoPosition {
+            get {
+                return ResourceManager.GetString("sldEditor_field_autoPosition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Position.
+        /// </summary>
+        public static string sldEditor_field_anchor {
+            get {
+                return ResourceManager.GetString("sldEditor_field_anchor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Above left.
+        /// </summary>
+        public static string sldEditor_anchor_aboveLeft {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_aboveLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Above.
+        /// </summary>
+        public static string sldEditor_anchor_above {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_above", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Above right.
+        /// </summary>
+        public static string sldEditor_anchor_aboveRight {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_aboveRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Left.
+        /// </summary>
+        public static string sldEditor_anchor_left {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_left", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On the point.
+        /// </summary>
+        public static string sldEditor_anchor_centre {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_centre", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Right.
+        /// </summary>
+        public static string sldEditor_anchor_right {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_right", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Below left.
+        /// </summary>
+        public static string sldEditor_anchor_belowLeft {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_belowLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Below.
+        /// </summary>
+        public static string sldEditor_anchor_below {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_below", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Below right.
+        /// </summary>
+        public static string sldEditor_anchor_belowRight {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_belowRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offset.
+        /// </summary>
+        public static string sldEditor_field_offset {
+            get {
+                return ResourceManager.GetString("sldEditor_field_offset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If taken, try the other sides.
+        /// </summary>
+        public static string sldEditor_field_tryOtherSides {
+            get {
+                return ResourceManager.GetString("sldEditor_field_tryOtherSides", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn labels along lines.
+        /// </summary>
+        public static string sldEditor_field_followLine {
+            get {
+                return ResourceManager.GetString("sldEditor_field_followLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Space around.
+        /// </summary>
+        public static string sldEditor_field_spaceAround {
+            get {
+                return ResourceManager.GetString("sldEditor_field_spaceAround", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Priority field.
+        /// </summary>
+        public static string sldEditor_field_priorityField {
+            get {
+                return ResourceManager.GetString("sldEditor_field_priorityField", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Larger features first.
+        /// </summary>
+        public static string sldEditor_field_priorityWatermark {
+            get {
+                return ResourceManager.GetString("sldEditor_field_priorityWatermark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Same text no closer than.
+        /// </summary>
+        public static string sldEditor_field_repeatDistance {
+            get {
+                return ResourceManager.GetString("sldEditor_field_repeatDistance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Always show (may overlap other labels).
+        /// </summary>
+        public static string sldEditor_field_allowOverlap {
+            get {
+                return ResourceManager.GetString("sldEditor_field_allowOverlap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Draw a halo around the text.
         /// </summary>
         public static string sldEditor_field_haloOn {

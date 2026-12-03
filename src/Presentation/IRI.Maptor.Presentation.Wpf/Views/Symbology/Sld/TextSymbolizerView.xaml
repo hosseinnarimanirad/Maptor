@@ -9,6 +9,7 @@
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:vm="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.Symbology"
              xmlns:sldViews="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.Symbology.Sld"
+             xmlns:converters="clr-namespace:IRI.Maptor.Presentation.Wpf.Converters"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=vm:TextSymbolizerViewModel}"
              d:DesignHeight="480" d:DesignWidth="420">
@@ -25,6 +26,17 @@
             <ResourceDictionary.MergedDictionaries>
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Views/Symbology/Sld/SldEditorStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <converters:EnumToBoolConverter x:Key="sld.text.AnchorToBool"/>
+            <BooleanToVisibilityConverter x:Key="sld.text.BoolToVisibility"/>
+
+            <!--one cell of the anchor grid: a toggle that shows where the label sits against the dot in the middle-->
+            <Style x:Key="sld.text.AnchorCell" TargetType="RadioButton" BasedOn="{StaticResource sld.SegmentToggle}">
+                <Setter Property="GroupName" Value="sld.text.anchor"/>
+                <Setter Property="Width" Value="26"/>
+                <Setter Property="Height" Value="22"/>
+                <Setter Property="Margin" Value="1"/>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -157,6 +169,178 @@
                 </Grid>
             </Border>
         </StackPanel>
+
+        <TextBlock Style="{StaticResource sld.GroupHeader}"
+                   Text="{Binding [sldEditor_section_placement], Source={StaticResource Localization}}"/>
+
+        <CheckBox Style="{StaticResource IRI.Maptor.Styles.CheckBox.Normal}" HorizontalAlignment="Left" Margin="0,2,0,4"
+                  Content="{Binding [sldEditor_field_autoPosition], Source={StaticResource Localization}}"
+                  IsChecked="{Binding IsAutomaticPosition, Mode=TwoWay}"/>
+
+        <!--a fixed position: where the label sits against its point, an offset, and what to do when the place is taken-->
+        <StackPanel Visibility="{Binding IsFixedPosition, Converter={StaticResource sld.text.BoolToVisibility}}">
+            <Border Style="{StaticResource sld.FieldCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [sldEditor_field_anchor], Source={StaticResource Localization}}"/>
+                    <!--left-to-right in every language: the cells are sides of the point on the screen, not reading directions-->
+                    <Grid Grid.Column="1" HorizontalAlignment="Left" FlowDirection="LeftToRight">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <RadioButton Grid.Row="0" Grid.Column="0" Style="{StaticResource sld.text.AnchorCell}"
+                                     IsChecked="{Binding Anchor, Converter={StaticResource sld.text.AnchorToBool}, ConverterParameter=AboveLeft}"
+                                     ToolTip="{Binding [sldEditor_anchor_aboveLeft], Source={StaticResource Localization}}"
+                                     AutomationProperties.Name="{Binding [sldEditor_anchor_aboveLeft], Source={StaticResource Localization}}">
+                            <iconPacks:PackIconMaterial Kind="ArrowTopLeft" Style="{StaticResource sld.ToggleIcon}"/>
+                        </RadioButton>
+                        <RadioButton Grid.Row="0" Grid.Column="1" Style="{StaticResource sld.text.AnchorCell}"
+                                     IsChecked="{Binding Anchor, Converter={StaticResource sld.text.AnchorToBool}, ConverterParameter=Above}"
+                                     ToolTip="{Binding [sldEditor_anchor_above], Source={StaticResource Localization}}"
+                                     AutomationProperties.Name="{Binding [sldEditor_anchor_above], Source={StaticResource Localization}}">
+                            <iconPacks:PackIconMaterial Kind="ArrowUp" Style="{StaticResource sld.ToggleIcon}"/>
+                        </RadioButton>
+                        <RadioButton Grid.Row="0" Grid.Column="2" Style="{StaticResource sld.text.AnchorCell}"
+                                     IsChecked="{Binding Anchor, Converter={StaticResource sld.text.AnchorToBool}, ConverterParameter=AboveRight}"
+                                     ToolTip="{Binding [sldEditor_anchor_aboveRight], Source={StaticResource Localization}}"
+                                     AutomationProperties.Name="{Binding [sldEditor_anchor_aboveRight], Source={StaticResource Localization}}">
+                            <iconPacks:PackIconMaterial Kind="ArrowTopRight" Style="{StaticResource sld.ToggleIcon}"/>
+                        </RadioButton>
+                        <RadioButton Grid.Row="1" Grid.Column="0" Style="{StaticResource sld.text.AnchorCell}"
+                                     IsChecked="{Binding Anchor, Converter={StaticResource sld.text.AnchorToBool}, ConverterParameter=Left}"
+                                     ToolTip="{Binding [sldEditor_anchor_left], Source={StaticResource Localization}}"
+                                     AutomationProperties.Name="{Binding [sldEditor_anchor_left], Source={StaticResource Localization}}">
+                            <iconPacks:PackIconMaterial Kind="ArrowLeft" Style="{StaticResource sld.ToggleIcon}"/>
+                        </RadioButton>
+                        <RadioButton Grid.Row="1" Grid.Column="1" Style="{StaticResource sld.text.AnchorCell}"
+                                     IsChecked="{Binding Anchor, Converter={StaticResource sld.text.AnchorToBool}, ConverterParameter=Centre}"
+                                     ToolTip="{Binding [sldEditor_anchor_centre], Source={StaticResource Localization}}"
+                                     AutomationProperties.Name="{Binding [sldEditor_anchor_centre], Source={StaticResource Localization}}">
+                            <iconPacks:PackIconMaterial Kind="CircleSmall" Style="{StaticResource sld.ToggleIcon}"/>
+                        </RadioButton>
+                        <RadioButton Grid.Row="1" Grid.Column="2" Style="{StaticResource sld.text.AnchorCell}"
+                                     IsChecked="{Binding Anchor, Converter={StaticResource sld.text.AnchorToBool}, ConverterParameter=Right}"
+                                     ToolTip="{Binding [sldEditor_anchor_right], Source={StaticResource Localization}}"
+                                     AutomationProperties.Name="{Binding [sldEditor_anchor_right], Source={StaticResource Localization}}">
+                            <iconPacks:PackIconMaterial Kind="ArrowRight" Style="{StaticResource sld.ToggleIcon}"/>
+                        </RadioButton>
+                        <RadioButton Grid.Row="2" Grid.Column="0" Style="{StaticResource sld.text.AnchorCell}"
+                                     IsChecked="{Binding Anchor, Converter={StaticResource sld.text.AnchorToBool}, ConverterParameter=BelowLeft}"
+                                     ToolTip="{Binding [sldEditor_anchor_belowLeft], Source={StaticResource Localization}}"
+                                     AutomationProperties.Name="{Binding [sldEditor_anchor_belowLeft], Source={StaticResource Localization}}">
+                            <iconPacks:PackIconMaterial Kind="ArrowBottomLeft" Style="{StaticResource sld.ToggleIcon}"/>
+                        </RadioButton>
+                        <RadioButton Grid.Row="2" Grid.Column="1" Style="{StaticResource sld.text.AnchorCell}"
+                                     IsChecked="{Binding Anchor, Converter={StaticResource sld.text.AnchorToBool}, ConverterParameter=Below}"
+                                     ToolTip="{Binding [sldEditor_anchor_below], Source={StaticResource Localization}}"
+                                     AutomationProperties.Name="{Binding [sldEditor_anchor_below], Source={StaticResource Localization}}">
+                            <iconPacks:PackIconMaterial Kind="ArrowDown" Style="{StaticResource sld.ToggleIcon}"/>
+                        </RadioButton>
+                        <RadioButton Grid.Row="2" Grid.Column="2" Style="{StaticResource sld.text.AnchorCell}"
+                                     IsChecked="{Binding Anchor, Converter={StaticResource sld.text.AnchorToBool}, ConverterParameter=BelowRight}"
+                                     ToolTip="{Binding [sldEditor_anchor_belowRight], Source={StaticResource Localization}}"
+                                     AutomationProperties.Name="{Binding [sldEditor_anchor_belowRight], Source={StaticResource Localization}}">
+                            <iconPacks:PackIconMaterial Kind="ArrowBottomRight" Style="{StaticResource sld.ToggleIcon}"/>
+                        </RadioButton>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource sld.FieldCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [sldEditor_field_offset], Source={StaticResource Localization}}"/>
+                    <TextBlock Grid.Column="1" Style="{StaticResource sld.Unit}" Text="X"/>
+                    <mahApp:NumericUpDown Grid.Column="2" Style="{StaticResource sld.NumberBox}" Value="{Binding OffsetX, Mode=TwoWay}"
+                                          Minimum="-200" Maximum="200" Interval="1"/>
+                    <TextBlock Grid.Column="3" Style="{StaticResource sld.Unit}" Text="Y" Margin="8,0,0,0"/>
+                    <mahApp:NumericUpDown Grid.Column="4" Style="{StaticResource sld.NumberBox}" Value="{Binding OffsetY, Mode=TwoWay}"
+                                          Minimum="-200" Maximum="200" Interval="1"/>
+                    <TextBlock Grid.Column="5" Style="{StaticResource sld.Unit}" Text="px"/>
+                </Grid>
+            </Border>
+
+            <CheckBox Style="{StaticResource IRI.Maptor.Styles.CheckBox.Normal}" HorizontalAlignment="Left" Margin="0,2,0,4"
+                      Content="{Binding [sldEditor_field_tryOtherSides], Source={StaticResource Localization}}"
+                      IsChecked="{Binding TryOtherSides, Mode=TwoWay}"/>
+        </StackPanel>
+
+        <!--only an automatic position turns a label along its line-->
+        <CheckBox Style="{StaticResource IRI.Maptor.Styles.CheckBox.Normal}" HorizontalAlignment="Left" Margin="0,2,0,4"
+                  Content="{Binding [sldEditor_field_followLine], Source={StaticResource Localization}}"
+                  IsEnabled="{Binding IsAutomaticPosition}"
+                  IsChecked="{Binding FollowLine, Mode=TwoWay}"/>
+
+        <Border Style="{StaticResource sld.FieldCard}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                           Text="{Binding [sldEditor_field_spaceAround], Source={StaticResource Localization}}"/>
+                <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" Value="{Binding SpaceAround, Mode=TwoWay}"
+                                      Minimum="0" Maximum="100" Interval="1"/>
+                <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
+            </Grid>
+        </Border>
+
+        <!--the layer's fields, as for the label field; empty means larger features first-->
+        <Border Style="{StaticResource sld.FieldCard}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                           Text="{Binding [sldEditor_field_priorityField], Source={StaticResource Localization}}"/>
+                <ComboBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" IsEditable="True"
+                          ItemsSource="{Binding DataContext.FieldNames, RelativeSource={RelativeSource AncestorType=sldViews:SldEditorView}}"
+                          mahApp:TextBoxHelper.Watermark="{Binding [sldEditor_field_priorityWatermark], Source={StaticResource Localization}}"
+                          Text="{Binding PriorityField, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+        </Border>
+
+        <!--0 lets the same text repeat freely-->
+        <Border Style="{StaticResource sld.FieldCard}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                           Text="{Binding [sldEditor_field_repeatDistance], Source={StaticResource Localization}}"/>
+                <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" Value="{Binding RepeatDistance, Mode=TwoWay}"
+                                      Minimum="0" Maximum="5000" Interval="50"/>
+                <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
+            </Grid>
+        </Border>
+
+        <CheckBox Style="{StaticResource IRI.Maptor.Styles.CheckBox.Normal}" HorizontalAlignment="Left" Margin="0,2,0,4"
+                  Content="{Binding [sldEditor_field_allowOverlap], Source={StaticResource Localization}}"
+                  IsChecked="{Binding AllowOverlap, Mode=TwoWay}"/>
 
         <TextBlock Style="{StaticResource sld.GroupHeader}"
                    Text="{Binding [sldEditor_section_geometry], Source={StaticResource Localization}}"/>

@@ -282,7 +282,7 @@ public class VisualParameters : /*DependencyObject,*/ INotifyPropertyChanged
     public FontStyle FontStyle { get; set; } = FontStyles.Normal;
 
     /// <summary>The halo drawn by labels that do not say otherwise, in pixels.</summary>
-    public const double DefaultHaloRadius = 1.5;
+    public const double DefaultHaloRadius = 1;
 
     /// <summary>
     /// The width of the outline drawn around the label's letters so they stay readable on any

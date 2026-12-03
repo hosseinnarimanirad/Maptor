@@ -4711,4 +4711,64 @@
   <data name="ribbon_raster_wgs84" xml:space="preserve">
     <value>Raster (WGS84)</value>
   </data>
+  <data name="sldEditor_section_placement" xml:space="preserve">
+    <value>Yerleştirme</value>
+  </data>
+  <data name="sldEditor_field_autoPosition" xml:space="preserve">
+    <value>Konumu otomatik seç</value>
+  </data>
+  <data name="sldEditor_field_anchor" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="sldEditor_anchor_aboveLeft" xml:space="preserve">
+    <value>Sol üst</value>
+  </data>
+  <data name="sldEditor_anchor_above" xml:space="preserve">
+    <value>Üst</value>
+  </data>
+  <data name="sldEditor_anchor_aboveRight" xml:space="preserve">
+    <value>Sağ üst</value>
+  </data>
+  <data name="sldEditor_anchor_left" xml:space="preserve">
+    <value>Sol</value>
+  </data>
+  <data name="sldEditor_anchor_centre" xml:space="preserve">
+    <value>Noktanın üzerinde</value>
+  </data>
+  <data name="sldEditor_anchor_right" xml:space="preserve">
+    <value>Sağ</value>
+  </data>
+  <data name="sldEditor_anchor_belowLeft" xml:space="preserve">
+    <value>Sol alt</value>
+  </data>
+  <data name="sldEditor_anchor_below" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="sldEditor_anchor_belowRight" xml:space="preserve">
+    <value>Sağ alt</value>
+  </data>
+  <data name="sldEditor_field_offset" xml:space="preserve">
+    <value>Kaydırma</value>
+  </data>
+  <data name="sldEditor_field_tryOtherSides" xml:space="preserve">
+    <value>Yer doluysa diğer tarafları dene</value>
+  </data>
+  <data name="sldEditor_field_followLine" xml:space="preserve">
+    <value>Etiketleri çizgi boyunca döndür</value>
+  </data>
+  <data name="sldEditor_field_spaceAround" xml:space="preserve">
+    <value>Çevredeki boşluk</value>
+  </data>
+  <data name="sldEditor_field_priorityField" xml:space="preserve">
+    <value>Öncelik alanı</value>
+  </data>
+  <data name="sldEditor_field_priorityWatermark" xml:space="preserve">
+    <value>Önce büyük nesneler</value>
+  </data>
+  <data name="sldEditor_field_repeatDistance" xml:space="preserve">
+    <value>Aynı metin arasındaki en az mesafe</value>
+  </data>
+  <data name="sldEditor_field_allowOverlap" xml:space="preserve">
+    <value>Her zaman göster (diğer etiketlerle çakışabilir)</value>
+  </data>
 </root>

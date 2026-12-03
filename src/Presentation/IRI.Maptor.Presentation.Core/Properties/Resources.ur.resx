@@ -4711,4 +4711,64 @@
   <data name="ribbon_raster_wgs84" xml:space="preserve">
     <value>راسٹر (WGS84)</value>
   </data>
+  <data name="sldEditor_section_placement" xml:space="preserve">
+    <value>جگہ کا تعین</value>
+  </data>
+  <data name="sldEditor_field_autoPosition" xml:space="preserve">
+    <value>مقام خودکار طور پر چنیں</value>
+  </data>
+  <data name="sldEditor_field_anchor" xml:space="preserve">
+    <value>مقام</value>
+  </data>
+  <data name="sldEditor_anchor_aboveLeft" xml:space="preserve">
+    <value>اوپر بائیں</value>
+  </data>
+  <data name="sldEditor_anchor_above" xml:space="preserve">
+    <value>اوپر</value>
+  </data>
+  <data name="sldEditor_anchor_aboveRight" xml:space="preserve">
+    <value>اوپر دائیں</value>
+  </data>
+  <data name="sldEditor_anchor_left" xml:space="preserve">
+    <value>بائیں</value>
+  </data>
+  <data name="sldEditor_anchor_centre" xml:space="preserve">
+    <value>نقطے پر</value>
+  </data>
+  <data name="sldEditor_anchor_right" xml:space="preserve">
+    <value>دائیں</value>
+  </data>
+  <data name="sldEditor_anchor_belowLeft" xml:space="preserve">
+    <value>نیچے بائیں</value>
+  </data>
+  <data name="sldEditor_anchor_below" xml:space="preserve">
+    <value>نیچے</value>
+  </data>
+  <data name="sldEditor_anchor_belowRight" xml:space="preserve">
+    <value>نیچے دائیں</value>
+  </data>
+  <data name="sldEditor_field_offset" xml:space="preserve">
+    <value>ہٹاؤ</value>
+  </data>
+  <data name="sldEditor_field_tryOtherSides" xml:space="preserve">
+    <value>جگہ بھری ہو تو دوسری سمتیں آزمائیں</value>
+  </data>
+  <data name="sldEditor_field_followLine" xml:space="preserve">
+    <value>لیبل کو لکیر کے رخ پر گھمائیں</value>
+  </data>
+  <data name="sldEditor_field_spaceAround" xml:space="preserve">
+    <value>اردگرد کی جگہ</value>
+  </data>
+  <data name="sldEditor_field_priorityField" xml:space="preserve">
+    <value>ترجیح کا فیلڈ</value>
+  </data>
+  <data name="sldEditor_field_priorityWatermark" xml:space="preserve">
+    <value>بڑے فیچر پہلے</value>
+  </data>
+  <data name="sldEditor_field_repeatDistance" xml:space="preserve">
+    <value>یکساں متن کے درمیان کم از کم فاصلہ</value>
+  </data>
+  <data name="sldEditor_field_allowOverlap" xml:space="preserve">
+    <value>ہمیشہ دکھائیں (دوسرے لیبل پر آ سکتا ہے)</value>
+  </data>
 </root>

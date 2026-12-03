@@ -1,6 +1,8 @@
 using System;
 using System.Linq;
 using IRI.Maptor.Core.Ogc.SLD;
+using IRI.Maptor.Core.Spatial.Labeling;
+using IRI.Maptor.Extensions;
 
 namespace IRI.Maptor.Presentation.Wpf.ViewModels.Symbology;
 
@@ -143,9 +145,200 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
         }
     }
 
-    // What the editor has no fields for (the label's placement, vendor options): kept as read, so
-    // opening an SLD in the editor and saving it does not drop them.
-    private LabelPlacement? _labelPlacement;
+    #region Placement (the editor's fields over LabelPlacementOptions)
+
+    private bool _isAutomaticPosition = true;
+    /// <summary>The position is chosen from the feature (beside a point, along a line, inside a polygon).</summary>
+    public bool IsAutomaticPosition
+    {
+        get => _isAutomaticPosition;
+        set
+        {
+            _isAutomaticPosition = value;
+            RaisePropertyChanged();
+            RaisePropertyChanged(nameof(IsFixedPosition));
+        }
+    }
+
+    /// <summary>The fields of a fixed position (anchor, offset, other sides) apply.</summary>
+    public bool IsFixedPosition => !IsAutomaticPosition;
+
+    // the SLD anchor behind the grid: the point of the label's box that sits on the feature's point
+    private double _anchorX = 0.5;
+
+    private double _anchorY = 0.5;
+
+    /// <summary>The grid cell of a fixed position; picking one replaces an anchor that was on no cell.</summary>
+    public LabelAnchorCell Anchor
+    {
+        get => GetCell(_anchorX, _anchorY);
+        set
+        {
+            if (value == LabelAnchorCell.Custom)
+                return;
+
+            // a label on the left of its point has its right edge on it, one above has its bottom edge on it
+            _anchorX = 1 - (int)value % 3 / 2.0;
+            _anchorY = (int)value / 3 / 2.0;
+
+            RaisePropertyChanged();
+        }
+    }
+
+    private static LabelAnchorCell GetCell(double anchorX, double anchorY)
+    {
+        var column = (1 - anchorX) * 2;
+        var row = anchorY * 2;
+
+        var isOnGrid = Math.Abs(column - Math.Round(column)) < 1e-6 && Math.Abs(row - Math.Round(row)) < 1e-6 &&
+                       column > -0.5 && column < 2.5 && row > -0.5 && row < 2.5;
+
+        return isOnGrid ? (LabelAnchorCell)((int)Math.Round(row) * 3 + (int)Math.Round(column)) : LabelAnchorCell.Custom;
+    }
+
+    private double _offsetX;
+    /// <summary>Pixels to the right.</summary>
+    public double OffsetX
+    {
+        get => _offsetX;
+        set
+        {
+            _offsetX = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    private double _offsetY;
+    /// <summary>Pixels upwards (SLD's displacement).</summary>
+    public double OffsetY
+    {
+        get => _offsetY;
+        set
+        {
+            _offsetY = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    private bool _tryOtherSides;
+    public bool TryOtherSides
+    {
+        get => _tryOtherSides;
+        set
+        {
+            _tryOtherSides = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    private bool _followLine = true;
+    public bool FollowLine
+    {
+        get => _followLine;
+        set
+        {
+            _followLine = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    private double _spaceAround = 2;
+    public double SpaceAround
+    {
+        get => _spaceAround;
+        set
+        {
+            _spaceAround = Math.Max(0, value);
+            RaisePropertyChanged();
+        }
+    }
+
+    private string _priorityField = "";
+    /// <summary>The attribute whose higher values are labelled first; empty: larger features first.</summary>
+    public string PriorityField
+    {
+        get => _priorityField;
+        set
+        {
+            _priorityField = value ?? "";
+            RaisePropertyChanged();
+        }
+    }
+
+    private double _repeatDistance = LabelPlacementOptions.DefaultLineRepeatDistance;
+    public double RepeatDistance
+    {
+        get => _repeatDistance;
+        set
+        {
+            _repeatDistance = Math.Max(0, value);
+            RaisePropertyChanged();
+        }
+    }
+
+    private bool _allowOverlap;
+    public bool AllowOverlap
+    {
+        get => _allowOverlap;
+        set
+        {
+            _allowOverlap = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    private LabelPlacementOptions CreatePlacement() => new LabelPlacementOptions
+    {
+        AutoPosition = IsAutomaticPosition,
+        AnchorX = _anchorX,
+        AnchorY = _anchorY,
+        DisplacementX = OffsetX,
+        DisplacementY = OffsetY,
+        TryOtherPositions = IsFixedPosition && TryOtherSides,
+        FollowLine = FollowLine,
+        Margin = SpaceAround,
+        PriorityAttribute = string.IsNullOrWhiteSpace(PriorityField) ? null : PriorityField.Trim(),
+        LineRepeatDistance = RepeatDistance,
+        AllowOverlap = AllowOverlap,
+    };
+
+    // a placement that says nothing: left out of the SLD, which then stays as short as it was
+    private static bool IsDefault(LabelPlacementOptions placement)
+    {
+        var standard = new LabelPlacementOptions();
+
+        return placement.AutoPosition &&
+               placement.FollowLine &&
+               !placement.AllowOverlap &&
+               placement.PriorityAttribute is null &&
+               placement.Margin == standard.Margin &&
+               placement.LineRepeatDistance == standard.LineRepeatDistance;
+    }
+
+    private void ReadPlacement(LabelPlacementOptions placement)
+    {
+        IsAutomaticPosition = placement.AutoPosition;
+
+        _anchorX = placement.AnchorX;
+        _anchorY = placement.AnchorY;
+        RaisePropertyChanged(nameof(Anchor));
+
+        OffsetX = placement.DisplacementX;
+        OffsetY = placement.DisplacementY;
+        TryOtherSides = placement.TryOtherPositions;
+        FollowLine = placement.FollowLine;
+        SpaceAround = placement.Margin;
+        PriorityField = placement.PriorityAttribute ?? "";
+        RepeatDistance = placement.LineRepeatDistance;
+        AllowOverlap = placement.AllowOverlap;
+    }
+
+    #endregion
+
+    // What the editor has no fields for: a LinePlacement's own content and the vendor options
+    // that are not about placement. Kept as read, so opening an SLD in the editor and saving it
+    // does not drop them.
+    private LinePlacement? _linePlacement;
 
     private System.Collections.Generic.List<VendorOption> _vendorOptions = new();
 
@@ -195,9 +388,17 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
             Label = new Label { PropertyName = LabelPropertyName },
             Font = font,
             Fill = fill,
-            LabelPlacement = _labelPlacement,
             VendorOptions = new System.Collections.Generic.List<VendorOption>(_vendorOptions),
         };
+
+        var placement = CreatePlacement();
+
+        // the same writer the map's own styles go through
+        if (!IsDefault(placement))
+            SldExtensions.WriteLabelPlacement(symbolizer, placement);
+
+        if (IsAutomaticPosition && FollowLine && _linePlacement is not null)
+            symbolizer.LabelPlacement = new LabelPlacement { LinePlacement = _linePlacement };
 
         if (EnableHalo)
         {
@@ -242,8 +443,13 @@ public class TextSymbolizerViewModel : SymbolizerViewModelBase
         GeometryPropertyName = textSymbolizer.Geometry?.PropertyName;
         LabelPropertyName = textSymbolizer.Label?.PropertyName ?? "";
 
-        _labelPlacement = textSymbolizer.LabelPlacement;
-        _vendorOptions = textSymbolizer.VendorOptions?.ToList() ?? new();
+        ReadPlacement(SldExtensions.ParseLabelPlacement(textSymbolizer) ?? new LabelPlacementOptions());
+
+        _linePlacement = textSymbolizer.LabelPlacement?.LinePlacement;
+
+        _vendorOptions = textSymbolizer.VendorOptions?
+            .Where(option => !SldExtensions.PlacementVendorOptions.Contains(option.Name, StringComparer.OrdinalIgnoreCase))
+            .ToList() ?? new();
 
         if (textSymbolizer.Font != null)
         {

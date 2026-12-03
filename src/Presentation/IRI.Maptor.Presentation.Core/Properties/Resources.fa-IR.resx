@@ -4770,4 +4770,64 @@
   <data name="ribbon_raster_wgs84" xml:space="preserve">
     <value>رستر (wgs84)</value>
   </data>
+  <data name="sldEditor_section_placement" xml:space="preserve">
+    <value>جانمایی</value>
+  </data>
+  <data name="sldEditor_field_autoPosition" xml:space="preserve">
+    <value>انتخاب خودکار جای برچسب</value>
+  </data>
+  <data name="sldEditor_field_anchor" xml:space="preserve">
+    <value>جای برچسب</value>
+  </data>
+  <data name="sldEditor_anchor_aboveLeft" xml:space="preserve">
+    <value>بالا چپ</value>
+  </data>
+  <data name="sldEditor_anchor_above" xml:space="preserve">
+    <value>بالا</value>
+  </data>
+  <data name="sldEditor_anchor_aboveRight" xml:space="preserve">
+    <value>بالا راست</value>
+  </data>
+  <data name="sldEditor_anchor_left" xml:space="preserve">
+    <value>چپ</value>
+  </data>
+  <data name="sldEditor_anchor_centre" xml:space="preserve">
+    <value>روی نقطه</value>
+  </data>
+  <data name="sldEditor_anchor_right" xml:space="preserve">
+    <value>راست</value>
+  </data>
+  <data name="sldEditor_anchor_belowLeft" xml:space="preserve">
+    <value>پایین چپ</value>
+  </data>
+  <data name="sldEditor_anchor_below" xml:space="preserve">
+    <value>پایین</value>
+  </data>
+  <data name="sldEditor_anchor_belowRight" xml:space="preserve">
+    <value>پایین راست</value>
+  </data>
+  <data name="sldEditor_field_offset" xml:space="preserve">
+    <value>جابه‌جایی</value>
+  </data>
+  <data name="sldEditor_field_tryOtherSides" xml:space="preserve">
+    <value>اگر جا پر بود، سمت‌های دیگر امتحان شود</value>
+  </data>
+  <data name="sldEditor_field_followLine" xml:space="preserve">
+    <value>چرخش برچسب در راستای خط</value>
+  </data>
+  <data name="sldEditor_field_spaceAround" xml:space="preserve">
+    <value>فاصله از برچسب‌های دیگر</value>
+  </data>
+  <data name="sldEditor_field_priorityField" xml:space="preserve">
+    <value>فیلد اولویت</value>
+  </data>
+  <data name="sldEditor_field_priorityWatermark" xml:space="preserve">
+    <value>عارضه‌های بزرگ‌تر اول</value>
+  </data>
+  <data name="sldEditor_field_repeatDistance" xml:space="preserve">
+    <value>کمترین فاصلهٔ متن تکراری</value>
+  </data>
+  <data name="sldEditor_field_allowOverlap" xml:space="preserve">
+    <value>همیشه نمایش داده شود (ممکن است روی برچسب‌های دیگر بیفتد)</value>
+  </data>
 </root>

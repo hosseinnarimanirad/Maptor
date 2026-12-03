@@ -4862,4 +4862,64 @@
   <data name="ribbon_raster_wgs84" xml:space="preserve">
     <value>Raster (WGS84)</value>
   </data>
+  <data name="sldEditor_section_placement" xml:space="preserve">
+    <value>Placement</value>
+  </data>
+  <data name="sldEditor_field_autoPosition" xml:space="preserve">
+    <value>Choose the position automatically</value>
+  </data>
+  <data name="sldEditor_field_anchor" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="sldEditor_anchor_aboveLeft" xml:space="preserve">
+    <value>Above left</value>
+  </data>
+  <data name="sldEditor_anchor_above" xml:space="preserve">
+    <value>Above</value>
+  </data>
+  <data name="sldEditor_anchor_aboveRight" xml:space="preserve">
+    <value>Above right</value>
+  </data>
+  <data name="sldEditor_anchor_left" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="sldEditor_anchor_centre" xml:space="preserve">
+    <value>On the point</value>
+  </data>
+  <data name="sldEditor_anchor_right" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="sldEditor_anchor_belowLeft" xml:space="preserve">
+    <value>Below left</value>
+  </data>
+  <data name="sldEditor_anchor_below" xml:space="preserve">
+    <value>Below</value>
+  </data>
+  <data name="sldEditor_anchor_belowRight" xml:space="preserve">
+    <value>Below right</value>
+  </data>
+  <data name="sldEditor_field_offset" xml:space="preserve">
+    <value>Offset</value>
+  </data>
+  <data name="sldEditor_field_tryOtherSides" xml:space="preserve">
+    <value>If taken, try the other sides</value>
+  </data>
+  <data name="sldEditor_field_followLine" xml:space="preserve">
+    <value>Turn labels along lines</value>
+  </data>
+  <data name="sldEditor_field_spaceAround" xml:space="preserve">
+    <value>Space around</value>
+  </data>
+  <data name="sldEditor_field_priorityField" xml:space="preserve">
+    <value>Priority field</value>
+  </data>
+  <data name="sldEditor_field_priorityWatermark" xml:space="preserve">
+    <value>Larger features first</value>
+  </data>
+  <data name="sldEditor_field_repeatDistance" xml:space="preserve">
+    <value>Same text no closer than</value>
+  </data>
+  <data name="sldEditor_field_allowOverlap" xml:space="preserve">
+    <value>Always show (may overlap other labels)</value>
+  </data>
 </root>

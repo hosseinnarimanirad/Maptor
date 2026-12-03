@@ -421,6 +421,11 @@ public class GdiBitmapRenderStrategy : RenderStrategy
 
         using var haloPen = CreateHaloPen(labels);
 
+        // with a halo the letters are written over their own outline, and only text laid out
+        // without grid fitting sits exactly on it
+        if (haloPen is not null)
+            graphic.TextRenderingHint = Drawing.Text.TextRenderingHint.AntiAlias;
+
         // the text is centred in the box the placer gives, whatever its direction: with a point
         // as the origin, right-to-left text hangs to the left of it instead
         const Drawing.StringFormatFlags flags = Drawing.StringFormatFlags.NoWrap | Drawing.StringFormatFlags.NoClip;
@@ -498,16 +503,17 @@ public class GdiBitmapRenderStrategy : RenderStrategy
             }
             else
             {
-                // the halo is the outline of the letters drawn wide, so the letters themselves are
-                // filled from the same outline: DrawString lays its glyphs out a little differently
-                // and would not sit in the middle of it
+                // the halo is the outline of the letters drawn wide. The letters themselves are then
+                // written as text, not filled from the outline: a filled outline has no hinting and
+                // comes out heavier and softer, which at label sizes reads as a smudge
                 using var path = new Drawing.Drawing2D.GraphicsPath();
 
+                // font.FontFamily is the font's own family, not a copy: disposing it breaks the font
                 path.AddString(text, font.FontFamily, (int)font.Style, emSize, rectangle, format);
 
                 graphic.DrawPath(haloPen, path);
 
-                graphic.FillPath(brush, path);
+                graphic.DrawString(text, font, brush, rectangle, format);
             }
 
             if (state is not null)
@@ -527,9 +533,8 @@ public class GdiBitmapRenderStrategy : RenderStrategy
     /// </summary>
     internal static Drawing.Font CreateLabelFont(VisualParameters labels, string? fallbackFamily = null)
     {
-        var family = labels.FontFamily?.FamilyNames?.Values?.FirstOrDefault() ?? fallbackFamily ?? Drawing.SystemFonts.DefaultFont.Name;
-
-        return new Drawing.Font(family, Math.Max(1, labels.FontSize), GetLabelFontStyle(labels));
+        // through the factory: a font packaged with the application is not found by its name
+        return GdiFontFactory.Create(labels.FontFamily, Math.Max(1, labels.FontSize), GetLabelFontStyle(labels), fallbackFamily);
     }
 
     internal static Drawing.FontStyle GetLabelFontStyle(VisualParameters? labels)

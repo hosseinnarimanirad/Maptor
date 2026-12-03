@@ -4711,4 +4711,64 @@
   <data name="ribbon_raster_wgs84" xml:space="preserve">
     <value>النقطية (WGS84)</value>
   </data>
+  <data name="sldEditor_section_placement" xml:space="preserve">
+    <value>وضع التسميات</value>
+  </data>
+  <data name="sldEditor_field_autoPosition" xml:space="preserve">
+    <value>اختيار الموضع تلقائيًا</value>
+  </data>
+  <data name="sldEditor_field_anchor" xml:space="preserve">
+    <value>الموضع</value>
+  </data>
+  <data name="sldEditor_anchor_aboveLeft" xml:space="preserve">
+    <value>أعلى اليسار</value>
+  </data>
+  <data name="sldEditor_anchor_above" xml:space="preserve">
+    <value>أعلى</value>
+  </data>
+  <data name="sldEditor_anchor_aboveRight" xml:space="preserve">
+    <value>أعلى اليمين</value>
+  </data>
+  <data name="sldEditor_anchor_left" xml:space="preserve">
+    <value>يسار</value>
+  </data>
+  <data name="sldEditor_anchor_centre" xml:space="preserve">
+    <value>على النقطة</value>
+  </data>
+  <data name="sldEditor_anchor_right" xml:space="preserve">
+    <value>يمين</value>
+  </data>
+  <data name="sldEditor_anchor_belowLeft" xml:space="preserve">
+    <value>أسفل اليسار</value>
+  </data>
+  <data name="sldEditor_anchor_below" xml:space="preserve">
+    <value>أسفل</value>
+  </data>
+  <data name="sldEditor_anchor_belowRight" xml:space="preserve">
+    <value>أسفل اليمين</value>
+  </data>
+  <data name="sldEditor_field_offset" xml:space="preserve">
+    <value>الإزاحة</value>
+  </data>
+  <data name="sldEditor_field_tryOtherSides" xml:space="preserve">
+    <value>إذا كان المكان مشغولًا، جرّب الجهات الأخرى</value>
+  </data>
+  <data name="sldEditor_field_followLine" xml:space="preserve">
+    <value>تدوير التسميات مع اتجاه الخط</value>
+  </data>
+  <data name="sldEditor_field_spaceAround" xml:space="preserve">
+    <value>المسافة حول التسمية</value>
+  </data>
+  <data name="sldEditor_field_priorityField" xml:space="preserve">
+    <value>حقل الأولوية</value>
+  </data>
+  <data name="sldEditor_field_priorityWatermark" xml:space="preserve">
+    <value>المعالم الأكبر أولًا</value>
+  </data>
+  <data name="sldEditor_field_repeatDistance" xml:space="preserve">
+    <value>أقل مسافة بين النصوص المتطابقة</value>
+  </data>
+  <data name="sldEditor_field_allowOverlap" xml:space="preserve">
+    <value>إظهار دائمًا (قد تتداخل مع تسميات أخرى)</value>
+  </data>
 </root>

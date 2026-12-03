@@ -332,7 +332,7 @@ public static class SldExtensions
     /// placement does), and the vendor options above. Null when it says nothing, which leaves
     /// the placement automatic. LinePlacement's PerpendicularOffset and Rotation are not drawn yet.
     /// </summary>
-    private static LabelPlacementOptions? ParseLabelPlacement(TextSymbolizer textSymbolizer)
+    internal static LabelPlacementOptions? ParseLabelPlacement(TextSymbolizer textSymbolizer)
     {
         var point = textSymbolizer.LabelPlacement?.PointPlacement;
         var line = textSymbolizer.LabelPlacement?.LinePlacement;
@@ -646,46 +646,61 @@ public static class SldExtensions
         }
 
         if (param.LabelPlacement is { } placement)
-        {
-            if (!placement.AutoPosition)
-            {
-                result.LabelPlacement = new LabelPlacement
-                {
-                    PointPlacement = new PointPlacement
-                    {
-                        AnchorPoint = new AnchorPoint
-                        {
-                            AnchorPointX = new ParameterValueType { Value = FormatNumber(placement.AnchorX) },
-                            AnchorPointY = new ParameterValueType { Value = FormatNumber(placement.AnchorY) },
-                        },
-                        Displacement = new Displacement
-                        {
-                            DisplacementX = new ParameterValueType { Value = FormatNumber(placement.DisplacementX) },
-                            DisplacementY = new ParameterValueType { Value = FormatNumber(placement.DisplacementY) },
-                        },
-                    }
-                };
-            }
-
-            if (placement.AllowOverlap)
-                result.VendorOptions.Add(new VendorOption { Name = VendorConflictResolution, Value = "false" });
-
-            if (placement.TryOtherPositions)
-                result.VendorOptions.Add(new VendorOption { Name = VendorOtherPositions, Value = "true" });
-
-            result.VendorOptions.Add(new VendorOption { Name = VendorSpaceAround, Value = FormatNumber(placement.Margin) });
-
-            if (!placement.FollowLine)
-                result.VendorOptions.Add(new VendorOption { Name = VendorFollowLine, Value = "false" });
-
-            if (!string.IsNullOrWhiteSpace(placement.PriorityAttribute))
-                result.VendorOptions.Add(new VendorOption { Name = VendorPriority, Value = placement.PriorityAttribute });
-
-            if (placement.LineRepeatDistance != LabelPlacementOptions.DefaultLineRepeatDistance)
-                result.VendorOptions.Add(new VendorOption { Name = VendorLineRepeatDistance, Value = FormatNumber(placement.LineRepeatDistance) });
-        }
+            WriteLabelPlacement(result, placement);
 
         return result;
+    }
+
+    /// <summary>The vendor options this class reads and writes for a label's placement.</summary>
+    internal static readonly string[] PlacementVendorOptions =
+    [
+        VendorConflictResolution, VendorSpaceAround, VendorOtherPositions, VendorFollowLine, VendorPriority, VendorLineRepeatDistance,
+    ];
+
+    /// <summary>
+    /// Writes a placement into a TextSymbolizer: PointPlacement for a fixed position, and the
+    /// vendor options. The one place a placement becomes SLD, for the map's styles and the editor alike.
+    /// </summary>
+    internal static void WriteLabelPlacement(TextSymbolizer result, LabelPlacementOptions placement)
+    {
+        result.VendorOptions ??= new List<VendorOption>();
+
+        if (!placement.AutoPosition)
+        {
+            result.LabelPlacement = new LabelPlacement
+            {
+                PointPlacement = new PointPlacement
+                {
+                    AnchorPoint = new AnchorPoint
+                    {
+                        AnchorPointX = new ParameterValueType { Value = FormatNumber(placement.AnchorX) },
+                        AnchorPointY = new ParameterValueType { Value = FormatNumber(placement.AnchorY) },
+                    },
+                    Displacement = new Displacement
+                    {
+                        DisplacementX = new ParameterValueType { Value = FormatNumber(placement.DisplacementX) },
+                        DisplacementY = new ParameterValueType { Value = FormatNumber(placement.DisplacementY) },
+                    },
+                }
+            };
+        }
+
+        if (placement.AllowOverlap)
+            result.VendorOptions.Add(new VendorOption { Name = VendorConflictResolution, Value = "false" });
+
+        if (placement.TryOtherPositions)
+            result.VendorOptions.Add(new VendorOption { Name = VendorOtherPositions, Value = "true" });
+
+        result.VendorOptions.Add(new VendorOption { Name = VendorSpaceAround, Value = FormatNumber(placement.Margin) });
+
+        if (!placement.FollowLine)
+            result.VendorOptions.Add(new VendorOption { Name = VendorFollowLine, Value = "false" });
+
+        if (!string.IsNullOrWhiteSpace(placement.PriorityAttribute))
+            result.VendorOptions.Add(new VendorOption { Name = VendorPriority, Value = placement.PriorityAttribute });
+
+        if (placement.LineRepeatDistance != LabelPlacementOptions.DefaultLineRepeatDistance)
+            result.VendorOptions.Add(new VendorOption { Name = VendorLineRepeatDistance, Value = FormatNumber(placement.LineRepeatDistance) });
     }
 
     private static string FormatNumber(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);

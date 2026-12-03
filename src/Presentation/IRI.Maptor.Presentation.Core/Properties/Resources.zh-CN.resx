@@ -4711,4 +4711,64 @@
   <data name="ribbon_raster_wgs84" xml:space="preserve">
     <value>光栅 (WGS84)</value>
   </data>
+  <data name="sldEditor_section_placement" xml:space="preserve">
+    <value>标注位置</value>
+  </data>
+  <data name="sldEditor_field_autoPosition" xml:space="preserve">
+    <value>自动选择位置</value>
+  </data>
+  <data name="sldEditor_field_anchor" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="sldEditor_anchor_aboveLeft" xml:space="preserve">
+    <value>左上</value>
+  </data>
+  <data name="sldEditor_anchor_above" xml:space="preserve">
+    <value>上方</value>
+  </data>
+  <data name="sldEditor_anchor_aboveRight" xml:space="preserve">
+    <value>右上</value>
+  </data>
+  <data name="sldEditor_anchor_left" xml:space="preserve">
+    <value>左侧</value>
+  </data>
+  <data name="sldEditor_anchor_centre" xml:space="preserve">
+    <value>点上</value>
+  </data>
+  <data name="sldEditor_anchor_right" xml:space="preserve">
+    <value>右侧</value>
+  </data>
+  <data name="sldEditor_anchor_belowLeft" xml:space="preserve">
+    <value>左下</value>
+  </data>
+  <data name="sldEditor_anchor_below" xml:space="preserve">
+    <value>下方</value>
+  </data>
+  <data name="sldEditor_anchor_belowRight" xml:space="preserve">
+    <value>右下</value>
+  </data>
+  <data name="sldEditor_field_offset" xml:space="preserve">
+    <value>偏移</value>
+  </data>
+  <data name="sldEditor_field_tryOtherSides" xml:space="preserve">
+    <value>位置被占用时尝试其他方位</value>
+  </data>
+  <data name="sldEditor_field_followLine" xml:space="preserve">
+    <value>标注沿线旋转</value>
+  </data>
+  <data name="sldEditor_field_spaceAround" xml:space="preserve">
+    <value>周围间距</value>
+  </data>
+  <data name="sldEditor_field_priorityField" xml:space="preserve">
+    <value>优先级字段</value>
+  </data>
+  <data name="sldEditor_field_priorityWatermark" xml:space="preserve">
+    <value>较大的要素优先</value>
+  </data>
+  <data name="sldEditor_field_repeatDistance" xml:space="preserve">
+    <value>相同文字的最小间距</value>
+  </data>
+  <data name="sldEditor_field_allowOverlap" xml:space="preserve">
+    <value>始终显示（可能与其他标注重叠）</value>
+  </data>
 </root>

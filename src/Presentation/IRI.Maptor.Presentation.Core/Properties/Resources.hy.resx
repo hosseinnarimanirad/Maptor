@@ -4711,4 +4711,64 @@
   <data name="ribbon_raster_wgs84" xml:space="preserve">
     <value>Ռաստեր (WGS84)</value>
   </data>
+  <data name="sldEditor_section_placement" xml:space="preserve">
+    <value>Տեղադրում</value>
+  </data>
+  <data name="sldEditor_field_autoPosition" xml:space="preserve">
+    <value>Ընտրել դիրքը ինքնաշխատ</value>
+  </data>
+  <data name="sldEditor_field_anchor" xml:space="preserve">
+    <value>Դիրք</value>
+  </data>
+  <data name="sldEditor_anchor_aboveLeft" xml:space="preserve">
+    <value>Վերև ձախ</value>
+  </data>
+  <data name="sldEditor_anchor_above" xml:space="preserve">
+    <value>Վերև</value>
+  </data>
+  <data name="sldEditor_anchor_aboveRight" xml:space="preserve">
+    <value>Վերև աջ</value>
+  </data>
+  <data name="sldEditor_anchor_left" xml:space="preserve">
+    <value>Ձախ</value>
+  </data>
+  <data name="sldEditor_anchor_centre" xml:space="preserve">
+    <value>Կետի վրա</value>
+  </data>
+  <data name="sldEditor_anchor_right" xml:space="preserve">
+    <value>Աջ</value>
+  </data>
+  <data name="sldEditor_anchor_belowLeft" xml:space="preserve">
+    <value>Ներքև ձախ</value>
+  </data>
+  <data name="sldEditor_anchor_below" xml:space="preserve">
+    <value>Ներքև</value>
+  </data>
+  <data name="sldEditor_anchor_belowRight" xml:space="preserve">
+    <value>Ներքև աջ</value>
+  </data>
+  <data name="sldEditor_field_offset" xml:space="preserve">
+    <value>Շեղում</value>
+  </data>
+  <data name="sldEditor_field_tryOtherSides" xml:space="preserve">
+    <value>Եթե տեղը զբաղված է, փորձել մյուս կողմերը</value>
+  </data>
+  <data name="sldEditor_field_followLine" xml:space="preserve">
+    <value>Պտտել պիտակները գծի ուղղությամբ</value>
+  </data>
+  <data name="sldEditor_field_spaceAround" xml:space="preserve">
+    <value>Ազատ տարածք շուրջը</value>
+  </data>
+  <data name="sldEditor_field_priorityField" xml:space="preserve">
+    <value>Առաջնահերթության դաշտ</value>
+  </data>
+  <data name="sldEditor_field_priorityWatermark" xml:space="preserve">
+    <value>Նախ՝ մեծ օբյեկտները</value>
+  </data>
+  <data name="sldEditor_field_repeatDistance" xml:space="preserve">
+    <value>Նույն տեքստի նվազագույն հեռավորությունը</value>
+  </data>
+  <data name="sldEditor_field_allowOverlap" xml:space="preserve">
+    <value>Միշտ ցուցադրել (կարող է ծածկել այլ պիտակներ)</value>
+  </data>
 </root>

@@ -4711,4 +4711,64 @@
   <data name="ribbon_raster_wgs84" xml:space="preserve">
     <value>Raster (WGS84)</value>
   </data>
+  <data name="sldEditor_section_placement" xml:space="preserve">
+    <value>Posizionamento</value>
+  </data>
+  <data name="sldEditor_field_autoPosition" xml:space="preserve">
+    <value>Scegli la posizione automaticamente</value>
+  </data>
+  <data name="sldEditor_field_anchor" xml:space="preserve">
+    <value>Posizione</value>
+  </data>
+  <data name="sldEditor_anchor_aboveLeft" xml:space="preserve">
+    <value>In alto a sinistra</value>
+  </data>
+  <data name="sldEditor_anchor_above" xml:space="preserve">
+    <value>In alto</value>
+  </data>
+  <data name="sldEditor_anchor_aboveRight" xml:space="preserve">
+    <value>In alto a destra</value>
+  </data>
+  <data name="sldEditor_anchor_left" xml:space="preserve">
+    <value>A sinistra</value>
+  </data>
+  <data name="sldEditor_anchor_centre" xml:space="preserve">
+    <value>Sul punto</value>
+  </data>
+  <data name="sldEditor_anchor_right" xml:space="preserve">
+    <value>A destra</value>
+  </data>
+  <data name="sldEditor_anchor_belowLeft" xml:space="preserve">
+    <value>In basso a sinistra</value>
+  </data>
+  <data name="sldEditor_anchor_below" xml:space="preserve">
+    <value>In basso</value>
+  </data>
+  <data name="sldEditor_anchor_belowRight" xml:space="preserve">
+    <value>In basso a destra</value>
+  </data>
+  <data name="sldEditor_field_offset" xml:space="preserve">
+    <value>Scostamento</value>
+  </data>
+  <data name="sldEditor_field_tryOtherSides" xml:space="preserve">
+    <value>Se occupata, prova gli altri lati</value>
+  </data>
+  <data name="sldEditor_field_followLine" xml:space="preserve">
+    <value>Ruota le etichette lungo le linee</value>
+  </data>
+  <data name="sldEditor_field_spaceAround" xml:space="preserve">
+    <value>Spazio intorno</value>
+  </data>
+  <data name="sldEditor_field_priorityField" xml:space="preserve">
+    <value>Campo di priorità</value>
+  </data>
+  <data name="sldEditor_field_priorityWatermark" xml:space="preserve">
+    <value>Prima gli elementi più grandi</value>
+  </data>
+  <data name="sldEditor_field_repeatDistance" xml:space="preserve">
+    <value>Distanza minima tra testi uguali</value>
+  </data>
+  <data name="sldEditor_field_allowOverlap" xml:space="preserve">
+    <value>Mostra sempre (può sovrapporsi ad altre etichette)</value>
+  </data>
 </root>

@@ -306,7 +306,10 @@ public abstract class RenderStrategy
         return Math.Max(lineHeight * 0.3, sum * (text.HasRtlCharacters() ? 0.5 : 0.9));
     }
 
-    /// <summary>The halo's colour: the one asked for, else the one that contrasts with the text.</summary>
+    // the automatic halo lets a little of the map through: a solid one reads as a sticker
+    private const byte AutomaticHaloAlpha = 216;
+
+    /// <summary>The halo's colour: the one asked for, else the one that contrasts with the text, slightly see-through.</summary>
     protected static Color GetHaloColor(VisualParameters labels)
     {
         if (labels.Halo is SolidColorBrush halo)
@@ -314,7 +317,9 @@ public abstract class RenderStrategy
 
         var text = (labels.Foreground as SolidColorBrush)?.Color ?? Colors.Black;
 
-        return Converters.ColorToContrastBrushConverter.GetContrastColor(text);
+        var contrast = Converters.ColorToContrastBrushConverter.GetContrastColor(text);
+
+        return Color.FromArgb(AutomaticHaloAlpha, contrast.R, contrast.G, contrast.B);
     }
 
     #endregion

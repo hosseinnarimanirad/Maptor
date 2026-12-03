@@ -4711,4 +4711,64 @@
   <data name="ribbon_raster_wgs84" xml:space="preserve">
     <value>Растр (WGS84)</value>
   </data>
+  <data name="sldEditor_section_placement" xml:space="preserve">
+    <value>Размещение</value>
+  </data>
+  <data name="sldEditor_field_autoPosition" xml:space="preserve">
+    <value>Выбирать положение автоматически</value>
+  </data>
+  <data name="sldEditor_field_anchor" xml:space="preserve">
+    <value>Положение</value>
+  </data>
+  <data name="sldEditor_anchor_aboveLeft" xml:space="preserve">
+    <value>Сверху слева</value>
+  </data>
+  <data name="sldEditor_anchor_above" xml:space="preserve">
+    <value>Сверху</value>
+  </data>
+  <data name="sldEditor_anchor_aboveRight" xml:space="preserve">
+    <value>Сверху справа</value>
+  </data>
+  <data name="sldEditor_anchor_left" xml:space="preserve">
+    <value>Слева</value>
+  </data>
+  <data name="sldEditor_anchor_centre" xml:space="preserve">
+    <value>На точке</value>
+  </data>
+  <data name="sldEditor_anchor_right" xml:space="preserve">
+    <value>Справа</value>
+  </data>
+  <data name="sldEditor_anchor_belowLeft" xml:space="preserve">
+    <value>Снизу слева</value>
+  </data>
+  <data name="sldEditor_anchor_below" xml:space="preserve">
+    <value>Снизу</value>
+  </data>
+  <data name="sldEditor_anchor_belowRight" xml:space="preserve">
+    <value>Снизу справа</value>
+  </data>
+  <data name="sldEditor_field_offset" xml:space="preserve">
+    <value>Смещение</value>
+  </data>
+  <data name="sldEditor_field_tryOtherSides" xml:space="preserve">
+    <value>Если место занято, пробовать другие стороны</value>
+  </data>
+  <data name="sldEditor_field_followLine" xml:space="preserve">
+    <value>Поворачивать подписи вдоль линий</value>
+  </data>
+  <data name="sldEditor_field_spaceAround" xml:space="preserve">
+    <value>Отступ вокруг</value>
+  </data>
+  <data name="sldEditor_field_priorityField" xml:space="preserve">
+    <value>Поле приоритета</value>
+  </data>
+  <data name="sldEditor_field_priorityWatermark" xml:space="preserve">
+    <value>Сначала крупные объекты</value>
+  </data>
+  <data name="sldEditor_field_repeatDistance" xml:space="preserve">
+    <value>Минимальное расстояние между одинаковыми подписями</value>
+  </data>
+  <data name="sldEditor_field_allowOverlap" xml:space="preserve">
+    <value>Показывать всегда (может перекрывать другие подписи)</value>
+  </data>
 </root>

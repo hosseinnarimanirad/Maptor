@@ -227,6 +227,34 @@ public class LabelRenderTest
         Assert.True(left >= 200);
     }
 
+    /// <summary>
+    /// GDI+ finds fonts by name among the installed ones, so a font packaged with the application
+    /// was silently replaced by the system's default: the labels must be written in the font asked for.
+    /// </summary>
+    [Fact]
+    public void GdiLabels_AreWrittenInThePackagedFont_NotTheSystemFallback()
+    {
+        static LabelSymbolizer In(FontFamily font)
+        {
+            var parameters = VisualParameters.CreateLabel(ScaleInterval.All, 16, Brushes.Black, font, geometry => geometry.GetCentroidPlusPoint(), isRtl: true);
+
+            parameters.HaloRadius = 0;
+            parameters.LabelPlacement = LabelPlacementOptions.CreateFixed(0.5, 0.5);
+
+            return new LabelSymbolizer(parameters, "name");
+        }
+
+        var feature = At(200, 100, "name", "پست برق ۱۵۲");
+
+        var packaged = Render(Strategy.Gdi, In(IRI.Maptor.Presentation.Wpf.Assets.Fonts.IriFonts.IranSans), feature);
+
+        // what GDI+ gives for a name it does not know
+        var fallback = Render(Strategy.Gdi, In(new FontFamily(System.Drawing.SystemFonts.DefaultFont.Name)), feature);
+
+        Assert.True(Painted(packaged) > 100);
+        Assert.NotEqual(fallback, packaged);
+    }
+
     #region Lines and polygons (step 4)
 
     private static Feature<Point> Named(Geometry<Point> geometry, string value)
