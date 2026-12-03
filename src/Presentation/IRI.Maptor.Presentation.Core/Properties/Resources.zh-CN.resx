@@ -4780,4 +4780,10 @@
   <data name="sldEditor_field_wrapWidth" xml:space="preserve">
     <value>换行宽度</value>
   </data>
+  <data name="settings_mapDisplayHeader" xml:space="preserve">
+    <value>地图显示</value>
+  </data>
+  <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
+    <value>显示底图瓦片边框</value>
+  </data>
 </root>

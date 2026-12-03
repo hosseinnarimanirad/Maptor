@@ -149,8 +149,6 @@ internal sealed class MapGridLabelPlacer
             if (!_frame.IsOnTheRunOf(side, position))
                 continue;
 
-            var key = groupKey + "|" + axis + "|" + side;
-
             // Placed in its short form: which values are spelled out is settled once all of them
             // are placed (Finish), when it is known which come first and last along the edge.
             var isFull = false;
@@ -180,7 +178,10 @@ internal sealed class MapGridLabelPlacer
             _placed.Add(new Placed
             {
                 Index = _labels.Count,
-                Key = key,
+                // One run along each edge, whatever group a value is in: a grid that restarts at a
+                // zone boundary still has one first and one last value on the edge. The captions
+                // of the boundaries themselves are a run of their own.
+                Key = axis + "|" + side + "|" + (kind == MapGridLineKind.ZoneSeam),
                 Side = side,
                 Along = side == MapGridSide.Bottom || side == MapGridSide.Top ? webMercator.X : webMercator.Y,
                 HighPart = highPart,

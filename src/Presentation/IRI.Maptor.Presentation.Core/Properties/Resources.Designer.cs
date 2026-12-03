@@ -12515,5 +12515,23 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("ribbon_raster_wgs84", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Map display.
+        /// </summary>
+        public static string settings_mapDisplayHeader {
+            get {
+                return ResourceManager.GetString("settings_mapDisplayHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show base map tile borders.
+        /// </summary>
+        public static string settings_mapDisplay_showTileBorder {
+            get {
+                return ResourceManager.GetString("settings_mapDisplay_showTileBorder", resourceCulture);
+            }
+        }
     }
 }

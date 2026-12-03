@@ -786,6 +786,35 @@ public class MapGridSharedCollarTest
     }
 
     /// <summary>
+    /// Across a zone boundary the grid restarts, but an edge still has one first value and one
+    /// last: those two are spelled out, and none in the middle, either side of the boundary.
+    /// </summary>
+    [Fact]
+    public void AcrossAZoneBoundaryOnlyTheEndsOfAnEdgeAreSpelledOut()
+    {
+        // Zones 32 and 33 meet at 12°E.
+        var extent = Around(12.0, 47.4, 1.2);
+
+        var utm = MapGridHelper.Create(extent, MapGridDefinition.Utm(), null, PixelSize(extent));
+
+        var values = utm.Labels.Where(label => label.Kind != MapGridLineKind.ZoneSeam).ToList();
+
+        foreach (var side in new[] { MapGridSide.Bottom, MapGridSide.Top })
+        {
+            var along = values.Where(label => label.Side == side).OrderBy(label => label.Position.X).ToList();
+
+            // values of both zones on the one edge
+            Assert.Contains(along, label => label.Zone == 32);
+            Assert.Contains(along, label => label.Zone == 33);
+
+            Assert.Equal(2, along.Count(label => label.IsFull));
+
+            Assert.Contains(along.Take(2), label => label.IsFull);
+            Assert.Contains(along.Skip(along.Count - 2), label => label.IsFull);
+        }
+    }
+
+    /// <summary>
     /// The map layer is told where the writing changes size by markers in the text, which are not
     /// themselves written: small, large, small.
     /// </summary>

@@ -4780,4 +4780,10 @@
   <data name="sldEditor_field_wrapWidth" xml:space="preserve">
     <value>Quebrar em</value>
   </data>
+  <data name="settings_mapDisplayHeader" xml:space="preserve">
+    <value>Exibição do mapa</value>
+  </data>
+  <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
+    <value>Mostrar as bordas dos blocos do mapa base</value>
+  </data>
 </root>

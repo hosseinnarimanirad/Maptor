@@ -4780,4 +4780,10 @@
   <data name="sldEditor_field_wrapWidth" xml:space="preserve">
     <value>A capo a</value>
   </data>
+  <data name="settings_mapDisplayHeader" xml:space="preserve">
+    <value>Visualizzazione mappa</value>
+  </data>
+  <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
+    <value>Mostra i bordi delle tessere della mappa di base</value>
+  </data>
 </root>

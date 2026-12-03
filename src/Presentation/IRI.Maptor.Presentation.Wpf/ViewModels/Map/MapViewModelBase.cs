@@ -1457,6 +1457,10 @@ public abstract class MapViewModelBase : ViewModelBase
             {
                 this.CoordinatePanel.SetPrecision(this.MapSettings.Clipboard_LatLongPrecision, this.MapSettings.Clipboard_XyPrecision);
             }
+
+            // The border is part of each tile's picture on the map: drawn again to show or hide it.
+            if (e.PropertyName == nameof(IMapSettings.ShowTileBorder) && ReferenceEquals(sender, this.MapSettings))
+                RefreshBaseMaps();
         };
 
         this.CoordinatePanel.SetPrecision(this.MapSettings.Clipboard_LatLongPrecision, this.MapSettings.Clipboard_XyPrecision);
