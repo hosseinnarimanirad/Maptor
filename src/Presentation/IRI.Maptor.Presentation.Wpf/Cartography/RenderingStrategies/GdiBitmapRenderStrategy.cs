@@ -599,7 +599,11 @@ public class GdiBitmapRenderStrategy : RenderStrategy
                 var left = rectangle.X + (rectangle.Width - sized.Sum(run => WidthOf(run.Text, run.IsSmall ? smallFont! : font))) / 2;
                 var top = rectangle.Y + (rectangle.Height - lineHeight) / 2;
 
-                var smallDrop = AscentOf(font) - AscentOf(smallFont!);
+                // on one baseline, or raised until the tops of the small digits are level with the
+                // tops of the large (GDI+ has no cap height: 0.72 of the em is close for digits)
+                var smallDrop = labels.IsSmallTextRaised
+                    ? (AscentOf(font) - 0.72f * font.SizeInPoints * graphic.DpiY / 72f) - (AscentOf(smallFont!) - 0.72f * smallFont!.SizeInPoints * graphic.DpiY / 72f)
+                    : AscentOf(font) - AscentOf(smallFont!);
 
                 var runs = new List<(string Text, Drawing.Font Font, Drawing.PointF Origin)>();
 

@@ -164,9 +164,21 @@ does: 9 px at the subdivisions, 5 px at the next finer step of the ladder where 
 whose `Axis` and `Value` are the subdivision's. `GraticuleTicks = false`, or no pixel size, gives
 minor lines instead. Metric grids keep their minor lines.
 
+**Which values are spelled out is settled last.** Every value is placed in its short form. Once all
+are placed, along each edge the first and the last are spelled out, and any whose high part differs
+from the one before. A spelled-out end takes the room of the same grid's short values beside it; one
+too near a corner, or hemmed in by another grid's value, passes the turn to the next value in.
+
+**Subdivisions are numbered too** (`LabelMinorLines`, the default): a UTM grid's minor lines, and
+the graticule's subdivisions even where they are only ticks. The values are then written to the
+subdivision's interval. **The graticule also writes its values inside the map** on a screen
+(`ShowInnerValues`, the default): each meridian's beside the parallel nearest the middle of the
+view, each parallel's beside the meridian nearest the middle, as labels whose `Side` is `None`.
+
 **Metric values are written as a chart's border writes them.** The pair of digits that tells one
-line from the next is full size, the digits before it small, and the first value on each edge is
-spelled out with its zeros and `mE` or `mN`, small too: northing 4 150 000 on a 10 km grid is small
+line from the next is full size, the digits before it small, and the first and last value on each
+edge are spelled out with their zeros and `m` small and the axis letter `E` or `N` full size again
+(`TrailingPrincipalLength`; `IsSmallAt(index)` answers for any character): northing 4 150 000 on a 10 km grid is small
 `4`, large `15`, and on the first line small `0000mN` after it. The last large digit is the one the
 interval steps in, so the same value on a 1 km grid is small `41`, large `50`: the convention of a
 fixed-scale chart follows any scale. A label says which part is large with `PrincipalStart` and

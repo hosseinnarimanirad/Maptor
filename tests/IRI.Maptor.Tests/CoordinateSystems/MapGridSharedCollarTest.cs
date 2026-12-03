@@ -20,7 +20,14 @@ public class MapGridSharedCollarTest
     #region Helpers
 
     /// <summary>The layout with a band drawn along the edges, which is not the default.</summary>
-    private static readonly MapGridOptions Banded = new MapGridOptions { ShowBand = true, TurnSideValues = false, GraticuleTicks = false };
+    private static readonly MapGridOptions Banded = new MapGridOptions
+    {
+        ShowBand = true,
+        TurnSideValues = false,
+        GraticuleTicks = false,
+        LabelMinorLines = false,
+        ShowInnerValues = false,
+    };
 
     private const double WidthInPixels = 1200;
 
@@ -529,6 +536,89 @@ public class MapGridSharedCollarTest
 
     #endregion
 
+    #region Values of the graticule: at the ticks, at both ends, inside the map
+
+    /// <summary>
+    /// A subdivision of the graticule has no line on a screen, but its value is still written where
+    /// it would meet the edge; and along each edge the first and the last value are spelled out.
+    /// </summary>
+    [Fact]
+    public void TheGraticuleNumbersItsSubdivisionsAndSpellsOutBothEnds()
+    {
+        var extent = Around(8.5, 47.4, 1.2);
+
+        var grid = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, PixelSize(extent));
+
+        Assert.Empty(grid.MinorLines);
+
+        var onTheEdges = grid.Labels.Where(label => label.Side != MapGridSide.None).ToList();
+
+        Assert.Contains(onTheEdges, label => label.Kind == MapGridLineKind.Minor);
+
+        Assert.All(onTheEdges.Where(label => label.Kind == MapGridLineKind.Minor), label =>
+            Assert.Equal(0, label.Value / grid.MinorInterval!.Value - Math.Round(label.Value / grid.MinorInterval.Value), 6));
+
+        foreach (var onTheEdge in onTheEdges.GroupBy(label => label.Side))
+        {
+            var along = onTheEdge.OrderBy(label => label.Value).ToList();
+
+            Assert.True(along.Count >= 3, $"{onTheEdge.Key} carried {along.Count} values");
+
+            Assert.Contains(along.Take(2), label => label.IsFull && label.Text.Contains("°"));
+            Assert.Contains(along.Skip(along.Count - 2), label => label.IsFull && label.Text.Contains("°"));
+
+            Assert.Contains(along, label => !label.IsFull);
+        }
+    }
+
+    /// <summary>
+    /// The graticule's values are also written inside the map, spelled out: one for each meridian
+    /// and each parallel that crosses the middle, clear of the edges. An option, on by default.
+    /// </summary>
+    [Fact]
+    public void TheGraticuleWritesItsValuesInsideTheMapUnlessToldNotTo()
+    {
+        var extent = Around(8.5, 47.4, 1.2);
+
+        var pixelSize = PixelSize(extent);
+
+        var grid = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, pixelSize);
+
+        var inside = grid.Labels.Where(label => label.Side == MapGridSide.None).ToList();
+
+        Assert.Contains(inside, label => label.Axis == MapGridAxis.X);
+        Assert.Contains(inside, label => label.Axis == MapGridAxis.Y);
+
+        var margin = MapGridOptions.Default.BandDepth * pixelSize;
+
+        Assert.All(inside, label =>
+        {
+            Assert.True(label.IsFull);
+
+            Assert.Equal(MapGridLineKind.Major, label.Kind);
+
+            // a value of a line that is drawn
+            Assert.Contains(grid.MajorLines, line => line.Axis == label.Axis && Math.Abs(line.Value - label.Value) < 1e-9);
+
+            Assert.InRange(label.Position.X, extent.XMin + margin, extent.XMax - margin);
+            Assert.InRange(label.Position.Y, extent.YMin + margin, extent.YMax - margin);
+        });
+
+        // each line once
+        Assert.Equal(inside.Count, inside.Select(label => label.Axis + "|" + label.Value).Distinct().Count());
+
+        var without = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), new MapGridOptions { ShowInnerValues = false }, pixelSize);
+
+        Assert.DoesNotContain(without.Labels, label => label.Side == MapGridSide.None);
+
+        // only the graticule
+        var utm = MapGridHelper.Create(Around(8.5, 47.4, 0.6), MapGridDefinition.Utm(), null, PixelSize(Around(8.5, 47.4, 0.6)));
+
+        Assert.DoesNotContain(utm.Labels, label => label.Side == MapGridSide.None);
+    }
+
+    #endregion
+
     #region Turned values up the sides
 
     /// <summary>
@@ -639,21 +729,47 @@ public class MapGridSharedCollarTest
 
             Assert.Matches("^[0-9]{1,2}$", large);
 
-            // Northings here have a digit above the pair, eastings do not.
-            Assert.Equal(label.Axis == MapGridAxis.Y ? 1 : 0, label.PrincipalStart);
+            // The subdivisions are numbered too (2 km here), so the pair ends at the kilometre:
+            // northings have two digits above it, eastings one.
+            Assert.Equal(label.Axis == MapGridAxis.Y ? 2 : 1, label.PrincipalStart);
 
-            // Only the first value on an edge carries what comes after the pair.
+            // Only a spelled-out value carries what comes after the pair: small zeros and m,
+            // then the axis letter full size again.
             var after = label.Text.Substring(label.PrincipalStart + label.PrincipalLength);
 
             if (label.IsFull)
+            {
                 Assert.Matches(label.Axis == MapGridAxis.Y ? "^0+mN$" : "^0+mE$", after);
+
+                Assert.Equal(1, label.TrailingPrincipalLength);
+
+                Assert.True(label.IsSmallAt(label.Text.Length - 2));
+                Assert.False(label.IsSmallAt(label.Text.Length - 1));
+            }
             else
+            {
                 Assert.Equal(string.Empty, after);
+            }
+
+            Assert.True(label.IsSmallAt(0));
+            Assert.False(label.IsSmallAt(label.PrincipalStart));
         });
 
-        // One spelled-out value on each edge that carries any.
+        Assert.Contains(values, label => label.Kind == MapGridLineKind.Minor);
+
+        // Spelled out at both ends of each edge, and nowhere between.
         foreach (var onTheEdge in values.GroupBy(label => label.Side))
-            Assert.Single(onTheEdge, label => label.IsFull);
+        {
+            var along = onTheEdge.OrderBy(label => label.Value).ToList();
+
+            Assert.True(along.Count >= 3);
+
+            Assert.Equal(2, along.Count(label => label.IsFull));
+
+            // An end too near a corner for the long text passes the turn one value in.
+            Assert.Contains(along.Take(2), label => label.IsFull);
+            Assert.Contains(along.Skip(along.Count - 2), label => label.IsFull);
+        }
 
         foreach (var definition in new[] { MapGridDefinition.Geodetic(), MapGridDefinition.Mgrs() })
         {
@@ -697,23 +813,21 @@ public class MapGridSharedCollarTest
 
             var isNorthing = (string)feature.Attributes[MapGridDataSource.AxisFieldName] == nameof(MapGridAxis.Y);
 
-            if (isNorthing)
+            // small lead, large pair; and for a spelled-out value a small tail, then the large letter
+            Assert.Equal(string.Empty, pieces[0]);
+            Assert.Matches(isNorthing ? "^[0-9]{2}$" : "^[0-9]$", pieces[1]);
+            Assert.Matches("^[0-9]{2}$", pieces[2]);
+
+            if (pieces.Length > 3)
             {
-                // small lead, large pair, and for the spelled-out value a small tail
-                Assert.Equal(string.Empty, pieces[0]);
-                Assert.Matches("^[0-9]$", pieces[1]);
-                Assert.Matches("^[0-9]{2}$", pieces[2]);
-                Assert.InRange(pieces.Length, 3, 4);
-            }
-            else
-            {
-                Assert.Matches("^[0-9]{2}$", pieces[0]);
-                Assert.InRange(pieces.Length, 1, 2);
+                Assert.Equal(5, pieces.Length);
+                Assert.Matches("^0+m$", pieces[3]);
+                Assert.Equal(isNorthing ? "N" : "E", pieces[4]);
             }
         });
 
-        Assert.Contains(labels, feature => ((string)feature.Attributes[MapGridDataSource.LabelFieldName]).EndsWith("mN"));
-        Assert.Contains(labels, feature => ((string)feature.Attributes[MapGridDataSource.LabelFieldName]).EndsWith("mE"));
+        Assert.Contains(labels, feature => ((string)feature.Attributes[MapGridDataSource.LabelFieldName]).EndsWith("N"));
+        Assert.Contains(labels, feature => ((string)feature.Attributes[MapGridDataSource.LabelFieldName]).EndsWith("E"));
     }
 
     #endregion

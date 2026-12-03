@@ -67,4 +67,51 @@ internal sealed class MapGridLabelRoom
 
         return true;
     }
+
+    /// <summary>The values in a band that a text of this length, here, would run into; the value itself left out.</summary>
+    internal List<(double Along, double Half)> GetNeighboursInTheWay(MapGridSide side, double along, double half, double gap)
+    {
+        var result = new List<(double, double)>();
+
+        foreach (var placed in _placedInBands)
+        {
+            if (placed.Side == side && placed.Along != along && Math.Abs(placed.Along - along) < placed.Half + half + gap)
+                result.Add((placed.Along, placed.Half));
+        }
+
+        return result;
+    }
+
+    /// <summary>Gives back the room of a value that is not written after all.</summary>
+    internal void Release(MapGridSide side, double along, double half)
+    {
+        var index = _placedInBands.FindIndex(placed => placed.Side == side && placed.Along == along && placed.Half == half);
+
+        if (index >= 0)
+            _placedInBands.RemoveAt(index);
+    }
+
+    /// <summary>
+    /// Gives a value already in a band a different length, when its text changes. False, and
+    /// nothing changed, when the longer text would run into a neighbour.
+    /// </summary>
+    internal bool TryResizeInBand(MapGridSide side, double along, double oldHalf, double newHalf, double gap)
+    {
+        var index = _placedInBands.FindIndex(placed => placed.Side == side && placed.Along == along && placed.Half == oldHalf);
+
+        if (index < 0)
+            return false;
+
+        for (var i = 0; i < _placedInBands.Count; i++)
+        {
+            var placed = _placedInBands[i];
+
+            if (i != index && placed.Side == side && Math.Abs(placed.Along - along) < placed.Half + newHalf + gap)
+                return false;
+        }
+
+        _placedInBands[index] = (side, along, newHalf);
+
+        return true;
+    }
 }

@@ -22,7 +22,14 @@ public class MapGridCollarTest
     #region Helpers
 
     /// <summary>The layout with a band drawn along the edges, which is not the default.</summary>
-    private static readonly MapGridOptions Banded = new MapGridOptions { ShowBand = true, TurnSideValues = false, GraticuleTicks = false };
+    private static readonly MapGridOptions Banded = new MapGridOptions
+    {
+        ShowBand = true,
+        TurnSideValues = false,
+        GraticuleTicks = false,
+        LabelMinorLines = false,
+        ShowInnerValues = false,
+    };
 
     private static BoundingBox WebMercator(double west, double south, double east, double north)
         => new BoundingBox(west, south, east, north).Transform(MapProjects.GeodeticWgs84ToWebMercator);
@@ -88,6 +95,9 @@ public class MapGridCollarTest
 
     private static void AssertEveryShortValueFollowsItsOwnDegree(List<MapGridLabel> labels, string hemisphere)
     {
+        // along the edge, in the order a reader meets them
+        labels = labels.OrderBy(label => label.Value).ToList();
+
         Assert.True(labels.Count >= 3, $"only {labels.Count} values to check");
 
         Assert.Contains(labels, label => !label.IsFull);

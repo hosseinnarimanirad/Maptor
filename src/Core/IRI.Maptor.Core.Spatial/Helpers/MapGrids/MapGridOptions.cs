@@ -139,6 +139,14 @@ public sealed class MapGridOptions
     /// </summary>
     public bool GraticuleTicks { get; set; } = true;
 
+    /// <summary>
+    /// Whether the graticule on a screen also writes its values inside the map, as an aeronautical
+    /// chart does: each meridian's beside the parallel nearest the middle of the view, each
+    /// parallel's beside the meridian nearest the middle. The middle of a screen is far from every
+    /// edge.
+    /// </summary>
+    public bool ShowInnerValues { get; set; } = true;
+
     /// <summary>The length of a graticule tick at a subdivision, in pixels, across its line.</summary>
     public double LongTickLength { get; set; } = 9;
 
@@ -153,7 +161,7 @@ public sealed class MapGridOptions
     /// the principal lines only, and numbering five times as many would crowd the margin into
     /// illegibility.
     /// </summary>
-    public bool LabelMinorLines { get; set; } = false;
+    public bool LabelMinorLines { get; set; } = true;
 
     /// <summary>Whether a UTM grid draws the meridians where it restarts.</summary>
     public bool ShowZoneSeams { get; set; } = true;

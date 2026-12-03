@@ -37,7 +37,7 @@ public class MapGridTest
     private static IEnumerable<Point> GeodeticVertices(MapGridLine line) => line.WebMercatorPoints.Select(ToGeodetic);
 
     private static List<MapGridLabel> LabelsOn(MapGrid grid, MapGridAxis axis, MapGridSide side)
-        => grid.Labels.Where(l => l.Axis == axis && l.Side == side).ToList();
+        => grid.Labels.Where(l => l.Axis == axis && l.Side == side).OrderBy(l => l.Value).ToList();
 
     /// <summary>Tehran, and a view wide enough that the graticule lands on whole degrees.</summary>
     private const double TehranLongitude = 51.4;
@@ -287,12 +287,15 @@ public class MapGridTest
         var definition = MapGridDefinition.Geodetic();
         definition.LabelSides = MapGridSide.Bottom | MapGridSide.Left;
 
-        var grid = MapGridHelper.Create(extent, definition);
+        // Principal lines only: a subdivision's value competes for room with those of other edges.
+        var options = new MapGridOptions { LabelMinorLines = false };
+
+        var grid = MapGridHelper.Create(extent, definition, options);
 
         Assert.NotEmpty(grid.Labels);
         Assert.All(grid.Labels, label => Assert.True(label.Side == MapGridSide.Bottom || label.Side == MapGridSide.Left));
 
-        var all = MapGridHelper.Create(extent, MapGridDefinition.Geodetic());
+        var all = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), options);
 
         Assert.Equal(
             all.Labels.Count(l => l.Side == MapGridSide.Bottom || l.Side == MapGridSide.Left),
@@ -321,8 +324,11 @@ public class MapGridTest
             Assert.True(labels[0].IsFull);
             Assert.Contains("°", labels[0].Text);
 
-            // Everything after it is short, because the whole view sits inside one degree.
-            Assert.All(labels.Skip(1), label =>
+            // So is the last, the other end of the edge.
+            Assert.True(labels[labels.Count - 1].IsFull);
+
+            // Everything between them is short, because the whole view sits inside one degree.
+            Assert.All(labels.Skip(1).Take(labels.Count - 2), label =>
             {
                 Assert.False(label.IsFull);
                 Assert.DoesNotContain("°", label.Text);
@@ -352,8 +358,11 @@ public class MapGridTest
 
         Assert.All(respelled, label => Assert.Equal((long)Math.Floor(label.Value), (long)Math.Floor(label.Value)));
 
-        // Exactly the labels whose degree differs from the previous one are spelled out.
-        for (var i = 1; i < labels.Count; i++)
+        // Exactly the labels whose degree differs from the previous one are spelled out, and
+        // the two at the ends of the edge.
+        Assert.True(labels[labels.Count - 1].IsFull);
+
+        for (var i = 1; i < labels.Count - 1; i++)
         {
             var changed = Math.Floor(labels[i].Value) != Math.Floor(labels[i - 1].Value);
 
@@ -495,13 +504,20 @@ public class MapGridTest
 
             // As on a chart's border: the first value on the edge spelled out with its zeros and
             // mE or mN, the rest without them; the same form whichever edge it is written against.
+            // The subdivisions are numbered too, so it is their interval the values are written to.
             Assert.All(labels, label => Assert.Equal(
-                MapGridLabelFormatter.FormatMetricReference(label.Value, grid.MajorInterval, label.IsFull, axis == MapGridAxis.Y, out _, out _),
+                MapGridLabelFormatter.FormatMetricReference(label.Value, grid.MinorInterval ?? grid.MajorInterval, label.IsFull, axis == MapGridAxis.Y, out _, out _),
                 label.Text));
 
-            Assert.EndsWith(axis == MapGridAxis.Y ? "mN" : "mE", labels[0].Text);
+            Assert.Contains(labels, label => label.Kind == MapGridLineKind.Minor);
 
-            Assert.All(labels.Skip(1), label => Assert.Matches("^[0-9]+$", label.Text));
+            // Spelled out at both ends of the edge, short between them.
+            var letter = axis == MapGridAxis.Y ? "mN" : "mE";
+
+            Assert.EndsWith(letter, labels[0].Text);
+            Assert.EndsWith(letter, labels[labels.Count - 1].Text);
+
+            Assert.All(labels.Skip(1).Take(labels.Count - 2), label => Assert.Matches("^[0-9]+$", label.Text));
         }
     }
 
@@ -831,10 +847,10 @@ public class MapGridTest
             Assert.False(string.IsNullOrEmpty((string)feature.Attributes[MapGridDataSource.LabelFieldName]));
         });
 
-        var majorCount = featureSet.Features.Count(f => (string)f.Attributes[MapGridDataSource.KindFieldName] == nameof(MapGridLineKind.Major));
+        var lineCount = featureSet.Features.Count(f => (string)f.Attributes[MapGridDataSource.KindFieldName] is nameof(MapGridLineKind.Major) or nameof(MapGridLineKind.Minor));
 
-        // Four edges, so a principal line is numbered at most twice; never more values than that.
-        Assert.True(labels.Count <= majorCount * 2 + 8, $"{labels.Count} values for {majorCount} principal lines");
+        // Four edges, so a line is numbered at most twice; never more values than that.
+        Assert.True(labels.Count <= lineCount * 2 + 8, $"{labels.Count} values for {lineCount} lines");
 
         // A line never carries text, so the line symbolizers and the label symbolizer never overlap.
         Assert.All(

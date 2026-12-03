@@ -344,6 +344,13 @@ public class DrawingVisualRenderStrategy : RenderStrategy
 
             FormattedText? laidOut = null;
 
+            // for a text in two sizes: its pieces, each with where it stands in the label's box
+            List<(FormattedText Text, double X, double Y)>? laidOutPieces = null;
+
+            (double Width, double Height) laidOutSize = default;
+
+            var smallSize = Math.Max(1, fontSize * labels.SmallTextScale);
+
             LayOutLabels(
                 features,
                 symbolizer,
@@ -352,9 +359,9 @@ public class DrawingVisualRenderStrategy : RenderStrategy
                 text => EstimateMinLabelWidth(text, lineHeight, advances, measureAdvance),
                 text =>
                 {
-                    var formattedText = LayOut(text);
+                    LayOut(text);
 
-                    return (formattedText.WidthIncludingTrailingWhitespace, formattedText.Height);
+                    return laidOutSize;
                 },
                 (text, box, angle) =>
                 {
@@ -373,10 +380,25 @@ public class DrawingVisualRenderStrategy : RenderStrategy
                     if (labels.Background is not null)
                         drawingContext.DrawRectangle(labels.Background, null, new Rect(box.XMin, box.YMin, box.Width, box.Height));
 
-                    if (haloPen is not null)
-                        drawingContext.DrawGeometry(null, haloPen, formattedText.BuildGeometry(textOrigin));
+                    if (laidOutPieces is null)
+                    {
+                        if (haloPen is not null)
+                            drawingContext.DrawGeometry(null, haloPen, formattedText.BuildGeometry(textOrigin));
 
-                    drawingContext.DrawText(formattedText, textOrigin);
+                        drawingContext.DrawText(formattedText, textOrigin);
+                    }
+                    else
+                    {
+                        // every halo first, so that none lies over a neighbouring piece
+                        if (haloPen is not null)
+                        {
+                            foreach (var piece in laidOutPieces)
+                                drawingContext.DrawGeometry(null, haloPen, piece.Text.BuildGeometry(new WpfPoint(box.XMin + piece.X, box.YMin + piece.Y)));
+                        }
+
+                        foreach (var piece in laidOutPieces)
+                            drawingContext.DrawText(piece.Text, new WpfPoint(box.XMin + piece.X, box.YMin + piece.Y));
+                    }
 
                     if (angle != 0)
                         drawingContext.Pop();
@@ -391,22 +413,44 @@ public class DrawingVisualRenderStrategy : RenderStrategy
 
                 laidOutText = text;
 
+                laidOutPieces = null;
+
                 // a label in two sizes: the size changes at each marker, and the markers are not written
                 var runs = SizedTextRun.Split(text, labels.SmallTextMarker);
 
-                var written = runs.Count == 1 ? runs[0].Text : string.Concat(runs.Select(run => run.Text));
-
-                laidOut = new FormattedText(written, culture, flowDirection, typeface, fontSize, foreground, pixelsPerDip: 96);
-
-                var at = 0;
-
-                foreach (var run in runs)
+                if (runs.Count > 1 || runs[0].IsSmall)
                 {
-                    if (run.IsSmall && run.Text.Length > 0)
-                        laidOut.SetFontSize(Math.Max(1, fontSize * labels.SmallTextScale), at, run.Text.Length);
+                    // each piece its own text: the small ones stand on the baseline of the large,
+                    // or are raised until their tops are level with its tops
+                    laidOutPieces = new List<(FormattedText, double, double)>();
 
-                    at += run.Text.Length;
+                    var full = new FormattedText("0", culture, FlowDirection.LeftToRight, typeface, fontSize, foreground, pixelsPerDip: 96);
+
+                    var small = new FormattedText("0", culture, FlowDirection.LeftToRight, typeface, smallSize, foreground, pixelsPerDip: 96);
+
+                    var drop = labels.IsSmallTextRaised
+                        ? (full.Baseline - typeface.CapsHeight * fontSize) - (small.Baseline - typeface.CapsHeight * smallSize)
+                        : full.Baseline - small.Baseline;
+
+                    var x = 0.0;
+
+                    foreach (var run in runs)
+                    {
+                        var piece = new FormattedText(run.Text, culture, FlowDirection.LeftToRight, typeface, run.IsSmall ? smallSize : fontSize, foreground, pixelsPerDip: 96);
+
+                        laidOutPieces.Add((piece, x, run.IsSmall ? drop : 0));
+
+                        x += piece.WidthIncludingTrailingWhitespace;
+                    }
+
+                    laidOut = full;
+
+                    laidOutSize = (x, full.Height);
+
+                    return laidOut;
                 }
+
+                laidOut = new FormattedText(runs[0].Text, culture, flowDirection, typeface, fontSize, foreground, pixelsPerDip: 96);
 
                 // the lines of a wrapped label are centred in its box; the box keeps the width of the longest line
                 if (text.IndexOf('\n') >= 0)
@@ -415,6 +459,8 @@ public class DrawingVisualRenderStrategy : RenderStrategy
 
                     laidOut.TextAlignment = TextAlignment.Center;
                 }
+
+                laidOutSize = (laidOut.WidthIncludingTrailingWhitespace, laidOut.Height);
 
                 return laidOut;
             }

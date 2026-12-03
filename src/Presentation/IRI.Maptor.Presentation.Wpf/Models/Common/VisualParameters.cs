@@ -305,6 +305,13 @@ public class VisualParameters : /*DependencyObject,*/ INotifyPropertyChanged
     public double SmallTextScale { get; set; } = 0.75;
 
     /// <summary>
+    /// Where the small parts of a label in two sizes stand: false (the default) on the baseline of
+    /// the full-size text, true raised so that their tops are level with its tops, as the small
+    /// digits of a grid value are on a chart.
+    /// </summary>
+    public bool IsSmallTextRaised { get; set; }
+
+    /// <summary>
     /// The angle a label written at a fixed position (a point, or a placement that is not automatic)
     /// is turned by around its centre, in degrees clockwise: -90 reads upwards. 0 (the default) for
     /// level text. A label along a line takes the line's angle instead.
@@ -645,6 +652,7 @@ public class VisualParameters : /*DependencyObject,*/ INotifyPropertyChanged
         this.Halo = labelParameters.Halo;
         this.SmallTextMarker = labelParameters.SmallTextMarker;
         this.SmallTextScale = labelParameters.SmallTextScale;
+        this.IsSmallTextRaised = labelParameters.IsSmallTextRaised;
         this.LabelAngle = labelParameters.LabelAngle;
         this.LabelPlacement = labelParameters.LabelPlacement;
     }

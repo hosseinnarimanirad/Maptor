@@ -229,6 +229,7 @@ public static class MapGridLayers
         // the zeros a metric value ends in are written smaller, as on a printed sheet
         labels.Param.SmallTextMarker = MapGridDataSource.SmallTextMarker;
         labels.Param.SmallTextScale = style.SmallDigitScale;
+        labels.Param.IsSmallTextRaised = true;
 
         // the values are written on the map itself, over its lines: the halo is what keeps them readable
         labels.Param.HaloRadius = style.HaloRadius;

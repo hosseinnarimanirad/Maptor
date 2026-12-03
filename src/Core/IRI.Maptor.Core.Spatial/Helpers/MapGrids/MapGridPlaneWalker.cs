@@ -67,14 +67,18 @@ internal static class MapGridPlaneWalker
 
         // Major lines first, so that a truncated result still carries the ones that matter and
         // their values, rather than a screenful of unnumbered subdivisions.
-        WalkAxis(MapGridAxis.X, MapGridLineKind.Major, major, clipBox, plane, inverse, zone, groupKey, major, options, frame, lines, placer, kindOf, labelOf);
-        WalkAxis(MapGridAxis.Y, MapGridLineKind.Major, major, clipBox, plane, inverse, zone, groupKey, major, options, frame, lines, placer, kindOf, labelOf);
+        // When the subdivisions are numbered too, it is their interval that tells one value from
+        // the next, on every line.
+        var labelInterval = minor.HasValue && options.ShowMinorLines && options.LabelMinorLines ? minor.Value : major;
+
+        WalkAxis(MapGridAxis.X, MapGridLineKind.Major, major, clipBox, plane, inverse, zone, groupKey, major, labelInterval, options, frame, lines, placer, kindOf, labelOf);
+        WalkAxis(MapGridAxis.Y, MapGridLineKind.Major, major, clipBox, plane, inverse, zone, groupKey, major, labelInterval, options, frame, lines, placer, kindOf, labelOf);
 
         if (!minor.HasValue || !options.ShowMinorLines)
             return;
 
-        WalkAxis(MapGridAxis.X, MapGridLineKind.Minor, minor.Value, clipBox, plane, inverse, zone, groupKey, major, options, frame, lines, placer, kindOf, labelOf);
-        WalkAxis(MapGridAxis.Y, MapGridLineKind.Minor, minor.Value, clipBox, plane, inverse, zone, groupKey, major, options, frame, lines, placer, kindOf, labelOf);
+        WalkAxis(MapGridAxis.X, MapGridLineKind.Minor, minor.Value, clipBox, plane, inverse, zone, groupKey, major, labelInterval, options, frame, lines, placer, kindOf, labelOf);
+        WalkAxis(MapGridAxis.Y, MapGridLineKind.Minor, minor.Value, clipBox, plane, inverse, zone, groupKey, major, labelInterval, options, frame, lines, placer, kindOf, labelOf);
     }
 
     private static void WalkAxis(
@@ -87,6 +91,7 @@ internal static class MapGridPlaneWalker
         int? zone,
         string groupKey,
         double major,
+        double labelInterval,
         MapGridOptions options,
         MapGridFrame frame,
         List<MapGridLine> lines,
@@ -170,24 +175,14 @@ internal static class MapGridPlaneWalker
                 continue;
             }
 
-            // A subdivision, where those are numbered too, is written whole and in one size.
-            if (theKind == MapGridLineKind.Minor)
-            {
-                var whole = MapGridLabelFormatter.FormatMetric(value);
-
-                placer.Place(parts, axis, theKind, value, zone, highPart: 0, (_, _) => whole, groupKey);
-
-                continue;
-            }
-
             // As on a chart's border: small leading digits and the large pair on every line, and
-            // the first value on each edge spelled out, with its zeros and mE or mN. highPart 0
-            // for every line: the leading digits are on every value, so nothing rolls over, and
-            // IsFull marks simply the first value written on each edge.
+            // the first and last value on each edge spelled out, with its zeros and mE or mN (the
+            // letter full size again). highPart 0 for every line: the leading digits are on every
+            // value, so nothing rolls over.
             var isNorthing = axis == MapGridAxis.Y;
 
-            var full = MapGridLabelFormatter.FormatMetricReference(value, major, true, isNorthing, out var fullStart, out var fullLength);
-            var brief = MapGridLabelFormatter.FormatMetricReference(value, major, false, isNorthing, out var briefStart, out var briefLength);
+            var full = MapGridLabelFormatter.FormatMetricReference(value, labelInterval, true, isNorthing, out var fullStart, out var fullLength);
+            var brief = MapGridLabelFormatter.FormatMetricReference(value, labelInterval, false, isNorthing, out var briefStart, out var briefLength);
 
             placer.Place(
                 parts,
@@ -198,7 +193,7 @@ internal static class MapGridPlaneWalker
                 highPart: 0,
                 (isFull, _) => isFull ? full : brief,
                 groupKey,
-                isFull => isFull ? (fullStart, fullLength) : (briefStart, briefLength));
+                isFull => isFull ? (fullStart, fullLength, 1) : (briefStart, briefLength, 0));
         }
     }
 

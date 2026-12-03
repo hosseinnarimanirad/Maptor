@@ -86,7 +86,7 @@ public sealed class MapGridLine
 /// </remarks>
 public sealed class MapGridLabel
 {
-    public MapGridLabel(string text, Point position, MapGridAxis axis, MapGridSide side, MapGridLineKind kind, bool isFull, double value, int? zone = null, int? principalLength = null, int principalStart = 0)
+    public MapGridLabel(string text, Point position, MapGridAxis axis, MapGridSide side, MapGridLineKind kind, bool isFull, double value, int? zone = null, int? principalLength = null, int principalStart = 0, int trailingPrincipalLength = 0)
     {
         Text = text;
         Position = position;
@@ -98,6 +98,7 @@ public sealed class MapGridLabel
         Zone = zone;
         PrincipalStart = Math.Min(Math.Max(principalStart, 0), text.Length);
         PrincipalLength = Math.Min(Math.Max(principalLength ?? text.Length, 0), text.Length - PrincipalStart);
+        TrailingPrincipalLength = Math.Min(Math.Max(trailingPrincipalLength, 0), text.Length - PrincipalStart - PrincipalLength);
     }
 
     public string Text { get; }
@@ -113,6 +114,16 @@ public sealed class MapGridLabel
 
     /// <summary>Where the full-size part of <see cref="Text"/> begins; 0 unless leading digits are written small.</summary>
     public int PrincipalStart { get; }
+
+    /// <summary>
+    /// How many characters at the end of <see cref="Text"/> are full size again: the <c>E</c> or
+    /// <c>N</c> a spelled-out metric value ends in, after its small zeros and <c>m</c>. 0 otherwise.
+    /// </summary>
+    public int TrailingPrincipalLength { get; }
+
+    /// <summary>Whether the character at <paramref name="index"/> of <see cref="Text"/> is written small.</summary>
+    public bool IsSmallAt(int index)
+        => (index < PrincipalStart || index >= PrincipalStart + PrincipalLength) && index < Text.Length - TrailingPrincipalLength;
 
     /// <summary>Where to draw it, in Web Mercator.</summary>
     public Point Position { get; }

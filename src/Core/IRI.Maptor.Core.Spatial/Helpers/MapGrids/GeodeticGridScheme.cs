@@ -30,19 +30,27 @@ internal static class GeodeticGridScheme
 
         var placer = new MapGridLabelPlacer(definition, options, frame);
 
-        AddLines(MapGridAxis.X, MapGridLineKind.Major, major, major, geodeticView, options, frame, lines, placer);
-        AddLines(MapGridAxis.Y, MapGridLineKind.Major, major, major, geodeticView, options, frame, lines, placer);
+        // When the subdivisions are numbered too, it is their interval the values are written to.
+        var labelInterval = minor.HasValue && options.LabelMinorLines ? minor.Value : major;
 
-        // On a screen the subdivisions are ticks along the lines, not lines of their own.
-        if (minor.HasValue && options.GraticuleTicks && frame.PixelSize.HasValue)
+        AddLines(MapGridAxis.X, MapGridLineKind.Major, major, major, labelInterval, isDrawn: true, geodeticView, options, frame, lines, placer);
+        AddLines(MapGridAxis.Y, MapGridLineKind.Major, major, major, labelInterval, isDrawn: true, geodeticView, options, frame, lines, placer);
+
+        // On a screen the subdivisions are ticks along the lines, not lines of their own: only
+        // their values reach the edges.
+        var asTicks = minor.HasValue && options.GraticuleTicks && frame.PixelSize.HasValue;
+
+        if (asTicks)
+            AddTicks(major, minor!.Value, ladder, geodeticView, options, frame, lines);
+
+        if (minor.HasValue)
         {
-            AddTicks(major, minor.Value, ladder, geodeticView, options, frame, lines);
+            AddLines(MapGridAxis.X, MapGridLineKind.Minor, minor.Value, major, labelInterval, isDrawn: !asTicks, geodeticView, options, frame, lines, placer);
+            AddLines(MapGridAxis.Y, MapGridLineKind.Minor, minor.Value, major, labelInterval, isDrawn: !asTicks, geodeticView, options, frame, lines, placer);
         }
-        else if (minor.HasValue)
-        {
-            AddLines(MapGridAxis.X, MapGridLineKind.Minor, minor.Value, major, geodeticView, options, frame, lines, placer);
-            AddLines(MapGridAxis.Y, MapGridLineKind.Minor, minor.Value, major, geodeticView, options, frame, lines, placer);
-        }
+
+        if (options.ShowInnerValues && frame.PixelSize.HasValue && frame.IsLaidOutInPixels)
+            AddInnerValues(major, geodeticView, options, frame, placer);
 
         lines.AddRange(placer.Ticks);
 
@@ -120,11 +128,72 @@ internal static class GeodeticGridScheme
         }
     }
 
+    /// <summary>
+    /// The values written inside the map: each meridian's beside the parallel nearest the middle of
+    /// the view, each parallel's beside the meridian nearest the middle, spelled out. A meridian's
+    /// sits to the right of its line and below that parallel, a parallel's above its line and to
+    /// the left of that meridian, so the two at the middle crossing do not meet.
+    /// </summary>
+    private static void AddInnerValues(double major, BoundingBox view, MapGridOptions options, MapGridFrame frame, MapGridLabelPlacer placer)
+    {
+        var pixelSize = frame.PixelSize!.Value;
+
+        var box = frame.LineBox;
+
+        var middleMeridian = Math.Round((box.XMin + box.XMax) / 2 / major) * major;
+        var middleParallel = Math.Round((box.YMin + box.YMax) / 2 / major) * major;
+
+        if (middleMeridian < box.XMin || middleMeridian > box.XMax || middleParallel < box.YMin || middleParallel > box.YMax)
+            return;
+
+        var southWest = MapGridGeometry.ToWebMercator(box.XMin, box.YMin);
+        var northEast = MapGridGeometry.ToWebMercator(box.XMax, box.YMax);
+
+        // clear of the values along the edges
+        var margin = (options.BandDepth + options.LabelHeight) * pixelSize;
+
+        var rise = (options.LabelHeight / 2 + 3) * pixelSize;
+
+        foreach (var axis in new[] { MapGridAxis.X, MapGridAxis.Y })
+        {
+            var isMeridian = axis == MapGridAxis.X;
+
+            var first = Math.Ceiling((isMeridian ? box.XMin : box.YMin) / major) * major;
+            var last = isMeridian ? box.XMax : box.YMax;
+
+            for (var value = first; value <= last && !placer.IsFull; value += major)
+            {
+                var text = MapGridLabelFormatter.FormatGeodetic(value, isLatitude: !isMeridian, major, full: true);
+
+                if (text.Length == 0)
+                    continue;
+
+                var aside = (text.Length * options.LabelCharacterWidth / 2 + 5) * pixelSize;
+
+                var crossing = isMeridian ? MapGridGeometry.ToWebMercator(value, middleParallel) : MapGridGeometry.ToWebMercator(middleMeridian, value);
+
+                var position = isMeridian
+                    ? new Point(crossing.X + aside, crossing.Y - rise)
+                    : new Point(crossing.X - aside, crossing.Y + rise);
+
+                if (position.X - aside < southWest.X + margin || position.X + aside > northEast.X - margin
+                    || position.Y < southWest.Y + margin || position.Y > northEast.Y - margin)
+                {
+                    continue;
+                }
+
+                placer.AddInside(new MapGridLabel(text, position, axis, MapGridSide.None, MapGridLineKind.Major, isFull: true, value));
+            }
+        }
+    }
+
     private static void AddLines(
         MapGridAxis axis,
         MapGridLineKind kind,
         double step,
         double major,
+        double labelInterval,
+        bool isDrawn,
         BoundingBox view,
         MapGridOptions options,
         MapGridFrame frame,
@@ -145,7 +214,8 @@ internal static class GeodeticGridScheme
 
         for (var i = 0; i < count; i++)
         {
-            if (lines.Count >= options.MaxLines)
+            // the cap is on lines drawn; a subdivision shown as ticks adds none
+            if (isDrawn && lines.Count >= options.MaxLines)
                 return;
 
             var value = first + i * step;
@@ -164,7 +234,10 @@ internal static class GeodeticGridScheme
             if (drawn.Count == 0)
                 continue;
 
-            lines.Add(new MapGridLine(axis, kind, value, MapGridGeometry.ToWebMercator(drawn[0])));
+            // A subdivision shown as ticks has no line of its own, only a value where it would
+            // meet the edge.
+            if (isDrawn)
+                lines.Add(new MapGridLine(axis, kind, value, MapGridGeometry.ToWebMercator(drawn[0])));
 
             placer.Place(
                 new List<List<Point>> { geodetic },
@@ -172,8 +245,8 @@ internal static class GeodeticGridScheme
                 kind,
                 value,
                 zone: null,
-                MapGridLabelFormatter.GetGeodeticHighPart(value, major),
-                (full, _) => MapGridLabelFormatter.FormatGeodetic(value, isLatitude: !isMeridian, major, full),
+                MapGridLabelFormatter.GetGeodeticHighPart(value, labelInterval),
+                (full, _) => MapGridLabelFormatter.FormatGeodetic(value, isLatitude: !isMeridian, labelInterval, full),
                 groupKey: string.Empty);
         }
     }

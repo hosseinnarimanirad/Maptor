@@ -72,21 +72,24 @@ public class MapGridDataSource : VectorDataSource
     /// <summary>A label's text with a marker wherever its writing changes size.</summary>
     private static string MarkSizes(MapGridLabel label)
     {
-        var text = label.Text;
+        var text = new System.Text.StringBuilder(label.Text.Length + 4);
 
-        var marker = SmallTextMarker.ToString();
+        // a text starts full size
+        var isSmall = false;
 
-        var end = label.PrincipalStart + label.PrincipalLength;
+        for (var i = 0; i < label.Text.Length; i++)
+        {
+            if (label.IsSmallAt(i) != isSmall)
+            {
+                text.Append(SmallTextMarker);
 
-        // from the back, so the earlier positions stay where they are
-        if (end < text.Length)
-            text = text.Insert(end, marker);
+                isSmall = !isSmall;
+            }
 
-        // a text starts full size: small leading digits take one marker to begin and one to end
-        if (label.PrincipalStart > 0)
-            text = text.Insert(label.PrincipalStart, marker).Insert(0, marker);
+            text.Append(label.Text[i]);
+        }
 
-        return text;
+        return text.ToString();
     }
 
     /// <summary>Bottom, Top, Left or Right for a label; empty for a line.</summary>

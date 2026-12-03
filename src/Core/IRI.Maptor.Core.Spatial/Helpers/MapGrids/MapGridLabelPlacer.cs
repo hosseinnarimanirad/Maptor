@@ -35,8 +35,6 @@ internal sealed class MapGridLabelPlacer
     private readonly MapGridFrame _frame;
 
     /// <summary>The run last written on each (group, axis, side), so a new run can re-spell the value.</summary>
-    private readonly Dictionary<string, long> _runs = new Dictionary<string, long>();
-
     private readonly double _minSeparationX;
 
     private readonly double _minSeparationY;
@@ -51,12 +49,47 @@ internal sealed class MapGridLabelPlacer
         _minSeparationY = Math.Abs(frame.View.Height) * options.MinLabelSeparationY;
     }
 
-    internal List<MapGridLabel> Labels { get; } = new List<MapGridLabel>();
+    private readonly List<MapGridLabel> _labels = new List<MapGridLabel>();
+
+    // what Finish needs to write a placed value again in its other form
+    private readonly List<Placed> _placed = new List<Placed>();
+
+    private bool _isFinished;
+
+    private sealed class Placed
+    {
+        public int Index;
+        public string Key = string.Empty;
+        public double Along;
+        public long HighPart;
+        public Point Position = default!;
+        public Func<bool, Point, string> Text = default!;
+        public Func<bool, (int Start, int Length, int Trailing)>? PrincipalOf;
+        public MapGridSide Side;
+        public bool IsRemoved;
+    }
+
+    /// <summary>
+    /// The values placed, each in its final form. Read once every line has been offered: reading
+    /// settles which values are spelled out (see <see cref="Finish"/>).
+    /// </summary>
+    internal List<MapGridLabel> Labels
+    {
+        get
+        {
+            Finish();
+
+            return _labels;
+        }
+    }
+
+    /// <summary>A value written inside the map, which takes no room on an edge.</summary>
+    internal void AddInside(MapGridLabel label) => _labels.Add(label);
 
     /// <summary>The ticks of the values written; empty without a collar.</summary>
     internal List<MapGridLine> Ticks { get; } = new List<MapGridLine>();
 
-    internal bool IsFull => Labels.Count >= _options.MaxLabels;
+    internal bool IsFull => _labels.Count >= _options.MaxLabels;
 
     /// <summary>
     /// Writes one line's value on every requested edge it reaches.
@@ -94,7 +127,7 @@ internal sealed class MapGridLabelPlacer
         long highPart,
         Func<bool, Point, string> text,
         string groupKey,
-        Func<bool, (int Start, int Length)>? principalOf = null)
+        Func<bool, (int Start, int Length, int Trailing)>? principalOf = null)
     {
         if (kind == MapGridLineKind.Minor && !_options.LabelMinorLines)
             return;
@@ -118,9 +151,18 @@ internal sealed class MapGridLabelPlacer
 
             var key = groupKey + "|" + axis + "|" + side;
 
-            var isFull = !_runs.TryGetValue(key, out var previousHigh) || previousHigh != highPart;
+            // Placed in its short form: which values are spelled out is settled once all of them
+            // are placed (Finish), when it is known which come first and last along the edge.
+            var isFull = false;
 
             var label = text(isFull, position);
+
+            if (string.IsNullOrEmpty(label))
+            {
+                isFull = true;
+
+                label = text(isFull, position);
+            }
 
             if (string.IsNullOrEmpty(label))
                 continue;
@@ -133,17 +175,178 @@ internal sealed class MapGridLabelPlacer
             if (!TryTakeRoom(side, position, webMercator, label))
                 continue;
 
-            _runs[key] = highPart;
-
             var principal = principalOf?.Invoke(isFull);
 
-            Labels.Add(new MapGridLabel(label, webMercator, axis, side, kind, isFull, value, zone, principal?.Length, principal?.Start ?? 0));
+            _placed.Add(new Placed
+            {
+                Index = _labels.Count,
+                Key = key,
+                Side = side,
+                Along = side == MapGridSide.Bottom || side == MapGridSide.Top ? webMercator.X : webMercator.Y,
+                HighPart = highPart,
+                Position = position,
+                Text = text,
+                PrincipalOf = principalOf,
+            });
+
+            _labels.Add(new MapGridLabel(label, webMercator, axis, side, kind, isFull, value, zone, principal?.Length, principal?.Start ?? 0, principal?.Trailing ?? 0));
 
             AddTick(parts, axis, side, value, zone);
 
             if (IsFull)
                 return;
         }
+    }
+
+    /// <summary>
+    /// Settles which values are spelled out, now that all of them are placed: along each edge the
+    /// first and the last, and any whose high part differs from the one before it. While placing,
+    /// "first" could only mean first offered, and a subdivision is offered after every principal
+    /// line; here it means first along the edge. A value that should be spelled out and has no
+    /// room for the longer text stays short.
+    /// </summary>
+    private void Finish()
+    {
+        if (_isFinished)
+            return;
+
+        _isFinished = true;
+
+        var runs = new Dictionary<string, List<Placed>>();
+
+        foreach (var placed in _placed)
+        {
+            if (!runs.TryGetValue(placed.Key, out var run))
+                runs[placed.Key] = run = new List<Placed>();
+
+            run.Add(placed);
+        }
+
+        foreach (var run in runs.Values)
+        {
+            run.Sort((a, b) => a.Along.CompareTo(b.Along));
+
+            // Spelled out at both ends, where the longer text takes the room of this grid's own
+            // short values next to it: a reader needs the two ends more than every value between.
+            // An end too near a corner to hold it, or hemmed in by another grid's value, passes
+            // the turn to the next one in.
+            for (var i = 0; i < run.Count && !Rewrite(run[i], isFull: true, mayTakeRoom: true); i++)
+            {
+            }
+
+            for (var i = run.Count - 1; i >= 0 && !Rewrite(run[i], isFull: true, mayTakeRoom: true); i--)
+            {
+            }
+
+            // And wherever the high part differs from the value before: the short forms after it
+            // are read against a different one.
+            Placed? previous = null;
+
+            foreach (var placed in run)
+            {
+                if (placed.IsRemoved)
+                    continue;
+
+                if (previous is not null && previous.HighPart != placed.HighPart)
+                    Rewrite(placed, isFull: true, mayTakeRoom: true);
+
+                previous = placed;
+            }
+        }
+
+        // the values that gave up their room, last first so the indexes before them hold
+        var removed = new List<int>();
+
+        foreach (var placed in _placed)
+        {
+            if (placed.IsRemoved)
+                removed.Add(placed.Index);
+        }
+
+        removed.Sort();
+
+        for (var i = removed.Count - 1; i >= 0; i--)
+            _labels.RemoveAt(removed[i]);
+    }
+
+    /// <summary>
+    /// Writes a placed value in its other form. False when the longer text has no room, or the
+    /// value is no longer written.
+    /// </summary>
+    private bool Rewrite(Placed placed, bool isFull, bool mayTakeRoom = false)
+    {
+        if (placed.IsRemoved)
+            return false;
+
+        var label = _labels[placed.Index];
+
+        if (isFull == label.IsFull)
+            return true;
+
+        var text = placed.Text(isFull, placed.Position);
+
+        if (string.IsNullOrEmpty(text))
+            return false;
+
+        if (text != label.Text && _frame.IsLaidOutInPixels)
+        {
+            var half = GetHalf(label.Side, text);
+
+            var isHorizontal = label.Side == MapGridSide.Bottom || label.Side == MapGridSide.Top;
+
+            var from = MapGridGeometry.ToWebMercator(_frame.View.XMin, _frame.View.YMin);
+            var to = MapGridGeometry.ToWebMercator(_frame.View.XMax, _frame.View.YMax);
+
+            // it must not hang off the end of its edge
+            if (placed.Along - half < (isHorizontal ? from.X : from.Y) || placed.Along + half > (isHorizontal ? to.X : to.Y))
+                return false;
+
+            var gap = _options.LabelGap * (_frame.PixelSize ?? 1.0);
+
+            if (mayTakeRoom)
+            {
+                var inTheWay = _frame.Room.GetNeighboursInTheWay(label.Side, placed.Along, half, gap);
+
+                var own = new List<Placed>();
+
+                foreach (var neighbour in inTheWay)
+                {
+                    var mine = _placed.Find(other => !other.IsRemoved && other.Side == label.Side && other.Along == neighbour.Along);
+
+                    // another grid's value, or one of this grid's that is itself spelled out
+                    if (mine is null || _labels[mine.Index].IsFull)
+                        return false;
+
+                    own.Add(mine);
+                }
+
+                foreach (var mine in own)
+                {
+                    _frame.Room.Release(mine.Side, mine.Along, GetHalf(mine.Side, _labels[mine.Index].Text));
+
+                    mine.IsRemoved = true;
+                }
+            }
+
+            if (!_frame.Room.TryResizeInBand(label.Side, placed.Along, GetHalf(label.Side, label.Text), half, gap))
+                return false;
+        }
+
+        var principal = placed.PrincipalOf?.Invoke(isFull);
+
+        _labels[placed.Index] = new MapGridLabel(
+            text, label.Position, label.Axis, label.Side, label.Kind, isFull, label.Value, label.Zone,
+            principal?.Length, principal?.Start ?? 0, principal?.Trailing ?? 0);
+
+        return true;
+    }
+
+    /// <summary>Half the room a text takes along its edge, measured in pixels with the width it will really have.</summary>
+    private double GetHalf(MapGridSide side, string label)
+    {
+        var isHorizontal = side == MapGridSide.Bottom || side == MapGridSide.Top;
+
+        return (isHorizontal || _options.TurnSideValues ? label.Length * _options.LabelCharacterWidth : _options.LabelHeight) * (_frame.PixelSize ?? 1.0) / 2;
     }
 
     /// <summary>
@@ -156,16 +359,11 @@ internal sealed class MapGridLabelPlacer
         if (!_frame.IsLaidOutInPixels)
             return _frame.Room.TryTakeAround(geodetic, _minSeparationX, _minSeparationY);
 
-        // Measured in pixels, with the width the text will really take.
-        var pixelSize = _frame.PixelSize ?? 1.0;
-
         var isHorizontal = side == MapGridSide.Bottom || side == MapGridSide.Top;
 
         var along = isHorizontal ? webMercator.X : webMercator.Y;
 
-        var half = (isHorizontal || _options.TurnSideValues ? label.Length * _options.LabelCharacterWidth : _options.LabelHeight) * pixelSize / 2;
-
-        return _frame.Room.TryTakeInBand(side, along, half, _options.LabelGap * pixelSize);
+        return _frame.Room.TryTakeInBand(side, along, GetHalf(side, label), _options.LabelGap * (_frame.PixelSize ?? 1.0));
     }
 
     /// <summary>The piece of the line that crosses into its band on this side.</summary>

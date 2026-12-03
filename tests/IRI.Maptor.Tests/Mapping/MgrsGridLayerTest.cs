@@ -54,6 +54,24 @@ public class MgrsGridLayerTest
         });
     }
 
+    /// <summary>The small digits of a grid value are raised to the top of the large ones, as on a chart.</summary>
+    [Fact]
+    public void TheSmallDigitsOfAValueAreRaised()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var values = MapGridLayers.Create(MapGridDefinition.Utm()).Symbolizers.OfType<LabelSymbolizer>().ToList();
+
+            Assert.NotEmpty(values);
+
+            Assert.All(values, value =>
+            {
+                Assert.True(value.Param!.IsSmallTextRaised);
+                Assert.NotNull(value.Param.SmallTextMarker);
+            });
+        });
+    }
+
     /// <summary>
     /// From far out the UTM grid has nothing to draw but its zone boundaries, twenty or more of
     /// them on a screen, so the whole layer is switched off below zoom level 5. The graticule is
