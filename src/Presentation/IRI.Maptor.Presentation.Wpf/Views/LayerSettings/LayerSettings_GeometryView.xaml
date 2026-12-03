@@ -157,7 +157,7 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding FeatureLabel}" Width="*">
                     <DataGridTextColumn.Header>
-                        <TextBlock Text="{Binding [layerSettings_geometry_columnFeature], Source={StaticResource Localization}}"/>
+                        <TextBlock Text="{Binding [layerSettings_common_columnFeature], Source={StaticResource Localization}}"/>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
                 <DataGridTextColumn Binding="{Binding Problems}" Width="2*">

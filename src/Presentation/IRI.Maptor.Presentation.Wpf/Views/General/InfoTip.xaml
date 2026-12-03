@@ -123,7 +123,7 @@
                     MaxWidth="{StaticResource IRI.Maptor.Styles.Size.InfoTip.MaxWidth}"
                     FlowDirection="{Binding CurrentFlowDirection, Source={StaticResource Localization}}">
                 <Border.Effect>
-                    <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
+                    <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation.Floating"/>
                 </Border.Effect>
 
                 <StackPanel>

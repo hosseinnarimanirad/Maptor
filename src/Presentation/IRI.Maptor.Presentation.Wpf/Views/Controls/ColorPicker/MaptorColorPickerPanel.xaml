@@ -35,7 +35,7 @@
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="face" Property="Background" Value="{DynamicResource MahApps.Brushes.ThemeBackground}"/>
-                                <Setter TargetName="face" Property="Effect" Value="{StaticResource IRI.Maptor.Effects.Elevation1}"/>
+                                <Setter TargetName="face" Property="Effect" Value="{StaticResource IRI.Maptor.Effects.Elevation.Resting}"/>
                                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Text}"/>
                                 <Setter Property="FontWeight" Value="SemiBold"/>
                             </Trigger>

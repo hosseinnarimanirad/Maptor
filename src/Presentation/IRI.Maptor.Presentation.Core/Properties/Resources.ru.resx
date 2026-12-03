@@ -218,7 +218,7 @@
     <value>Импортировать слой</value>
   </data>
   <data name="cmd_legend_moveUp" xml:space="preserve">
-    <value>Вверх</value>
+    <value>Переместить вверх</value>
   </data>
   <data name="cmd_security_resetPassword" xml:space="preserve">
     <value>Сбросить пароль</value>
@@ -335,7 +335,7 @@
     <value>Удалить файл</value>
   </data>
   <data name="dialog_common_save" xml:space="preserve">
-    <value>Сохранять</value>
+    <value>Сохранить</value>
   </data>
   <data name="dialog_common_xyOrder" xml:space="preserve">
     <value>порядок X/Y</value>
@@ -2144,10 +2144,10 @@
     <value>Линия</value>
   </data>
   <data name="sldEditor_symbolizer_moveDown" xml:space="preserve">
-    <value>Вниз</value>
+    <value>Переместить вниз</value>
   </data>
   <data name="sldEditor_symbolizer_moveUp" xml:space="preserve">
-    <value>Вверх</value>
+    <value>Переместить вверх</value>
   </data>
   <data name="sldEditor_symbolizer_none" xml:space="preserve">
     <value>Это правило пока ничего не рисует. Добавьте символ ниже.</value>
@@ -2692,10 +2692,10 @@
   <data name="layerSettings_geometry_deleted" xml:space="preserve">
     <value>«{0}» удалён. Сохраните, чтобы оставить изменение.</value>
   </data>
-  <data name="layerSettings_geometry_saved" xml:space="preserve">
+  <data name="layerSettings_common_saved" xml:space="preserve">
     <value>Изменения сохранены.</value>
   </data>
-  <data name="layerSettings_geometry_columnFeature" xml:space="preserve">
+  <data name="layerSettings_common_columnFeature" xml:space="preserve">
     <value>Объект</value>
   </data>
   <data name="layerSettings_geometry_columnProblem" xml:space="preserve">
@@ -3707,16 +3707,16 @@
     <value>Копировать</value>
   </data>
   <data name="layerStyles_edit" xml:space="preserve">
-    <value>Изменить</value>
+    <value>Редактировать</value>
   </data>
   <data name="layerStyles_setDefault" xml:space="preserve">
     <value>Сделать стилем по умолчанию</value>
   </data>
   <data name="layerStyles_moveUp" xml:space="preserve">
-    <value>Вверх</value>
+    <value>Переместить вверх</value>
   </data>
   <data name="layerStyles_moveDown" xml:space="preserve">
-    <value>Вниз</value>
+    <value>Переместить вниз</value>
   </data>
   <data name="layerStyles_delete" xml:space="preserve">
     <value>Удалить</value>
@@ -4534,9 +4534,6 @@
   <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
     <value>Удалён</value>
   </data>
-  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
-    <value>Объект</value>
-  </data>
   <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
     <value>Изменение</value>
   </data>
@@ -4560,9 +4557,6 @@
   </data>
   <data name="layerSettings_trackChanges_undone" xml:space="preserve">
     <value>Отменено изменений: {0}.</value>
-  </data>
-  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
-    <value>Изменения сохранены.</value>
   </data>
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>Не удалось сохранить изменения:</value>

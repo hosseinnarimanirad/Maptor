@@ -218,7 +218,7 @@
     <value>Importa livello</value>
   </data>
   <data name="cmd_legend_moveUp" xml:space="preserve">
-    <value>Vai su</value>
+    <value>Sposta su</value>
   </data>
   <data name="cmd_security_resetPassword" xml:space="preserve">
     <value>Reimposta password</value>
@@ -575,7 +575,7 @@
     <value>Aggiungi nuovo</value>
   </data>
   <data name="featureTable_delete" xml:space="preserve">
-    <value>Eliminare</value>
+    <value>Elimina</value>
   </data>
   <data name="featureTable_editGeometry" xml:space="preserve">
     <value>Modifica la geometria</value>
@@ -620,7 +620,7 @@
     <value>Elimina punto</value>
   </data>
   <data name="geometryDetails_currentPoint_edit" xml:space="preserve">
-    <value>Modificare</value>
+    <value>Modifica</value>
   </data>
   <data name="geometryDetails_currentPoint_goToNextPage" xml:space="preserve">
     <value>Vai alla pagina successiva</value>
@@ -926,7 +926,7 @@
     <value>Converti in elemento di disegno</value>
   </data>
   <data name="mapPanel_edit_delete" xml:space="preserve">
-    <value>Eliminare</value>
+    <value>Elimina</value>
   </data>
   <data name="mapPanel_edit_finish" xml:space="preserve">
     <value>Termina la modifica</value>
@@ -1118,7 +1118,7 @@
     <value>Editor di stili SLD</value>
   </data>
   <data name="sldEditor_common_export" xml:space="preserve">
-    <value>Esportare</value>
+    <value>Esporta</value>
   </data>
   <data name="sldEditor_common_exportTooltip" xml:space="preserve">
     <value>Esporta SLD su file</value>
@@ -2692,10 +2692,10 @@
   <data name="layerSettings_geometry_deleted" xml:space="preserve">
     <value>«{0}» eliminato. Salva per mantenere la modifica.</value>
   </data>
-  <data name="layerSettings_geometry_saved" xml:space="preserve">
+  <data name="layerSettings_common_saved" xml:space="preserve">
     <value>Modifiche salvate.</value>
   </data>
-  <data name="layerSettings_geometry_columnFeature" xml:space="preserve">
+  <data name="layerSettings_common_columnFeature" xml:space="preserve">
     <value>Elemento</value>
   </data>
   <data name="layerSettings_geometry_columnProblem" xml:space="preserve">
@@ -4534,9 +4534,6 @@
   <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
     <value>Eliminato</value>
   </data>
-  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
-    <value>Elemento</value>
-  </data>
   <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
     <value>Modifica</value>
   </data>
@@ -4560,9 +4557,6 @@
   </data>
   <data name="layerSettings_trackChanges_undone" xml:space="preserve">
     <value>{0} modifiche annullate.</value>
-  </data>
-  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
-    <value>Modifiche salvate.</value>
   </data>
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>Impossibile salvare le modifiche:</value>

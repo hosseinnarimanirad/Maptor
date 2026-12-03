@@ -513,7 +513,7 @@
                 <Border Style="{StaticResource IRI.Maptor.Styles.Border.Popup}" Margin="0,0,0,4"
                         FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization} }">
                     <Border.Effect>
-                        <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
+                        <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation.Floating"/>
                     </Border.Effect>
                     <StackPanel Width="250" DataContext="{Binding Tools}">
                         <TextBlock Style="{StaticResource toolLabel}" FontWeight="SemiBold" Margin="6,2,6,6"

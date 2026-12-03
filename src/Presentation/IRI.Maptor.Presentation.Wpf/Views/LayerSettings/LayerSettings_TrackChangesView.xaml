@@ -119,7 +119,7 @@
                 </DataGridTemplateColumn>
                 <DataGridTextColumn Binding="{Binding FeatureLabel}" Width="2*">
                     <DataGridTextColumn.Header>
-                        <TextBlock Text="{Binding [layerSettings_trackChanges_columnFeature], Source={StaticResource Localization}}"/>
+                        <TextBlock Text="{Binding [layerSettings_common_columnFeature], Source={StaticResource Localization}}"/>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
                 <DataGridTextColumn Binding="{Binding KindText}" Width="*">

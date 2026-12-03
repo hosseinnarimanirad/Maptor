@@ -343,7 +343,7 @@
                 <Border Style="{StaticResource IRI.Maptor.Styles.Border.Popup}"
                         FlowDirection="{Binding Path=CurrentFlowDirection, Source={x:Static localization:LocalizationManager.Instance}}">
                     <Border.Effect>
-                        <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
+                        <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation.Floating"/>
                     </Border.Effect>
                     <StackPanel>
                         <Button Style="{StaticResource FeatureTable.KindMenuItem}" Tag="{x:Static iconPacks:PackIconMaterialKind.VectorPoint}"

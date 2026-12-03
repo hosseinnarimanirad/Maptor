@@ -86,7 +86,7 @@
     <value>نقل</value>
   </data>
   <data name="cmd_drawingLegendItem_edit" xml:space="preserve">
-    <value>ترمیم کریں۔</value>
+    <value>ترمیم کریں</value>
   </data>
   <data name="cmd_drawingLegendItem_envelope" xml:space="preserve">
     <value>لفافہ</value>
@@ -116,10 +116,10 @@
     <value>لیٹ/لمبا متن شامل کریں۔</value>
   </data>
   <data name="cmd_drawingLegend_moveDown" xml:space="preserve">
-    <value>نیچے کی طرف بڑھیں۔</value>
+    <value>نیچے لے جائیں</value>
   </data>
   <data name="cmd_drawingLegend_moveUp" xml:space="preserve">
-    <value>اوپر بڑھیں۔</value>
+    <value>اوپر لے جائیں</value>
   </data>
   <data name="cmd_drawingLegend_openAll" xml:space="preserve">
     <value>سب کھولیں</value>
@@ -218,7 +218,7 @@
     <value>پرت درآمد کریں۔</value>
   </data>
   <data name="cmd_legend_moveUp" xml:space="preserve">
-    <value>اوپر بڑھیں۔</value>
+    <value>اوپر لے جائیں</value>
   </data>
   <data name="cmd_security_resetPassword" xml:space="preserve">
     <value>پاس ورڈ ری سیٹ کریں</value>
@@ -299,7 +299,7 @@
     <value>فولڈر براؤز کریں...</value>
   </data>
   <data name="dialog_common_cancel" xml:space="preserve">
-    <value>منسوخ کریں۔</value>
+    <value>منسوخ کریں</value>
   </data>
   <data name="dialog_common_close" xml:space="preserve">
     <value>بند کریں</value>
@@ -311,7 +311,7 @@
     <value>پہلے X پھر Y</value>
   </data>
   <data name="dialog_common_export" xml:space="preserve">
-    <value>ایکسپورٹ کریں</value>
+    <value>برآمد کریں</value>
   </data>
   <data name="dialog_common_fileWatermark" xml:space="preserve">
     <value>فائل</value>
@@ -335,7 +335,7 @@
     <value>فائل کو ہٹا دیں۔</value>
   </data>
   <data name="dialog_common_save" xml:space="preserve">
-    <value>محفوظ کریں۔</value>
+    <value>محفوظ کریں</value>
   </data>
   <data name="dialog_common_xyOrder" xml:space="preserve">
     <value>X/Y آرڈر</value>
@@ -428,7 +428,7 @@
     <value>نمونہ پوائنٹس (پہلے 50)</value>
   </data>
   <data name="dialog_geometryDetails_copy" xml:space="preserve">
-    <value>کاپی</value>
+    <value>کاپی کریں</value>
   </data>
   <data name="dialog_geometryDetails_format" xml:space="preserve">
     <value>فارمیٹ</value>
@@ -470,7 +470,7 @@
     <value>فائل کو منتخب کریں۔</value>
   </data>
   <data name="dialog_savefile_title" xml:space="preserve">
-    <value>محفوظ کریں۔</value>
+    <value>محفوظ کریں</value>
   </data>
   <data name="dialog_showMessage_title" xml:space="preserve">
     <value>پیغام</value>
@@ -575,7 +575,7 @@
     <value>نیا شامل کریں۔</value>
   </data>
   <data name="featureTable_delete" xml:space="preserve">
-    <value>حذف کریں۔</value>
+    <value>حذف کریں</value>
   </data>
   <data name="featureTable_editGeometry" xml:space="preserve">
     <value>جیومیٹری میں ترمیم کریں۔</value>
@@ -620,7 +620,7 @@
     <value>ڈیلیٹ پوائنٹ</value>
   </data>
   <data name="geometryDetails_currentPoint_edit" xml:space="preserve">
-    <value>ترمیم کریں۔</value>
+    <value>ترمیم کریں</value>
   </data>
   <data name="geometryDetails_currentPoint_goToNextPage" xml:space="preserve">
     <value>اگلے صفحے پر جائیں</value>
@@ -833,7 +833,7 @@
     <value>پرت تلاش کریں۔</value>
   </data>
   <data name="legend_selectAll" xml:space="preserve">
-    <value>سبھی کو منتخب کریں۔</value>
+    <value>سب منتخب کریں</value>
   </data>
   <data name="manageAccount_changePassword" xml:space="preserve">
     <value>پاس ورڈ تبدیل کریں۔</value>
@@ -926,7 +926,7 @@
     <value>ڈرائنگ آئٹم میں تبدیل کریں۔</value>
   </data>
   <data name="mapPanel_edit_delete" xml:space="preserve">
-    <value>حذف کریں۔</value>
+    <value>حذف کریں</value>
   </data>
   <data name="mapPanel_edit_finish" xml:space="preserve">
     <value>ترمیم ختم کریں۔</value>
@@ -1118,7 +1118,7 @@
     <value>ایس ایل ڈی اسٹائل ایڈیٹر</value>
   </data>
   <data name="sldEditor_common_export" xml:space="preserve">
-    <value>برآمد کریں۔</value>
+    <value>برآمد کریں</value>
   </data>
   <data name="sldEditor_common_exportTooltip" xml:space="preserve">
     <value>ایس ایل ڈی کو فائل میں ایکسپورٹ کریں۔</value>
@@ -2180,7 +2180,7 @@
     <value>علامت سازی</value>
   </data>
   <data name="sldEditor_xml_copy" xml:space="preserve">
-    <value>کاپی</value>
+    <value>کاپی کریں</value>
   </data>
   <data name="sldEditor_xml_live" xml:space="preserve">
     <value>ترمیم کے ساتھ تازہ ہوتا ہے۔ یہی «لاگو کریں» اور «ٹھیک ہے» محفوظ کرتے ہیں۔</value>
@@ -2692,10 +2692,10 @@
   <data name="layerSettings_geometry_deleted" xml:space="preserve">
     <value>"{0}" حذف کر دیا گیا۔ تبدیلی رکھنے کے لیے محفوظ کریں۔</value>
   </data>
-  <data name="layerSettings_geometry_saved" xml:space="preserve">
+  <data name="layerSettings_common_saved" xml:space="preserve">
     <value>تبدیلیاں محفوظ ہو گئیں۔</value>
   </data>
-  <data name="layerSettings_geometry_columnFeature" xml:space="preserve">
+  <data name="layerSettings_common_columnFeature" xml:space="preserve">
     <value>فیچر</value>
   </data>
   <data name="layerSettings_geometry_columnProblem" xml:space="preserve">
@@ -2954,7 +2954,7 @@
     <value>ورژن کا جائزہ</value>
   </data>
   <data name="versioning_review_refresh" xml:space="preserve">
-    <value>ریفریش</value>
+    <value>ریفریش کریں</value>
   </data>
   <data name="versioning_review_lastRefresh" xml:space="preserve">
     <value>آخری ریفریش</value>
@@ -3704,10 +3704,10 @@
     <value>شامل کریں</value>
   </data>
   <data name="layerStyles_copy" xml:space="preserve">
-    <value>کاپی</value>
+    <value>کاپی کریں</value>
   </data>
   <data name="layerStyles_edit" xml:space="preserve">
-    <value>ترمیم</value>
+    <value>ترمیم کریں</value>
   </data>
   <data name="layerStyles_setDefault" xml:space="preserve">
     <value>ڈیفالٹ بنائیں</value>
@@ -4534,9 +4534,6 @@
   <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
     <value>حذف شدہ</value>
   </data>
-  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
-    <value>فیچر</value>
-  </data>
   <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
     <value>تبدیلی</value>
   </data>
@@ -4560,9 +4557,6 @@
   </data>
   <data name="layerSettings_trackChanges_undone" xml:space="preserve">
     <value>{0} تبدیلیاں کالعدم کی گئیں۔</value>
-  </data>
-  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
-    <value>تبدیلیاں محفوظ ہو گئیں۔</value>
   </data>
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>تبدیلیاں محفوظ نہیں ہو سکیں:</value>

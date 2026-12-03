@@ -102,7 +102,7 @@
                             <Setter Property="StrokeThickness" Value="1"/>
                             <Setter Property="Effect">
                                 <Setter.Value>
-                                    <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation1"/>
+                                    <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation.Resting"/>
                                 </Setter.Value>
                             </Setter>
                             <!-- Default fill (deselected) -->

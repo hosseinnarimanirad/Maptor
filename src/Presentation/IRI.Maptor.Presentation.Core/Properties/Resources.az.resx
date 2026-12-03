@@ -218,7 +218,7 @@
     <value>İdxal qatı</value>
   </data>
   <data name="cmd_legend_moveUp" xml:space="preserve">
-    <value>Yuxarı keçin</value>
+    <value>Yuxarı köçür</value>
   </data>
   <data name="cmd_security_resetPassword" xml:space="preserve">
     <value>Parolu sıfırla</value>
@@ -428,7 +428,7 @@
     <value>Nümunə nöqtələri (ilk 50)</value>
   </data>
   <data name="dialog_geometryDetails_copy" xml:space="preserve">
-    <value>Kopyalayın</value>
+    <value>Kopyala</value>
   </data>
   <data name="dialog_geometryDetails_format" xml:space="preserve">
     <value>Format</value>
@@ -833,7 +833,7 @@
     <value>Axtarış qatı</value>
   </data>
   <data name="legend_selectAll" xml:space="preserve">
-    <value>Hamısını seçin</value>
+    <value>Hamısını seç</value>
   </data>
   <data name="manageAccount_changePassword" xml:space="preserve">
     <value>Şifrəni dəyiş</value>
@@ -1118,7 +1118,7 @@
     <value>SLD Stil Redaktoru</value>
   </data>
   <data name="sldEditor_common_export" xml:space="preserve">
-    <value>İxrac</value>
+    <value>İxrac et</value>
   </data>
   <data name="sldEditor_common_exportTooltip" xml:space="preserve">
     <value>SLD-ni Fayla ixrac edin</value>
@@ -2144,10 +2144,10 @@
     <value>Xətt</value>
   </data>
   <data name="sldEditor_symbolizer_moveDown" xml:space="preserve">
-    <value>Aşağı</value>
+    <value>Aşağı köçür</value>
   </data>
   <data name="sldEditor_symbolizer_moveUp" xml:space="preserve">
-    <value>Yuxarı</value>
+    <value>Yuxarı köçür</value>
   </data>
   <data name="sldEditor_symbolizer_none" xml:space="preserve">
     <value>Bu qayda hələ heç nə çəkmir. Aşağıdan simvol əlavə edin.</value>
@@ -2692,10 +2692,10 @@
   <data name="layerSettings_geometry_deleted" xml:space="preserve">
     <value>«{0}» silindi. Dəyişikliyi saxlamaq üçün yadda saxlayın.</value>
   </data>
-  <data name="layerSettings_geometry_saved" xml:space="preserve">
+  <data name="layerSettings_common_saved" xml:space="preserve">
     <value>Dəyişikliklər yadda saxlanıldı.</value>
   </data>
-  <data name="layerSettings_geometry_columnFeature" xml:space="preserve">
+  <data name="layerSettings_common_columnFeature" xml:space="preserve">
     <value>Obyekt</value>
   </data>
   <data name="layerSettings_geometry_columnProblem" xml:space="preserve">
@@ -3704,7 +3704,7 @@
     <value>Əlavə et</value>
   </data>
   <data name="layerStyles_copy" xml:space="preserve">
-    <value>Surətini çıxar</value>
+    <value>Kopyala</value>
   </data>
   <data name="layerStyles_edit" xml:space="preserve">
     <value>Redaktə et</value>
@@ -3713,10 +3713,10 @@
     <value>Standart et</value>
   </data>
   <data name="layerStyles_moveUp" xml:space="preserve">
-    <value>Yuxarı</value>
+    <value>Yuxarı köçür</value>
   </data>
   <data name="layerStyles_moveDown" xml:space="preserve">
-    <value>Aşağı</value>
+    <value>Aşağı köçür</value>
   </data>
   <data name="layerStyles_delete" xml:space="preserve">
     <value>Sil</value>
@@ -4534,9 +4534,6 @@
   <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
     <value>Silinib</value>
   </data>
-  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
-    <value>Obyekt</value>
-  </data>
   <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
     <value>Dəyişiklik</value>
   </data>
@@ -4560,9 +4557,6 @@
   </data>
   <data name="layerSettings_trackChanges_undone" xml:space="preserve">
     <value>{0} dəyişiklik geri alındı.</value>
-  </data>
-  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
-    <value>Dəyişikliklər yadda saxlanıldı.</value>
   </data>
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>Dəyişiklikləri yadda saxlamaq mümkün olmadı:</value>

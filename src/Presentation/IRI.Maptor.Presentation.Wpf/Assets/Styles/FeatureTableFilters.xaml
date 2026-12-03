@@ -61,7 +61,7 @@
                     <Border Background="{DynamicResource MahApps.Brushes.ThemeBackground}" BorderBrush="{DynamicResource MahApps.Brushes.Accent}"
                             BorderThickness="1" Padding="6" CornerRadius="4" MinWidth="180">
                         <Border.Effect>
-                            <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
+                            <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation.Floating"/>
                         </Border.Effect>
                         <ContentControl Content="{Binding}" Focusable="False"/>
                     </Border>

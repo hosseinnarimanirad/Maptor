@@ -86,7 +86,7 @@
     <value>डुप्लिकेट</value>
   </data>
   <data name="cmd_drawingLegendItem_edit" xml:space="preserve">
-    <value>संपादन करना</value>
+    <value>संपादित करें</value>
   </data>
   <data name="cmd_drawingLegendItem_envelope" xml:space="preserve">
     <value>लिफ़ाफ़ा</value>
@@ -116,10 +116,10 @@
     <value>अक्षांश/लंबा पाठ जोड़ें</value>
   </data>
   <data name="cmd_drawingLegend_moveDown" xml:space="preserve">
-    <value>नीचे की ओर</value>
+    <value>नीचे ले जाएँ</value>
   </data>
   <data name="cmd_drawingLegend_moveUp" xml:space="preserve">
-    <value>बढ़ाना</value>
+    <value>ऊपर ले जाएँ</value>
   </data>
   <data name="cmd_drawingLegend_openAll" xml:space="preserve">
     <value>सभी खोलें</value>
@@ -218,7 +218,7 @@
     <value>आयात परत</value>
   </data>
   <data name="cmd_legend_moveUp" xml:space="preserve">
-    <value>बढ़ाना</value>
+    <value>ऊपर ले जाएँ</value>
   </data>
   <data name="cmd_security_resetPassword" xml:space="preserve">
     <value>पासवर्ड रीसेट करें</value>
@@ -299,7 +299,7 @@
     <value>फ़ोल्डर ब्राउज़ करें...</value>
   </data>
   <data name="dialog_common_cancel" xml:space="preserve">
-    <value>रद्द करना</value>
+    <value>रद्द करें</value>
   </data>
   <data name="dialog_common_close" xml:space="preserve">
     <value>बंद करें</value>
@@ -335,7 +335,7 @@
     <value>फ़ाइल हटाएँ</value>
   </data>
   <data name="dialog_common_save" xml:space="preserve">
-    <value>बचाना</value>
+    <value>सहेजें</value>
   </data>
   <data name="dialog_common_xyOrder" xml:space="preserve">
     <value>एक्स/वाई ऑर्डर</value>
@@ -428,7 +428,7 @@
     <value>नमूना बिंदु (पहले 50)</value>
   </data>
   <data name="dialog_geometryDetails_copy" xml:space="preserve">
-    <value>प्रतिलिपि</value>
+    <value>कॉपी करें</value>
   </data>
   <data name="dialog_geometryDetails_format" xml:space="preserve">
     <value>प्रारूप</value>
@@ -470,7 +470,7 @@
     <value>फ़ाइल चुनें</value>
   </data>
   <data name="dialog_savefile_title" xml:space="preserve">
-    <value>बचाना</value>
+    <value>सहेजें</value>
   </data>
   <data name="dialog_showMessage_title" xml:space="preserve">
     <value>संदेश</value>
@@ -575,7 +575,7 @@
     <value>नया जोड़ो</value>
   </data>
   <data name="featureTable_delete" xml:space="preserve">
-    <value>मिटाना</value>
+    <value>हटाएँ</value>
   </data>
   <data name="featureTable_editGeometry" xml:space="preserve">
     <value>ज्यामिति संपादित करें</value>
@@ -620,7 +620,7 @@
     <value>बिंदु हटाएँ</value>
   </data>
   <data name="geometryDetails_currentPoint_edit" xml:space="preserve">
-    <value>संपादन करना</value>
+    <value>संपादित करें</value>
   </data>
   <data name="geometryDetails_currentPoint_goToNextPage" xml:space="preserve">
     <value>अगले पृष्ठ पर जाएँ</value>
@@ -833,7 +833,7 @@
     <value>खोज परत</value>
   </data>
   <data name="legend_selectAll" xml:space="preserve">
-    <value>सबका चयन करें</value>
+    <value>सभी चुनें</value>
   </data>
   <data name="manageAccount_changePassword" xml:space="preserve">
     <value>पासवर्ड बदलें</value>
@@ -926,7 +926,7 @@
     <value>ड्राइंग आइटम में कनवर्ट करें</value>
   </data>
   <data name="mapPanel_edit_delete" xml:space="preserve">
-    <value>मिटाना</value>
+    <value>हटाएँ</value>
   </data>
   <data name="mapPanel_edit_finish" xml:space="preserve">
     <value>संपादित करें समाप्त करें</value>
@@ -1118,7 +1118,7 @@
     <value>एसएलडी शैली संपादक</value>
   </data>
   <data name="sldEditor_common_export" xml:space="preserve">
-    <value>निर्यात</value>
+    <value>निर्यात करें</value>
   </data>
   <data name="sldEditor_common_exportTooltip" xml:space="preserve">
     <value>फ़ाइल में SLD निर्यात करें</value>
@@ -2692,10 +2692,10 @@
   <data name="layerSettings_geometry_deleted" xml:space="preserve">
     <value>"{0}" हटाया गया। बदलाव रखने के लिए सहेजें।</value>
   </data>
-  <data name="layerSettings_geometry_saved" xml:space="preserve">
+  <data name="layerSettings_common_saved" xml:space="preserve">
     <value>बदलाव सहेजे गए।</value>
   </data>
-  <data name="layerSettings_geometry_columnFeature" xml:space="preserve">
+  <data name="layerSettings_common_columnFeature" xml:space="preserve">
     <value>फ़ीचर</value>
   </data>
   <data name="layerSettings_geometry_columnProblem" xml:space="preserve">
@@ -4534,9 +4534,6 @@
   <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
     <value>हटाया गया</value>
   </data>
-  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
-    <value>फ़ीचर</value>
-  </data>
   <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
     <value>परिवर्तन</value>
   </data>
@@ -4560,9 +4557,6 @@
   </data>
   <data name="layerSettings_trackChanges_undone" xml:space="preserve">
     <value>{0} परिवर्तन पूर्ववत किए गए।</value>
-  </data>
-  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
-    <value>बदलाव सहेजे गए।</value>
   </data>
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>परिवर्तन सहेजे नहीं जा सके:</value>

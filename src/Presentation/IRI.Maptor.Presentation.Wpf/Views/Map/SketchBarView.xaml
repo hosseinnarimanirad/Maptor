@@ -66,7 +66,7 @@
     <Border x:Name="bar" CornerRadius="6" BorderThickness="1" MinWidth="420" VerticalAlignment="Top" HorizontalAlignment="Center"
             Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
             BorderBrush="{DynamicResource IRI.Maptor.Brushes.Surface.Border}"
-            Effect="{StaticResource IRI.Maptor.Effects.Elevation2}"
+            Effect="{StaticResource IRI.Maptor.Effects.Elevation.Floating}"
             Margin="0,8,0,0">
         <Border.RenderTransform>
             <TranslateTransform x:Name="barOffset"/>
@@ -149,7 +149,7 @@
                                     DataContext="{Binding SketchBar.Snapping}"
                                     FlowDirection="{Binding Path=CurrentFlowDirection, Source={x:Static localization:LocalizationManager.Instance}}">
                                 <Border.Effect>
-                                    <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
+                                    <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation.Floating"/>
                                 </Border.Effect>
                                 <StackPanel Margin="2">
                                     <StackPanel.Resources>

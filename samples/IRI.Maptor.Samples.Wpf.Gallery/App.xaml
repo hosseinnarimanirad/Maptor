@@ -47,7 +47,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Gray8}" />
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="CornerRadius" Value="{StaticResource IRI.Maptor.Styles.CornerRadius.Surface}" />
-                <Setter Property="Effect" Value="{StaticResource IRI.Maptor.Effects.Elevation3}" />
+                <Setter Property="Effect" Value="{StaticResource IRI.Maptor.Effects.Elevation.Overlay}" />
                 <Setter Property="TextElement.Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}" />
             </Style>
             <!-- A read-out floating over the map: the on-map palette, legible over any imagery in either theme -->
@@ -57,7 +57,7 @@
                 <Setter Property="BorderBrush" Value="{StaticResource IRI.Maptor.Brushes.OnMap.Border}" />
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="CornerRadius" Value="{StaticResource IRI.Maptor.Styles.CornerRadius.Surface}" />
-                <Setter Property="Effect" Value="{StaticResource IRI.Maptor.Effects.Elevation2}" />
+                <Setter Property="Effect" Value="{StaticResource IRI.Maptor.Effects.Elevation.Floating}" />
                 <Setter Property="TextElement.Foreground" Value="{StaticResource IRI.Maptor.Brushes.OnMap.Text}" />
             </Style>
             <!-- Secondary text: how to use the sample, a status line -->

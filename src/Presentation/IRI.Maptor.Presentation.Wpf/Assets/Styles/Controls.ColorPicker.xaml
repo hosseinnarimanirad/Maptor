@@ -131,7 +131,7 @@
                            IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
                         <Grid Margin="8,2,8,12">
                             <Border CornerRadius="12" Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
-                                    Effect="{StaticResource IRI.Maptor.Effects.Elevation3}"/>
+                                    Effect="{StaticResource IRI.Maptor.Effects.Elevation.Overlay}"/>
                             <Border CornerRadius="12" Padding="12" BorderThickness="1"
                                     Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
                                     BorderBrush="{DynamicResource MahApps.Brushes.Gray8}">

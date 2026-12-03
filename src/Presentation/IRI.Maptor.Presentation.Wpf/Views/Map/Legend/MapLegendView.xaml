@@ -435,7 +435,7 @@
                     <Border Style="{StaticResource IRI.Maptor.Styles.Border.Popup}"
                         DataContext="{Binding LegendViewModel, ElementName=root}">
                         <Border.Effect>
-                            <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
+                            <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation.Floating"/>
                         </Border.Effect>
                         <DockPanel>
                             <Border DockPanel.Dock="Top" Padding="2,0,2,4" Margin="0,0,0,2"
@@ -509,7 +509,7 @@
                             DataContext="{Binding DataContext, ElementName=root}"
                             x:Name="importLayerBorder">
                         <Border.Effect>
-                            <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
+                            <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation.Floating"/>
                         </Border.Effect>
                         <!--three ways in, as in the ribbon: a file of any supported format, pasted text, or a file geodatabase (a folder)-->
                         <StackPanel>

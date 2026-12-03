@@ -408,7 +408,7 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
 
             // a save that was refused or cancelled leaves the changes where they were
             if (!HasChanges)
-                StatusMessage = L("layerSettings_trackChanges_saved");
+                StatusMessage = L("layerSettings_common_saved");
         }
         catch (Exception ex)
         {

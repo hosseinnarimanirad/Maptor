@@ -36,7 +36,7 @@
                 Background="{StaticResource IRI.Maptor.Brushes.OnMap.Surface}"
                 BorderBrush="{StaticResource IRI.Maptor.Brushes.OnMap.Border}" BorderThickness="1"
                 CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Surface}"
-                Effect="{StaticResource IRI.Maptor.Effects.Elevation2}">
+                Effect="{StaticResource IRI.Maptor.Effects.Elevation.Floating}">
             <StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                     <iconPacks:PackIconMaterial Kind="WeatherNight" Width="16" Height="16" VerticalAlignment="Center"
@@ -99,7 +99,7 @@
         <Border x:Name="clickHint" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="16" Padding="12,7"
                 Background="{StaticResource IRI.Maptor.Brushes.OnMap.Surface}"
                 BorderBrush="{StaticResource IRI.Maptor.Brushes.OnMap.Border}" BorderThickness="1" CornerRadius="16"
-                Effect="{StaticResource IRI.Maptor.Effects.Elevation2}" IsHitTestVisible="False">
+                Effect="{StaticResource IRI.Maptor.Effects.Elevation.Floating}" IsHitTestVisible="False">
             <StackPanel Orientation="Horizontal">
                 <iconPacks:PackIconMaterial Kind="CursorDefaultClickOutline" Width="14" Height="14" VerticalAlignment="Center"
                                             Foreground="{StaticResource IRI.Maptor.Brushes.OnMap.Text}" Margin="0,0,8,0" />

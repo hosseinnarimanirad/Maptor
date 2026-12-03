@@ -93,7 +93,7 @@
             Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
             BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="1"
             CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Surface}"
-            Effect="{StaticResource IRI.Maptor.Effects.Elevation3}"
+            Effect="{StaticResource IRI.Maptor.Effects.Elevation.Overlay}"
             TextElement.Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}">
         <Grid>
             <Grid.RowDefinitions>

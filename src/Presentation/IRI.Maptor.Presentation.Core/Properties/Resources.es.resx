@@ -116,10 +116,10 @@
     <value>Añadir texto Lat/Long</value>
   </data>
   <data name="cmd_drawingLegend_moveDown" xml:space="preserve">
-    <value>Mover abajo</value>
+    <value>Bajar</value>
   </data>
   <data name="cmd_drawingLegend_moveUp" xml:space="preserve">
-    <value>Mover arriba</value>
+    <value>Subir</value>
   </data>
   <data name="cmd_drawingLegend_openAll" xml:space="preserve">
     <value>Abrir todo</value>
@@ -575,7 +575,7 @@
     <value>Agregar nuevo</value>
   </data>
   <data name="featureTable_delete" xml:space="preserve">
-    <value>Borrar</value>
+    <value>Eliminar</value>
   </data>
   <data name="featureTable_editGeometry" xml:space="preserve">
     <value>Editar geometría</value>
@@ -926,7 +926,7 @@
     <value>Convertir a elemento de dibujo</value>
   </data>
   <data name="mapPanel_edit_delete" xml:space="preserve">
-    <value>Borrar</value>
+    <value>Eliminar</value>
   </data>
   <data name="mapPanel_edit_finish" xml:space="preserve">
     <value>Terminar de editar</value>
@@ -2692,10 +2692,10 @@
   <data name="layerSettings_geometry_deleted" xml:space="preserve">
     <value>«{0}» eliminada. Guarde para conservar el cambio.</value>
   </data>
-  <data name="layerSettings_geometry_saved" xml:space="preserve">
+  <data name="layerSettings_common_saved" xml:space="preserve">
     <value>Cambios guardados.</value>
   </data>
-  <data name="layerSettings_geometry_columnFeature" xml:space="preserve">
+  <data name="layerSettings_common_columnFeature" xml:space="preserve">
     <value>Entidad</value>
   </data>
   <data name="layerSettings_geometry_columnProblem" xml:space="preserve">
@@ -4534,9 +4534,6 @@
   <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
     <value>Eliminado</value>
   </data>
-  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
-    <value>Entidad</value>
-  </data>
   <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
     <value>Cambio</value>
   </data>
@@ -4560,9 +4557,6 @@
   </data>
   <data name="layerSettings_trackChanges_undone" xml:space="preserve">
     <value>{0} cambios deshechos.</value>
-  </data>
-  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
-    <value>Cambios guardados.</value>
   </data>
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>No se pudieron guardar los cambios:</value>

@@ -16,19 +16,19 @@
         than constructing a new effect per element.-->
 
     <!--a resting surface barely lifted off its parent: a legend swatch, a pressed-in chip-->
-    <DropShadowEffect x:Key="IRI.Maptor.Effects.Elevation1"
+    <DropShadowEffect x:Key="IRI.Maptor.Effects.Elevation.Resting"
                       BlurRadius="2" ShadowDepth="1" Direction="270"
                       Opacity="0.25" Color="Black" RenderingBias="Performance" po:Freeze="True"/>
 
     <!--a floating panel: a filter popup, a flyout, a legend card over the map. Black at 25% renders
         as dark as the Gray-at-50% these pop-ups used before on a white background, and stays a
         shadow on a dark one, where grey would glow.-->
-    <DropShadowEffect x:Key="IRI.Maptor.Effects.Elevation2"
+    <DropShadowEffect x:Key="IRI.Maptor.Effects.Elevation.Floating"
                       BlurRadius="8" ShadowDepth="2" Direction="270"
                       Opacity="0.25" Color="Black" RenderingBias="Performance" po:Freeze="True"/>
 
     <!--a modal-ish overlay that must read as clearly above everything else-->
-    <DropShadowEffect x:Key="IRI.Maptor.Effects.Elevation3"
+    <DropShadowEffect x:Key="IRI.Maptor.Effects.Elevation.Overlay"
                       BlurRadius="12" ShadowDepth="3" Direction="270"
                       Opacity="0.4" Color="Black" RenderingBias="Performance" po:Freeze="True"/>
 

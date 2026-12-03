@@ -218,7 +218,7 @@
     <value>Camada de importação</value>
   </data>
   <data name="cmd_legend_moveUp" xml:space="preserve">
-    <value>Subir</value>
+    <value>Mover para cima</value>
   </data>
   <data name="cmd_security_resetPassword" xml:space="preserve">
     <value>Redefinir Senha</value>
@@ -428,7 +428,7 @@
     <value>Pontos de amostra (primeiros 50)</value>
   </data>
   <data name="dialog_geometryDetails_copy" xml:space="preserve">
-    <value>Cópia</value>
+    <value>Copiar</value>
   </data>
   <data name="dialog_geometryDetails_format" xml:space="preserve">
     <value>Formatar</value>
@@ -470,7 +470,7 @@
     <value>Selecionar ficheiro</value>
   </data>
   <data name="dialog_savefile_title" xml:space="preserve">
-    <value>Guardar</value>
+    <value>Salvar</value>
   </data>
   <data name="dialog_showMessage_title" xml:space="preserve">
     <value>Mensagem</value>
@@ -2692,10 +2692,10 @@
   <data name="layerSettings_geometry_deleted" xml:space="preserve">
     <value>"{0}" excluída. Salve para manter a alteração.</value>
   </data>
-  <data name="layerSettings_geometry_saved" xml:space="preserve">
+  <data name="layerSettings_common_saved" xml:space="preserve">
     <value>Alterações salvas.</value>
   </data>
-  <data name="layerSettings_geometry_columnFeature" xml:space="preserve">
+  <data name="layerSettings_common_columnFeature" xml:space="preserve">
     <value>Feição</value>
   </data>
   <data name="layerSettings_geometry_columnProblem" xml:space="preserve">
@@ -4534,9 +4534,6 @@
   <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
     <value>Excluído</value>
   </data>
-  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
-    <value>Feição</value>
-  </data>
   <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
     <value>Alteração</value>
   </data>
@@ -4560,9 +4557,6 @@
   </data>
   <data name="layerSettings_trackChanges_undone" xml:space="preserve">
     <value>{0} alterações desfeitas.</value>
-  </data>
-  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
-    <value>Alterações salvas.</value>
   </data>
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>Não foi possível salvar as alterações:</value>

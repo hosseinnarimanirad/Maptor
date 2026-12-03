@@ -47,7 +47,7 @@
                                                      Stroke="{TemplateBinding Property=BorderBrush}"
                                                      StrokeThickness="{TemplateBinding Property=BorderThickness}">
                                                 <Ellipse.Effect>
-                                                    <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation1"/>
+                                                    <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation.Resting"/>
                                                 </Ellipse.Effect>
                                             </Ellipse>
                                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -759,7 +759,7 @@
                             AllowsTransparency="True" VerticalOffset="-10">
                             <!--Loaded="pendingChangesPopup_Loaded" Opened="pendingChangesPopup_Opened">-->
                             <Popup.Effect>
-                                <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation3"/>
+                                <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation.Overlay"/>
                             </Popup.Effect>
                             <Popup.Style>
                                 <Style TargetType="Popup"  >
@@ -908,7 +908,7 @@
                                IsOpen="{Binding IsSymbologyDetailsOpen, Mode=TwoWay}"
                                AllowsTransparency="True" HorizontalOffset="4" VerticalOffset="-10">
                             <Popup.Effect>
-                                <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
+                                <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation.Floating"/>
                             </Popup.Effect>
                             <Border Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
                                     BorderBrush="{DynamicResource MahApps.Brushes.Gray8}"

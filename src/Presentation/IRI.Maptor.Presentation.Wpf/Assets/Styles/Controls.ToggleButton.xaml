@@ -31,7 +31,7 @@
                                   Stroke="{TemplateBinding BorderBrush}"
                                   StrokeThickness="{TemplateBinding BorderThickness}">
                             <Ellipse.Effect>
-                                <DynamicResource ResourceKey="IRI.Maptor.Effects.Elevation1"/>
+                                <DynamicResource ResourceKey="IRI.Maptor.Effects.Elevation.Resting"/>
                             </Ellipse.Effect>
                         </Ellipse>
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -101,7 +101,7 @@
                                 Stroke="{TemplateBinding BorderBrush}"
                                 StrokeThickness="{TemplateBinding BorderThickness}">
                             <Ellipse.Effect>
-                                <DynamicResource ResourceKey="IRI.Maptor.Effects.Elevation1"/>
+                                <DynamicResource ResourceKey="IRI.Maptor.Effects.Elevation.Resting"/>
                             </Ellipse.Effect>
                         </Ellipse>
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>

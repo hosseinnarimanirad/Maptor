@@ -364,7 +364,7 @@ public class LayerSettings_GeometryViewModel : ViewModelBase
             else if (_layer?.DataSource is IEditableVectorDataSource editable)
                 await editable.SaveChangesAsync();
 
-            StatusMessage = Localize("layerSettings_geometry_saved");
+            StatusMessage = Localize("layerSettings_common_saved");
         }
         catch (Exception ex)
         {

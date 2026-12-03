@@ -116,10 +116,10 @@
     <value>إضافة نص خط العرض/الطول</value>
   </data>
   <data name="cmd_drawingLegend_moveDown" xml:space="preserve">
-    <value>تحريك لأسفل</value>
+    <value>نقل لأسفل</value>
   </data>
   <data name="cmd_drawingLegend_moveUp" xml:space="preserve">
-    <value>تحريك لأعلى</value>
+    <value>نقل لأعلى</value>
   </data>
   <data name="cmd_drawingLegend_openAll" xml:space="preserve">
     <value>فتح الكل</value>
@@ -218,7 +218,7 @@
     <value>طبقة الاستيراد</value>
   </data>
   <data name="cmd_legend_moveUp" xml:space="preserve">
-    <value>تحرك للأعلى</value>
+    <value>نقل لأعلى</value>
   </data>
   <data name="cmd_security_resetPassword" xml:space="preserve">
     <value>إعادة تعيين كلمة المرور</value>
@@ -428,7 +428,7 @@
     <value>نقاط العينة (أول 50 نقطة)</value>
   </data>
   <data name="dialog_geometryDetails_copy" xml:space="preserve">
-    <value>ينسخ</value>
+    <value>نسخ</value>
   </data>
   <data name="dialog_geometryDetails_format" xml:space="preserve">
     <value>شكل</value>
@@ -575,7 +575,7 @@
     <value>أضف جديدا</value>
   </data>
   <data name="featureTable_delete" xml:space="preserve">
-    <value>يمسح</value>
+    <value>حذف</value>
   </data>
   <data name="featureTable_editGeometry" xml:space="preserve">
     <value>تحرير الهندسة</value>
@@ -620,7 +620,7 @@
     <value>حذف النقطة</value>
   </data>
   <data name="geometryDetails_currentPoint_edit" xml:space="preserve">
-    <value>يحرر</value>
+    <value>تحرير</value>
   </data>
   <data name="geometryDetails_currentPoint_goToNextPage" xml:space="preserve">
     <value>الانتقال إلى الصفحة التالية</value>
@@ -833,7 +833,7 @@
     <value>طبقة البحث</value>
   </data>
   <data name="legend_selectAll" xml:space="preserve">
-    <value>حدد الكل</value>
+    <value>تحديد الكل</value>
   </data>
   <data name="manageAccount_changePassword" xml:space="preserve">
     <value>تغيير كلمة المرور</value>
@@ -926,7 +926,7 @@
     <value>تحويل إلى عنصر الرسم</value>
   </data>
   <data name="mapPanel_edit_delete" xml:space="preserve">
-    <value>يمسح</value>
+    <value>حذف</value>
   </data>
   <data name="mapPanel_edit_finish" xml:space="preserve">
     <value>إنهاء التحرير</value>
@@ -1118,13 +1118,13 @@
     <value>محرر نمط SLD</value>
   </data>
   <data name="sldEditor_common_export" xml:space="preserve">
-    <value>يصدّر</value>
+    <value>تصدير</value>
   </data>
   <data name="sldEditor_common_exportTooltip" xml:space="preserve">
     <value>تصدير SLD إلى ملف</value>
   </data>
   <data name="sldEditor_common_filter" xml:space="preserve">
-    <value>فلتر</value>
+    <value>تصفية</value>
   </data>
   <data name="sldEditor_common_geometryProperty" xml:space="preserve">
     <value>خاصية الهندسة:</value>
@@ -2144,10 +2144,10 @@
     <value>خط</value>
   </data>
   <data name="sldEditor_symbolizer_moveDown" xml:space="preserve">
-    <value>نقل للأسفل</value>
+    <value>نقل لأسفل</value>
   </data>
   <data name="sldEditor_symbolizer_moveUp" xml:space="preserve">
-    <value>نقل للأعلى</value>
+    <value>نقل لأعلى</value>
   </data>
   <data name="sldEditor_symbolizer_none" xml:space="preserve">
     <value>لا ترسم هذه القاعدة شيئًا بعد. أضف رمزًا في الأسفل.</value>
@@ -2692,10 +2692,10 @@
   <data name="layerSettings_geometry_deleted" xml:space="preserve">
     <value>تم حذف «{0}». احفظ للإبقاء على التغيير.</value>
   </data>
-  <data name="layerSettings_geometry_saved" xml:space="preserve">
+  <data name="layerSettings_common_saved" xml:space="preserve">
     <value>تم حفظ التغييرات.</value>
   </data>
-  <data name="layerSettings_geometry_columnFeature" xml:space="preserve">
+  <data name="layerSettings_common_columnFeature" xml:space="preserve">
     <value>المعلم</value>
   </data>
   <data name="layerSettings_geometry_columnProblem" xml:space="preserve">
@@ -3713,10 +3713,10 @@
     <value>تعيين كافتراضي</value>
   </data>
   <data name="layerStyles_moveUp" xml:space="preserve">
-    <value>تحريك لأعلى</value>
+    <value>نقل لأعلى</value>
   </data>
   <data name="layerStyles_moveDown" xml:space="preserve">
-    <value>تحريك لأسفل</value>
+    <value>نقل لأسفل</value>
   </data>
   <data name="layerStyles_delete" xml:space="preserve">
     <value>حذف</value>
@@ -4534,9 +4534,6 @@
   <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
     <value>محذوف</value>
   </data>
-  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
-    <value>المعلم</value>
-  </data>
   <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
     <value>التغيير</value>
   </data>
@@ -4560,9 +4557,6 @@
   </data>
   <data name="layerSettings_trackChanges_undone" xml:space="preserve">
     <value>تم التراجع عن {0} تغييرات.</value>
-  </data>
-  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
-    <value>تم حفظ التغييرات.</value>
   </data>
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>تعذّر حفظ التغييرات:</value>

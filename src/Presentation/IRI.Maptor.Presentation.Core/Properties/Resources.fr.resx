@@ -116,10 +116,10 @@
     <value>Ajouter texte Lat/Long</value>
   </data>
   <data name="cmd_drawingLegend_moveDown" xml:space="preserve">
-    <value>Déplacer vers le bas</value>
+    <value>Descendre</value>
   </data>
   <data name="cmd_drawingLegend_moveUp" xml:space="preserve">
-    <value>Déplacer vers le haut</value>
+    <value>Monter</value>
   </data>
   <data name="cmd_drawingLegend_openAll" xml:space="preserve">
     <value>Tout ouvrir</value>
@@ -428,7 +428,7 @@
     <value>Points d'échantillon (50 premiers)</value>
   </data>
   <data name="dialog_geometryDetails_copy" xml:space="preserve">
-    <value>Copie</value>
+    <value>Copier</value>
   </data>
   <data name="dialog_geometryDetails_format" xml:space="preserve">
     <value>Format</value>
@@ -2692,10 +2692,10 @@
   <data name="layerSettings_geometry_deleted" xml:space="preserve">
     <value>« {0} » supprimée. Enregistrez pour conserver la modification.</value>
   </data>
-  <data name="layerSettings_geometry_saved" xml:space="preserve">
+  <data name="layerSettings_common_saved" xml:space="preserve">
     <value>Modifications enregistrées.</value>
   </data>
-  <data name="layerSettings_geometry_columnFeature" xml:space="preserve">
+  <data name="layerSettings_common_columnFeature" xml:space="preserve">
     <value>Entité</value>
   </data>
   <data name="layerSettings_geometry_columnProblem" xml:space="preserve">
@@ -4534,9 +4534,6 @@
   <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
     <value>Supprimé</value>
   </data>
-  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
-    <value>Entité</value>
-  </data>
   <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
     <value>Modification</value>
   </data>
@@ -4560,9 +4557,6 @@
   </data>
   <data name="layerSettings_trackChanges_undone" xml:space="preserve">
     <value>{0} modifications annulées.</value>
-  </data>
-  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
-    <value>Modifications enregistrées.</value>
   </data>
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>Les modifications n'ont pas pu être enregistrées :</value>

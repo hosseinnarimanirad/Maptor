@@ -3807,18 +3807,18 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Changes saved..
         /// </summary>
-        public static string layerSettings_geometry_saved {
+        public static string layerSettings_common_saved {
             get {
-                return ResourceManager.GetString("layerSettings_geometry_saved", resourceCulture);
+                return ResourceManager.GetString("layerSettings_common_saved", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Feature.
         /// </summary>
-        public static string layerSettings_geometry_columnFeature {
+        public static string layerSettings_common_columnFeature {
             get {
-                return ResourceManager.GetString("layerSettings_geometry_columnFeature", resourceCulture);
+                return ResourceManager.GetString("layerSettings_common_columnFeature", resourceCulture);
             }
         }
         
@@ -5155,15 +5155,6 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Feature.
-        /// </summary>
-        public static string layerSettings_trackChanges_columnFeature {
-            get {
-                return ResourceManager.GetString("layerSettings_trackChanges_columnFeature", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Change.
         /// </summary>
         public static string layerSettings_trackChanges_columnChange {
@@ -5232,15 +5223,6 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string layerSettings_trackChanges_undone {
             get {
                 return ResourceManager.GetString("layerSettings_trackChanges_undone", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Changes saved..
-        /// </summary>
-        public static string layerSettings_trackChanges_saved {
-            get {
-                return ResourceManager.GetString("layerSettings_trackChanges_saved", resourceCulture);
             }
         }
         

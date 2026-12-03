@@ -119,7 +119,7 @@
     <value>Տեղափոխել ներքև</value>
   </data>
   <data name="cmd_drawingLegend_moveUp" xml:space="preserve">
-    <value>Տեղափոխել վեր</value>
+    <value>Տեղափոխել վերև</value>
   </data>
   <data name="cmd_drawingLegend_openAll" xml:space="preserve">
     <value>Բացել բոլորը</value>
@@ -218,7 +218,7 @@
     <value>Ներմուծման շերտ</value>
   </data>
   <data name="cmd_legend_moveUp" xml:space="preserve">
-    <value>Շարժվեք վերև</value>
+    <value>Տեղափոխել վերև</value>
   </data>
   <data name="cmd_security_resetPassword" xml:space="preserve">
     <value>Վերականգնել գաղտնաբառը</value>
@@ -2144,10 +2144,10 @@
     <value>Գիծ</value>
   </data>
   <data name="sldEditor_symbolizer_moveDown" xml:space="preserve">
-    <value>Ներքև</value>
+    <value>Տեղափոխել ներքև</value>
   </data>
   <data name="sldEditor_symbolizer_moveUp" xml:space="preserve">
-    <value>Վերև</value>
+    <value>Տեղափոխել վերև</value>
   </data>
   <data name="sldEditor_symbolizer_none" xml:space="preserve">
     <value>Այս կանոնը դեռ ոչինչ չի նկարում։ Ավելացրեք նշան ներքևում։</value>
@@ -2692,10 +2692,10 @@
   <data name="layerSettings_geometry_deleted" xml:space="preserve">
     <value>«{0}»-ը ջնջվեց։ Պահպանեք՝ փոփոխությունը պահելու համար։</value>
   </data>
-  <data name="layerSettings_geometry_saved" xml:space="preserve">
+  <data name="layerSettings_common_saved" xml:space="preserve">
     <value>Փոփոխությունները պահպանվեցին։</value>
   </data>
-  <data name="layerSettings_geometry_columnFeature" xml:space="preserve">
+  <data name="layerSettings_common_columnFeature" xml:space="preserve">
     <value>Օբյեկտ</value>
   </data>
   <data name="layerSettings_geometry_columnProblem" xml:space="preserve">
@@ -3713,7 +3713,7 @@
     <value>Դարձնել լռելյայն</value>
   </data>
   <data name="layerStyles_moveUp" xml:space="preserve">
-    <value>Տեղափոխել վեր</value>
+    <value>Տեղափոխել վերև</value>
   </data>
   <data name="layerStyles_moveDown" xml:space="preserve">
     <value>Տեղափոխել ներքև</value>
@@ -4534,9 +4534,6 @@
   <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
     <value>Ջնջված</value>
   </data>
-  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
-    <value>Օբյեկտ</value>
-  </data>
   <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
     <value>Փոփոխություն</value>
   </data>
@@ -4560,9 +4557,6 @@
   </data>
   <data name="layerSettings_trackChanges_undone" xml:space="preserve">
     <value>{0} փոփոխություն հետարկվեց։</value>
-  </data>
-  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
-    <value>Փոփոխությունները պահպանվեցին։</value>
   </data>
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>Փոփոխությունները չհաջողվեց պահպանել՝</value>

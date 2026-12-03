@@ -1030,7 +1030,7 @@
     <value>جدید اضافه کنید</value>
   </data>
   <data name="featureTable_delete" xml:space="preserve">
-    <value>حذف کنید</value>
+    <value>حذف</value>
   </data>
   <data name="featureTable_editGeometry" xml:space="preserve">
     <value>هندسه را ویرایش کنید</value>
@@ -1045,7 +1045,7 @@
     <value>شناسه:</value>
   </data>
   <data name="legend_selectAll" xml:space="preserve">
-    <value>همه را انتخاب کنید</value>
+    <value>انتخاب همه</value>
   </data>
   <data name="legend_clearAll" xml:space="preserve">
     <value>پاک کردن همه</value>
@@ -1120,7 +1120,7 @@
     <value>صادرات SLD به فایل</value>
   </data>
   <data name="sldEditor_common_export" xml:space="preserve">
-    <value>صادرات</value>
+    <value>خروجی گرفتن</value>
   </data>
   <data name="sldEditor_common_rules" xml:space="preserve">
     <value>قوانین</value>
@@ -1150,7 +1150,7 @@
     <value>محدوده مقیاس</value>
   </data>
   <data name="sldEditor_common_filter" xml:space="preserve">
-    <value>فیلتر کنید</value>
+    <value>فیلتر</value>
   </data>
   <data name="sldEditor_common_xmlPreview" xml:space="preserve">
     <value>پیش نمایش XML</value>
@@ -3642,10 +3642,10 @@
   <data name="layerSettings_geometry_deleted" xml:space="preserve">
     <value>«{0}» حذف شد. برای ماندگاری تغییر، ذخیره کنید.</value>
   </data>
-  <data name="layerSettings_geometry_saved" xml:space="preserve">
+  <data name="layerSettings_common_saved" xml:space="preserve">
     <value>تغییرات ذخیره شد.</value>
   </data>
-  <data name="layerSettings_geometry_columnFeature" xml:space="preserve">
+  <data name="layerSettings_common_columnFeature" xml:space="preserve">
     <value>عارضه</value>
   </data>
   <data name="layerSettings_geometry_columnProblem" xml:space="preserve">
@@ -4593,9 +4593,6 @@
   <data name="layerSettings_trackChanges_deleted" xml:space="preserve">
     <value>حذف شده</value>
   </data>
-  <data name="layerSettings_trackChanges_columnFeature" xml:space="preserve">
-    <value>عارضه</value>
-  </data>
   <data name="layerSettings_trackChanges_columnChange" xml:space="preserve">
     <value>تغییر</value>
   </data>
@@ -4619,9 +4616,6 @@
   </data>
   <data name="layerSettings_trackChanges_undone" xml:space="preserve">
     <value>{0} تغییر بازگردانی شد.</value>
-  </data>
-  <data name="layerSettings_trackChanges_saved" xml:space="preserve">
-    <value>تغییرات ذخیره شد.</value>
   </data>
   <data name="layerSettings_trackChanges_failed" xml:space="preserve">
     <value>ذخیرهٔ تغییرات انجام نشد:</value>
