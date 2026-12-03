@@ -81,6 +81,10 @@ internal sealed class MapGridLabelPlacer
     /// Which run the line belongs to. Empty for a single-plane grid; per zone and hemisphere for
     /// UTM, where the numbering genuinely restarts.
     /// </param>
+    /// <param name="principalLengthOf">
+    /// For a value written in two sizes: how many of the text's leading characters are full size.
+    /// Null when all of it is.
+    /// </param>
     internal void Place(
         List<List<Point>> parts,
         MapGridAxis axis,
@@ -89,7 +93,8 @@ internal sealed class MapGridLabelPlacer
         int? zone,
         long highPart,
         Func<bool, Point, string> text,
-        string groupKey)
+        string groupKey,
+        Func<string, int>? principalLengthOf = null)
     {
         if (kind == MapGridLineKind.Minor && !_options.LabelMinorLines)
             return;
@@ -130,7 +135,7 @@ internal sealed class MapGridLabelPlacer
 
             _runs[key] = highPart;
 
-            Labels.Add(new MapGridLabel(label, webMercator, axis, side, kind, isFull, value, zone));
+            Labels.Add(new MapGridLabel(label, webMercator, axis, side, kind, isFull, value, zone, principalLengthOf?.Invoke(label)));
 
             AddTick(parts, axis, side, value, zone);
 
@@ -146,7 +151,7 @@ internal sealed class MapGridLabelPlacer
     private bool TryTakeRoom(MapGridSide side, Point geodetic, Point webMercator, string label)
     {
         // The room belongs to the frame, not to this grid: grids built together share it.
-        if (!_frame.HasCollar)
+        if (!_frame.IsLaidOutInPixels)
             return _frame.Room.TryTakeAround(geodetic, _minSeparationX, _minSeparationY);
 
         // Measured in pixels, with the width the text will really take.
@@ -156,7 +161,7 @@ internal sealed class MapGridLabelPlacer
 
         var along = isHorizontal ? webMercator.X : webMercator.Y;
 
-        var half = (isHorizontal ? label.Length * _options.LabelCharacterWidth : _options.LabelHeight) * pixelSize / 2;
+        var half = (isHorizontal || _options.TurnSideValues ? label.Length * _options.LabelCharacterWidth : _options.LabelHeight) * pixelSize / 2;
 
         return _frame.Room.TryTakeInBand(side, along, half, _options.LabelGap * pixelSize);
     }

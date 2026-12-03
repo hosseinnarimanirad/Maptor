@@ -251,7 +251,10 @@ public abstract class RenderStrategy
                 if (!TryGetLabelPoint(feature, labels, out var labelPoint, out var isPoint))
                     continue;
 
-                LayOutLevelLabel(text, labelPoint.X, labelPoint.Y, isPoint ? pointDistance : null);
+                if (labels.LabelAngle != 0)
+                    LayOutTurnedLabel(text, labelPoint.X, labelPoint.Y, labels.LabelAngle);
+                else
+                    LayOutLevelLabel(text, labelPoint.X, labelPoint.Y, isPoint ? pointDistance : null);
             }
         }
 
@@ -297,6 +300,17 @@ public abstract class RenderStrategy
             draw(text, box, 0);
 
             return true;
+        }
+
+        // a label turned by a fixed angle (VisualParameters.LabelAngle), centred on its point
+        void LayOutTurnedLabel(string text, double x, double y, double angle)
+        {
+            var size = measure(text);
+
+            if (!placer.TryPlaceRotated(x, y, size.Width, size.Height, angle, placement))
+                return;
+
+            draw(text, new BoundingBox(x - size.Width / 2, y - size.Height / 2, x + size.Width / 2, y + size.Height / 2), angle);
         }
 
         void LayOutLineLabel(string text, LineLabelPath path)

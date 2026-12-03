@@ -42,6 +42,12 @@ public sealed record MapGridStyle(
     public double TickOpacity { get; init; } = 1.0;
 
     /// <summary>The line closing the collar on the inside.</summary>
+    /// <summary>The size of the zeros a metric value ends in, as a share of <c>FontSize</c>.</summary>
+    public double SmallDigitScale { get; init; } = 0.8;
+
+    /// <summary>The light outline around a value, in pixels: values are written on the map, over its lines.</summary>
+    public double HaloRadius { get; init; } = 1.3;
+
     /// <summary>The collar's line. Neutral: the collar belongs to every grid on the map, not to one.</summary>
     public string FrameHex { get; init; } = "#6B7280";
 

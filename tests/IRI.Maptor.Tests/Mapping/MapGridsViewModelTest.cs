@@ -115,7 +115,7 @@ public class MapGridsViewModelTest
 
             // All on the one layer: the weight the dialog edits, the casing, the subdivisions, the
             // principal lines, the seam, the collar's band, frame and ticks, and the values.
-            Assert.Equal(9, layer.Symbolizers.Count);
+            Assert.Equal(10, layer.Symbolizers.Count);
         });
     }
 
@@ -314,9 +314,9 @@ public class MapGridsViewModelTest
             Assert.Equal(0, geodetic.Definition.LabelTier);
             Assert.Equal(1, mgrs.Definition.LabelTier);
 
-            // They are laid out together: one collar, and the grid switched on first carries it.
-            Assert.Equal(1, CollarsDrawnBy(map, geodetic));
-            Assert.Equal(0, CollarsDrawnBy(map, mgrs));
+            // They are laid out together, the grid switched on first in first place.
+            Assert.Equal(0, PlaceAmongTheGrids(map, geodetic));
+            Assert.Equal(1, PlaceAmongTheGrids(map, mgrs));
 
             // It is not one of the remembered grids.
             Assert.Equal("geodetic", map.GeneralSettings.MapGrids_SelectedKeys);
@@ -324,25 +324,35 @@ public class MapGridsViewModelTest
             map.ToggleMgrsGridCommand.Execute(null);
 
             Assert.False(map.IsMgrsGridVisible);
-            Assert.Equal(1, CollarsDrawnBy(map, geodetic));
+            Assert.Equal(0, PlaceAmongTheGrids(map, geodetic));
         });
     }
 
-    /// <summary>How many collar frames a grid's layer draws for a view over Switzerland, 1100 px wide.</summary>
-    private static int CollarsDrawnBy(TestMap map, MapGridItemViewModel item)
-    {
-        var view = new BoundingBox(8.2, 47.2, 8.8, 47.6).Transform(MapProjects.GeodeticWgs84ToWebMercator);
-
-        var mapScale = ConversionHelper.PixelToMeterFactor / (view.Width / 1100);
-
-        return SourceOf(LayerOf(map, item)).GetAsFeatureSetAsync(mapScale, view).Result.Features
-            .Count(feature => (string)feature.Attributes[MapGridDataSource.KindFieldName] == MapGridDataSource.FrameKind);
-    }
+    /// <summary>
+    /// Where a grid stands among the grids it is laid out with: 0 for the one that keeps its values
+    /// along the bottom and the left, -1 for a grid that is not laid out with the others.
+    /// </summary>
+    private static int PlaceAmongTheGrids(TestMap map, MapGridItemViewModel item)
+        => SourceOf(LayerOf(map, item)).Composer!.Definitions.ToList().IndexOf(item.Definition);
 
     private static MapGridDataSource SourceOf(VectorLayer layer) => (MapGridDataSource)layer.DataSource;
 
     private static VectorLayer LayerOf(TestMap map, MapGridItemViewModel item)
         => map.Layers.OfType<VectorLayer>().Single(layer => (layer.DataSource as MapGridDataSource)?.Definition == item.Definition);
+
+    /// <summary>
+    /// A grid writes its values itself, in its own picture and with WPF text, rather than through
+    /// the map's shared label picture, which is drawn with GDI+ and came out heavier.
+    /// </summary>
+    [Fact]
+    public void AGridLayerWritesItsOwnLabels()
+    {
+        WpfTestHost.Run(() =>
+        {
+            Assert.True(MapGridLayers.Create(MapGridDefinition.Utm()).WritesItsOwnLabels);
+            Assert.True(MgrsGridLayers.Create("MGRS").WritesItsOwnLabels);
+        });
+    }
 
     /// <summary>
     /// The grid switched on first carries the collar. When it leaves, the next one takes it over,
@@ -361,14 +371,14 @@ public class MapGridsViewModelTest
             first.IsChecked = true;
             second.IsChecked = true;
 
-            Assert.Equal(1, CollarsDrawnBy(map, first));
-            Assert.Equal(0, CollarsDrawnBy(map, second));
+            Assert.Equal(0, PlaceAmongTheGrids(map, first));
+            Assert.Equal(1, PlaceAmongTheGrids(map, second));
 
             var before = map.RefreshCount;
 
             first.IsChecked = false;
 
-            Assert.Equal(1, CollarsDrawnBy(map, second));
+            Assert.Equal(0, PlaceAmongTheGrids(map, second));
             Assert.True(map.RefreshCount > before);
         });
     }
@@ -422,8 +432,8 @@ public class MapGridsViewModelTest
             Assert.Equal(0, first.Definition.LabelTier);
             Assert.Equal(1, second.Definition.LabelTier);
 
-            Assert.Equal(1, CollarsDrawnBy(map, first));
-            Assert.Equal(0, CollarsDrawnBy(map, second));
+            Assert.Equal(0, PlaceAmongTheGrids(map, first));
+            Assert.Equal(1, PlaceAmongTheGrids(map, second));
 
             Assert.Equal("geodetic,utm", map.GeneralSettings.MapGrids_SelectedKeys);
         });
@@ -451,7 +461,7 @@ public class MapGridsViewModelTest
 
             LayerOf(map, first).IsVisible = false;
 
-            Assert.Equal(1, CollarsDrawnBy(map, second));
+            Assert.Equal(0, PlaceAmongTheGrids(map, second));
             Assert.True(map.RefreshCount > before, "the other grids must be drawn again");
 
             // Still switched on: hiding is not removing.
@@ -459,8 +469,8 @@ public class MapGridsViewModelTest
 
             LayerOf(map, first).IsVisible = true;
 
-            Assert.Equal(1, CollarsDrawnBy(map, first));
-            Assert.Equal(0, CollarsDrawnBy(map, second));
+            Assert.Equal(0, PlaceAmongTheGrids(map, first));
+            Assert.Equal(1, PlaceAmongTheGrids(map, second));
         });
     }
 

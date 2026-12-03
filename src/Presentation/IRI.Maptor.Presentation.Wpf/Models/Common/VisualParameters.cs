@@ -294,6 +294,23 @@ public class VisualParameters : /*DependencyObject,*/ INotifyPropertyChanged
     public Brush? Halo { get; set; }
 
     /// <summary>
+    /// A character that, inside a label's text, marks where its smaller part begins: what follows
+    /// it is written at <see cref="SmallTextScale"/> of the font size, on the same baseline, and
+    /// the character itself is not written. Null (the default) for labels of one size.
+    /// </summary>
+    public char? SmallTextMarker { get; set; }
+
+    /// <summary>The size of the part after <see cref="SmallTextMarker"/>, as a share of the font size.</summary>
+    public double SmallTextScale { get; set; } = 0.75;
+
+    /// <summary>
+    /// The angle a label written at a fixed position (a point, or a placement that is not automatic)
+    /// is turned by around its centre, in degrees clockwise: -90 reads upwards. 0 (the default) for
+    /// level text. A label along a line takes the line's angle instead.
+    /// </summary>
+    public double LabelAngle { get; set; }
+
+    /// <summary>
     /// Where the label sits against its feature and what happens when the place is taken; null
     /// for the automatic placement (<see cref="LabelPlacementOptions"/>' defaults).
     /// </summary>
@@ -625,6 +642,9 @@ public class VisualParameters : /*DependencyObject,*/ INotifyPropertyChanged
         this.FontStyle = labelParameters.FontStyle;
         this.HaloRadius = labelParameters.HaloRadius;
         this.Halo = labelParameters.Halo;
+        this.SmallTextMarker = labelParameters.SmallTextMarker;
+        this.SmallTextScale = labelParameters.SmallTextScale;
+        this.LabelAngle = labelParameters.LabelAngle;
         this.LabelPlacement = labelParameters.LabelPlacement;
     }
 

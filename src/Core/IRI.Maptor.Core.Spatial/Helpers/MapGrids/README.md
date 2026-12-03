@@ -19,8 +19,11 @@ caller that needs to ask which square a position is in; a grid drawn on a map is
   Lambert conformal conic, cylindrical equal-area
 - Weights: principal lines at the chosen interval, round subdivisions between them, the edges of
   named blocks (MGRS 100 km squares), and the seams where a grid restarts
-- A **collar** for a grid drawn on a screen: a band of fixed pixel size along each edge that the
-  values are written in, with a tick where each numbered line meets it
+- For a grid drawn on a screen: values laid out in strips of fixed pixel size along the edges,
+  written on the map itself or, as an option, in a drawn band with a tick where each numbered
+  line meets it
+- Metric values in two sizes: the zeros a value ends in at the grid's interval are marked as its
+  small part (`MapGridLabel.PrincipalLength`)
 - Values written against all four edges: metric grids write the whole number of metres on every
   line, a graticule spells out the first value on each edge and abbreviates the rest
 - Intervals chosen from a ladder so they are always round numbers, and never coarsen as the view
@@ -108,12 +111,18 @@ composer.SetGrids(new[] { geodetic, utm });                         // in order 
 var grid = composer.Create(extent, utm, pixelSize);
 ```
 
-For a screen, say how large a pixel is and the values are laid out in a collar:
+For a screen, say how large a pixel is and the values are laid out in pixels, in strips along the
+edges. Ask for a band and the strips are drawn as a collar:
 
 ```csharp
 var pixelSize = extent.Width / 1200;     // Web Mercator units per pixel, for a view 1200 px wide
 
-var framed = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, pixelSize);
+var plain = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, pixelSize);
+
+// plain.Lines run to the edge of the view; plain.Labels sit 10 px in from every edge;
+// plain.Collar is null. A label whose Side is Left or Right is meant to be written turned.
+
+var framed = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), new MapGridOptions { ShowBand = true }, pixelSize);
 
 // framed.Collar.Bands -> four boxes, the band along each edge
 // framed.Collar.Inner -> the inside edge of the band; no grid line runs past it
@@ -131,14 +140,30 @@ five parts: 1 km → 200 m, 2 km → 500 m, 1° → 15′, 10′ → 2′.
 **Labels** are placed where a line crosses an anchor just inside the edge of the view, interpolated
 along the line so they stay in a straight row even where the lines themselves bow.
 
-**The collar.** Without a pixel size the anchor is a fraction of the view in from each edge and the
-lines run to the edge. With one, the view gets a collar of fixed size on the screen: a band 20 px
-deep along the top and bottom and 74 px wide up the sides (`MapGridOptions.BandDepth`,
-`SideBandWidth`). Lines stop at the inside of it, a short tick carries each numbered line into
-it, and the value is centred in the rest of the band. Nothing is written in the corners, which
-belong to two edges. A view too small to frame falls back to the layout without a collar.
+**The strips along the edges.** Without a pixel size the anchor is a fraction of the view in from
+each edge and the lines run to the edge. With one, the values are laid out in strips of fixed size
+on the screen, 20 px deep (`MapGridOptions.BandDepth`). Each value is centred in its strip, on its
+own line. Up the sides the values are meant to be written turned, reading upwards along the edge as
+the northings of a printed sheet do (`TurnSideValues`, the default): the strip is as narrow there as
+along the top, and a value takes its length of the edge, not its height. The engine only lays them
+out for it; the renderer turns every label whose `Side` is `Left` or `Right`. With `TurnSideValues`
+off they stay level, in a strip 74 px wide (`SideBandWidth`).
+Nothing is written in the corners, which belong to two edges. A view too small for the strips falls
+back to the layout without them.
 
-**Several grids share the one collar.** It is the same size however many grids there are. What
+By default nothing else is drawn there: the lines run to the edge of the view and the values are
+written on the map, which a renderer keeps readable with a halo. With `MapGridOptions.ShowBand` the
+strips are a drawn collar instead (`MapGrid.Collar`): the lines stop at the inside of it and a short
+tick carries each numbered line into it. The band covers the map under it, which is why it is not
+the default.
+
+**Metric values come in two parts.** On a 10 km grid every value ends in four zeros, which say
+nothing a neighbouring line does not also say; a printed sheet sets them small. A label carries how
+many of its leading characters are the value proper (`PrincipalLength`): `5,26` of `5,260,000`. The
+zeros are the ones the interval puts there, not the ones the value happens to end in, so the split
+is in the same place on every line.
+
+**Several grids share the same strips.** They are the same size however many grids there are. What
 keeps their values apart is the room they share (`MapGridLabelRoom`): grids built together are
 placed one after the other, and a value is left out where another grid's already is. Who gives way
 depends on the edge: along the bottom and up the left the grids take their room in the order given,

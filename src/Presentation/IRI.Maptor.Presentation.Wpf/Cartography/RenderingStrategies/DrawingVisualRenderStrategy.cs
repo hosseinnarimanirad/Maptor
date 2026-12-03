@@ -391,7 +391,15 @@ public class DrawingVisualRenderStrategy : RenderStrategy
 
                 laidOutText = text;
 
-                laidOut = new FormattedText(text, culture, flowDirection, typeface, fontSize, foreground, pixelsPerDip: 96);
+                // a label in two sizes: the part after the marker is smaller, the marker is not written
+                var smallFrom = labels.SmallTextMarker.HasValue ? text.IndexOf(labels.SmallTextMarker.Value) : -1;
+
+                var written = smallFrom >= 0 ? text.Remove(smallFrom, 1) : text;
+
+                laidOut = new FormattedText(written, culture, flowDirection, typeface, fontSize, foreground, pixelsPerDip: 96);
+
+                if (smallFrom >= 0 && smallFrom < written.Length)
+                    laidOut.SetFontSize(Math.Max(1, fontSize * labels.SmallTextScale), smallFrom, written.Length - smallFrom);
 
                 // the lines of a wrapped label are centred in its box; the box keeps the width of the longest line
                 if (text.IndexOf('\n') >= 0)

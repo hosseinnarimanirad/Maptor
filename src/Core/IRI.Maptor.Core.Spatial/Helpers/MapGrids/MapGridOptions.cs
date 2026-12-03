@@ -65,8 +65,30 @@ public sealed class MapGridOptions
     public double MinLabelSeparationY { get; set; } = 0.035;
 
     /// <summary>
-    /// The height of the band along the top and bottom of the view, in pixels: one row of values
-    /// and the tick under it. Only used when the caller says how large a pixel is.
+    /// Whether the values of a grid on a screen are written in a band of their own: a strip along
+    /// each edge that the lines stop at, with a tick where each numbered line meets it. Off by
+    /// default: the band covers the map under it, so the lines run to the edge of the view and the
+    /// values are written on the map, in the same places. The sizes below lay the values out either
+    /// way.
+    /// </summary>
+    public bool ShowBand { get; set; } = false;
+
+    /// <summary>
+    /// Whether the values up the left and right edges are meant to be written turned, reading
+    /// upwards along the edge, as the northings of a printed sheet are. They then need a strip
+    /// only <see cref="BandDepth"/> wide instead of <see cref="SideBandWidth"/>, and take their
+    /// length, not their height, of the edge. The engine only lays them out for it
+    /// (<see cref="MapGridLabel.Side"/> says which values to turn); the renderer does the turning.
+    /// </summary>
+    public bool TurnSideValues { get; set; } = true;
+
+    /// <summary>How wide the strip up each side is, in pixels.</summary>
+    public double SideStripWidth => TurnSideValues ? BandDepth : SideBandWidth;
+
+    /// <summary>
+    /// The height of the strip along the top and bottom of the view that the values are written
+    /// in, in pixels: one row of values, and the tick under it when there is a band. Only used when
+    /// the caller says how large a pixel is.
     /// </summary>
     public double BandDepth { get; set; } = 20;
 

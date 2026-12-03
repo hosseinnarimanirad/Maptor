@@ -60,6 +60,13 @@ public class MapGridDataSource : VectorDataSource
     /// <summary>The text itself; the label attribute of a label feature.</summary>
     public const string LabelFieldName = "Label";
 
+    /// <summary>
+    /// Marks, inside a label's text, where the part written smaller begins (the zeros a metric
+    /// value ends in; see <see cref="MapGridLabel.PrincipalLength"/>). A zero-width space: a
+    /// renderer that knows nothing of it draws the value in one size and no worse.
+    /// </summary>
+    public const char SmallTextMarker = '\u200B';
+
     /// <summary>Bottom, Top, Left or Right for a label; empty for a line.</summary>
     public const string SideFieldName = "Side";
 
@@ -203,7 +210,7 @@ public class MapGridDataSource : VectorDataSource
                     { AxisFieldName, label.Axis.ToString() },
                     { ValueFieldName, label.Value },
                     { ZoneFieldName, label.Zone ?? 0 },
-                    { LabelFieldName, label.Text },
+                    { LabelFieldName, label.PrincipalLength < label.Text.Length ? label.Text.Insert(label.PrincipalLength, SmallTextMarker.ToString()) : label.Text },
                     { SideFieldName, label.Side.ToString() },
                 },
             });

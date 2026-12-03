@@ -21,6 +21,9 @@ public class MapGridCollarTest
 {
     #region Helpers
 
+    /// <summary>The layout with a band drawn along the edges, which is not the default.</summary>
+    private static readonly MapGridOptions Banded = new MapGridOptions { ShowBand = true, TurnSideValues = false };
+
     private static BoundingBox WebMercator(double west, double south, double east, double north)
         => new BoundingBox(west, south, east, north).Transform(MapProjects.GeodeticWgs84ToWebMercator);
 
@@ -151,7 +154,7 @@ public class MapGridCollarTest
         if (kind == MapGridKind.Mgrs)
             definition.MajorInterval = 10_000;
 
-        var grid = MapGridHelper.Create(extent, definition, null, pixelSize);
+        var grid = MapGridHelper.Create(extent, definition, Banded, pixelSize);
 
         var collar = grid.Collar;
 
@@ -212,7 +215,7 @@ public class MapGridCollarTest
     {
         var extent = Around(8.5, 47.4, 1);
 
-        var grid = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, PixelSize(extent, 120));
+        var grid = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), Banded, PixelSize(extent, 120));
 
         Assert.Null(grid.Collar);
         Assert.NotEmpty(grid.Lines);
@@ -234,7 +237,7 @@ public class MapGridCollarTest
 
         var pixelSize = PixelSize(extent, widthInPixels);
 
-        var grid = MapGridHelper.Create(extent, MapGridDefinition.Utm(), null, pixelSize);
+        var grid = MapGridHelper.Create(extent, MapGridDefinition.Utm(), Banded, pixelSize);
 
         Assert.NotNull(grid.Collar);
 
@@ -271,7 +274,7 @@ public class MapGridCollarTest
 
         var mapScale = ConversionHelper.PixelToMeterFactor / PixelSize(extent, 1200);
 
-        var source = MapGridDataSource.Create(MapGridDefinition.Geodetic());
+        var source = MapGridDataSource.Create(MapGridDefinition.Geodetic(), Banded);
 
         var features = source.GetAsFeatureSetAsync(mapScale, extent).Result.Features;
 

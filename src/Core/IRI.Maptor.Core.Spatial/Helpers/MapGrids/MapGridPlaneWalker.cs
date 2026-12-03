@@ -175,7 +175,18 @@ internal static class MapGridPlaneWalker
             // highPart 0 for every line: a metric value is written out in full on every line, so
             // there is no abbreviated form for a rollover to interrupt. IsFull then marks simply
             // the first value written on each edge.
-            placer.Place(parts, axis, theKind, value, zone, highPart: 0, (_, _) => text, groupKey);
+            // The zeros every numbered line ends in are written small. A subdivision, where those
+            // are numbered too, does not end in them.
+            placer.Place(
+                parts,
+                axis,
+                theKind,
+                value,
+                zone,
+                highPart: 0,
+                (_, _) => text,
+                groupKey,
+                theKind == MapGridLineKind.Minor ? null : written => MapGridLabelFormatter.GetMetricPrincipalLength(written, major));
         }
     }
 

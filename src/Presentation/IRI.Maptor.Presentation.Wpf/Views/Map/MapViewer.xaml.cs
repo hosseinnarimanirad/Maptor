@@ -1794,8 +1794,8 @@ public partial class MapViewer : NotifiableUserControl
 
             // The labels of a layer of the map are not written into its own picture: those of all the layers
             // are placed together, in one picture above them (DrawLabelPictureAsync). A layer the map does not
-            // manage (a temporary one) keeps its labels to itself.
-            var joinsLabelPicture = RenderStrategy.HasLabels(layer.Symbolizers, mapScale) && _layerManager.HasLayer(layer.LayerId);
+            // manage (a temporary one) keeps its labels to itself, and so does one that asks to.
+            var joinsLabelPicture = RenderStrategy.HasLabels(layer.Symbolizers, mapScale) && _layerManager.HasLayer(layer.LayerId) && !layer.WritesItsOwnLabels;
 
             renderingStrategy.LeaveLabelsOut = joinsLabelPicture;
 

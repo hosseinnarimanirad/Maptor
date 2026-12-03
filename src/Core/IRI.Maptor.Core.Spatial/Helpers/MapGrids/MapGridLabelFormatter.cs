@@ -161,6 +161,56 @@ public static class MapGridLabelFormatter
         return Math.Round(value).ToString("#,##0", CultureInfo.InvariantCulture);
     }
 
+    /// <summary>
+    /// How much of a metric value is the value, and how much only its scale: the number of leading
+    /// characters of <paramref name="text"/> to write full size.
+    /// </summary>
+    /// <remarks>
+    /// On a 10 km grid every value ends in four zeros. They say nothing a neighbouring line does
+    /// not also say, so a printed sheet sets them small, and the eye reads <c>5,26</c> and
+    /// <c>5,27</c>. The zeros are the ones the interval puts there, not the ones the value happens
+    /// to end in: on that grid <c>5,300,000</c> splits after <c>5,30</c>, the same place as its
+    /// neighbours. A separator inside the small part is small with it.
+    /// </remarks>
+    /// <param name="text">The value as <see cref="FormatMetric"/> wrote it.</param>
+    /// <param name="interval">The spacing of the lines that carry values, in metres.</param>
+    public static int GetMetricPrincipalLength(string text, double interval)
+    {
+        if (string.IsNullOrEmpty(text))
+            return 0;
+
+        if (!(interval >= 10) || double.IsInfinity(interval))
+            return text.Length;
+
+        // 10 000 -> 4, 20 000 -> 4, 500 -> 2.
+        var zeros = (int)Math.Floor(Math.Log10(interval) + 1e-9);
+
+        var index = text.Length;
+
+        while (zeros > 0 && index > 0)
+        {
+            var character = text[index - 1];
+
+            if (character == '0')
+                zeros--;
+            else if (character != ',')
+                break;
+
+            index--;
+        }
+
+        // The small part starts at a digit, and something is always left full size.
+        while (index < text.Length && text[index] == ',')
+            index++;
+
+        var hasPrincipalDigit = false;
+
+        for (var i = 0; i < index; i++)
+            hasPrincipalDigit |= char.IsDigit(text[i]);
+
+        return hasPrincipalDigit ? index : text.Length;
+    }
+
     #endregion
 
 }

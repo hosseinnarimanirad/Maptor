@@ -68,6 +68,16 @@ public class VectorLayer : SymbolizableLayer
     protected RasterizationMethod _rasterizationApproach = RasterizationMethod.DrawingVisual;
     public override RasterizationMethod RasterizationMethod { get => _rasterizationApproach; }
 
+    /// <summary>
+    /// True for a layer that writes its labels into its own picture, with its own rendering
+    /// strategy, instead of handing them to the map's shared label picture. For a layer whose
+    /// labels are already laid out and must not be moved or dropped by that pass, and that wants
+    /// its strategy's text (a map grid: WPF text, with its values in two sizes). Such labels are
+    /// drawn with the layer, so a layer above can cover them, and the labels of other layers do
+    /// not keep clear of them.
+    /// </summary>
+    public bool WritesItsOwnLabels { get; set; }
+
 
     private int _numberOfSelectedFeatures;
     public int NumberOfSelectedFeatures

@@ -40,8 +40,11 @@ public class MgrsGridLayerTest
 
             var labels = layer.Symbolizers.OfType<LabelSymbolizer>().ToList();
 
-            // The square names and the values on the lines.
-            Assert.Equal(2, labels.Count);
+            // The square names, and the values on the lines: level along the top and bottom,
+            // turned up the sides.
+            Assert.Equal(3, labels.Count);
+
+            Assert.Single(labels, label => label.Param!.LabelAngle == -90);
 
             foreach (var label in labels)
             {

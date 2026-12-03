@@ -127,7 +127,10 @@ public static class MapGridLayers
 
         MapGridSymbologyLink.Attach(leader.Param, minor.Param, major.Param, block.Param, seam.Param, tick.Param);
 
-        var values = CreateValues(theStyle, TextRange());
+        var values = CreateValues(theStyle, TextRange(), isUpTheSides: false);
+
+        // the values up the left and right edges are turned to read along the edge
+        var sideValues = CreateValues(theStyle, TextRange(), isUpTheSides: true);
 
         // Drawn in this order, bottom to top: the casing under every line it backs, the lines from
         // lightest to heaviest, then the collar over the ends of the lines, and the writing last.
@@ -136,7 +139,7 @@ public static class MapGridLayers
         if (isMgrs)
             symbolizers.Add(block);
 
-        symbolizers.AddRange(new ISymbolizer[] { seam, band, frame, tick, values });
+        symbolizers.AddRange(new ISymbolizer[] { seam, band, frame, tick, values, sideValues });
 
         if (isMgrs)
             symbolizers.Add(CreateCaptions(theStyle, TextRange()));
@@ -152,6 +155,10 @@ public static class MapGridLayers
             LegendViewModel.DefaultTocGroup)
         {
             CanUserDelete = true,
+
+            // The values are already laid out, and are written with the layer's own (WPF) text:
+            // lighter than the map's shared label picture, and what the grid's look was designed with.
+            WritesItsOwnLabels = true,
         };
     }
 
@@ -187,7 +194,7 @@ public static class MapGridLayers
     /// The values on the lines. Filtered to the point features that carry them, so the line
     /// symbolizers never see them and this never sees a line.
     /// </summary>
-    private static LabelSymbolizer CreateValues(MapGridStyle style, ScaleInterval visibleRange)
+    private static LabelSymbolizer CreateValues(MapGridStyle style, ScaleInterval visibleRange, bool isUpTheSides)
     {
         var labels = LabelSymbolizer.Create(
             fontSize: style.FontSize,
@@ -197,10 +204,23 @@ public static class MapGridLayers
             visibleRange: visibleRange,
             isRtl: false);
 
-        labels.IsFilterPassed = ByKind(MapGridDataSource.LabelKind);
+        var isValue = ByKind(MapGridDataSource.LabelKind);
+
+        labels.IsFilterPassed = feature => isValue(feature) && IsUpASide(feature) == isUpTheSides;
+
+        // reading upwards, as the northings of a printed sheet do
+        if (isUpTheSides)
+            labels.Param!.LabelAngle = -90;
 
         // the data source has already laid the values out: each is written exactly on its point
         labels.Param!.LabelPlacement = LabelPlacementOptions.CreateExact();
+
+        // the zeros a metric value ends in are written smaller, as on a printed sheet
+        labels.Param.SmallTextMarker = MapGridDataSource.SmallTextMarker;
+        labels.Param.SmallTextScale = style.SmallDigitScale;
+
+        // the values are written on the map itself, over its lines: the halo is what keeps them readable
+        labels.Param.HaloRadius = style.HaloRadius;
 
         return labels;
     }
@@ -236,6 +256,11 @@ public static class MapGridLayers
     }
 
     /// <summary>Matches the features of the given kinds, by the attribute the data source writes.</summary>
+    private static bool IsUpASide(Feature<Point> feature)
+        => feature.Attributes.TryGetValue(MapGridDataSource.SideFieldName, out var value)
+            && value is string side
+            && (side == nameof(MapGridSide.Left) || side == nameof(MapGridSide.Right));
+
     private static Func<Feature<Point>, bool> ByKind(params string[] expected)
         => feature => feature?.Attributes is not null
             && feature.Attributes.TryGetValue(MapGridDataSource.KindFieldName, out var value)

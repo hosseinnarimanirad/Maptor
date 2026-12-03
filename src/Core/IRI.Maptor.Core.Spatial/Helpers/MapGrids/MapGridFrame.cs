@@ -12,7 +12,9 @@ namespace IRI.Maptor.Core.Spatial.Helpers.MapGrids;
 /// </summary>
 /// <remarks>
 /// <para>
-/// Two layouts. Without a pixel size the values sit a fraction of the view in from each edge and
+/// Two layouts, and with the second a choice (<see cref="MapGridOptions.ShowBand"/>): the strips
+/// the values are written in can be a drawn band that the lines stop at, or left clear, with the
+/// lines running to the edge and the values written on the map. Without a pixel size the values sit a fraction of the view in from each edge and
 /// the lines run to the edge: that is all a caller with no screen can ask for. With one, the view
 /// gets a collar of fixed size on the screen — a band along every edge — the lines stop at its
 /// inside, and a short tick carries each numbered line into the band. Every grid over a view is
@@ -46,6 +48,12 @@ internal sealed class MapGridFrame
     private const double MaxCollarShare = 0.3;
 
     private readonly Dictionary<MapGridSide, BoundingBox> _tickBoxes = new Dictionary<MapGridSide, BoundingBox>();
+
+    /// <summary>
+    /// With a pixel size: the view less the strips the values are written in, in geodetic degrees.
+    /// The strips are laid out whether or not a band is drawn in them.
+    /// </summary>
+    private BoundingBox? _insideTheStrips;
 
     private MapGridFrame(BoundingBox view, MapGridLabelRoom room)
     {
@@ -83,6 +91,9 @@ internal sealed class MapGridFrame
     internal MapGridCollar? Collar { get; private set; }
 
     internal bool HasCollar => Collar is not null;
+
+    /// <summary>True when the values are laid out in pixels, in strips of fixed size along the edges, band or no band.</summary>
+    internal bool IsLaidOutInPixels => _insideTheStrips.HasValue;
 
     /// <summary>Web Mercator units per pixel, when the caller gave one that can be used.</summary>
     internal double? PixelSize { get; private set; }
@@ -145,17 +156,17 @@ internal sealed class MapGridFrame
     }
 
     /// <summary>
-    /// Whether a value on this side falls on the straight run of its band rather than in a corner,
-    /// where the band of the neighbouring edge already is.
+    /// Whether a value on this side falls on the straight run of its strip rather than in a corner,
+    /// where the strip of the neighbouring edge already is.
     /// </summary>
     internal bool IsOnTheRunOf(MapGridSide side, Point geodeticPosition)
     {
-        if (!HasCollar)
+        if (_insideTheStrips is not { } inside)
             return true;
 
         return side == MapGridSide.Bottom || side == MapGridSide.Top
-            ? geodeticPosition.X >= LineBox.XMin && geodeticPosition.X <= LineBox.XMax
-            : geodeticPosition.Y >= LineBox.YMin && geodeticPosition.Y <= LineBox.YMax;
+            ? geodeticPosition.X >= inside.XMin && geodeticPosition.X <= inside.XMax
+            : geodeticPosition.Y >= inside.YMin && geodeticPosition.Y <= inside.YMax;
     }
 
     private void LayOutWithoutCollar(MapGridDefinition definition, MapGridOptions options)
@@ -173,9 +184,10 @@ internal sealed class MapGridFrame
         var southWest = MapGridGeometry.ToWebMercator(View.XMin, View.YMin);
         var northEast = MapGridGeometry.ToWebMercator(View.XMax, View.YMax);
 
-        var width = options.SideBandWidth * pixelSize;
+        var width = options.SideStripWidth * pixelSize;
         var depth = options.BandDepth * pixelSize;
-        var tick = Math.Min(options.TickLength, Math.Min(options.BandDepth, options.SideBandWidth) / 2) * pixelSize;
+        // No band, no tick: the line itself runs under its value.
+        var tick = options.ShowBand ? Math.Min(options.TickLength, Math.Min(options.BandDepth, options.SideStripWidth) / 2) * pixelSize : 0;
 
         if (!(width > 0) || !(depth > 0))
             return false;
@@ -191,13 +203,20 @@ internal sealed class MapGridFrame
         var outer = new BoundingBox(southWest.X, southWest.Y, northEast.X, northEast.Y);
         var inner = new BoundingBox(southWest.X + width, southWest.Y + depth, northEast.X - width, northEast.Y - depth);
 
-        LineBox = ToGeodetic(inner);
+        _insideTheStrips = ToGeodetic(inner);
 
         // A value is centred in what is left of its band once the tick has taken its share.
         BottomLatitude = ToLatitude(outer.YMin + (depth - tick) / 2);
         TopLatitude = ToLatitude(outer.YMax - (depth - tick) / 2);
         LeftLongitude = ToLongitude(outer.XMin + (width - tick) / 2);
         RightLongitude = ToLongitude(outer.XMax - (width - tick) / 2);
+
+        // Without a band that is all: the lines run to the edge of the view and nothing is drawn
+        // in the strips but the values.
+        if (!options.ShowBand)
+            return true;
+
+        LineBox = _insideTheStrips.Value;
 
         _tickBoxes[MapGridSide.Bottom] = ToGeodetic(new BoundingBox(inner.XMin, inner.YMin - tick, inner.XMax, inner.YMin));
         _tickBoxes[MapGridSide.Top] = ToGeodetic(new BoundingBox(inner.XMin, inner.YMax, inner.XMax, inner.YMax + tick));

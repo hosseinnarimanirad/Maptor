@@ -19,6 +19,9 @@ public class MapGridSharedCollarTest
 {
     #region Helpers
 
+    /// <summary>The layout with a band drawn along the edges, which is not the default.</summary>
+    private static readonly MapGridOptions Banded = new MapGridOptions { ShowBand = true, TurnSideValues = false };
+
     private const double WidthInPixels = 1200;
 
     private static BoundingBox Around(double longitude, double latitude, double degrees)
@@ -51,7 +54,7 @@ public class MapGridSharedCollarTest
 
         var pixelSize = PixelSize(extent);
 
-        var grids = MapGridHelper.CreateTogether(extent, ThreeGrids(), null, pixelSize);
+        var grids = MapGridHelper.CreateTogether(extent, ThreeGrids(), Banded, pixelSize);
 
         Assert.Equal(3, grids.Count);
 
@@ -62,7 +65,7 @@ public class MapGridSharedCollarTest
         Assert.Null(grids[2].Collar);
 
         // It is the collar a grid on its own would have had: no wider for being shared.
-        var alone = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, pixelSize).Collar!;
+        var alone = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), Banded, pixelSize).Collar!;
 
         Assert.Equal(alone.Inner.XMin, collar!.Inner.XMin, 6);
         Assert.Equal(alone.Inner.YMax, collar.Inner.YMax, 6);
@@ -101,7 +104,7 @@ public class MapGridSharedCollarTest
 
         var options = MapGridOptions.Default;
 
-        var labels = MapGridHelper.CreateTogether(extent, ThreeGrids(), null, pixelSize).SelectMany(grid => grid.Labels).ToList();
+        var labels = MapGridHelper.CreateTogether(extent, ThreeGrids(), Banded, pixelSize).SelectMany(grid => grid.Labels).ToList();
 
         Assert.NotEmpty(labels);
 
@@ -149,9 +152,9 @@ public class MapGridSharedCollarTest
         var first = MapGridDefinition.Geodetic();
         var second = MapGridDefinition.Geodetic();
 
-        var grids = MapGridHelper.CreateTogether(extent, new[] { first, second }, null, pixelSize);
+        var grids = MapGridHelper.CreateTogether(extent, new[] { first, second }, Banded, pixelSize);
 
-        var alone = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, pixelSize);
+        var alone = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), Banded, pixelSize);
 
         static bool IsNear(MapGridLabel label) => label.Side == MapGridSide.Bottom || label.Side == MapGridSide.Left;
 
@@ -186,7 +189,7 @@ public class MapGridSharedCollarTest
 
         var pixelSize = PixelSize(extent);
 
-        var grids = MapGridHelper.CreateTogether(extent, ThreeGrids(), null, pixelSize);
+        var grids = MapGridHelper.CreateTogether(extent, ThreeGrids(), Banded, pixelSize);
 
         // The same interval, so the same lines.
         Assert.Equal(grids[1].MajorInterval, grids[2].MajorInterval);
@@ -199,14 +202,14 @@ public class MapGridSharedCollarTest
 
         static bool IsNear(MapGridLabel label) => label.Side == MapGridSide.Bottom || label.Side == MapGridSide.Left;
 
-        var graticuleAlone = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, pixelSize);
+        var graticuleAlone = MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), Banded, pixelSize);
 
         Assert.Equal(
             graticuleAlone.Labels.Where(IsNear).Select(Describe),
             grids[0].Labels.Where(IsNear).Select(Describe));
 
         // And the last grid loses nothing along the top and the right.
-        var mgrsAlone = MapGridHelper.Create(extent, MapGridDefinition.Mgrs(), null, pixelSize);
+        var mgrsAlone = MapGridHelper.Create(extent, MapGridDefinition.Mgrs(), Banded, pixelSize);
 
         Assert.Equal(
             mgrsAlone.Labels.Where(label => !IsNear(label)).Select(Describe),
@@ -221,9 +224,9 @@ public class MapGridSharedCollarTest
 
         var pixelSize = PixelSize(extent);
 
-        var together = MapGridHelper.CreateTogether(extent, ThreeGrids(), null, pixelSize);
+        var together = MapGridHelper.CreateTogether(extent, ThreeGrids(), Banded, pixelSize);
 
-        var utmAlone = MapGridHelper.Create(extent, MapGridDefinition.Utm(), null, pixelSize);
+        var utmAlone = MapGridHelper.Create(extent, MapGridDefinition.Utm(), Banded, pixelSize);
 
         Assert.NotEmpty(together[1].Labels);
 
@@ -255,7 +258,7 @@ public class MapGridSharedCollarTest
         var graticule = MapGridDefinition.Geodetic();
         var utm = MapGridDefinition.Utm();
 
-        var alone = MapGridHelper.Create(extent, MapGridDefinition.Utm(), null, pixelSize);
+        var alone = MapGridHelper.Create(extent, MapGridDefinition.Utm(), Banded, pixelSize);
 
         var seams = alone.Labels.Where(label => label.Kind == MapGridLineKind.ZoneSeam).Select(Describe).OrderBy(text => text).ToList();
 
@@ -264,12 +267,12 @@ public class MapGridSharedCollarTest
 
         // The graticule alone does write on the seam's meridian, so there is something to give way.
         Assert.Contains(
-            MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), null, pixelSize).Labels,
+            MapGridHelper.Create(extent, MapGridDefinition.Geodetic(), Banded, pixelSize).Labels,
             label => label.Axis == MapGridAxis.X && Math.Abs(label.Value - 12.0) < 1e-9);
 
         var definitions = utmFirst ? new[] { utm, graticule } : new[] { graticule, utm };
 
-        var grids = MapGridHelper.CreateTogether(extent, definitions, null, pixelSize);
+        var grids = MapGridHelper.CreateTogether(extent, definitions, Banded, pixelSize);
 
         var together = grids[utmFirst ? 0 : 1];
 
@@ -316,7 +319,7 @@ public class MapGridSharedCollarTest
 
         var pixelSize = MapGridOptions.Default.MgrsMaxLabelPixelSize * 1.5;
 
-        var grids = MapGridHelper.CreateTogether(extent, new[] { MapGridDefinition.Geodetic(), MapGridDefinition.Mgrs() }, null, pixelSize);
+        var grids = MapGridHelper.CreateTogether(extent, new[] { MapGridDefinition.Geodetic(), MapGridDefinition.Mgrs() }, Banded, pixelSize);
 
         var collar = grids[0].Collar;
 
@@ -329,6 +332,222 @@ public class MapGridSharedCollarTest
         Assert.All(grids[1].Lines, line =>
             Assert.All(line.WebMercatorPoints, point => Assert.True(IsInside(collar!.Inner, point, pixelSize * 0.01))));
     }
+
+    #region Without a band (the default)
+
+    /// <summary>
+    /// By default nothing is drawn along the edges: no band over the map, no frame, no ticks. The
+    /// lines run to the edge of the view and the values are written on the map, in the strips a
+    /// band would have filled.
+    /// </summary>
+    [Fact]
+    public void ByDefaultThereIsNoBandAndTheLinesRunToTheEdge()
+    {
+        var extent = Around(8.5, 47.4, 0.6);
+
+        var pixelSize = PixelSize(extent);
+
+        var options = MapGridOptions.Default;
+
+        Assert.False(options.ShowBand);
+
+        var grids = MapGridHelper.CreateTogether(extent, ThreeGrids(), null, pixelSize);
+
+        Assert.All(grids, grid =>
+        {
+            Assert.Null(grid.Collar);
+
+            Assert.DoesNotContain(grid.Lines, line => line.Kind == MapGridLineKind.Tick);
+
+            Assert.NotEmpty(grid.Labels);
+        });
+
+        // A meridian of the graticule reaches the bottom and the top of the view.
+        var meridian = grids[0].Lines.First(line => line.Axis == MapGridAxis.X && line.Kind == MapGridLineKind.Major);
+
+        Assert.Equal(extent.YMin, meridian.WebMercatorPoints.Min(point => point.Y), 3);
+        Assert.Equal(extent.YMax, meridian.WebMercatorPoints.Max(point => point.Y), 3);
+
+        // The values are where the band's would be: the same row, half its depth in from the edge.
+        Assert.All(grids.SelectMany(grid => grid.Labels).Where(label => label.Side == MapGridSide.Bottom), label =>
+            Assert.Equal(options.BandDepth / 2, (label.Position.Y - extent.YMin) / pixelSize, 3));
+
+        Assert.All(grids.SelectMany(grid => grid.Labels).Where(label => label.Side == MapGridSide.Left), label =>
+            Assert.Equal(options.SideStripWidth / 2, (label.Position.X - extent.XMin) / pixelSize, 3));
+
+        // Up the sides the values are to be written turned, so the strip is as narrow as the rows.
+        Assert.Equal(options.BandDepth, options.SideStripWidth);
+
+        // And nothing is written in a corner, where a row and a column would meet.
+        Assert.All(grids.SelectMany(grid => grid.Labels).Where(label => label.Side == MapGridSide.Bottom), label =>
+            Assert.InRange((label.Position.X - extent.XMin) / pixelSize, options.SideStripWidth, WidthInPixels - options.SideStripWidth));
+    }
+
+    /// <summary>With or without a band the same values are written, in the same order of precedence.</summary>
+    [Fact]
+    public void WithoutABandTheSameValuesAreWritten()
+    {
+        var extent = Around(8.5, 47.4, 0.6);
+
+        var pixelSize = PixelSize(extent);
+
+        var plain = MapGridHelper.CreateTogether(extent, ThreeGrids(), null, pixelSize);
+
+        var banded = MapGridHelper.CreateTogether(extent, ThreeGrids(), new MapGridOptions { ShowBand = true }, pixelSize);
+
+        for (var i = 0; i < plain.Count; i++)
+        {
+            Assert.Equal(
+                banded[i].Labels.Select(label => label.Side + "|" + label.Text),
+                plain[i].Labels.Select(label => label.Side + "|" + label.Text));
+        }
+    }
+
+    /// <summary>On the map: without a band no layer has a band or a frame to draw.</summary>
+    [Fact]
+    public void ByDefaultNoDataSourceDrawsACollar()
+    {
+        var extent = Around(8.5, 47.4, 0.6);
+
+        var mapScale = Core.Common.Helpers.ConversionHelper.PixelToMeterFactor / PixelSize(extent);
+
+        var definitions = ThreeGrids();
+
+        var composer = new MapGridComposer();
+
+        composer.SetGrids(definitions);
+
+        var kinds = definitions
+            .Select(definition => MapGridDataSource.Create(definition, null, composer))
+            .SelectMany(source => source.GetAsFeatureSetAsync(mapScale, extent).Result.Features)
+            .Select(feature => (string)feature.Attributes[MapGridDataSource.KindFieldName])
+            .ToList();
+
+        Assert.DoesNotContain(MapGridDataSource.BandKind, kinds);
+        Assert.DoesNotContain(MapGridDataSource.FrameKind, kinds);
+        Assert.DoesNotContain(nameof(MapGridLineKind.Tick), kinds);
+
+        Assert.Contains(MapGridDataSource.LabelKind, kinds);
+    }
+
+    #endregion
+
+    #region Turned values up the sides
+
+    /// <summary>
+    /// A turned value takes its length of the edge, not its height: two that would run into each
+    /// other end to end are not both written, where level they would have been.
+    /// </summary>
+    [Fact]
+    public void TurnedValuesUpTheSidesKeepClearOfEachOtherAlongTheEdge()
+    {
+        var extent = Around(8.5, 47.4, 0.6);
+
+        var pixelSize = PixelSize(extent);
+
+        var options = MapGridOptions.Default;
+
+        var grids = MapGridHelper.CreateTogether(extent, ThreeGrids(), null, pixelSize);
+
+        foreach (var side in new[] { MapGridSide.Left, MapGridSide.Right })
+        {
+            var onTheSide = grids.SelectMany(grid => grid.Labels).Where(label => label.Side == side).OrderBy(label => label.Position.Y).ToList();
+
+            Assert.True(onTheSide.Count >= 2, $"{side} carried {onTheSide.Count} values");
+
+            for (var i = 1; i < onTheSide.Count; i++)
+            {
+                var apart = (onTheSide[i].Position.Y - onTheSide[i - 1].Position.Y) / pixelSize;
+
+                var lengths = (onTheSide[i].Text.Length + onTheSide[i - 1].Text.Length) * options.LabelCharacterWidth / 2;
+
+                Assert.True(apart >= lengths + options.LabelGap - 1e-6, $"{onTheSide[i - 1].Text} and {onTheSide[i].Text} are {apart:0} px apart");
+            }
+        }
+    }
+
+    #endregion
+
+    #region Metric values in two sizes
+
+    /// <summary>
+    /// The zeros a metric value ends in at the grid's interval are its scale, not its value: they
+    /// are written small, and the split is in the same place on every line of the grid.
+    /// </summary>
+    [Theory]
+    [InlineData("5,260,000", 10_000.0, "5,26")]
+    [InlineData("5,300,000", 10_000.0, "5,30")]
+    [InlineData("460,000", 10_000.0, "46")]
+    [InlineData("5,261,000", 1_000.0, "5,261,")]
+    [InlineData("461,000", 1_000.0, "461,")]
+    [InlineData("5,261,300", 100.0, "5,261,3")]
+    [InlineData("5,260,000", 20_000.0, "5,26")]
+    [InlineData("5,250,000", 50_000.0, "5,25")]
+    [InlineData("5,200,000", 100_000.0, "5,2")]
+    [InlineData("5,000,000", 1_000_000.0, "5,")]
+    [InlineData("461,250", 10.0, "461,25")]
+    [InlineData("0", 10_000.0, "0")]
+    [InlineData("-20,000", 10_000.0, "-2")]
+    public void TheZerosOfTheIntervalAreTheSmallPart(string text, double interval, string principal)
+        => Assert.Equal(principal, text.Substring(0, MapGridLabelFormatter.GetMetricPrincipalLength(text, interval)));
+
+    /// <summary>On a UTM grid every value is split; on a graticule and an MGRS grid none is.</summary>
+    [Fact]
+    public void OnlyMetricValuesAreWrittenInTwoSizes()
+    {
+        var extent = Around(8.5, 47.4, 0.6);
+
+        var pixelSize = PixelSize(extent);
+
+        var utm = MapGridHelper.Create(extent, MapGridDefinition.Utm(), null, pixelSize);
+
+        var values = utm.Labels.Where(label => label.Kind != MapGridLineKind.ZoneSeam).ToList();
+
+        Assert.NotEmpty(values);
+
+        Assert.All(values, label =>
+        {
+            Assert.InRange(label.PrincipalLength, 1, label.Text.Length - 1);
+
+            // What is small is zeros and their separators, and nothing else.
+            Assert.Matches("^[0,]+$", label.Text.Substring(label.PrincipalLength));
+        });
+
+        foreach (var definition in new[] { MapGridDefinition.Geodetic(), MapGridDefinition.Mgrs() })
+        {
+            var grid = MapGridHelper.Create(Around(8.5, 47.4, 0.1), definition, null, PixelSize(Around(8.5, 47.4, 0.1)));
+
+            Assert.NotEmpty(grid.Labels);
+
+            Assert.All(grid.Labels, label => Assert.Equal(label.Text.Length, label.PrincipalLength));
+        }
+    }
+
+    /// <summary>The map layer is told where the small part begins by a marker in the text, which is not itself written.</summary>
+    [Fact]
+    public void TheDataSourceMarksWhereTheSmallPartBegins()
+    {
+        var extent = Around(8.5, 47.4, 0.6);
+
+        var mapScale = Core.Common.Helpers.ConversionHelper.PixelToMeterFactor / PixelSize(extent);
+
+        var texts = MapGridDataSource.Create(MapGridDefinition.Utm())
+            .GetAsFeatureSetAsync(mapScale, extent).Result.Features
+            .Where(feature => (string)feature.Attributes[MapGridDataSource.KindFieldName] == MapGridDataSource.LabelKind)
+            .Select(feature => (string)feature.Attributes[MapGridDataSource.LabelFieldName])
+            .ToList();
+
+        Assert.NotEmpty(texts);
+
+        Assert.All(texts, text =>
+        {
+            Assert.Equal(1, text.Count(character => character == MapGridDataSource.SmallTextMarker));
+
+            Assert.Matches("^[0,]+$", text.Substring(text.IndexOf(MapGridDataSource.SmallTextMarker) + 1));
+        });
+    }
+
+    #endregion
 
     #region The composer
 
@@ -345,7 +564,7 @@ public class MapGridSharedCollarTest
 
         var definitions = ThreeGrids();
 
-        var composer = new MapGridComposer();
+        var composer = new MapGridComposer { Options = Banded };
 
         composer.SetGrids(definitions);
 
@@ -373,7 +592,7 @@ public class MapGridSharedCollarTest
         var geodetic = MapGridDefinition.Geodetic();
         var utm = MapGridDefinition.Utm();
 
-        var composer = new MapGridComposer();
+        var composer = new MapGridComposer { Options = Banded };
 
         composer.SetGrids(new[] { geodetic, utm });
 
@@ -399,7 +618,7 @@ public class MapGridSharedCollarTest
     {
         var extent = Around(8.5, 47.4, 0.6);
 
-        var composer = new MapGridComposer();
+        var composer = new MapGridComposer { Options = Banded };
 
         composer.SetGrids(new[] { MapGridDefinition.Geodetic() });
 
@@ -420,7 +639,7 @@ public class MapGridSharedCollarTest
 
         var definitions = ThreeGrids();
 
-        var composer = new MapGridComposer();
+        var composer = new MapGridComposer { Options = Banded };
 
         composer.SetGrids(definitions);
 

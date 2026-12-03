@@ -523,6 +523,23 @@ public class GdiBitmapRenderStrategy : RenderStrategy
 
         Func<char, double> measureAdvance = character => graphic.MeasureString(character.ToString(), font, Drawing.PointF.Empty, typographic).Width;
 
+        // a label in two sizes (VisualParameters.SmallTextMarker): what follows the marker is
+        // written in this font, on the same baseline, and the marker itself is not written
+        using var smallFont = labels.SmallTextMarker.HasValue
+            ? new Drawing.Font(font.FontFamily, (float)Math.Max(1, font.Size * labels.SmallTextScale), font.Style, font.Unit)
+            : null;
+
+        // where the small part of a text begins, or -1 for a text of one size
+        int SmallFrom(string text) => smallFont is null ? -1 : text.IndexOf(labels.SmallTextMarker!.Value);
+
+        float WidthOf(string part, Drawing.Font partFont)
+            => part.Length == 0 ? 0 : graphic.MeasureString(part, partFont, Drawing.PointF.Empty, typographic).Width;
+
+        // how far below the top of its line a font's baseline is, in pixels
+        float AscentOf(Drawing.Font partFont)
+            => partFont.SizeInPoints * graphic.DpiY / 72f
+                * partFont.FontFamily.GetCellAscent(partFont.Style) / partFont.FontFamily.GetEmHeight(partFont.Style);
+
         LayOutLabels(
             features,
             symbolizer,
@@ -539,7 +556,13 @@ public class GdiBitmapRenderStrategy : RenderStrategy
                 if (sizes.Count > 4096)
                     sizes.Clear();
 
-                sizes[text] = size = graphic.MeasureString(text, font);
+                var smallFrom = SmallFrom(text);
+
+                sizes[text] = size = smallFrom < 0
+                    ? graphic.MeasureString(text, font)
+                    : new Drawing.SizeF(
+                        WidthOf(text.Substring(0, smallFrom), font) + WidthOf(text.Substring(smallFrom + 1), smallFont!),
+                        lineHeight);
             }
 
             return (size.Width, size.Height);
@@ -568,7 +591,46 @@ public class GdiBitmapRenderStrategy : RenderStrategy
             if (plate is not null)
                 graphic.FillRectangle(plate, rectangle);
 
-            if (haloPen is null)
+            var smallFrom = SmallFrom(text);
+
+            if (smallFrom >= 0)
+            {
+                // two runs side by side, centred together in the box, the small one lowered so
+                // that both stand on one baseline
+                var principal = text.Substring(0, smallFrom);
+                var small = text.Substring(smallFrom + 1);
+
+                var principalWidth = WidthOf(principal, font);
+
+                var left = rectangle.X + (rectangle.Width - principalWidth - WidthOf(small, smallFont!)) / 2;
+                var top = rectangle.Y + (rectangle.Height - lineHeight) / 2;
+
+                var runs = new[]
+                {
+                    (Text: principal, Font: font, Origin: new Drawing.PointF(left, top)),
+                    (Text: small, Font: smallFont!, Origin: new Drawing.PointF(left + principalWidth, top + AscentOf(font) - AscentOf(smallFont!))),
+                };
+
+                if (haloPen is not null)
+                {
+                    using var path = new Drawing.Drawing2D.GraphicsPath();
+
+                    foreach (var run in runs)
+                    {
+                        if (run.Text.Length > 0)
+                            path.AddString(run.Text, run.Font.FontFamily, (int)run.Font.Style, run.Font.SizeInPoints * graphic.DpiY / 72f, run.Origin, typographic);
+                    }
+
+                    graphic.DrawPath(haloPen, path);
+                }
+
+                foreach (var run in runs)
+                {
+                    if (run.Text.Length > 0)
+                        graphic.DrawString(run.Text, run.Font, brush, run.Origin, typographic);
+                }
+            }
+            else if (haloPen is null)
             {
                 graphic.DrawString(text, font, brush, rectangle, format);
             }
