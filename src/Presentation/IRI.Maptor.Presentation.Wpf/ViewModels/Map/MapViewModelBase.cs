@@ -1449,6 +1449,18 @@ public abstract class MapViewModelBase : ViewModelBase
 
         this.MapSettings = new MapSettingsModel(mapSettings ?? Core.Data.MapSettings.Default);
 
+        // The coordinate panel shows a position with the decimals it is copied with.
+        this.MapSettings.PropertyChanged += (sender, e) =>
+        {
+            if (e.PropertyName is nameof(IMapSettings.Clipboard_LatLongPrecision) or nameof(IMapSettings.Clipboard_XyPrecision)
+                && ReferenceEquals(sender, this.MapSettings))
+            {
+                this.CoordinatePanel.SetPrecision(this.MapSettings.Clipboard_LatLongPrecision, this.MapSettings.Clipboard_XyPrecision);
+            }
+        };
+
+        this.CoordinatePanel.SetPrecision(this.MapSettings.Clipboard_LatLongPrecision, this.MapSettings.Clipboard_XyPrecision);
+
         this.GeneralSettings = new GeneralSettingsModel(generalSettings ?? Core.Data.GeneralSettings.Default);
 
         // The coordinate system picked last time. A host may add its extra systems after this

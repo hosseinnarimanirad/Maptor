@@ -99,6 +99,24 @@ public class CoordinatePanelViewModel : Notifier
         Refresh(_selectedItem);
     }
 
+    /// <summary>Set by <see cref="SetPrecision"/>; null while the items keep their own default.</summary>
+    private (int latLong, int xy)? _precision;
+
+    /// <summary>
+    /// How many decimals the values show, for degrees and for metres, in every system of this
+    /// panel, also those added later. The map passes its copy-to-clipboard precisions, so the panel
+    /// shows a position the way it is copied.
+    /// </summary>
+    public void SetPrecision(int latLongPrecision, int xyPrecision)
+    {
+        _precision = (latLongPrecision, xyPrecision);
+
+        foreach (var item in SpatialReferences)
+            item.SetPrecision(latLongPrecision, xyPrecision);
+
+        Refresh(_selectedItem);
+    }
+
     private void Refresh(SpatialReferenceItem? item)
     {
         if (item is null || _position is null)
@@ -129,6 +147,9 @@ public class CoordinatePanelViewModel : Notifier
 
         foreach (var item in SpatialReferences.Except(_trackedItems).ToList())
         {
+            if (_precision is not null)
+                item.SetPrecision(_precision.Value.latLong, _precision.Value.xy);
+
             item.PropertyChanged += Item_PropertyChanged;
 
             _trackedItems.Add(item);

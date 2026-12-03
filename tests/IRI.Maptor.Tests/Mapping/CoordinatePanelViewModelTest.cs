@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -194,6 +195,186 @@ public class CoordinatePanelViewModelTest
         Assert.NotSame(utm, panel.SelectedItem);
         Assert.Equal(CoordinateDisplayMode.UTM, panel.PreferredMode);
     }
+
+    #region What the values look like
+
+    /// <summary>Runs a check with Latin digits, whatever language an earlier test left behind.</summary>
+    private static void InEnglish(Action body)
+    {
+        var localization = IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance;
+
+        var before = localization.CurrentCulture;
+
+        localization.SetCulture(System.Globalization.CultureInfo.GetCultureInfo("en-US"));
+
+        try
+        {
+            body();
+        }
+        finally
+        {
+            localization.SetCulture(before);
+        }
+    }
+
+    [Fact]
+    public void Precision_SetsTheDecimalsOfDegreesAndOfMetres()
+    {
+        InEnglish(() =>
+        {
+            var panel = new CoordinatePanelViewModel();
+
+            panel.SetPrecision(latLongPrecision: 3, xyPrecision: 0);
+            panel.SetPosition(new Point(2.25, 48.5));
+
+            Assert.Equal("2.250", panel.SelectedItem!.XValue);
+            Assert.Equal("48.500", panel.SelectedItem.YValue);
+
+            panel.SelectedItem = ItemFor(panel, CoordinateDisplayMode.UTM);
+
+            Assert.DoesNotContain(".", panel.SelectedItem.XValue);
+            Assert.DoesNotContain(".", panel.SelectedItem.YValue);
+        });
+    }
+
+    /// <summary>Changing the precision redraws the position at once, not on the next mouse move.</summary>
+    [Fact]
+    public void Precision_IsAppliedToThePositionOnShow()
+    {
+        InEnglish(() =>
+        {
+            var panel = new CoordinatePanelViewModel();
+
+            panel.SetPosition(new Point(2.25, 48.5));
+            panel.SetPrecision(latLongPrecision: 1, xyPrecision: 0);
+
+            // 2.25 is exact in binary and rounds either way by the rule in use; one decimal is the point
+            Assert.Contains(panel.SelectedItem!.XValue, new[] { "2.2", "2.3" });
+            Assert.Equal("48.5", panel.SelectedItem.YValue);
+        });
+    }
+
+    [Fact]
+    public void Precision_ReachesASystemAddedLater()
+    {
+        InEnglish(() =>
+        {
+            var panel = new CoordinatePanelViewModel();
+
+            panel.SetPrecision(latLongPrecision: 3, xyPrecision: 0);
+
+            panel.SpatialReferences.Add(SpatialReferenceItems.WebMercator);
+
+            panel.SelectedItem = ItemFor(panel, CoordinateDisplayMode.WebMercator);
+            panel.SetPosition(Paris);
+
+            Assert.False(string.IsNullOrEmpty(panel.SelectedItem!.XValue));
+            Assert.DoesNotContain(".", panel.SelectedItem.XValue);
+        });
+    }
+
+    /// <summary>
+    /// West and south used to come out with a minus on the degrees, the minutes and the seconds.
+    /// </summary>
+    [Fact]
+    public void Dms_WestAndSouth_AreLettersNotMinusSigns()
+    {
+        InEnglish(() =>
+        {
+            var panel = new CoordinatePanelViewModel();
+
+            panel.SelectedItem = ItemFor(panel, CoordinateDisplayMode.GeodeticDms);
+            panel.SetPosition(new Point(-74.0445, -33.5));
+
+            Assert.EndsWith("W", panel.SelectedItem!.XValue);
+            Assert.EndsWith("S", panel.SelectedItem.YValue);
+            Assert.DoesNotContain("-", panel.SelectedItem.XValue);
+            Assert.DoesNotContain("-", panel.SelectedItem.YValue);
+            Assert.StartsWith("74°", panel.SelectedItem.XValue);
+            Assert.StartsWith("33°30", panel.SelectedItem.YValue);
+        });
+    }
+
+    /// <summary>
+    /// The width text is what keeps a field one width while the mouse moves: no value may be longer
+    /// than it, anywhere on the map, in any of the systems offered.
+    /// </summary>
+    [Theory]
+    [InlineData(CoordinateDisplayMode.GeodeticDecimal)]
+    [InlineData(CoordinateDisplayMode.GeodeticDms)]
+    [InlineData(CoordinateDisplayMode.UTM)]
+    [InlineData(CoordinateDisplayMode.WebMercator)]
+    public void NoValue_IsLongerThanTheWidthText(CoordinateDisplayMode mode)
+    {
+        InEnglish(() =>
+        {
+            var panel = new CoordinatePanelViewModel();
+
+            panel.SpatialReferences.Add(SpatialReferenceItems.WebMercator);
+
+            var item = ItemFor(panel, mode);
+
+            panel.SelectedItem = item;
+
+            Assert.NotEmpty(item.XWidthText);
+            Assert.NotEmpty(item.YWidthText);
+            Assert.DoesNotContain(item.XWidthText, c => char.IsDigit(c) && c != '8');
+
+            // Not from exactly -180: UTM there comes out as an easting of -61 million, a fault of the
+            // projection at the antimeridian, not of the panel.
+            for (var longitude = -179.95; longitude < 180.0; longitude += 7.3)
+            {
+                for (var latitude = -84.0; latitude <= 84.0; latitude += 5.9)
+                {
+                    panel.SetPosition(new Point(longitude, latitude));
+
+                    Assert.True(item.XValue.Length <= item.XWidthText.Length, $"x '{item.XValue}' at {longitude}, {latitude}");
+                    Assert.True(item.YValue.Length <= item.YWidthText.Length, $"y '{item.YValue}' at {longitude}, {latitude}");
+                }
+            }
+        });
+    }
+
+    [Fact]
+    public void TheWidthText_FollowsThePrecision()
+    {
+        InEnglish(() =>
+        {
+            var panel = new CoordinatePanelViewModel();
+
+            var item = panel.SelectedItem!;
+
+            var raised = new List<string?>();
+
+            item.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+
+            panel.SetPrecision(latLongPrecision: 2, xyPrecision: 0);
+
+            Assert.Equal("-888.88", item.XWidthText);
+            Assert.Contains(nameof(SpatialReferenceItem.XWidthText), raised);
+        });
+    }
+
+    [Fact]
+    public void TheMap_ShowsThePositionWithTheClipboardPrecision()
+    {
+        WpfTestHost.Run(() => InEnglish(() =>
+        {
+            var map = new TestMap();
+
+            map.CoordinatePanel.SetPosition(new Point(2.25, 48.5));
+
+            var expected = new string('0', map.MapSettings.Clipboard_LatLongPrecision - 2);
+
+            Assert.Equal("2.25" + expected, map.CoordinatePanel.SelectedItem!.XValue);
+
+            map.MapSettings.Clipboard_LatLongPrecision = 3;
+
+            Assert.Equal("2.250", map.CoordinatePanel.SelectedItem.XValue);
+        }));
+    }
+
+    #endregion
 
     [Fact]
     public void GeneralSettings_DisplayMode_DefaultsToDecimalDegrees()

@@ -1,5 +1,6 @@
 using IRI.Maptor.Extensions;
 using IRI.Maptor.Presentation.Core;
+using IRI.Maptor.Core.Common.Helpers;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Presentation.Core.Localization;
 using IRI.Maptor.Core.SpatialReferenceSystem;
@@ -46,9 +47,13 @@ public class SpatialReferenceItem : Notifier, IDisposable
 
         _copyCoordinateOptions = new CopyCoordinateOptions()
         {
+            // About a metre on the ground for both kinds of unit; the same as the defaults of the
+            // copy-to-clipboard settings, which the map hands in through SetPrecision. A mouse
+            // position is not known better than a pixel, so 6 and 3 decimals (11 cm, 1 mm) were
+            // digits with nothing behind them.
             UseThousandSeparator = true,
-            LatLongPrecision = 6,
-            XyPrecision = 3
+            LatLongPrecision = 5,
+            XyPrecision = 2
         };
     }
 
@@ -59,24 +64,116 @@ public class SpatialReferenceItem : Notifier, IDisposable
         RaisePropertyChanged(nameof(ZoneItem));
         RaisePropertyChanged(nameof(XLabelItem));
         RaisePropertyChanged(nameof(YLabelItem));
+
+        // the digits follow the language
+        RaiseWidthTextsChanged();
     }
 
     public void Update(Point geodeticPoint)
     {
-        var format = CoordinateHelper.Format(MapProjects.GeodeticWgs84ToWebMercator(geodeticPoint), CoordinateDisplayMode, _copyCoordinateOptions);
+        var format = Format(geodeticPoint);
 
-        XValue = format.x;
-        YValue = format.y;
+        XValue = LocalizationManager.GetLocalizedNumberString(format.x);
+        YValue = LocalizationManager.GetLocalizedNumberString(format.y);
 
-        ZoneNumber = MapProjects.FindUtmZone(geodeticPoint.X).ToString();
-
-        if (LocalizationManager.Instance.IsPersian)
-        {
-            XValue = XValue.LatinNumbersToFarsiNumbers();
-            YValue = YValue.LatinNumbersToFarsiNumbers();
-            ZoneNumber = ZoneNumber.LatinNumbersToFarsiNumbers();
-        }
+        ZoneNumber = LocalizationManager.GetLocalizedNumberString(MapProjects.FindUtmZone(geodeticPoint.X).ToString());
     }
+
+    /// <summary>The position as the two texts of this system, in Latin digits.</summary>
+    private (string x, string y) Format(Point geodeticPoint)
+    {
+        // With a hemisphere letter and unsigned parts. The shared formatter's DMS text carries the
+        // sign on the minutes and the seconds too (-074° -02' -40.20"), which is unreadable west of
+        // Greenwich and south of the equator.
+        if (CoordinateDisplayMode == CoordinateDisplayMode.GeodeticDms)
+        {
+            var secondDecimals = Math.Clamp(_copyCoordinateOptions.LatLongPrecision - 3, 0, 4);
+
+            return (DegreeHelper.ToDmsWithHemisphere(geodeticPoint.X, isLatitude: false, secondDecimals),
+                    DegreeHelper.ToDmsWithHemisphere(geodeticPoint.Y, isLatitude: true, secondDecimals));
+        }
+
+        return CoordinateHelper.Format(MapProjects.GeodeticWgs84ToWebMercator(geodeticPoint), CoordinateDisplayMode, _copyCoordinateOptions);
+    }
+
+    /// <summary>
+    /// How many decimals the values show: <paramref name="latLongPrecision"/> for degrees,
+    /// <paramref name="xyPrecision"/> for metres. Seconds of arc get three fewer than degrees, which
+    /// is about the same distance on the ground.
+    /// </summary>
+    public void SetPrecision(int latLongPrecision, int xyPrecision)
+    {
+        if (_copyCoordinateOptions.LatLongPrecision == latLongPrecision && _copyCoordinateOptions.XyPrecision == xyPrecision)
+            return;
+
+        _copyCoordinateOptions.LatLongPrecision = latLongPrecision;
+        _copyCoordinateOptions.XyPrecision = xyPrecision;
+
+        RaiseWidthTextsChanged();
+    }
+
+    #region Width texts
+
+    // Positions (longitude, latitude) whose texts are as long as this system's texts get: both
+    // signs at the edge of the world, and the equator at a zone's edges and middle, where UTM's
+    // easting and its southern northing (just under 10,000,000) are longest.
+    private static readonly Point[] _widestPositions =
+    [
+        new Point(-179.999999, -84.999999),
+        new Point(179.999999, 84.999999),
+        new Point(0.000001, -0.000001),
+        new Point(5.999999, 0.000001),
+        new Point(3, -0.000001),
+    ];
+
+    /// <summary>
+    /// The widest text <see cref="XValue"/> can be: the longest one over the positions above, with
+    /// every digit replaced by 8 and every letter by W. The view lays it out unseen behind the
+    /// value, so the field keeps one width while the mouse moves.
+    /// </summary>
+    public string XWidthText => GetWidthText(format => format.x);
+
+    /// <summary>The widest text <see cref="YValue"/> can be. See <see cref="XWidthText"/>.</summary>
+    public string YWidthText => GetWidthText(format => format.y);
+
+    /// <summary>The widest text <see cref="ZoneNumber"/> can be.</summary>
+    public string ZoneWidthText => LocalizationManager.GetLocalizedNumberString("88");
+
+    private string GetWidthText(Func<(string x, string y), string> pick)
+    {
+        var longest = string.Empty;
+
+        foreach (var position in _widestPositions)
+        {
+            string text;
+
+            try
+            {
+                text = pick(Format(position)) ?? string.Empty;
+            }
+            catch
+            {
+                continue;
+            }
+
+            if (text.Length > longest.Length)
+                longest = text;
+        }
+
+        // W for a hemisphere letter: the longest text may happen to end in S, and N is wider.
+        var widest = new string(longest.Select(c => char.IsDigit(c) ? '8' : char.IsLetter(c) ? 'W' : c).ToArray());
+
+        return LocalizationManager.GetLocalizedNumberString(widest);
+    }
+
+    private void RaiseWidthTextsChanged()
+    {
+        RaisePropertyChanged(nameof(XWidthText));
+        RaisePropertyChanged(nameof(YWidthText));
+        RaisePropertyChanged(nameof(ZoneWidthText));
+    }
+
+    #endregion
 
     /// <summary>Empties the values, for a position that cannot be shown.</summary>
     public void Clear()

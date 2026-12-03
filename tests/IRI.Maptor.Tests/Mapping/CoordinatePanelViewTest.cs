@@ -228,6 +228,54 @@ public class CoordinatePanelViewTest
         });
     }
 
+    /// <summary>
+    /// The panel must not grow and shrink while the mouse moves: every value field is as wide as
+    /// its widest value, whatever the digits.
+    /// </summary>
+    [Theory]
+    [InlineData(CoordinateDisplayMode.GeodeticDecimal)]
+    [InlineData(CoordinateDisplayMode.GeodeticDms)]
+    [InlineData(CoordinateDisplayMode.UTM)]
+    public void ThePanel_KeepsOneWidth_WhileThePositionChanges(CoordinateDisplayMode mode)
+    {
+        WithPanel((panel, presenter, toggle, popup) =>
+        {
+            panel.HorizontalAlignment = HorizontalAlignment.Left;
+            panel.VerticalAlignment = VerticalAlignment.Top;
+
+            presenter.SelectedItem = presenter.SpatialReferences.Single(i => i.CoordinateDisplayMode == mode);
+
+            var widths = new HashSet<double>();
+
+            foreach (var position in new[] { new Point(1.1, 1.1), new Point(-179.123456, -84.5), new Point(51.3, 35.7), new Point(-0.5, 0.25) })
+            {
+                panel.Position = position;
+
+                Pump(panel);
+
+                widths.Add(Math.Round(panel.ActualWidth, 2));
+            }
+
+            Assert.Single(widths);
+        });
+    }
+
+    /// <summary>Only the surface lets the map through; the text on it is not faded with it.</summary>
+    [Fact]
+    public void OnlyTheSurface_IsTranslucent()
+    {
+        WithPanel((panel, presenter, toggle, popup) =>
+        {
+            var surface = (Border)panel.FindName("surface");
+
+            Assert.Equal(0.8, surface.Opacity, 3);
+            Assert.Null(surface.Child);
+
+            for (DependencyObject? element = toggle; element is not null && element != panel; element = VisualTreeHelper.GetParent(element))
+                Assert.Equal(1.0, ((UIElement)element).Opacity);
+        });
+    }
+
     /// <summary>The button names the system in use, and follows it.</summary>
     [Fact]
     public void TheButton_NamesTheSystemInUse()

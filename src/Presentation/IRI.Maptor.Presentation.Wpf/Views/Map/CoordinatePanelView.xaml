@@ -1,13 +1,14 @@
 <maptor:NotifiableUserControl x:Class="IRI.Maptor.Presentation.Wpf.Controls.CoordinatePanelView"
                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers" 
+                xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
                 xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
-                xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"                 
+                xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
                 xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                 xmlns:behaviors="clr-namespace:IRI.Maptor.Presentation.Wpf.Behaviors"
                 x:Name="root" Height="auto" Width="auto"
-                Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
+                FontSize="{DynamicResource IRI.Maptor.Styles.Size.Text.Small}">
     <maptor:NotifiableUserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -18,32 +19,45 @@
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Common.Effects.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
-            <!--Field labels (X, Y, Zone, Height, title). These used to be hardcoded White on the
+            <!--Field labels (X, Y, Zone, Height, MGRS). These used to be hardcoded White on the
                 accent-coloured panel, which measured 1.83:1 in Light.Amber and 2.97:1 in
                 Dark.Amber. IdealForeground is white too, so the usual text-on-accent token could
                 not rescue it: amber is too light to carry white ink in either mode. The panel is
-                now a themed surface, so the labels take the ordinary theme ink.-->
+                now a themed surface, so the labels take the ordinary theme ink.
+                Regular weight: the values are what is read, the labels only name them.-->
             <Style TargetType="TextBlock" x:Key="staticText">
                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
                 <Setter Property="VerticalAlignment" Value="Center"/>
-                <Setter Property="FontWeight" Value="Bold"/>
-                <Setter Property="Margin" Value="4,2"/>
+                <Setter Property="Margin" Value="0,0,4,0"/>
             </Style>
-            <!--Coordinate values, shown as a chip so they read as data rather than chrome.
+            <!--The chip behind a coordinate value, so the value reads as data rather than chrome.
                 Accent4 (the accent at 0x33 alpha) rather than Gray10: it keeps a hint of the
                 panel's original amber identity and stays visible against the surface in both
                 modes, where Gray10 composited to only 1.07:1 against a white panel and vanished.
-                Measured with the tint composited over the panel, not treated as opaque.
-                MinWidth rather than Width: a fixed 100px clipped long UTM eastings.-->
-            <Style TargetType="TextBlock" x:Key="dynamicText">
+                Measured with the tint composited over the panel, not treated as opaque.-->
+            <Style TargetType="Border" x:Key="chip">
                 <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent4}"/>
+                <Setter Property="CornerRadius" Value="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}"/>
+                <Setter Property="Padding" Value="6,1"/>
+                <Setter Property="Margin" Value="0,0,8,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <!--A value inside a chip. Always left to right (numbers, MGRS), and with digits of equal
+                width where the font has them, so a value does not shake as its digits change.-->
+            <Style TargetType="TextBlock" x:Key="dynamicText">
                 <Setter Property="FlowDirection" Value="LeftToRight"/>
                 <Setter Property="TextAlignment" Value="Right"/>
-                <Setter Property="Height" Value="Auto"/>
-                <Setter Property="MinWidth" Value="100"/>
-                <Setter Property="Margin" Value="0 0 10 0"/>
+                <Setter Property="HorizontalAlignment" Value="Right"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
-                <Setter Property="Padding" Value="4,2"/>
+                <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
+            </Style>
+            <!--The widest text a value can be, laid out in the same cell as the value but not drawn.
+                It gives the chip its width, so the panel keeps one width while the mouse moves
+                instead of growing and shrinking with every digit (a fixed pixel width could not
+                do this: it depends on the system, the precision, the font and the language).-->
+            <Style TargetType="TextBlock" x:Key="widthText" BasedOn="{StaticResource dynamicText}">
+                <Setter Property="Visibility" Value="Hidden"/>
             </Style>
             <!--The name of the coordinate system in use, with a chevron: the button that opens the
                 list of systems. It looks like a label until the pointer or the keyboard reaches it,
@@ -51,9 +65,9 @@
             <Style TargetType="ToggleButton" x:Key="systemToggle">
                 <Setter Property="Background" Value="Transparent"/>
                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
-                <Setter Property="FontWeight" Value="Bold"/>
-                <Setter Property="Padding" Value="6,2"/>
-                <Setter Property="Margin" Value="0,1,4,1"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Padding" Value="6,1"/>
+                <Setter Property="Margin" Value="0,0,8,0"/>
                 <Setter Property="HorizontalAlignment" Value="Left"/>
                 <Setter Property="VerticalAlignment" Value="Center"/>
                 <Setter Property="Cursor" Value="Hand"/>
@@ -126,125 +140,156 @@
             </Style>
         </ResourceDictionary>
     </maptor:NotifiableUserControl.Resources>
-    <Border BorderThickness="1" CornerRadius="3" Padding="2,1,1,1"
-            FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization}}"
-            MinWidth="460">
-        <Border.Style>
-            <!--Themed surface with an accent edge, matching Scalebar. The accent is kept as the
-                border rather than the fill: as a fill it forced every label onto amber, which no
-                available foreground token can sit on legibly in both modes.-->
-            <Style TargetType="Border">
-                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.ThemeBackground}"/>
-                <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}"/>
-                <Setter Property="Opacity" Value="0.8"/>
-                <Style.Triggers>
-                    <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="Opacity" Value="1"/>
-                    </Trigger>
-                </Style.Triggers>
-            </Style>
-        </Border.Style>
-        <Grid>
-            <DockPanel VerticalAlignment="Center" LastChildFill="True">
+    <Grid FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization}}">
+        <!--The surface, on its own layer under the content: only the surface lets the map show
+            through. As one element with the content it also faded the text, which is the one thing
+            on the panel that has to stay readable. Opaque under the pointer and while the list is
+            open.
+            A themed surface with an accent edge, matching Scalebar. The accent is the border rather
+            than the fill: as a fill it forced every label onto amber, which no available
+            foreground token can sit on legibly in both modes.-->
+        <Border x:Name="surface" BorderThickness="1"
+                CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.ThemeBackground}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                    <Setter Property="Opacity" Value="0.8"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsMouseOver, ElementName=root}" Value="True">
+                            <Setter Property="Opacity" Value="1"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsOpen, ElementName=systemsPopup}" Value="True">
+                            <Setter Property="Opacity" Value="1"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+        </Border>
 
-                <!--MGRS. Optional in exactly the way Height is: a value plus a gate, both bound
-                    through ElementName=root, and hidden unless the host opts in. Declared first
-                    among the right-docked children so it reads last on the line. One alphanumeric
-                    reference rather than an x/y pair, so it takes a single value field.-->
-                <TextBlock DockPanel.Dock="Right" Margin="0"
-                            Style="{StaticResource dynamicText}"
-                            Text="{Binding ElementName=root, Path=CurrentMgrs}"
-                            Visibility="{Binding ElementName=root, Path=ShowMgrs, Converter={StaticResource boolToVisibilityConverter}}"/>
-                <TextBlock DockPanel.Dock="Right"
-                            Style="{StaticResource staticText}"
-                            Text="{Binding [map_coordinatePanel_mgrs], Source={StaticResource Localization}}"
-                            Visibility="{Binding ElementName=root, Path=ShowMgrs, Converter={StaticResource boolToVisibilityConverter}}"/>
+        <!--One compact row: 24 px of content inside the 1 px edge and 2 px of padding.-->
+        <DockPanel Margin="3" VerticalAlignment="Center" LastChildFill="True"
+                   MinHeight="{StaticResource IRI.Maptor.Styles.Size.Control.Compact}">
 
-                <!--Height-->
-                <TextBlock DockPanel.Dock="Right" Margin="0"
-                            Style="{StaticResource dynamicText}" 
-                            Text="{Binding ElementName=root, Path=CurrentHeight, Converter={StaticResource localizedNumberConverter}}"
-                            Visibility="{Binding ElementName=root, Path=IsHeightAvailable, Converter={StaticResource boolToVisibilityConverter}}"/>
-                <TextBlock DockPanel.Dock="Right" 
-                            Style="{StaticResource staticText}"                     
-                            Text="{Binding [map_coordinatePanel_height], Source={StaticResource Localization}}" 
-                            Visibility="{Binding ElementName=root, Path=IsHeightAvailable, Converter={StaticResource boolToVisibilityConverter}}"/>
-                
-                <!--UTM Zone-->
-                <TextBlock DockPanel.Dock="Right"
-                            Style="{StaticResource dynamicText}"                            
-                            Text="{Binding SelectedItem.ZoneNumber}"
-                            Visibility="{Binding SelectedItem.IsZoneVisible, Converter={StaticResource boolToVisibilityConverter}}"/>
-                <TextBlock DockPanel.Dock="Right"
-                            Style="{StaticResource staticText}"
-                            Text="{Binding SelectedItem.ZoneItem}"
-                            Visibility="{Binding SelectedItem.IsZoneVisible, Converter={StaticResource boolToVisibilityConverter}}"/>
-                
-                <!--Y-->
-                <TextBlock DockPanel.Dock="Right" Style="{StaticResource dynamicText}" Text="{Binding SelectedItem.YValue}" />
-                <TextBlock DockPanel.Dock="Right" Style="{StaticResource staticText}" Text="{Binding SelectedItem.YLabelItem}" />
+            <!--MGRS. Optional in exactly the way Height is: a value plus a gate, both bound
+                through ElementName=root, and hidden unless the host opts in. Declared first
+                among the right-docked children so it reads last on the line. One alphanumeric
+                reference rather than an x/y pair, so it takes a single value field.-->
+            <Border DockPanel.Dock="Right" Style="{StaticResource chip}" Margin="0"
+                    Visibility="{Binding ElementName=root, Path=ShowMgrs, Converter={StaticResource boolToVisibilityConverter}}">
+                <Grid>
+                    <!--the widest reference at 1 m: zone, band, square, two groups of five digits-->
+                    <TextBlock Style="{StaticResource widthText}" Text="88W WW 88888 88888"/>
+                    <TextBlock Style="{StaticResource dynamicText}" Text="{Binding ElementName=root, Path=CurrentMgrs}"/>
+                </Grid>
+            </Border>
+            <TextBlock DockPanel.Dock="Right" Margin="8,0,4,0"
+                       Style="{StaticResource staticText}"
+                       Text="{Binding [map_coordinatePanel_mgrs], Source={StaticResource Localization}}"
+                       Visibility="{Binding ElementName=root, Path=ShowMgrs, Converter={StaticResource boolToVisibilityConverter}}"/>
 
-                <!--X-->
-                <TextBlock DockPanel.Dock="Right" Style="{StaticResource dynamicText}" Text="{Binding SelectedItem.XValue}"/>
-                <TextBlock DockPanel.Dock="Right" Style="{StaticResource staticText}" Text="{Binding SelectedItem.XLabelItem}"/>
+            <!--Height-->
+            <Border DockPanel.Dock="Right" Style="{StaticResource chip}" Margin="0"
+                    Visibility="{Binding ElementName=root, Path=IsHeightAvailable, Converter={StaticResource boolToVisibilityConverter}}">
+                <Grid>
+                    <TextBlock Style="{StaticResource widthText}" Text="8,888"/>
+                    <TextBlock Style="{StaticResource dynamicText}"
+                               Text="{Binding ElementName=root, Path=CurrentHeight, Converter={StaticResource localizedNumberConverter}}"/>
+                </Grid>
+            </Border>
+            <TextBlock DockPanel.Dock="Right" Margin="8,0,4,0"
+                       Style="{StaticResource staticText}"
+                       Text="{Binding [map_coordinatePanel_height], Source={StaticResource Localization}}"
+                       Visibility="{Binding ElementName=root, Path=IsHeightAvailable, Converter={StaticResource boolToVisibilityConverter}}"/>
 
-                <!--The system in use; opens the list of systems. Last child, so it takes what is left
-                    of the line and sits at its start.
-                    Not hit-testable while the list is open: the list closes on the mouse going down
-                    outside it, and the button's own click would then open it again.-->
-                <ToggleButton x:Name="systemToggle" DockPanel.Dock="Left"
-                              Style="{StaticResource systemToggle}"
-                              ToolTip="{Binding SelectedItem.TitleItem}"
-                              AutomationProperties.Name="{Binding SelectedItem.TitleItem}"
-                              IsHitTestVisible="{Binding IsOpen, ElementName=systemsPopup, Converter={StaticResource notConverter}}">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock VerticalAlignment="Center" Text="{Binding SelectedItem.SubTitleItem}"/>
-                        <!--Points up: the list opens above the panel, which sits at the bottom of the map.-->
-                        <iconPacks:PackIconMaterial Width="9" Height="9" Margin="6,1,0,0" VerticalAlignment="Center"
-                                                    Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}">
-                            <iconPacks:PackIconMaterial.Style>
-                                <Style TargetType="iconPacks:PackIconMaterial">
-                                    <Setter Property="Kind" Value="ChevronUp"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsChecked, ElementName=systemToggle}" Value="True">
-                                            <Setter Property="Kind" Value="ChevronDown"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </iconPacks:PackIconMaterial.Style>
-                        </iconPacks:PackIconMaterial>
-                    </StackPanel>
-                </ToggleButton>
-            </DockPanel>
+            <!--UTM Zone-->
+            <Border DockPanel.Dock="Right" Style="{StaticResource chip}" Margin="0"
+                    Visibility="{Binding SelectedItem.IsZoneVisible, Converter={StaticResource boolToVisibilityConverter}}">
+                <Grid>
+                    <TextBlock Style="{StaticResource widthText}" Text="{Binding SelectedItem.ZoneWidthText}"/>
+                    <TextBlock Style="{StaticResource dynamicText}" Text="{Binding SelectedItem.ZoneNumber}"/>
+                </Grid>
+            </Border>
+            <TextBlock DockPanel.Dock="Right" Margin="8,0,4,0"
+                       Style="{StaticResource staticText}"
+                       Text="{Binding SelectedItem.ZoneItem}"
+                       Visibility="{Binding SelectedItem.IsZoneVisible, Converter={StaticResource boolToVisibilityConverter}}"/>
 
-            <!--The list of systems, above the panel so the line that was clicked stays where it is.
-                PopupMenuBehavior gives the keys (Up/Down/Home/End, Esc back to the button) and
-                closes the list when a row is picked.-->
-            <Popup x:Name="systemsPopup"
-                   IsOpen="{Binding IsChecked, ElementName=systemToggle}"
-                   PlacementTarget="{Binding ElementName=systemToggle}"
-                   Placement="Top" StaysOpen="False" AllowsTransparency="True"
-                   PopupAnimation="Fade"
-                   behaviors:PopupMenuBehavior.IsMenu="True">
-                <!--Margin: room for the shadow, and a gap between the list and the panel.-->
-                <Border Margin="6,6,6,4" Padding="6" BorderThickness="1"
-                        Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
-                        BorderBrush="{DynamicResource MahApps.Brushes.Accent}"
-                        CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Surface}"
-                        Effect="{StaticResource IRI.Maptor.Effects.Elevation.Floating}"
-                        FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization}}">
-                    <ItemsControl ItemsSource="{Binding SpatialReferences}" Focusable="False">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <RadioButton Style="{StaticResource systemRow}"
-                                             IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                             Content="{Binding TitleItem}"
-                                             AutomationProperties.Name="{Binding TitleItem}"/>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </Border>
-            </Popup>
-        </Grid>
-    </Border>
+            <!--Y-->
+            <Border DockPanel.Dock="Right" Style="{StaticResource chip}" Margin="0">
+                <Grid>
+                    <TextBlock Style="{StaticResource widthText}" Text="{Binding SelectedItem.YWidthText}"/>
+                    <TextBlock Style="{StaticResource dynamicText}" Text="{Binding SelectedItem.YValue}"/>
+                </Grid>
+            </Border>
+            <TextBlock DockPanel.Dock="Right" Margin="8,0,4,0" Style="{StaticResource staticText}" Text="{Binding SelectedItem.YLabelItem}"/>
+
+            <!--X-->
+            <Border DockPanel.Dock="Right" Style="{StaticResource chip}" Margin="0">
+                <Grid>
+                    <TextBlock Style="{StaticResource widthText}" Text="{Binding SelectedItem.XWidthText}"/>
+                    <TextBlock Style="{StaticResource dynamicText}" Text="{Binding SelectedItem.XValue}"/>
+                </Grid>
+            </Border>
+            <TextBlock DockPanel.Dock="Right" Style="{StaticResource staticText}" Text="{Binding SelectedItem.XLabelItem}"/>
+
+            <!--The system in use; opens the list of systems. Last child, so it takes what is left
+                of the line and sits at its start.
+                Not hit-testable while the list is open: the list closes on the mouse going down
+                outside it, and the button's own click would then open it again.-->
+            <ToggleButton x:Name="systemToggle" DockPanel.Dock="Left"
+                          Style="{StaticResource systemToggle}"
+                          ToolTip="{Binding SelectedItem.TitleItem}"
+                          AutomationProperties.Name="{Binding SelectedItem.TitleItem}"
+                          IsHitTestVisible="{Binding IsOpen, ElementName=systemsPopup, Converter={StaticResource notConverter}}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock VerticalAlignment="Center" Text="{Binding SelectedItem.SubTitleItem}"/>
+                    <!--Points up: the list opens above the panel, which sits at the bottom of the map.-->
+                    <iconPacks:PackIconMaterial Width="8" Height="8" Margin="6,1,0,0" VerticalAlignment="Center"
+                                                Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                        <iconPacks:PackIconMaterial.Style>
+                            <Style TargetType="iconPacks:PackIconMaterial">
+                                <Setter Property="Kind" Value="ChevronUp"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsChecked, ElementName=systemToggle}" Value="True">
+                                        <Setter Property="Kind" Value="ChevronDown"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </iconPacks:PackIconMaterial.Style>
+                    </iconPacks:PackIconMaterial>
+                </StackPanel>
+            </ToggleButton>
+        </DockPanel>
+
+        <!--The list of systems, above the panel so the line that was clicked stays where it is.
+            PopupMenuBehavior gives the keys (Up/Down/Home/End, Esc back to the button) and
+            closes the list when a row is picked.-->
+        <Popup x:Name="systemsPopup"
+               IsOpen="{Binding IsChecked, ElementName=systemToggle}"
+               PlacementTarget="{Binding ElementName=systemToggle}"
+               Placement="Top" StaysOpen="False" AllowsTransparency="True"
+               PopupAnimation="Fade"
+               behaviors:PopupMenuBehavior.IsMenu="True">
+            <!--Margin: room for the shadow, and a gap between the list and the panel.-->
+            <Border Margin="6,6,6,4" Padding="6" BorderThickness="1"
+                    Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+                    BorderBrush="{DynamicResource MahApps.Brushes.Accent}"
+                    CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Surface}"
+                    Effect="{StaticResource IRI.Maptor.Effects.Elevation.Floating}"
+                    TextElement.FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"
+                    FlowDirection="{Binding Path=CurrentFlowDirection, Source={StaticResource Localization}}">
+                <ItemsControl ItemsSource="{Binding SpatialReferences}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <RadioButton Style="{StaticResource systemRow}"
+                                         IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                         Content="{Binding TitleItem}"
+                                         AutomationProperties.Name="{Binding TitleItem}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+        </Popup>
+    </Grid>
 </maptor:NotifiableUserControl>
