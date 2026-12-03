@@ -101,7 +101,7 @@ public class DrawingVisualRenderStrategy : RenderStrategy
 
                 case LabelSymbolizer labelSymbolizer:
 
-                    if (labelSymbolizer.Param?.IsInScaleRangeAndSelected(1.0 / mapScale) == true)
+                    if (!LeaveLabelsOut && labelSymbolizer.Param?.IsInScaleRangeAndSelected(1.0 / mapScale) == true)
                     {
                         labelPlacer ??= new LabelPlacer(screenWidth, screenHeight);
 

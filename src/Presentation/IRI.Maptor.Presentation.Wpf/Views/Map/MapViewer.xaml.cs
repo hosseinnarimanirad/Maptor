@@ -1624,7 +1624,8 @@ public partial class MapViewer : NotifiableUserControl
         double mapScale,
         double screenWidth,
         double screenHeight,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        Action<IEnumerable<Feature<sb.Point>>>? keepScreenFeatures = null)
     {
         // A cancelled render gives no brush, as an empty one does. The token is looked at before each
         // expensive part (the projection of every vertex, then the drawing) and inside the drawing.
@@ -1644,6 +1645,9 @@ public partial class MapViewer : NotifiableUserControl
 
             if (cancellationToken.IsCancellationRequested)
                 return null;
+
+            // for the label picture of the map, which is drawn from the same screen features
+            keepScreenFeatures?.Invoke(features);
 
             return strategy.Render(features, mapScale, screenWidth, screenHeight, cancellationToken);
         }
@@ -1766,7 +1770,13 @@ public partial class MapViewer : NotifiableUserControl
             var feature = await (layer.DataSource as IVectorDataSource)!.GetAsFeatureSetAsync(mapScale, extent);
 
             if (feature is null || feature.Features.IsNullOrEmpty())
+            {
+                // nothing of the layer in this view: nothing of it to label either
+                if (this.MapScale == mapScale && this.CurrentExtent == extent)
+                    _labelBoard.Remove(layer);
+
                 return;
+            }
 
             if (cancellationToken.IsCancellationRequested || this.MapScale != mapScale || this.CurrentExtent != extent)
                 return;
@@ -1782,11 +1792,30 @@ public partial class MapViewer : NotifiableUserControl
 
             var renderingStrategy = RenderStrategyContext.Create(layer);
 
+            // The labels of a layer of the map are not written into its own picture: those of all the layers
+            // are placed together, in one picture above them (DrawLabelPictureAsync). A layer the map does not
+            // manage (a temporary one) keeps its labels to itself.
+            var joinsLabelPicture = RenderStrategy.HasLabels(layer.Symbolizers, mapScale) && _layerManager.HasLayer(layer.LayerId);
+
+            renderingStrategy.LeaveLabelsOut = joinsLabelPicture;
+
+            IEnumerable<Feature<sb.Point>>? screenFeatures = null;
+
             var imageBrush = await RenderToBrushAsync(
-                renderingStrategy, feature, mapToScreen, 0, 0, 0, mapScale, screenWidth, screenHeight, cancellationToken);
+                renderingStrategy, feature, mapToScreen, 0, 0, 0, mapScale, screenWidth, screenHeight, cancellationToken,
+                joinsLabelPicture ? features => screenFeatures = features : null);
 
             if (imageBrush is null || cancellationToken.IsCancellationRequested || this.MapScale != mapScale || this.CurrentExtent != extent || generation != _nonTiledGeneration)
                 return;
+
+            if (joinsLabelPicture && screenFeatures is not null)
+            {
+                _labelBoard.Set(layer, new LayerLabelSet(layer.Symbolizers, screenFeatures), mapScale, extent);
+
+                WatchVisibilityForLabelPicture(layer);
+            }
+            else
+                _labelBoard.Remove(layer);
 
             // built on the ui thread: it attaches the live viewTransform
             var area = ParseToRectangleGeometry(extent);
@@ -1811,7 +1840,159 @@ public partial class MapViewer : NotifiableUserControl
             // indistinguishable from an empty layer
             Debug.Print($"MapViewer; {DateTime.Now.ToLongTimeString()}; AddNonTiledLayer failed for {layer?.LayerName}: {ex}");
         }
+        finally
+        {
+            // also when the layer drew nothing or was cancelled: the label picture is then decided by the
+            // last layer render that ends
+            RequestLabelPicture();
+        }
     }
+
+    #region The label picture (the labels of all the non-tiled layers, placed together)
+
+    // the label sets of the layers drawn for the current view
+    private readonly MapLabelBoard _labelBoard = new MapLabelBoard();
+
+    private bool _isLabelPictureRequested;
+
+    // a picture that was started before a newer one must not replace it
+    private int _labelPictureVersion;
+
+    // the layers whose visibility switch is listened to; weak, like the listening itself, so a removed layer is not kept
+    private readonly System.Runtime.CompilerServices.ConditionalWeakTable<ILayer, object> _labelWatchedLayers = new();
+
+    /// <summary>
+    /// Hiding a layer hides its picture through a binding, with no render: the label picture is in
+    /// another element, so it has to be drawn again without the hidden layer (and with it when shown).
+    /// </summary>
+    private void WatchVisibilityForLabelPicture(ILayer layer)
+    {
+        if (_labelWatchedLayers.TryGetValue(layer, out _))
+            return;
+
+        _labelWatchedLayers.Add(layer, new object());
+
+        System.ComponentModel.PropertyChangedEventManager.AddHandler(layer, LabelLayer_IsVisibleChanged, nameof(ILayer.IsVisible));
+    }
+
+    private void LabelLayer_IsVisibleChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => RequestLabelPicture();
+
+    private static bool IsNonTiledLayerRender(Job job)
+        => job.Tag.Tile is null && job.Tag.Layer is null && job.Tag.LayerType == LayerType.VectorLayer;
+
+    private static bool IsLabelPicture(LayerTag tag) => tag.Layer is null && tag.Tile is null && tag.LayerType == LayerType.Label;
+
+    /// <summary>
+    /// Asks for the label picture to be drawn again. Asked many times in a row it is drawn once, and
+    /// only when no layer render is queued or running: the last of them asks again when it ends, so
+    /// the labels are placed once per refresh, with every layer known.
+    /// </summary>
+    private void RequestLabelPicture()
+    {
+        if (_isLabelPictureRequested)
+            return;
+
+        _isLabelPictureRequested = true;
+
+        // below the priority of the render jobs: the job that asked has ended by the time this runs
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            _isLabelPictureRequested = false;
+
+            if (RenderJobs.Any(IsNonTiledLayerRender))
+                return;
+
+            _ = DrawLabelPictureAsync();
+        }), DispatcherPriority.ContextIdle);
+    }
+
+    private async Task DrawLabelPictureAsync()
+    {
+        try
+        {
+            var version = ++_labelPictureVersion;
+
+            if (this.CurrentTileInfos == null)
+                return;
+
+            var mapScale = this.MapScale;
+
+            var extent = this.CurrentExtent;
+
+            // the top layer first: it is labelled first and so takes the room it needs
+            var layers = _labelBoard.GetSets(mapScale, extent)
+                .Where(i => i.Key.CanRenderLayer(mapScale) && _layerManager.HasLayer(i.Key.LayerId))
+                .OrderByDescending(i => i.Key.ZIndex)
+                .ToList();
+
+            if (layers.Count == 0)
+            {
+                RemoveLabelPicture();
+
+                return;
+            }
+
+            var sets = layers.Select(i => i.Value).ToList();
+
+            var screenWidth = this.mapView.ActualWidth;
+
+            var screenHeight = this.mapView.ActualHeight;
+
+            // here, on the ui thread, before a worker touches the symbolizers' brushes and fonts
+            var offUiThread = true;
+
+            foreach (var set in sets)
+                offUiThread &= new GdiBitmapRenderStrategy(set.Symbolizers).TryPrepareForOffUiThread();
+
+            ImageBrush? Render() => GdiBitmapRenderStrategy.RenderLabels(sets, mapScale, screenWidth, screenHeight);
+
+            var imageBrush = offUiThread ? await Task.Run(Render) : Render();
+
+            if (version != _labelPictureVersion || this.MapScale != mapScale || this.CurrentExtent != extent)
+                return;
+
+            RemoveLabelPicture();
+
+            if (imageBrush is null)
+                return;
+
+            Path path = new Path()
+            {
+                Data = ParseToRectangleGeometry(extent),
+                Tag = new LayerTag(mapScale) { LayerType = LayerType.Label, IsTiled = false, IsDrawn = true, IsNew = true },
+                Fill = imageBrush,
+                IsHitTestVisible = false,
+            };
+
+            this.mapView.Children.Add(path);
+
+            // above every vector layer, labelled or not; added last, so also above the top one
+            var top = layers[0].Key.ZIndex;
+
+            foreach (var layer in _layerManager.GetOrderedLayers())
+            {
+                if (layer is VectorLayer)
+                    top = Math.Max(top, layer.ZIndex);
+            }
+
+            Canvas.SetZIndex(path, top);
+        }
+        catch (Exception ex)
+        {
+            Debug.Print($"MapViewer; {DateTime.Now.ToLongTimeString()}; DrawLabelPictureAsync failed: {ex}");
+        }
+    }
+
+    private void RemoveLabelPicture()
+    {
+        for (int i = this.mapView.Children.Count - 1; i >= 0; i--)
+        {
+            if (this.mapView.Children[i] is FrameworkElement { Tag: LayerTag tag } && IsLabelPicture(tag))
+                this.mapView.Children.RemoveAt(i);
+        }
+    }
+
+    #endregion
 
     private Geometry/*RectangleGeometry */ ParseToRectangleGeometry(sb.BoundingBox mapBoundingBox)
     {
@@ -3323,6 +3504,10 @@ public partial class MapViewer : NotifiableUserControl
             vectorLayer.TileManager.StartNewDrawing();
 
         Clear(new Predicate<LayerTag>(tag => tag.Layer == layer), remove, forceRemove, keepEmptyParentGroup);
+
+        // its labels go with it; when it is drawn again right after, the picture waits for that render
+        if (_labelBoard.Remove(layer))
+            RequestLabelPicture();
 
         //in the case of image pyramids, the actual layer will not be remove
         //"tag.AncestorLayerId == layer?.Id" is not a layer in layerManager

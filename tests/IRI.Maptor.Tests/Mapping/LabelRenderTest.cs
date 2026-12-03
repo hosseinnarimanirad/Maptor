@@ -255,6 +255,84 @@ public class LabelRenderTest
         Assert.NotEqual(fallback, packaged);
     }
 
+    #region The labels of several layers in one picture (step 5)
+
+    private static byte[] RenderTogether(params LayerLabelSet[] sets)
+    {
+        byte[] pixels = [];
+
+        WpfTestHost.Run(() =>
+        {
+            var brush = GdiBitmapRenderStrategy.RenderLabels(sets, mapScale: 1.0 / 1000, Width, Height);
+
+            pixels = new byte[Width * Height * 4];
+
+            if (brush?.ImageSource is BitmapSource image)
+                new FormatConvertedBitmap(image, PixelFormats.Bgra32, null, 0).CopyPixels(pixels, Width * 4, 0);
+        });
+
+        return pixels;
+    }
+
+    private static LayerLabelSet Layer(params Feature<Point>[] features) => new LayerLabelSet([Labels("name")], features);
+
+    /// <summary>Two layers with a label in the same place: the first set is written, the second gives way.</summary>
+    [Fact]
+    public void LabelsOfTwoLayers_DoNotSitOnOneAnother_AndTheFirstLayerWins()
+    {
+        var first = Layer(At(200, 100, "name", "Substation"));
+        var second = Layer(At(204, 102, "name", "Tower 152"));
+
+        var together = RenderTogether(first, second);
+
+        Assert.True(Painted(together) > 100);
+        Assert.Equal(RenderTogether(first), together);
+        Assert.NotEqual(RenderTogether(second), together);
+    }
+
+    /// <summary>Labels of two layers that are apart are both written.</summary>
+    [Fact]
+    public void LabelsOfTwoLayers_ThatAreApart_AreBothWritten()
+    {
+        var first = Layer(At(100, 50, "name", "Substation"));
+        var second = Layer(At(300, 150, "name", "Tower 152"));
+
+        Assert.Equal(Painted(RenderTogether(first)) + Painted(RenderTogether(second)), Painted(RenderTogether(first, second)));
+    }
+
+    /// <summary>A layer whose labels the map writes elsewhere writes none into its own picture.</summary>
+    [Fact]
+    public void LeaveLabelsOut_WritesNoLabelIntoTheLayersOwnPicture()
+    {
+        byte[] pixels = [1];
+
+        WpfTestHost.Run(() =>
+        {
+            var renderer = new GdiBitmapRenderStrategy([Labels("name")]) { LeaveLabelsOut = true };
+
+            using var bitmap = renderer.AsGdiBitmap([At(200, 100, "name", "Substation")], 1.0 / 1000, Width, Height);
+
+            Assert.NotNull(bitmap);
+
+            var painted = 0;
+
+            for (var y = 0; y < Height; y++)
+            {
+                for (var x = 0; x < Width; x++)
+                {
+                    if (bitmap!.GetPixel(x, y).A > 40)
+                        painted++;
+                }
+            }
+
+            pixels = [(byte)Math.Min(painted, 255)];
+        });
+
+        Assert.Equal(0, pixels[0]);
+    }
+
+    #endregion
+
     #region Lines and polygons (step 4)
 
     private static Feature<Point> Named(Geometry<Point> geometry, string value)

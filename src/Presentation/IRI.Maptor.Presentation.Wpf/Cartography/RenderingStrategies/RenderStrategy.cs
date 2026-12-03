@@ -66,6 +66,28 @@ public abstract class RenderStrategy
 
     #region Labels (what every strategy decides the same way)
 
+    /// <summary>
+    /// True when the labels are written elsewhere: the map places the labels of all its layers
+    /// together, in one picture above them (<see cref="GdiBitmapRenderStrategy.RenderLabels"/>),
+    /// and a layer's own picture then holds its features only.
+    /// </summary>
+    public bool LeaveLabelsOut { get; set; }
+
+    /// <summary>True when one of the symbolizers writes labels at this scale.</summary>
+    public static bool HasLabels(IEnumerable<ISymbolizer>? symbolizers, double mapScale)
+    {
+        if (symbolizers is null)
+            return false;
+
+        foreach (var symbolizer in symbolizers)
+        {
+            if (symbolizer is LabelSymbolizer labels && labels.IsInScaleRange(mapScale) && labels.Param?.IsInScaleRangeAndSelected(1.0 / mapScale) == true)
+                return true;
+        }
+
+        return false;
+    }
+
     // used when a label symbolizer names no placement; never changed, so sharing it is safe
     private static readonly LabelPlacementOptions _automaticPlacement = new LabelPlacementOptions();
 

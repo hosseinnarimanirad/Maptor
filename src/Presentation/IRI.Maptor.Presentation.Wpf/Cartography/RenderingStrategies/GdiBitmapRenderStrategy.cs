@@ -77,6 +77,12 @@ public class GdiBitmapRenderStrategy : RenderStrategy
             return null;
         }
 
+        return ToFrozenBrush(bitmap);
+    }
+
+    // disposes the bitmap
+    private static ImageBrush ToFrozenBrush(Drawing.Bitmap bitmap)
+    {
         BitmapImage image = ImageUtility.CreateBitmapImage(bitmap, Drawing.Imaging.ImageFormat.Png);
 
         bitmap.Dispose();
@@ -93,6 +99,71 @@ public class GdiBitmapRenderStrategy : RenderStrategy
 
         return brush;
     }
+
+    #region The labels of several layers in one picture
+
+    /// <summary>
+    /// The labels of several layers in one picture, so that they keep clear of each other across
+    /// the layers. The first set is labelled first and so takes the room it needs; the sets
+    /// after it get what is left. The symbolizers must be ready for the calling thread
+    /// (<see cref="RenderStrategy.TryPrepareForOffUiThread"/>). Null when there is nothing to
+    /// write or the token was cancelled.
+    /// </summary>
+    public static ImageBrush? RenderLabels(IReadOnlyList<LayerLabelSet> sets, double mapScale, double imageWidth, double imageHeight, CancellationToken cancellationToken = default)
+    {
+        var bitmap = RenderLabelsAsGdiBitmap(sets, mapScale, imageWidth, imageHeight, cancellationToken);
+
+        return bitmap is null ? null : ToFrozenBrush(bitmap);
+    }
+
+    /// <summary><see cref="RenderLabels"/> as a GDI+ bitmap; the caller disposes it.</summary>
+    public static Drawing.Bitmap? RenderLabelsAsGdiBitmap(IReadOnlyList<LayerLabelSet> sets, double mapScale, double imageWidth, double imageHeight, CancellationToken cancellationToken = default)
+    {
+        if (sets is null || sets.Count == 0 || imageWidth < 1 || imageHeight < 1 || cancellationToken.IsCancellationRequested)
+            return null;
+
+        var image = new Drawing.Bitmap((int)imageWidth, (int)imageHeight);
+
+        // one for all the layers: this is what makes them keep clear of each other
+        var placer = new LabelPlacer(imageWidth, imageHeight);
+
+        using (var graphics = Drawing.Graphics.FromImage(image))
+        {
+            foreach (var set in sets)
+            {
+                if (cancellationToken.IsCancellationRequested)
+                {
+                    image.Dispose();
+
+                    return null;
+                }
+
+                // a strategy of the layer's own symbolizers: the gap beside a point comes from the layer's point symbol
+                new GdiBitmapRenderStrategy(set.Symbolizers).DrawLayerLabels(graphics, set.Features, mapScale, placer);
+            }
+        }
+
+        return image;
+    }
+
+    private void DrawLayerLabels(Drawing.Graphics graphics, IReadOnlyList<Feature<Point>> features, double mapScale, LabelPlacer placer)
+    {
+        foreach (var symbolizer in _symbolizers)
+        {
+            if (symbolizer is not LabelSymbolizer labelSymbolizer || !symbolizer.IsInScaleRange(mapScale))
+                continue;
+
+            if (labelSymbolizer.Param?.IsInScaleRangeAndSelected(1.0 / mapScale) != true)
+                continue;
+
+            var filteredFeatures = features.Where(symbolizer.IsFilterPassed).ToList();
+
+            if (filteredFeatures.Count > 0)
+                DrawLabels(filteredFeatures, graphics, labelSymbolizer, placer);
+        }
+    }
+
+    #endregion
 
     public Drawing.Bitmap? AsGdiBitmap(IEnumerable<Feature<Point>> features, double mapScale, double imageWidth, double imageHeight)
         => AsGdiBitmap(features, mapScale, imageWidth, imageHeight, CancellationToken.None);
@@ -161,7 +232,7 @@ public class GdiBitmapRenderStrategy : RenderStrategy
                         break;
 
                     case LabelSymbolizer labelSymbolizer:
-                        if (labelSymbolizer.Param?.IsInScaleRangeAndSelected(1.0 / mapScale) == true)
+                        if (!LeaveLabelsOut && labelSymbolizer.Param?.IsInScaleRangeAndSelected(1.0 / mapScale) == true)
                         {
                             labelPlacer ??= new LabelPlacer(imageWidth, imageHeight);
 

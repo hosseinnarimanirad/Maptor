@@ -29,6 +29,23 @@ public sealed class RenderJobQueue
         get { lock (_locker) { return _jobs.Count; } }
     }
 
+    /// <summary>True when a queued or running job is one <paramref name="rule"/> names. The rule runs under the queue's lock, so it must only read.</summary>
+    public bool Any(Func<Job, bool> rule)
+    {
+        if (rule is null) throw new ArgumentNullException(nameof(rule));
+
+        lock (_locker)
+        {
+            foreach (var job in _jobs)
+            {
+                if (rule(job))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
     /// <summary>Queues work that runs to its end inside the dispatcher operation.</summary>
     public Job Enqueue(LayerTag tag, Action body, DispatcherPriority priority = DispatcherPriority.Background)
     {
