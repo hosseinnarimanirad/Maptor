@@ -102,10 +102,10 @@ public sealed class MapGridOptions
     public double TickLength { get; set; } = 5;
 
     /// <summary>Roughly how wide one character of a value is, in pixels. Used to keep values apart, not to draw them.</summary>
-    public double LabelCharacterWidth { get; set; } = 6.5;
+    public double LabelCharacterWidth { get; set; } = 7.5;
 
     /// <summary>Roughly how tall a value is, in pixels.</summary>
-    public double LabelHeight { get; set; } = 14;
+    public double LabelHeight { get; set; } = 16;
 
     /// <summary>The clear space two values in the band keep between them, in pixels.</summary>
     public double LabelGap { get; set; } = 8;

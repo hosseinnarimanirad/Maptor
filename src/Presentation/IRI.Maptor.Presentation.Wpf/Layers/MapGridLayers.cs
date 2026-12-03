@@ -215,6 +215,9 @@ public static class MapGridLayers
         // the data source has already laid the values out: each is written exactly on its point
         labels.Param!.LabelPlacement = LabelPlacementOptions.CreateExact();
 
+        // bold: the values are read over the map and over the grid's own lines
+        labels.Param.FontWeight = System.Windows.FontWeights.Bold;
+
         // the zeros a metric value ends in are written smaller, as on a printed sheet
         labels.Param.SmallTextMarker = MapGridDataSource.SmallTextMarker;
         labels.Param.SmallTextScale = style.SmallDigitScale;

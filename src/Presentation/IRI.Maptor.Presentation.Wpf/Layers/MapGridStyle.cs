@@ -29,7 +29,7 @@ public sealed record MapGridStyle(
     double MajorOpacity = 0.6,
     double MinorOpacity = 0.45,
     double SeamOpacity = 0.75,
-    int FontSize = 11)
+    int FontSize = 13)
 {
     /// <summary>The edge of a named block: heavier than a principal line, lighter than a seam.</summary>
     public double BlockThickness { get; init; } = 1.4;
