@@ -4645,4 +4645,70 @@
   <data name="geometryIssue_kind_holeOutside" xml:space="preserve">
     <value>Foro fuori dal suo poligono</value>
   </data>
+  <data name="settings_clipboard_isLatitudeFirst" xml:space="preserve">
+    <value>Usa l'ordine latitudine/longitudine durante la copia negli appunti</value>
+  </data>
+  <data name="settings_clipboard_isLongitudeFirst" xml:space="preserve">
+    <value>Usa l'ordine longitudine/latitudine durante la copia negli appunti</value>
+  </data>
+  <data name="settings_clipboard_latLongPrecision" xml:space="preserve">
+    <value>Cifre decimali (lat/long)</value>
+  </data>
+  <data name="settings_clipboard_xyPrecision" xml:space="preserve">
+    <value>Cifre decimali (X/Y)</value>
+  </data>
+  <data name="settings_copyCoordinateHeader" xml:space="preserve">
+    <value>Impostazioni di copia coordinate</value>
+  </data>
+  <data name="settings_identifyHeader" xml:space="preserve">
+    <value>Impostazioni dello strumento di identificazione</value>
+  </data>
+  <data name="settings_serverConnection" xml:space="preserve">
+    <value>Impostazioni di connessione al server</value>
+  </data>
+  <data name="settings_identify_excludeInvisibleLayers" xml:space="preserve">
+    <value>Non cercare nei livelli invisibili</value>
+  </data>
+  <data name="settings_identify_excludeOutOfScaleLayers" xml:space="preserve">
+    <value>Non cercare nei livelli fuori dall'intervallo di scala</value>
+  </data>
+  <data name="settings_identify_includeInvisibleLayers" xml:space="preserve">
+    <value>Cerca nei layer invisibili</value>
+  </data>
+  <data name="settings_identify_includeOutOfScaleLayers" xml:space="preserve">
+    <value>Cerca nei layer fuori intervallo di scala</value>
+  </data>
+  <data name="settings_identify_radiusLabel" xml:space="preserve">
+    <value>Soglia del raggio di identificazione (pixel)</value>
+  </data>
+  <data name="settings_zoomHeader" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevel" xml:space="preserve">
+    <value>Zoom steps per level:</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevelHint" xml:space="preserve">
+    <value>1 = snap to standard map levels (crispest); higher values give smoother zooming.</value>
+  </data>
+  <data name="legend_drawingFeatures" xml:space="preserve">
+    <value>Caratteristiche del disegno</value>
+  </data>
+  <data name="common_signIn" xml:space="preserve">
+    <value>Registrazione</value>
+  </data>
+  <data name="common_signInTitle" xml:space="preserve">
+    <value>Accedi all'account</value>
+  </data>
+  <data name="common_signOut" xml:space="preserve">
+    <value>Esci</value>
+  </data>
+  <data name="featureTable_attributeInfo" xml:space="preserve">
+    <value>Informazioni sugli attributi</value>
+  </data>
+  <data name="featureTable_closeAll" xml:space="preserve">
+    <value>Chiudi tutti i tavoli</value>
+  </data>
+  <data name="ribbon_raster_wgs84" xml:space="preserve">
+    <value>Raster (WGS84)</value>
+  </data>
 </root>

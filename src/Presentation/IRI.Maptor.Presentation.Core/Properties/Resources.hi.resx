@@ -4645,4 +4645,70 @@
   <data name="geometryIssue_kind_holeOutside" xml:space="preserve">
     <value>छिद्र अपने बहुभुज से बाहर</value>
   </data>
+  <data name="settings_clipboard_isLatitudeFirst" xml:space="preserve">
+    <value>क्लिपबोर्ड पर कॉपी करते समय अक्षांश/देशांतर क्रम का उपयोग करें</value>
+  </data>
+  <data name="settings_clipboard_isLongitudeFirst" xml:space="preserve">
+    <value>क्लिपबोर्ड पर कॉपी करते समय देशांतर/अक्षांश क्रम का उपयोग करें</value>
+  </data>
+  <data name="settings_clipboard_latLongPrecision" xml:space="preserve">
+    <value>दशमलव स्थान (अक्षांश/देशांतर)</value>
+  </data>
+  <data name="settings_clipboard_xyPrecision" xml:space="preserve">
+    <value>दशमलव स्थान (X/Y)</value>
+  </data>
+  <data name="settings_copyCoordinateHeader" xml:space="preserve">
+    <value>निर्देशांक कॉपी सेटिंग्स</value>
+  </data>
+  <data name="settings_identifyHeader" xml:space="preserve">
+    <value>फीचर पहचान उपकरण सेटिंग्स</value>
+  </data>
+  <data name="settings_serverConnection" xml:space="preserve">
+    <value>सर्वर कनेक्शन सेटिंग्स</value>
+  </data>
+  <data name="settings_identify_excludeInvisibleLayers" xml:space="preserve">
+    <value>अदृश्य परतों में खोज न करें</value>
+  </data>
+  <data name="settings_identify_excludeOutOfScaleLayers" xml:space="preserve">
+    <value>पैमाना सीमा से बाहर की परतों में खोज न करें</value>
+  </data>
+  <data name="settings_identify_includeInvisibleLayers" xml:space="preserve">
+    <value>अदृश्य लेयरों में खोजें</value>
+  </data>
+  <data name="settings_identify_includeOutOfScaleLayers" xml:space="preserve">
+    <value>स्केल सीमा से बाहर लेयरों में खोजें</value>
+  </data>
+  <data name="settings_identify_radiusLabel" xml:space="preserve">
+    <value>फीचर पहचान त्रिज्या सीमा (पिक्सेल)</value>
+  </data>
+  <data name="settings_zoomHeader" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevel" xml:space="preserve">
+    <value>Zoom steps per level:</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevelHint" xml:space="preserve">
+    <value>1 = snap to standard map levels (crispest); higher values give smoother zooming.</value>
+  </data>
+  <data name="legend_drawingFeatures" xml:space="preserve">
+    <value>ड्राइंग सुविधाएँ</value>
+  </data>
+  <data name="common_signIn" xml:space="preserve">
+    <value>दाखिल करना</value>
+  </data>
+  <data name="common_signInTitle" xml:space="preserve">
+    <value>खाते में साइन इन करें</value>
+  </data>
+  <data name="common_signOut" xml:space="preserve">
+    <value>साइन आउट</value>
+  </data>
+  <data name="featureTable_attributeInfo" xml:space="preserve">
+    <value>विशेषता जानकारी</value>
+  </data>
+  <data name="featureTable_closeAll" xml:space="preserve">
+    <value>सभी टेबल बंद करें</value>
+  </data>
+  <data name="ribbon_raster_wgs84" xml:space="preserve">
+    <value>रेखापुंज (WGS84)</value>
+  </data>
 </root>

@@ -12110,5 +12110,203 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("versioning_timeline_load", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Latitude/Longitude order when copying to clipboard.
+        /// </summary>
+        public static string settings_clipboard_isLatitudeFirst {
+            get {
+                return ResourceManager.GetString("settings_clipboard_isLatitudeFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Longitude/Latitude order when copying to clipboard.
+        /// </summary>
+        public static string settings_clipboard_isLongitudeFirst {
+            get {
+                return ResourceManager.GetString("settings_clipboard_isLongitudeFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Decimal places (lat/long).
+        /// </summary>
+        public static string settings_clipboard_latLongPrecision {
+            get {
+                return ResourceManager.GetString("settings_clipboard_latLongPrecision", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Decimal places (X/Y).
+        /// </summary>
+        public static string settings_clipboard_xyPrecision {
+            get {
+                return ResourceManager.GetString("settings_clipboard_xyPrecision", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy coordinate settings.
+        /// </summary>
+        public static string settings_copyCoordinateHeader {
+            get {
+                return ResourceManager.GetString("settings_copyCoordinateHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Identify tool settings.
+        /// </summary>
+        public static string settings_identifyHeader {
+            get {
+                return ResourceManager.GetString("settings_identifyHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Server connection settings.
+        /// </summary>
+        public static string settings_serverConnection {
+            get {
+                return ResourceManager.GetString("settings_serverConnection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not search in invisible layers.
+        /// </summary>
+        public static string settings_identify_excludeInvisibleLayers {
+            get {
+                return ResourceManager.GetString("settings_identify_excludeInvisibleLayers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not search in layers outside scale range.
+        /// </summary>
+        public static string settings_identify_excludeOutOfScaleLayers {
+            get {
+                return ResourceManager.GetString("settings_identify_excludeOutOfScaleLayers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search in invisible layers.
+        /// </summary>
+        public static string settings_identify_includeInvisibleLayers {
+            get {
+                return ResourceManager.GetString("settings_identify_includeInvisibleLayers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search in layers outside scale range.
+        /// </summary>
+        public static string settings_identify_includeOutOfScaleLayers {
+            get {
+                return ResourceManager.GetString("settings_identify_includeOutOfScaleLayers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Identify radius threshold (pixels).
+        /// </summary>
+        public static string settings_identify_radiusLabel {
+            get {
+                return ResourceManager.GetString("settings_identify_radiusLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zoom.
+        /// </summary>
+        public static string settings_zoomHeader {
+            get {
+                return ResourceManager.GetString("settings_zoomHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zoom steps per level:.
+        /// </summary>
+        public static string settings_zoom_stepsPerLevel {
+            get {
+                return ResourceManager.GetString("settings_zoom_stepsPerLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 = snap to standard map levels (crispest); higher values give smoother zooming..
+        /// </summary>
+        public static string settings_zoom_stepsPerLevelHint {
+            get {
+                return ResourceManager.GetString("settings_zoom_stepsPerLevelHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drawing features.
+        /// </summary>
+        public static string legend_drawingFeatures {
+            get {
+                return ResourceManager.GetString("legend_drawingFeatures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sign in.
+        /// </summary>
+        public static string common_signIn {
+            get {
+                return ResourceManager.GetString("common_signIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sign in to account.
+        /// </summary>
+        public static string common_signInTitle {
+            get {
+                return ResourceManager.GetString("common_signInTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sign out.
+        /// </summary>
+        public static string common_signOut {
+            get {
+                return ResourceManager.GetString("common_signOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Attribute information.
+        /// </summary>
+        public static string featureTable_attributeInfo {
+            get {
+                return ResourceManager.GetString("featureTable_attributeInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close all tables.
+        /// </summary>
+        public static string featureTable_closeAll {
+            get {
+                return ResourceManager.GetString("featureTable_closeAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Raster (WGS84).
+        /// </summary>
+        public static string ribbon_raster_wgs84 {
+            get {
+                return ResourceManager.GetString("ribbon_raster_wgs84", resourceCulture);
+            }
+        }
     }
 }

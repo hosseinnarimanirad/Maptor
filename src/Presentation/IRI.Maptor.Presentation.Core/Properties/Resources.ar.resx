@@ -4645,4 +4645,70 @@
   <data name="geometryIssue_kind_holeOutside" xml:space="preserve">
     <value>فجوة خارج مضلعها</value>
   </data>
+  <data name="settings_clipboard_isLatitudeFirst" xml:space="preserve">
+    <value>استخدام ترتيب خط العرض/خط الطول عند النسخ إلى الحافظة</value>
+  </data>
+  <data name="settings_clipboard_isLongitudeFirst" xml:space="preserve">
+    <value>استخدام ترتيب خط الطول/خط العرض عند النسخ إلى الحافظة</value>
+  </data>
+  <data name="settings_clipboard_latLongPrecision" xml:space="preserve">
+    <value>عدد المنازل العشرية (خط العرض/خط الطول)</value>
+  </data>
+  <data name="settings_clipboard_xyPrecision" xml:space="preserve">
+    <value>عدد المنازل العشرية (X/Y)</value>
+  </data>
+  <data name="settings_copyCoordinateHeader" xml:space="preserve">
+    <value>إعدادات نسخ الإحداثيات</value>
+  </data>
+  <data name="settings_identifyHeader" xml:space="preserve">
+    <value>إعدادات أداة التعرف على المعالم</value>
+  </data>
+  <data name="settings_serverConnection" xml:space="preserve">
+    <value>إعدادات اتصال الخادم</value>
+  </data>
+  <data name="settings_identify_excludeInvisibleLayers" xml:space="preserve">
+    <value>عدم البحث في الطبقات غير المرئية</value>
+  </data>
+  <data name="settings_identify_excludeOutOfScaleLayers" xml:space="preserve">
+    <value>عدم البحث في الطبقات الخارجة عن نطاق المقياس</value>
+  </data>
+  <data name="settings_identify_includeInvisibleLayers" xml:space="preserve">
+    <value>البحث في الطبقات غير المرئية</value>
+  </data>
+  <data name="settings_identify_includeOutOfScaleLayers" xml:space="preserve">
+    <value>البحث في الطبقات خارج نطاق المقياس</value>
+  </data>
+  <data name="settings_identify_radiusLabel" xml:space="preserve">
+    <value>عتبة نصف قطر التعرف على المعالم (بالبكسل)</value>
+  </data>
+  <data name="settings_zoomHeader" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevel" xml:space="preserve">
+    <value>Zoom steps per level:</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevelHint" xml:space="preserve">
+    <value>1 = snap to standard map levels (crispest); higher values give smoother zooming.</value>
+  </data>
+  <data name="legend_drawingFeatures" xml:space="preserve">
+    <value>ميزات الرسم</value>
+  </data>
+  <data name="common_signIn" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="common_signInTitle" xml:space="preserve">
+    <value>تسجيل الدخول إلى الحساب</value>
+  </data>
+  <data name="common_signOut" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="featureTable_attributeInfo" xml:space="preserve">
+    <value>معلومات السمة</value>
+  </data>
+  <data name="featureTable_closeAll" xml:space="preserve">
+    <value>إغلاق كافة الجداول</value>
+  </data>
+  <data name="ribbon_raster_wgs84" xml:space="preserve">
+    <value>النقطية (WGS84)</value>
+  </data>
 </root>

@@ -4645,4 +4645,70 @@
   <data name="geometryIssue_kind_holeOutside" xml:space="preserve">
     <value>کون لە دەرەوەی بڕگەکەی</value>
   </data>
+  <data name="settings_clipboard_isLatitudeFirst" xml:space="preserve">
+    <value>بەکارهێنانی ڕیزبەندی پانی/درێژی لە کاتی لەبەرگرتنەوە بۆ کلیپبۆرد</value>
+  </data>
+  <data name="settings_clipboard_isLongitudeFirst" xml:space="preserve">
+    <value>بەکارهێنانی ڕیزبەندی درێژی/پانی لە کاتی لەبەرگرتنەوە بۆ کلیپبۆرد</value>
+  </data>
+  <data name="settings_clipboard_latLongPrecision" xml:space="preserve">
+    <value>خانەکانی دەیی (پانی/درێژی)</value>
+  </data>
+  <data name="settings_clipboard_xyPrecision" xml:space="preserve">
+    <value>خانەکانی دەیی (X/Y)</value>
+  </data>
+  <data name="settings_copyCoordinateHeader" xml:space="preserve">
+    <value>ڕێکخستنەکانی لەبەرگرتنەوەی هاوردێنات</value>
+  </data>
+  <data name="settings_identifyHeader" xml:space="preserve">
+    <value>ڕێکخستنەکانی ئامرازی ناسینەوەی عارزە</value>
+  </data>
+  <data name="settings_serverConnection" xml:space="preserve">
+    <value>ڕێکخستنەکانی پەیوەندی سێرڤەر</value>
+  </data>
+  <data name="settings_identify_excludeInvisibleLayers" xml:space="preserve">
+    <value>لە چینە نەبیناکاندا مەگەڕێ</value>
+  </data>
+  <data name="settings_identify_excludeOutOfScaleLayers" xml:space="preserve">
+    <value>لە چینەکانی دەرەوەی مەودای پێوەردا مەگەڕێ</value>
+  </data>
+  <data name="settings_identify_includeInvisibleLayers" xml:space="preserve">
+    <value>گەڕان لە لاپەڕە نا دیارەکاندا</value>
+  </data>
+  <data name="settings_identify_includeOutOfScaleLayers" xml:space="preserve">
+    <value>گەڕان لە لاپەڕەکاندا لە دەرەوەی مەودای پێوانە</value>
+  </data>
+  <data name="settings_identify_radiusLabel" xml:space="preserve">
+    <value>ئاستی ئاستانی شعاعی ناسینەوەی عارزە (پیکسڵ)</value>
+  </data>
+  <data name="settings_zoomHeader" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevel" xml:space="preserve">
+    <value>Zoom steps per level:</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevelHint" xml:space="preserve">
+    <value>1 = snap to standard map levels (crispest); higher values give smoother zooming.</value>
+  </data>
+  <data name="legend_drawingFeatures" xml:space="preserve">
+    <value>تایبەتمەندیەکانی وێنەکێشان</value>
+  </data>
+  <data name="common_signIn" xml:space="preserve">
+    <value>چوونەژوورەوە</value>
+  </data>
+  <data name="common_signInTitle" xml:space="preserve">
+    <value>چوونەژوورەوە بۆ ئەکاونت</value>
+  </data>
+  <data name="common_signOut" xml:space="preserve">
+    <value>دەرچوون</value>
+  </data>
+  <data name="featureTable_attributeInfo" xml:space="preserve">
+    <value>زانیاری تایبەتمەندی</value>
+  </data>
+  <data name="featureTable_closeAll" xml:space="preserve">
+    <value>هەموو خشتەکان دابخە</value>
+  </data>
+  <data name="ribbon_raster_wgs84" xml:space="preserve">
+    <value>ڕاستەر (WGS84)</value>
+  </data>
 </root>

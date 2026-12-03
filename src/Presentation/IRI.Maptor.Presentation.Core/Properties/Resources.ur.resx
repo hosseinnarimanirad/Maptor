@@ -4645,4 +4645,70 @@
   <data name="geometryIssue_kind_holeOutside" xml:space="preserve">
     <value>سوراخ اپنے کثیر الاضلاع سے باہر</value>
   </data>
+  <data name="settings_clipboard_isLatitudeFirst" xml:space="preserve">
+    <value>کلپ بورڈ پر کاپی کرتے وقت عرض البلد/طول البلد کی ترتیب استعمال کریں</value>
+  </data>
+  <data name="settings_clipboard_isLongitudeFirst" xml:space="preserve">
+    <value>کلپ بورڈ پر کاپی کرتے وقت طول البلد/عرض البلد کی ترتیب استعمال کریں</value>
+  </data>
+  <data name="settings_clipboard_latLongPrecision" xml:space="preserve">
+    <value>اعشاریہ مقامات (عرض البلد/طول البلد)</value>
+  </data>
+  <data name="settings_clipboard_xyPrecision" xml:space="preserve">
+    <value>اعشاریہ مقامات (X/Y)</value>
+  </data>
+  <data name="settings_copyCoordinateHeader" xml:space="preserve">
+    <value>کوآرڈینیٹ کاپی کرنے کی ترتیبات</value>
+  </data>
+  <data name="settings_identifyHeader" xml:space="preserve">
+    <value>عارضہ شناختی آلے کی ترتیبات</value>
+  </data>
+  <data name="settings_serverConnection" xml:space="preserve">
+    <value>سرور کنکشن کی ترتیبات</value>
+  </data>
+  <data name="settings_identify_excludeInvisibleLayers" xml:space="preserve">
+    <value>غیر مرئی پرتوں میں تلاش نہ کریں</value>
+  </data>
+  <data name="settings_identify_excludeOutOfScaleLayers" xml:space="preserve">
+    <value>اسکیل کی حد سے باہر پرتوں میں تلاش نہ کریں</value>
+  </data>
+  <data name="settings_identify_includeInvisibleLayers" xml:space="preserve">
+    <value>غیر مرئی تہوں میں تلاش کریں</value>
+  </data>
+  <data name="settings_identify_includeOutOfScaleLayers" xml:space="preserve">
+    <value>پیمانے کی حد سے باہر تہوں میں تلاش کریں</value>
+  </data>
+  <data name="settings_identify_radiusLabel" xml:space="preserve">
+    <value>عارضہ شناختی شعاع کی حد (پکسل)</value>
+  </data>
+  <data name="settings_zoomHeader" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevel" xml:space="preserve">
+    <value>Zoom steps per level:</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevelHint" xml:space="preserve">
+    <value>1 = snap to standard map levels (crispest); higher values give smoother zooming.</value>
+  </data>
+  <data name="legend_drawingFeatures" xml:space="preserve">
+    <value>ڈرائنگ کی خصوصیات</value>
+  </data>
+  <data name="common_signIn" xml:space="preserve">
+    <value>سائن ان کریں۔</value>
+  </data>
+  <data name="common_signInTitle" xml:space="preserve">
+    <value>اکاؤنٹ میں سائن ان کریں۔</value>
+  </data>
+  <data name="common_signOut" xml:space="preserve">
+    <value>سائن آؤٹ</value>
+  </data>
+  <data name="featureTable_attributeInfo" xml:space="preserve">
+    <value>خصوصیت کی معلومات</value>
+  </data>
+  <data name="featureTable_closeAll" xml:space="preserve">
+    <value>تمام میزیں بند کریں۔</value>
+  </data>
+  <data name="ribbon_raster_wgs84" xml:space="preserve">
+    <value>راسٹر (WGS84)</value>
+  </data>
 </root>

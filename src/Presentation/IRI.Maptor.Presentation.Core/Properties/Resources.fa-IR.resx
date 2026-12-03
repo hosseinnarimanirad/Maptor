@@ -4704,4 +4704,70 @@
   <data name="geometryIssue_kind_holeOutside" xml:space="preserve">
     <value>حفره بیرون از چندضلعی خود</value>
   </data>
+  <data name="settings_clipboard_isLatitudeFirst" xml:space="preserve">
+    <value>ترتیب مولفه‌ها در کپی مختصات (Lat,Long)</value>
+  </data>
+  <data name="settings_clipboard_isLongitudeFirst" xml:space="preserve">
+    <value>ترتیب مولفه‌ها در کپی مختصات (Long,Lat)</value>
+  </data>
+  <data name="settings_clipboard_latLongPrecision" xml:space="preserve">
+    <value>تعداد رقم اعشار برای کپی طول و عرض جغرافیایی</value>
+  </data>
+  <data name="settings_clipboard_xyPrecision" xml:space="preserve">
+    <value>تعداد رقم اعشار برای کپی x,y</value>
+  </data>
+  <data name="settings_copyCoordinateHeader" xml:space="preserve">
+    <value>تنظیمات کپی مختصات به کلیپ‌بورد</value>
+  </data>
+  <data name="settings_identifyHeader" xml:space="preserve">
+    <value>تنظیمات ابزار شناسایی عارضه</value>
+  </data>
+  <data name="settings_serverConnection" xml:space="preserve">
+    <value>تنظیمات اتصال به سرور</value>
+  </data>
+  <data name="settings_identify_excludeInvisibleLayers" xml:space="preserve">
+    <value>عدم جستجو در لایه‌های خاموش</value>
+  </data>
+  <data name="settings_identify_excludeOutOfScaleLayers" xml:space="preserve">
+    <value>عدم جستجو در لایه‌های خارج محدوده مقیاس</value>
+  </data>
+  <data name="settings_identify_includeInvisibleLayers" xml:space="preserve">
+    <value>جستجو در لایه‌های خاموش</value>
+  </data>
+  <data name="settings_identify_includeOutOfScaleLayers" xml:space="preserve">
+    <value>جستجو در لایه‌های خارج محدوده مقیاس</value>
+  </data>
+  <data name="settings_identify_radiusLabel" xml:space="preserve">
+    <value>حدآستانه شعاع شناسایی عارضه (پیکسل)</value>
+  </data>
+  <data name="settings_zoomHeader" xml:space="preserve">
+    <value>بزرگ‌نمایی</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevel" xml:space="preserve">
+    <value>تعداد پله‌های بزرگ‌نمایی در هر سطح:</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevelHint" xml:space="preserve">
+    <value>۱ = پرش به سطوح استاندارد نقشه (واضح‌ترین حالت)؛ مقادیر بیشتر، بزرگ‌نمایی نرم‌تری می‌دهد.</value>
+  </data>
+  <data name="legend_drawingFeatures" xml:space="preserve">
+    <value>عوارض ترسیمی</value>
+  </data>
+  <data name="common_signIn" xml:space="preserve">
+    <value>ورود</value>
+  </data>
+  <data name="common_signInTitle" xml:space="preserve">
+    <value>ورود به حساب کاربری</value>
+  </data>
+  <data name="common_signOut" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="featureTable_attributeInfo" xml:space="preserve">
+    <value>اطلاعات توصیفی</value>
+  </data>
+  <data name="featureTable_closeAll" xml:space="preserve">
+    <value>بستن همه جداول</value>
+  </data>
+  <data name="ribbon_raster_wgs84" xml:space="preserve">
+    <value>رستر (wgs84)</value>
+  </data>
 </root>

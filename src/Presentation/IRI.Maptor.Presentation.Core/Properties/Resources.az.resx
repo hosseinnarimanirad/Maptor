@@ -4645,4 +4645,70 @@
   <data name="geometryIssue_kind_holeOutside" xml:space="preserve">
     <value>Dəlik öz poliqonundan kənardadır</value>
   </data>
+  <data name="settings_clipboard_isLatitudeFirst" xml:space="preserve">
+    <value>Mübadilə buferinə kopyalayarkən En/Uzunluq sırasından istifadə et</value>
+  </data>
+  <data name="settings_clipboard_isLongitudeFirst" xml:space="preserve">
+    <value>Mübadilə buferinə kopyalayarkən Uzunluq/En sırasından istifadə et</value>
+  </data>
+  <data name="settings_clipboard_latLongPrecision" xml:space="preserve">
+    <value>Onluq mərtəbələri (en/uzunluq)</value>
+  </data>
+  <data name="settings_clipboard_xyPrecision" xml:space="preserve">
+    <value>Onluq mərtəbələri (X/Y)</value>
+  </data>
+  <data name="settings_copyCoordinateHeader" xml:space="preserve">
+    <value>Koordinat Kopyalama parametrləri</value>
+  </data>
+  <data name="settings_identifyHeader" xml:space="preserve">
+    <value>Obyekt tanıma alətinin parametrləri</value>
+  </data>
+  <data name="settings_serverConnection" xml:space="preserve">
+    <value>Server bağlantısı parametrləri</value>
+  </data>
+  <data name="settings_identify_excludeInvisibleLayers" xml:space="preserve">
+    <value>Görünməyən qatlarda axtarma</value>
+  </data>
+  <data name="settings_identify_excludeOutOfScaleLayers" xml:space="preserve">
+    <value>Miqyas aralığından kənar qatlarda axtarma</value>
+  </data>
+  <data name="settings_identify_includeInvisibleLayers" xml:space="preserve">
+    <value>Görünməyən laylarda axtar</value>
+  </data>
+  <data name="settings_identify_includeOutOfScaleLayers" xml:space="preserve">
+    <value>Ölçü diapazonundan kənar laylarda axtar</value>
+  </data>
+  <data name="settings_identify_radiusLabel" xml:space="preserve">
+    <value>Obyekt tanıma radius həddi (piksel)</value>
+  </data>
+  <data name="settings_zoomHeader" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevel" xml:space="preserve">
+    <value>Zoom steps per level:</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevelHint" xml:space="preserve">
+    <value>1 = snap to standard map levels (crispest); higher values give smoother zooming.</value>
+  </data>
+  <data name="legend_drawingFeatures" xml:space="preserve">
+    <value>Rəsm xüsusiyyətləri</value>
+  </data>
+  <data name="common_signIn" xml:space="preserve">
+    <value>Daxil olun</value>
+  </data>
+  <data name="common_signInTitle" xml:space="preserve">
+    <value>Hesaba daxil olun</value>
+  </data>
+  <data name="common_signOut" xml:space="preserve">
+    <value>Çıxış</value>
+  </data>
+  <data name="featureTable_attributeInfo" xml:space="preserve">
+    <value>Atribut məlumatı</value>
+  </data>
+  <data name="featureTable_closeAll" xml:space="preserve">
+    <value>Bütün masaları bağlayın</value>
+  </data>
+  <data name="ribbon_raster_wgs84" xml:space="preserve">
+    <value>Raster (WGS84)</value>
+  </data>
 </root>

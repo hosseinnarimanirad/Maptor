@@ -4645,4 +4645,70 @@
   <data name="geometryIssue_kind_holeOutside" xml:space="preserve">
     <value>Отверстие вне своего полигона</value>
   </data>
+  <data name="settings_clipboard_isLatitudeFirst" xml:space="preserve">
+    <value>Использовать порядок широта/долгота при копировании в буфер обмена</value>
+  </data>
+  <data name="settings_clipboard_isLongitudeFirst" xml:space="preserve">
+    <value>Использовать порядок долгота/широта при копировании в буфер обмена</value>
+  </data>
+  <data name="settings_clipboard_latLongPrecision" xml:space="preserve">
+    <value>Десятичные знаки (широта/долгота)</value>
+  </data>
+  <data name="settings_clipboard_xyPrecision" xml:space="preserve">
+    <value>Десятичные знаки (X/Y)</value>
+  </data>
+  <data name="settings_copyCoordinateHeader" xml:space="preserve">
+    <value>Настройки копирования координат</value>
+  </data>
+  <data name="settings_identifyHeader" xml:space="preserve">
+    <value>Настройки инструмента идентификации объектов</value>
+  </data>
+  <data name="settings_serverConnection" xml:space="preserve">
+    <value>Настройки подключения к серверу</value>
+  </data>
+  <data name="settings_identify_excludeInvisibleLayers" xml:space="preserve">
+    <value>Не искать в невидимых слоях</value>
+  </data>
+  <data name="settings_identify_excludeOutOfScaleLayers" xml:space="preserve">
+    <value>Не искать в слоях вне диапазона масштаба</value>
+  </data>
+  <data name="settings_identify_includeInvisibleLayers" xml:space="preserve">
+    <value>Искать в невидимых слоях</value>
+  </data>
+  <data name="settings_identify_includeOutOfScaleLayers" xml:space="preserve">
+    <value>Искать в слоях вне диапазона масштаба</value>
+  </data>
+  <data name="settings_identify_radiusLabel" xml:space="preserve">
+    <value>Порог радиуса идентификации объекта (пиксели)</value>
+  </data>
+  <data name="settings_zoomHeader" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevel" xml:space="preserve">
+    <value>Zoom steps per level:</value>
+  </data>
+  <data name="settings_zoom_stepsPerLevelHint" xml:space="preserve">
+    <value>1 = snap to standard map levels (crispest); higher values give smoother zooming.</value>
+  </data>
+  <data name="legend_drawingFeatures" xml:space="preserve">
+    <value>Особенности рисования</value>
+  </data>
+  <data name="common_signIn" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="common_signInTitle" xml:space="preserve">
+    <value>Войдите в аккаунт</value>
+  </data>
+  <data name="common_signOut" xml:space="preserve">
+    <value>Выйти</value>
+  </data>
+  <data name="featureTable_attributeInfo" xml:space="preserve">
+    <value>Информация об атрибутах</value>
+  </data>
+  <data name="featureTable_closeAll" xml:space="preserve">
+    <value>Закрыть все таблицы</value>
+  </data>
+  <data name="ribbon_raster_wgs84" xml:space="preserve">
+    <value>Растр (WGS84)</value>
+  </data>
 </root>
