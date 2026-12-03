@@ -151,7 +151,7 @@ public class FeatureSet<T> where T : IPoint, new()
         if (this.Srid == 0 && feature.TheGeometry != null)
             this.Srid = feature.TheGeometry.Srid;
 
-        if (this.GeometryType == GeometryType.None && feature.TheGeometry != null)
+        if ((this.GeometryType == default || this.GeometryType == GeometryType.None) && feature.TheGeometry != null)
             this.GeometryType = feature.GeometryType;
 
         if (feature.TheGeometry?.Srid != this.Srid)
