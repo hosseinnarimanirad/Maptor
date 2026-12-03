@@ -1,8 +1,9 @@
 # Edit geometry
 
 Draw and edit lines and polygons with everything that helps: snapping to layers and to other drawings, guide lines,
-the cursor box with typed lengths and angles, length labels you can move, and the measure panel of the sketch bar.
-A block of parcels and a road are built in code, so there is something to snap to without a data file.
+the cursor box with typed lengths and angles, length labels you can move, the geometry details under the map, and
+the measure panel of the sketch bar. The scene is made up in code (two roads at a slant, a block of parcels, open
+ground to draw on), so the page needs no base map, no network and no data file.
 
 ![Edit geometry](screenshot.png)
 
@@ -11,7 +12,9 @@ A block of parcels and a road are built in code, so there is something to snap t
 - Draw, measure and pan commands: `DrawPolylineCommand`, `DrawPolygonCommand`, `DrawRectangleCommand`,
   `MeasureLengthCommand`, `MeasureAreaCommand`, `PanCommand`.
 - `MapLegendView` for the layers that are snapped to, and `MapDrawingLegendView` for the drawings: each drawing's
-  menu has **Edit**.
+  menu has **Edit**. **Playground** is there to try it on.
+- `GeometryDetailsPane` under the map, bound to `CurrentGeometryDetails`, with `MapViewer.ShowsGeometryDetailsWindow`
+  set to false: the details button of the sketch bar opens the coordinates of the edit there instead of in a window.
 - `SketchBarView`: finish and cancel, the snapping switch and its layers, guides, the cursor box and the measures.
 - In an edit: drag a vertex (it snaps). Point at the line: a diamond handle shows under the pointer (a triangle at
   the middle of an edge when midpoint snapping is on); click to add a vertex there, or press and drag to add it and
@@ -25,9 +28,11 @@ A block of parcels and a road are built in code, so there is something to snap t
 
 ```xml
 <Grid>
-    <maptor:MapViewer x:Name="map" MapAction="{Binding MapAction, Mode=OneWay}" />
+    <maptor:MapViewer x:Name="map" ShowsGeometryDetailsWindow="False" MapAction="{Binding MapAction, Mode=OneWay}" />
     <maptor:SketchBarView DataContext="{Binding}" />
 </Grid>
+
+<maptor:GeometryDetailsPane DataContext="{Binding CurrentGeometryDetails}" />
 
 <maptor:MapLegendView LegendViewModel="{Binding LegendViewModel}" />
 <maptor:MapDrawingLegendView />
@@ -50,7 +55,7 @@ dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery
 ```
 
 then pick **Edit geometry** in the list. Source: [`EditGeometrySample.xaml`](EditGeometrySample.xaml),
-[`EditGeometrySample.xaml.cs`](EditGeometrySample.xaml.cs).
+[`EditGeometrySample.xaml.cs`](EditGeometrySample.xaml.cs), [`EditGeometryScene.cs`](EditGeometryScene.cs).
 
 ---
 [Back to the gallery](../../README.md) · [Samples index](../../../README.md)

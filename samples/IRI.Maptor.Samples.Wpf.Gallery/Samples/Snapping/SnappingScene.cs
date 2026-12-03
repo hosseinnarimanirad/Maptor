@@ -17,6 +17,8 @@ using IRI.Maptor.Presentation.Wpf.Cartography.Symbologies;
 using IRI.Maptor.Presentation.Wpf.Layers;
 using IRI.Maptor.Presentation.Wpf.Models;
 
+using static IRI.Maptor.Samples.Wpf.Gallery.Shell.MadeUpScene;
+
 using Point = IRI.Maptor.Core.Common.Primitives.Point;
 
 namespace IRI.Maptor.Samples.Wpf.Gallery.Samples.Snapping;
@@ -39,14 +41,6 @@ public static class SnappingScene
 
     /// <summary>The layers that are there for the look only; the page leaves them out of snapping.</summary>
     public static IReadOnlyList<string> BackdropLayers { get; } = [WaterLayer, ParkLayer];
-
-    // the south-west corner of the scene (WGS 84); no base map is shown, so the place does not matter
-    private const double OriginLongitude = 2.20;
-    private const double OriginLatitude = 48.84;
-
-    private const double MetresPerDegree = 111_320;
-
-    private const int Srid = SridHelper.WebMercator;
 
     // ---------------------------------------------------------------- the shapes, in metres
 
@@ -153,16 +147,6 @@ public static class SnappingScene
         (TowersLayer, Geodetic(30, 38), PowerColor),
     ];
 
-    private static VectorLayer Layer(string name, IReadOnlyList<Geometry<Point>> geometries, VisualParameters parameters)
-    {
-        var features = geometries
-            .Select((g, i) => new Feature<Point>(g, new Dictionary<string, object> { ["Name"] = $"{name} {i + 1}" }))
-            .ToList();
-
-        return new VectorLayer(name, new MemoryDataSource(features), parameters,
-            LayerType.VectorLayer, RenderMode.Default, RasterizationMethod.DrawingVisual, ScaleInterval.All);
-    }
-
     private static List<Geometry<Point>> Parcels()
     {
         var parcels = new List<Geometry<Point>>();
@@ -235,48 +219,5 @@ public static class SnappingScene
         }
 
         return Geometry<Point>.CreatePolygon(Points(ring), Srid);
-    }
-
-    // ---------------------------------------------------------------- helpers
-
-    private static Geometry<Point> Line((double X, double Y)[] points)
-        => Geometry<Point>.Create(Points(points), GeometryType.LineString, Srid);
-
-    private static List<Point> Points(params (double X, double Y)[] points) => points.Select(At).ToList();
-
-    private static Point At((double X, double Y) metres) => At(metres.X, metres.Y);
-
-    /// <summary>Metres east and north of the origin as a Web Mercator point.</summary>
-    private static Point At(double east, double north) => MapProjects.GeodeticWgs84ToWebMercator(Geodetic(east, north));
-
-    /// <summary>Metres east and north of the origin as longitude and latitude (WGS 84).</summary>
-    private static Point Geodetic(double east, double north)
-    {
-        var longitude = OriginLongitude + east / (MetresPerDegree * Math.Cos(OriginLatitude * Math.PI / 180));
-        var latitude = OriginLatitude + north / MetresPerDegree;
-
-        return new Point(longitude, latitude);
-    }
-
-    private static (double X, double Y) Along((double X, double Y) from, (double X, double Y) to, double fraction)
-        => (from.X + (to.X - from.X) * fraction, from.Y + (to.Y - from.Y) * fraction);
-
-    /// <summary>Where the lines through a-b and c-d meet (they are not parallel here).</summary>
-    private static (double X, double Y) Intersection((double X, double Y) a, (double X, double Y) b, (double X, double Y) c, (double X, double Y) d)
-    {
-        var denominator = (a.X - b.X) * (c.Y - d.Y) - (a.Y - b.Y) * (c.X - d.X);
-
-        var t = ((a.X - c.X) * (c.Y - d.Y) - (a.Y - c.Y) * (c.X - d.X)) / denominator;
-
-        return Along(a, b, t);
-    }
-
-    private static Brush Brush(string hex)
-    {
-        var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
-
-        brush.Freeze();
-
-        return brush;
     }
 }
