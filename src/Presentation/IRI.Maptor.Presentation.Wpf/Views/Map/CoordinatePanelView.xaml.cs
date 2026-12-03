@@ -65,6 +65,21 @@ public partial class CoordinatePanelView : NotifiableUserControl
             ((CoordinatePanelView)d).SetCoordinates((Point)dp.NewValue);
         })));
      
+    /// <summary>
+    /// Opens the host's Go To dialog. Hosts bind it to <c>MapViewModelBase.GoToCommand</c>; while
+    /// it is not bound the panel shows no Go To button, so a host that does not bind it keeps the
+    /// panel as it was.
+    /// </summary>
+    public ICommand? GoToCommand
+    {
+        get { return (ICommand?)GetValue(GoToCommandProperty); }
+        set { SetValue(GoToCommandProperty, value); }
+    }
+
+    public static readonly DependencyProperty GoToCommandProperty =
+        DependencyProperty.Register(nameof(GoToCommand), typeof(ICommand), typeof(CoordinatePanelView), new PropertyMetadata(null));
+
+
     public double? CurrentHeight
     {
         get { return (double?)GetValue(CurrentHeightProperty); }

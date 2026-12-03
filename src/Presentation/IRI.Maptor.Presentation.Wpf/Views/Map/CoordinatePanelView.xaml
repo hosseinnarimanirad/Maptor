@@ -96,6 +96,41 @@
                     </Setter.Value>
                 </Setter>
             </Style>
+            <!--A small square command button on the panel (Go To): quiet until the pointer or the
+                keyboard reaches it, like the system button, and the height of a value chip.-->
+            <Style TargetType="Button" x:Key="panelButton">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
+                <Setter Property="Width" Value="20"/>
+                <Setter Property="Height" Value="20"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="chrome" Background="{TemplateBinding Background}"
+                                    BorderBrush="Transparent" BorderThickness="1"
+                                    CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}"
+                                    SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="chrome" Property="Background" Value="{DynamicResource IRI.Maptor.Brushes.Surface.Hover}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="chrome" Property="Background" Value="{DynamicResource MahApps.Brushes.Accent4}"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="chrome" Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
             <!--One line of the list of systems: a tick on the one in use, then its full name. A
                 RadioButton, so the pop-up menu behaviour counts it as a row (it walks ButtonBase)
                 and a click on the system already in use still closes the list. Hover and keyboard
@@ -170,6 +205,26 @@
         <!--One compact row: 24 px of content inside the 1 px edge and 2 px of padding.-->
         <DockPanel Margin="3" VerticalAlignment="Center" LastChildFill="True"
                    MinHeight="{StaticResource IRI.Maptor.Styles.Size.Control.Compact}">
+
+            <!--Go To: the way from reading a position to typing one. Shown only when the host
+                bound GoToCommand. Declared first among the right-docked children, so it ends the
+                line.-->
+            <Button x:Name="goToButton" DockPanel.Dock="Right" Margin="6,0,0,0"
+                    Command="{Binding ElementName=root, Path=GoToCommand}"
+                    ToolTip="{Binding [cmd_general_goTo], Source={StaticResource Localization}}"
+                    AutomationProperties.Name="{Binding [cmd_general_goTo], Source={StaticResource Localization}}">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource panelButton}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=root, Path=GoToCommand}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <iconPacks:PackIconMaterial Kind="CrosshairsGps" Width="12" Height="12"
+                                            Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"/>
+            </Button>
 
             <!--MGRS. Optional in exactly the way Height is: a value plus a gate, both bound
                 through ElementName=root, and hidden unless the host opts in. Declared first

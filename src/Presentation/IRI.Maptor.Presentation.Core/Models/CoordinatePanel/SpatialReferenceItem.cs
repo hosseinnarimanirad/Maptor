@@ -76,7 +76,11 @@ public class SpatialReferenceItem : Notifier, IDisposable
         XValue = LocalizationManager.GetLocalizedNumberString(format.x);
         YValue = LocalizationManager.GetLocalizedNumberString(format.y);
 
-        ZoneNumber = LocalizationManager.GetLocalizedNumberString(MapProjects.FindUtmZone(geodeticPoint.X).ToString());
+        // The zone with its hemisphere, as in "UTM zone 18 N": without it a northing reads the same
+        // on both sides of the equator. N and S stay Latin in every language, like E and W in DMS.
+        var hemisphere = geodeticPoint.Y >= 0 ? "N" : "S";
+
+        ZoneNumber = LocalizationManager.GetLocalizedNumberString($"{MapProjects.FindUtmZone(geodeticPoint.X)} {hemisphere}");
     }
 
     /// <summary>The position as the two texts of this system, in Latin digits.</summary>
@@ -137,7 +141,7 @@ public class SpatialReferenceItem : Notifier, IDisposable
     public string YWidthText => GetWidthText(format => format.y);
 
     /// <summary>The widest text <see cref="ZoneNumber"/> can be.</summary>
-    public string ZoneWidthText => LocalizationManager.GetLocalizedNumberString("88");
+    public string ZoneWidthText => LocalizationManager.GetLocalizedNumberString("88 N");
 
     private string GetWidthText(Func<(string x, string y), string> pick)
     {

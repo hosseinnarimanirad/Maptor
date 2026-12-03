@@ -24,6 +24,10 @@ public static class DefaultActions
         {
             var gotoPresenter = GoToViewModel.Create(mapPresenter);
 
+            // open in the system the coordinate panel shows, which is the one the user reads in
+            if (mapPresenter.CoordinatePanel?.SelectedItem is { } panelSystem)
+                gotoPresenter.SelectSystem(panelSystem.CoordinateDisplayMode);
+
             // prime every tab with the map centre before the window shows, so the first frame
             // already reads the current position
             gotoPresenter.SetWebMercatorPoint(webMercatorPoint);

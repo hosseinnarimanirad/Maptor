@@ -214,6 +214,30 @@ public class GoToViewModel : Notifier
         }
     }
 
+    /// <summary>
+    /// Points the picker at the entry for a system of the map's coordinate panel, so the dialog
+    /// opens in the system the user is reading positions in. A system the dialog has no entry for
+    /// (cylindrical equal area) leaves the picker where it is.
+    /// </summary>
+    public void SelectSystem(CoordinateDisplayMode mode)
+    {
+        var key = mode switch
+        {
+            CoordinateDisplayMode.GeodeticDecimal => "geodeticDecimal",
+            CoordinateDisplayMode.GeodeticDms => "geodeticDms",
+            CoordinateDisplayMode.UTM => "utm",
+            CoordinateDisplayMode.WebMercator => "webMercator",
+            CoordinateDisplayMode.Mercator => "mercator",
+            CoordinateDisplayMode.TM => "tm",
+            _ => null
+        };
+
+        var match = Systems.FirstOrDefault(o => o.Key == key);
+
+        if (match is not null)
+            SelectedSystem = match;
+    }
+
     private bool _isApplyingSystem;
 
     /// <summary>Points the picker at the entry that describes the current mode / format / projection.</summary>

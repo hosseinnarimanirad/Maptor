@@ -260,6 +260,52 @@ public class CoordinatePanelViewTest
         });
     }
 
+    private sealed class CountingCommand : ICommand
+    {
+        public int Count { get; private set; }
+
+        public event EventHandler? CanExecuteChanged { add { } remove { } }
+
+        public bool CanExecute(object? parameter) => true;
+
+        public void Execute(object? parameter) => Count++;
+    }
+
+    /// <summary>The Go To button is the host's choice: without a command there is no button.</summary>
+    [Fact]
+    public void TheGoToButton_IsThereOnlyWhenTheHostGivesACommand()
+    {
+        WithPanel((panel, presenter, toggle, popup) =>
+        {
+            var button = (Button)panel.FindName("goToButton");
+
+            Assert.Equal(Visibility.Collapsed, button.Visibility);
+
+            var command = new CountingCommand();
+
+            panel.GoToCommand = command;
+
+            Pump(panel);
+
+            Assert.Equal(Visibility.Visible, button.Visibility);
+
+            // A real press: a raised Click event alone does not run a button's command.
+            var peer = new System.Windows.Automation.Peers.ButtonAutomationPeer(button);
+
+            ((System.Windows.Automation.Provider.IInvokeProvider)peer.GetPattern(System.Windows.Automation.Peers.PatternInterface.Invoke)).Invoke();
+
+            Pump(panel);
+
+            Assert.Equal(1, command.Count);
+
+            panel.GoToCommand = null;
+
+            Pump(panel);
+
+            Assert.Equal(Visibility.Collapsed, button.Visibility);
+        });
+    }
+
     /// <summary>Only the surface lets the map through; the text on it is not faded with it.</summary>
     [Fact]
     public void OnlyTheSurface_IsTranslucent()

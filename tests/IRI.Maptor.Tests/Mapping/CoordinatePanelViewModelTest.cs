@@ -335,6 +335,61 @@ public class CoordinatePanelViewModelTest
         });
     }
 
+    /// <summary>A northing alone does not say which side of the equator it is on.</summary>
+    [Theory]
+    [InlineData(-74.0445, 40.6892, "18 N")]
+    [InlineData(-74.0445, -33.5, "18 S")]
+    [InlineData(2.2945, 48.8584, "31 N")]
+    public void Utm_ShowsTheZoneWithItsHemisphere(double longitude, double latitude, string expected)
+    {
+        InEnglish(() =>
+        {
+            var panel = new CoordinatePanelViewModel();
+
+            var utm = ItemFor(panel, CoordinateDisplayMode.UTM);
+
+            panel.SelectedItem = utm;
+            panel.SetPosition(new Point(longitude, latitude));
+
+            Assert.Equal(expected, utm.ZoneNumber);
+            Assert.True(utm.ZoneNumber.Length <= utm.ZoneWidthText.Length);
+        });
+    }
+
+    /// <summary>The Go To dialog opens in the system the panel shows.</summary>
+    [Theory]
+    [InlineData(CoordinateDisplayMode.GeodeticDecimal, "geodeticDecimal")]
+    [InlineData(CoordinateDisplayMode.GeodeticDms, "geodeticDms")]
+    [InlineData(CoordinateDisplayMode.UTM, "utm")]
+    [InlineData(CoordinateDisplayMode.WebMercator, "webMercator")]
+    [InlineData(CoordinateDisplayMode.Mercator, "mercator")]
+    [InlineData(CoordinateDisplayMode.TM, "tm")]
+    public void GoTo_TakesThePanelsSystem(CoordinateDisplayMode mode, string expectedKey)
+    {
+        WpfTestHost.Run(() =>
+        {
+            var goTo = new GoToViewModel(_ => { }, _ => { }, _ => { });
+
+            goTo.SelectSystem(mode);
+
+            Assert.Equal(expectedKey, goTo.SelectedSystem.Key);
+        });
+    }
+
+    [Fact]
+    public void GoTo_KeepsItsSystem_ForOneItDoesNotOffer()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var goTo = new GoToViewModel(_ => { }, _ => { }, _ => { });
+
+            goTo.SelectSystem(CoordinateDisplayMode.UTM);
+            goTo.SelectSystem(CoordinateDisplayMode.CylindricalEqualArea);
+
+            Assert.Equal("utm", goTo.SelectedSystem.Key);
+        });
+    }
+
     [Fact]
     public void TheWidthText_FollowsThePrecision()
     {
