@@ -95,6 +95,198 @@
                     <controls:GuideButton DockPanel.Dock="Right" Margin="2,0,0,0" Cursor="Hand"
                                           Source="/IRI.Maptor.Presentation.Wpf;component/Guides/Drawing"
                                           Title="{Binding [guide_drawing_title], Source={StaticResource Localization}}"/>
+                    <!--snapping: on/off and what to snap to (the choice lives on SketchBar, so it holds across modes).
+                        Shown while drawing (new points snap) and while editing (dragged vertices snap). In the header
+                        beside the guide since 2026-12-03, so the row of tools below is two buttons narrower.-->
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsDrawMode}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding SketchBar.Options.IsEditing}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+
+                        <ToggleButton Style="{StaticResource IRI.Maptor.Styles.ToggleButton.PanelGhost}" Width="24" Height="24" Margin="2,0,0,0"
+                                      IsChecked="{Binding SketchBar.Snapping.IsEnabled, Mode=TwoWay}"
+                                      ToolTip="{Binding [sketchBar_snapping_toggle], Source={StaticResource Localization}}">
+                            <iconPacks:PackIconMaterial>
+                                <iconPacks:PackIconMaterial.Style>
+                                    <Style TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}">
+                                        <Setter Property="Kind" Value="MagnetOn"/>
+                                        <Setter Property="Width" Value="14"/>
+                                        <Setter Property="Height" Value="14"/>
+                                        <Setter Property="Margin" Value="0"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="False">
+                                                <Setter Property="Kind" Value="Magnet"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </iconPacks:PackIconMaterial.Style>
+                            </iconPacks:PackIconMaterial>
+                        </ToggleButton>
+
+                        <ToggleButton x:Name="snapLayersToggle" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.PanelGhost}" Width="18" Height="24" Margin="0"
+                                      IsEnabled="{Binding SketchBar.Snapping.IsEnabled}"
+                                      ToolTip="{Binding [sketchBar_snapping_layers], Source={StaticResource Localization}}">
+                            <iconPacks:PackIconMaterial Kind="ChevronDown" Width="10" Height="10" Margin="0"/>
+                        </ToggleButton>
+
+                        <Popup IsOpen="{Binding IsChecked, ElementName=snapLayersToggle}"
+                               PlacementTarget="{Binding ElementName=snapLayersToggle}"
+                               Placement="Bottom" StaysOpen="False" AllowsTransparency="True"
+                               PopupAnimation="Slide"
+                               behaviors:PopupMenuBehavior.IsMenu="True"
+                               behaviors:PopupMenuBehavior.CloseOnClick="False">
+                            <Border Style="{StaticResource IRI.Maptor.Styles.Border.Popup}" MinWidth="200" MaxWidth="320"
+                                    DataContext="{Binding SketchBar.Snapping}"
+                                    FlowDirection="{Binding Path=CurrentFlowDirection, Source={x:Static localization:LocalizationManager.Instance}}">
+                                <Border.Effect>
+                                    <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
+                                </Border.Effect>
+                                <StackPanel Margin="2">
+                                    <StackPanel.Resources>
+                                        <!--the shared check box (body size, the Persian font). The captions are plain content,
+                                            so the sketch bar's own accent-coloured TextBlock style does not reach them.-->
+                                        <Style TargetType="CheckBox" BasedOn="{StaticResource IRI.Maptor.Styles.CheckBox.Small}">
+                                            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
+                                        </Style>
+                                        <Style x:Key="snapGroupHeader" TargetType="TextBlock" BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock.SectionHeader}">
+                                            <Setter Property="Margin" Value="2,0,2,2"/>
+                                        </Style>
+                                        <!--a kind's caption: the marker the map shows for it, then its name-->
+                                        <Style x:Key="snapKindName" TargetType="TextBlock" BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}">
+                                            <Setter Property="Margin" Value="8,0,0,0"/>
+                                        </Style>
+                                        <Style x:Key="snapGlyph" TargetType="Shape">
+                                            <Setter Property="Width" Value="10"/>
+                                            <Setter Property="Height" Value="10"/>
+                                            <Setter Property="VerticalAlignment" Value="Center"/>
+                                            <Setter Property="Fill" Value="{DynamicResource IRI.Maptor.Brushes.OnMap.HandleFill}"/>
+                                            <Setter Property="Stroke" Value="{DynamicResource MahApps.Brushes.Highlight}"/>
+                                            <Setter Property="StrokeThickness" Value="2"/>
+                                        </Style>
+                                        <Style x:Key="snapNote" TargetType="TextBlock" BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}">
+                                            <Setter Property="TextWrapping" Value="Wrap"/>
+                                            <Setter Property="Margin" Value="2"/>
+                                        </Style>
+                                    </StackPanel.Resources>
+
+                                    <!--the header and the tip: how snapping works and the keys that go with it. The tip is the
+                                        place to teach (InfoTip), the tooltips stay short labels.-->
+                                    <DockPanel Margin="0,0,0,2">
+                                        <controls:InfoTip DockPanel.Dock="Right" VerticalAlignment="Center"
+                                                          Title="{Binding [sketchBar_snapping_tipTitle], Source={StaticResource Localization}}"
+                                                          Text="{Binding [sketchBar_snapping_tipText], Source={StaticResource Localization}}"
+                                                          Footer="{Binding [sketchBar_snapping_tipFooter], Source={StaticResource Localization}}">
+                                            <controls:InfoTip.Examples>
+                                                <models:InfoTipExampleCollection>
+                                                    <models:InfoTipExample Label="{Binding [sketchBar_snapping_tipPause], Source={StaticResource Localization}}" Value="Ctrl"/>
+                                                    <models:InfoTipExample Label="{Binding [sketchBar_snapping_tipSteps], Source={StaticResource Localization}}" Value="Shift"/>
+                                                    <models:InfoTipExample Label="{Binding [sketchBar_snapping_tipType], Source={StaticResource Localization}}" Value="L · A · B, Tab, Esc"/>
+                                                    <models:InfoTipExample Label="{Binding [sketchBar_snapping_tipFinish], Source={StaticResource Localization}}" Value="Enter · Backspace"/>
+                                                    <models:InfoTipExample Label="{Binding [sketchBar_snapping_tipUndo], Source={StaticResource Localization}}" Value="Ctrl+Z · Ctrl+Y"/>
+                                                </models:InfoTipExampleCollection>
+                                            </controls:InfoTip.Examples>
+                                        </controls:InfoTip>
+                                        <TextBlock Style="{StaticResource snapGroupHeader}" VerticalAlignment="Center"
+                                                   Text="{Binding [sketchBar_snapping_kinds], Source={StaticResource Localization}}"/>
+                                    </DockPanel>
+
+                                    <!--what to snap to: map settings (kept between sessions), reached through the sketch bar's
+                                        own DataContext since this border's is the layer choice-->
+                                    <!--the kinds, in the order they win: a line end over a vertex over an intersection over a
+                                        midpoint over an edge-->
+                                    <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ToEnds, ElementName=root, Mode=TwoWay}"
+    >
+                                        <StackPanel Orientation="Horizontal">
+                                            <Rectangle Style="{StaticResource snapGlyph}" Fill="{DynamicResource MahApps.Brushes.Highlight}" Stroke="{DynamicResource IRI.Maptor.Brushes.OnMap.HandleFill}" StrokeThickness="1.5"/>
+                                            <TextBlock Style="{StaticResource snapKindName}" Text="{Binding [sketchBar_snapping_toEnds], Source={StaticResource Localization}}"/>
+                                        </StackPanel>
+                                    </CheckBox>
+                                    <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ToVertices, ElementName=root, Mode=TwoWay}"
+    >
+                                        <StackPanel Orientation="Horizontal">
+                                            <Rectangle Style="{StaticResource snapGlyph}"/>
+                                            <TextBlock Style="{StaticResource snapKindName}" Text="{Binding [sketchBar_snapping_toVertices], Source={StaticResource Localization}}"/>
+                                        </StackPanel>
+                                    </CheckBox>
+                                    <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ToIntersections, ElementName=root, Mode=TwoWay}"
+    >
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Style="{x:Null}" Width="10" Height="10" VerticalAlignment="Center" Data="M 1,1 L 9,9 M 9,1 L 1,9" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stroke="{DynamicResource MahApps.Brushes.Highlight}"/>
+                                            <TextBlock Style="{StaticResource snapKindName}" Text="{Binding [sketchBar_snapping_toIntersections], Source={StaticResource Localization}}"/>
+                                        </StackPanel>
+                                    </CheckBox>
+                                    <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ToMidpoints, ElementName=root, Mode=TwoWay}"
+    >
+                                        <StackPanel Orientation="Horizontal">
+                                            <Polygon Style="{StaticResource snapGlyph}" Points="5,1 9,9 1,9" StrokeLineJoin="Round"/>
+                                            <TextBlock Style="{StaticResource snapKindName}" Text="{Binding [sketchBar_snapping_toMidpoints], Source={StaticResource Localization}}"/>
+                                        </StackPanel>
+                                    </CheckBox>
+                                    <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ToEdges, ElementName=root, Mode=TwoWay}"
+    >
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Style="{StaticResource snapGlyph}"/>
+                                            <TextBlock Style="{StaticResource snapKindName}" Text="{Binding [sketchBar_snapping_toEdges], Source={StaticResource Localization}}"/>
+                                        </StackPanel>
+                                    </CheckBox>
+
+                                    <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Horizontal}"/>
+
+                                    <!--the drawing aids on top of snapping: map settings too-->
+                                    <TextBlock Style="{StaticResource snapGroupHeader}"
+                                               Text="{Binding [sketchBar_aids_header], Source={StaticResource Localization}}"/>
+
+                                    <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ShowGuides, ElementName=root, Mode=TwoWay}"
+                                              ToolTip="{Binding [sketchBar_aids_guides_tip], Source={StaticResource Localization}}"
+                                              Content="{Binding [sketchBar_aids_guides], Source={StaticResource Localization}}"/>
+                                    <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ShowCursorBox, ElementName=root, Mode=TwoWay}"
+                                              ToolTip="{Binding [sketchBar_aids_cursorBox_tip], Source={StaticResource Localization}}"
+                                              Content="{Binding [sketchBar_aids_cursorBox], Source={StaticResource Localization}}"/>
+
+                                    <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Horizontal}"/>
+
+                                    <TextBlock Style="{StaticResource snapGroupHeader}"
+                                               Text="{Binding [sketchBar_snapping_layers], Source={StaticResource Localization}}"/>
+
+                                    <!--the user's drawings: one entry for all of them, above the layers-->
+                                    <CheckBox IsChecked="{Binding IsDrawingsChecked, Mode=TwoWay}"
+                                              Content="{Binding [ui_header_drawingLegend], Source={StaticResource Localization}}"/>
+
+                                    <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto"
+                                                  HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                                        <ItemsControl ItemsSource="{Binding Layers}" Focusable="False">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}">
+                                                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}" Text="{Binding Name}"/>
+                                                    </CheckBox>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+
+                                    <TextBlock Style="{StaticResource snapNote}"
+                                               Text="{Binding [sketchBar_snapping_noLayers], Source={StaticResource Localization}}"
+                                               Visibility="{Binding HasNoLayers, Converter={StaticResource boolToVisibilityConverter}}"/>
+
+                                    <TextBlock Style="{StaticResource snapNote}"
+                                               Text="{Binding [sketchBar_snapping_tooMany], Source={StaticResource Localization}}"
+                                               Foreground="{DynamicResource MahApps.Brushes.Accent}"
+                                               Visibility="{Binding IsOverLimit, Converter={StaticResource boolToVisibilityConverter}}"/>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </StackPanel>
                     <!--shown only once the bar has been moved-->
                     <Button x:Name="resetPositionButton" DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Button.PanelGhost}"
                             Width="24" Height="24" Margin="2,0,0,0" Cursor="Hand" Visibility="Collapsed" Click="ResetPosition_Click"
@@ -157,198 +349,6 @@
             </Border>
 
             <DockPanel Margin="6,4" >
-
-
-                <!--snapping: on/off and the layers to snap to (the choice lives on SketchBar, so it holds across modes).
-                    Shown while drawing (new points snap) and while editing (dragged vertices snap).-->
-                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
-                    <StackPanel.Style>
-                        <Style TargetType="StackPanel">
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsDrawMode}" Value="True">
-                                    <Setter Property="Visibility" Value="Visible"/>
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding SketchBar.Options.IsEditing}" Value="True">
-                                    <Setter Property="Visibility" Value="Visible"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </StackPanel.Style>
-
-                    <ToggleButton Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}" Margin="2"
-                                  IsChecked="{Binding SketchBar.Snapping.IsEnabled, Mode=TwoWay}"
-                                  ToolTip="{Binding [sketchBar_snapping_toggle], Source={StaticResource Localization}}">
-                        <iconPacks:PackIconMaterial>
-                            <iconPacks:PackIconMaterial.Style>
-                                <Style TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}">
-                                    <Setter Property="Kind" Value="MagnetOn"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="False">
-                                            <Setter Property="Kind" Value="Magnet"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </iconPacks:PackIconMaterial.Style>
-                        </iconPacks:PackIconMaterial>
-                    </ToggleButton>
-
-                    <ToggleButton x:Name="snapLayersToggle" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}" Margin="0,2,2,2"
-                                  IsEnabled="{Binding SketchBar.Snapping.IsEnabled}"
-                                  ToolTip="{Binding [sketchBar_snapping_layers], Source={StaticResource Localization}}">
-                        <iconPacks:Material Kind="ChevronDown"/>
-                    </ToggleButton>
-
-                    <Popup IsOpen="{Binding IsChecked, ElementName=snapLayersToggle}"
-                           PlacementTarget="{Binding ElementName=snapLayersToggle}"
-                           Placement="Bottom" StaysOpen="False" AllowsTransparency="True"
-                           PopupAnimation="Slide"
-                           behaviors:PopupMenuBehavior.IsMenu="True"
-                           behaviors:PopupMenuBehavior.CloseOnClick="False">
-                        <Border Style="{StaticResource IRI.Maptor.Styles.Border.Popup}" MinWidth="200" MaxWidth="320"
-                                DataContext="{Binding SketchBar.Snapping}"
-                                FlowDirection="{Binding Path=CurrentFlowDirection, Source={x:Static localization:LocalizationManager.Instance}}">
-                            <Border.Effect>
-                                <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation2"/>
-                            </Border.Effect>
-                            <StackPanel Margin="2">
-                                <StackPanel.Resources>
-                                    <!--the shared check box (body size, the Persian font). The captions are plain content,
-                                        so the sketch bar's own accent-coloured TextBlock style does not reach them.-->
-                                    <Style TargetType="CheckBox" BasedOn="{StaticResource IRI.Maptor.Styles.CheckBox.Small}">
-                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
-                                    </Style>
-                                    <Style x:Key="snapGroupHeader" TargetType="TextBlock" BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock.SectionHeader}">
-                                        <Setter Property="Margin" Value="2,0,2,2"/>
-                                    </Style>
-                                    <!--a kind's caption: the marker the map shows for it, then its name-->
-                                    <Style x:Key="snapKindName" TargetType="TextBlock" BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}">
-                                        <Setter Property="Margin" Value="8,0,0,0"/>
-                                    </Style>
-                                    <Style x:Key="snapGlyph" TargetType="Shape">
-                                        <Setter Property="Width" Value="10"/>
-                                        <Setter Property="Height" Value="10"/>
-                                        <Setter Property="VerticalAlignment" Value="Center"/>
-                                        <Setter Property="Fill" Value="{DynamicResource IRI.Maptor.Brushes.OnMap.HandleFill}"/>
-                                        <Setter Property="Stroke" Value="{DynamicResource MahApps.Brushes.Highlight}"/>
-                                        <Setter Property="StrokeThickness" Value="2"/>
-                                    </Style>
-                                    <Style x:Key="snapNote" TargetType="TextBlock" BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}">
-                                        <Setter Property="TextWrapping" Value="Wrap"/>
-                                        <Setter Property="Margin" Value="2"/>
-                                    </Style>
-                                </StackPanel.Resources>
-
-                                <!--the header and the tip: how snapping works and the keys that go with it. The tip is the
-                                    place to teach (InfoTip), the tooltips stay short labels.-->
-                                <DockPanel Margin="0,0,0,2">
-                                    <controls:InfoTip DockPanel.Dock="Right" VerticalAlignment="Center"
-                                                      Title="{Binding [sketchBar_snapping_tipTitle], Source={StaticResource Localization}}"
-                                                      Text="{Binding [sketchBar_snapping_tipText], Source={StaticResource Localization}}"
-                                                      Footer="{Binding [sketchBar_snapping_tipFooter], Source={StaticResource Localization}}">
-                                        <controls:InfoTip.Examples>
-                                            <models:InfoTipExampleCollection>
-                                                <models:InfoTipExample Label="{Binding [sketchBar_snapping_tipPause], Source={StaticResource Localization}}" Value="Ctrl"/>
-                                                <models:InfoTipExample Label="{Binding [sketchBar_snapping_tipSteps], Source={StaticResource Localization}}" Value="Shift"/>
-                                                <models:InfoTipExample Label="{Binding [sketchBar_snapping_tipType], Source={StaticResource Localization}}" Value="L · A · B, Tab, Esc"/>
-                                                <models:InfoTipExample Label="{Binding [sketchBar_snapping_tipFinish], Source={StaticResource Localization}}" Value="Enter · Backspace"/>
-                                                <models:InfoTipExample Label="{Binding [sketchBar_snapping_tipUndo], Source={StaticResource Localization}}" Value="Ctrl+Z · Ctrl+Y"/>
-                                            </models:InfoTipExampleCollection>
-                                        </controls:InfoTip.Examples>
-                                    </controls:InfoTip>
-                                    <TextBlock Style="{StaticResource snapGroupHeader}" VerticalAlignment="Center"
-                                               Text="{Binding [sketchBar_snapping_kinds], Source={StaticResource Localization}}"/>
-                                </DockPanel>
-
-                                <!--what to snap to: map settings (kept between sessions), reached through the sketch bar's
-                                    own DataContext since this border's is the layer choice-->
-                                <!--the kinds, in the order they win: a line end over a vertex over an intersection over a
-                                    midpoint over an edge-->
-                                <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ToEnds, ElementName=root, Mode=TwoWay}"
->
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Style="{StaticResource snapGlyph}" Fill="{DynamicResource MahApps.Brushes.Highlight}" Stroke="{DynamicResource IRI.Maptor.Brushes.OnMap.HandleFill}" StrokeThickness="1.5"/>
-                                        <TextBlock Style="{StaticResource snapKindName}" Text="{Binding [sketchBar_snapping_toEnds], Source={StaticResource Localization}}"/>
-                                    </StackPanel>
-                                </CheckBox>
-                                <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ToVertices, ElementName=root, Mode=TwoWay}"
->
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Style="{StaticResource snapGlyph}"/>
-                                        <TextBlock Style="{StaticResource snapKindName}" Text="{Binding [sketchBar_snapping_toVertices], Source={StaticResource Localization}}"/>
-                                    </StackPanel>
-                                </CheckBox>
-                                <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ToIntersections, ElementName=root, Mode=TwoWay}"
->
-                                    <StackPanel Orientation="Horizontal">
-                                        <Path Style="{x:Null}" Width="10" Height="10" VerticalAlignment="Center" Data="M 1,1 L 9,9 M 9,1 L 1,9" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stroke="{DynamicResource MahApps.Brushes.Highlight}"/>
-                                        <TextBlock Style="{StaticResource snapKindName}" Text="{Binding [sketchBar_snapping_toIntersections], Source={StaticResource Localization}}"/>
-                                    </StackPanel>
-                                </CheckBox>
-                                <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ToMidpoints, ElementName=root, Mode=TwoWay}"
->
-                                    <StackPanel Orientation="Horizontal">
-                                        <Polygon Style="{StaticResource snapGlyph}" Points="5,1 9,9 1,9" StrokeLineJoin="Round"/>
-                                        <TextBlock Style="{StaticResource snapKindName}" Text="{Binding [sketchBar_snapping_toMidpoints], Source={StaticResource Localization}}"/>
-                                    </StackPanel>
-                                </CheckBox>
-                                <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ToEdges, ElementName=root, Mode=TwoWay}"
->
-                                    <StackPanel Orientation="Horizontal">
-                                        <Ellipse Style="{StaticResource snapGlyph}"/>
-                                        <TextBlock Style="{StaticResource snapKindName}" Text="{Binding [sketchBar_snapping_toEdges], Source={StaticResource Localization}}"/>
-                                    </StackPanel>
-                                </CheckBox>
-
-                                <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Horizontal}"/>
-
-                                <!--the drawing aids on top of snapping: map settings too-->
-                                <TextBlock Style="{StaticResource snapGroupHeader}"
-                                           Text="{Binding [sketchBar_aids_header], Source={StaticResource Localization}}"/>
-
-                                <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ShowGuides, ElementName=root, Mode=TwoWay}"
-                                          ToolTip="{Binding [sketchBar_aids_guides_tip], Source={StaticResource Localization}}"
-                                          Content="{Binding [sketchBar_aids_guides], Source={StaticResource Localization}}"/>
-                                <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ShowCursorBox, ElementName=root, Mode=TwoWay}"
-                                          ToolTip="{Binding [sketchBar_aids_cursorBox_tip], Source={StaticResource Localization}}"
-                                          Content="{Binding [sketchBar_aids_cursorBox], Source={StaticResource Localization}}"/>
-
-                                <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Horizontal}"/>
-
-                                <TextBlock Style="{StaticResource snapGroupHeader}"
-                                           Text="{Binding [sketchBar_snapping_layers], Source={StaticResource Localization}}"/>
-
-                                <!--the user's drawings: one entry for all of them, above the layers-->
-                                <CheckBox IsChecked="{Binding IsDrawingsChecked, Mode=TwoWay}"
-                                          Content="{Binding [ui_header_drawingLegend], Source={StaticResource Localization}}"/>
-
-                                <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto"
-                                              HorizontalScrollBarVisibility="Disabled" Focusable="False">
-                                    <ItemsControl ItemsSource="{Binding Layers}" Focusable="False">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}">
-                                                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}" Text="{Binding Name}"/>
-                                                </CheckBox>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </ScrollViewer>
-
-                                <TextBlock Style="{StaticResource snapNote}"
-                                           Text="{Binding [sketchBar_snapping_noLayers], Source={StaticResource Localization}}"
-                                           Visibility="{Binding HasNoLayers, Converter={StaticResource boolToVisibilityConverter}}"/>
-
-                                <TextBlock Style="{StaticResource snapNote}"
-                                           Text="{Binding [sketchBar_snapping_tooMany], Source={StaticResource Localization}}"
-                                           Foreground="{DynamicResource MahApps.Brushes.Accent}"
-                                           Visibility="{Binding IsOverLimit, Converter={StaticResource boolToVisibilityConverter}}"/>
-                            </StackPanel>
-                        </Border>
-                    </Popup>
-                </StackPanel>
-
-
                 <!--link current point toggle-->
                 <ToggleButton Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}" DockPanel.Dock="Left" HorizontalAlignment="Right" Margin="2" 
                                 IsChecked="{Binding SketchBar.Options.IsLinkedToMouseMove, Mode=TwoWay}" 

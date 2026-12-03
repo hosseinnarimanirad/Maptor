@@ -36,6 +36,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Presentation\IRI.Maptor.Presentation.Wpf\IRI.Maptor.Presentation.Wpf.csproj" />
+    <ProjectReference Include="..\..\src\Presentation\IRI.Maptor.Presentation.Blazor\IRI.Maptor.Presentation.Blazor.csproj" />
     <ProjectReference Include="..\..\src\Infrastructure\IRI.Maptor.Infrastructure.EfCore.SqlServer\IRI.Maptor.Infrastructure.EfCore.SqlServer.csproj" />
     <ProjectReference Include="..\..\src\Infrastructure\IRI.Maptor.Infrastructure.EfCore.PostgreSql\IRI.Maptor.Infrastructure.EfCore.PostgreSql.csproj" />
     <ProjectReference Include="..\..\src\Infrastructure\IRI.Maptor.Infrastructure.Versioning\IRI.Maptor.Infrastructure.Versioning.csproj" />

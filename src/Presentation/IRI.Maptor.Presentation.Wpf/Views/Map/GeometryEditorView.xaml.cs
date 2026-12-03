@@ -105,6 +105,21 @@ public partial class GeometryEditorView : NotifiableUserControl
             partList.ScrollIntoView(selected);
     }
 
+    // a double click on a line of the list: the map goes to that polygon, ring or part (the first click selected it)
+    private void PartListItem_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ChangedButton != MouseButton.Left || sender is not ListBoxItem { DataContext: IRI.Maptor.Presentation.Wpf.Models.CoordinateEditor.GeometryPartNode node })
+            return;
+
+        if (DataContext is not GeometryEditorViewModel editor || !ReferenceEquals(editor.SelectedPartNode, node))
+            return;
+
+        if (editor.ZoomToSelectedPartNodeCommand.CanExecute(null))
+            editor.ZoomToSelectedPartNodeCommand.Execute(null);
+
+        e.Handled = true;
+    }
+
     //
     private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
     { 

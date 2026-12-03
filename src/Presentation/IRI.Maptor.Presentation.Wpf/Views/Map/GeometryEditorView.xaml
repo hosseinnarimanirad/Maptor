@@ -156,6 +156,8 @@
                         <Style TargetType="ListBoxItem" BasedOn="{StaticResource IRI.Maptor.Styles.ListBoxItem.Row}">
                             <!--a part with a point that is not a coordinate has to be put right before another is shown-->
                             <Setter Property="IsEnabled" Value="True"/>
+                            <!--a double click shows the whole polygon, ring or part on the map (the same as the zoom button under the grid)-->
+                            <EventSetter Event="MouseDoubleClick" Handler="PartListItem_MouseDoubleClick"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding DataContext.HasInvalidPoints, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
                                     <Setter Property="IsEnabled" Value="False"/>
