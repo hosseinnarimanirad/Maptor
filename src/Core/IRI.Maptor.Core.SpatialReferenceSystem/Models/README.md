@@ -33,12 +33,12 @@ M ≤ N everywhere, and the two become equal at the poles. Geometrically, **N is
 ```csharp
 var wgs84 = Ellipsoids.WGS84;
 
-LinearUnit n = wgs84.CalculateN(new Degree(35.689));  // prime vertical radius
-LinearUnit m = wgs84.CalculateM(new Degree(35.689));  // meridian radius
-double meters = n.Value;                              // ≈ 6 385 415 m
+LinearUnit n = wgs84.CalculateN(new Degree(48.857));  // prime vertical radius
+LinearUnit m = wgs84.CalculateM(new Degree(48.857));  // meridian radius
+double meters = n.Value;                              // ≈ 6 390 279 m
 
 // CalculateN also has a plain-double overload (latitude in degrees)
-double nAtLat = wgs84.CalculateN(35.689);
+double nAtLat = wgs84.CalculateN(48.857);
 ```
 
 ## Predefined ellipsoids: `Ellipsoids`

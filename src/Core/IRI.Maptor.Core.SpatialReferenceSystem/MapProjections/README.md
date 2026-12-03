@@ -65,7 +65,7 @@ The conformal cylindrical projection (Gerardus Mercator, 1569). Meridians stay e
 ```csharp
 var mercator = new Mercator(Ellipsoids.WGS84);
 
-var xy  = mercator.FromGeodetic(new Point(51.389, 35.689));
+var xy  = mercator.FromGeodetic(new Point(2.352, 48.857));
 var geo = mercator.ToGeodetic(xy);
 ```
 
@@ -84,13 +84,13 @@ using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;
 
-// Zone 39 covers 48°E–54°E (e.g. Tehran); WGS84 by default
-var utm = UTM.CreateForZone(39);
+// Zone 31 covers 0°E–6°E (e.g. Paris); WGS84 by default
+var utm = UTM.CreateForZone(31);
 
-var projected = utm.FromGeodetic(new Point(51.389, 35.689));   // lon, lat -> easting, northing
+var projected = utm.FromGeodetic(new Point(2.352, 48.857));   // lon, lat -> easting, northing
 var geodetic  = utm.ToGeodetic(projected);                     // and back
 
-int srid = UTM.GetSrid(39, isNorthHemisphere: true);           // 32639 (EPSG)
+int srid = UTM.GetSrid(31, isNorthHemisphere: true);           // 32631 (EPSG)
 ```
 
 Related helpers in `MapProjects`: `FindUtmZone(longitude)`, `CalculateCentralMeridian(zone)`, `GeodeticToUTM(...)` / `UTMToGeodetic(...)`, and `CalculateUTMScaleFactor(...)` for the point scale factor away from the central meridian.
@@ -112,11 +112,11 @@ It is conformal but **not equal-area**: scale still grows by 1/cos(latitude), so
 ```csharp
 var webMercator = new WebMercator();
 
-var xy  = webMercator.FromGeodetic(new Point(51.389, 35.689)); // lon, lat -> meters (EPSG:3857)
+var xy  = webMercator.FromGeodetic(new Point(2.352, 48.857)); // lon, lat -> meters (EPSG:3857)
 var geo = webMercator.ToGeodetic(xy);
 
 // or call the math directly:
-var xy2 = MapProjects.GeodeticWgs84ToWebMercator(new Point(51.389, 35.689));
+var xy2 = MapProjects.GeodeticWgs84ToWebMercator(new Point(2.352, 48.857));
 ```
 
 ---
@@ -133,12 +133,12 @@ Project onto a **cone** that cuts the globe at one or two **standard parallels**
 // two standard parallels bracketing the region of interest
 var lcc = new LambertConformalConic2P(
     Ellipsoids.WGS84,
-    standardParallel1: 30,
-    standardParallel2: 36,
-    centralMeridian: 53,
-    latitudeOfOrigin: 33);
+    standardParallel1: 44,
+    standardParallel2: 49,
+    centralMeridian: 3,
+    latitudeOfOrigin: 46.5);
 
-var xy  = lcc.FromGeodetic(new Point(51.389, 35.689));
+var xy  = lcc.FromGeodetic(new Point(2.352, 48.857));
 var geo = lcc.ToGeodetic(xy);
 ```
 
@@ -157,7 +157,7 @@ Project each point **horizontally** out to the wrapping cylinder: `y = a·sin φ
 ```csharp
 var cea = new CylindricalEqualArea();               // WGS84 by default
 
-var xy  = cea.FromGeodetic(new Point(51.389, 35.689));
+var xy  = cea.FromGeodetic(new Point(2.352, 48.857));
 var geo = cea.ToGeodetic(xy);
 ```
 
@@ -171,7 +171,7 @@ by letters and digits — so [`MgrsConverter`](Mgrs/MgrsConverter.cs) is a stati
 rather than a [`MapProjectionBase`](MapProjectionBase.cs) subclass, and it has no SRID of its own.
 
 ```
-39S WV 53516 39501
+31U DQ 52468 11761
 │  │  │     └───── northing digits inside the 100 km square
 │  │  └─────────── easting digits (0–5 per axis; both axes always the same count)
 │  └────────────── 100 km square identifier — column letter, row letter
@@ -186,12 +186,12 @@ the square's south-west corner, or its centre when asked.
 using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections.Mgrs;
 
 // (longitude, latitude) -> reference
-var reference = MgrsConverter.FromGeodetic(51.3380, 35.6997);           // "39S WV 30578 50694"
-var coarse    = MgrsConverter.FromGeodetic(51.3380, 35.6997, MgrsPrecision.Km1);   // "39S WV 30 50"
+var reference = MgrsConverter.FromGeodetic(2.2945, 48.8584);            // "31U DQ 48252 11954"
+var coarse    = MgrsConverter.FromGeodetic(2.2945, 48.8584, MgrsPrecision.Km1);    // "31U DQ 48 11"
 
 // reference -> position (south-west corner of the named square)
-var corner = MgrsConverter.ToGeodetic("39S WV 30578 50694");
-var centre = MgrsConverter.ToGeodetic("39S WV", useSquareCentre: true);
+var corner = MgrsConverter.ToGeodetic("31U DQ 48252 11954");
+var centre = MgrsConverter.ToGeodetic("31U DQ", useSquareCentre: true);
 
 // straight to and from UTM, with no projection in between
 var (zone, isNorth, easting, northing) = MgrsConverter.ToUtm("18S UJ 23383 06479");

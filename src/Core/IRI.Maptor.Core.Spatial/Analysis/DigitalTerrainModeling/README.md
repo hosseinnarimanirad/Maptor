@@ -35,7 +35,7 @@ Scattered `(east, north, value)` samples triangulated into a TIN. Elevation at a
 ```csharp
 var tin = new IrregularDtm(east, north, value);
 
-double h = tin.Interpolate(new Point(51.39, 35.70));   // NaN outside the TIN
+double h = tin.Interpolate(new Point(2.39, 48.86));   // NaN outside the TIN
 double v = tin.CalculateVolume(baseHeight: 1200);      // cut volume above a datum
 
 var grid = tin.ToRegularDtm(cellSize: 10);             // TIN → raster

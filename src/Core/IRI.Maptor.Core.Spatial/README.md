@@ -61,7 +61,7 @@ using IRI.Maptor.Core.Spatial.Analysis;
 using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Extensions;
 
-var points = new List<Point> { new Point(51.33, 35.70), new Point(51.42, 35.75) };
+var points = new List<Point> { new Point(2.33, 48.86), new Point(2.42, 48.91) };
 
 // note: (List<T> points, int srid) is the only valid overload
 var line = Geometry<Point>.CreatePointOrLineString(points, srid: 4326);
@@ -73,7 +73,7 @@ double meters = SpatialUtility.GetEllipsoidalLength(points[0], points[1]);
 string geoJson = line.AsGeoJson().Serialize(indented: true);
 
 // WKT round-trip
-var parsed = Geometry<Point>.FromWkt("POINT (51.39 35.69)", 4326);
+var parsed = Geometry<Point>.FromWkt("POINT (2.39 48.85)", 4326);
 ```
 
 ## See also

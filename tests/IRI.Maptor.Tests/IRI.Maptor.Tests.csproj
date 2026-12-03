@@ -40,6 +40,7 @@
     <ProjectReference Include="..\..\src\Infrastructure\IRI.Maptor.Infrastructure.EfCore.SqlServer\IRI.Maptor.Infrastructure.EfCore.SqlServer.csproj" />
     <ProjectReference Include="..\..\src\Infrastructure\IRI.Maptor.Infrastructure.EfCore.PostgreSql\IRI.Maptor.Infrastructure.EfCore.PostgreSql.csproj" />
     <ProjectReference Include="..\..\src\Infrastructure\IRI.Maptor.Infrastructure.Versioning\IRI.Maptor.Infrastructure.Versioning.csproj" />
+    <ProjectReference Include="..\..\src\Infrastructure\IRI.Maptor.Infrastructure.WebApi\IRI.Maptor.Infrastructure.WebApi.csproj" />
     <ProjectReference Include="..\..\src\Infrastructure\IRI.Maptor.Infrastructure.PersonalGdb\IRI.Maptor.Infrastructure.PersonalGdb.csproj" />
     <ProjectReference Include="..\..\src\Infrastructure\IRI.Maptor.Infrastructure.SqlServerSpatialExtension\IRI.Maptor.Infrastructure.SqlServerSpatialExtension.csproj" />
     <ProjectReference Include="..\..\src\Core\IRI.Maptor.Core.Astronomy\IRI.Maptor.Core.Astronomy.csproj" />

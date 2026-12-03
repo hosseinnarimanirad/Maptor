@@ -693,8 +693,6 @@ public static class TileMapProviderFactory
             BingHybrid, BingSatellite, BingStreet,
             GoogleHybrid, GoogleRoadMap, GoogleSatellite, GoogleTerrain,
             GoogleCleanGrey, GoogleBlackWhite, GoogleTraffic, GoogleLight, GoogleNature, GoogleNeutralBlue,
-            OpenStreetMap, OpenTopoMap,
-            WazeStreet,
             OpenStreetMap, OpenTopoMap, OsmHikeBike, MapyTourist, MapyWinter, StamenWatercolor,
             WazeStreet,
             CartoDark, CartoLight,

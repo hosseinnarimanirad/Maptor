@@ -67,8 +67,8 @@ using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
 
 // Create and work with points
-var point1 = new Point(51.33, 35.70);
-var point2 = new Point(51.42, 35.75);
+var point1 = new Point(2.33, 48.86);
+var point2 = new Point(2.42, 48.91);
 
 // Create a line from a list of points
 var line = Geometry<Point>.CreatePointOrLineString(

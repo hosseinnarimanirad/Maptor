@@ -28,8 +28,8 @@ using IRI.Maptor.Core.Spatial.Helpers.MapGrids;
 using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;   // SrsBases
 
-// A view around Tehran, in Web Mercator.
-var extent = new BoundingBox(49.4, 33.7, 53.4, 37.7)
+// A view over the Alps, from Lyon to Bern, in Web Mercator.
+var extent = new BoundingBox(4.0, 44.0, 8.0, 48.0)
     .Transform(MapProjects.GeodeticWgs84ToWebMercator);
 
 var grid = MapGridHelper.Create(extent, MapGridDefinition.Geodetic());
@@ -37,7 +37,7 @@ var grid = MapGridHelper.Create(extent, MapGridDefinition.Geodetic());
 // grid.MajorInterval  -> 1        (degrees, chosen from the ladder)
 // grid.MinorInterval  -> 0.25     (15 minutes)
 // grid.Lines          -> polylines in Web Mercator, each Major or Minor
-// grid.Labels         -> "51°E" on the first meridian met along an edge, then "30′" …
+// grid.Labels         -> "5°E" on the first meridian met along an edge, then "30′" …
 //                        (a UTM or projected grid instead writes "534000" on every line)
 ```
 
@@ -46,7 +46,7 @@ A UTM grid over the same view splits at every zone boundary:
 ```csharp
 var utm = MapGridHelper.Create(extent, MapGridDefinition.Utm());
 
-// utm.Lines carry a Zone, and no vertex of a zone-38 line crosses longitude 48.
+// utm.Lines carry a Zone, and no vertex of a zone-31 line crosses longitude 6.
 // utm.ZoneSeams holds the meridians where the grid restarts.
 ```
 

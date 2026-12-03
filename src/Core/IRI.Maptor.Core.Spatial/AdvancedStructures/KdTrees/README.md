@@ -29,8 +29,8 @@ using IRI.Maptor.Core.Spatial.AdvancedStructures;
 
 var points = new[]
 {
-    new Point(51.33, 35.70), new Point(51.42, 35.75),
-    new Point(51.38, 35.68), new Point(51.45, 35.72),
+    new Point(2.33, 48.86), new Point(2.42, 48.91),
+    new Point(2.38, 48.84), new Point(2.45, 48.88),
 };
 
 var comparers = new List<Func<Point, Point, int>>
@@ -57,13 +57,13 @@ using IRI.Maptor.Core.Spatial.AdvancedStructures;
 var tree = new BalancedKdTree<Point>(points, comparers, Point.NaN, p => p);
 
 // closest feature to a click
-var nearest = tree.FindNearestNeighbour(new Point(51.40, 35.71));
+var nearest = tree.FindNearestNeighbour(new Point(2.40, 48.87));
 
 // everything inside a tolerance radius
-var withinRange = tree.FindNeighbours(new Point(51.40, 35.71), distance: 0.05);
+var withinRange = tree.FindNeighbours(new Point(2.40, 48.87), distance: 0.05);
 
 // add more points later — the tree rebalances itself
-tree.Insert(new Point(51.36, 35.69));
+tree.Insert(new Point(2.36, 48.85));
 
 var all = tree.GetAllValues();
 ```
@@ -83,7 +83,7 @@ Both queries take an optional distance function. The default is Euclidean; swap 
 using IRI.Maptor.Core.Spatial.Analysis;
 
 var nearest = tree.FindNearestNeighbour(
-    new Point(51.40, 35.71),
+    new Point(2.40, 48.87),
     (p1, p2) => SpatialUtility.GetEllipsoidalLength(p1, p2));
 ```
 

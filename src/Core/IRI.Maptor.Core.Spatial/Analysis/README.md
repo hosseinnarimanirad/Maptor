@@ -133,8 +133,8 @@ Transform the point layer with the projections in [`IRI.Maptor.Core.SpatialRefer
 using IRI.Maptor.Core.Spatial.Helpers;
 using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;
 
-// polygons authored in UTM zone 39N; points arriving as WGS84 lon/lat
-var utm = UTM.CreateForZone(39);
+// polygons authored in UTM zone 31N; points arriving as WGS84 lon/lat
+var utm = UTM.CreateForZone(31);
 var ringBoundingBox = ring.GetBoundingBox();      // reused across every test
 
 int count = geodeticPoints

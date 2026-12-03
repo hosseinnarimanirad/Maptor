@@ -20,19 +20,19 @@ using IRI.Maptor.Core.Spatial.Analysis;
 var samples = new List<PointZM>
 {
     // within maxDistance of the query point — these vote
-    new PointZM(51.435, 35.701, 47),   // Z carries the measured value; nearest → biggest vote
-    new PointZM(51.351, 35.670, 95),
-    new PointZM(51.415, 35.782, 64),
-    new PointZM(51.326, 35.760, 82),
+    new PointZM(2.435, 48.861, 47),   // Z carries the measured value; nearest → biggest vote
+    new PointZM(2.351, 48.830, 95),
+    new PointZM(2.415, 48.942, 64),
+    new PointZM(2.326, 48.920, 82),
 
     // beyond maxDistance → ignored
-    new PointZM(51.393, 35.617, 58),
-    new PointZM(51.511, 35.768, 31),
-    new PointZM(51.525, 35.679, 18),
-    new PointZM(51.482, 35.615, 26),
+    new PointZM(2.393, 48.777, 58),
+    new PointZM(2.511, 48.928, 31),
+    new PointZM(2.525, 48.839, 18),
+    new PointZM(2.482, 48.775, 26),
 };
 
-double? value = Idw.Calculate(samples, new Point(51.390, 35.720), maxDistance: 0.1);
+double? value = Idw.Calculate(samples, new Point(2.390, 48.880), maxDistance: 0.1);
 // ≈ 67.5 — weighted average of 47, 95, 64 and 82; null if no sample is in range
 ```
 

@@ -15,14 +15,14 @@ Everything in this folder is keyed by `Rectangle`, a plain struct of `minX, minY
 ```csharp
 using IRI.Maptor.Core.Spatial.AdvancedStructures;
 
-var parcel = new Rectangle(minX: 51.30, minY: 35.68, maxX: 51.36, maxY: 35.72);
+var parcel = new Rectangle(minX: 2.30, minY: 48.84, maxX: 2.36, maxY: 48.88);
 
 double area      = parcel.GetArea();
 double perimeter = parcel.GetPerimeter;
 var    center    = (parcel.CenterX, parcel.CenterY);
 
 // union of two boxes — how a parent node grows to hold a child
-var merged = parcel + new Rectangle(51.34, 35.70, 51.40, 35.75);
+var merged = parcel + new Rectangle(2.34, 48.86, 2.40, 48.91);
 
 // the cost function behind every insertion: how much would this box have to grow?
 double growth = parcel.GetEnlargementArea(newFeature);
@@ -37,15 +37,15 @@ using IRI.Maptor.Core.Spatial.AdvancedStructures;
 
 var boxes = new[]
 {
-    new Rectangle(51.30, 35.68, 51.36, 35.72),
-    new Rectangle(51.34, 35.70, 51.40, 35.75),
-    new Rectangle(51.44, 35.60, 51.49, 35.64),
-    new Rectangle(51.46, 35.62, 51.52, 35.67),
+    new Rectangle(2.30, 48.84, 2.36, 48.88),
+    new Rectangle(2.34, 48.86, 2.40, 48.91),
+    new Rectangle(2.44, 48.76, 2.49, 48.80),
+    new Rectangle(2.46, 48.78, 2.52, 48.83),
 };
 
 var tree = new RTree(boxes, minimumDegree: 2);   // must be >= 2
 
-tree.Insert(new Rectangle(51.31, 35.69, 51.33, 35.71));
+tree.Insert(new Rectangle(2.31, 48.85, 2.33, 48.87));
 
 var root = tree.Root;                 // RTreeNode: Boundary, IsLeaf, NumberOfKeys
 ```
