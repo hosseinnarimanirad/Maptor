@@ -66,7 +66,7 @@ public static class SampleCatalog
             "DrawingLegend", () => new DrawingLegendSample(), PackIconMaterialKind.VectorPolyline),
 
         new("Tools", "Edit geometry",
-            "Draw and edit with snapping, guide lines, typed lengths and angles, and length labels you can move; parcels and a road are there to snap to.",
+            "Draw and edit with snapping, guide lines, typed lengths and angles, and length labels you can move, and the geometry details under the map; a made-up scene of roads and parcels is there to snap to.",
             "EditGeometry", () => new EditGeometrySample(), PackIconMaterialKind.VectorPolylineEdit),
 
         new("Tools", "Snapping",

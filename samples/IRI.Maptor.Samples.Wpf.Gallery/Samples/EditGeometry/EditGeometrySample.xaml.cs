@@ -27,16 +27,18 @@ namespace IRI.Maptor.Samples.Wpf.Gallery.Samples.EditGeometry;
 
 /// <summary>
 /// Drawing and editing with everything that helps: snapping to layers and to other drawings, guides, the cursor box
-/// with typed lengths and angles, the length labels, and the measure panel of the sketch bar. The layers are made
-/// here (a block of parcels and a road), so the sample needs no data file.
+/// with typed lengths and angles, the length labels, the geometry details under the map, and the measure panel of
+/// the sketch bar. The scene is made up (<see cref="EditGeometryScene"/>): no base map and no data file.
 /// </summary>
 public partial class EditGeometrySample : UserControl
 {
-    // a small area by the Seine, west of Paris (WGS 84)
-    private const double West = 2.20;
-    private const double South = 48.84;
+    // where the long line is laid out (WGS 84): the origin of the made-up scene
+    private const double West = MadeUpScene.OriginLongitude;
+    private const double South = MadeUpScene.OriginLatitude;
 
     private bool _initialized;
+
+    private SceneFit? _sceneFit;
 
     public EditGeometrySample()
     {
@@ -54,92 +56,50 @@ public partial class EditGeometrySample : UserControl
 
         presenter.InitializeSettings(
             ProxySettings.Default,
-            BaseMapSettings.Default,
-            new MapSettings { InitialExtent = BoundingBoxes.WebMercator_Europe },
+            // no base map: the scene is drawn on the frame's own colour, with nothing to download
+            new BaseMapSettings { InitialBaseMap = BaseMapType.None },
+            new MapSettings { InitialExtent = EditGeometryScene.Extent },
             GeneralSettings.Default);
+
+        // an edit shows the length of each edge, and its bar has the button that opens the geometry details
+        presenter.MapSettings.EditingOptions.IsMeasureVisible = true;
+        presenter.MapSettings.EditingOptions.IsEdgeLabelVisible = true;
+        presenter.MapSettings.EditingOptions.IsGeometryDetailsAvailable = true;
 
         // Connects the MapViewer to the view model and wires the default dialogs to the owner window.
         await MapInitializationHelper.InitializeMapAsync(map, Window.GetWindow(this)!, presenter);
 
         DataContext = presenter;
 
-        presenter.SelectedMapProvider = TileMapProviderFactory.GoogleRoadMap;
+        foreach (var layer in EditGeometryScene.CreateLayers())
+            presenter.AddLayer(layer);
 
-        var parcels = ParcelsLayer();
+        // the pond and the wood are there for the look: unticked in the snapping list, as a user would untick them
+        presenter.SketchBar.Snapping.RestoreUncheckedLayerNames(EditGeometryScene.BackdropLayers);
 
-        presenter.AddLayer(parcels);
-        presenter.AddLayer(RoadLayer());
+        AddSketch(presenter);
 
-        // the block and the road, with a margin
-        var southWest = ToWebMercator(West - 0.0008, South - 0.0010);
-        var northEast = ToWebMercator(West + 0.0056, South + 0.0026);
+        _sceneFit = new SceneFit(map, presenter, EditGeometryScene.Extent);
+    }
 
-        presenter.ZoomToExtent(new BoundingBox(southWest.X, southWest.Y, northEast.X, northEast.Y), isExactExtent: false, isNewExtent: true);
+    private static void AddSketch(MapViewModelBase presenter)
+        => presenter.AddDrawingItem(EditGeometryScene.Sketch(), EditGeometryScene.SketchName, EditGeometryScene.DrawingStyle());
+
+    /// <summary>Removes every drawing, puts the playground back and shows the whole scene.</summary>
+    private void OnStartOver(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MapViewModelBase presenter)
+            return;
+
+        presenter.RemoveAllDrawingItems();
+
+        AddSketch(presenter);
+
+        _sceneFit?.Reset();
     }
 
     private static Point ToWebMercator(double longitude, double latitude)
         => MapProjects.GeodeticWgs84ToWebMercator(new Point(longitude, latitude));
-
-    /// <summary>A block of 4 × 3 parcels of about 70 × 55 m with a street between the rows; rings are not closed.</summary>
-    private static VectorLayer ParcelsLayer()
-    {
-        var features = new List<Feature<Point>>();
-
-        const double width = 0.001;    // about 73 m of longitude here
-        const double height = 0.0005;  // about 56 m of latitude
-
-        for (int row = 0; row < 3; row++)
-        {
-            for (int column = 0; column < 4; column++)
-            {
-                var x = West + column * width;
-                var y = South + row * (height + 0.0002);
-
-                // a slanted side on every other parcel, so there are edges at more than one angle to snap and guide on
-                var slant = column % 2 == 0 ? 0 : width * 0.15;
-
-                var ring = new List<Point>
-                {
-                    ToWebMercator(x, y),
-                    ToWebMercator(x + width, y),
-                    ToWebMercator(x + width - slant, y + height),
-                    ToWebMercator(x, y + height),
-                };
-
-                var polygon = Geometry<Point>.CreatePolygon(ring, SridHelper.WebMercator);
-
-                features.Add(new Feature<Point>(polygon, new Dictionary<string, object> { ["Parcel"] = $"{row + 1}-{column + 1}" }));
-            }
-        }
-
-        return new VectorLayer(
-            layerName: "Parcels",
-            dataSource: new MemoryDataSource(features),
-            parameters: new VisualParameters(fill: Colors.Khaki, stroke: Colors.SaddleBrown, strokeThickness: 1, opacity: 0.6),
-            type: LayerType.VectorLayer,
-            renderMode: RenderMode.Default,
-            rasterizationMethod: RasterizationMethod.DrawingVisual,
-            visibleRange: ScaleInterval.All);
-    }
-
-    /// <summary>A road along the south side of the block that bends north past its east side: ends, vertices and edges to snap to.</summary>
-    private static VectorLayer RoadLayer()
-    {
-        var points = new[] { (2.1994, 48.8396), (2.2016, 48.8394), (2.2041, 48.8395), (2.2046, 48.8404), (2.2047, 48.8423) }
-            .Select(p => ToWebMercator(p.Item1, p.Item2))
-            .ToList();
-
-        var road = Geometry<Point>.Create(points, GeometryType.LineString, SridHelper.WebMercator);
-
-        return new VectorLayer(
-            layerName: "Road",
-            dataSource: new MemoryDataSource(new List<Feature<Point>> { new(road, new Dictionary<string, object> { ["Name"] = "Road" }) }),
-            parameters: new VisualParameters(fill: null, stroke: Brushes.DimGray, strokeThickness: 3, opacity: 0.9),
-            type: LayerType.VectorLayer,
-            renderMode: RenderMode.Default,
-            rasterizationMethod: RasterizationMethod.DrawingVisual,
-            visibleRange: ScaleInterval.All);
-    }
 
     /// <summary>
     /// A drawing of 2,500 vertices to edit as a big geometry: a line that winds over about 4 km around the block,

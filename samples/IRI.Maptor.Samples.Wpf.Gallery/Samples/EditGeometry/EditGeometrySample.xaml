@@ -81,10 +81,11 @@
                             <TextBlock Text="Long line" />
                         </StackPanel>
                     </Button>
-                    <Button Command="{Binding RemoveAllDrawingItemsCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Remove all drawings">
+                    <Button Click="OnStartOver" Style="{StaticResource SampleToolButton}"
+                            ToolTip="Remove what you drew and put the playground back">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="TrashCanOutline" Style="{StaticResource SampleToolIcon}" />
-                            <TextBlock Text="Clear drawings" />
+                            <iconPacks:PackIconMaterial Kind="Restart" Style="{StaticResource SampleToolIcon}" />
+                            <TextBlock Text="Start over" />
                         </StackPanel>
                     </Button>
                 </WrapPanel>
@@ -104,13 +105,13 @@
                     </Expander.Header>
                     <StackPanel Margin="10,8,10,10">
                         <TextBlock Style="{StaticResource SampleHowTo}">
-                            <Run FontWeight="SemiBold" Text="Draw" /><Run Text=" with a tool above. Points snap to the parcels and the road. Enter or a double click finishes, Backspace takes the last point back, Ctrl+Z undoes." />
+                            <Run FontWeight="SemiBold" Text="Draw" /><Run Text=" with a tool above. Points snap to the parcels, the roads and your other drawings. Enter or a double click finishes, Backspace takes the last point back, Ctrl+Z undoes." />
                         </TextBlock>
                         <TextBlock Style="{StaticResource SampleHowTo}">
-                            <Run FontWeight="SemiBold" Text="Edit a parcel or the road:" /><Run Text=" in Layers, open the layer's table (the table button on its row), select a row and press Edit. Save in the table keeps the change." />
+                            <Run FontWeight="SemiBold" Text="Edit a parcel or a road:" /><Run Text=" in Layers, open the layer's table (the table button on its row), select a row and press Edit. Save in the table keeps the change." />
                         </TextBlock>
                         <TextBlock Style="{StaticResource SampleHowTo}">
-                            <Run FontWeight="SemiBold" Text="Edit a drawing:" /><Run Text=" Edit in its menu in Drawings." />
+                            <Run FontWeight="SemiBold" Text="Edit a drawing:" /><Run Text=" choose it in Drawings and press Edit; Playground is there to try. The details button of the bar opens its coordinates under the map." />
                         </TextBlock>
                         <TextBlock Style="{StaticResource SampleHowTo}" Margin="0">
                             <Run FontWeight="SemiBold" Text="While editing:" /><Run Text=" drag a vertex; point at a line and click to add one; Delete removes the selected one; Enter finishes. Type L, A or B while placing a point for a length, a turn or a bearing." />
@@ -145,7 +146,7 @@
                             <TextBlock Text="{Binding LegendViewModel.TotalLayerCount, StringFormat='({0})'}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderCount}" />
                         </StackPanel>
                     </Expander.Header>
-                    <!-- two layers need no search or import strip -->
+                    <!-- four layers need no search or import strip -->
                     <maptor:MapLegendView Margin="0" LegendViewModel="{Binding LegendViewModel}" ShowTools="False" />
                 </Expander>
             </DockPanel>
@@ -160,11 +161,14 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <Border Style="{StaticResource SampleMapFrame}">
+                <!-- no base map: the frame's colour is the land the scene is drawn on -->
+                <Border Style="{StaticResource SampleMapFrame}" Background="#F4F1EA">
                     <Grid>
-                        <maptor:MapViewer x:Name="map" MapAction="{Binding MapAction, Mode=OneWay}" />
+                        <!-- the geometry details are shown by the page, under the map, instead of in a window of their own -->
+                        <maptor:MapViewer x:Name="map" ShowsGeometryDetailsWindow="False" MapAction="{Binding MapAction, Mode=OneWay}" />
                         <!-- finish / cancel, snapping, guides and the measures while drawing or editing -->
                         <maptor:SketchBarView DataContext="{Binding}" />
                         <maptor:Scalebar HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8"
@@ -174,8 +178,11 @@
                     </Grid>
                 </Border>
 
+                <!-- the geometry details of the current edit: there while they are open, never over the map -->
+                <maptor:GeometryDetailsPane Grid.Row="1" DataContext="{Binding CurrentGeometryDetails}" />
+
                 <!-- a layer's features, opened from its row in Layers; Edit on a selected row edits its geometry -->
-                <Expander Grid.Row="1" Margin="0,6,0,0" ExpandDirection="Up" IsExpanded="{Binding ShowAttributeTable, Mode=TwoWay}"
+                <Expander Grid.Row="2" Margin="0,6,0,0" ExpandDirection="Up" IsExpanded="{Binding ShowAttributeTable, Mode=TwoWay}"
                           Style="{StaticResource IRI.Maptor.Styles.Expander.Card}">
                     <Expander.Header>
                         <StackPanel Orientation="Horizontal">
