@@ -120,6 +120,167 @@ public abstract class RenderStrategy
         return true;
     }
 
+    // the gap between a line and the label above it, on top of half the line's width
+    private const double LineLabelGap = 2;
+
+    // the picture's area when its size is not known: everything a screen can hold
+    private static readonly BoundingBox _unknownView = new BoundingBox(-1e7, -1e7, 1e7, 1e7);
+
+    /// <summary>
+    /// The labels of one label symbolizer: which feature goes first, where each label goes (or
+    /// that it is left out), the same for every strategy. A strategy gives the three things that
+    /// depend on how it writes text: a cheap smallest width (see <see cref="EstimateMinLabelWidth"/>),
+    /// the real size, and the writing itself. <paramref name="draw"/> gets the label's box as if
+    /// level, centred where the label goes, and the angle (degrees, clockwise) to turn it by
+    /// around that centre: 0 except for a label along a line.
+    /// </summary>
+    protected void LayOutLabels(
+        List<Feature<Point>> features,
+        LabelSymbolizer symbolizer,
+        LabelPlacer placer,
+        double lineHeight,
+        Func<string, double> estimateMinWidth,
+        Func<string, (double Width, double Height)> measure,
+        Action<string, BoundingBox, double> draw)
+    {
+        var labels = symbolizer.Param;
+
+        if (labels is null || features.Count == 0)
+            return;
+
+        var placement = GetPlacement(symbolizer);
+
+        var pointDistance = GetPointLabelDistance();
+
+        var lineGap = GetLineLabelGap();
+
+        var view = placer.View ?? _unknownView;
+
+        var minHeight = lineHeight * 0.9;
+
+        // labels allowed to overlap are all written, so their order changes nothing
+        var order = placement.AllowOverlap ? null : LabelOrder.Create(features, placement.PriorityAttribute);
+
+        var repeats = placement.LineRepeatDistance > 0 ? new RepeatedLabelFilter(placement.LineRepeatDistance) : null;
+
+        for (var n = 0; n < features.Count; n++)
+        {
+            var feature = features[order?[n] ?? n];
+
+            var geometry = feature?.TheGeometry;
+
+            if (geometry is null || geometry.IsNullOrEmpty())
+                continue;
+
+            var text = symbolizer.GetText(feature);
+
+            if (text.Length == 0)
+                continue;
+
+            var isArea = geometry.Type == GeometryType.Polygon || geometry.Type == GeometryType.MultiPolygon;
+
+            var isLine = geometry.Type == GeometryType.LineString || geometry.Type == GeometryType.MultiLineString;
+
+            double x, y;
+
+            if (placement.AutoPosition && isArea)
+            {
+                if (!PolygonLabelPoint.TryFind(geometry, view, out x, out y))
+                    continue;
+
+                LayOutLevelLabel(text, x, y, null);
+            }
+            else if (placement.AutoPosition && isLine)
+            {
+                var path = LineLabelPath.Create(geometry, view);
+
+                if (path is null)
+                    continue;
+
+                if (placement.FollowLine)
+                {
+                    LayOutLineLabel(text, path);
+                }
+                else if (path.TryGetPosition(0, 0, out x, out y, out _) && repeats?.IsRepeated(text, x, y) != true)
+                {
+                    if (LayOutLevelLabel(text, x, y, null))
+                        repeats?.Add(text, x, y);
+                }
+            }
+            else
+            {
+                // a point, or a position the symbolizer fixes: its own label point
+                if (!TryGetLabelPoint(feature, labels, out var labelPoint, out var isPoint))
+                    continue;
+
+                LayOutLevelLabel(text, labelPoint.X, labelPoint.Y, isPoint ? pointDistance : null);
+            }
+        }
+
+        bool LayOutLevelLabel(string text, double x, double y, double? distance)
+        {
+            // measuring a text is the expensive step: it is done only for a label that has room
+            // even at the least width it can have
+            if (!placer.CanPlace(x, y, estimateMinWidth(text), minHeight, placement, distance))
+                return false;
+
+            var size = measure(text);
+
+            if (!placer.TryPlace(x, y, size.Width, size.Height, placement, distance, out var box))
+                return false;
+
+            draw(text, box, 0);
+
+            return true;
+        }
+
+        void LayOutLineLabel(string text, LineLabelPath path)
+        {
+            var minWidth = estimateMinWidth(text);
+
+            // a label longer than the visible line is left out: it would hang off its ends
+            if (!path.TryGetPosition(minWidth, minHeight / 2 + lineGap, out var x, out var y, out var angle))
+                return;
+
+            if (repeats?.IsRepeated(text, x, y) == true)
+                return;
+
+            // the estimate's position is close to, not the same as, the real one: a heuristic
+            // test, unlike the level labels' (it may skip a label that would just have fitted)
+            if (!placer.CanPlaceRotated(x, y, minWidth, minHeight, angle, placement))
+                return;
+
+            var size = measure(text);
+
+            if (!path.TryGetPosition(size.Width, size.Height / 2 + lineGap, out x, out y, out angle))
+                return;
+
+            if (repeats?.IsRepeated(text, x, y) == true)
+                return;
+
+            if (!placer.TryPlaceRotated(x, y, size.Width, size.Height, angle, placement))
+                return;
+
+            repeats?.Add(text, x, y);
+
+            draw(text, new BoundingBox(x - size.Width / 2, y - size.Height / 2, x + size.Width / 2, y + size.Height / 2), angle);
+        }
+    }
+
+    // half of the widest line the layer draws, plus a little air: a label above a line clears it
+    private double GetLineLabelGap()
+    {
+        var widest = 0.0;
+
+        foreach (var symbolizer in _symbolizers)
+        {
+            if (symbolizer is SimpleSymbolizer { Param: { } param } && param.StrokeThickness > widest)
+                widest = param.StrokeThickness;
+        }
+
+        return widest / 2 + LineLabelGap;
+    }
+
     /// <summary>
     /// A width the label of <paramref name="text"/> is certainly not narrower than, from the widths
     /// of its letters one by one (each letter is measured once and kept in

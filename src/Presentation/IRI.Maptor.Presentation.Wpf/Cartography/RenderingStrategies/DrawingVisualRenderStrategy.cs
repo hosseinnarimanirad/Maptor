@@ -327,10 +327,6 @@ public class DrawingVisualRenderStrategy : RenderStrategy
 
             var haloPen = CreateHaloPen(labels);
 
-            var placement = GetPlacement(symbolizer);
-
-            var pointDistance = GetPointLabelDistance();
-
             var lineHeight = labels.FontFamily.LineSpacing * fontSize;
 
             // the width of each letter alone, for the estimate that comes before the text is laid out
@@ -343,50 +339,59 @@ public class DrawingVisualRenderStrategy : RenderStrategy
                     ? glyphTypeface.AdvanceWidths[glyph] * fontSize
                     : 0;
 
-            for (int i = 0; i < features.Count; i++)
+            // the text measured last is the one drawn next: laid out once
+            string? laidOutText = null;
+
+            FormattedText? laidOut = null;
+
+            LayOutLabels(
+                features,
+                symbolizer,
+                placer,
+                lineHeight,
+                text => EstimateMinLabelWidth(text, lineHeight, advances, measureAdvance),
+                text =>
+                {
+                    var formattedText = LayOut(text);
+
+                    return (formattedText.WidthIncludingTrailingWhitespace, formattedText.Height);
+                },
+                (text, box, angle) =>
+                {
+                    var formattedText = LayOut(text);
+
+                    // DrawText takes the top-LEFT corner for left-to-right text and the top-RIGHT for
+                    // right-to-left
+                    var textOrigin = formattedText.FlowDirection == FlowDirection.LeftToRight
+                        ? new WpfPoint(box.XMin, box.YMin)
+                        : new WpfPoint(box.XMax, box.YMin);
+
+                    // a label along a line: drawn level, turned around its centre
+                    if (angle != 0)
+                        drawingContext.PushTransform(new RotateTransform(angle, box.XMin + box.Width / 2, box.YMin + box.Height / 2));
+
+                    if (labels.Background is not null)
+                        drawingContext.DrawRectangle(labels.Background, null, new Rect(box.XMin, box.YMin, box.Width, box.Height));
+
+                    if (haloPen is not null)
+                        drawingContext.DrawGeometry(null, haloPen, formattedText.BuildGeometry(textOrigin));
+
+                    drawingContext.DrawText(formattedText, textOrigin);
+
+                    if (angle != 0)
+                        drawingContext.Pop();
+                });
+
+            FormattedText LayOut(string text)
             {
-                if (!TryGetLabelPoint(features[i], labels, out var labelPoint, out var isPoint))
-                    continue;
-
-                double? distance = isPoint ? pointDistance : null;
-
-                var text = symbolizer.GetText(features[i]);
-
-                if (text.Length == 0)
-                    continue;
-
-                // laying a text out is the expensive step: it is done only for a label that has
-                // room even at the least width it can have
-                if (!placer.CanPlace(labelPoint.X, labelPoint.Y, EstimateMinLabelWidth(text, lineHeight, advances, measureAdvance), lineHeight * 0.9, placement, distance))
-                    continue;
+                if (laidOut is not null && laidOutText == text)
+                    return laidOut;
 
                 var flowDirection = labels.IsRtl || text.HasRtlCharacters() ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 
-                FormattedText formattedText =
-                    new FormattedText(text,
-                                        culture,
-                                        flowDirection,
-                                        typeface,
-                                        fontSize,
-                                        foreground,
-                                        pixelsPerDip: 96);
+                laidOutText = text;
 
-                if (!placer.TryPlace(labelPoint.X, labelPoint.Y, formattedText.WidthIncludingTrailingWhitespace, formattedText.Height, placement, distance, out var box))
-                    continue;
-
-                // DrawText takes the top-LEFT corner for left-to-right text and the top-RIGHT for
-                // right-to-left
-                var textOrigin = flowDirection == FlowDirection.LeftToRight
-                    ? new WpfPoint(box.XMin, box.YMin)
-                    : new WpfPoint(box.XMax, box.YMin);
-
-                if (labels.Background is not null)
-                    drawingContext.DrawRectangle(labels.Background, null, new Rect(box.XMin, box.YMin, box.Width, box.Height));
-
-                if (haloPen is not null)
-                    drawingContext.DrawGeometry(null, haloPen, formattedText.BuildGeometry(textOrigin));
-
-                drawingContext.DrawText(formattedText, textOrigin);
+                return laidOut = new FormattedText(text, culture, flowDirection, typeface, fontSize, foreground, pixelsPerDip: 96);
             }
         }
 

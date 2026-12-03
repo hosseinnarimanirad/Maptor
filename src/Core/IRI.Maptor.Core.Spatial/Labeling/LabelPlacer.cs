@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 using IRI.Maptor.Core.Common.Primitives;
 
 namespace IRI.Maptor.Core.Spatial.Labeling;
@@ -48,7 +51,10 @@ public sealed class LabelPlacer
     }
 
     /// <summary>The number of labels that keep others away (labels allowed to overlap are not counted).</summary>
-    public int PlacedCount => _index.Count;
+    public int PlacedCount { get; private set; }
+
+    /// <summary>The picture, when its size was given.</summary>
+    public BoundingBox? View => _view;
 
     /// <summary>
     /// Places a label of the given size for the label point (x, y). On success
@@ -75,12 +81,95 @@ public sealed class LabelPlacer
 
             _index.Add(box);
 
+            PlacedCount++;
+
             return true;
         }
 
         box = default;
 
         return false;
+    }
+
+    /// <summary>
+    /// Places a label turned by <paramref name="angle"/> degrees (clockwise) around its centre
+    /// (x, y): a label along a line. It is tested and kept as a row of small boxes along the
+    /// text, not as the box around the turned label, which for a slanting label would hold a
+    /// large empty corner on each side and keep other labels out of it.
+    /// </summary>
+    public bool TryPlaceRotated(double x, double y, double width, double height, double angle, LabelPlacementOptions options)
+    {
+        var pieces = GetRotatedPieces(x, y, width, height, angle);
+
+        if (_view is BoundingBox view && !pieces.Exists(piece => Overlaps(piece, view)))
+            return false;
+
+        if (options.AllowOverlap)
+            return true;
+
+        foreach (var piece in pieces)
+        {
+            if (!_index.IsFree(Inflate(piece, options.Margin)))
+                return false;
+        }
+
+        foreach (var piece in pieces)
+            _index.Add(piece);
+
+        PlacedCount++;
+
+        return true;
+    }
+
+    /// <summary>
+    /// A cheap test before the text is measured, for <see cref="TryPlaceRotated"/>: false when a
+    /// turned label of at least this size has no room. Give the label's estimated smallest size.
+    /// </summary>
+    public bool CanPlaceRotated(double x, double y, double minWidth, double minHeight, double angle, LabelPlacementOptions options)
+    {
+        if (options.AllowOverlap || _index.Count == 0)
+            return true;
+
+        foreach (var piece in GetRotatedPieces(x, y, minWidth, minHeight, angle))
+        {
+            if (!_index.IsFree(Inflate(piece, options.Margin)))
+                return false;
+        }
+
+        return true;
+    }
+
+    // the label cut along its length into near-square pieces, each with the box around it
+    private static List<BoundingBox> GetRotatedPieces(double x, double y, double width, double height, double angle)
+    {
+        var radians = angle * Math.PI / 180;
+
+        var cos = Math.Cos(radians);
+        var sin = Math.Sin(radians);
+
+        var count = height > 0 ? Math.Max(1, (int)Math.Ceiling(width / height)) : 1;
+
+        // a label never needs more pieces than this, whatever its proportions
+        count = Math.Min(count, 64);
+
+        var pieceLength = width / count;
+
+        var halfX = Math.Abs(cos) * pieceLength / 2 + Math.Abs(sin) * height / 2;
+        var halfY = Math.Abs(sin) * pieceLength / 2 + Math.Abs(cos) * height / 2;
+
+        var result = new List<BoundingBox>(count);
+
+        for (var i = 0; i < count; i++)
+        {
+            var along = -width / 2 + (i + 0.5) * pieceLength;
+
+            var centreX = x + cos * along;
+            var centreY = y + sin * along;
+
+            result.Add(new BoundingBox(centreX - halfX, centreY - halfY, centreX + halfX, centreY + halfY));
+        }
+
+        return result;
     }
 
     /// <summary>

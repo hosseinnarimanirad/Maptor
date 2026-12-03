@@ -70,6 +70,27 @@ public class LabelRenderBenchmark
 
                 report.AppendLine($"{count:N0} | {everyLabel:N0} | {placed:N0} | {placedWithHalo:N0}");
             }
+
+            // lines and polygons: "at the mean" is where steps 1-3 put their labels (the mean of
+            // the vertices, centred, level); "automatic" is step 4 (inside the visible part of a
+            // polygon, along a line, larger features first)
+            report.AppendLine();
+            report.AppendLine("features in view | kind | every label at the mean, no halo ms | placed at the mean, halo ms | automatic, halo ms");
+            report.AppendLine("---|---|---|---|---");
+
+            foreach (var kind in new[] { "lines", "polygons" })
+            {
+                foreach (var count in new[] { 1_000, 10_000, 100_000 })
+                {
+                    var features = kind == "lines" ? CreateLines(count) : CreatePolygons(count);
+
+                    var everyLabel = Run(features, Labels(LabelPlacementOptions.CreateExact(), 0));
+                    var atTheMean = Run(features, Labels(LabelPlacementOptions.CreateFixed(0.5, 0.5), 1.5));
+                    var automatic = Run(features, Labels(null, 1.5));
+
+                    report.AppendLine($"{count:N0} | {kind} | {everyLabel:N0} | {atTheMean:N0} | {automatic:N0}");
+                }
+            }
         });
 
         _output.WriteLine(report.ToString());
@@ -89,6 +110,69 @@ public class LabelRenderBenchmark
             result.Add(new Feature<Point>(
                 Geometry<Point>.Create(random.NextDouble() * Width, random.NextDouble() * Height),
                 new Dictionary<string, object> { ["name"] = $"T-{i}" }));
+        }
+
+        return result;
+    }
+
+    // short wandering lines, 8 vertices, 70-280 px long
+    private static List<Feature<Point>> CreateLines(int count)
+    {
+        var random = new Random(11);
+
+        var result = new List<Feature<Point>>(count);
+
+        for (var i = 0; i < count; i++)
+        {
+            var x = random.NextDouble() * Width;
+            var y = random.NextDouble() * Height;
+            var heading = random.NextDouble() * Math.PI * 2;
+
+            var points = new List<Point> { new(x, y) };
+
+            for (var k = 0; k < 7; k++)
+            {
+                heading += (random.NextDouble() - 0.5) * 0.8;
+
+                var step = 10 + random.NextDouble() * 30;
+
+                x += Math.Cos(heading) * step;
+                y += Math.Sin(heading) * step;
+
+                points.Add(new Point(x, y));
+            }
+
+            result.Add(new Feature<Point>(Geometry<Point>.CreatePointOrLineString(points, 0), new Dictionary<string, object> { ["name"] = $"L-{i}" }));
+        }
+
+        return result;
+    }
+
+    // irregular polygons of 16 vertices, 4-60 px across in radius, some concave
+    private static List<Feature<Point>> CreatePolygons(int count)
+    {
+        var random = new Random(13);
+
+        var result = new List<Feature<Point>>(count);
+
+        for (var i = 0; i < count; i++)
+        {
+            var x = random.NextDouble() * Width;
+            var y = random.NextDouble() * Height;
+            var radius = 4 + random.NextDouble() * 56;
+
+            var points = new List<Point>(16);
+
+            for (var k = 0; k < 16; k++)
+            {
+                var angle = k * Math.PI * 2 / 16;
+
+                var r = radius * (0.5 + random.NextDouble() * 0.5);
+
+                points.Add(new Point(x + Math.Cos(angle) * r, y + Math.Sin(angle) * r));
+            }
+
+            result.Add(new Feature<Point>(Geometry<Point>.CreatePolygon(points, 0), new Dictionary<string, object> { ["name"] = $"P-{i}" }));
         }
 
         return result;

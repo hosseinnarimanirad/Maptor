@@ -226,4 +226,138 @@ public class LabelRenderTest
         // to the right of the point, not across it
         Assert.True(left >= 200);
     }
+
+    #region Lines and polygons (step 4)
+
+    private static Feature<Point> Named(Geometry<Point> geometry, string value)
+        => new(geometry, new Dictionary<string, object> { ["name"] = value });
+
+    private static Geometry<Point> Line(params (double X, double Y)[] points)
+        => Geometry<Point>.CreatePointOrLineString(points.Select(p => new Point(p.X, p.Y)).ToList(), 0);
+
+    private static Geometry<Point> Square(double x, double y, double half)
+        => Geometry<Point>.CreatePolygon([new Point(x - half, y - half), new Point(x + half, y - half), new Point(x + half, y + half), new Point(x - half, y + half)], 0);
+
+    private static LabelSymbolizer Automatic(Action<LabelPlacementOptions>? change = null)
+    {
+        var placement = new LabelPlacementOptions();
+
+        change?.Invoke(placement);
+
+        return Labels("name", placement: placement);
+    }
+
+    /// <summary>The top and bottom rows of what was painted.</summary>
+    private static (int Top, int Bottom) PaintedRows(byte[] pixels)
+    {
+        var top = int.MaxValue;
+        var bottom = int.MinValue;
+
+        for (var i = 3; i < pixels.Length; i += 4)
+        {
+            if (pixels[i] <= 40)
+                continue;
+
+            var y = i / 4 / Width;
+
+            top = Math.Min(top, y);
+            bottom = Math.Max(bottom, y);
+        }
+
+        return (top, bottom);
+    }
+
+    [Theory]
+    [InlineData(Strategy.Gdi)]
+    [InlineData(Strategy.DrawingVisual)]
+    public void LineLabel_IsTurnedToTheLine(Strategy strategy)
+    {
+        var line = Named(Line((40, 170), (360, 30)), "Northern line");
+
+        var along = Render(strategy, Automatic(), line);
+        var level = Render(strategy, Automatic(p => p.FollowLine = false), line);
+
+        Assert.True(Painted(along) > 100);
+        Assert.True(Painted(level) > 100);
+
+        var (alongTop, alongBottom) = PaintedRows(along);
+        var (levelTop, levelBottom) = PaintedRows(level);
+
+        // the turned text reaches over many more rows than the level one
+        Assert.True(alongBottom - alongTop > 1.8 * (levelBottom - levelTop));
+    }
+
+    [Theory]
+    [InlineData(Strategy.Gdi)]
+    [InlineData(Strategy.DrawingVisual)]
+    public void LineLabel_SitsAboveTheLine_InItsMiddle(Strategy strategy)
+    {
+        var pixels = Render(strategy, Automatic(), Named(Line((20, 100), (380, 100)), "Main road"));
+
+        var (_, bottom) = PaintedRows(pixels);
+        var (left, right) = PaintedColumns(pixels);
+
+        Assert.True(bottom < 100);
+        Assert.InRange((left + right) / 2.0, 194, 206);
+    }
+
+    [Theory]
+    [InlineData(Strategy.Gdi)]
+    [InlineData(Strategy.DrawingVisual)]
+    public void LineLabelLongerThanTheLine_IsLeftOut(Strategy strategy)
+    {
+        Assert.Equal(0, Painted(Render(strategy, Automatic(), Named(Line((180, 100), (210, 100)), "Northern line"))));
+    }
+
+    /// <summary>A line stored in two pieces is labelled once, unless repeating is allowed.</summary>
+    [Theory]
+    [InlineData(Strategy.Gdi)]
+    [InlineData(Strategy.DrawingVisual)]
+    public void SameTextOnTheNextPiece_IsNotWrittenAgain(Strategy strategy)
+    {
+        var first = Named(Line((20, 100), (190, 100)), "Main");
+        var second = Named(Line((210, 100), (380, 100)), "Main");
+
+        var alone = Render(strategy, Automatic(), first);
+
+        Assert.Equal(alone, Render(strategy, Automatic(), first, second));
+
+        Assert.NotEqual(alone, Render(strategy, Automatic(p => p.LineRepeatDistance = 0), first, second));
+    }
+
+    /// <summary>
+    /// The vertices' mean of a polygon reaching far out of the picture is out of the picture too,
+    /// so it had no label; the label point is now found in its visible part.
+    /// </summary>
+    [Theory]
+    [InlineData(Strategy.Gdi)]
+    [InlineData(Strategy.DrawingVisual)]
+    public void PolygonLargerThanThePicture_IsLabelled(Strategy strategy)
+    {
+        var polygon = Named(Geometry<Point>.CreatePolygon([new Point(-2000, -50), new Point(300, -50), new Point(300, 250), new Point(-2000, 250)], 0), "Forest");
+
+        Assert.Equal(0, Painted(Render(strategy, Labels("name"), polygon)));
+
+        Assert.True(Painted(Render(strategy, Automatic(), polygon)) > 50);
+    }
+
+    /// <summary>Of two polygon labels on one place, the larger polygon's is written, whatever the data order.</summary>
+    [Theory]
+    [InlineData(Strategy.Gdi)]
+    [InlineData(Strategy.DrawingVisual)]
+    public void LargerPolygon_WinsTheContestedPlace(Strategy strategy)
+    {
+        var small = Named(Square(200, 100, 20), "Small");
+        var large = Named(Square(200, 100, 90), "Large");
+
+        Assert.Equal(Render(strategy, Automatic(), large), Render(strategy, Automatic(), small, large));
+
+        // a priority attribute decides instead
+        small.Attributes["rank"] = 2;
+        large.Attributes["rank"] = 1;
+
+        Assert.Equal(Render(strategy, Automatic(), small), Render(strategy, Automatic(p => p.PriorityAttribute = "rank"), small, large));
+    }
+
+    #endregion
 }

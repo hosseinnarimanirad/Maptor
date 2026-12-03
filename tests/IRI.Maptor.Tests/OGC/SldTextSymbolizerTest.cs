@@ -216,4 +216,38 @@ public class SldTextSymbolizerTest
         Assert.Equal("0.5", saved.LabelPlacement.PointPlacement.AnchorPoint.AnchorPointX.Value);
         Assert.Equal(SldExtensions.VendorOtherPositions, Assert.Single(saved.VendorOptions).Name);
     }
+
+    [Fact]
+    public void LinePlacement_AndTheLineVendorOptions_AreRead()
+    {
+        var symbolizer = Create();
+
+        symbolizer.LabelPlacement = new LabelPlacement { LinePlacement = new LinePlacement() };
+
+        var placement = Parse(symbolizer).Param!.LabelPlacement!;
+
+        Assert.True(placement.AutoPosition);
+        Assert.True(placement.FollowLine);
+
+        var level = Create();
+
+        level.VendorOptions.Add(new VendorOption { Name = SldExtensions.VendorFollowLine, Value = "false" });
+        level.VendorOptions.Add(new VendorOption { Name = SldExtensions.VendorPriority, Value = "voltage" });
+        level.VendorOptions.Add(new VendorOption { Name = SldExtensions.VendorLineRepeatDistance, Value = "0" });
+
+        placement = Parse(level).Param!.LabelPlacement!;
+
+        Assert.True(placement.AutoPosition);
+        Assert.False(placement.FollowLine);
+        Assert.Equal("voltage", placement.PriorityAttribute);
+        Assert.Equal(0, placement.LineRepeatDistance);
+
+        ISymbolizer[] runtime = [Parse(level)];
+
+        var back = Assert.IsType<LabelSymbolizer>(Assert.Single(SldHelper.Parse(SldHelper.Serialize(runtime.ParseToSld()))!.ParseToSymbolizers()));
+
+        Assert.False(back.Param!.LabelPlacement!.FollowLine);
+        Assert.Equal("voltage", back.Param.LabelPlacement.PriorityAttribute);
+        Assert.Equal(0, back.Param.LabelPlacement.LineRepeatDistance);
+    }
 }

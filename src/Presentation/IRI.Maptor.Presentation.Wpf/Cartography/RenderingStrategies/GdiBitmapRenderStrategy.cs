@@ -15,6 +15,7 @@ using IRI.Maptor.Presentation.Wpf.Models;
 
 using Drawing = System.Drawing;
 using Point = IRI.Maptor.Core.Common.Primitives.Point;
+using BoundingBox = IRI.Maptor.Core.Common.Primitives.BoundingBox;
 using IRI.Maptor.Core.Common.Enums;
 
 namespace IRI.Maptor.Presentation.Wpf.Cartography;
@@ -431,10 +432,6 @@ public class GdiBitmapRenderStrategy : RenderStrategy
             FormatFlags = flags,
         };
 
-        var placement = GetPlacement(symbolizer);
-
-        var pointDistance = GetPointLabelDistance();
-
         var lineHeight = font.GetHeight(graphic);
 
         // a path takes the size in the picture's units (pixels), the font holds it in points
@@ -450,23 +447,17 @@ public class GdiBitmapRenderStrategy : RenderStrategy
 
         Func<char, double> measureAdvance = character => graphic.MeasureString(character.ToString(), font, Drawing.PointF.Empty, typographic).Width;
 
-        for (int i = 0; i < features.Count; i++)
+        LayOutLabels(
+            features,
+            symbolizer,
+            placer,
+            lineHeight,
+            text => EstimateMinLabelWidth(text, lineHeight, advances, measureAdvance),
+            Measure,
+            Draw);
+
+        (double Width, double Height) Measure(string text)
         {
-            if (!TryGetLabelPoint(features[i], labels, out var labelPoint, out var isPoint))
-                continue;
-
-            double? distance = isPoint ? pointDistance : null;
-
-            var text = symbolizer.GetText(features[i]);
-
-            if (text.Length == 0)
-                continue;
-
-            // measuring a text is the expensive step: it is done only for a label that has room
-            // even at the least width it can have
-            if (!placer.CanPlace(labelPoint.X, labelPoint.Y, EstimateMinLabelWidth(text, lineHeight, advances, measureAdvance), lineHeight * 0.9, placement, distance))
-                continue;
-
             if (!sizes.TryGetValue(text, out var size))
             {
                 if (sizes.Count > 4096)
@@ -475,10 +466,26 @@ public class GdiBitmapRenderStrategy : RenderStrategy
                 sizes[text] = size = graphic.MeasureString(text, font);
             }
 
-            if (!placer.TryPlace(labelPoint.X, labelPoint.Y, size.Width, size.Height, placement, distance, out var box))
-                continue;
+            return (size.Width, size.Height);
+        }
 
+        void Draw(string text, BoundingBox box, double angle)
+        {
             var rectangle = new Drawing.RectangleF((float)box.XMin, (float)box.YMin, (float)box.Width, (float)box.Height);
+
+            Drawing.Drawing2D.GraphicsState? state = null;
+
+            // a label along a line: drawn level around the origin, the picture turned under it
+            if (angle != 0)
+            {
+                state = graphic.Save();
+
+                graphic.TranslateTransform((float)(box.XMin + box.Width / 2), (float)(box.YMin + box.Height / 2));
+
+                graphic.RotateTransform((float)angle);
+
+                rectangle = new Drawing.RectangleF(-rectangle.Width / 2, -rectangle.Height / 2, rectangle.Width, rectangle.Height);
+            }
 
             format.FormatFlags = labels.IsRtl || text.HasRtlCharacters() ? flags | Drawing.StringFormatFlags.DirectionRightToLeft : flags;
 
@@ -488,20 +495,23 @@ public class GdiBitmapRenderStrategy : RenderStrategy
             if (haloPen is null)
             {
                 graphic.DrawString(text, font, brush, rectangle, format);
+            }
+            else
+            {
+                // the halo is the outline of the letters drawn wide, so the letters themselves are
+                // filled from the same outline: DrawString lays its glyphs out a little differently
+                // and would not sit in the middle of it
+                using var path = new Drawing.Drawing2D.GraphicsPath();
 
-                continue;
+                path.AddString(text, font.FontFamily, (int)font.Style, emSize, rectangle, format);
+
+                graphic.DrawPath(haloPen, path);
+
+                graphic.FillPath(brush, path);
             }
 
-            // the halo is the outline of the letters drawn wide, so the letters themselves are
-            // filled from the same outline: DrawString lays its glyphs out a little differently
-            // and would not sit in the middle of it
-            using var path = new Drawing.Drawing2D.GraphicsPath();
-
-            path.AddString(text, font.FontFamily, (int)font.Style, emSize, rectangle, format);
-
-            graphic.DrawPath(haloPen, path);
-
-            graphic.FillPath(brush, path);
+            if (state is not null)
+                graphic.Restore(state);
         }
 
         graphic.Flush();

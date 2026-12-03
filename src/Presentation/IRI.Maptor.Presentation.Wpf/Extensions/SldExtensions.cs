@@ -281,6 +281,15 @@ public static class SldExtensions
     /// <summary>"true": when the label's position is taken, the positions around the point are tried.</summary>
     public const string VendorOtherPositions = "maptor:otherPositions";
 
+    /// <summary>"false": a line's label is level and centred on the line instead of following it.</summary>
+    public const string VendorFollowLine = "maptor:followLine";
+
+    /// <summary>The attribute whose higher values are labelled first.</summary>
+    public const string VendorPriority = "maptor:priority";
+
+    /// <summary>How far apart, in pixels, line labels with the same text must be; 0 lets them repeat.</summary>
+    public const string VendorLineRepeatDistance = "maptor:repeatDistance";
+
     public static ISymbolizer Parse(TextSymbolizer textSymbolizer)
     {
         var font = textSymbolizer.Font ?? new Font();
@@ -319,19 +328,27 @@ public static class SldExtensions
 
     /// <summary>
     /// The placement a TextSymbolizer asks for: PointPlacement's AnchorPoint and Displacement
-    /// (a fixed position), and the vendor options above. Null when it says nothing, which leaves
-    /// the placement automatic. LinePlacement and Rotation are not drawn yet.
+    /// (a fixed position), LinePlacement (along the line, which is also what an automatic
+    /// placement does), and the vendor options above. Null when it says nothing, which leaves
+    /// the placement automatic. LinePlacement's PerpendicularOffset and Rotation are not drawn yet.
     /// </summary>
     private static LabelPlacementOptions? ParseLabelPlacement(TextSymbolizer textSymbolizer)
     {
         var point = textSymbolizer.LabelPlacement?.PointPlacement;
+        var line = textSymbolizer.LabelPlacement?.LinePlacement;
 
         var conflictResolution = GetVendorOption(textSymbolizer, VendorConflictResolution);
         var spaceAround = ReadNumber(GetVendorOption(textSymbolizer, VendorSpaceAround));
         var otherPositions = GetVendorOption(textSymbolizer, VendorOtherPositions);
+        var followLine = GetVendorOption(textSymbolizer, VendorFollowLine);
+        var priority = GetVendorOption(textSymbolizer, VendorPriority);
+        var repeatDistance = ReadNumber(GetVendorOption(textSymbolizer, VendorLineRepeatDistance));
 
-        if (point is null && conflictResolution is null && spaceAround is null && otherPositions is null)
+        if (point is null && line is null && conflictResolution is null && spaceAround is null && otherPositions is null &&
+            followLine is null && priority is null && repeatDistance is null)
+        {
             return null;
+        }
 
         var result = new LabelPlacementOptions();
 
@@ -353,6 +370,14 @@ public static class SldExtensions
 
         if (spaceAround is { } margin)
             result.Margin = margin;
+
+        // a LinePlacement asks for labels along the line whatever the vendor option says
+        result.FollowLine = line is not null || !string.Equals(followLine, "false", StringComparison.OrdinalIgnoreCase);
+
+        result.PriorityAttribute = string.IsNullOrWhiteSpace(priority) ? null : priority;
+
+        if (repeatDistance is { } distance)
+            result.LineRepeatDistance = Math.Max(0, distance);
 
         return result;
     }
@@ -649,6 +674,15 @@ public static class SldExtensions
                 result.VendorOptions.Add(new VendorOption { Name = VendorOtherPositions, Value = "true" });
 
             result.VendorOptions.Add(new VendorOption { Name = VendorSpaceAround, Value = FormatNumber(placement.Margin) });
+
+            if (!placement.FollowLine)
+                result.VendorOptions.Add(new VendorOption { Name = VendorFollowLine, Value = "false" });
+
+            if (!string.IsNullOrWhiteSpace(placement.PriorityAttribute))
+                result.VendorOptions.Add(new VendorOption { Name = VendorPriority, Value = placement.PriorityAttribute });
+
+            if (placement.LineRepeatDistance != LabelPlacementOptions.DefaultLineRepeatDistance)
+                result.VendorOptions.Add(new VendorOption { Name = VendorLineRepeatDistance, Value = FormatNumber(placement.LineRepeatDistance) });
         }
 
         return result;

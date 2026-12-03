@@ -14,8 +14,9 @@ public sealed class LabelPlacementOptions
 {
     /// <summary>
     /// The position is chosen from the feature: beside a point (the other sides are tried when
-    /// that one is taken), centred on a line or a polygon. The anchor and the displacement are
-    /// not used. On by default.
+    /// that one is taken), along the middle of a line's visible part, inside a polygon's visible
+    /// part as far from its border as it gets. The anchor, the displacement and the symbolizer's
+    /// position function are not used for lines and polygons. On by default.
     /// </summary>
     public bool AutoPosition { get; set; } = true;
 
@@ -38,6 +39,27 @@ public sealed class LabelPlacementOptions
 
     /// <summary>The free space, in pixels, a label keeps from the labels around it.</summary>
     public double Margin { get; set; } = 2;
+
+    /// <summary>
+    /// With an automatic position: a line's label is turned to the line's direction and sits
+    /// just above it, and it is left out when it is longer than the visible line. Off: the label
+    /// is level and centred on the middle of the line. On by default.
+    /// </summary>
+    public bool FollowLine { get; set; } = true;
+
+    /// <summary>
+    /// The attribute whose higher values are labelled first, and so win a contested place. Null:
+    /// larger features first (see <see cref="LabelOrder"/>).
+    /// </summary>
+    public string? PriorityAttribute { get; set; }
+
+    /// <summary>
+    /// How far apart, in pixels, two line labels with the same text must be; 0 lets them repeat.
+    /// A line stored in many pieces would otherwise be labelled on every piece.
+    /// </summary>
+    public double LineRepeatDistance { get; set; } = DefaultLineRepeatDistance;
+
+    public const double DefaultLineRepeatDistance = 300;
 
     /// <summary>Centred on the label point and never left out: for labels whose points are already laid out (grid values).</summary>
     public static LabelPlacementOptions CreateExact() => new LabelPlacementOptions { AutoPosition = false, AllowOverlap = true };
