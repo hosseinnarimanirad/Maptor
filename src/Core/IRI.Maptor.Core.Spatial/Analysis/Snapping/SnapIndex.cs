@@ -153,6 +153,55 @@ public sealed class SnapIndex<T> where T : IPoint, new()
     }
 
     /// <summary>
+    /// The nearest foot of the perpendicular from <paramref name="from"/> on a segment, within
+    /// <paramref name="tolerance"/> of <paramref name="point"/>, of a geometry that <paramref name="accept"/> allows
+    /// (all when null), or null. Only a foot on the segment itself counts (not on its extension), and not when
+    /// <paramref name="from"/> lies on the segment's line: there is no segment to stand at 90° then.
+    /// </summary>
+    public SnapResult<T>? NearestPerpendicular(T point, IPoint from, double tolerance, Func<int, bool>? accept = null)
+    {
+        if (from is null || !IsFinite(from.X) || !IsFinite(from.Y))
+            return null;
+
+        SnapResult<T>? best = null;
+
+        // a foot within the tolerance lies on a segment within the tolerance
+        foreach (var segment in _edges.SegmentsNear(point, tolerance, AcceptLine(accept)))
+        {
+            var dx = segment.B.X - segment.A.X;
+            var dy = segment.B.Y - segment.A.Y;
+
+            var lengthSquared = dx * dx + dy * dy;
+
+            if (lengthSquared == 0)
+                continue;
+
+            var fraction = ((from.X - segment.A.X) * dx + (from.Y - segment.A.Y) * dy) / lengthSquared;
+
+            if (fraction < 0 || fraction > 1)
+                continue;
+
+            var foot = segment.At(fraction);
+
+            var offX = from.X - foot.X;
+            var offY = from.Y - foot.Y;
+
+            // from is on the line of the segment
+            if (offX * offX + offY * offY <= 1e-18 * Math.Max(1, lengthSquared))
+                continue;
+
+            var distance = Distance(foot, point);
+
+            if (distance > tolerance || (best is not null && distance >= best.Distance))
+                continue;
+
+            best = new SnapResult<T>(foot, SnapKind.Perpendicular, distance, _lineGeometry[segment.Line]);
+        }
+
+        return best;
+    }
+
+    /// <summary>
     /// The nearest intersection of two edges within <paramref name="tolerance"/>, both of geometries that
     /// <paramref name="accept"/> allows (all when null), or null. Two segments that only share an end vertex do not
     /// intersect here (that place is a vertex), and neither do segments lying along each other.

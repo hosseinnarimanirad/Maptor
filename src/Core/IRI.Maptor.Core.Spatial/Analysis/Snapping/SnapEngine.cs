@@ -6,7 +6,7 @@ namespace IRI.Maptor.Core.Spatial.Analysis;
 /// Decides where a point snaps to among the candidates of a <see cref="SnapIndex{T}"/>.
 /// <para>
 /// The kinds are tried in a fixed order, and the first kind with a candidate within the tolerance wins, even over a
-/// nearer candidate of a later kind: line end, vertex, intersection, midpoint, edge. So a stored point always beats a
+/// nearer candidate of a later kind: line end, vertex, intersection, midpoint, perpendicular, edge. So a stored point always beats a
 /// computed one, and a click near a corner lands on the corner. Within one kind the nearest candidate wins. With
 /// nothing in range there is no snap and the caller keeps its own point. Tolerance and distances are in coordinate
 /// units: a map converts its pixel tolerance before calling.
@@ -26,8 +26,13 @@ public static class SnapEngine
     /// Which geometries (by their position in the index's list) may be snapped to; all when null. A caller that edits
     /// one of them leaves it out, so its vertices do not pull the edited vertex back.
     /// </param>
+    /// <param name="perpendicularFrom">
+    /// The point a segment is being drawn from, or null: with it, the foot of its perpendicular on an edge near
+    /// <paramref name="point"/> is a candidate (<see cref="SnapKind.Perpendicular"/>).
+    /// </param>
     /// <returns>The snap, or null when nothing is within <paramref name="tolerance"/>.</returns>
-    public static SnapResult<T>? Snap<T>(SnapIndex<T> index, T point, double tolerance, SnapOptions? options = null, Func<int, bool>? accept = null)
+    public static SnapResult<T>? Snap<T>(SnapIndex<T> index, T point, double tolerance, SnapOptions? options = null, Func<int, bool>? accept = null,
+                                         IPoint? perpendicularFrom = null)
         where T : IPoint, new()
     {
         if (index is null)
@@ -53,6 +58,9 @@ public static class SnapEngine
 
         if (options.SnapToMidpoints && index.NearestMidpoint(point, tolerance, accept) is { } midpoint)
             return midpoint;
+
+        if (options.SnapToPerpendiculars && perpendicularFrom is not null && index.NearestPerpendicular(point, perpendicularFrom, tolerance, accept) is { } perpendicular)
+            return perpendicular;
 
         if (options.SnapToEdges)
             return index.NearestEdge(point, tolerance, accept);

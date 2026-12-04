@@ -671,11 +671,14 @@ public partial class MapViewer : NotifiableUserControl
                     SnapToVertices = settings.Snapping_ToVertices,
                     SnapToIntersections = settings.Snapping_ToIntersections,
                     SnapToMidpoints = settings.Snapping_ToMidpoints,
+                    SnapToPerpendiculars = settings.Snapping_ToPerpendiculars,
                     SnapToEdges = settings.Snapping_ToEdges,
                 }
                 : SnapOptions.Default,
             // the user's drawings, as one group; text labels are not snap targets
             () => presenter.DrawingItems.Where(d => !d.IsTextLayer && d.Visibility == Visibility.Visible && d.Geometry is not null));
+
+        _snapper.OwnGeometries = OwnSnapGeometries;
 
         _aids = new MapDrawingAids(_snapper, () => AreGuidesOn);
 
@@ -5793,10 +5796,18 @@ public partial class MapViewer : NotifiableUserControl
         if (!IsCursorBoxOn)
             _segmentInput.Clear();
 
+        // the perpendicular snap is for a new point (a sketch, a line being continued), measured from the point its
+        // segment starts at; not for an existing vertex being moved
+        sb.Point? perpendicularFrom = null;
+
+        if (_vertexDragSegment is null && withGuides)
+            perpendicularFrom = last ?? (ContinuedLineEnd is { } continued ? new sb.Point(continued.X, continued.Y) : null);
+
         var result = _aids.Resolve(mapPoint, previous, last, lockToSteps: (Keyboard.Modifiers & ModifierKeys.Shift) != 0,
                                    typed: last is null ? null : _segmentInput.Constraint,
                                    reference: reference,
-                                   next: next, afterNext: afterNext);
+                                   next: next, afterNext: afterNext,
+                                   perpendicularFrom: perpendicularFrom);
 
         if (reference is not null)
             _guideOverlay?.ShowReference(MapToScreen(reference.Start.AsWpfPoint()), MapToScreen(reference.End.AsWpfPoint()));
@@ -6182,6 +6193,7 @@ public partial class MapViewer : NotifiableUserControl
             SnapKind.Vertex => "sketchBar_snapping_kind_vertex",
             SnapKind.Intersection => "sketchBar_snapping_kind_intersection",
             SnapKind.Midpoint => "sketchBar_snapping_kind_midpoint",
+            SnapKind.Perpendicular => "sketchBar_snapping_kind_perpendicular",
             _ => "sketchBar_snapping_kind_edge",
         }];
 
@@ -6208,6 +6220,29 @@ public partial class MapViewer : NotifiableUserControl
         _guideOverlay?.Hide();
         _guideOverlay?.HideReference();
         _cursorBox?.Hide();
+    }
+
+    /// <summary>
+    /// What the geometry being drawn, or the line being continued, offers to the snapping of its own next point
+    /// (<see cref="OwnSnapTargets"/>); null when no new point is being placed. Not while a vertex is moved.
+    /// </summary>
+    private IReadOnlyList<Geometry<sb.Point>>? OwnSnapGeometries()
+    {
+        if (_vertexDragSegment is not null)
+            return null;
+
+        if (_continuedLineEnd is { } end && CurrentEditingLayer is { } edited)
+            return OwnSnapTargets.Of(edited.GetPartsPoints(), end.Part, end.IsFirst);
+
+        if (this.Status == MapStatus.Drawing && drawingLayer?.GetLayer() is { } sketch)
+        {
+            var parts = sketch.GetPartsPoints();
+
+            // while the first point of a new part is waited for, every part is whole
+            return OwnSnapTargets.Of(parts, _isPlacingVertex ? parts.Count - 1 : -1, growsAtStart: false);
+        }
+
+        return null;
     }
 
     /// <summary>The placed vertex the segment being drawn starts from, and the one before it (null when there is none).</summary>

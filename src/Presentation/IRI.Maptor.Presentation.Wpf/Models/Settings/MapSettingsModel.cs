@@ -339,6 +339,16 @@ public class MapSettingsModel : Notifier, IMapSettings
         }
     }
 
+    public bool Snapping_ToPerpendiculars
+    {
+        get => _settings.Snapping_ToPerpendiculars;
+        set
+        {
+            _settings.Snapping_ToPerpendiculars = value;
+            RaisePropertyChanged();
+        }
+    }
+
     public bool Snapping_ToIntersections
     {
         get => _settings.Snapping_ToIntersections;

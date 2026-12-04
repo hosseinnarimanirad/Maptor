@@ -8566,6 +8566,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Perpendicular.
+        /// </summary>
+        public static string sketchBar_snapping_kind_perpendicular {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_kind_perpendicular", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Vertex.
         /// </summary>
         public static string sketchBar_snapping_kind_vertex {
@@ -8625,6 +8634,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string sketchBar_snapping_toMidpoints {
             get {
                 return ResourceManager.GetString("sketchBar_snapping_toMidpoints", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Snap to perpendicular points.
+        /// </summary>
+        public static string sketchBar_snapping_toPerpendiculars {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_toPerpendiculars", resourceCulture);
             }
         }
 

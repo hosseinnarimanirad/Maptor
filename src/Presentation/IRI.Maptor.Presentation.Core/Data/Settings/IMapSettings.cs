@@ -64,6 +64,9 @@ public interface IMapSettings
     /// <summary>Snap to the middle of a segment.</summary>
     bool Snapping_ToMidpoints { get; set; }
 
+    /// <summary>Snap to the foot of the perpendicular from the point the segment is drawn from.</summary>
+    bool Snapping_ToPerpendiculars { get; set; }
+
     /// <summary>Snap to where two edges meet without a vertex there.</summary>
     bool Snapping_ToIntersections { get; set; }
 

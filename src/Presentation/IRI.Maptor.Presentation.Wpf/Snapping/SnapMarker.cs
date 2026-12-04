@@ -10,8 +10,8 @@ namespace IRI.Maptor.Presentation.Wpf.Snapping;
 
 /// <summary>
 /// Shows where the pointer snaps to, with one shape per kind and a small label beside it:
-/// a filled square on a line end, an open square on a vertex, an X on an intersection, a triangle on a midpoint and a
-/// circle on an edge. It lives on an overlay canvas above the map, takes no mouse input and draws in screen
+/// a filled square on a line end, an open square on a vertex, an X on an intersection, a triangle on a midpoint, a
+/// right-angle mark on a perpendicular and a circle on an edge. It lives on an overlay canvas above the map, takes no mouse input and draws in screen
 /// coordinates. It does not decide where the point goes, nor what the label says.
 /// </summary>
 public sealed class SnapMarker
@@ -40,6 +40,7 @@ public sealed class SnapMarker
             [SnapKind.Vertex] = Outlined(new Rectangle(), fill: LightBrush, stroke: StrongBrush, thickness: 2),
             [SnapKind.Intersection] = Cross(),
             [SnapKind.Midpoint] = Outlined(Triangle(), fill: LightBrush, stroke: StrongBrush, thickness: 2),
+            [SnapKind.Perpendicular] = RightAngle(),
             [SnapKind.Edge] = Outlined(new Ellipse(), fill: LightBrush, stroke: StrongBrush, thickness: 2),
         };
 
@@ -160,11 +161,28 @@ public sealed class SnapMarker
         return canvas;
     }
 
+    // the right-angle mark of a drawing (two legs and the small square in their corner), with the same halo
+    private static FrameworkElement RightAngle()
+    {
+        const string figure = "M 2,1 L 2,10 L 11,10 M 2,5.5 L 6.5,5.5 L 6.5,10";
+
+        var canvas = new Canvas();
+
+        canvas.Children.Add(StrokedPath(figure, LightBrush, 4.5));
+        canvas.Children.Add(StrokedPath(figure, StrongBrush, 2));
+
+        return canvas;
+    }
+
     private static Path CrossPath(string brush, double thickness)
+        => StrokedPath($"M 1,1 L {Size - 1},{Size - 1} M {Size - 1},1 L 1,{Size - 1}", brush, thickness);
+
+    private static Path StrokedPath(string figure, string brush, double thickness)
     {
         var path = new Path
         {
-            Data = Geometry.Parse($"M 1,1 L {Size - 1},{Size - 1} M {Size - 1},1 L 1,{Size - 1}"),
+            Data = Geometry.Parse(figure),
+            StrokeLineJoin = PenLineJoin.Round,
             StrokeThickness = thickness,
             StrokeStartLineCap = PenLineCap.Round,
             StrokeEndLineCap = PenLineCap.Round,

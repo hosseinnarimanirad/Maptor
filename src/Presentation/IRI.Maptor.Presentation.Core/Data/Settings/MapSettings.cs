@@ -65,6 +65,8 @@ public class MapSettings : IMapSettings
 
     public bool Snapping_ToMidpoints { get; set; } = true;
 
+    public bool Snapping_ToPerpendiculars { get; set; } = true;
+
     public bool Snapping_ToIntersections { get; set; } = true;
 
     public bool Snapping_ShowGuides { get; set; } = true;

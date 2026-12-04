@@ -4860,4 +4860,10 @@
   <data name="mapPanel_currentPoint_continueLine" xml:space="preserve">
     <value>ادامه خط</value>
   </data>
+  <data name="sketchBar_snapping_toPerpendiculars" xml:space="preserve">
+    <value>چسبیدن به پای عمود</value>
+  </data>
+  <data name="sketchBar_snapping_kind_perpendicular" xml:space="preserve">
+    <value>عمود</value>
+  </data>
 </root>

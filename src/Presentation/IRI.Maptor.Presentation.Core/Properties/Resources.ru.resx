@@ -4801,4 +4801,10 @@
   <data name="mapPanel_currentPoint_continueLine" xml:space="preserve">
     <value>Продолжить линию</value>
   </data>
+  <data name="sketchBar_snapping_toPerpendiculars" xml:space="preserve">
+    <value>Привязка к перпендикулярам</value>
+  </data>
+  <data name="sketchBar_snapping_kind_perpendicular" xml:space="preserve">
+    <value>Перпендикуляр</value>
+  </data>
 </root>

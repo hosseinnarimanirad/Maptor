@@ -594,10 +594,10 @@ public class SnappingTest
 
             var marker = new SnapMarker(overlay);
 
-            var kinds = new[] { SnapKind.End, SnapKind.Vertex, SnapKind.Intersection, SnapKind.Midpoint, SnapKind.Edge };
+            var kinds = new[] { SnapKind.End, SnapKind.Vertex, SnapKind.Intersection, SnapKind.Midpoint, SnapKind.Perpendicular, SnapKind.Edge };
 
-            // five different shapes
-            Assert.Equal(5, kinds.Select(k => marker.ShapeOf(k)).Distinct().Count());
+            // six different shapes
+            Assert.Equal(6, kinds.Select(k => marker.ShapeOf(k)).Distinct().Count());
             Assert.All(kinds, k => Assert.NotNull(marker.ShapeOf(k)));
 
             foreach (var kind in kinds)
@@ -625,6 +625,101 @@ public class SnappingTest
         });
     }
 
+    // ---- the geometry being drawn itself, and the perpendicular ----
+
+    [Fact]
+    public void Snapper_SnapsToTheGeometryBeingDrawnItself_WithNoLayerAtAll()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var snapper = new MapSnapper(new SnapLayerChoice(), () => View, pixels => pixels, () => System.Array.Empty<VectorLayer>());
+
+            // a sketch of three placed points; the next point starts from the last one
+            var sketch = new List<Point> { new(100, 100), new(200, 100), new(200, 200) };
+
+            snapper.OwnGeometries = () => OwnSnapTargets.Of(new[] { sketch }, growingPart: 0, growsAtStart: false);
+
+            snapper.BeginSession();
+
+            // its first point
+            var first = snapper.Snap(new Point(103, 102));
+
+            Assert.Equal(SnapKind.End, first!.Kind);
+            Assert.Equal((100d, 100d), (first.Location.X, first.Location.Y));
+            Assert.Equal(MapSnapper.OwnGeometryIndex, first.GeometryIndex);
+            Assert.Null(snapper.SourceOf(first));
+
+            // its first edge
+            Assert.Equal(SnapKind.Edge, snapper.Snap(new Point(130, 103))!.Kind);
+
+            // not the point the next segment starts from, nor the edge behind it
+            Assert.Null(snapper.Snap(new Point(203, 198)));
+            Assert.Null(snapper.Snap(new Point(203, 170)));
+
+            // a point is placed: what was the last point is a target now
+            sketch.Add(new Point(300, 200));
+
+            Assert.NotNull(snapper.Snap(new Point(203, 198)));
+            Assert.Null(snapper.Snap(new Point(298, 203)));
+
+            // nothing of its own while no point is being placed
+            snapper.OwnGeometries = () => null;
+
+            Assert.Null(snapper.Snap(new Point(103, 102)));
+        });
+    }
+
+    [Fact]
+    public void Snapper_Perpendicular_IsMeasuredFromThePointGiven_OnTheGeometryItselfToo()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var snapper = new MapSnapper(new SnapLayerChoice(), () => View, pixels => pixels, () => System.Array.Empty<VectorLayer>());
+
+            var sketch = new List<Point> { new(100, 100), new(300, 100), new(300, 200), new(180, 200) };
+
+            snapper.OwnGeometries = () => OwnSnapTargets.Of(new[] { sketch }, growingPart: 0, growsAtStart: false);
+
+            snapper.BeginSession();
+
+            // from the last point (180 200), the foot on the first edge is (180 100)
+            var snap = snapper.Snap(new Point(183, 103), perpendicularFrom: new Point(180, 200));
+
+            Assert.Equal(SnapKind.Perpendicular, snap!.Kind);
+            Assert.Equal((180d, 100d), (snap.Location.X, snap.Location.Y));
+
+            // the same pointer with no point to measure from: the edge
+            Assert.Equal(SnapKind.Edge, snapper.Snap(new Point(183, 103))!.Kind);
+        });
+    }
+
+    [Fact]
+    public void OwnSnapTargets_LeaveOutThePointTheNextSegmentStartsFrom()
+    {
+        var parts = new[]
+        {
+            new List<Point> { new(0, 0), new(10, 0), new(20, 0) },
+            new List<Point> { new(0, 50), new(10, 50) },
+        };
+
+        // after the last point of the second part: one point of it is left, a point
+        var atEnd = OwnSnapTargets.Of(parts, growingPart: 1, growsAtStart: false);
+
+        Assert.Equal(new[] { 3, 1 }, atEnd.Select(g => g.Points.Count));
+        Assert.Equal(0, atEnd[1].Points[0].X);
+
+        // before the first point of the first part
+        var atStart = OwnSnapTargets.Of(parts, growingPart: 0, growsAtStart: true);
+
+        Assert.Equal(new[] { 10d, 20d }, atStart[0].Points.Select(p => p.X));
+
+        // a part of its own to come: every part whole
+        Assert.Equal(new[] { 3, 2 }, OwnSnapTargets.Of(parts, growingPart: -1, growsAtStart: false).Select(g => g.Points.Count));
+
+        // a part of one point, the one the segment starts from: nothing of it
+        Assert.Empty(OwnSnapTargets.Of(new[] { new List<Point> { new(5, 5) } }, growingPart: 0, growsAtStart: false));
+    }
+
     [Fact]
     public void MapSettings_NewSnapKinds_AreOnByDefault()
     {
@@ -633,16 +728,19 @@ public class SnappingTest
         Assert.True(settings.Snapping_ToEnds);
         Assert.True(settings.Snapping_ToMidpoints);
         Assert.True(settings.Snapping_ToIntersections);
+        Assert.True(settings.Snapping_ToPerpendiculars);
 
         var model = new IRI.Maptor.Presentation.Wpf.Models.Settings.MapSettingsModel(settings);
 
         model.Snapping_ToEnds = false;
         model.Snapping_ToMidpoints = false;
         model.Snapping_ToIntersections = false;
+        model.Snapping_ToPerpendiculars = false;
 
         Assert.False(settings.Snapping_ToEnds);
         Assert.False(settings.Snapping_ToMidpoints);
         Assert.False(settings.Snapping_ToIntersections);
+        Assert.False(settings.Snapping_ToPerpendiculars);
     }
 
     #endregion

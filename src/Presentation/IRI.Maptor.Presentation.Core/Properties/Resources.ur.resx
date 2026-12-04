@@ -4801,4 +4801,10 @@
   <data name="mapPanel_currentPoint_continueLine" xml:space="preserve">
     <value>لکیر جاری رکھیں</value>
   </data>
+  <data name="sketchBar_snapping_toPerpendiculars" xml:space="preserve">
+    <value>عمودی نقطوں پر سنیپ کریں</value>
+  </data>
+  <data name="sketchBar_snapping_kind_perpendicular" xml:space="preserve">
+    <value>عمود</value>
+  </data>
 </root>

@@ -12,6 +12,9 @@ public sealed class SnapOptions
 
     public bool SnapToMidpoints { get; set; } = true;
 
+    /// <summary>The foot of the perpendicular from the point a segment is drawn from; needs that point.</summary>
+    public bool SnapToPerpendiculars { get; set; } = true;
+
     public bool SnapToEdges { get; set; } = true;
 
     /// <summary>Every kind on.</summary>

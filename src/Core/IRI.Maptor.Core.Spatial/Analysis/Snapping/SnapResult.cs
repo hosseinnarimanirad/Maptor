@@ -22,6 +22,12 @@ public enum SnapKind
     /// inside of the other. Two segments that only share an end vertex do not count (that is a vertex).
     /// </summary>
     Intersection = 5,
+
+    /// <summary>
+    /// The foot of the perpendicular from a given point (the start of the segment being drawn) on a segment of a line
+    /// or polygon boundary: the segment to it stands at 90° on that edge. Only where the foot is on the segment itself.
+    /// </summary>
+    Perpendicular = 6,
 }
 
 /// <summary>Where a point snapped to, and what it snapped to.</summary>

@@ -4801,4 +4801,10 @@
   <data name="mapPanel_currentPoint_continueLine" xml:space="preserve">
     <value>继续画线</value>
   </data>
+  <data name="sketchBar_snapping_toPerpendiculars" xml:space="preserve">
+    <value>捕捉到垂足</value>
+  </data>
+  <data name="sketchBar_snapping_kind_perpendicular" xml:space="preserve">
+    <value>垂直</value>
+  </data>
 </root>

@@ -294,6 +294,79 @@ public class SnapEngineTest
 
     #endregion
 
+    #region Perpendiculars
+
+    private static SnapResult<Point>? SnapFrom(SnapIndex<Point> index, double fromX, double fromY, double x, double y, double tolerance, SnapOptions? options = null)
+        => SnapEngine.Snap(index, new Point(x, y), tolerance, options ?? SnapOptions.Default, null, new Point(fromX, fromY));
+
+    [Fact]
+    public void Snap_Perpendicular_IsTheFootOfThePointTheSegmentStartsFrom()
+    {
+        var index = Index("LINESTRING(0 0, 100 0)");
+
+        // drawn from (30 40): the foot on the line is (30 0); the pointer is near it
+        var result = SnapFrom(index, 30, 40, 32, 3, 5);
+
+        Assert.Equal(SnapKind.Perpendicular, result!.Kind);
+        Assert.Equal(30, result.Location.X, 9);
+        Assert.Equal(0, result.Location.Y, 9);
+        Assert.Equal(System.Math.Sqrt(13), result.Distance, 9);
+        Assert.Equal(0, result.GeometryIndex);
+
+        // on a slanted line too: from (0 100), the foot on y = x is (50 50)
+        var slanted = SnapFrom(Index("LINESTRING(0 0, 200 200)"), 0, 100, 51, 52, 5);
+
+        Assert.Equal(SnapKind.Perpendicular, slanted!.Kind);
+        Assert.Equal(50, slanted.Location.X, 9);
+        Assert.Equal(50, slanted.Location.Y, 9);
+    }
+
+    [Fact]
+    public void Snap_Perpendicular_OnlyNearThePointer_AndOnlyOnTheSegmentItself()
+    {
+        var index = Index("LINESTRING(0 0, 100 0)");
+
+        // the foot (30 0) is 30 from the pointer: the edge under the pointer
+        Assert.Equal(SnapKind.Edge, SnapFrom(index, 30, 40, 60, 3, 5)!.Kind);
+
+        // the foot (130 0) is on the line's extension, not on the segment: its end is what is there
+        var beyond = SnapFrom(index, 130, 40, 99, 2, 5, new SnapOptions { SnapToEnds = false, SnapToVertices = false });
+
+        Assert.Equal(SnapKind.Edge, beyond!.Kind);
+    }
+
+    [Fact]
+    public void Snap_Perpendicular_NeedsAFromPoint_OffTheLine_AndItsSwitch()
+    {
+        var index = Index("LINESTRING(0 0, 100 0)");
+
+        // no point the segment starts from
+        Assert.Equal(SnapKind.Edge, SnapAll(index, 32, 3, 5)!.Kind);
+
+        // from a point on the line itself: there is no segment to stand at 90 degrees
+        Assert.Equal(SnapKind.Edge, SnapFrom(index, 30, 0, 32, 3, 5)!.Kind);
+
+        // switched off
+        Assert.Equal(SnapKind.Edge, SnapFrom(index, 30, 40, 32, 3, 5, new SnapOptions { SnapToPerpendiculars = false })!.Kind);
+    }
+
+    [Fact]
+    public void Snap_Perpendicular_ComesAfterAMidpoint_AndBeforeAnEdge()
+    {
+        var index = Index("LINESTRING(0 0, 100 0)");
+
+        // the foot (48 0) and the midpoint (50 0) are both in range: the midpoint
+        Assert.Equal(SnapKind.Midpoint, SnapFrom(index, 48, 40, 49, 2, 5)!.Kind);
+
+        // with midpoints off: the foot, not the nearer place on the edge
+        var result = SnapFrom(index, 48, 40, 50, 2, 5, new SnapOptions { SnapToMidpoints = false });
+
+        Assert.Equal(SnapKind.Perpendicular, result!.Kind);
+        Assert.Equal(48, result.Location.X, 9);
+    }
+
+    #endregion
+
     #region Midpoints
 
     [Fact]

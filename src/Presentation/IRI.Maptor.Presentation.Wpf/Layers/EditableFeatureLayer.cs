@@ -2095,6 +2095,10 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
     public IReadOnlyList<Point> GetCurrentPartPoints()
         => _webMercatorGeometry?.GetLastPart() is { } points ? points : Array.Empty<Point>();
 
+    /// <summary>The points of every line and ring of the geometry as they are now (Web Mercator), in the order of its parts: the lists themselves, not copies.</summary>
+    public IReadOnlyList<IReadOnlyList<Point>> GetPartsPoints()
+        => _parts.Where(p => p.Geometry.Points is not null).Select(p => (IReadOnlyList<Point>)p.Geometry.Points).ToList();
+
     /// <summary>
     /// The vertices around <paramref name="vertex"/> in its part, as points (Web Mercator): the one before it and
     /// the one before that, the one after it and the one after that. A ring goes round; a line stops at its ends.

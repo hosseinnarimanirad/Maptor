@@ -232,6 +232,13 @@
                                             <TextBlock Style="{StaticResource snapKindName}" Text="{Binding [sketchBar_snapping_toMidpoints], Source={StaticResource Localization}}"/>
                                         </StackPanel>
                                     </CheckBox>
+                                    <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ToPerpendiculars, ElementName=root, Mode=TwoWay}"
+    >
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Style="{x:Null}" Width="10" Height="10" VerticalAlignment="Center" Data="M 1.5,1 L 1.5,8.5 L 9,8.5 M 1.5,4.5 L 5.5,4.5 L 5.5,8.5" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stroke="{DynamicResource MahApps.Brushes.Highlight}"/>
+                                            <TextBlock Style="{StaticResource snapKindName}" Text="{Binding [sketchBar_snapping_toPerpendiculars], Source={StaticResource Localization}}"/>
+                                        </StackPanel>
+                                    </CheckBox>
                                     <CheckBox IsChecked="{Binding DataContext.MapSettings.Snapping_ToEdges, ElementName=root, Mode=TwoWay}"
     >
                                         <StackPanel Orientation="Horizontal">

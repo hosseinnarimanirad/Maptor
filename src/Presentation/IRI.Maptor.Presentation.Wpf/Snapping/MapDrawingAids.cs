@@ -40,7 +40,7 @@ public sealed class DrawingAidResult
 /// <summary>
 /// Decides the point for a pointer position while a segment is being drawn, from snapping and guides together.
 /// The order: a stored point (line end, vertex) first; then a guide (its crossing with an edge before the plain
-/// guide); then the other snap kinds (intersection, midpoint, edge); else the pointer as it is. The guides come from
+/// guide); then the other snap kinds (intersection, midpoint, perpendicular, edge); else the pointer as it is. The guides come from
 /// the segment just drawn and from an existing edge picked as the reference; for the reference's perpendicular the
 /// point where it stands on that edge comes before a crossing. With the direction
 /// locked to the angle steps, the point lies on the nearest step, at its crossing with an edge when one is in range.
@@ -86,25 +86,30 @@ public sealed class MapDrawingAids
     /// <paramref name="last"/> give from theirs. Typed values and the angle steps stay with <paramref name="last"/>.
     /// </param>
     /// <param name="afterNext">The vertex after <paramref name="next"/>, or null.</param>
+    /// <param name="perpendicularFrom">
+    /// The point the new segment starts from, when a new point is being placed (a sketch, a line made longer), or
+    /// null: the perpendicular snap is measured from it. Not given while an existing vertex is moved.
+    /// </param>
     public DrawingAidResult Resolve(Point pointer, Point? previous, Point? last, bool lockToSteps, SegmentConstraint? typed = null, ReferenceEdge? reference = null,
-                                    Point? next = null, Point? afterNext = null)
+                                    Point? next = null, Point? afterNext = null, Point? perpendicularFrom = null)
     {
         var far = next is not null && afterNext is not null ? (afterNext, next) : ((Point, Point)?)null;
 
         if (last is null || typed is not { IsActive: true })
-            return Untyped(pointer, previous, last, lockToSteps, reference, far);
+            return Untyped(pointer, previous, last, lockToSteps, reference, far, perpendicularFrom);
 
         if (typed.HasAngle)
             return new DrawingAidResult(typed.Resolve(previous, last, pointer), null, null, isTyped: true, isDirectionFixed: true);
 
         // only the length: along the direction snapping and guides give
-        var free = Untyped(pointer, previous, last, lockToSteps, reference, far);
+        var free = Untyped(pointer, previous, last, lockToSteps, reference, far, perpendicularFrom);
 
         return new DrawingAidResult(typed.Resolve(previous, last, free.Point), null, null, isTyped: true,
                                     isDirectionFixed: free.Guide is { } onGuide && PassesThrough(onGuide.Guide, last));
     }
 
-    private DrawingAidResult Untyped(Point pointer, Point? previous, Point? last, bool lockToSteps, ReferenceEdge? reference, (Point Before, Point At)? far)
+    private DrawingAidResult Untyped(Point pointer, Point? previous, Point? last, bool lockToSteps, ReferenceEdge? reference, (Point Before, Point At)? far,
+                                     Point? perpendicularFrom)
     {
         if (_snapper.IsSuspended)
             return new DrawingAidResult(pointer, null, null);
@@ -126,7 +131,7 @@ public sealed class MapDrawingAids
             }
         }
 
-        var snap = _snapper.Snap(pointer);
+        var snap = _snapper.Snap(pointer, perpendicularFrom);
 
         if (snap is { Kind: SnapKind.End or SnapKind.Vertex })
             return new DrawingAidResult(Copy(snap.Location), snap, null);

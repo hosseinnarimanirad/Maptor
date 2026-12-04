@@ -12,7 +12,8 @@ namespace IRI.Maptor.Presentation.Wpf.Snapping;
 
 /// <summary>
 /// Turns the map point under the pointer into the point to use while drawing: snapped when snapping is on, Ctrl is not
-/// held, and a vertex or edge of a checked layer is within the snap distance (map settings, in pixels). It keeps the
+/// held, and a vertex or edge of a checked layer, or of the geometry being drawn itself, is within the snap distance
+/// (map settings, in pixels). It keeps the
 /// layer list and the cache in step with the map; it does not load features (<see cref="MapSnapCache"/>) or draw
 /// (<see cref="SnapMarker"/>).
 /// </summary>
@@ -33,8 +34,13 @@ public sealed class MapSnapper
     // one-entry memo: a mouse move asks for the same point twice (current point, then hover); a change of distance or
     // kinds is part of the key, so a new setting applies at once
     private Point? _lastRaw;
-    private (double Tolerance, bool Ends, bool Vertices, bool Intersections, bool Midpoints, bool Edges) _lastSettings;
+    private (double Tolerance, bool Ends, bool Vertices, bool Intersections, bool Midpoints, bool Perpendiculars, bool Edges,
+             double FromX, double FromY, long Own) _lastSettings;
     private SnapResult<Point>? _lastResult;
+
+    // the geometry being drawn or made longer, as its own snap targets: indexed again when its points change
+    private SnapIndex<Point>? _ownIndex;
+    private long _ownKey;
 
     /// <param name="choice">The user's choice (on/off, layers).</param>
     /// <param name="currentExtent">The map extent in Web Mercator.</param>
@@ -101,6 +107,16 @@ public sealed class MapSnapper
         Forget();
     }
 
+    /// <summary>
+    /// The geometry being drawn or made longer, as the lines and points its own next point may snap to
+    /// (<see cref="OwnSnapTargets"/>), read at each snap; null or an empty list when there is none. They are snapped
+    /// to beside the layers, whatever layers are checked, and a snap to them carries <see cref="OwnGeometryIndex"/>.
+    /// </summary>
+    public Func<IReadOnlyList<Geometry<Point>>?>? OwnGeometries { get; set; }
+
+    /// <summary>The <see cref="SnapResult{T}.GeometryIndex"/> of a snap to the geometry being drawn itself: it is in no layer.</summary>
+    public const int OwnGeometryIndex = -1;
+
     /// <summary>True while nothing is snapped: snapping is off, or Ctrl is held. Guides are suspended with it.</summary>
     public bool IsSuspended => !_choice.IsEnabled || (Keyboard.Modifiers & ModifierKeys.Control) != 0;
 
@@ -137,20 +153,34 @@ public sealed class MapSnapper
     }
 
     /// <summary>The snap for <paramref name="mapPoint"/>, or null to use the point as it is.</summary>
-    public SnapResult<Point>? Snap(Point mapPoint)
+    /// <param name="perpendicularFrom">
+    /// The point the segment being drawn starts from, or null: with it the foot of its perpendicular on an edge is a
+    /// snap too (<see cref="SnapKind.Perpendicular"/>).
+    /// </param>
+    public SnapResult<Point>? Snap(Point mapPoint, Point? perpendicularFrom = null)
     {
         if (IsSuspended)
             return null;
 
-        var options = _options();
-        var settings = (_tolerancePixels(), options.SnapToEnds, options.SnapToVertices, options.SnapToIntersections, options.SnapToMidpoints, options.SnapToEdges);
+        var own = OwnIndex();
 
-        if (_lastRaw is { } last && last.X == mapPoint.X && last.Y == mapPoint.Y && settings == _lastSettings)
+        var options = _options();
+        var settings = (_tolerancePixels(), options.SnapToEnds, options.SnapToVertices, options.SnapToIntersections, options.SnapToMidpoints,
+                        options.SnapToPerpendiculars, options.SnapToEdges,
+                        perpendicularFrom?.X ?? double.NaN, perpendicularFrom?.Y ?? double.NaN, own is null ? 0 : _ownKey);
+
+        // Equals, not ==: no perpendicular point is NaN, and NaN == NaN is false
+        if (_lastRaw is { } last && last.X == mapPoint.X && last.Y == mapPoint.Y && settings.Equals(_lastSettings))
             return _lastResult;
 
         var index = CurrentIndex();
 
-        var result = index is null ? null : SnapEngine.Snap(index, mapPoint, _screenToMapDistance(settings.Item1), options, Accept(index));
+        var tolerance = _screenToMapDistance(settings.Item1);
+
+        var result = index is null ? null : SnapEngine.Snap(index, mapPoint, tolerance, options, Accept(index), perpendicularFrom);
+
+        if (own is not null && SnapEngine.Snap(own, mapPoint, tolerance, options, null, perpendicularFrom) is { } onOwn && IsBetter(onOwn, result))
+            result = new SnapResult<Point>(onOwn.Location, onOwn.Kind, onOwn.Distance, OwnGeometryIndex);
 
         _lastRaw = mapPoint;
         _lastSettings = settings;
@@ -171,6 +201,71 @@ public sealed class MapSnapper
         var sources = _cache.Sources;
 
         return geometryIndex >= 0 && geometryIndex < sources.Count ? sources[geometryIndex] : null;
+    }
+
+    // the engine's order of kinds, then the nearer one: as if both were in one index
+    private static bool IsBetter(SnapResult<Point> candidate, SnapResult<Point>? other)
+    {
+        if (other is null)
+            return true;
+
+        var rank = Rank(candidate.Kind) - Rank(other.Kind);
+
+        return rank < 0 || (rank == 0 && candidate.Distance < other.Distance);
+    }
+
+    private static int Rank(SnapKind kind) => kind switch
+    {
+        SnapKind.End => 0,
+        SnapKind.Vertex => 1,
+        SnapKind.Intersection => 2,
+        SnapKind.Midpoint => 3,
+        SnapKind.Perpendicular => 4,
+        _ => 5,
+    };
+
+    /// <summary>The index of <see cref="OwnGeometries"/> as they are now, or null when there are none.</summary>
+    private SnapIndex<Point>? OwnIndex()
+    {
+        var geometries = OwnGeometries?.Invoke();
+
+        if (geometries is null || geometries.Count == 0)
+        {
+            _ownIndex = null;
+
+            return null;
+        }
+
+        // every coordinate goes into the key: a point added, removed or moved gives a new index
+        var key = new HashCode();
+
+        key.Add(geometries.Count);
+
+        foreach (var geometry in geometries)
+        {
+            var points = geometry.Points;
+
+            key.Add(points?.Count ?? 0);
+
+            if (points is null)
+                continue;
+
+            foreach (var point in points)
+            {
+                key.Add(point.X);
+                key.Add(point.Y);
+            }
+        }
+
+        var hash = key.ToHashCode();
+
+        if (_ownIndex is null || hash != _ownKey)
+        {
+            _ownIndex = new SnapIndex<Point>(geometries);
+            _ownKey = hash;
+        }
+
+        return _ownIndex;
     }
 
     /// <summary>The index for the map as it is now, or null while it is being built (a rebuild is started when needed).</summary>
