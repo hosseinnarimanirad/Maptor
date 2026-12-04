@@ -44,7 +44,8 @@
             </Style>
 
             <!--the small round "+" between two rows: a point half-way along that edge. Shown under the row the mouse is
-                on, when there is an edge after it.-->
+                on, when there is an edge after it; and above the first row and under the last row of a line, where it
+                makes the line longer.-->
             <Style x:Key="rowInsertButton" TargetType="Button">
                 <Setter Property="Width" Value="16"/>
                 <Setter Property="Height" Value="16"/>
@@ -275,7 +276,16 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid>
-                            <!--between this row and the next: a point half-way along that edge-->
+                            <!--above the first row of a line: a point before it, which makes the line longer (inside the
+                                row: the rows are clipped under the column headers)-->
+                            <Button Style="{StaticResource rowInsertButton}"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-4,-1,0,0"
+                                    Command="{Binding DataContext.InsertPointBeforeCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    CommandParameter="{Binding}"
+                                    ToolTip="{Binding [geometryDetails_currentPoint_insertBefore], Source={StaticResource Localization}}"
+                                    AutomationProperties.Name="{Binding [geometryDetails_currentPoint_insertBefore], Source={StaticResource Localization}}"/>
+                            <!--between this row and the next: a point half-way along that edge; under the last row of a
+                                line: a point after it, which makes the line longer-->
                             <Button Style="{StaticResource rowInsertButton}"
                                     HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-4,0,0,-12"
                                     Command="{Binding DataContext.InsertPointAfterCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"

@@ -1500,6 +1500,34 @@ public class GeometryEditorViewModelTest
         Assert.Equal(4, editor.CurrentPointIndex);
     });
 
+    [Fact]
+    public void InsertBeforeARowGiven_IsOnlyForTheFirstRowOfALine() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
+
+        var editor = new GeometryEditorViewModel(layer);
+
+        editor.SelectedPoint = editor.Points[2];
+
+        // above any other row it would be the "+" under the row before it
+        Assert.False(editor.InsertPointBeforeCommand.CanExecute(editor.Points[1]));
+        Assert.False(editor.InsertPointBeforeCommand.CanExecute(editor.Points[2]));
+        Assert.True(editor.InsertPointBeforeCommand.CanExecute(editor.Points[0]));
+
+        // the row given, not the selected one
+        editor.InsertPointBeforeCommand.Execute(editor.Points[0]);
+
+        Assert.Equal(new[] { (-100.0, 0.0), (0.0, 0.0), (100.0, 0.0), (100.0, 60.0) }, Rows(editor));
+        Assert.Equal(0, editor.CurrentPointIndex);
+
+        // a ring has no first row to go before: its closing edge is under its last row
+        using var ring = Edit(Polygon(Ring((0, 0), (100, 0), (100, 100), (0, 100))));
+
+        var ofRing = new GeometryEditorViewModel(ring);
+
+        Assert.False(ofRing.InsertPointBeforeCommand.CanExecute(ofRing.Points[0]));
+    });
+
     // ---- copy the rows ----
 
     [Fact]

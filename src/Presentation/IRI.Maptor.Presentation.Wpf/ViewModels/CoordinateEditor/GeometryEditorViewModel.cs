@@ -1343,7 +1343,18 @@ public class GeometryEditorViewModel : Notifier
 
     private RelayCommand? _insertPointBeforeCommand;
     public RelayCommand InsertPointBeforeCommand =>
-        _insertPointBeforeCommand ??= new RelayCommand(param => InsertPoint(beforeSelected: true), param => !HasInvalidPoints && CanInsertPoint(beforeSelected: true));
+        _insertPointBeforeCommand ??= new RelayCommand(param =>
+        {
+            if (param is Locateable row && Points.Contains(row))
+                SelectedPoint = row;
+
+            InsertPoint(beforeSelected: true);
+        },
+        // a row given (the "+" above a row of the grid): only above the first row of a line, which makes the line
+        // longer; above any other row it would be the "+" under the row before it
+        param => !HasInvalidPoints && (param is Locateable row
+            ? IsLineEndForInsert(Points.IndexOf(row), before: true)
+            : CanInsertPoint(beforeSelected: true)));
 
 
     private RelayCommand? _deleteCurrentPointCommand;
