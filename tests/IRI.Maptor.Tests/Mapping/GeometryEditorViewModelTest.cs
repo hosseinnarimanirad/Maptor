@@ -504,7 +504,7 @@ public class GeometryEditorViewModelTest
     });
 
     [Fact]
-    public void ALine_HasNothingBeforeItsFirstRow_NorAfterItsLast() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    public void ALine_GetsLonger_BeforeItsFirstRow_AndAfterItsLast() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
     {
         using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
 
@@ -514,16 +514,50 @@ public class GeometryEditorViewModelTest
 
         // nothing selected
         Assert.False(editor.InsertPointAfterCommand.CanExecute(null));
-
-        editor.SelectedPoint = editor.Points[0];
-
         Assert.False(editor.InsertPointBeforeCommand.CanExecute(null));
-        Assert.True(editor.InsertPointAfterCommand.CanExecute(null));
 
+        // after the last row: as far beyond it as the row before it, in the same direction
         editor.SelectedPoint = editor.Points[2];
 
+        Assert.True(editor.InsertPointAfterCommand.CanExecute(null));
+
+        editor.InsertPointAfterCommand.Execute(null);
+
+        Assert.Equal(new[] { (0d, 0d), (100d, 0d), (100d, 60d), (100d, 120d) }, Rows(editor));
+        Assert.Equal(Rows(editor), layer.GetCurrentGeometry().Points.Select(p => (p.X, p.Y)));
+        Assert.Equal(3, editor.CurrentPointIndex);
+        Assert.Equal(3, layer.GetVertices().FindSelectedLocatableIndex());
+
+        // before the first row
+        editor.SelectedPoint = editor.Points[0];
+
         Assert.True(editor.InsertPointBeforeCommand.CanExecute(null));
-        Assert.False(editor.InsertPointAfterCommand.CanExecute(null));
+
+        editor.InsertPointBeforeCommand.Execute(null);
+
+        Assert.Equal(new[] { (-100d, 0d), (0d, 0d), (100d, 0d), (100d, 60d), (100d, 120d) }, Rows(editor));
+        Assert.Equal(Rows(editor), layer.GetCurrentGeometry().Points.Select(p => (p.X, p.Y)));
+        Assert.Equal(0, editor.CurrentPointIndex);
+        Assert.Equal(0, layer.GetVertices().FindSelectedLocatableIndex());
+
+        // each one step of undo
+        Assert.True(layer.TryUndo());
+        Assert.True(layer.TryUndo());
+        Assert.Equal(new[] { (0d, 0d), (100d, 0d), (100d, 60d) }, layer.GetCurrentGeometry().Points.Select(p => (p.X, p.Y)));
+    });
+
+    [Fact]
+    public void ALineEnd_WithNoDirection_IsNotExtended() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 0)));
+
+        Assert.Null(layer.ExtendLineAt(layer.GetVertices().Items[2]));
+
+        // not an end
+        Assert.Null(layer.ExtendLineAt(layer.GetVertices().Items[1]));
+
+        Assert.Equal(3, layer.GetCurrentGeometry().Points.Count);
+        Assert.False(layer.CanUndo);
     });
 
     [Fact]
@@ -1443,7 +1477,7 @@ public class GeometryEditorViewModelTest
     // ---- the "+" under a row ----
 
     [Fact]
-    public void InsertAfterARowGiven_PutsAPointAfterThatRow_NotAfterTheLastPointOfALine() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    public void InsertAfterARowGiven_PutsAPointAfterThatRow_AndBeyondTheLastPointOfALine() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
     {
         using var layer = Edit(PlainLine((0, 0), (100, 0), (100, 60)));
 
@@ -1451,13 +1485,19 @@ public class GeometryEditorViewModelTest
 
         editor.SelectedPoint = null;
 
-        Assert.False(editor.InsertPointAfterCommand.CanExecute(editor.Points[2]));
+        Assert.True(editor.InsertPointAfterCommand.CanExecute(editor.Points[2]));
         Assert.True(editor.InsertPointAfterCommand.CanExecute(editor.Points[1]));
 
         editor.InsertPointAfterCommand.Execute(editor.Points[1]);
 
         Assert.Equal(new[] { (0.0, 0.0), (100.0, 0.0), (100.0, 30.0), (100.0, 60.0) }, Rows(editor));
         Assert.Equal(2, editor.CurrentPointIndex);
+
+        // under the last row: the line gets longer
+        editor.InsertPointAfterCommand.Execute(editor.Points[3]);
+
+        Assert.Equal(new[] { (0.0, 0.0), (100.0, 0.0), (100.0, 30.0), (100.0, 60.0), (100.0, 90.0) }, Rows(editor));
+        Assert.Equal(4, editor.CurrentPointIndex);
     });
 
     // ---- copy the rows ----

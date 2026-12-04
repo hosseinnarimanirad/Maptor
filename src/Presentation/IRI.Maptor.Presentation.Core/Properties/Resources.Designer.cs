@@ -6118,6 +6118,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Continue line.
+        /// </summary>
+        public static string mapPanel_currentPoint_continueLine {
+            get {
+                return ResourceManager.GetString("mapPanel_currentPoint_continueLine", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Delete current point.
         /// </summary>
         public static string mapPanel_currentPoint_delete {

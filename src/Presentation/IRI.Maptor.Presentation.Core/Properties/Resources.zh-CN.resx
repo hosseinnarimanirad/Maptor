@@ -4798,4 +4798,7 @@
   <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
     <value>侧边的网格数值竖排书写</value>
   </data>
+  <data name="mapPanel_currentPoint_continueLine" xml:space="preserve">
+    <value>继续画线</value>
+  </data>
 </root>

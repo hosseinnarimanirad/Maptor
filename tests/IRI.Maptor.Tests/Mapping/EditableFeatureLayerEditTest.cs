@@ -253,6 +253,143 @@ public class EditableFeatureLayerEditTest
         Assert.Null(layer.FindEdge(new Point(50, 1), reach: 6, vertexReach: 8));
     });
 
+    // ---- the handle beyond an end of a line ----
+
+    [Fact]
+    public void FindLineEnd_FindsTheHandleBeyondEachEnd_OnTheLineContinuedStraight() => RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(Line((0, 0), (100, 0), (100, 100)));
+
+        var vertices = layer.GetVertices().Items;
+
+        // beyond the last point, 24 further up
+        var hit = layer.FindLineEnd(new Point(103, 120), offset: 24, reach: 12);
+
+        Assert.NotNull(hit);
+        Assert.Same(vertices[2], hit!.Value.End);
+        Assert.Equal((100d, 124d), (hit.Value.At.X, hit.Value.At.Y));
+
+        // beyond the first point, 24 further left
+        hit = layer.FindLineEnd(new Point(-20, 2), offset: 24, reach: 12);
+
+        Assert.Same(vertices[0], hit!.Value.End);
+        Assert.Equal((-24d, 0d), (hit.Value.At.X, hit.Value.At.Y));
+
+        // too far from both handles; and a middle vertex has none
+        Assert.Null(layer.FindLineEnd(new Point(-50, 0), offset: 24, reach: 12));
+        Assert.Null(layer.FindLineEnd(new Point(124, 0), offset: 24, reach: 12));
+    });
+
+    [Fact]
+    public void FindLineEnd_FindsNothingOnARing_NorOnASketch() => RunWithOwnStyles(() =>
+    {
+        var square = Geometry<Point>.CreatePolygon(new List<Point> { new(0, 0), new(100, 0), new(100, 100), new(0, 100) }, SridHelper.WebMercator);
+
+        using var ring = Edit(square);
+
+        Assert.Null(ring.FindLineEnd(new Point(-24, 0), offset: 24, reach: 12));
+        Assert.Null(ring.ExtendLineAt(ring.GetVertices().Items[0], new Point(-24, 0)));
+
+        using var sketch = new EditableFeatureLayer(
+            "draw", new List<Point> { new(0, 0) }, Transform.Identity, d => d, GeometryType.LineString, (_, _) => { },
+            EditableFeatureLayerOptions.CreateDefaultForDrawing(true, true));
+
+        sketch.AddVertex(new Point(100, 0));
+
+        Assert.Null(sketch.FindLineEnd(new Point(124, 0), offset: 24, reach: 12));
+    });
+
+    [Fact]
+    public void ExtendLineAt_AddsTheVertexBeforeTheFirstPoint_OrAfterTheLast_OfItsPart() => RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(MultiLine(Line((0, 0), (100, 0)), Line((0, 50), (100, 50))));
+
+        // the first point of the second part: the third of all vertices
+        var first = layer.GetVertices().Items[2];
+
+        var added = layer.ExtendLineAt(first, new Point(-30, 40));
+
+        Assert.NotNull(added);
+
+        var parts = layer.GetCurrentGeometry().Geometries;
+
+        Assert.Equal(new[] { (0d, 0d), (100d, 0d) }, parts[0].Points.Select(p => (p.X, p.Y)));
+        Assert.Equal(new[] { (-30d, 40d), (0d, 50d), (100d, 50d) }, parts[1].Points.Select(p => (p.X, p.Y)));
+
+        // among all vertices at the place of its point, and selected
+        Assert.Same(added, layer.GetVertices().Items[2]);
+        Assert.Equal(2, layer.GetVertices().FindSelectedLocatableIndex());
+
+        // the last point of the first part
+        added = layer.ExtendLineAt(layer.GetVertices().Items[1], new Point(130, 10));
+
+        parts = layer.GetCurrentGeometry().Geometries;
+
+        Assert.Equal(new[] { (0d, 0d), (100d, 0d), (130d, 10d) }, parts[0].Points.Select(p => (p.X, p.Y)));
+        Assert.Same(added, layer.GetVertices().Items[2]);
+
+        // a move of the new first vertex moves its own point
+        var newFirst = layer.GetVertices().Items[3];
+
+        newFirst.X = -40;
+
+        Assert.Equal(-40d, layer.GetCurrentGeometry().Geometries[1].Points[0].X);
+
+        // one step of undo each (the move is not recorded here: it was not a drag)
+        Assert.True(layer.TryUndo());
+        Assert.True(layer.TryUndo());
+        Assert.Equal(new[] { 2, 2 }, layer.GetCurrentGeometry().Geometries.Select(g => g.Points.Count));
+    });
+
+    // ---- continue line: the end is known by its part and side, whatever vertex is there now ----
+
+    [Fact]
+    public void ALineEnd_IsFoundAgainByItsPartAndSide_AfterPointsAreAdded_AndAfterUndo() => RunWithOwnStyles(() =>
+    {
+        using var layer = Edit(MultiLine(Line((0, 0), (100, 0)), Line((0, 50), (100, 50), (200, 50))));
+
+        var vertices = layer.GetVertices().Items;
+
+        Assert.Equal((0, true), layer.LineEndOf(vertices[0]));
+        Assert.Equal((1, false), layer.LineEndOf(vertices[4]));
+
+        // a vertex in between is no end
+        Assert.Null(layer.LineEndOf(vertices[3]));
+
+        // click after click at the last end of the second line
+        Assert.NotNull(layer.ExtendLineAt(layer.GetLineEnd(1, isFirst: false)!, new Point(300, 60)));
+        Assert.NotNull(layer.ExtendLineAt(layer.GetLineEnd(1, isFirst: false)!, new Point(400, 70)));
+
+        Assert.Equal(
+            new[] { (0d, 50d), (100d, 50d), (200d, 50d), (300d, 60d), (400d, 70d) },
+            layer.GetCurrentGeometry().Geometries[1].Points.Select(p => (p.X, p.Y)));
+
+        // on the end itself: the same point twice, not added
+        Assert.Null(layer.ExtendLineAt(layer.GetLineEnd(1, isFirst: false)!, new Point(400, 70)));
+
+        // undo builds the vertices again: the end is the one that is there now
+        Assert.True(layer.TryUndo());
+
+        var end = layer.GetLineEnd(1, isFirst: false)!;
+
+        Assert.Equal((300d, 60d), (end.X, end.Y));
+        Assert.NotNull(layer.ExtendLineAt(end, new Point(350, 90)));
+
+        // no such part
+        Assert.Null(layer.GetLineEnd(2, isFirst: true));
+    });
+
+    [Fact]
+    public void ARing_HasNoLineEnd() => RunWithOwnStyles(() =>
+    {
+        var square = Geometry<Point>.CreatePolygon(new List<Point> { new(0, 0), new(100, 0), new(100, 100), new(0, 100) }, SridHelper.WebMercator);
+
+        using var layer = Edit(square);
+
+        Assert.Null(layer.LineEndOf(layer.GetVertices().Items[0]));
+        Assert.Null(layer.GetLineEnd(0, isFirst: true));
+    });
+
     [Fact]
     public void InsertVertex_PutsItInItsPartAfterTheEdgeStart_AndSelectsIt() => RunWithOwnStyles(() =>
     {

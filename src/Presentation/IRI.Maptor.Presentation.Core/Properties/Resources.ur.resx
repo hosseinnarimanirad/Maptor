@@ -4798,4 +4798,7 @@
   <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
     <value>اطراف کے کناروں پر گرڈ کی قدریں عمودی لکھیں</value>
   </data>
+  <data name="mapPanel_currentPoint_continueLine" xml:space="preserve">
+    <value>لکیر جاری رکھیں</value>
+  </data>
 </root>

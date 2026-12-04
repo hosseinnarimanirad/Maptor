@@ -647,6 +647,8 @@ public partial class MapViewer : NotifiableUserControl
 
         _edgeHandleMarker = new EdgeHandleMarker(mapOverlay);
 
+        _continueLineBand = new ContinueLineBand(mapOverlay);
+
         _pointerHint = new PointerHint(mapOverlay);
 
         _cursorBox = new CursorBox(mapOverlay);
@@ -2358,7 +2360,15 @@ public partial class MapViewer : NotifiableUserControl
     // When "midpoints" is on in snapping, near the middle of the edge the handle sits on the middle (decision D6).
     // The handle is the snap marker (a circle on the edge, the triangle on a middle); nothing is created per edge.
 
+    //
+    // A line has one more handle beyond each of its ends, on the line continued straight (EndHandleOffset pixels
+    // from the end); it shows when the pointer is near that place. A press there makes the line longer by a vertex
+    // and drags it, as a press on an edge handle does.
+
     private EditableFeatureLayer.EdgeHit? _edgeHandleHit;
+
+    // true while the handle beyond an end of a line is shown
+    private bool _isLineEndHandleShown;
 
     private EdgeHandleMarker? _edgeHandleMarker;
 
@@ -2370,6 +2380,7 @@ public partial class MapViewer : NotifiableUserControl
     // the edited layer while editing a line or a polygon, and only then
     private EditableFeatureLayer? EdgeHandleLayer
         => CurrentEditingLayer is { CanInsertVertices: true } layer && this.Status != MapStatus.Drawing && !itemIsMoving &&
+           !IsContinuingLine &&
            !_layersOverHandleLimit.Contains(layer.GetVertices())
             ? layer
             : null;
@@ -2403,6 +2414,18 @@ public partial class MapViewer : NotifiableUserControl
         return (hit, hit.Point, false);
     }
 
+    /// <summary>The end of the edited line whose end handle a press at <paramref name="screenPoint"/> would make the line longer from, or null.</summary>
+    private EditableFeatureLayer.LineEndHit? LineEndHandleAt(Point screenPoint, object? originalSource)
+    {
+        if (EdgeHandleLayer is not { } layer || this.viewTransform is null || IsOverMapMarker(originalSource))
+            return null;
+
+        return layer.FindLineEnd(
+            ScreenToMap(screenPoint).AsPoint(),
+            ScreenToMap(EditableFeatureLayer.EndHandleOffset),
+            ScreenToMap(EditableFeatureLayer.EndHandleReach));
+    }
+
     // true when the pointer is over a marker on the map canvas: something on it is meant, not the edge below
     private bool IsOverMapMarker(object? originalSource)
     {
@@ -2429,9 +2452,28 @@ public partial class MapViewer : NotifiableUserControl
 
         if (EdgeHandleAt(e.GetPosition(this.mapView), e.OriginalSource) is not { } handle)
         {
-            HideEdgeHandle();
+            // not on an edge: the handle beyond an end of a line, when the pointer is near it
+            if (LineEndHandleAt(e.GetPosition(this.mapView), e.OriginalSource) is { } end)
+            {
+                _edgeHandleHit = null;
+
+                _isLineEndHandleShown = true;
+
+                _snapMarker?.Hide();
+
+                _edgeHandleMarker?.Show(MapToScreen(end.At.AsWpfPoint()));
+
+                this.mapView.Cursor = EdgeHandleCursor;
+            }
+            else
+            {
+                HideEdgeHandle();
+            }
+
             return;
         }
+
+        _isLineEndHandleShown = false;
 
         _edgeHandleHit = handle.Hit;
 
@@ -2454,10 +2496,12 @@ public partial class MapViewer : NotifiableUserControl
 
     private void HideEdgeHandle()
     {
-        if (_edgeHandleHit is null)
+        if (_edgeHandleHit is null && !_isLineEndHandleShown)
             return;
 
         _edgeHandleHit = null;
+
+        _isLineEndHandleShown = false;
 
         _snapMarker?.Hide();
 
@@ -2474,17 +2518,34 @@ public partial class MapViewer : NotifiableUserControl
         if (e.ChangedButton != MouseButton.Left)
             return;
 
+        // a double click ends "continue line": its first click has added a point, its second one adds none (seen
+        // here, before the vertex just added under the pointer takes the press)
+        if (IsContinuingLine && e.ClickCount >= 2)
+        {
+            e.Handled = true;
+
+            EndContinueLine();
+
+            return;
+        }
+
         // worked out again for this press: the handle shown may be from before a key, a zoom or a refresh
         var handle = EdgeHandleAt(e.GetPosition(this.mapView), e.OriginalSource);
 
+        var lineEnd = handle is null ? LineEndHandleAt(e.GetPosition(this.mapView), e.OriginalSource) : null;
+
         HideEdgeHandle();
 
-        if (handle is not { } edge || EdgeHandleLayer is not { } layer)
+        if (EdgeHandleLayer is not { } layer || (handle is null && lineEnd is null))
             return;
 
         e.Handled = true;
 
-        if (layer.InsertVertex(edge.Hit, edge.At) is not { Element: { } element })
+        var inserted = handle is { } edge
+            ? layer.InsertVertex(edge.Hit, edge.At)
+            : layer.ExtendLineAt(lineEnd!.Value.End, lineEnd.Value.At);
+
+        if (inserted is not { Element: { } element })
             return;
 
         // the layer was refreshed: the new vertex is on the map now, unless it is out of view
@@ -2496,6 +2557,95 @@ public partial class MapViewer : NotifiableUserControl
     }
 
     private void MapView_MouseLeaveForEdgeHandle(object sender, MouseEventArgs e) => HideEdgeHandle();
+
+    #endregion
+
+    #region Continue line
+
+    // While a line is edited, "continue line" in the options of its first or last vertex makes every click on the
+    // map add a vertex at that end, snapped as a drawn point is, with a dashed segment from the end to the pointer.
+    // Enter, Esc, a right click or a double click goes back to the plain edit; the edit itself goes on. Backspace
+    // takes the last added point away. It is a draw phase (BeginDrawPhase) without a drawing layer, so no guides and
+    // no typed values; the pan of the edit is put back when it ends.
+
+    // the end being continued, by its part and side: the vertex itself changes with every point added and with undo
+    private (int Part, bool IsFirst)? _continuedLineEnd;
+
+    // the points added since "continue line" that are still there: what Backspace can take away
+    private int _continuedPointCount;
+
+    private ContinueLineBand? _continueLineBand;
+
+    private bool IsContinuingLine => _continuedLineEnd is not null;
+
+    // the vertex at the end being continued, as it is now
+    private Locateable? ContinuedLineEnd
+        => _continuedLineEnd is { } end ? CurrentEditingLayer?.GetLineEnd(end.Part, end.IsFirst) : null;
+
+    private void BeginContinueLine(Locateable end)
+    {
+        if (CurrentEditingLayer is not { } layer || this.Status == MapStatus.Drawing || layer.LineEndOf(end) is not { } address)
+            return;
+
+        RemoveRightClickOptions();
+
+        HideEdgeHandle();
+
+        // the pan of the edit off: the draw phase pans by itself
+        ResetMapViewEvents();
+
+        SetCursor(this.CursorSettings[MapAction.DrawPolyline]);
+
+        BeginDrawPhase(
+            onConfirmedClick: AddPointToContinuedLine,
+            onMove: ShowContinueLineBand,
+            onAfterPan: ShowContinueLineBand,
+            onDoubleClick: EndContinueLine);
+
+        // after BeginDrawPhase: it ends the phase before it, and with it a line being continued
+        _continuedLineEnd = address;
+
+        _continuedPointCount = 0;
+    }
+
+    private void AddPointToContinuedLine(sb.Point point)
+    {
+        if (CurrentEditingLayer is not { } layer || ContinuedLineEnd is not { } end)
+        {
+            EndContinueLine();
+
+            return;
+        }
+
+        if (layer.ExtendLineAt(end, point) is not null)
+            _continuedPointCount++;
+
+        ShowContinueLineBand(point);
+    }
+
+    private void ShowContinueLineBand(sb.Point point)
+    {
+        if (ContinuedLineEnd is not { } end || point.IsNaN())
+        {
+            _continueLineBand?.Hide();
+
+            return;
+        }
+
+        _continueLineBand?.Show(MapToScreen(new Point(end.X, end.Y)), MapToScreen(point.AsWpfPoint()));
+    }
+
+    /// <summary>Back from "continue line" to the plain edit of the geometry, with its pan.</summary>
+    private void EndContinueLine()
+    {
+        if (!IsContinuingLine)
+            return;
+
+        // ends the draw phase and, in it, the line being continued
+        ActivatePanMode();
+
+        UpdateMapCursor();
+    }
 
     #endregion
 
@@ -3642,6 +3792,14 @@ public partial class MapViewer : NotifiableUserControl
 
         if (_inMiddleOfDrawingRectangle)
             return;
+
+        // a right click on the map ends "continue line"
+        if (IsContinuingLine)
+        {
+            EndContinueLine();
+
+            return;
+        }
 
         var screenLocation = e.GetPosition(this.mapView);
 
@@ -5518,7 +5676,8 @@ public partial class MapViewer : NotifiableUserControl
     private void BeginDrawPhase(
         Action<sb.Point> onConfirmedClick,
         Action<sb.Point>? onMove = null,
-        Action<sb.Point>? onAfterPan = null)
+        Action<sb.Point>? onAfterPan = null,
+        Action? onDoubleClick = null)
     {
         // a double click while the points of a sketch are placed finishes it (D3, 2026-11-28): its first click has
         // placed a point, its second one places none. Mostly the second click lands on that point and finishes
@@ -5557,11 +5716,15 @@ public partial class MapViewer : NotifiableUserControl
                 onMove(point);
             },
             onAfterPan: onAfterPan is null ? null : pt => onAfterPan(SnapForDrawing(pt, withGuides)),
-            onDoubleClick: withGuides ? _ => TryFinishDrawingFromUser() : null,
+            onDoubleClick: onDoubleClick is not null ? _ => onDoubleClick() : withGuides ? _ => TryFinishDrawingFromUser() : null,
             onAnyMove: mapPt =>
             {
                 // the wheel held down pans too
                 var panning = Mouse.LeftButton == MouseButtonState.Pressed || Mouse.MiddleButton == MouseButtonState.Pressed;
+
+                // the band of a line being continued is on the overlay, which a pan does not move
+                if (panning)
+                    _continueLineBand?.Hide();
 
                 var point = panning ? HideSnapMarker(mapPt) : SnapForDrawing(mapPt, withGuides);
 
@@ -5586,6 +5749,11 @@ public partial class MapViewer : NotifiableUserControl
         _segmentInput.Clear();
 
         HideDrawingAids();
+
+        // a line being continued is a draw phase: over with it
+        _continuedLineEnd = null;
+        _continuedPointCount = 0;
+        _continueLineBand?.Hide();
     }
 
     // true while the draw phase places a vertex of the sketch (not while it waits for the first point of a drawing
@@ -5886,6 +6054,10 @@ public partial class MapViewer : NotifiableUserControl
             {
                 HideEdgeHandle();
 
+                // of a line being continued: one point fewer, or one more, for Backspace to take away
+                if (IsContinuingLine)
+                    _continuedPointCount = Math.Max(0, _continuedPointCount + (redo ? 1 : -1));
+
                 // the dashed segment and the aids follow the restored sketch
                 _drawPhaseGesture?.RaiseHover();
             }
@@ -5918,6 +6090,25 @@ public partial class MapViewer : NotifiableUserControl
                     TryFinishDrawingFromUser();
 
                     return;
+            }
+
+            return;
+        }
+
+        // a line being continued: Enter goes back to the plain edit, Backspace takes the last added point away
+        if (IsContinuingLine && e.Key is Key.Enter or Key.Back)
+        {
+            e.Handled = true;
+
+            if (e.Key == Key.Enter)
+            {
+                EndContinueLine();
+            }
+            else if (_continuedPointCount > 0 && CurrentEditingLayer?.TryUndo() == true)
+            {
+                _continuedPointCount--;
+
+                _drawPhaseGesture?.RaiseHover();
             }
 
             return;
@@ -6735,6 +6926,9 @@ public partial class MapViewer : NotifiableUserControl
 
             if (value is null)
             {
+                // the edit is over (finished, cancelled, replaced) while its line was being continued
+                EndContinueLine();
+
                 HideEdgeHandle();
 
                 _layersOverHandleLimit.Clear();
@@ -6901,6 +7095,8 @@ public partial class MapViewer : NotifiableUserControl
         CurrentEditingLayer.RequestRightClickOptions = this.AddRightClickOptions;
 
         CurrentEditingLayer.RequestRemoveRightClickOptions = this.RemoveRightClickOptions;
+
+        CurrentEditingLayer.RequestContinueLine = BeginContinueLine;
 
         CurrentEditingLayer.RequestRefresh = l =>
         {
@@ -7076,6 +7272,16 @@ public partial class MapViewer : NotifiableUserControl
         if (e.Handled || e.Key != Key.Escape || _presenter == null || Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase ||
             MapKeyScope.IsFocusInOwnScope)
             return;
+
+        // a line being continued: Esc goes back to the plain edit, which goes on
+        if (IsContinuingLine)
+        {
+            e.Handled = true;
+
+            EndContinueLine();
+
+            return;
+        }
 
         var isMeasure = _presenter.SketchBar.Options?.IsMeasureMode == true;
 

@@ -1249,6 +1249,27 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
             RemoveMapOptions();
         };
 
+        // an end of a line has a fourth option, "continue line"; with four the delete moves beside it
+        if (RequestContinueLine is { } continueLine && !Options.IsMeasureMode && LineEndOf(locateable) is not null)
+        {
+            presenter.UpperLeftToolTip = presenter.MiddleToolTip;
+            presenter.UpperLeftSymbol = presenter.MiddleSymbol;
+            presenter.UpperLeftCommandAction = presenter.MiddleCommandAction;
+
+            presenter.UpperRightToolTip = IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_currentPoint_continueLine;
+            presenter.UpperRightSymbol = MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.VectorPolylinePlus);
+            presenter.UpperRightCommandAction = i =>
+            {
+                RemoveMapOptions();
+
+                continueLine(locateable);
+            };
+
+            RequestRightClickOptions?.Invoke(new MapFourOptions(), e, presenter);
+
+            return;
+        }
+
         RequestRightClickOptions?.Invoke(new MapThreeOptions(false), e, presenter);
 
     }
@@ -1382,11 +1403,150 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         if (hit.Part < 0 || hit.Part >= _parts.Count || _parts[hit.Part].Geometry.Points is not { } points || hit.Edge >= points.Count)
             return null;
 
+        return InsertVertexAt(_parts[hit.Part], points, hit.Edge + 1, at);
+    }
+
+    /// <summary>
+    /// Makes a line longer at one of its ends: adds a vertex beyond <paramref name="end"/> (the first or the last
+    /// vertex of a line), as far from it as the vertex next to it and in the same direction, selects it and returns
+    /// it. Null when <paramref name="end"/> is not an end of a line, the line has no direction there (its last two
+    /// points are at one place) or vertices cannot be added. A ring has no end.
+    /// </summary>
+    public Locateable? ExtendLineAt(Locateable end)
+    {
+        if (!CanInsertVertices || _webMercatorGeometry.IsRingBase() || end is null || !_addresses.TryGetValue(end, out var address))
+            return null;
+
+        if (address.Part.Geometry.Points is not { Count: >= 2 } points)
+            return null;
+
+        if (address.Index != 0 && address.Index != points.Count - 1)
+            return null;
+
+        var tip = points[address.Index];
+
+        var neighbour = points[address.Index == 0 ? 1 : points.Count - 2];
+
+        if (tip.X == neighbour.X && tip.Y == neighbour.Y)
+            return null;
+
+        return ExtendLineAt(end, new Point(2 * tip.X - neighbour.X, 2 * tip.Y - neighbour.Y));
+    }
+
+    /// <summary>
+    /// Makes a line longer at one of its ends by a vertex at <paramref name="at"/> (Web Mercator): before its first
+    /// vertex or after its last one, whichever <paramref name="end"/> is. Selects the new vertex and returns it, or
+    /// null when <paramref name="end"/> is not an end of a line or vertices cannot be added.
+    /// </summary>
+    public Locateable? ExtendLineAt(Locateable end, Point at)
+    {
+        if (!CanInsertVertices || _webMercatorGeometry.IsRingBase() || end is null || at.IsNaN() || !_addresses.TryGetValue(end, out var address))
+            return null;
+
+        if (address.Part.Geometry.Points is not { Count: >= 2 } points)
+            return null;
+
+        if (address.Index != 0 && address.Index != points.Count - 1)
+            return null;
+
+        // on the end itself it would be the same point twice
+        if (points[address.Index].X == at.X && points[address.Index].Y == at.Y)
+            return null;
+
+        return InsertVertexAt(address.Part, points, address.Index == 0 ? 0 : points.Count, at);
+    }
+
+    /// <summary>
+    /// Which end of which line <paramref name="vertex"/> is: the index of its part and whether it is the part's first
+    /// vertex. Null when it is not an end of a line that can be made longer (a ring, a sketch, a vertex in between).
+    /// </summary>
+    public (int Part, bool IsFirst)? LineEndOf(Locateable vertex)
+    {
+        if (!CanInsertVertices || _webMercatorGeometry.IsRingBase() || vertex is null || !_addresses.TryGetValue(vertex, out var address))
+            return null;
+
+        var count = address.Part.Geometry.Points?.Count ?? 0;
+
+        if (count < 2 || (address.Index != 0 && address.Index != count - 1))
+            return null;
+
+        return (_parts.IndexOf(address.Part), address.Index == 0);
+    }
+
+    /// <summary>The first or the last vertex of the line that is part <paramref name="part"/>, as it is now, or null when there is no such line.</summary>
+    public Locateable? GetLineEnd(int part, bool isFirst)
+    {
+        if (!CanInsertVertices || _webMercatorGeometry.IsRingBase() || part < 0 || part >= _parts.Count)
+            return null;
+
+        var vertices = _parts[part].Vertices;
+
+        if (vertices.Count < 2 || vertices.Count != _parts[part].Geometry.Points?.Count)
+            return null;
+
+        return vertices[isFirst ? 0 : vertices.Count - 1];
+    }
+
+    /// <summary>
+    /// Asked by "continue line" in the options of the first or the last vertex of a line: the map then adds a vertex
+    /// at that end with every click (<see cref="ExtendLineAt(Locateable, Point)"/>). While it is not set the option
+    /// is not offered.
+    /// </summary>
+    public Action<Locateable>? RequestContinueLine;
+
+    /// <summary>How far beyond an end of a line, in pixels, its end handle is: on the line continued straight.</summary>
+    public const double EndHandleOffset = 24;
+
+    /// <summary>How near the end handle, in pixels, the pointer shows it and a press makes the line longer.</summary>
+    public const double EndHandleReach = 12;
+
+    /// <summary>An end of an edited line and the place of its end handle (Web Mercator).</summary>
+    public readonly record struct LineEndHit(Locateable End, Point At, double Distance);
+
+    /// <summary>
+    /// The end of a line whose end handle is nearest to <paramref name="mapPoint"/> within <paramref name="reach"/>, or
+    /// null. The handle of an end is <paramref name="offset"/> beyond it, on the line continued straight; an end
+    /// whose last two points are at one place has none. Distances are in map units. A ring has no end.
+    /// </summary>
+    public LineEndHit? FindLineEnd(Point mapPoint, double offset, double reach)
+    {
+        if (!CanInsertVertices || _webMercatorGeometry.IsRingBase() || mapPoint.IsNaN())
+            return null;
+
+        LineEndHit? best = null;
+
+        foreach (var part in _parts)
+        {
+            if (part.Geometry.Points is not { Count: >= 2 } points || part.Vertices.Count != points.Count)
+                continue;
+
+            foreach (var (tipIndex, neighbourIndex) in new[] { (0, 1), (points.Count - 1, points.Count - 2) })
+            {
+                var tip = points[tipIndex];
+
+                var length = Distance(tip, points[neighbourIndex]);
+
+                if (length == 0)
+                    continue;
+
+                var at = new Point(
+                    tip.X + (tip.X - points[neighbourIndex].X) / length * offset,
+                    tip.Y + (tip.Y - points[neighbourIndex].Y) / length * offset);
+
+                var distance = Distance(at, mapPoint);
+
+                if (distance <= reach && (best is null || distance < best.Value.Distance))
+                    best = new LineEndHit(part.Vertices[tipIndex], at, distance);
+            }
+        }
+
+        return best;
+    }
+
+    /// <summary>Adds a vertex at <paramref name="at"/> as point <paramref name="index"/> of <paramref name="part"/> (0 to the number of its points), selects it and returns it.</summary>
+    private Locateable InsertVertexAt(EditedPart part, List<Point> points, int index, Point at)
+    {
         RecordUndoPoint();
-
-        var part = _parts[hit.Part];
-
-        var index = hit.Edge + 1;
 
         var point = new Point(at.X, at.Y);
 
@@ -1396,6 +1556,10 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
         var vertex = ToPrimaryLocateable(point);
 
+        // the vertex that was the first of its part is not any more (the first one is drawn larger)
+        if (index == 0 && part.Vertices.Count > 0 && part.Vertices[0].CreatedElement is VertexHandle wasFirst)
+            wasFirst.IsFirst = false;
+
         part.Vertices.Insert(index, vertex);
 
         Readdress(part, index);
@@ -1403,7 +1567,23 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         _primaryVerticesLayer.Items.Insert(FlatIndex(part, index), vertex);
 
         if (part.Figure < _pathGeometry.Figures.Count)
-            _pathGeometry.Figures[part.Figure].Segments.Insert(index - 1, new LineSegment(ToScreen(point.AsWpfPoint()), true));
+        {
+            var figure = _pathGeometry.Figures[part.Figure];
+
+            var screenPoint = ToScreen(point.AsWpfPoint());
+
+            // the first point is the start of the figure: what was the start becomes the end of a first segment
+            if (index == 0)
+            {
+                figure.Segments.Insert(0, new LineSegment(figure.StartPoint, true));
+
+                figure.StartPoint = screenPoint;
+            }
+            else
+            {
+                figure.Segments.Insert(index - 1, new LineSegment(screenPoint, true));
+            }
+        }
 
         AfterStructureChangeInPlace();
 
@@ -2840,6 +3020,8 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
                 this.RequestRefresh = null;
                 this.RequestRemoveRightClickOptions = null;
                 this.RequestRightClickOptions = null;
+
+                this.RequestContinueLine = null;
                 this.RequestSaveChanges = null;
                 this.RequestSelectedLocatableChanged = null;
                 this.RequestShowGeometryDetails = null;

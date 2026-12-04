@@ -4798,4 +4798,7 @@
   <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
     <value>Yan kenarlardaki ızgara değerlerini dikey yaz</value>
   </data>
+  <data name="mapPanel_currentPoint_continueLine" xml:space="preserve">
+    <value>Çizgiye devam et</value>
+  </data>
 </root>

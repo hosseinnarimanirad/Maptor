@@ -699,7 +699,8 @@
 
             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
 
-            <!--a new point in the middle of the edge before / after the selected row (Shift+Insert / Insert in the grid)-->
+            <!--a new point in the middle of the edge before / after the selected row (Shift+Insert / Insert in the grid);
+                before the first row of a line and after its last one, a point that makes the line longer-->
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding InsertPointBeforeCommand}"
                     ToolTip="{Binding [geometryDetails_currentPoint_insertBefore], Source={StaticResource Localization}}"

@@ -4857,4 +4857,7 @@
   <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
     <value>نوشتن عمودی مقادیر شبکه در لبه‌های چپ و راست</value>
   </data>
+  <data name="mapPanel_currentPoint_continueLine" xml:space="preserve">
+    <value>ادامه خط</value>
+  </data>
 </root>

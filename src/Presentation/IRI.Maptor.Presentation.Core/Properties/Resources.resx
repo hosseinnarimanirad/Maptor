@@ -4949,4 +4949,7 @@
   <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
     <value>Write grid values on the side edges vertically</value>
   </data>
+  <data name="mapPanel_currentPoint_continueLine" xml:space="preserve">
+    <value>Continue line</value>
+  </data>
 </root>

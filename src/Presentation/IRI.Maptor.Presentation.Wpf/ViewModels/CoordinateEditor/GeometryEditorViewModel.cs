@@ -1114,16 +1114,20 @@ public class GeometryEditorViewModel : Notifier
         return Points[start];
     }
 
+    /// <summary>
+    /// True before the first row of a line and after its last one: no edge is there, so the new point makes the line
+    /// longer (<see cref="EditableFeatureLayer.ExtendLineAt"/>).
+    /// </summary>
+    private bool IsLineEndForInsert(int index, bool before)
+        => FeatureLayer is { CanInsertVertices: true } && !IsRingBase && TotalPointCount >= 2 && index == (before ? 0 : TotalPointCount - 1);
+
     private void InsertPoint(bool beforeSelected)
     {
-        var edgeStart = EdgeStartForInsert(beforeSelected);
-
-        if (edgeStart is null)
-            return;
-
-        // in the middle of the edge; the layer adds it in place and the rows are read again from the layer
-        // (LocateablesReconstructed), so the new point is looked for among them
-        var inserted = FeatureLayer.InsertVertexAfter(edgeStart);
+        // in the middle of the edge, or beyond the end of a line; the layer adds it in place and the rows are read
+        // again from the layer (LocateablesReconstructed), so the new point is looked for among them
+        var inserted = EdgeStartForInsert(beforeSelected) is { } edgeStart
+            ? FeatureLayer.InsertVertexAfter(edgeStart)
+            : IsLineEndForInsert(CurrentPointIndex, beforeSelected) ? FeatureLayer.ExtendLineAt(SelectedPoint) : null;
 
         if (inserted is null)
             return;
@@ -1268,7 +1272,13 @@ public class GeometryEditorViewModel : Notifier
 
             InsertPoint(beforeSelected: false);
         },
-        param => !HasInvalidPoints && (param is Locateable row ? EdgeStartForInsertAfter(Points.IndexOf(row)) : EdgeStartForInsert(beforeSelected: false)) != null);
+        param => !HasInvalidPoints && (param is Locateable row
+            ? EdgeStartForInsertAfter(Points.IndexOf(row)) != null || IsLineEndForInsert(Points.IndexOf(row), before: false)
+            : CanInsertPoint(beforeSelected: false)));
+
+    /// <summary>True when a point can be added before / after the selected row: on the edge there, or beyond the end of a line.</summary>
+    private bool CanInsertPoint(bool beforeSelected)
+        => EdgeStartForInsert(beforeSelected) != null || (SelectedPoint != null && IsLineEndForInsert(CurrentPointIndex, beforeSelected));
 
     /// <summary>The start of the edge after the row at <paramref name="index"/>: null after the last point of a line.</summary>
     private Locateable? EdgeStartForInsertAfter(int index)
@@ -1333,7 +1343,7 @@ public class GeometryEditorViewModel : Notifier
 
     private RelayCommand? _insertPointBeforeCommand;
     public RelayCommand InsertPointBeforeCommand =>
-        _insertPointBeforeCommand ??= new RelayCommand(param => InsertPoint(beforeSelected: true), param => !HasInvalidPoints && EdgeStartForInsert(beforeSelected: true) != null);
+        _insertPointBeforeCommand ??= new RelayCommand(param => InsertPoint(beforeSelected: true), param => !HasInvalidPoints && CanInsertPoint(beforeSelected: true));
 
 
     private RelayCommand? _deleteCurrentPointCommand;

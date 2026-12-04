@@ -4798,4 +4798,7 @@
   <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
     <value>Escribir en vertical los valores de la cuadrícula en los bordes laterales</value>
   </data>
+  <data name="mapPanel_currentPoint_continueLine" xml:space="preserve">
+    <value>Continuar línea</value>
+  </data>
 </root>

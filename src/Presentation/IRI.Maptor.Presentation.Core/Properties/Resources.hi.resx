@@ -4798,4 +4798,7 @@
   <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
     <value>किनारों पर ग्रिड मान लंबवत लिखें</value>
   </data>
+  <data name="mapPanel_currentPoint_continueLine" xml:space="preserve">
+    <value>रेखा जारी रखें</value>
+  </data>
 </root>
