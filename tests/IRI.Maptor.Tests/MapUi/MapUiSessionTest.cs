@@ -878,6 +878,95 @@ public class MapUiSessionTest
         }, Plain);
     }
 
+    /// <summary>
+    /// The wheel held down pans the map in every tool. While a line is drawn, the sketch must stay on
+    /// its ground during that pan and afterwards, and the next click must be a point where the pointer is.
+    /// </summary>
+    [Fact]
+    public void APanWithTheWheelWhileDrawing_KeepsTheSketchOnItsGround()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            var drawing = host.ViewModel.GetDrawingAsync(DrawMode.Polyline);
+
+            host.Pump(200);
+
+            var a = new WpfPoint(300, 200);
+            var b = new WpfPoint(420, 260);
+
+            host.Click(a);
+            host.Click(b);
+
+            var first = host.ToMap(a);
+            var second = host.ToMap(b);
+
+            var centre = Copy(host.Map.CurrentExtent.Center);
+
+            host.MoveTo(new WpfPoint(500, 400));
+
+            host.Snapshot("wheel-pan-0-before");
+
+            // the sketch's layer is the map's own while a drawing is on
+            var sketch = (IRI.Maptor.Presentation.Wpf.Layers.DrawingLayer)typeof(IRI.Maptor.Presentation.Wpf.Controls.MapViewer)
+                .GetField("drawingLayer", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+                .GetValue(host.Map)!;
+
+            var layer = sketch.GetLayer();
+
+            var free = Copy(layer.RubberBandEnd!);
+
+            host.WheelDown();
+
+            for (int i = 1; i <= 10; i++)
+                host.MoveTo(new WpfPoint(500 - 15 * i, 400 - 12 * i));
+
+            host.Pump(200);
+
+            host.Snapshot("wheel-pan-1-held");
+
+            // the rubber band stays on its ground during the pan: its free end is where it was on the map
+            AssertNear(host, free, layer.RubberBandEnd!);
+
+            host.WheelUp();
+
+            host.Pump(600);
+
+            host.Snapshot("wheel-pan-2-released");
+
+            // and once the wheel is let go it is at the pointer again
+            AssertNear(host, host.ToMap(new WpfPoint(350, 280)), layer.RubberBandEnd!);
+
+            Assert.True(Math.Abs(host.Map.CurrentExtent.Center.X - centre.X) > host.MapLength(100), "the map did not pan");
+
+            // the placed points went with the map
+            AssertNear(host, first, host.ToMap(new WpfPoint(a.X - 150, a.Y - 120)), 3);
+
+            host.MoveTo(new WpfPoint(380, 330));
+
+            host.Pump(200);
+
+            host.Snapshot("wheel-pan-3-moved");
+
+            var c = new WpfPoint(450, 320);
+
+            host.Click(c);
+
+            var third = host.ToMap(c);
+
+            host.Click(c);
+
+            var line = host.Await(drawing, "the line was not finished after the pan").Result;
+
+            Assert.Equal(3, line.Points.Count);
+            AssertNear(host, first, line.Points[0]);
+            AssertNear(host, second, line.Points[1]);
+            AssertNear(host, third, line.Points[2]);
+        }, Plain);
+    }
+
     [Fact]
     public void ARectangleDragThatLosesTheMouse_LeavesNothingBehind_AndTheNextDragDraws()
     {

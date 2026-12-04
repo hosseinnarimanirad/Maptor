@@ -93,6 +93,9 @@ internal sealed class MapUiHost
             {
                 mouse_event(LeftUp, 0, 0, 0, UIntPtr.Zero);
 
+                if (host._isWheelDown)
+                    host.WheelUp();
+
                 SetCursorPos(pointerBefore.X, pointerBefore.Y);
 
                 host._window?.Close();
@@ -325,6 +328,27 @@ internal sealed class MapUiHost
         Pump(200);
     }
 
+    private bool _isWheelDown;
+
+    /// <summary>Presses the wheel (the middle button) where the pointer is.</summary>
+    public void WheelDown()
+    {
+        mouse_event(MiddleDown, 0, 0, 0, UIntPtr.Zero);
+
+        _isWheelDown = true;
+
+        Pump(40);
+    }
+
+    public void WheelUp()
+    {
+        mouse_event(MiddleUp, 0, 0, 0, UIntPtr.Zero);
+
+        _isWheelDown = false;
+
+        Pump(40);
+    }
+
     /// <summary>Press at <paramref name="from"/>, move to <paramref name="to"/> in steps, release.</summary>
     public void Drag(WpfPoint from, WpfPoint to, int steps = 8)
     {
@@ -513,6 +537,7 @@ internal sealed class MapUiHost
     }
 
     private const uint Move = 0x0001, LeftDown = 0x0002, LeftUp = 0x0004, RightDown = 0x0008, RightUp = 0x0010;
+    private const uint MiddleDown = 0x0020, MiddleUp = 0x0040;
     private const uint MonitorDefaultToNearest = 2;
     private const uint NoSize = 0x0001, NoZOrder = 0x0004;
 

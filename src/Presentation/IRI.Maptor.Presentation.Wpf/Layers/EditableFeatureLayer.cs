@@ -2095,6 +2095,9 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         //return null;
     }
 
+    /// <summary>The free end of the dashed segment of a sketch, or null when there is none.</summary>
+    public Point? RubberBandEnd => _rubberPointer;
+
     /// <summary>Where the pointer is while a sketch is drawn: the end of the dashed segment from the last placed vertex.</summary>
     public void AddSemiVertex(Point webMercatorPoint)
     {

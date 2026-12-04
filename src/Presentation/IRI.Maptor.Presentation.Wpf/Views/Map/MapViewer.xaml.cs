@@ -4223,9 +4223,16 @@ public partial class MapViewer : NotifiableUserControl
                     _wasPanning = true;
                 }
             }
+            else if (e.MiddleButton != MouseButtonState.Pressed)
+            {
+                // not during a pan with the wheel: until that pan ends, a point of the screen is read
+                // against the map as it was before it, so the rubber band would jump away from the pointer
+                _onHover?.Invoke(mapPt);
+            }
             else
             {
-                _onHover?.Invoke(mapPt);
+                // read during the pan, so not where the pointer is once it ends: read it again then
+                _lastMapPoint = null;
             }
         }
 
@@ -4465,6 +4472,9 @@ public partial class MapViewer : NotifiableUserControl
         this.mapView.ReleaseMouseCapture();
 
         Refresh(isNewExtent: true);
+
+        // a sketch follows the pointer again, from where it is on the panned map
+        _drawPhaseGesture?.RaiseHover();
     }
 
 
@@ -5574,7 +5584,8 @@ public partial class MapViewer : NotifiableUserControl
             onDoubleClick: withGuides ? _ => TryFinishDrawingFromUser() : null,
             onAnyMove: mapPt =>
             {
-                var panning = Mouse.LeftButton == MouseButtonState.Pressed;
+                // the wheel held down pans too
+                var panning = Mouse.LeftButton == MouseButtonState.Pressed || Mouse.MiddleButton == MouseButtonState.Pressed;
 
                 var point = panning ? HideSnapMarker(mapPt) : SnapForDrawing(mapPt, withGuides);
 
