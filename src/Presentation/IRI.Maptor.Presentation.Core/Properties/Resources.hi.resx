@@ -4786,4 +4786,16 @@
   <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
     <value>आधार मानचित्र टाइलों की सीमाएँ दिखाएँ</value>
   </data>
+  <data name="settings_mapDisplay_gridInnerValues" xml:space="preserve">
+    <value>अक्षांश/देशांतर मान मानचित्र के अंदर लिखें</value>
+  </data>
+  <data name="settings_mapDisplay_gridTicks" xml:space="preserve">
+    <value>अक्षांश/देशांतर उपविभाजनों को टिक से चिह्नित करें</value>
+  </data>
+  <data name="settings_mapDisplay_gridLabelSubdivisions" xml:space="preserve">
+    <value>ग्रिड उपविभाजनों को क्रमांकित करें</value>
+  </data>
+  <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
+    <value>किनारों पर ग्रिड मान लंबवत लिखें</value>
+  </data>
 </root>

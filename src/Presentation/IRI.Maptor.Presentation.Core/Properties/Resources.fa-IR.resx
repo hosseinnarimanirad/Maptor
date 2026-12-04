@@ -4845,4 +4845,16 @@
   <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
     <value>نمایش مرز کاشی‌های نقشهٔ پایه</value>
   </data>
+  <data name="settings_mapDisplay_gridInnerValues" xml:space="preserve">
+    <value>نوشتن مقادیر طول و عرض جغرافیایی درون نقشه</value>
+  </data>
+  <data name="settings_mapDisplay_gridTicks" xml:space="preserve">
+    <value>نمایش زیرتقسیم‌های طول و عرض جغرافیایی با تیک</value>
+  </data>
+  <data name="settings_mapDisplay_gridLabelSubdivisions" xml:space="preserve">
+    <value>شماره‌گذاری زیرتقسیم‌های شبکه</value>
+  </data>
+  <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
+    <value>نوشتن عمودی مقادیر شبکه در لبه‌های چپ و راست</value>
+  </data>
 </root>

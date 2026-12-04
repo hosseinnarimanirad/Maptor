@@ -4786,4 +4786,16 @@
   <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
     <value>Mostrar los bordes de las teselas del mapa base</value>
   </data>
+  <data name="settings_mapDisplay_gridInnerValues" xml:space="preserve">
+    <value>Escribir los valores de latitud/longitud dentro del mapa</value>
+  </data>
+  <data name="settings_mapDisplay_gridTicks" xml:space="preserve">
+    <value>Marcar las subdivisiones de latitud/longitud con marcas</value>
+  </data>
+  <data name="settings_mapDisplay_gridLabelSubdivisions" xml:space="preserve">
+    <value>Numerar las subdivisiones de la cuadrícula</value>
+  </data>
+  <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
+    <value>Escribir en vertical los valores de la cuadrícula en los bordes laterales</value>
+  </data>
 </root>

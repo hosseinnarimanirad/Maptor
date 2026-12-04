@@ -9,6 +9,7 @@ using IRI.Maptor.Core.Persistence.DataSources;
 using IRI.Maptor.Core.Spatial.Helpers.MapGrids;
 
 using IRI.Maptor.Presentation.Core;
+using IRI.Maptor.Presentation.Core.Data;
 using IRI.Maptor.Presentation.Wpf.Layers;
 using IRI.Maptor.Presentation.Wpf.Models.Map;
 
@@ -50,6 +51,24 @@ public class MapGridsViewModel : Notifier
 
         MgrsItem = new MapGridItemViewModel(
             this, MapGridDefinition.Mgrs(Core.Localization.LocalizationManager.Instance["layer_mgrsGrid_title"]));
+    }
+
+    /// <summary>
+    /// Takes the user's choices for how grids are drawn (the <c>Grid_*</c> map settings) and draws
+    /// the grids on the map again with them.
+    /// </summary>
+    public void ApplySettings(IMapSettings settings)
+    {
+        _composer.Options = new MapGridOptions
+        {
+            ShowInnerValues = settings.Grid_ShowInnerValues,
+            GraticuleTicks = settings.Grid_ShowGraticuleTicks,
+            LabelMinorLines = settings.Grid_LabelSubdivisions,
+            TurnSideValues = settings.Grid_TurnSideValues,
+        };
+
+        if (GetDrawn().Any())
+            RefreshLater();
     }
 
     /// <summary>One entry per offered grid, checked when it is on the map.</summary>

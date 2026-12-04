@@ -4786,4 +4786,16 @@
   <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
     <value>إظهار حدود مربعات خريطة الأساس</value>
   </data>
+  <data name="settings_mapDisplay_gridInnerValues" xml:space="preserve">
+    <value>كتابة قيم خطوط الطول والعرض داخل الخريطة</value>
+  </data>
+  <data name="settings_mapDisplay_gridTicks" xml:space="preserve">
+    <value>تمييز تقسيمات خطوط الطول والعرض بعلامات</value>
+  </data>
+  <data name="settings_mapDisplay_gridLabelSubdivisions" xml:space="preserve">
+    <value>ترقيم تقسيمات الشبكة</value>
+  </data>
+  <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
+    <value>كتابة قيم الشبكة على الحافتين الجانبيتين عموديًا</value>
+  </data>
 </root>

@@ -4786,4 +4786,16 @@
   <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
     <value>Mostra i bordi delle tessere della mappa di base</value>
   </data>
+  <data name="settings_mapDisplay_gridInnerValues" xml:space="preserve">
+    <value>Scrivi i valori di latitudine/longitudine dentro la mappa</value>
+  </data>
+  <data name="settings_mapDisplay_gridTicks" xml:space="preserve">
+    <value>Segna le suddivisioni di latitudine/longitudine con tacche</value>
+  </data>
+  <data name="settings_mapDisplay_gridLabelSubdivisions" xml:space="preserve">
+    <value>Numera le suddivisioni della griglia</value>
+  </data>
+  <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
+    <value>Scrivi in verticale i valori della griglia sui bordi laterali</value>
+  </data>
 </root>

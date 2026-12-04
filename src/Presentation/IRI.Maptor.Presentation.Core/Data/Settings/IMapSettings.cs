@@ -33,6 +33,18 @@ public interface IMapSettings
 
     bool ShowTileBorder { get; set; }
 
+    /// <summary>Whether the lat/long grid also writes its values inside the map.</summary>
+    bool Grid_ShowInnerValues { get; set; }
+
+    /// <summary>Whether the lat/long grid marks its subdivisions with ticks along its lines instead of drawing finer lines.</summary>
+    bool Grid_ShowGraticuleTicks { get; set; }
+
+    /// <summary>Whether the subdivisions of a grid are numbered along the edges, as its principal lines are.</summary>
+    bool Grid_LabelSubdivisions { get; set; }
+
+    /// <summary>Whether grid values up the left and right edges are written vertically.</summary>
+    bool Grid_TurnSideValues { get; set; }
+
     bool Identify_IncludeNotInScaleRangeLayers { get; set; }
     bool Identify_IncludeInvisibleLayers { get; set; }
     int Identify_SelectionTolerance { get; set; }

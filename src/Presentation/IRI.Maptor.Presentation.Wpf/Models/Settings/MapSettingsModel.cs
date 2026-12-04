@@ -201,6 +201,46 @@ public class MapSettingsModel : Notifier, IMapSettings
         }
     }
 
+    public bool Grid_ShowInnerValues
+    {
+        get => _settings.Grid_ShowInnerValues;
+        set
+        {
+            _settings.Grid_ShowInnerValues = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    public bool Grid_ShowGraticuleTicks
+    {
+        get => _settings.Grid_ShowGraticuleTicks;
+        set
+        {
+            _settings.Grid_ShowGraticuleTicks = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    public bool Grid_LabelSubdivisions
+    {
+        get => _settings.Grid_LabelSubdivisions;
+        set
+        {
+            _settings.Grid_LabelSubdivisions = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    public bool Grid_TurnSideValues
+    {
+        get => _settings.Grid_TurnSideValues;
+        set
+        {
+            _settings.Grid_TurnSideValues = value;
+            RaisePropertyChanged();
+        }
+    }
+
     #endregion
 
 

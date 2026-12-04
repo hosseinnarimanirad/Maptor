@@ -4786,4 +4786,16 @@
   <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
     <value>Ցուցադրել հիմնական քարտեզի սալիկների եզրագծերը</value>
   </data>
+  <data name="settings_mapDisplay_gridInnerValues" xml:space="preserve">
+    <value>Գրել լայնության/երկայնության արժեքները քարտեզի ներսում</value>
+  </data>
+  <data name="settings_mapDisplay_gridTicks" xml:space="preserve">
+    <value>Նշել լայնության/երկայնության ենթաբաժանումները գծիկներով</value>
+  </data>
+  <data name="settings_mapDisplay_gridLabelSubdivisions" xml:space="preserve">
+    <value>Համարակալել ցանցի ենթաբաժանումները</value>
+  </data>
+  <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
+    <value>Կողային եզրերի ցանցի արժեքները գրել ուղղահայաց</value>
+  </data>
 </root>

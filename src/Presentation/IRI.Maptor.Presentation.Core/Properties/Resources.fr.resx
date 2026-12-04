@@ -4786,4 +4786,16 @@
   <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
     <value>Afficher les bordures des tuiles du fond de carte</value>
   </data>
+  <data name="settings_mapDisplay_gridInnerValues" xml:space="preserve">
+    <value>Écrire les valeurs de latitude/longitude dans la carte</value>
+  </data>
+  <data name="settings_mapDisplay_gridTicks" xml:space="preserve">
+    <value>Marquer les subdivisions de latitude/longitude par des graduations</value>
+  </data>
+  <data name="settings_mapDisplay_gridLabelSubdivisions" xml:space="preserve">
+    <value>Numéroter les subdivisions de la grille</value>
+  </data>
+  <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
+    <value>Écrire verticalement les valeurs de la grille sur les bords latéraux</value>
+  </data>
 </root>

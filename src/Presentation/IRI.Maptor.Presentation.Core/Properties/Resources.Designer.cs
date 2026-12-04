@@ -12533,5 +12533,41 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("settings_mapDisplay_showTileBorder", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Write lat/long values inside the map.
+        /// </summary>
+        public static string settings_mapDisplay_gridInnerValues {
+            get {
+                return ResourceManager.GetString("settings_mapDisplay_gridInnerValues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mark lat/long subdivisions with ticks.
+        /// </summary>
+        public static string settings_mapDisplay_gridTicks {
+            get {
+                return ResourceManager.GetString("settings_mapDisplay_gridTicks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number the grid subdivisions.
+        /// </summary>
+        public static string settings_mapDisplay_gridLabelSubdivisions {
+            get {
+                return ResourceManager.GetString("settings_mapDisplay_gridLabelSubdivisions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Write grid values on the side edges vertically.
+        /// </summary>
+        public static string settings_mapDisplay_gridVerticalSideValues {
+            get {
+                return ResourceManager.GetString("settings_mapDisplay_gridVerticalSideValues", resourceCulture);
+            }
+        }
     }
 }

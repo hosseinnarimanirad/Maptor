@@ -1461,7 +1461,13 @@ public abstract class MapViewModelBase : ViewModelBase
             // The border is part of each tile's picture on the map: drawn again to show or hide it.
             if (e.PropertyName == nameof(IMapSettings.ShowTileBorder) && ReferenceEquals(sender, this.MapSettings))
                 RefreshBaseMaps();
+
+            // How the grids are drawn.
+            if (e.PropertyName?.StartsWith("Grid_", StringComparison.Ordinal) == true && ReferenceEquals(sender, this.MapSettings))
+                MapGrids.ApplySettings(this.MapSettings);
         };
+
+        MapGrids.ApplySettings(this.MapSettings);
 
         this.CoordinatePanel.SetPrecision(this.MapSettings.Clipboard_LatLongPrecision, this.MapSettings.Clipboard_XyPrecision);
 

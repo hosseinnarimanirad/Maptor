@@ -4786,4 +4786,16 @@
   <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
     <value>بنیادی نقشے کی ٹائلوں کی سرحدیں دکھائیں</value>
   </data>
+  <data name="settings_mapDisplay_gridInnerValues" xml:space="preserve">
+    <value>عرض بلد/طول بلد کی قدریں نقشے کے اندر لکھیں</value>
+  </data>
+  <data name="settings_mapDisplay_gridTicks" xml:space="preserve">
+    <value>عرض بلد/طول بلد کی ذیلی تقسیم کو نشانات سے ظاہر کریں</value>
+  </data>
+  <data name="settings_mapDisplay_gridLabelSubdivisions" xml:space="preserve">
+    <value>گرڈ کی ذیلی تقسیم پر نمبر لگائیں</value>
+  </data>
+  <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
+    <value>اطراف کے کناروں پر گرڈ کی قدریں عمودی لکھیں</value>
+  </data>
 </root>

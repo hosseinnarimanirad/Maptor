@@ -39,6 +39,14 @@ public class MapSettings : IMapSettings
 
     public bool ShowTileBorder { get; set; } = true;
 
+    public bool Grid_ShowInnerValues { get; set; } = true;
+
+    public bool Grid_ShowGraticuleTicks { get; set; } = true;
+
+    public bool Grid_LabelSubdivisions { get; set; } = true;
+
+    public bool Grid_TurnSideValues { get; set; } = true;
+
     public bool Identify_IncludeNotInScaleRangeLayers { get; set; } = true;
 
     public bool Identify_IncludeInvisibleLayers { get; set; } = true;

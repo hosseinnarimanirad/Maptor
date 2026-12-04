@@ -4937,4 +4937,16 @@
   <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
     <value>Show base map tile borders</value>
   </data>
+  <data name="settings_mapDisplay_gridInnerValues" xml:space="preserve">
+    <value>Write lat/long values inside the map</value>
+  </data>
+  <data name="settings_mapDisplay_gridTicks" xml:space="preserve">
+    <value>Mark lat/long subdivisions with ticks</value>
+  </data>
+  <data name="settings_mapDisplay_gridLabelSubdivisions" xml:space="preserve">
+    <value>Number the grid subdivisions</value>
+  </data>
+  <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
+    <value>Write grid values on the side edges vertically</value>
+  </data>
 </root>

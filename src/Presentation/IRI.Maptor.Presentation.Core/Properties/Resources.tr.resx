@@ -4786,4 +4786,16 @@
   <data name="settings_mapDisplay_showTileBorder" xml:space="preserve">
     <value>Altlık harita karo sınırlarını göster</value>
   </data>
+  <data name="settings_mapDisplay_gridInnerValues" xml:space="preserve">
+    <value>Enlem/boylam değerlerini haritanın içine yaz</value>
+  </data>
+  <data name="settings_mapDisplay_gridTicks" xml:space="preserve">
+    <value>Enlem/boylam alt bölümlerini çentiklerle işaretle</value>
+  </data>
+  <data name="settings_mapDisplay_gridLabelSubdivisions" xml:space="preserve">
+    <value>Izgara alt bölümlerini numaralandır</value>
+  </data>
+  <data name="settings_mapDisplay_gridVerticalSideValues" xml:space="preserve">
+    <value>Yan kenarlardaki ızgara değerlerini dikey yaz</value>
+  </data>
 </root>

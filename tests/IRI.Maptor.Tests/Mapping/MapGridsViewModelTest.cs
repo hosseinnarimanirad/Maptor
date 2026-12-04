@@ -341,6 +341,43 @@ public class MapGridsViewModelTest
         => map.Layers.OfType<VectorLayer>().Single(layer => (layer.DataSource as MapGridDataSource)?.Definition == item.Definition);
 
     /// <summary>
+    /// The map options decide how grids are drawn: a switch there reaches the engine's options of
+    /// every grid on the map.
+    /// </summary>
+    [Fact]
+    public void TheMapSettingsDecideHowGridsAreDrawn()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var map = new TestMap();
+
+            var item = map.MapGrids.Items[0];
+
+            item.IsChecked = true;
+
+            var composer = SourceOf(LayerOf(map, item)).Composer!;
+
+            Assert.True(composer.Options.ShowInnerValues);
+            Assert.True(composer.Options.GraticuleTicks);
+            Assert.True(composer.Options.LabelMinorLines);
+            Assert.True(composer.Options.TurnSideValues);
+
+            map.MapSettings.Grid_ShowInnerValues = false;
+
+            Assert.False(composer.Options.ShowInnerValues);
+            Assert.True(composer.Options.GraticuleTicks);
+
+            map.MapSettings.Grid_ShowGraticuleTicks = false;
+            map.MapSettings.Grid_LabelSubdivisions = false;
+            map.MapSettings.Grid_TurnSideValues = false;
+
+            Assert.False(composer.Options.GraticuleTicks);
+            Assert.False(composer.Options.LabelMinorLines);
+            Assert.False(composer.Options.TurnSideValues);
+        });
+    }
+
+    /// <summary>
     /// A grid writes its values itself, in its own picture and with WPF text, rather than through
     /// the map's shared label picture, which is drawn with GDI+ and came out heavier.
     /// </summary>
