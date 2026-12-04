@@ -5794,13 +5794,17 @@ public abstract class MapViewModelBase : ViewModelBase
         {
             IsBusy = true;
 
-            var project = new MapProjectService(this).BuildProject(fileName);
+            var service = new MapProjectService(this);
+
+            var project = service.BuildProject(fileName);
 
             OnSaveProject(project);
 
             MapProjectFile.Save(fileName, project);
 
             CurrentProjectFilePath = fileName;
+
+            await ShowProjectItemsAsync(IRI.Maptor.Presentation.Core.Properties.Resources.message_project_notSaved, service.NotSaved, null);
         }
         catch (Exception ex)
         {
@@ -5848,14 +5852,9 @@ public abstract class MapViewModelBase : ViewModelBase
 
             CurrentProjectFilePath = fileName;
 
-            if (result.SkippedLayers.Count > 0)
-            {
-                var message = string.Format(
-                    IRI.Maptor.Presentation.Core.Properties.Resources.message_project_skippedLayers,
-                    string.Join(", ", result.SkippedLayers));
+            await ShowProjectItemsAsync(IRI.Maptor.Presentation.Core.Properties.Resources.message_project_skippedLayers, result.SkippedLayers, owner);
 
-                await DialogService.ShowMessageAsync(message, null, owner);
-            }
+            await ShowProjectItemsAsync(IRI.Maptor.Presentation.Core.Properties.Resources.message_project_notRestored, result.NotRestored, owner);
         }
         catch (Exception ex)
         {
@@ -5865,6 +5864,15 @@ public abstract class MapViewModelBase : ViewModelBase
         {
             IsBusy = false;
         }
+    }
+
+    /// <summary>Tells the user which items a project save or open left out; nothing is shown when there are none.</summary>
+    private async Task ShowProjectItemsAsync(string messageFormat, IReadOnlyCollection<string> items, object? owner)
+    {
+        if (items.Count == 0)
+            return;
+
+        await DialogService.ShowMessageAsync(string.Format(messageFormat, string.Join(", ", items)), null, owner);
     }
 
     private RelayCommand? _saveProjectCommand;

@@ -4816,4 +4816,10 @@
   <data name="mapPanel_overviewMap_hide" xml:space="preserve">
     <value>Nascondi mappa d'insieme</value>
   </data>
+  <data name="message_project_notSaved" xml:space="preserve">
+    <value>Il progetto è stato salvato, ma non è stato possibile salvarvi questi elementi: {0}</value>
+  </data>
+  <data name="message_project_notRestored" xml:space="preserve">
+    <value>Il progetto è stato aperto, ma non è stato possibile ripristinare queste parti com'erano state salvate: {0}</value>
+  </data>
 </root>

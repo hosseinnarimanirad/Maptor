@@ -4816,4 +4816,10 @@
   <data name="mapPanel_overviewMap_hide" xml:space="preserve">
     <value>Genel bakış haritasını gizle</value>
   </data>
+  <data name="message_project_notSaved" xml:space="preserve">
+    <value>Proje kaydedildi, ancak şu öğeler projeye kaydedilemedi: {0}</value>
+  </data>
+  <data name="message_project_notRestored" xml:space="preserve">
+    <value>Proje açıldı, ancak şu bölümler kaydedildiği gibi geri yüklenemedi: {0}</value>
+  </data>
 </root>

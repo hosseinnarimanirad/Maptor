@@ -4816,4 +4816,10 @@
   <data name="mapPanel_overviewMap_hide" xml:space="preserve">
     <value>جائزہ نقشہ چھپائیں</value>
   </data>
+  <data name="message_project_notSaved" xml:space="preserve">
+    <value>پروجیکٹ محفوظ ہو گیا، لیکن یہ آئٹمز اس میں محفوظ نہیں ہو سکے: {0}</value>
+  </data>
+  <data name="message_project_notRestored" xml:space="preserve">
+    <value>پروجیکٹ کھل گیا، لیکن یہ حصے محفوظ کردہ حالت میں بحال نہیں ہو سکے: {0}</value>
+  </data>
 </root>

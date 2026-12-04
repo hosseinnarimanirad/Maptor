@@ -4816,4 +4816,10 @@
   <data name="mapPanel_overviewMap_hide" xml:space="preserve">
     <value>İcmal xəritəsini gizlət</value>
   </data>
+  <data name="message_project_notSaved" xml:space="preserve">
+    <value>Layihə saxlanıldı, lakin bu elementlər orada saxlanıla bilmədi: {0}</value>
+  </data>
+  <data name="message_project_notRestored" xml:space="preserve">
+    <value>Layihə açıldı, lakin bu hissələr saxlanıldığı kimi bərpa edilə bilmədi: {0}</value>
+  </data>
 </root>

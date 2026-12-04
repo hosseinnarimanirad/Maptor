@@ -4816,4 +4816,10 @@
   <data name="mapPanel_overviewMap_hide" xml:space="preserve">
     <value>Скрыть обзорную карту</value>
   </data>
+  <data name="message_project_notSaved" xml:space="preserve">
+    <value>Проект сохранён, но эти элементы не удалось в нём сохранить: {0}</value>
+  </data>
+  <data name="message_project_notRestored" xml:space="preserve">
+    <value>Проект открыт, но эти части не удалось восстановить в сохранённом виде: {0}</value>
+  </data>
 </root>

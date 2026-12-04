@@ -4816,4 +4816,10 @@
   <data name="mapPanel_overviewMap_hide" xml:space="preserve">
     <value>Masquer la carte d'aperçu</value>
   </data>
+  <data name="message_project_notSaved" xml:space="preserve">
+    <value>Le projet a été enregistré, mais ces éléments n'ont pas pu y être enregistrés : {0}</value>
+  </data>
+  <data name="message_project_notRestored" xml:space="preserve">
+    <value>Le projet a été ouvert, mais ces éléments n'ont pas pu être restaurés tels qu'ils avaient été enregistrés : {0}</value>
+  </data>
 </root>

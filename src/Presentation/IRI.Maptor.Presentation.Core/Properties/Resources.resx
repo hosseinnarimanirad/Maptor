@@ -4967,4 +4967,10 @@
   <data name="mapPanel_overviewMap_hide" xml:space="preserve">
     <value>Hide overview map</value>
   </data>
+  <data name="message_project_notSaved" xml:space="preserve">
+    <value>The project was saved, but these items could not be saved in it: {0}</value>
+  </data>
+  <data name="message_project_notRestored" xml:space="preserve">
+    <value>The project was opened, but these parts could not be restored as they were saved: {0}</value>
+  </data>
 </root>

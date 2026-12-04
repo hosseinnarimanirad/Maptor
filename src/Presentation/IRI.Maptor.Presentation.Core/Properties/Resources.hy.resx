@@ -4816,4 +4816,10 @@
   <data name="mapPanel_overviewMap_hide" xml:space="preserve">
     <value>Թաքցնել ակնարկային քարտեզը</value>
   </data>
+  <data name="message_project_notSaved" xml:space="preserve">
+    <value>Նախագիծը պահվեց, բայց այս տարրերը հնարավոր չեղավ պահել դրանում՝ {0}</value>
+  </data>
+  <data name="message_project_notRestored" xml:space="preserve">
+    <value>Նախագիծը բացվեց, բայց այս մասերը հնարավոր չեղավ վերականգնել այնպես, ինչպես պահվել էին՝ {0}</value>
+  </data>
 </root>

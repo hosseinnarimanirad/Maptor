@@ -6730,6 +6730,24 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The project was opened, but these parts could not be restored as they were saved: {0}.
+        /// </summary>
+        public static string message_project_notRestored {
+            get {
+                return ResourceManager.GetString("message_project_notRestored", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The project was saved, but these items could not be saved in it: {0}.
+        /// </summary>
+        public static string message_project_notSaved {
+            get {
+                return ResourceManager.GetString("message_project_notSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The following items were skipped because their source files were not found: {0}.
         /// </summary>
         public static string message_project_skippedLayers {

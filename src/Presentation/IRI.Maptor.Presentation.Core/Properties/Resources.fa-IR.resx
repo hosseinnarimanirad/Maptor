@@ -4875,4 +4875,10 @@
   <data name="mapPanel_overviewMap_hide" xml:space="preserve">
     <value>پنهان کردن نقشه راهنما</value>
   </data>
+  <data name="message_project_notSaved" xml:space="preserve">
+    <value>پروژه ذخیره شد، اما این موارد در آن ذخیره نشدند: {0}</value>
+  </data>
+  <data name="message_project_notRestored" xml:space="preserve">
+    <value>پروژه باز شد، اما این موارد مانند زمان ذخیره بازیابی نشدند: {0}</value>
+  </data>
 </root>

@@ -4816,4 +4816,10 @@
   <data name="mapPanel_overviewMap_hide" xml:space="preserve">
     <value>隐藏鹰眼图</value>
   </data>
+  <data name="message_project_notSaved" xml:space="preserve">
+    <value>项目已保存，但以下项目无法保存到其中：{0}</value>
+  </data>
+  <data name="message_project_notRestored" xml:space="preserve">
+    <value>项目已打开，但以下部分无法按保存时的状态恢复：{0}</value>
+  </data>
 </root>

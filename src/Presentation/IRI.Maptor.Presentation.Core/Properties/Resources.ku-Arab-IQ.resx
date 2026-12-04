@@ -4816,4 +4816,10 @@
   <data name="mapPanel_overviewMap_hide" xml:space="preserve">
     <value>شاردنەوەی نەخشەی گشتی</value>
   </data>
+  <data name="message_project_notSaved" xml:space="preserve">
+    <value>پڕۆژەکە پاشەکەوت کرا، بەڵام ئەم بڕگانە تێیدا پاشەکەوت نەکران: {0}</value>
+  </data>
+  <data name="message_project_notRestored" xml:space="preserve">
+    <value>پڕۆژەکە کرایەوە، بەڵام ئەم بەشانە وەک کاتی پاشەکەوتکردن نەگەڕێندرانەوە: {0}</value>
+  </data>
 </root>

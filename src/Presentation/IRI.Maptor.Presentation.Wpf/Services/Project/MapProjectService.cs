@@ -37,8 +37,18 @@ public class MapProjectService
 
     #region Save
 
+    private readonly List<string> _notSaved = [];
+
+    /// <summary>
+    /// The names of what the last <see cref="BuildProject"/> could not put in the project (a drawing, or the
+    /// style of a layer): the rest is saved, and the user is told about these.
+    /// </summary>
+    public IReadOnlyList<string> NotSaved => _notSaved;
+
     public MapProject BuildProject(string projectFilePath)
     {
+        _notSaved.Clear();
+
         var projectDir = Path.GetDirectoryName(projectFilePath) ?? string.Empty;
 
         var project = new MapProject
@@ -61,9 +71,9 @@ public class MapProjectService
 
     private void CollectImportedLayers(MapProject project, string projectDir)
     {
-        // one entry per imported file; GeoPackage produces two top-level groups
-        // (vector + tiles) from one file, so entries are deduped by (kind, path)
-        var fileEntries = new Dictionary<string, ImportedLayerEntry>(StringComparer.OrdinalIgnoreCase);
+        // one entry per import of a file. GeoPackage produces two top-level groups (vector + tiles) from one
+        // file: they share an entry. The same file added twice is two imports, so it has two entries.
+        var fileEntries = new Dictionary<string, List<ImportedLayerEntry>>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var layer in _map.Layers.ToList())
         {
@@ -85,9 +95,15 @@ public class MapProjectService
             {
                 var key = $"{dataSource.DataSourceKind}|{fileLocation.Path}";
 
-                if (!fileEntries.TryGetValue(key, out entry!))
+                if (!fileEntries.TryGetValue(key, out var entriesOfFile))
+                    fileEntries[key] = entriesOfFile = [];
+
+                // an entry that already has one of these layers is an earlier import of the same file
+                var sameImport = entriesOfFile.FirstOrDefault(e => !candidates.Any(c => HasStateOf(e, c)));
+
+                if (sameImport is null)
                 {
-                    entry = new ImportedLayerEntry
+                    sameImport = new ImportedLayerEntry
                     {
                         Kind = dataSource.DataSourceKind,
                         Location = fileLocation,
@@ -95,10 +111,12 @@ public class MapProjectService
                         Options = BuildOptions(dataSource),
                     };
 
-                    fileEntries[key] = entry;
+                    entriesOfFile.Add(sameImport);
 
-                    project.ImportedLayers.Add(entry);
+                    project.ImportedLayers.Add(sameImport);
                 }
+
+                entry = sameImport;
             }
             else
             {
@@ -117,7 +135,7 @@ public class MapProjectService
                 entry.LayerStates.Add(new LayerStateEntry
                 {
                     LayerName = candidate.LayerName,
-                    TableName = (candidate.DataSource?.Location as FileLocation)?.TableName,
+                    TableName = GetTableName(candidate),
                     TocOrder = candidate.TocOrder,
                     IsVisible = candidate.IsVisible,
                     Opacity = candidate.Opacity,
@@ -224,7 +242,17 @@ public class MapProjectService
         return assumedSrid is null ? null : new ImportOptions { SourceSrid = assumedSrid };
     }
 
-    private static string? GetSldXml(ILayer layer)
+    private static string? GetTableName(ILayer layer) => (layer.DataSource?.Location as FileLocation)?.TableName;
+
+    private static bool HasStateOf(ImportedLayerEntry entry, ILayer layer)
+    {
+        var tableName = GetTableName(layer);
+
+        return entry.LayerStates.Any(s => string.Equals(s.LayerName, layer.LayerName, StringComparison.Ordinal) &&
+                                          string.Equals(s.TableName, tableName, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private string? GetSldXml(ILayer layer)
     {
         if (layer is not SymbolizableLayer symbolizable)
             return null;
@@ -237,6 +265,9 @@ public class MapProjectService
         }
         catch
         {
+            // the layer is still saved, and comes back with the style its file gives it
+            _notSaved.Add(layer.LayerName);
+
             return null;
         }
     }
@@ -265,6 +296,7 @@ public class MapProjectService
             catch
             {
                 // an item that cannot serialize should not fail the whole save
+                _notSaved.Add(item.LayerName);
             }
         }
     }
@@ -313,7 +345,7 @@ public class MapProjectService
 
         ClearProjectContent();
 
-        var replayed = new List<(ImportedLayerEntry Entry, List<ILayer> Created)>();
+        var replayed = new List<ReplayedImport>();
 
         foreach (var entry in project.ImportedLayers)
         {
@@ -328,9 +360,11 @@ public class MapProjectService
 
                 var created = CurrentLayerTree().Where(l => !before.Contains(l.LayerId)).ToList();
 
-                ApplyLayerStates(entry, created);
+                var import = ReplayedImport.Match(entry, created);
 
-                replayed.Add((entry, created));
+                replayed.Add(import);
+
+                ApplyLayerStates(import, result);
             }
             catch (Exception ex)
             {
@@ -338,26 +372,58 @@ public class MapProjectService
             }
         }
 
+        // The map's old content is gone by now, so nothing below may stop the rest: a step that fails is
+        // reported, and the others still run. Otherwise the user is left with half a project.
+
         // ordering runs once all imports exist, so root layers of different imports
         // can be placed relative to each other
-        await ApplyLayerOrders(replayed);
+        try
+        {
+            await ApplyLayerOrders(replayed);
+        }
+        catch (Exception ex)
+        {
+            result.NotRestored.Add(ex.Message);
+        }
 
         RestoreDrawingItems(project, result);
 
-        RestoreBaseMap(project);
+        TryRestore(result, () => RestoreBaseMap(project));
 
-        // by name, so it also reaches server layers the host application loads after the project
-        _map.SketchBar.Snapping.RestoreUncheckedLayerNames(project.SnapExcludedLayerNames);
-        _map.SketchBar.Snapping.IsDrawingsChecked = !project.SnapExcludesDrawings;
+        TryRestore(result, () => RestoreSnapping(project));
 
-        if (project.Extent is { } extent)
-            _map.ZoomToExtent(new BoundingBox(extent.XMin, extent.YMin, extent.XMax, extent.YMax), isExactExtent: true, isNewExtent: true);
-        else
-            _map.Refresh(false);
+        TryRestore(result, () => RestoreExtent(project));
 
         result.Succeeded = true;
 
         return result;
+    }
+
+    private static void TryRestore(MapProjectLoadResult result, Action restore)
+    {
+        try
+        {
+            restore();
+        }
+        catch (Exception ex)
+        {
+            result.NotRestored.Add(ex.Message);
+        }
+    }
+
+    private void RestoreSnapping(MapProject project)
+    {
+        // by name, so it also reaches server layers the host application loads after the project
+        _map.SketchBar.Snapping.RestoreUncheckedLayerNames(project.SnapExcludedLayerNames);
+        _map.SketchBar.Snapping.IsDrawingsChecked = !project.SnapExcludesDrawings;
+    }
+
+    private void RestoreExtent(MapProject project)
+    {
+        if (project.Extent is { } extent)
+            _map.ZoomToExtent(new BoundingBox(extent.XMin, extent.YMin, extent.XMax, extent.YMax), isExactExtent: true, isNewExtent: true);
+        else
+            _map.Refresh(false);
     }
 
     private void ClearProjectContent()
@@ -543,42 +609,47 @@ public class MapProjectService
 
     private IEnumerable<ILayer> CurrentLayerTree() => _map.Layers.SelectMany(FlattenIncludingGroups);
 
-    private static ILayer? MatchByName(List<ILayer> createdLayers, string layerName)
-        => createdLayers.FirstOrDefault(l => string.Equals(l.LayerName, layerName, StringComparison.Ordinal));
-
-    private void ApplyLayerStates(ImportedLayerEntry entry, List<ILayer> createdLayers)
+    private static void ApplyLayerStates(ReplayedImport import, MapProjectLoadResult result)
     {
         // groups first: setting IsVisible on a group cascades to every child
         // (BaseLayer.SetIsVisible), so doing it afterwards would overwrite the
         // per-sub-layer visibility restored below
-        foreach (var state in entry.GroupStates)
+        foreach (var (state, group) in import.Groups)
         {
-            var group = MatchByName(createdLayers, state.LayerName);
-
-            if (group is null)
-                continue;
-
             group.IsVisible = state.IsVisible;
             group.Opacity = state.Opacity;
         }
 
-        foreach (var state in entry.LayerStates)
+        foreach (var (state, layer) in import.Layers)
         {
-            var layer = MatchByName(createdLayers, state.LayerName);
-
-            if (layer is null)
-                continue;
-
             layer.IsVisible = state.IsVisible;
             layer.Opacity = state.Opacity;
 
             if (string.IsNullOrWhiteSpace(state.SldXml) || layer is not SymbolizableLayer symbolizable)
                 continue;
 
+            // the layer is there either way, drawn with the style its file gives it
+            if (!TryApplySavedStyle(symbolizable, state))
+                result.NotRestored.Add(layer.LayerName);
+        }
+    }
+
+    private static bool TryApplySavedStyle(SymbolizableLayer layer, LayerStateEntry state)
+    {
+        try
+        {
             var sld = SldHelper.Parse(state.SldXml);
 
-            if (sld is not null)
-                symbolizable.ApplySavedSld(sld, state.ActiveStyleName);
+            if (sld is null)
+                return false;
+
+            layer.ApplySavedSld(sld, state.ActiveStyleName);
+
+            return true;
+        }
+        catch (Exception)
+        {
+            return false;
         }
     }
 
@@ -588,26 +659,17 @@ public class MapProjectService
     /// lands on top (LayerManager.ArrangeTocOrder assigns max + 1), losing both the order of
     /// the imports and the order of sub-layers inside a group.
     /// </summary>
-    private async Task ApplyLayerOrders(List<(ImportedLayerEntry Entry, List<ILayer> Created)> replayed)
+    private async Task ApplyLayerOrders(List<ReplayedImport> replayed)
     {
+        var saved = replayed.SelectMany(r => r.Groups.Concat(r.Layers)).ToList();
+
         // project files written before ordering was persisted have TocOrder 0 throughout;
         // applying that would collapse every layer onto the same position
-        var hasOrder = replayed.Any(r => r.Entry.GroupStates.Any(s => s.TocOrder != 0) ||
-                                         r.Entry.LayerStates.Any(s => s.TocOrder != 0));
-
-        if (!hasOrder)
+        if (saved.All(s => s.State.TocOrder == 0))
             return;
 
-        foreach (var (entry, created) in replayed)
-        {
-            foreach (var state in entry.GroupStates.Concat(entry.LayerStates))
-            {
-                var layer = MatchByName(created, state.LayerName);
-
-                if (layer is not null)
-                    layer.TocOrder = state.TocOrder;
-            }
-        }
+        foreach (var (state, layer) in saved)
+            layer.TocOrder = state.TocOrder;
 
         // TocOrder is authoritative; ZIndex (render order) is derived from it
         _map.RequestRearrangeLayerOrders?.Invoke();
@@ -631,7 +693,11 @@ public class MapProjectService
                 var layer = DrawingItemLayer.Deserialize(entry.Name, entry.SerializedFeature);
 
                 if (layer is null)
+                {
+                    result.NotRestored.Add(entry.Name);
+
                     continue;
+                }
 
                 layer.IsVisible = entry.IsVisible;
                 layer.Opacity = entry.Opacity;
@@ -640,7 +706,7 @@ public class MapProjectService
             }
             catch (Exception)
             {
-                result.SkippedLayers.Add(entry.Name);
+                result.NotRestored.Add(entry.Name);
             }
         }
     }
@@ -649,10 +715,16 @@ public class MapProjectService
     {
         if (!string.IsNullOrWhiteSpace(project.BaseMapFullName))
         {
+            // a base map this application does not have leaves the current one
             var provider = _map.MapProviders?.FirstOrDefault(p => p.Is(project.BaseMapFullName));
 
             if (provider is not null)
                 _map.SetTileBaseMap(provider);
+        }
+        else if (_map.SelectedMapProvider is not null)
+        {
+            // saved with no base map: the one that is showing goes
+            _map.SelectedMapProvider = null;
         }
 
         _map.BaseMapSettings.BaseMapOpacity = project.BaseMapOpacity;

@@ -4816,4 +4816,10 @@
   <data name="mapPanel_overviewMap_hide" xml:space="preserve">
     <value>إخفاء خريطة النظرة العامة</value>
   </data>
+  <data name="message_project_notSaved" xml:space="preserve">
+    <value>تم حفظ المشروع، لكن تعذّر حفظ العناصر التالية فيه: {0}</value>
+  </data>
+  <data name="message_project_notRestored" xml:space="preserve">
+    <value>تم فتح المشروع، لكن تعذّرت استعادة العناصر التالية كما حُفظت: {0}</value>
+  </data>
 </root>
