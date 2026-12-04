@@ -133,7 +133,7 @@
     <value>دانلود تصاویر محدوده</value>
   </data>
   <data name="cmd_drawingLegendItem_duplicateFeature" xml:space="preserve">
-    <value>ایجاد کپی از عارضه</value>
+    <value>ایجاد رونوشت از عارضه</value>
   </data>
   <data name="cmd_drawingLegendItem_edit" xml:space="preserve">
     <value>ویرایش</value>
@@ -469,7 +469,7 @@
     <value>افزودن نقطه</value>
   </data>
   <data name="geometryDetails_currentPoint_copyCoordinate" xml:space="preserve">
-    <value>کپی مختصات</value>
+    <value>رونوشت مختصات</value>
   </data>
   <data name="geometryDetails_currentPoint_delete" xml:space="preserve">
     <value>حذف نقطه</value>
@@ -595,7 +595,7 @@
     <value>بزرگ‌نمایی روی تکهٔ جاری</value>
   </data>
   <data name="mapPanel_currentPoint_copyCoordinate" xml:space="preserve">
-    <value>کپی مختصات</value>
+    <value>رونوشت مختصات</value>
   </data>
   <data name="mapPanel_currentPoint_delete" xml:space="preserve">
     <value>حذف نقطه</value>
@@ -670,10 +670,10 @@
     <value>زیر نشانگر</value>
   </data>
   <data name="dialog_mgrs_copyCurrentPosition" xml:space="preserve">
-    <value>کپی موقعیت</value>
+    <value>رونوشت موقعیت</value>
   </data>
   <data name="dialog_mgrs_copy" xml:space="preserve">
-    <value>کپی مرجع</value>
+    <value>رونوشت مرجع</value>
   </data>
   <data name="dialog_mgrs_invalid" xml:space="preserve">
     <value>مرجع MGRS معتبر نیست</value>
@@ -952,7 +952,7 @@
     <value>زرد</value>
   </data>
   <data name="geometryDetails_copy" xml:space="preserve">
-    <value>کپی</value>
+    <value>رونوشت</value>
   </data>
   <data name="featureChanges_title" xml:space="preserve">
     <value>تغییرات عارضه</value>
@@ -1255,7 +1255,7 @@
     <value>محدوده‌های ذخیره شده</value>
   </data>
   <data name="cmd_contextMenu_copy" xml:space="preserve">
-    <value>کپی</value>
+    <value>رونوشت</value>
   </data>
   <data name="cmd_contextMenu_cut" xml:space="preserve">
     <value>برش</value>
@@ -2083,7 +2083,7 @@
     <value>Y (شمالی)</value>
   </data>
   <data name="dialog_goto_copy" xml:space="preserve">
-    <value>کپی مختصات</value>
+    <value>رونوشت مختصات</value>
   </data>
   <data name="dialog_goto_statusReady" xml:space="preserve">
     <value>آماده</value>
@@ -2137,7 +2137,7 @@
     <value>چشمک‌زدن روی نقشه</value>
   </data>
   <data name="identify_copyAttributes" xml:space="preserve">
-    <value>کپی ویژگی‌ها</value>
+    <value>رونوشت ویژگی‌ها</value>
   </data>
   <data name="identify_attribute" xml:space="preserve">
     <value>ویژگی</value>
@@ -3001,7 +3001,7 @@
     <value>سبک {0}</value>
   </data>
   <data name="layerStyles_copyTitle" xml:space="preserve">
-    <value>{0} (کپی)</value>
+    <value>{0} (رونوشت)</value>
   </data>
   <data name="layerStyles_adminBanner" xml:space="preserve">
     <value>کاربران با سبک پیش‌فرض شروع می‌کنند و در زبانهٔ سمبل‌گذاری یا از راهنمای نقشه می‌توانند سبک دیگری انتخاب کنند.</value>
@@ -3010,7 +3010,7 @@
     <value>افزودن</value>
   </data>
   <data name="layerStyles_copy" xml:space="preserve">
-    <value>کپی</value>
+    <value>رونوشت</value>
   </data>
   <data name="layerStyles_edit" xml:space="preserve">
     <value>ویرایش</value>
@@ -3223,7 +3223,7 @@
     <value>پاک کردن متن</value>
   </data>
   <data name="textMarker_tooltip_copyText" xml:space="preserve">
-    <value>کپی متن</value>
+    <value>رونوشت متن</value>
   </data>
   <data name="textMarker_tooltip_delete" xml:space="preserve">
     <value>حذف برچسب</value>
@@ -3586,13 +3586,13 @@
     <value>رمز عبور {0} بازنشانی شد. این رمز عبور جدید را به کاربر بدهید:</value>
   </data>
   <data name="dialog_generatedPassword_copy" xml:space="preserve">
-    <value>کپی رمز عبور</value>
+    <value>رونوشت رمز عبور</value>
   </data>
   <data name="dialog_generatedPassword_copied" xml:space="preserve">
-    <value>کپی شد. حافظهٔ موقت پس از ۶۰ ثانیه پاک می‌شود.</value>
+    <value>رونوشت گرفته شد. حافظهٔ موقت پس از ۶۰ ثانیه پاک می‌شود.</value>
   </data>
   <data name="dialog_generatedPassword_copyFailed" xml:space="preserve">
-    <value>حافظهٔ موقت در اختیار برنامهٔ دیگری است. رمز را انتخاب کنید و دستی کپی کنید.</value>
+    <value>حافظهٔ موقت در اختیار برنامهٔ دیگری است. رمز را انتخاب کنید و دستی از آن رونوشت بگیرید.</value>
   </data>
   <data name="dialog_generatedPassword_note" xml:space="preserve">
     <value>از کاربر بخواهید پس از ورود، این رمز عبور را تغییر دهد.</value>
@@ -3793,7 +3793,7 @@
     <value>جایگذاری داده</value>
   </data>
   <data name="ribbon_vector_pasteTooltip" xml:space="preserve">
-    <value>افزودن لایه از متن کپی‌شده: GeoJSON، TopoJSON، Esri JSON، KML، CSV یا TSV.</value>
+    <value>افزودن لایه از متن رونوشت‌شده: GeoJSON، TopoJSON، Esri JSON، KML، CSV یا TSV.</value>
   </data>
   <data name="cmd_legend_addData" xml:space="preserve">
     <value>افزودن داده</value>
@@ -4690,7 +4690,7 @@
     <value>چندضلعی یا حلقه بیرونی همراه با حفره‌هایش جابه‌جا می‌شود.</value>
   </data>
   <data name="geometryDetails_copyRows" xml:space="preserve">
-    <value>کپی همه سطرها</value>
+    <value>رونوشت همه سطرها</value>
   </data>
   <data name="geometryDetails_problems_title" xml:space="preserve">
     <value>مشکلات</value>
@@ -4705,19 +4705,19 @@
     <value>حفره بیرون از چندضلعی خود</value>
   </data>
   <data name="settings_clipboard_isLatitudeFirst" xml:space="preserve">
-    <value>ترتیب مولفه‌ها در کپی مختصات (Lat,Long)</value>
+    <value>ترتیب مولفه‌ها در رونوشت مختصات (Lat,Long)</value>
   </data>
   <data name="settings_clipboard_isLongitudeFirst" xml:space="preserve">
-    <value>ترتیب مولفه‌ها در کپی مختصات (Long,Lat)</value>
+    <value>ترتیب مولفه‌ها در رونوشت مختصات (Long,Lat)</value>
   </data>
   <data name="settings_clipboard_latLongPrecision" xml:space="preserve">
-    <value>تعداد رقم اعشار برای کپی طول و عرض جغرافیایی</value>
+    <value>تعداد رقم اعشار برای رونوشت طول و عرض جغرافیایی</value>
   </data>
   <data name="settings_clipboard_xyPrecision" xml:space="preserve">
-    <value>تعداد رقم اعشار برای کپی x,y</value>
+    <value>تعداد رقم اعشار برای رونوشت x,y</value>
   </data>
   <data name="settings_copyCoordinateHeader" xml:space="preserve">
-    <value>تنظیمات کپی مختصات به کلیپ‌بورد</value>
+    <value>تنظیمات رونوشت مختصات به کلیپ‌بورد</value>
   </data>
   <data name="settings_identifyHeader" xml:space="preserve">
     <value>تنظیمات ابزار شناسایی عارضه</value>

@@ -9,7 +9,9 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/IRI.Maptor.Converters.xaml"/>
-                <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.All.xaml"/>
+                <!--only the on-map brushes, not Controls.All.xaml: the plate needs nothing else, and it
+                    then also loads in a host that has not merged the control styles-->
+                <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Brushes.OnMap.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
         </ResourceDictionary>
@@ -49,18 +51,43 @@
 
         <!--Folds the overview away and brings it back. It sits in the corner of the plate that is in
             the corner of the map (set in code from how the host aligns this control), so it does not
-            move when the plate goes. Faint at rest over the open plate, like the scale bar's button;
-            on its own it is all there is, and is fully drawn.-->
-        <ToggleButton x:Name="toggle" Width="22" Height="22" Margin="3"
+            move when the plate goes. A small round on-map surface with a dark glyph, readable on any
+            base map; the glyph is half the circle wide, so its arrows keep clear of the edge. Faint at
+            rest over the open plate; on its own it is all there is, and is fully drawn.-->
+        <ToggleButton x:Name="toggle" Width="24" Height="24" Margin="4"
                       HorizontalAlignment="Left" VerticalAlignment="Bottom"
                       IsChecked="{Binding ElementName=layoutRoot, Path=IsExpanded, Mode=TwoWay}">
             <ToggleButton.Style>
-                <Style TargetType="ToggleButton" BasedOn="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}">
+                <Style TargetType="ToggleButton">
+                    <Setter Property="Cursor" Value="Hand"/>
                     <Setter Property="Opacity" Value="1"/>
+                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                    <Setter Property="Background" Value="{DynamicResource IRI.Maptor.Brushes.OnMap.Surface}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource IRI.Maptor.Brushes.OnMap.Border}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.OnMap.Text}"/>
                     <Setter Property="ToolTip" Value="{Binding [mapPanel_overviewMap_show], Source={StaticResource Localization}}"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border x:Name="chrome" CornerRadius="12" BorderThickness="1" SnapsToDevicePixels="True"
+                                        Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="chrome" Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsKeyboardFocused" Value="True">
+                                        <Setter TargetName="chrome" Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                                        <Setter TargetName="chrome" Property="BorderThickness" Value="2"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
                     <Style.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter Property="Opacity" Value="0.55"/>
+                            <Setter Property="Opacity" Value="0.7"/>
                             <Setter Property="ToolTip" Value="{Binding [mapPanel_overviewMap_hide], Source={StaticResource Localization}}"/>
                         </Trigger>
                         <DataTrigger Binding="{Binding ElementName=layoutRoot, Path=IsMouseOver}" Value="True">
@@ -72,20 +99,19 @@
                     </Style.Triggers>
                 </Style>
             </ToggleButton.Style>
-            <Viewbox>
-                <iconPacks:PackIconMaterial>
-                    <iconPacks:PackIconMaterial.Style>
-                        <Style TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}">
-                            <Setter Property="Kind" Value="MapOutline"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding ElementName=layoutRoot, Path=IsExpanded}" Value="True">
-                                    <Setter Property="Kind" Value="ArrowCollapse"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </iconPacks:PackIconMaterial.Style>
-                </iconPacks:PackIconMaterial>
-            </Viewbox>
+            <iconPacks:PackIconMaterial Width="12" Height="12" FlowDirection="LeftToRight"
+                                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}">
+                <iconPacks:PackIconMaterial.Style>
+                    <Style TargetType="iconPacks:PackIconMaterial">
+                        <Setter Property="Kind" Value="MapOutline"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=layoutRoot, Path=IsExpanded}" Value="True">
+                                <Setter Property="Kind" Value="ArrowCollapse"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </iconPacks:PackIconMaterial.Style>
+            </iconPacks:PackIconMaterial>
         </ToggleButton>
     </Grid>
 </UserControl>
