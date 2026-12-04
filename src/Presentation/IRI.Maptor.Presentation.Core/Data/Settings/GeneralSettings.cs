@@ -21,6 +21,10 @@ public class GeneralSettings : IGeneralSettings
 
     public bool CoordinatePanel_ShowCoordinatePanel { get; set; } = true;
 
+    public bool OverviewMap_ShowOverviewMap { get; set; } = true;
+
+    public bool OverviewMap_IsExpanded { get; set; } = true;
+
     public bool CoordinatePanel_ShowMgrs { get; set; } = false;
 
     public CoordinateDisplayMode CoordinatePanel_DisplayMode { get; set; } = CoordinateDisplayMode.GeodeticDecimal;

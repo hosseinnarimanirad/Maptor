@@ -50,6 +50,26 @@ public class GeneralSettingsModel : Notifier, IGeneralSettings
         }
     }
 
+    public bool OverviewMap_ShowOverviewMap
+    {
+        get => _settings.OverviewMap_ShowOverviewMap;
+        set
+        {
+            _settings.OverviewMap_ShowOverviewMap = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    public bool OverviewMap_IsExpanded
+    {
+        get => _settings.OverviewMap_IsExpanded;
+        set
+        {
+            _settings.OverviewMap_IsExpanded = value;
+            RaisePropertyChanged();
+        }
+    }
+
     public bool Scalebar_ShowScaleValue
     {
         get => _settings.Scalebar_ShowScaleValue;

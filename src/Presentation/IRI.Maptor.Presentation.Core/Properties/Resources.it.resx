@@ -4807,4 +4807,13 @@
   <data name="sketchBar_snapping_kind_perpendicular" xml:space="preserve">
     <value>Perpendicolare</value>
   </data>
+  <data name="ribbon_display_showOverviewMap" xml:space="preserve">
+    <value>Mostra mappa d'insieme</value>
+  </data>
+  <data name="mapPanel_overviewMap_show" xml:space="preserve">
+    <value>Mostra mappa d'insieme</value>
+  </data>
+  <data name="mapPanel_overviewMap_hide" xml:space="preserve">
+    <value>Nascondi mappa d'insieme</value>
+  </data>
 </root>

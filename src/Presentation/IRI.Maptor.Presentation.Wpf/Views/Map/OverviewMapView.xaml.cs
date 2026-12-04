@@ -39,6 +39,10 @@ public partial class OverviewMapView : UserControl
 
         Loaded += (_, _) =>
         {
+            // the corner of the plate that lies in the corner of the map, from how the host aligns this control
+            toggle.HorizontalAlignment = HorizontalAlignment == HorizontalAlignment.Right ? HorizontalAlignment.Right : HorizontalAlignment.Left;
+            toggle.VerticalAlignment = VerticalAlignment == VerticalAlignment.Top ? VerticalAlignment.Top : VerticalAlignment.Bottom;
+
             Attach(DataContext as OverviewMapViewModel);
 
             // the map may have had its extent before this was on the screen
@@ -155,6 +159,25 @@ public partial class OverviewMapView : UserControl
 
     #endregion
 
+    /// <summary>
+    /// Whether the overview is open. Folded, only its button is left on the map and nothing is drawn or fetched.
+    /// Two-way by default, so a host binds it to the setting that remembers it.
+    /// </summary>
+    public bool IsExpanded
+    {
+        get => (bool)GetValue(IsExpandedProperty);
+        set => SetValue(IsExpandedProperty, value);
+    }
+
+    public static readonly DependencyProperty IsExpandedProperty = DependencyProperty.Register(
+        nameof(IsExpanded), typeof(bool), typeof(OverviewMapView),
+        new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, (d, e) =>
+        {
+            // opened again: the main map may have moved meanwhile
+            if ((bool)e.NewValue)
+                ((OverviewMapView)d).Draw();
+        }));
+
     private void Attach(OverviewMapViewModel? viewModel)
     {
         if (ReferenceEquals(viewModel, _viewModel))
@@ -184,6 +207,10 @@ public partial class OverviewMapView : UserControl
         try
         {
             var version = ++_version;
+
+            // folded away: nothing to draw, and no tile is asked for
+            if (!IsExpanded)
+                return;
 
             var layout = _viewModel?.Layout;
             var provider = _viewModel?.Provider;

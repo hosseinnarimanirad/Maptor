@@ -12596,5 +12596,32 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("settings_mapDisplay_gridVerticalSideValues", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show overview map.
+        /// </summary>
+        public static string ribbon_display_showOverviewMap {
+            get {
+                return ResourceManager.GetString("ribbon_display_showOverviewMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show overview map.
+        /// </summary>
+        public static string mapPanel_overviewMap_show {
+            get {
+                return ResourceManager.GetString("mapPanel_overviewMap_show", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hide overview map.
+        /// </summary>
+        public static string mapPanel_overviewMap_hide {
+            get {
+                return ResourceManager.GetString("mapPanel_overviewMap_hide", resourceCulture);
+            }
+        }
     }
 }

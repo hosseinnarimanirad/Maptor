@@ -4807,4 +4807,13 @@
   <data name="sketchBar_snapping_kind_perpendicular" xml:space="preserve">
     <value>垂直</value>
   </data>
+  <data name="ribbon_display_showOverviewMap" xml:space="preserve">
+    <value>显示鹰眼图</value>
+  </data>
+  <data name="mapPanel_overviewMap_show" xml:space="preserve">
+    <value>显示鹰眼图</value>
+  </data>
+  <data name="mapPanel_overviewMap_hide" xml:space="preserve">
+    <value>隐藏鹰眼图</value>
+  </data>
 </root>

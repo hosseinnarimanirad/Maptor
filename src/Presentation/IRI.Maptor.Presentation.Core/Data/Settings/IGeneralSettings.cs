@@ -23,6 +23,12 @@ public interface IGeneralSettings
 
     bool CoordinatePanel_ShowCoordinatePanel { get; set; }
 
+    /// <summary>Whether the map has an overview map at all (the plate, or its button when folded).</summary>
+    bool OverviewMap_ShowOverviewMap { get; set; }
+
+    /// <summary>Whether the overview map is open; folded, only its button is on the map.</summary>
+    bool OverviewMap_IsExpanded { get; set; }
+
     /// <summary>
     /// Whether the coordinate panel shows the MGRS reference beside the coordinates. Off by
     /// default: MGRS is a military grid, not something most maps need on screen.

@@ -1,36 +1,91 @@
 <UserControl x:Class="IRI.Maptor.Presentation.Wpf.Controls.OverviewMapView" x:Name="layoutRoot"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             Width="220" Height="160"
-             FlowDirection="LeftToRight"
+             xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              SnapsToDevicePixels="True" UseLayoutRounding="True">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/IRI.Maptor.Converters.xaml"/>
+                <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.All.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
 
-    <!--The plate: a themed surface with an accent edge, the same as the scale bar and the coordinate
-        panel it shares the map with. The picture is clipped to the plate's rounded corners in code.-->
     <Grid>
-        <Border CornerRadius="3" Background="{DynamicResource MahApps.Brushes.Gray10}"/>
+        <!--The plate: a themed surface with an accent edge, the same as the scale bar and the coordinate
+            panel it shares the map with. Left to right whatever the window is: it is a map. The picture
+            is clipped to the plate's rounded corners in code.-->
+        <Grid x:Name="plate" Width="220" Height="160" FlowDirection="LeftToRight"
+              Visibility="{Binding ElementName=layoutRoot, Path=IsExpanded, Converter={StaticResource boolToVisibilityConverter}}">
+            <Border CornerRadius="3" Background="{DynamicResource MahApps.Brushes.Gray10}"/>
 
-        <!--Transparent, not null: the whole picture takes the mouse (a click centres the main map,
-            a drag carries the view rectangle), also where no tile is drawn.-->
-        <Grid x:Name="picture" Margin="1" Background="Transparent" Cursor="Hand">
-            <!--the base map tiles, placed in code; what is under them shows where a tile is missing
-                and when the map has no base map-->
-            <Canvas x:Name="tiles" ClipToBounds="True" IsHitTestVisible="False"/>
+            <!--Transparent, not null: the whole picture takes the mouse (a click centres the main map,
+                a drag carries the view rectangle), also where no tile is drawn.-->
+            <Grid x:Name="picture" Margin="1" Background="Transparent" Cursor="Hand">
+                <!--the base map tiles, placed in code; what is under them shows where a tile is missing
+                    and when the map has no base map-->
+                <Canvas x:Name="tiles" ClipToBounds="True" IsHitTestVisible="False"/>
 
-            <!--the main map's view-->
-            <Canvas ClipToBounds="True" IsHitTestVisible="False">
-                <!--a light line under the accent one, so the rectangle shows on dark and on light maps-->
-                <Rectangle x:Name="viewHalo" StrokeThickness="3.5" RadiusX="1" RadiusY="1"
-                           Stroke="{DynamicResource IRI.Maptor.Brushes.OnMap.HandleFill}" Opacity="0.85"
-                           Visibility="Collapsed"/>
-                <Rectangle x:Name="viewRectangle" StrokeThickness="1.5" RadiusX="1" RadiusY="1"
-                           Stroke="{DynamicResource MahApps.Brushes.Highlight}"
-                           Fill="{DynamicResource MahApps.Brushes.Accent4}"
-                           Visibility="Collapsed"/>
-            </Canvas>
+                <!--the main map's view-->
+                <Canvas ClipToBounds="True" IsHitTestVisible="False">
+                    <!--a light line under the accent one, so the rectangle shows on dark and on light maps-->
+                    <Rectangle x:Name="viewHalo" StrokeThickness="3.5" RadiusX="1" RadiusY="1"
+                               Stroke="{DynamicResource IRI.Maptor.Brushes.OnMap.HandleFill}" Opacity="0.85"
+                               Visibility="Collapsed"/>
+                    <Rectangle x:Name="viewRectangle" StrokeThickness="1.5" RadiusX="1" RadiusY="1"
+                               Stroke="{DynamicResource MahApps.Brushes.Highlight}"
+                               Fill="{DynamicResource MahApps.Brushes.Accent4}"
+                               Visibility="Collapsed"/>
+                </Canvas>
+            </Grid>
+
+            <Border CornerRadius="3" BorderThickness="1" IsHitTestVisible="False"
+                    BorderBrush="{DynamicResource MahApps.Brushes.Accent}"/>
         </Grid>
 
-        <Border CornerRadius="3" BorderThickness="1" IsHitTestVisible="False"
-                BorderBrush="{DynamicResource MahApps.Brushes.Accent}"/>
+        <!--Folds the overview away and brings it back. It sits in the corner of the plate that is in
+            the corner of the map (set in code from how the host aligns this control), so it does not
+            move when the plate goes. Faint at rest over the open plate, like the scale bar's button;
+            on its own it is all there is, and is fully drawn.-->
+        <ToggleButton x:Name="toggle" Width="22" Height="22" Margin="3"
+                      HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                      IsChecked="{Binding ElementName=layoutRoot, Path=IsExpanded, Mode=TwoWay}">
+            <ToggleButton.Style>
+                <Style TargetType="ToggleButton" BasedOn="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}">
+                    <Setter Property="Opacity" Value="1"/>
+                    <Setter Property="ToolTip" Value="{Binding [mapPanel_overviewMap_show], Source={StaticResource Localization}}"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Opacity" Value="0.55"/>
+                            <Setter Property="ToolTip" Value="{Binding [mapPanel_overviewMap_hide], Source={StaticResource Localization}}"/>
+                        </Trigger>
+                        <DataTrigger Binding="{Binding ElementName=layoutRoot, Path=IsMouseOver}" Value="True">
+                            <Setter Property="Opacity" Value="1"/>
+                        </DataTrigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter Property="Opacity" Value="1"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ToggleButton.Style>
+            <Viewbox>
+                <iconPacks:PackIconMaterial>
+                    <iconPacks:PackIconMaterial.Style>
+                        <Style TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}">
+                            <Setter Property="Kind" Value="MapOutline"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=layoutRoot, Path=IsExpanded}" Value="True">
+                                    <Setter Property="Kind" Value="ArrowCollapse"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </iconPacks:PackIconMaterial.Style>
+                </iconPacks:PackIconMaterial>
+            </Viewbox>
+        </ToggleButton>
     </Grid>
 </UserControl>
