@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 using IRI.Maptor.Presentation.Core.Localization;
 using MahApps.Metro.IconPacks;
@@ -98,6 +99,27 @@ public class LegendToggleCommand : LegendCommandBase
          });
 
         return result;
+    }
+
+    /// <summary>
+    /// Switches the label of <paramref name="layer"/> on or off from code (a project that is opened), and
+    /// keeps the layer's label toggle in step with it: the toggle remembers its own state, so setting the
+    /// label alone would leave the button showing the old one. A layer without a label is left alone.
+    /// The layer is drawn again only when its toggle changes; a caller that changes more refreshes the map itself.
+    /// </summary>
+    public static void SetLayerLabel(SymbolizableLayer layer, bool isOn)
+    {
+        var label = layer.GetDefaultLabelParams();
+
+        if (label is null)
+            return;
+
+        label.IsSelected = isOn;
+
+        var toggle = layer.Commands?.OfType<LegendToggleCommand>().FirstOrDefault();
+
+        if (toggle is not null && toggle.IsSelected != isOn)
+            toggle.IsSelected = isOn;
     }
 
     //private static void Map_OnZoomChanged(object? sender, double e)

@@ -23,4 +23,10 @@ public class ServerLayerOverride
     /// Restored when the SLD still has it, else the default style is drawn.
     /// </summary>
     public string? ActiveStyleName { get; set; }
+
+    /// <summary>
+    /// The layer's label switch (the legend's label toggle). Null for a layer without a label, and in a
+    /// project saved before the switch was saved: the label is then left as the server's style has it.
+    /// </summary>
+    public bool? IsLabelOn { get; set; }
 }

@@ -293,6 +293,12 @@ public static class SldExtensions
     /// <summary>The width in pixels past which a label is broken into lines (the name GeoServer uses).</summary>
     public const string VendorAutoWrap = SldLabelPlacement.VendorAutoWrap;
 
+    /// <summary>"false": the label is switched off (the legend's label toggle). Written only then; other tools ignore it.</summary>
+    public const string VendorLabelVisible = "maptor:visible";
+
+    /// <summary>"true": the label is right to left, which also writes its numbers in the script's digits. Written only then.</summary>
+    public const string VendorRightToLeft = "maptor:rightToLeft";
+
     public static ISymbolizer Parse(TextSymbolizer textSymbolizer)
     {
         var font = textSymbolizer.Font ?? new Font();
@@ -302,7 +308,11 @@ public static class SldExtensions
 
         // the label point of any geometry: AsPoint() threw for a line or a polygon, which took
         // the whole layer's picture with it
-        var labelParameters = VisualParameters.CreateLabel(ScaleInterval.All, (int)font.FontSizeValue, new SolidColorBrush(fillColor), new FontFamily(font.FontFamilyValue), geometry => geometry.GetCentroidPlusPoint(), isRtl: false);
+        var labelParameters = VisualParameters.CreateLabel(ScaleInterval.All, (int)font.FontSizeValue, new SolidColorBrush(fillColor), new FontFamily(font.FontFamilyValue), geometry => geometry.GetCentroidPlusPoint(), isRtl: HasVendorOption(textSymbolizer, VendorRightToLeft, "true"));
+
+        // on unless it says otherwise, as every label of an SLD written elsewhere is
+        if (HasVendorOption(textSymbolizer, VendorLabelVisible, "false"))
+            labelParameters.IsSelected = false;
 
         // a font that does not say its weight keeps the render strategy's own (see VisualParameters.FontWeight)
         if (font.GetParameter(SldHelper.CssParameter_FontWeight) is not null)
@@ -335,6 +345,9 @@ public static class SldExtensions
 
     private static string? GetVendorOption(TextSymbolizer textSymbolizer, string name)
         => textSymbolizer.VendorOptions?.LastOrDefault(o => string.Equals(o.Name, name, StringComparison.OrdinalIgnoreCase))?.Value?.Trim();
+
+    private static bool HasVendorOption(TextSymbolizer textSymbolizer, string name, string value)
+        => string.Equals(GetVendorOption(textSymbolizer, name), value, StringComparison.OrdinalIgnoreCase);
 
     private static double? ReadNumber(string? value)
         => double.TryParse(value?.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var number) && double.IsFinite(number) ? number : null;
@@ -511,7 +524,7 @@ public static class SldExtensions
             case IRI.Maptor.Presentation.Core.SpatialModelMode.Polygon:
                 return new PolygonSymbolizer
                 {
-                    Fill = CreateFill(param.Fill),
+                    Fill = CreateFill(param.Fill, param.Opacity),
                     Stroke = CreateStroke(param)
                 };
 
@@ -527,7 +540,7 @@ public static class SldExtensions
         {
             return new PolygonSymbolizer
             {
-                Fill = CreateFill(param.Fill),
+                Fill = CreateFill(param.Fill, param.Opacity),
                 Stroke = CreateStroke(param)
             };
         }
@@ -560,7 +573,7 @@ public static class SldExtensions
                     new Mark
                     {
                         WellKnownName = WellKnownMark.circle.ToString(),
-                        Fill = CreateFill(param.Fill),
+                        Fill = CreateFill(param.Fill, param.Opacity),
                         Stroke = CreateStroke(param)
                     }
                 }
@@ -600,7 +613,21 @@ public static class SldExtensions
         if (param.LabelPlacement is { } placement)
             WriteLabelPlacement(result, placement);
 
+        // only what differs from a label read from an SLD without these options (on, left to right)
+        if (!param.IsSelected)
+            AddVendorOption(result, VendorLabelVisible, "false");
+
+        if (param.IsRtl)
+            AddVendorOption(result, VendorRightToLeft, "true");
+
         return result;
+    }
+
+    private static void AddVendorOption(TextSymbolizer textSymbolizer, string name, string value)
+    {
+        textSymbolizer.VendorOptions ??= new List<VendorOption>();
+
+        textSymbolizer.VendorOptions.Add(new VendorOption { Name = name, Value = value });
     }
 
     /// <summary>The vendor options read and written for a label's placement.</summary>
@@ -611,7 +638,8 @@ public static class SldExtensions
 
     private static string FormatNumber(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
 
-    internal static Fill CreateFill(Brush? brush)
+    /// <summary><paramref name="opacity"/> is the symbol's own opacity: SLD has no place for it, so it is written into the fill's.</summary>
+    internal static Fill CreateFill(Brush? brush, double opacity = 1)
     {
         var color = (brush as SolidColorBrush)?.Color ?? Colors.Transparent;
         return new Fill
@@ -619,7 +647,7 @@ public static class SldExtensions
             CssParameters = new List<CssParameter>
             {
                 new CssParameter { Name = SldHelper.CssParameter_Fill, Value = ToRgbHex(color) },
-                new CssParameter { Name = SldHelper.CssParameter_FillOpacity, Value = ToOpacity(color.A) }
+                new CssParameter { Name = SldHelper.CssParameter_FillOpacity, Value = ToOpacity(color.A, opacity) }
             }
         };
     }
@@ -632,7 +660,7 @@ public static class SldExtensions
         {
             new CssParameter { Name = SldHelper.CssParameter_Stroke, Value = ToRgbHex(color) },
             new CssParameter { Name = SldHelper.CssParameter_StrokeWidth, Value = Math.Max(0, param.StrokeThickness).ToString("0.##", CultureInfo.InvariantCulture) },
-            new CssParameter { Name = SldHelper.CssParameter_StrokeOpacity, Value = ToOpacity(color.A) },
+            new CssParameter { Name = SldHelper.CssParameter_StrokeOpacity, Value = ToOpacity(color.A, param.Opacity) },
             new CssParameter { Name = SldHelper.CssParameter_StrokeLineCap, Value = Parse(param.PenDashCap).ToString().ToLowerInvariant() },
             new CssParameter { Name = SldHelper.CssParameter_StrokeLineJoin, Value = Parse(param.PenLineJoin).ToString().ToLowerInvariant() }
         };
@@ -690,9 +718,12 @@ public static class SldExtensions
         return $"#{color.R:X2}{color.G:X2}{color.B:X2}";
     }
 
-    private static string ToOpacity(byte alpha)
+    // three decimals: two do not give every alpha back (80 came back as 79)
+    private static string ToOpacity(byte alpha, double symbolOpacity = 1)
     {
-        return (alpha / 255.0).ToString("0.##", CultureInfo.InvariantCulture);
+        var opacity = double.IsFinite(symbolOpacity) ? Math.Clamp(symbolOpacity, 0, 1) : 1;
+
+        return (alpha / 255.0 * opacity).ToString("0.###", CultureInfo.InvariantCulture);
     }
 
     private static Sld_StrokeLineJoin Parse(this System.Windows.Media.PenLineJoin penLineJoin)

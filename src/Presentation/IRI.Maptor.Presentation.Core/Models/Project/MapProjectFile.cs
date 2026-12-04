@@ -32,10 +32,40 @@ public static class MapProjectFile
         return JsonSerializer.Deserialize<MapProject>(json, _options);
     }
 
+    /// <summary>
+    /// Writes the project beside <paramref name="path"/> first and puts it in place only once it is
+    /// complete, so a save that fails half way (a full disk, a crash) leaves the project that was there.
+    /// </summary>
     public static void Save(string path, MapProject project)
     {
         var json = JsonSerializer.Serialize(project, _options);
 
-        File.WriteAllText(path, json);
+        // in the same folder: moving it into place is then a rename, not a second copy
+        var unfinished = path + ".saving";
+
+        try
+        {
+            File.WriteAllText(unfinished, json);
+
+            File.Move(unfinished, path, overwrite: true);
+        }
+        catch
+        {
+            TryDelete(unfinished);
+
+            throw;
+        }
+    }
+
+    private static void TryDelete(string path)
+    {
+        try
+        {
+            File.Delete(path);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            // the save has already failed and its error is the one to report
+        }
     }
 }
