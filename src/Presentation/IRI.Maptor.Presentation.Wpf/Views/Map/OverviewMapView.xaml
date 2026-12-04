@@ -10,7 +10,9 @@
     <Grid>
         <Border CornerRadius="3" Background="{DynamicResource MahApps.Brushes.Gray10}"/>
 
-        <Grid x:Name="picture" Margin="1">
+        <!--Transparent, not null: the whole picture takes the mouse (a click centres the main map,
+            a drag carries the view rectangle), also where no tile is drawn.-->
+        <Grid x:Name="picture" Margin="1" Background="Transparent" Cursor="Hand">
             <!--the base map tiles, placed in code; what is under them shows where a tile is missing
                 and when the map has no base map-->
             <Canvas x:Name="tiles" ClipToBounds="True" IsHitTestVisible="False"/>

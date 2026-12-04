@@ -79,6 +79,25 @@ public class OverviewMapViewModel : Notifier
         Changed?.Invoke();
     }
 
+    /// <summary>Raised with the Web Mercator point the main map is asked to centre on.</summary>
+    public event Action<Point>? CentreRequested;
+
+    /// <summary>
+    /// Centres the main map on what is under a pixel of the overview (a click on it, or where the view rectangle
+    /// was dropped). A pixel outside the overview counts as the nearest one on its edge. Nothing without a layout.
+    /// </summary>
+    public void CentreMainMapAt(double left, double top)
+    {
+        if (Layout is not { } layout)
+            return;
+
+        var point = layout.ToMap(Math.Max(0, Math.Min(_width, left)), Math.Max(0, Math.Min(_height, top)));
+
+        CentreRequested?.Invoke(point);
+
+        Map?.PanTo(point, null);
+    }
+
     private void OnMapPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName != nameof(MapViewModelBase.SelectedMapProvider))

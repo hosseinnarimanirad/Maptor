@@ -53,7 +53,107 @@ public partial class OverviewMapView : UserControl
 
             _viewModel?.SetSize(e.NewSize.Width, e.NewSize.Height);
         };
+
+        picture.MouseLeftButtonDown += OnPressed;
+        picture.MouseMove += OnMoved;
+        picture.MouseLeftButtonUp += OnReleased;
+        picture.LostMouseCapture += (_, _) => EndCarry(apply: false);
+
+        // the wheel over the overview is not a zoom of anything, and must not scroll what the map sits in
+        picture.MouseWheel += (_, e) => e.Handled = true;
     }
+
+    #region Click and drag
+
+    // While the left button is down the view rectangle is carried by the pointer; the main map moves when it is
+    // let go. A press on the rectangle keeps the grip where it was taken; a press beside it brings the rectangle's
+    // middle under the pointer, so a plain click centres the main map there.
+    private bool _isCarrying;
+    private Vector _grip;
+
+    private void OnPressed(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if (_viewModel?.Layout is not { } layout)
+            return;
+
+        var pointer = e.GetPosition(picture);
+
+        var centre = new Point(layout.ViewLeft + layout.ViewWidth / 2, layout.ViewTop + layout.ViewHeight / 2);
+
+        var isOnView = layout.ShowsView
+            && pointer.X >= layout.ViewLeft && pointer.X <= layout.ViewLeft + layout.ViewWidth
+            && pointer.Y >= layout.ViewTop && pointer.Y <= layout.ViewTop + layout.ViewHeight;
+
+        _grip = isOnView ? centre - pointer : new Vector();
+
+        _isCarrying = true;
+
+        picture.CaptureMouse();
+
+        CarryTo(pointer, layout);
+
+        e.Handled = true;
+    }
+
+    private void OnMoved(object sender, System.Windows.Input.MouseEventArgs e)
+    {
+        if (_isCarrying && _viewModel?.Layout is { } layout)
+            CarryTo(e.GetPosition(picture), layout);
+    }
+
+    private void OnReleased(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if (!_isCarrying)
+            return;
+
+        var centre = CarriedCentre(e.GetPosition(picture));
+
+        EndCarry(apply: true);
+
+        _viewModel?.CentreMainMapAt(centre.X, centre.Y);
+
+        e.Handled = true;
+    }
+
+    // the middle of the carried rectangle, kept on the picture
+    private Point CarriedCentre(Point pointer)
+    {
+        var centre = pointer + _grip;
+
+        return new Point(
+            Math.Max(0, Math.Min(picture.ActualWidth, centre.X)),
+            Math.Max(0, Math.Min(picture.ActualHeight, centre.Y)));
+    }
+
+    private void CarryTo(Point pointer, OverviewMapLayout layout)
+    {
+        if (!layout.ShowsView)
+            return;
+
+        var centre = CarriedCentre(pointer);
+
+        foreach (var rectangle in new[] { viewHalo, viewRectangle })
+        {
+            Canvas.SetLeft(rectangle, centre.X - layout.ViewWidth / 2);
+            Canvas.SetTop(rectangle, centre.Y - layout.ViewHeight / 2);
+        }
+    }
+
+    private void EndCarry(bool apply)
+    {
+        if (!_isCarrying)
+            return;
+
+        _isCarrying = false;
+
+        picture.ReleaseMouseCapture();
+
+        // given up (capture lost): the rectangle goes back to where the main map is
+        if (!apply)
+            PlaceView(_viewModel?.Layout);
+    }
+
+    #endregion
 
     private void Attach(OverviewMapViewModel? viewModel)
     {
@@ -88,7 +188,9 @@ public partial class OverviewMapView : UserControl
             var layout = _viewModel?.Layout;
             var provider = _viewModel?.Provider;
 
-            PlaceView(layout);
+            // a rectangle in the user's hand stays there
+            if (!_isCarrying)
+                PlaceView(layout);
 
             // another base map: none of the tiles shown belong to it
             if (!ReferenceEquals(provider, _shownProvider))

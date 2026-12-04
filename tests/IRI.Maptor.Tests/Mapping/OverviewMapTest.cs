@@ -113,6 +113,42 @@ public class OverviewMapTest
     }
 
     [Fact]
+    public void CentringAtAPixel_AsksForThePointUnderIt_AndKeepsToTheOverview()
+    {
+        var viewModel = new OverviewMapViewModel();
+
+        Point? asked = null;
+        viewModel.CentreRequested += point => asked = point;
+
+        // no layout yet: nothing to ask for
+        viewModel.CentreMainMapAt(10, 10);
+        Assert.Null(asked);
+
+        var main = MainView(8.5, 47.4, 12);
+        viewModel.Update(main);
+
+        var layout = viewModel.Layout!;
+
+        // the middle of the rectangle is where the main map already is
+        viewModel.CentreMainMapAt(layout.ViewLeft + layout.ViewWidth / 2, layout.ViewTop + layout.ViewHeight / 2);
+
+        Assert.Equal(main.Center.X, asked!.X, 3);
+        Assert.Equal(main.Center.Y, asked.Y, 3);
+
+        // the top left pixel is the overview's top left corner
+        viewModel.CentreMainMapAt(0, 0);
+
+        Assert.Equal(layout.Extent.XMin, asked!.X, 3);
+        Assert.Equal(layout.Extent.YMax, asked.Y, 3);
+
+        // beyond the overview: the nearest point on its edge
+        viewModel.CentreMainMapAt(-500, 5000);
+
+        Assert.Equal(layout.Extent.XMin, asked!.X, 3);
+        Assert.Equal(layout.Extent.YMin, asked.Y, 3);
+    }
+
+    [Fact]
     public void TheViewModel_FollowsTheExtentAndTheSize()
     {
         var viewModel = new OverviewMapViewModel();
