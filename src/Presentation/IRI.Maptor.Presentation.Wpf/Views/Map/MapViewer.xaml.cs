@@ -145,6 +145,10 @@ public partial class MapViewer : NotifiableUserControl
 
     TranslateTransform panTransformForPoints = new TranslateTransform();
 
+    // what is placed by map coordinates (layer pictures, tiles, tile borders) is drawn through this, not through
+    // viewTransform: see MapPlacement for why. viewTransform stays the one for calculations.
+    private MapPlacement _placement;
+
     //private System.Net.WebProxy? _proxy;
 
     //public System.Net.WebProxy? Proxy
@@ -561,6 +565,8 @@ public partial class MapViewer : NotifiableUserControl
         this.viewTransform.Children.Add(panTransform);
 
         this.viewTransform.Children.Add(zoomTransform);
+
+        _placement = new MapPlacement(panTransform, zoomTransform);
 
         this.mapView.MouseDown += MapView_MiddleButtonDown;
 
@@ -1994,32 +2000,8 @@ public partial class MapViewer : NotifiableUserControl
 
     #endregion
 
-    private Geometry/*RectangleGeometry */ ParseToRectangleGeometry(sb.BoundingBox mapBoundingBox)
-    {
-        // approach #1: this approach produce gaps between tiles for +20 zooms 
-
-        //var p1 = mapBoundingBox.TopLeft.AsWpfPoint();
-        //var p2 = mapBoundingBox.BottomRight.AsWpfPoint();
-        //RectangleGeometry geometry = new RectangleGeometry(new Rect(p1, p2), 0, 0, viewTransform);
-        //return geometry;
-
-        // Use PathGeometry with explicit corners to avoid Rect's X+Width/Y+Height
-        // floating-point associativity - same coordinate must render at same position
-        // for adjacent tiles (Rect computes Right=X+Width which can drift from XMax)
-        var pf = new PathFigure
-        {
-            StartPoint = new System.Windows.Point(mapBoundingBox.XMin, mapBoundingBox.YMax),
-            IsClosed = true
-        };
-        pf.Segments.Add(new LineSegment(new System.Windows.Point(mapBoundingBox.XMax, mapBoundingBox.YMax), true));
-        pf.Segments.Add(new LineSegment(new System.Windows.Point(mapBoundingBox.XMax, mapBoundingBox.YMin), true));
-        pf.Segments.Add(new LineSegment(new System.Windows.Point(mapBoundingBox.XMin, mapBoundingBox.YMin), true));
-
-        var pathGeometry = new PathGeometry();
-        pathGeometry.Figures.Add(pf);
-        pathGeometry.Transform = viewTransform;
-        return pathGeometry;
-    }
+    /// <summary>The geometry that draws where the map shows <paramref name="mapBoundingBox"/>.</summary>
+    private Geometry ParseToRectangleGeometry(sb.BoundingBox mapBoundingBox) => _placement.Place(mapBoundingBox);
 
 
     private void AddSpecialLineLayer(SpecialLineLayer layer, Action mouseDown = null)
@@ -2095,7 +2077,7 @@ public partial class MapViewer : NotifiableUserControl
 
     private async Task AddLayer(RasterLayer layer, sb.BoundingBox boundingBox)
     {
-        var paths = await layer.ParseToPath(boundingBox, this.viewTransform, this.MapScale, GetUnitDistance());
+        var paths = await layer.ParseToPath(boundingBox, ParseToRectangleGeometry, this.MapScale, GetUnitDistance());
 
         foreach (var item in paths)
         {
@@ -4506,13 +4488,7 @@ public partial class MapViewer : NotifiableUserControl
 
     Path GetTileBorder(TileInfo tile, bool isNew, bool isOld, bool isDefault)
     {
-        var p1 = tile.WebMercatorExtent.TopLeft.AsWpfPoint();
-
-        var p2 = tile.WebMercatorExtent.BottomRight.AsWpfPoint();
-
-        RectangleGeometry geometry = new RectangleGeometry(new Rect(p1, p2), 0, 0);
-
-        geometry.Transform = viewTransform;
+        var geometry = ParseToRectangleGeometry(tile.WebMercatorExtent);
 
         SolidColorBrush stroke;
 

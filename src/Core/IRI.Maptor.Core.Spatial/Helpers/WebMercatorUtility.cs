@@ -212,8 +212,9 @@ public static class WebMercatorUtility
 
     public static int GetZoomLevel(double mapScale, double latitude = 0)
     {
-        // Floor should be used not Round
-        var level = (int)Math.Round(GetLevel(mapScale, latitude));
+        // a half level counts as the level above it (22.5 is 23), and so does one a hair under the half, which
+        // is what a half level worked out from a scale may be: Math.Round would give 22 for 22.5 and 24 for 23.5
+        var level = (int)Math.Floor(GetLevel(mapScale, latitude) + 0.5 + 1e-6);
 
         return AdjustLevel(level);
     }

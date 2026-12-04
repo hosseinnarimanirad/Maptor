@@ -270,7 +270,17 @@ public class RasterLayer : BaseLayer
 
     }
 
-    public async Task<List<Path>> ParseToPath(BoundingBox boundingBox, Transform viewTransform, double mapScale, double unitDistance)
+    public Task<List<Path>> ParseToPath(BoundingBox boundingBox, Transform viewTransform, double mapScale, double unitDistance)
+    {
+        return ParseToPath(
+            boundingBox,
+            extent => new RectangleGeometry(new Rect(extent.TopLeft.AsWpfPoint(), extent.BottomRight.AsWpfPoint()), 0, 0) { Transform = viewTransform },
+            mapScale,
+            unitDistance);
+    }
+
+    /// <param name="placeOnMap">Gives the geometry that draws where the map shows an extent.</param>
+    public async Task<List<Path>> ParseToPath(BoundingBox boundingBox, Func<BoundingBox, Geometry> placeOnMap, double mapScale, double unitDistance)
     {
         List<RasterLayer> layers = GetRasterLayer(boundingBox, mapScale/*, unitDistance*/);
 
@@ -278,13 +288,7 @@ public class RasterLayer : BaseLayer
 
         foreach (var item in layers)
         {
-            System.Windows.Point topLeft = item.Extent.TopLeft.AsWpfPoint();
-
-            System.Windows.Point bottomRight = item.Extent.BottomRight.AsWpfPoint();
-
-            RectangleGeometry geometry = new RectangleGeometry(new Rect(topLeft, bottomRight), 0, 0);
-
-            geometry.Transform = viewTransform;
+            var geometry = placeOnMap(item.Extent);
 
             Path path = new Path()
             {

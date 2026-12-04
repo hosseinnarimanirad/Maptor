@@ -330,6 +330,14 @@ internal sealed class MapUiHost
 
     private bool _isWheelDown;
 
+    /// <summary>Turns the wheel one notch where the pointer is: away from the user (zoom in) or towards.</summary>
+    public void TurnWheel(bool away)
+    {
+        mouse_event(WheelTurn, 0, 0, unchecked((uint)(away ? 120 : -120)), UIntPtr.Zero);
+
+        Pump(500);
+    }
+
     /// <summary>Presses the wheel (the middle button) where the pointer is.</summary>
     public void WheelDown()
     {
@@ -537,7 +545,7 @@ internal sealed class MapUiHost
     }
 
     private const uint Move = 0x0001, LeftDown = 0x0002, LeftUp = 0x0004, RightDown = 0x0008, RightUp = 0x0010;
-    private const uint MiddleDown = 0x0020, MiddleUp = 0x0040;
+    private const uint MiddleDown = 0x0020, MiddleUp = 0x0040, WheelTurn = 0x0800;
     private const uint MonitorDefaultToNearest = 2;
     private const uint NoSize = 0x0001, NoZOrder = 0x0004;
 
