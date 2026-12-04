@@ -73,10 +73,15 @@
             <!-- MapAction tells the control what the mouse does: pan, zoom, draw, measure, identify... -->
             <maptor:MapViewer x:Name="map" MapAction="{Binding MapAction, Mode=OneWay}" />
 
-            <maptor:Scalebar HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8"
-                             CurrentScale="{Binding MapScale_CurrentPoint}"
-                             ZoomLevel="{Binding NearestGoogleZoomLevel}"
-                             ShowScaleValue="True" ShowZoomLevel="True" />
+            <!-- The overview map follows the main map by itself: it only needs the presenter's OverviewMap. -->
+            <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8">
+                <maptor:OverviewMapView HorizontalAlignment="Left" Margin="0,0,0,8" DataContext="{Binding OverviewMap}" />
+
+                <maptor:Scalebar HorizontalAlignment="Left"
+                                 CurrentScale="{Binding MapScale_CurrentPoint}"
+                                 ZoomLevel="{Binding NearestGoogleZoomLevel}"
+                                 ShowScaleValue="True" ShowZoomLevel="True" />
+            </StackPanel>
 
             <maptor:CoordinatePanelView HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="8"
                                         DataContext="{Binding CoordinatePanel}"

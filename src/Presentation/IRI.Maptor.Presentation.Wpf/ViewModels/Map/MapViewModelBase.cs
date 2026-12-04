@@ -302,6 +302,9 @@ public abstract class MapViewModelBase : ViewModelBase
         }
     }
 
+    /// <summary>The overview map of this map: the data context of an <c>OverviewMapView</c> placed over it.</summary>
+    public OverviewMapViewModel OverviewMap { get; private set; }
+
 
 
     private EditableFeatureLayer? _currentEditingLayer;
@@ -1413,6 +1416,8 @@ public abstract class MapViewModelBase : ViewModelBase
           });
 
         CoordinatePanel = new CoordinatePanelViewModel();
+
+        OverviewMap = new OverviewMapViewModel(this);
 
         // The user's choice of coordinate system goes to the settings, which the host saves off
         // their PropertyChanged. GeneralSettings is read at the time of the change because

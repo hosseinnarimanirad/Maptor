@@ -1,0 +1,192 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+
+using IRI.Maptor.Core.Spatial.Helpers;
+using IRI.Maptor.Core.Spatial.Model;
+using IRI.Maptor.Presentation.Core.TileServices;
+using IRI.Maptor.Presentation.Wpf.Layers;
+using IRI.Maptor.Presentation.Wpf.ViewModels.Map;
+
+namespace IRI.Maptor.Presentation.Wpf.Controls;
+
+/// <summary>
+/// The overview map: a small picture of the base map around the main map, with the main map's view as a rectangle.
+/// Its <see cref="FrameworkElement.DataContext"/> is an <see cref="OverviewMapViewModel"/>, which says what to show;
+/// this draws it (tiles from <see cref="OverviewTileSource"/>, the rectangle from the layout).
+/// </summary>
+public partial class OverviewMapView : UserControl
+{
+    private const double CornerRadius = 2;
+
+    private readonly Dictionary<TileInfo, Image> _shown = new();
+
+    private OverviewMapViewModel? _viewModel;
+    private OverviewTileSource? _source;
+    private TileMapProvider? _shownProvider;
+
+    // counts the pictures asked for: tiles that arrive for an older one are not placed
+    private int _version;
+
+    public OverviewMapView()
+    {
+        InitializeComponent();
+
+        DataContextChanged += (_, _) => Attach(DataContext as OverviewMapViewModel);
+
+        Loaded += (_, _) =>
+        {
+            Attach(DataContext as OverviewMapViewModel);
+
+            // the map may have had its extent before this was on the screen
+            _viewModel?.Refresh();
+        };
+
+        Unloaded += (_, _) => Attach(null);
+
+        picture.SizeChanged += (_, e) =>
+        {
+            picture.Clip = new RectangleGeometry(new Rect(e.NewSize), CornerRadius, CornerRadius);
+
+            _viewModel?.SetSize(e.NewSize.Width, e.NewSize.Height);
+        };
+    }
+
+    private void Attach(OverviewMapViewModel? viewModel)
+    {
+        if (ReferenceEquals(viewModel, _viewModel))
+            return;
+
+        if (_viewModel is not null)
+            _viewModel.Changed -= Draw;
+
+        _viewModel = viewModel;
+        _source = viewModel?.Map is { } map ? new OverviewTileSource(map) : null;
+
+        Clear();
+
+        if (viewModel is null)
+            return;
+
+        viewModel.Changed += Draw;
+
+        if (picture.ActualWidth > 0 && picture.ActualHeight > 0)
+            viewModel.SetSize(picture.ActualWidth, picture.ActualHeight);
+
+        Draw();
+    }
+
+    private async void Draw()
+    {
+        try
+        {
+            var version = ++_version;
+
+            var layout = _viewModel?.Layout;
+            var provider = _viewModel?.Provider;
+
+            PlaceView(layout);
+
+            // another base map: none of the tiles shown belong to it
+            if (!ReferenceEquals(provider, _shownProvider))
+            {
+                Clear();
+
+                _shownProvider = provider;
+            }
+
+            if (layout is null)
+            {
+                Clear();
+                return;
+            }
+
+            // What is shown moves to its new place at once: after a pan the picture follows without a gap, and
+            // after a zoom the old level stands in (stretched) until the new tiles are here.
+            foreach (var pair in _shown)
+                Place(pair.Value, pair.Key, layout);
+
+            if (provider is null || _source is null)
+                return;
+
+            var wanted = WebMercatorUtility.WebMercatorBoundingBoxToGoogleTileRegions(layout.Extent, layout.ZoomLevel);
+
+            foreach (var tile in wanted)
+            {
+                if (_shown.ContainsKey(tile))
+                    continue;
+
+                var image = await _source.GetAsync(provider, tile);
+
+                if (version != _version)
+                    return;
+
+                if (image is null)
+                    continue;
+
+                var element = new Image { Source = image, Stretch = Stretch.Fill };
+
+                RenderOptions.SetBitmapScalingMode(element, BitmapScalingMode.HighQuality);
+
+                Place(element, tile, layout);
+
+                _shown[tile] = element;
+                tiles.Children.Add(element);
+            }
+
+            // the stand-ins go once the picture is complete
+            foreach (var old in _shown.Keys.Where(tile => !wanted.Contains(tile)).ToList())
+            {
+                tiles.Children.Remove(_shown[old]);
+                _shown.Remove(old);
+            }
+        }
+        catch (Exception)
+        {
+            // the overview is a help: a tile that cannot be read or drawn leaves a gap, never an error on the map
+        }
+    }
+
+    private static void Place(Image element, TileInfo tile, OverviewMapLayout layout)
+    {
+        var pixel = OverviewMapLayout.PixelSizeAt(layout.ZoomLevel);
+
+        var extent = tile.WebMercatorExtent;
+
+        Canvas.SetLeft(element, (extent.XMin - layout.Extent.XMin) / pixel);
+        Canvas.SetTop(element, (layout.Extent.YMax - extent.YMax) / pixel);
+
+        // a hair more than its share, so no seam shows between two tiles
+        element.Width = extent.Width / pixel + 0.5;
+        element.Height = extent.Height / pixel + 0.5;
+    }
+
+    private void PlaceView(OverviewMapLayout? layout)
+    {
+        var visibility = layout is { ShowsView: true } ? Visibility.Visible : Visibility.Collapsed;
+
+        viewRectangle.Visibility = visibility;
+        viewHalo.Visibility = visibility;
+
+        if (layout is null || !layout.ShowsView)
+            return;
+
+        foreach (var rectangle in new[] { viewHalo, viewRectangle })
+        {
+            Canvas.SetLeft(rectangle, layout.ViewLeft);
+            Canvas.SetTop(rectangle, layout.ViewTop);
+
+            rectangle.Width = layout.ViewWidth;
+            rectangle.Height = layout.ViewHeight;
+        }
+    }
+
+    private void Clear()
+    {
+        _shown.Clear();
+        tiles.Children.Clear();
+    }
+}
