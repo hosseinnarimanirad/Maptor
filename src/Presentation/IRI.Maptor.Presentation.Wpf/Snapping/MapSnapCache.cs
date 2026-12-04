@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Persistence.Abstractions;
+using IRI.Maptor.Core.Persistence.DataSources;
 using IRI.Maptor.Core.Spatial.Analysis;
 using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
@@ -68,17 +69,21 @@ public sealed class MapSnapCache
     /// <param name="extent">The map extent in Web Mercator.</param>
     /// <param name="layers">The layers to snap to.</param>
     /// <param name="drawings">The drawings to snap to as well (their geometry as it is now), or null for none.</param>
-    public void EnsureFor(BoundingBox extent, IReadOnlyList<VectorLayer> layers, IReadOnlyList<DrawingItemLayer>? drawings = null)
+    /// <param name="mapScale">
+    /// The map's scale, for a map grid: its lines are generated for a scale, and only with the scale are they the
+    /// lines on the screen. Without it a grid is not snapped to.
+    /// </param>
+    public void EnsureFor(BoundingBox extent, IReadOnlyList<VectorLayer> layers, IReadOnlyList<DrawingItemLayer>? drawings = null, double? mapScale = null)
     {
         if (_requestedExtent is { } requested && requested.Equals(extent))
             return;
 
         _requestedExtent = extent;
 
-        _ = BuildAsync(++_version, extent, layers, drawings ?? Array.Empty<DrawingItemLayer>());
+        _ = BuildAsync(++_version, extent, layers, drawings ?? Array.Empty<DrawingItemLayer>(), mapScale);
     }
 
-    private async Task BuildAsync(int version, BoundingBox extent, IReadOnlyList<VectorLayer> layers, IReadOnlyList<DrawingItemLayer> drawings)
+    private async Task BuildAsync(int version, BoundingBox extent, IReadOnlyList<VectorLayer> layers, IReadOnlyList<DrawingItemLayer> drawings, double? mapScale)
     {
         try
         {
@@ -116,6 +121,28 @@ public sealed class MapSnapCache
                 {
                     // try again on the next request instead of keeping a cache without this layer
                     isComplete = false;
+                    continue;
+                }
+
+                // A map grid is asked as the map asks it (the view itself, at its scale) and for its lines only: for
+                // another extent or without a scale it gives lines at another spacing, which are not on the screen,
+                // and its collar, ticks and value points are not things to snap to.
+                if (layer.DataSource is MapGridDataSource grid)
+                {
+                    foreach (var line in mapScale is { } scale ? grid.GetDrawnLines(scale, extent) : Array.Empty<Geometry<Point>>())
+                    {
+                        vertices += line.TotalNumberOfPoints;
+
+                        if (vertices > MaxVertices)
+                        {
+                            Finish(version, null, Array.Empty<Geometry<Point>?>(), Array.Empty<VectorLayer>(), isOverLimit: true, isComplete);
+                            return;
+                        }
+
+                        geometries.Add(line);
+                        sources.Add(layer);
+                    }
+
                     continue;
                 }
 

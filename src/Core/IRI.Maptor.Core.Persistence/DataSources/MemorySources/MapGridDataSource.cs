@@ -165,20 +165,44 @@ public class MapGridDataSource : VectorDataSource
     /// collar of fixed size on the screen.
     /// </summary>
     public override Task<FeatureSet<Point>> GetAsFeatureSetAsync(double mapScale, BoundingBox boundingBox)
-    {
-        var usable = mapScale > 0 && !double.IsNaN(mapScale) && !double.IsInfinity(mapScale);
+        => Task.FromResult(Build(boundingBox, PixelSizeAt(mapScale)));
 
-        return Task.FromResult(Build(boundingBox, usable ? WebMercatorUtility.CalculateGroundResolution(mapScale) : (double?)null));
+    /// <summary>
+    /// The lines of the grid as a map at <paramref name="mapScale"/> showing <paramref name="boundingBox"/> draws
+    /// them, and nothing else of it: no collar, no ticks, no values. Which lines a grid has depends on the scale,
+    /// so a caller that wants the lines on the screen (snapping) asks here, not for the features of an extent.
+    /// </summary>
+    public IReadOnlyList<Geometry<Point>> GetDrawnLines(double mapScale, BoundingBox boundingBox)
+    {
+        var lines = new List<Geometry<Point>>();
+
+        foreach (var line in CreateGrid(boundingBox, PixelSizeAt(mapScale)).Lines)
+        {
+            if (line.Kind != MapGridLineKind.Tick)
+                lines.Add(Geometry<Point>.Create(line.WebMercatorPoints, Common.Enums.GeometryType.LineString, SridHelper.WebMercator));
+        }
+
+        return lines;
     }
 
     /// <summary>A grid has nothing to search: its lines are generated, not stored.</summary>
     public override Task<FeatureSet<Point>> SearchAsync(string searchText) => throw new NotImplementedException();
 
-    private FeatureSet<Point> Build(BoundingBox webMercatorExtent, double? pixelSize)
+    private static double? PixelSizeAt(double mapScale)
     {
-        var grid = Composer is not null
+        var usable = mapScale > 0 && !double.IsNaN(mapScale) && !double.IsInfinity(mapScale);
+
+        return usable ? WebMercatorUtility.CalculateGroundResolution(mapScale) : (double?)null;
+    }
+
+    private MapGrid CreateGrid(BoundingBox webMercatorExtent, double? pixelSize)
+        => Composer is not null
             ? Composer.Create(webMercatorExtent, Definition, pixelSize)
             : MapGridHelper.Create(webMercatorExtent, Definition, Options, pixelSize);
+
+    private FeatureSet<Point> Build(BoundingBox webMercatorExtent, double? pixelSize)
+    {
+        var grid = CreateGrid(webMercatorExtent, pixelSize);
 
         var features = new List<Feature<Point>>(grid.Lines.Count + grid.Labels.Count + grid.Captions.Count + 5);
 

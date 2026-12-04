@@ -31,14 +31,14 @@ public class SnappingTest
         => Geometry<Point>.Create(points.Select(p => new Point(p.X, p.Y)).ToList(), Core.Common.Enums.GeometryType.LineString, srid);
 
     /// <summary>Starts a build and waits for it (the cache reads layers asynchronously).</summary>
-    private static void Build(MapSnapCache cache, BoundingBox extent, IReadOnlyList<VectorLayer> layers)
+    private static void Build(MapSnapCache cache, BoundingBox extent, IReadOnlyList<VectorLayer> layers, double? mapScale = null)
     {
         using var built = new ManualResetEventSlim();
 
         void OnBuilt() => built.Set();
 
         cache.Built += OnBuilt;
-        cache.EnsureFor(extent, layers);
+        cache.EnsureFor(extent, layers, mapScale: mapScale);
 
         Assert.True(built.Wait(5000), "the snap index was not built");
 
@@ -238,6 +238,52 @@ public class SnappingTest
             Assert.Equal(SnapKind.End, snap!.Kind);
             Assert.Equal(200, snap.Location.X);
             Assert.False(cache.IsOverLimit);
+        });
+    }
+
+    /// <summary>
+    /// A lat/long grid on a screen marks its subdivisions with ticks; asked without a scale it gives them as lines.
+    /// Snapping used to ask without one, and so snapped to lines that were not on the map.
+    /// </summary>
+    [Fact]
+    public void Cache_AMapGrid_GivesOnlyTheLinesTheMapDraws()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var extent = new BoundingBox(8, 46.9, 9, 47.9).Transform(MapProjects.GeodeticWgs84ToWebMercator);
+            var mapScale = Core.Common.Helpers.ConversionHelper.PixelToMeterFactor / (extent.Width / 1200);
+
+            var layer = MapGridLayers.Create(Core.Spatial.Helpers.MapGrids.MapGridDefinition.Geodetic());
+            var source = (Core.Persistence.DataSources.MapGridDataSource)layer.DataSource;
+
+            var drawn = source.GetDrawnLines(mapScale, extent);
+            var features = source.GetAsFeatureSetAsync(mapScale, extent).Result.Features;
+
+            string KindOf(Feature<Point> feature) => (string)feature.Attributes[Core.Persistence.DataSources.MapGridDataSource.KindFieldName];
+
+            var lineKinds = new[] { "Major", "Minor", "Block", "ZoneSeam" };
+
+            Assert.NotEmpty(drawn);
+            Assert.Equal(features.Count(f => lineKinds.Contains(KindOf(f))), drawn.Count);
+            Assert.True(features.Count > drawn.Count, "the grid has ticks, values and a collar besides its lines");
+
+            // without a scale the subdivisions are lines too: more lines than the map shows
+            var unscaled = source.GetAsFeatureSetAsync(extent).Result.Features.Count(f => lineKinds.Contains(KindOf(f)));
+            Assert.True(unscaled > drawn.Count);
+
+            var cache = new MapSnapCache();
+
+            Build(cache, extent, new[] { layer }, mapScale);
+
+            Assert.Equal(drawn.Count, cache.Geometries.Count);
+            Assert.All(cache.Geometries, g => Assert.Equal(Core.Common.Enums.GeometryType.LineString, g!.Type));
+            Assert.All(cache.Sources, s => Assert.Same(layer, s));
+
+            // no scale: which lines are on the screen is not known, so none are offered
+            cache.Invalidate();
+            Build(cache, extent, new[] { layer });
+
+            Assert.Empty(cache.Geometries);
         });
     }
 

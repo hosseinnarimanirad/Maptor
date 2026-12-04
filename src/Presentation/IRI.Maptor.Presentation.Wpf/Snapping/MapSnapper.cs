@@ -30,6 +30,7 @@ public sealed class MapSnapper
     private readonly Func<double> _tolerancePixels;
     private readonly Func<SnapOptions> _options;
     private readonly Func<IEnumerable<DrawingItemLayer>> _drawings;
+    private readonly Func<double>? _mapScale;
 
     // one-entry memo: a mouse move asks for the same point twice (current point, then hover); a change of distance or
     // kinds is part of the key, so a new setting applies at once
@@ -52,6 +53,7 @@ public sealed class MapSnapper
     /// The drawings that could be snapped to now (visible, not text labels); none when null. They are used while the
     /// choice's "Drawings" entry is checked.
     /// </param>
+    /// <param name="mapScale">The map's scale, read at each rebuild; a map grid is snapped to only when it is given.</param>
     public MapSnapper(
         SnapLayerChoice choice,
         Func<BoundingBox> currentExtent,
@@ -59,8 +61,10 @@ public sealed class MapSnapper
         Func<IEnumerable<VectorLayer>> snappableLayers,
         Func<double>? tolerancePixels = null,
         Func<SnapOptions>? options = null,
-        Func<IEnumerable<DrawingItemLayer>>? drawings = null)
+        Func<IEnumerable<DrawingItemLayer>>? drawings = null,
+        Func<double>? mapScale = null)
     {
+        _mapScale = mapScale;
         _choice = choice ?? throw new ArgumentNullException(nameof(choice));
         _currentExtent = currentExtent;
         _screenToMapDistance = screenToMapDistance;
@@ -274,7 +278,7 @@ public sealed class MapSnapper
         // visibility and scale range change with zoom; Update does nothing when the list is unchanged
         _choice.Update(_snappableLayers());
 
-        _cache.EnsureFor(_currentExtent(), _choice.CheckedLayers, _choice.IsDrawingsChecked ? _drawings().ToList() : null);
+        _cache.EnsureFor(_currentExtent(), _choice.CheckedLayers, _choice.IsDrawingsChecked ? _drawings().ToList() : null, _mapScale?.Invoke());
 
         return _cache.Index;
     }

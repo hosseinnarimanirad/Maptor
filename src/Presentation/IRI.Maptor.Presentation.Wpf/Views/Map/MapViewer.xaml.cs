@@ -676,7 +676,9 @@ public partial class MapViewer : NotifiableUserControl
                 }
                 : SnapOptions.Default,
             // the user's drawings, as one group; text labels are not snap targets
-            () => presenter.DrawingItems.Where(d => !d.IsTextLayer && d.Visibility == Visibility.Visible && d.Geometry is not null));
+            () => presenter.DrawingItems.Where(d => !d.IsTextLayer && d.Visibility == Visibility.Visible && d.Geometry is not null),
+            // a map grid is snapped to as it is drawn at this scale
+            () => this.MapScale);
 
         _snapper.OwnGeometries = OwnSnapGeometries;
 
