@@ -28,6 +28,9 @@ public static class CoordinateSystemExtensions
             case SpatialReferenceType.AlbersEqualAreaConic:
                 return AsEsriPrjFile((AlbersEqualAreaConic)mapProjection);
 
+            case SpatialReferenceType.LambertAzimuthalEqualArea:
+                return AsEsriPrjFile((LambertAzimuthalEqualArea)mapProjection);
+
             case SpatialReferenceType.AzimuthalEquidistant:
                 throw new NotImplementedException();
 
@@ -54,6 +57,33 @@ public static class CoordinateSystemExtensions
             default:
                 throw new NotImplementedException();
         }
+    }
+
+    private static EsriPrjFile AsEsriPrjFile(LambertAzimuthalEqualArea laea)
+    {
+        EsriPrjTreeNode root = new EsriPrjTreeNode();
+
+        root.Name = EsriPrjFile._projcs;
+
+        root.Values = new List<string>() { string.IsNullOrWhiteSpace(laea.Title) ? "Lambert_Azimuthal_Equal_Area" : laea.Title };
+
+        var geogcs = new EsriPrjTreeNode(laea.Ellipsoid, laea.DatumName, laea.Ellipsoid.Srid);
+
+        var projection = new EsriPrjTreeNode(EsriPrjFile._projection, EsriPrjFile._esriLambertAzimuthalEqualArea);
+
+        var falseEasting = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._falseEasting, laea.FalseEasting.AsExactString());
+
+        var falseNorthing = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._falseNorthing, laea.FalseNorthing.AsExactString());
+
+        var centralMeridian = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._centralMeridian, laea.CentralMeridian.AsExactString());
+
+        var latitudeOfOrigin = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._latitudeOfOrigin, laea.LatitudeOfOrigin.AsExactString());
+
+        var unit = EsriPrjTreeNode.MeterUnit;
+
+        root.Children = new List<EsriPrjTreeNode>() { geogcs, projection, falseEasting, falseNorthing, centralMeridian, latitudeOfOrigin, unit };
+
+        return new EsriPrjFile(root);
     }
 
     private static EsriPrjFile AsEsriPrjFile(AlbersEqualAreaConic albers)

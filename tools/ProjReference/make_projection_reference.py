@@ -77,10 +77,22 @@ ALBERS_CASES = {
 }
 
 
-def albers_rows():
-    """name, lon, lat, x, y for the Albers cases above."""
+LAEA_CASES = {
+    "Europe": ("+proj=laea +lat_0=52 +lon_0=10 +x_0=4321000 +y_0=3210000 +ellps=GRS80",
+               [(10.0, 52.0), (-9.1, 38.7), (2.3, 48.9), (24.9, 60.2), (-21.9, 64.1), (33.0, 35.0), (-30.0, 30.0), (60.0, 70.0), (10.0, -30.0)]),
+    "NorthPole": ("+proj=laea +lat_0=90 +lon_0=10 +x_0=0 +y_0=0 +ellps=WGS84",
+                  [(10.0, 89.9), (-150.0, 70.0), (100.0, 60.0), (10.0, 0.0), (-80.0, 45.0), (179.0, -40.0)]),
+    "SouthPole": ("+proj=laea +lat_0=-90 +lon_0=0 +x_0=0 +y_0=0 +ellps=WGS84",
+                  [(0.0, -89.9), (120.0, -70.0), (-60.0, -65.0), (166.7, -77.8), (45.0, 20.0)]),
+    "Equatorial": ("+proj=laea +lat_0=0 +lon_0=-60 +x_0=0 +y_0=0 +ellps=WGS84",
+                   [(-60.0, 0.0), (-47.9, -15.8), (-74.0, 4.6), (-60.0, 80.0), (20.0, 10.0)]),
+}
+
+
+def case_rows(cases):
+    """name, lon, lat, x, y for one of the case tables above."""
     rows = []
-    for name, (params, points) in ALBERS_CASES.items():
+    for name, (params, points) in cases.items():
         ellps = params.split("+ellps=")[1].split()[0]
         t = Transformer.from_crs(
             CRS.from_proj4(f"+proj=longlat +ellps={ellps} +no_defs"),
@@ -100,7 +112,8 @@ def main():
     utm = utm_rows()
     tm = tm_rows()
     bng = bng_rows()
-    albers = albers_rows()
+    albers = case_rows(ALBERS_CASES)
+    laea = case_rows(LAEA_CASES)
 
     lines = []
     w = lines.append
@@ -141,13 +154,20 @@ def main():
     for name, lon, lat, x, y in albers:
         w(f'        ["{name}", {f(lon)}, {f(lat)}, {f(x)}, {f(y)}],')
     w("    ];")
+    w("")
+    w("    /// <summary>case, longitude, latitude, x, y: Lambert azimuthal equal-area, cases in the generator script.</summary>")
+    w("    public static readonly object[][] LambertAzimuthalEqualArea =")
+    w("    [")
+    for name, lon, lat, x, y in laea:
+        w(f'        ["{name}", {f(lon)}, {f(lat)}, {f(x)}, {f(y)}],')
+    w("    ];")
     w("}")
     w("")
 
     with open(OUT, "w", encoding="utf-8", newline="\r\n") as fh:
         fh.write("\n".join(lines))
 
-    print(f"wrote {len(utm)} UTM, {len(tm)} TM, {len(bng)} BNG and {len(albers)} Albers rows to {os.path.normpath(OUT)}")
+    print(f"wrote {len(utm)} UTM, {len(tm)} TM, {len(bng)} BNG, {len(albers)} Albers and {len(laea)} LAEA rows to {os.path.normpath(OUT)}")
 
 
 if __name__ == "__main__":

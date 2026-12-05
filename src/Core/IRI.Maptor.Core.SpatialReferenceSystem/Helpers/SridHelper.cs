@@ -32,6 +32,13 @@ public static class SridHelper
     // https://epsg.io/3577
     public const int AlbersAustraliaGda94 = 3577;
 
+    // https://epsg.io/3035
+    public const int LaeaEuropeEtrs89 = 3035;
+
+    // https://epsg.io/3571 to https://epsg.io/3576: WGS 84 / North Pole LAEA, centred on 180, -150, -100, -40, 10 and 90
+    public const int LaeaNorthPoleBeringSea = 3571;
+    public const int LaeaNorthPoleRussia = 3576;
+
     /// <summary>
     /// Returns EPSG SRID for UTM Northern hemisphere (32600 + zone).
     /// </summary>
@@ -76,6 +83,12 @@ public static class SridHelper
 
             case AlbersAustraliaGda94:
                 return SrsBases.AlbersAustraliaGda94;
+
+            case LaeaEuropeEtrs89:
+                return SrsBases.LaeaEuropeEtrs89;
+
+            case >= LaeaNorthPoleBeringSea and <= LaeaNorthPoleRussia:
+                return SrsBases.LaeaNorthPole(srid);
 
             default:
                 if (srid >= 32601 && srid <= 32660)

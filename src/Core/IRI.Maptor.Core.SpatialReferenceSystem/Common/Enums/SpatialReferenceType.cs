@@ -18,6 +18,7 @@ public enum SpatialReferenceType
     TransverseMercator = 7,
     UTM = 8,
     WebMercator = 9,
+    LambertAzimuthalEqualArea = 10,
 
     Geodetic = 100,
 }

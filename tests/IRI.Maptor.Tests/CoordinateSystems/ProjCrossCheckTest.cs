@@ -10,7 +10,7 @@ using Xunit.Abstractions;
 namespace IRI.Maptor.Tests.CoordinateSystems;
 
 /// <summary>
-/// UTM and transverse Mercator checked against PROJ, the reference implementation behind GDAL, QGIS and
+/// The projections checked against PROJ, the reference implementation behind GDAL, QGIS and
 /// pyproj. The reference values are in <see cref="ProjReferenceData"/>, written by
 /// <c>tools/ProjReference/make_projection_reference.py</c> for synthetic points.
 /// </summary>
@@ -149,6 +149,33 @@ public class ProjCrossCheckTest
             var geodetic = albers.ToGeodetic(new Point((double)r[3], (double)r[4]));
 
             // near a pole the longitude has no meaning; AngularError scales it by cos(latitude)
+            Assert.True(AngularError(geodetic, (double)r[1], (double)r[2]) < MillimetreInDegrees, $"inverse {Describe(r)}: got ({geodetic.X}, {geodetic.Y})");
+        }
+    }
+
+    /// <summary>The Lambert azimuthal equal-area cases of the generator script, by name.</summary>
+    private static LambertAzimuthalEqualArea Laea(string name) => name switch
+    {
+        "Europe" => new LambertAzimuthalEqualArea(Ellipsoids.GRS80, 52.0, 10.0, 4_321_000.0, 3_210_000.0),
+        "NorthPole" => new LambertAzimuthalEqualArea(Ellipsoids.WGS84, 90.0, 10.0),
+        "SouthPole" => new LambertAzimuthalEqualArea(Ellipsoids.WGS84, -90.0, 0.0),
+        "Equatorial" => new LambertAzimuthalEqualArea(Ellipsoids.WGS84, 0.0, -60.0),
+        _ => throw new ArgumentOutOfRangeException(nameof(name), name, null),
+    };
+
+    [Fact]
+    public void LambertAzimuthalEqualArea_MatchesProj_BothWays()
+    {
+        foreach (var r in ProjReferenceData.LambertAzimuthalEqualArea)
+        {
+            var laea = Laea((string)r[0]);
+
+            var projected = laea.FromGeodetic(new Point((double)r[1], (double)r[2]));
+
+            Assert.True(Distance(projected.X, projected.Y, (double)r[3], (double)r[4]) < Millimetre, $"forward {Describe(r)}: got ({projected.X}, {projected.Y})");
+
+            var geodetic = laea.ToGeodetic(new Point((double)r[3], (double)r[4]));
+
             Assert.True(AngularError(geodetic, (double)r[1], (double)r[2]) < MillimetreInDegrees, $"inverse {Describe(r)}: got ({geodetic.X}, {geodetic.Y})");
         }
     }

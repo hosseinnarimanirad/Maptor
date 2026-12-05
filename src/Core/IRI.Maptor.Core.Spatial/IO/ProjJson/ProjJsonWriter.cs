@@ -11,7 +11,8 @@ namespace IRI.Maptor.Core.Spatial.IO.ProjJson;
 /// GeoParquet asks for: a geographic CRS, or a projected one with its base CRS, projection method and
 /// parameters by their EPSG names and codes. The EPSG code of the CRS itself is added as <c>id</c> when the
 /// SRID is known. The same SRS types as the ESRI <c>.prj</c> writer are covered: geographic, UTM, Transverse
-/// Mercator, Mercator, Web Mercator, Lambert Conformal Conic, Cylindrical Equal Area and Albers Equal Area.
+/// Mercator, Mercator, Web Mercator, Lambert Conformal Conic, Cylindrical Equal Area, Albers Equal Area and
+/// Lambert Azimuthal Equal Area.
 /// </summary>
 public static class ProjJsonWriter
 {
@@ -48,6 +49,7 @@ public static class ProjJsonWriter
             or SpatialReferenceType.WebMercator or SpatialReferenceType.CylindricalEqualArea => srs is MapProjectionBase,
         SpatialReferenceType.LambertConformalConic => srs is LambertConformalConic2P or LambertConformalConic1P,
         SpatialReferenceType.AlbersEqualAreaConic => srs is AlbersEqualAreaConic,
+        SpatialReferenceType.LambertAzimuthalEqualArea => srs is LambertAzimuthalEqualArea,
         _ => false,
     };
 
@@ -182,6 +184,12 @@ public static class ProjJsonWriter
                 return ("Lambert Conic Conformal (1SP)", 9801, new()
                 {
                     LatitudeOfNaturalOrigin(p.LatitudeOfOrigin), LongitudeOfNaturalOrigin(), ScaleFactor(), FalseEasting(), FalseNorthing(),
+                });
+
+            case LambertAzimuthalEqualArea:
+                return ("Lambert Azimuthal Equal Area", 9820, new()
+                {
+                    LatitudeOfNaturalOrigin(p.LatitudeOfOrigin), LongitudeOfNaturalOrigin(), FalseEasting(), FalseNorthing(),
                 });
 
             case AlbersEqualAreaConic albers:

@@ -103,6 +103,32 @@ public static class SrsBases
 
     public static AlbersEqualAreaConic AlbersConusNad83 { get; private set; }
 
+    // https://epsg.io/3035 (ETRS89 is taken as geocentric: GRS 80 with no shift to WGS 84)
+    public static LambertAzimuthalEqualArea LaeaEuropeEtrs89 { get; } =
+        new LambertAzimuthalEqualArea(Ellipsoids.GRS80, 52.0, 10.0, 4_321_000.0, 3_210_000.0, SridHelper.LaeaEuropeEtrs89)
+        {
+            Title = "ETRS89-extended / LAEA Europe",
+            DatumName = "D_ETRS_1989",
+        };
+
+    /// <summary>WGS 84 / North Pole LAEA, EPSG 3571 to 3576 (Bering Sea, Alaska, Canada, Atlantic, Europe, Russia).</summary>
+    public static LambertAzimuthalEqualArea LaeaNorthPole(int srid)
+    {
+        string[] names = ["Bering Sea", "Alaska", "Canada", "Atlantic", "Europe", "Russia"];
+
+        double[] centralMeridians = [180.0, -150.0, -100.0, -40.0, 10.0, 90.0];
+
+        int i = srid - SridHelper.LaeaNorthPoleBeringSea;
+
+        if (i < 0 || i >= names.Length)
+            throw new ArgumentOutOfRangeException(nameof(srid), srid, "EPSG 3571 to 3576");
+
+        return new LambertAzimuthalEqualArea(Ellipsoids.WGS84, 90.0, centralMeridians[i], 0, 0, srid)
+        {
+            Title = $"WGS 84 / North Pole LAEA {names[i]}",
+        };
+    }
+
     public static AlbersEqualAreaConic AlbersAustraliaGda94 { get; private set; }
 
     public static LambertConformalConic2P LccNiocWithWgs84 { get; private set; }

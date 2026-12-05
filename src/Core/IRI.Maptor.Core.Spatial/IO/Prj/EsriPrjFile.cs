@@ -20,6 +20,7 @@ public class EsriPrjFile
     public const string _esriCylindricalEqualArea = "Cylindrical_Equal_Area";
     public const string _esriWebMercator = "Mercator_Auxiliary_Sphere";
     public const string _esriAlbers = "Albers";
+    public const string _esriLambertAzimuthalEqualArea = "Lambert_Azimuthal_Equal_Area";
 
     public const string _spheroidWgs84 = "WGS_1984";
 
@@ -142,6 +143,9 @@ public class EsriPrjFile
 
                 case _esriAlbers:
                     return SpatialReferenceType.AlbersEqualAreaConic;
+
+                case _esriLambertAzimuthalEqualArea:
+                    return SpatialReferenceType.LambertAzimuthalEqualArea;
 
                 case "None":
                     return SpatialReferenceType.None;
@@ -510,6 +514,15 @@ public class EsriPrjFile
                    GetParameter(EsriPrjParameterType.StandardParallel_2, double.NaN),
                    GetParameter(EsriPrjParameterType.CentralMeridian, 0),
                    GetParameter(EsriPrjParameterType.LatitudeOfOrigin, 0),
+                   GetParameter(EsriPrjParameterType.FalseEasting, 0),
+                   GetParameter(EsriPrjParameterType.FalseNorthing, 0),
+                   Srid),
+
+             SpatialReferenceType.LambertAzimuthalEqualArea =>
+                new LambertAzimuthalEqualArea(
+                   Ellipsoid,
+                   GetParameter(EsriPrjParameterType.LatitudeOfOrigin, 0),
+                   GetParameter(EsriPrjParameterType.CentralMeridian, 0),
                    GetParameter(EsriPrjParameterType.FalseEasting, 0),
                    GetParameter(EsriPrjParameterType.FalseNorthing, 0),
                    Srid),
