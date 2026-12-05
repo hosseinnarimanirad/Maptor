@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
 
@@ -170,6 +172,8 @@ public partial class MapSidePanel : NotifiableUserControl
 
         UpdateIcon();
 
+        UpdateScrolling();
+
         this.Loaded += (s, e) => AttachHost();
         this.Unloaded += (s, e) => DetachHost();
     }
@@ -267,4 +271,85 @@ public partial class MapSidePanel : NotifiableUserControl
     }
 
     private void CloseButton_Click(object sender, RoutedEventArgs e) => this.IsOpen = false;
+
+    public static readonly DependencyProperty ScrollsContentProperty = DependencyProperty.Register(
+        nameof(ScrollsContent), typeof(bool), typeof(MapSidePanel), new PropertyMetadata(true, (d, e) => ((MapSidePanel)d).UpdateScrolling()));
+
+    /// <summary>
+    /// Whether the panel scrolls its view (the default). Set it to false for a view that fills the panel and scrolls
+    /// itself, such as a long virtualized list: the view then gets the panel's height. Inside a scrolling panel a list
+    /// is given all the height it asks for, so it neither scrolls nor virtualizes.
+    /// </summary>
+    public bool ScrollsContent
+    {
+        get => (bool)GetValue(ScrollsContentProperty);
+        set => SetValue(ScrollsContentProperty, value);
+    }
+
+    private void UpdateScrolling()
+    {
+        if (scrollViewer is null)
+            return;
+
+        scrollViewer.VerticalScrollBarVisibility = ScrollsContent ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
+    }
+
+    // The wheel over a list, grid, text box or scroll viewer inside the view scrolls that element only while it can still
+    // move that way; otherwise the panel scrolls (2026-12-05). A ScrollViewer marks every wheel turn handled, also one it
+    // cannot scroll, so the panel used to stop scrolling wherever the pointer was over a short grid, a grid at its end,
+    // or a view's own (never scrolling) scroll viewer, e.g. the topology Rules panel.
+    private void ScrollViewer_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (e.Handled || e.Delta == 0 || !ScrollsContent)
+            return;
+
+        if (!ShouldPanelScroll(e.OriginalSource as DependencyObject, scrollViewer, e.Delta))
+            return;
+
+        var lines = SystemParameters.WheelScrollLines > 0 ? SystemParameters.WheelScrollLines : 3;
+        var step = WheelLineHeight * lines * Math.Abs(e.Delta) / Mouse.MouseWheelDeltaForOneLine;
+
+        scrollViewer.ScrollToVerticalOffset(scrollViewer.VerticalOffset - Math.Sign(e.Delta) * step);
+
+        e.Handled = true;
+    }
+
+    // what a ScrollViewer scrolls for one wheel line, in pixels
+    private const double WheelLineHeight = 16;
+
+    /// <summary>
+    /// Whether a wheel turn that starts at <paramref name="source"/> should scroll the panel's <paramref name="outer"/>
+    /// viewer: no element between them can take it (a scroll viewer that can still move that way, or a focused
+    /// NumericUpDown, which turns its value), and the source is inside the panel (not in a drop-down's pop-up).
+    /// </summary>
+    internal static bool ShouldPanelScroll(DependencyObject? source, ScrollViewer outer, int delta)
+    {
+        for (var node = source; node is not null; node = ParentOf(node))
+        {
+            if (ReferenceEquals(node, outer))
+                return true;
+
+            if (node is ScrollViewer inner && CanScroll(inner, delta))
+                return false;
+
+            if (node is MahApps.Metro.Controls.NumericUpDown numeric && numeric.InterceptMouseWheel && numeric.IsKeyboardFocusWithin)
+                return false;
+        }
+
+        return false;
+    }
+
+    private static bool CanScroll(ScrollViewer viewer, int delta)
+    {
+        const double tolerance = 0.01;
+
+        if (viewer.ScrollableHeight <= tolerance)
+            return false;
+
+        return delta > 0 ? viewer.VerticalOffset > tolerance : viewer.VerticalOffset < viewer.ScrollableHeight - tolerance;
+    }
+
+    // visual parent for visuals; logical parent for content elements such as a Run in a TextBlock
+    private static DependencyObject? ParentOf(DependencyObject node)
+        => node is Visual or System.Windows.Media.Media3D.Visual3D ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node);
 }

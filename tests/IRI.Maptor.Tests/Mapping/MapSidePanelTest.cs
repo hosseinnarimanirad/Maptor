@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
@@ -252,6 +253,93 @@ public class MapSidePanelTest
             GuideWindow.GetCandidatePaths("/A;component/G", System.Globalization.CultureInfo.InvariantCulture));
     }
 
+    // Wheel scrolling (2026-12-05): the topology Rules panel did not scroll while the pointer was over its sections.
+
+    /// <summary>A view's own scroll viewer never scrolls inside the panel (it gets all the height it wants), so the
+    /// wheel over it scrolls the panel instead of being swallowed.</summary>
+    [Fact]
+    public void Wheel_OverANestedViewerThatCannotScroll_ScrollsThePanel()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var section = new Border { Height = 2000 };
+            var panel = BuildPanel(out _, new ScrollViewer { Content = section, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+            var outer = (ScrollViewer)panel.FindName("scrollViewer");
+
+            Assert.True(outer.ScrollableHeight > 0);
+
+            var args = Wheel(section, -120);
+            outer.UpdateLayout();
+
+            Assert.True(args.Handled);
+            Assert.True(outer.VerticalOffset > 0);
+
+            Wheel(section, 120);
+            outer.UpdateLayout();
+            Assert.Equal(0, outer.VerticalOffset);
+        });
+    }
+
+    /// <summary>A grid with its own height scrolls itself while it can; at its end the wheel goes on to the panel.</summary>
+    [Fact]
+    public void Wheel_OverAScrollableList_ScrollsTheListUntilItsEnd_ThenThePanel()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var rows = new Border { Height = 500 };
+            var list = new ScrollViewer { Height = 100, Content = rows, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+            var panel = BuildPanel(out _, new StackPanel { Children = { list, new Border { Height = 2000 } } });
+            var outer = (ScrollViewer)panel.FindName("scrollViewer");
+
+            Assert.True(list.ScrollableHeight > 0);
+
+            // the list can still move down: the wheel is left to it
+            Assert.False(Wheel(rows, -120).Handled);
+            Assert.Equal(0, outer.VerticalOffset);
+
+            list.ScrollToBottom();
+            list.UpdateLayout();
+
+            // at its end: the panel scrolls
+            Assert.True(Wheel(rows, -120).Handled);
+            outer.UpdateLayout();
+            Assert.True(outer.VerticalOffset > 0);
+        });
+    }
+
+    /// <summary>A panel that does not scroll its content gives the view its own height, so a long list scrolls (and
+    /// virtualizes) by itself; the panel leaves the wheel alone.</summary>
+    [Fact]
+    public void ScrollsContentOff_GivesTheViewThePanelsHeight()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var list = new ListBox { ItemsSource = Enumerable.Range(0, 500).ToList() };
+            var panel = BuildPanel(out var host, list);
+            panel.ScrollsContent = false;
+            Layout(host, 1200, 700);
+
+            var outer = (ScrollViewer)panel.FindName("scrollViewer");
+
+            Assert.Equal(ScrollBarVisibility.Disabled, outer.VerticalScrollBarVisibility);
+            Assert.True(list.ActualHeight < 700);
+
+            Assert.False(Wheel(list, -120).Handled);
+
+            panel.ScrollsContent = true;
+            Assert.Equal(ScrollBarVisibility.Auto, outer.VerticalScrollBarVisibility);
+        });
+    }
+
+    private static MouseWheelEventArgs Wheel(UIElement target, int delta)
+    {
+        var args = new MouseWheelEventArgs(Mouse.PrimaryDevice, Environment.TickCount, delta) { RoutedEvent = Mouse.PreviewMouseWheelEvent };
+
+        target.RaiseEvent(args);
+
+        return args;
+    }
+
     private static T? FindChild<T>(DependencyObject root) where T : DependencyObject
     {
         for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
@@ -268,14 +356,14 @@ public class MapSidePanelTest
         return null;
     }
 
-    private static MapSidePanel BuildPanel(out Grid host)
+    private static MapSidePanel BuildPanel(out Grid host, object? content = null)
     {
         var styles = LoadStyles();
 
         host = new Grid { Width = 1200, Height = 700 };
         host.Resources.MergedDictionaries.Add(styles);
 
-        var panel = new MapSidePanel { Title = "Buffer zone", PreferredWidth = 400, IsOpen = true, PanelContent = new TextBlock { Text = "content" } };
+        var panel = new MapSidePanel { Title = "Buffer zone", PreferredWidth = 400, IsOpen = true, PanelContent = content ?? new TextBlock { Text = "content" } };
         host.Children.Add(panel);
 
         Layout(host, 1200, 700);

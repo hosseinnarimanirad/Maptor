@@ -71,7 +71,7 @@
                     No horizontal scrolling, as in the flyouts this replaces: the view takes the panel's width,
                     and wide tables scroll inside their own grids.-->
                 <ScrollViewer x:Name="scrollViewer" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
-                              Padding="8,6">
+                              Padding="8,6" PreviewMouseWheel="ScrollViewer_PreviewMouseWheel">
                     <ContentPresenter Content="{Binding PanelContent, ElementName=root}"/>
                 </ScrollViewer>
             </DockPanel>
