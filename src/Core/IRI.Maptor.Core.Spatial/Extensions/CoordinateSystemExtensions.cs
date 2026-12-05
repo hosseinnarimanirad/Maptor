@@ -26,6 +26,8 @@ public static class CoordinateSystemExtensions
                 return new EsriPrjFile(new EsriPrjTreeNode(mapProjection.Ellipsoid, mapProjection.Title, mapProjection.Srid));
 
             case SpatialReferenceType.AlbersEqualAreaConic:
+                return AsEsriPrjFile((AlbersEqualAreaConic)mapProjection);
+
             case SpatialReferenceType.AzimuthalEquidistant:
                 throw new NotImplementedException();
 
@@ -52,6 +54,37 @@ public static class CoordinateSystemExtensions
             default:
                 throw new NotImplementedException();
         }
+    }
+
+    private static EsriPrjFile AsEsriPrjFile(AlbersEqualAreaConic albers)
+    {
+        EsriPrjTreeNode root = new EsriPrjTreeNode();
+
+        root.Name = EsriPrjFile._projcs;
+
+        root.Values = new List<string>() { string.IsNullOrWhiteSpace(albers.Title) ? "Albers_Equal_Area_Conic" : albers.Title };
+
+        var geogcs = new EsriPrjTreeNode(albers.Ellipsoid, albers.DatumName, albers.Ellipsoid.Srid);
+
+        var projection = new EsriPrjTreeNode(EsriPrjFile._projection, EsriPrjFile._esriAlbers);
+
+        var falseEasting = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._falseEasting, albers.FalseEasting.AsExactString());
+
+        var falseNorthing = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._falseNorthing, albers.FalseNorthing.AsExactString());
+
+        var centralMeridian = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._centralMeridian, albers.CentralMeridian.AsExactString());
+
+        var standardParallel1 = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._standardParallel1, albers.StandardParallel1.AsExactString());
+
+        var standardParallel2 = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._standardParallel2, albers.StandardParallel2.AsExactString());
+
+        var latitudeOfOrigin = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._latitudeOfOrigin, albers.LatitudeOfOrigin.AsExactString());
+
+        var unit = EsriPrjTreeNode.MeterUnit;
+
+        root.Children = new List<EsriPrjTreeNode>() { geogcs, projection, falseEasting, falseNorthing, centralMeridian, standardParallel1, standardParallel2, latitudeOfOrigin, unit };
+
+        return new EsriPrjFile(root);
     }
 
     /// <summary>

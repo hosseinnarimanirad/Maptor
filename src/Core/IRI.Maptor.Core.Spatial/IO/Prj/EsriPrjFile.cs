@@ -19,6 +19,7 @@ public class EsriPrjFile
     public const string _esriAzimuthalEquidistant = "Azimuthal_Equidistant";
     public const string _esriCylindricalEqualArea = "Cylindrical_Equal_Area";
     public const string _esriWebMercator = "Mercator_Auxiliary_Sphere";
+    public const string _esriAlbers = "Albers";
 
     public const string _spheroidWgs84 = "WGS_1984";
 
@@ -138,6 +139,9 @@ public class EsriPrjFile
 
                 case _esriWebMercator:
                     return SpatialReferenceType.WebMercator;
+
+                case _esriAlbers:
+                    return SpatialReferenceType.AlbersEqualAreaConic;
 
                 case "None":
                     return SpatialReferenceType.None;
@@ -499,7 +503,17 @@ public class EsriPrjFile
              SpatialReferenceType.None =>
                 new NoProjection(Title, Ellipsoid),
 
-             SpatialReferenceType.AlbersEqualAreaConic or
+             SpatialReferenceType.AlbersEqualAreaConic =>
+                new AlbersEqualAreaConic(
+                   Ellipsoid,
+                   GetParameter(EsriPrjParameterType.StandardParallel_1, double.NaN),
+                   GetParameter(EsriPrjParameterType.StandardParallel_2, double.NaN),
+                   GetParameter(EsriPrjParameterType.CentralMeridian, 0),
+                   GetParameter(EsriPrjParameterType.LatitudeOfOrigin, 0),
+                   GetParameter(EsriPrjParameterType.FalseEasting, 0),
+                   GetParameter(EsriPrjParameterType.FalseNorthing, 0),
+                   Srid),
+
              SpatialReferenceType.AzimuthalEquidistant =>
                 throw new NotImplementedException(),
 

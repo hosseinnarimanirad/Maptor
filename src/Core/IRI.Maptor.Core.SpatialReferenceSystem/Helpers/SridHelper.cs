@@ -26,6 +26,12 @@ public static class SridHelper
     // https://epsg.io/54034
     public const int CylindricalEqualArea = 54034;
 
+    // https://epsg.io/5070
+    public const int AlbersConusNad83 = 5070;
+
+    // https://epsg.io/3577
+    public const int AlbersAustraliaGda94 = 3577;
+
     /// <summary>
     /// Returns EPSG SRID for UTM Northern hemisphere (32600 + zone).
     /// </summary>
@@ -64,6 +70,12 @@ public static class SridHelper
 
             case CylindricalEqualArea:
                 return new CylindricalEqualArea();
+
+            case AlbersConusNad83:
+                return SrsBases.AlbersConusNad83;
+
+            case AlbersAustraliaGda94:
+                return SrsBases.AlbersAustraliaGda94;
 
             default:
                 if (srid >= 32601 && srid <= 32660)

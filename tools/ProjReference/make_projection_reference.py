@@ -66,6 +66,32 @@ def bng_rows():
     return rows
 
 
+ALBERS_CASES = {
+    # name: (proj parameters, points)
+    "Conus": ("+proj=aea +lat_1=29.5 +lat_2=45.5 +lat_0=23 +lon_0=-96 +x_0=0 +y_0=0 +ellps=GRS80",
+              [(-124.0, 48.5), (-96.0, 23.0), (-75.0, 35.0), (-80.2, 25.8), (-68.0, 47.0), (-110.0, 31.3), (-150.0, 61.2), (-96.0, 89.0)]),
+    "Australia": ("+proj=aea +lat_1=-18 +lat_2=-36 +lat_0=0 +lon_0=132 +x_0=0 +y_0=0 +ellps=GRS80",
+                  [(115.9, -31.9), (151.2, -33.9), (147.3, -42.9), (130.8, -12.5), (132.0, 0.0), (153.6, -28.2), (113.0, -22.0), (132.0, -89.0)]),
+    "OneParallel": ("+proj=aea +lat_1=40 +lat_2=40 +lat_0=40 +lon_0=10 +x_0=500000 +y_0=300000 +ellps=WGS84",
+                    [(10.0, 40.0), (2.3, 48.9), (23.7, 38.0), (-9.1, 38.7), (30.0, 60.0)]),
+}
+
+
+def albers_rows():
+    """name, lon, lat, x, y for the Albers cases above."""
+    rows = []
+    for name, (params, points) in ALBERS_CASES.items():
+        ellps = params.split("+ellps=")[1].split()[0]
+        t = Transformer.from_crs(
+            CRS.from_proj4(f"+proj=longlat +ellps={ellps} +no_defs"),
+            CRS.from_proj4(params + " +units=m +no_defs"),
+            always_xy=True)
+        for lon, lat in points:
+            x, y = t.transform(lon, lat)
+            rows.append((name, lon, lat, x, y))
+    return rows
+
+
 def f(v):
     return repr(float(v))
 
@@ -74,6 +100,7 @@ def main():
     utm = utm_rows()
     tm = tm_rows()
     bng = bng_rows()
+    albers = albers_rows()
 
     lines = []
     w = lines.append
@@ -107,13 +134,20 @@ def main():
     for lon, lat, e, n in bng:
         w(f"        [{f(lon)}, {f(lat)}, {f(e)}, {f(n)}],")
     w("    ];")
+    w("")
+    w("    /// <summary>case, longitude, latitude, x, y: Albers equal-area conic, cases in the generator script.</summary>")
+    w("    public static readonly object[][] Albers =")
+    w("    [")
+    for name, lon, lat, x, y in albers:
+        w(f'        ["{name}", {f(lon)}, {f(lat)}, {f(x)}, {f(y)}],')
+    w("    ];")
     w("}")
     w("")
 
     with open(OUT, "w", encoding="utf-8", newline="\r\n") as fh:
         fh.write("\n".join(lines))
 
-    print(f"wrote {len(utm)} UTM, {len(tm)} TM and {len(bng)} BNG rows to {os.path.normpath(OUT)}")
+    print(f"wrote {len(utm)} UTM, {len(tm)} TM, {len(bng)} BNG and {len(albers)} Albers rows to {os.path.normpath(OUT)}")
 
 
 if __name__ == "__main__":

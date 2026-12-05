@@ -48,8 +48,8 @@ public class LambertConformalConic2P : MapProjectionBase
         this._scaleFactor = scaleFactor;
 
         //this.scaleFactor = 1;
-        double m1 = MapProjects.CalculateM(ellipsoid.FirstEccentricity, standardParallel1 * Math.PI / 180.0);
-        double m2 = MapProjects.CalculateM(ellipsoid.FirstEccentricity, standardParallel2 * Math.PI / 180.0);
+        double m1 = AuxiliaryLatitudes.M(standardParallel1 * Math.PI / 180.0, ellipsoid.FirstEccentricity);
+        double m2 = AuxiliaryLatitudes.M(standardParallel2 * Math.PI / 180.0, ellipsoid.FirstEccentricity);
 
         double t0 = GeodeticLatitudeToT(latitudeOfOrigin, ellipsoid.FirstEccentricity);
         double t1 = GeodeticLatitudeToT(standardParallel1, ellipsoid.FirstEccentricity);
@@ -76,11 +76,7 @@ public class LambertConformalConic2P : MapProjectionBase
             latitude = MapProjects._MaxConvertibleToIsometricLatitude * (latitude < 0 ? -1 : 1);
         }
 
-        double angleInRadian = latitude * Math.PI / 180;
-
-        double eSin = firstEccentricity * Math.Sin(angleInRadian);
-
-        return Math.Tan(Math.PI / 4.0 - angleInRadian / 2.0) / Math.Pow(((1 - eSin) / (1 + eSin)), firstEccentricity / 2.0);
+        return AuxiliaryLatitudes.T(latitude * Math.PI / 180, firstEccentricity);
     }
 
     public Point LCCToGeodeticIterative(Point lccPoint)

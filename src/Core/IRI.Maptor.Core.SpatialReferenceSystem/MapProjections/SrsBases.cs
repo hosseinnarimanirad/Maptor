@@ -85,8 +85,25 @@ public static class SrsBases
         UtmNorthZone40 = new UTM(Ellipsoids.WGS84, MapProjects.CalculateCentralMeridian(40));
 
         UtmNorthZone41 = new UTM(Ellipsoids.WGS84, MapProjects.CalculateCentralMeridian(41));
-         
+
+        // https://epsg.io/5070 (NAD83 is taken as geocentric: GRS 80 with no shift to WGS 84)
+        AlbersConusNad83 = new AlbersEqualAreaConic(Ellipsoids.GRS80, 29.5, 45.5, -96.0, 23.0, 0, 0, SridHelper.AlbersConusNad83)
+        {
+            Title = "NAD83 / Conus Albers",
+            DatumName = "D_North_American_1983",
+        };
+
+        // https://epsg.io/3577 (GDA94 is taken as geocentric: GRS 80 with no shift to WGS 84)
+        AlbersAustraliaGda94 = new AlbersEqualAreaConic(Ellipsoids.GRS80, -18.0, -36.0, 132.0, 0.0, 0, 0, SridHelper.AlbersAustraliaGda94)
+        {
+            Title = "GDA94 / Australian Albers",
+            DatumName = "D_GDA_1994",
+        };
     }
+
+    public static AlbersEqualAreaConic AlbersConusNad83 { get; private set; }
+
+    public static AlbersEqualAreaConic AlbersAustraliaGda94 { get; private set; }
 
     public static LambertConformalConic2P LccNiocWithWgs84 { get; private set; }
      

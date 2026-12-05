@@ -124,6 +124,35 @@ public class ProjCrossCheckTest
         }
     }
 
+    /// <summary>The Albers cases of the generator script, by name.</summary>
+    private static AlbersEqualAreaConic Albers(string name) => name switch
+    {
+        "Conus" => new AlbersEqualAreaConic(Ellipsoids.GRS80, 29.5, 45.5, -96.0, 23.0),
+        "Australia" => new AlbersEqualAreaConic(Ellipsoids.GRS80, -18.0, -36.0, 132.0, 0.0),
+        "OneParallel" => new AlbersEqualAreaConic(Ellipsoids.WGS84, 40.0, 40.0, 10.0, 40.0, 500_000.0, 300_000.0),
+        _ => throw new ArgumentOutOfRangeException(nameof(name), name, null),
+    };
+
+    [Fact]
+    public void Albers_MatchesProj_BothWays()
+    {
+        foreach (var r in ProjReferenceData.Albers)
+        {
+            var albers = Albers((string)r[0]);
+
+            var projected = albers.FromGeodetic(new Point((double)r[1], (double)r[2]));
+
+            var forwardError = Distance(projected.X, projected.Y, (double)r[3], (double)r[4]);
+
+            Assert.True(forwardError < Millimetre, $"forward {Describe(r)}: got ({projected.X}, {projected.Y})");
+
+            var geodetic = albers.ToGeodetic(new Point((double)r[3], (double)r[4]));
+
+            // near a pole the longitude has no meaning; AngularError scales it by cos(latitude)
+            Assert.True(AngularError(geodetic, (double)r[1], (double)r[2]) < MillimetreInDegrees, $"inverse {Describe(r)}: got ({geodetic.X}, {geodetic.Y})");
+        }
+    }
+
     private static double Distance(double x, double y, double expectedX, double expectedY)
         => Math.Sqrt((x - expectedX) * (x - expectedX) + (y - expectedY) * (y - expectedY));
 

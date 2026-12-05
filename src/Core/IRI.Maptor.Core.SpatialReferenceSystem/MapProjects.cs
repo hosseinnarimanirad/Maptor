@@ -136,38 +136,6 @@ public static class MapProjects
         return a * (1 - e * e) / (temp02 * Math.Sqrt(temp02));
     }
 
-    //*******
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="e"></param>
-    /// <param name="latitude">Must be in radian</param>
-    /// <returns></returns>
-    internal static double CalculateM(double e, double latitude)
-    {
-        //latitude must be in radian
-        double sin = Math.Sin(latitude);
-
-        return Math.Cos(latitude) / Math.Sqrt(1 - e * e * sin * sin);
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="e"></param>
-    /// <param name="latitude">latitude must be in radian</param>
-    /// <returns></returns>
-    private static double CalculateQ(double e, double latitude)
-    {
-        //latitude must be in radian
-
-        double sin = Math.Sin(latitude);
-
-        double eSin = e * sin;
-
-        return (1 - e * e) * (sin / (1 - eSin * eSin) - Math.Log((1 - eSin) / (1 + eSin)) / (2 * e));
-    }
-
     //*******************************Others
 
     /// <summary>
@@ -772,11 +740,7 @@ public static class MapProjects
         //double k0 = Math.Cos(phi0) / Math.Pow(1 - e * e * Math.Sin(phi0) * Math.Sin(phi0), 0.5);
         double k0 = Math.Cos(phi0) / Math.Sqrt(1 - e * e * Math.Sin(phi0) * Math.Sin(phi0));
 
-        double eSin = e * Math.Sin(geodeticPoint.Y * degreeToRadianRatio);
-
-        double q = (1.0 - e * e) * (
-            Math.Sin(geodeticPoint.Y * degreeToRadianRatio) / (1.0 - eSin * eSin) -
-            Math.Log((1.0 - eSin) / (1.0 + eSin)) / (2.0 * e));
+        double q = AuxiliaryLatitudes.Q(geodeticPoint.Y * degreeToRadianRatio, e);
 
         return new TPoint()
         {
@@ -837,11 +801,7 @@ public static class MapProjects
 
         for (int i = 0; i < longitude.Length; i++)
         {
-            double eSin = e * Math.Sin(latitude[i] * degreeToRadianRatio);
-
-            double q = (1.0 - e * e) * (
-                Math.Sin(latitude[i] * degreeToRadianRatio) / (1.0 - eSin * eSin) -
-                Math.Log((1.0 - eSin) / (1.0 + eSin)) / (2.0 * e));
+            double q = AuxiliaryLatitudes.Q(latitude[i] * degreeToRadianRatio, e);
 
             x[i] = ellipsoid.SemiMajorAxis.Value * k0 * (longitude[i] - centralLongitude) * degreeToRadianRatio;
 
@@ -861,10 +821,7 @@ public static class MapProjects
 
         double k0 = Math.Cos(phi0) / Math.Sqrt(1 - e * e * Math.Sin(phi0) * Math.Sin(phi0));
 
-        double qAtPole = (1.0 - e * e) * (
-            1.0 / (1.0 - e * e) -
-            1.0 / (2.0 * e) *
-            Math.Log((1.0 - e) / (1.0 + e)));
+        double qAtPole = AuxiliaryLatitudes.QAtPole(e);
 
         double longitude = centralLongitude + ceaPoint.X / (ellipsoid.SemiMajorAxis.Value * k0) * radianToDegreeRatio /*180 / Math.PI*/;
 
@@ -874,7 +831,7 @@ public static class MapProjects
 
         double qC = qAtPole * Math.Sin(beta);
 
-        double latitude = IterativelyComputeLatitude(qC, e) * 180.0 / Math.PI;
+        double latitude = AuxiliaryLatitudes.LatitudeFromQ(qC, e) * 180.0 / Math.PI;
 
         return new TPoint() { X = longitude, Y = latitude };
 
@@ -917,10 +874,7 @@ public static class MapProjects
 
         double k0 = Math.Cos(phi0) / Math.Pow(1 - e * e * Math.Sin(phi0) * Math.Sin(phi0), 0.5);
 
-        double qAtPole = (1.0 - e * e) * (
-            1.0 / (1.0 - e * e) -
-            1.0 / (2.0 * e) *
-            Math.Log((1.0 - e) / (1.0 + e)));
+        double qAtPole = AuxiliaryLatitudes.QAtPole(e);
 
         for (int i = 0; i < x.Length; i++)
         {
@@ -935,75 +889,39 @@ public static class MapProjects
             //double qC = qp * Math.Sin(betaC);
             double qC = qAtPole * Math.Sin(beta);
 
-            latitude[i] = IterativelyComputeLatitude(qC, e) * 180.0 / Math.PI;
+            latitude[i] = AuxiliaryLatitudes.LatitudeFromQ(qC, e) * 180.0 / Math.PI;
         }
 
         return [longitude, latitude];
 
     }
 
-    private static double IterativelyComputeLatitude(double qC, double e)
-    {
-        double phiC = Math.Asin(qC / 2.0);
-
-        double temp;
-
-        do
-        {
-            double eSin = e * Math.Sin(phiC);
-
-            temp = (1 - eSin * eSin) * (1 - eSin * eSin) / (2 * Math.Cos(phiC)) *
-                            (qC / (1 - e * e) - Math.Sin(phiC) / (1 - eSin * eSin) + 1.0 / (2.0 * e) * Math.Log((1.0 - eSin) / (1.0 + eSin)));
-
-            phiC = phiC + temp;
-
-        } while (Math.Abs(temp) > 10E-10);
-
-        return phiC;
-    }
-
     #endregion
 
 
     #region Albers Equal Area Conic
-    //*******************************Albers Equal Area Conic
+
+    // The maths is in AlbersEqualAreaConic; these keep the original array signatures (no false origin).
+
     public static double[][] GeodeticToAlbersEqualAreaConic(double[] longitude, double[] latitude,
                                                                 Ellipsoid<Meter, Degree> ellipsoid,
                                                                 double centralLongitude,
                                                                 double standardLatitude,
                                                                 double firstParallel, double secondParallel)
     {
-        double e = ellipsoid.FirstEccentricity;
-        double phi1 = firstParallel * degreeToRadianRatio;
-        double phi2 = secondParallel * degreeToRadianRatio;
-        double phi0 = standardLatitude * degreeToRadianRatio;
-        //double phi1 = firstParallel *degreeToRadianRatio;
-        //double phi1 = firstParallel *degreeToRadianRatio;
-        double n =
-            (Math.Pow(CalculateM(e, phi1), 2) - Math.Pow(CalculateM(e, phi2), 2)) /
-            (CalculateQ(e, phi2) - CalculateQ(e, phi1));
+        var albers = new AlbersEqualAreaConic(ellipsoid, firstParallel, secondParallel, centralLongitude, standardLatitude);
 
-        double c = Math.Pow(CalculateM(e, phi1), 2) + n * CalculateQ(e, phi1);
+        double[] x = new double[longitude.Length];
 
-        double a = ellipsoid.SemiMajorAxis.Value;
+        double[] y = new double[longitude.Length];
 
-        double rho0 = a * Math.Sqrt(c - n * CalculateQ(e, phi0)) / n;
-
-        int numberOfPoints = longitude.Length;
-
-        double[] x = new double[numberOfPoints];
-
-        double[] y = new double[numberOfPoints];
-
-        for (int i = 0; i < numberOfPoints; i++)
+        for (int i = 0; i < longitude.Length; i++)
         {
-            double rho = a * Math.Sqrt(c - n * CalculateQ(e, latitude[i] * degreeToRadianRatio)) / n;
+            var projected = albers.FromGeodetic(new Point(longitude[i], latitude[i]));
 
-            double theta = n * (longitude[i] - centralLongitude) * degreeToRadianRatio;
+            x[i] = projected.X;
 
-            x[i] = rho * Math.Sin(theta);
-
-            y[i] = rho0 - rho * Math.Cos(theta);
+            y[i] = projected.Y;
         }
 
         return [x, y];
@@ -1014,43 +932,22 @@ public static class MapProjects
                                                                 double standardLatitude,
                                                                 double firstParallel, double secondParallel)
     {
-        double e = ellipsoid.FirstEccentricity;
-        double phi1 = firstParallel * degreeToRadianRatio;
-        double phi2 = secondParallel * degreeToRadianRatio;
-        double phi0 = standardLatitude * degreeToRadianRatio;
-        //double phi1 = firstParallel *degreeToRadianRatio;
-        //double phi1 = firstParallel *degreeToRadianRatio;
-        double n =
-            (Math.Pow(CalculateM(e, phi1), 2) - Math.Pow(CalculateM(e, phi2), 2)) /
-            (CalculateQ(e, phi2) - CalculateQ(e, phi1));
+        var albers = new AlbersEqualAreaConic(ellipsoid, firstParallel, secondParallel, centralLongitude, standardLatitude);
 
-        double c = Math.Pow(CalculateM(e, phi1), 2) + n * CalculateQ(e, phi1);
+        double[] longitude = new double[x.Length];
 
-        double a = ellipsoid.SemiMajorAxis.Value;
+        double[] latitude = new double[x.Length];
 
-        double rho0 = a * Math.Sqrt(c - n * CalculateQ(e, phi0)) / n;
-
-        int numberOfPoints = x.Length;
-
-        double[] longitude = new double[numberOfPoints];
-
-        double[] latitude = new double[numberOfPoints];
-
-        for (int i = 0; i < numberOfPoints; i++)
+        for (int i = 0; i < x.Length; i++)
         {
-            double theta = Math.Atan(x[i] / (rho0 - y[i]));
+            var geodetic = albers.ToGeodetic(new Point(x[i], y[i]));
 
-            double rho = Math.Sqrt(x[i] * x[i] + (rho0 - y[i]) * (rho0 - y[i]));
+            longitude[i] = geodetic.X;
 
-            double q = (c - rho * rho * n * n / (a * a)) / n;
-
-            longitude[i] = centralLongitude + theta / n * 180.0 / Math.PI;
-
-            latitude[i] = IterativelyComputeLatitude(q, e) * 180.0 / Math.PI;
+            latitude[i] = geodetic.Y;
         }
 
         return [longitude, latitude];
-
     }
 
     #endregion
