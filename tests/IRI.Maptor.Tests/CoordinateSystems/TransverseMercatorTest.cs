@@ -11,8 +11,9 @@ public class TransverseMercatorTest
 {
     /// <summary>
     /// British National Grid (OSGB36, Airy 1830): latitude of origin 49°N, so the projection must
-    /// subtract the meridian arc to the origin rather than shift the latitude. Example from IOGP
-    /// Guidance Note 7-2, method 9807.
+    /// subtract the meridian arc to the origin rather than shift the latitude. The point is the one of
+    /// the IOGP Guidance Note 7-2 example for method 9807; the expected values are PROJ 9.8.1's (see
+    /// <see cref="ProjCrossCheckTest"/>).
     /// </summary>
     private static TransverseMercator BritishNationalGrid() => new(
         Ellipsoids.Airy1830,
@@ -23,22 +24,21 @@ public class TransverseMercatorTest
         scaleFactor: 0.9996012717);
 
     [Fact]
-    public void FromGeodetic_WithALatitudeOfOrigin_MatchesTheEpsgExample()
+    public void FromGeodetic_WithALatitudeOfOrigin_MatchesProj()
     {
         var projected = BritishNationalGrid().FromGeodetic(new Point(0.5, 50.5));
 
-        // TODO(Krüger step): tighten to 2 decimals; the current power series is ~6 mm off here.
-        Assert.Equal(577_274.99, projected.X, 1);
-        Assert.Equal(69_740.50, projected.Y, 1);
+        Assert.Equal(577_274.983813, projected.X, 6);
+        Assert.Equal(69_740.492267, projected.Y, 6);
     }
 
     [Fact]
-    public void ToGeodetic_WithALatitudeOfOrigin_MatchesTheEpsgExample()
+    public void ToGeodetic_WithALatitudeOfOrigin_MatchesProj()
     {
-        var geodetic = BritishNationalGrid().ToGeodetic(new Point(577_274.99, 69_740.50));
+        var geodetic = BritishNationalGrid().ToGeodetic(new Point(577_274.9838134756, 69_740.4922666242));
 
-        Assert.Equal(0.5, geodetic.X, 6);
-        Assert.Equal(50.5, geodetic.Y, 6);
+        Assert.Equal(0.5, geodetic.X, 10);
+        Assert.Equal(50.5, geodetic.Y, 10);
     }
 
     [Theory]
@@ -51,10 +51,8 @@ public class TransverseMercatorTest
 
         var back = tm.ToGeodetic(tm.FromGeodetic(new Point(longitude, latitude)));
 
-        // TODO(Krüger step): tighten to 8 decimals; the current forward and inverse series
-        // disagree by up to ~1e-7 degrees (about 1 cm) 3-4 degrees from the central meridian.
-        Assert.Equal(longitude, back.X, 6);
-        Assert.Equal(latitude, back.Y, 6);
+        Assert.Equal(longitude, back.X, 9);
+        Assert.Equal(latitude, back.Y, 9);
     }
 
     [Fact]

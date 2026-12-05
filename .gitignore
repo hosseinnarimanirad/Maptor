@@ -274,6 +274,8 @@ __pycache__/
 !/tools/CursorGenerator/
 # the script that takes the gallery screenshot of every sample
 !/tools/GalleryScreenshots/
+# the script that writes the PROJ reference values the projection tests check against
+!/tools/ProjReference/
 /scripts
 /CLAUDE.md
 /MaptorMobile.zip

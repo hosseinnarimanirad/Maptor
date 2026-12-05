@@ -1,6 +1,7 @@
 using IRI.Maptor.Core.Common.Metrics;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Common.Abstractions;
+using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;
 
 namespace IRI.Maptor.Core.SpatialReferenceSystem;
 
@@ -449,179 +450,18 @@ public static class MapProjects
 
 
     #region Transverse Mercator
-    //*******************************Helper Functions
-    private static double[] TMYTOGeodeticLatitude(double[] y, Ellipsoid<Meter, Degree> ellipsoid)
-    {
-        double e2 = ellipsoid.FirstEccentricity * ellipsoid.FirstEccentricity;
+    // The maths is Krüger's series to order n^6 (Karney 2011) in KrugerSeries; these functions keep
+    // the long-standing public signatures. Input longitudes are differences from the central meridian.
 
-        double a = ellipsoid.SemiMajorAxis.Value;
-
-        double A0 = 1.0 - 1.0 / 4.0 * e2 - 3.0 / 64.0 * e2 * e2 - 5.0 / 256.0 * Math.Pow(e2, 3) - 175.0 / 16384.0 * Math.Pow(e2, 4);
-
-        double A2 = 3.0 / 8.0 * (e2 + e2 * e2 / 4.0 + 15.0 / 128.0 * Math.Pow(e2, 3) - 455.0 / 4096.0 * Math.Pow(e2, 4));
-
-        double A4 = 15.0 / 256.0 * (e2 * e2 + 3.0 / 4.0 * Math.Pow(e2, 3) - 77.0 / 128.0 * Math.Pow(e2, 4));
-
-        double A6 = 35.0 / 3072.0 * (Math.Pow(e2, 3) - 41.0 / 32.0 * Math.Pow(e2, 4));
-
-        double A8 = -315.0 / 131072.0 * Math.Pow(e2, 4);
-
-        double[] result = new double[y.Length];
-
-        for (int i = 0; i < y.Length; i++)
-        {
-            double phi0 = y[i] / a;
-
-            int counter = 0;
-
-            while (true)
-            {
-                double f0 = a * (A0 * phi0 - A2 * Math.Sin(2 * phi0) + A4 * Math.Sin(4 * phi0) - A6 * Math.Sin(6 * phi0) + A8 * Math.Sin(8 * phi0)) - y[i];
-
-                double f1 = a * (A0 - 2 * A2 * Math.Cos(2 * phi0) + 4 * A4 * Math.Cos(4 * phi0) - 6 * A6 * Math.Cos(6 * phi0) + 8 * A8 * Math.Cos(8 * phi0));
-
-                double phi1 = phi0 - f0 / f1;
-
-                counter++;
-
-                if (Math.Abs(phi0 - phi1) < 0.1E-14)
-                {
-                    result[i] = phi1;
-
-                    break;
-                }
-                else if (counter == 10)
-                {
-                    throw new NotImplementedException();
-                }
-                else
-                {
-                    phi0 = phi1;
-                }
-            }
-        }
-
-        return result;
-    }
-
-    private static double TMYTOGeodeticLatitude(double y, Ellipsoid<Meter, Degree> ellipsoid)
-    {
-        double e2 = ellipsoid.FirstEccentricity * ellipsoid.FirstEccentricity;
-
-        double a = ellipsoid.SemiMajorAxis.Value;
-
-        double A0 = 1.0 - 1.0 / 4.0 * e2 - 3.0 / 64.0 * e2 * e2 - 5.0 / 256.0 * Math.Pow(e2, 3) - 175.0 / 16384.0 * Math.Pow(e2, 4);
-
-        double A2 = 3.0 / 8.0 * (e2 + e2 * e2 / 4.0 + 15.0 / 128.0 * Math.Pow(e2, 3) - 455.0 / 4096.0 * Math.Pow(e2, 4));
-
-        double A4 = 15.0 / 256.0 * (e2 * e2 + 3.0 / 4.0 * Math.Pow(e2, 3) - 77.0 / 128.0 * Math.Pow(e2, 4));
-
-        double A6 = 35.0 / 3072.0 * (Math.Pow(e2, 3) - 41.0 / 32.0 * Math.Pow(e2, 4));
-
-        double A8 = -315.0 / 131072.0 * Math.Pow(e2, 4);
-
-
-        double result;
-
-        double phi0 = y / a;
-
-        int counter = 0;
-
-        while (true)
-        {
-            double f0 = a * (A0 * phi0 - A2 * Math.Sin(2 * phi0) + A4 * Math.Sin(4 * phi0) - A6 * Math.Sin(6 * phi0) + A8 * Math.Sin(8 * phi0)) - y;
-
-            double f1 = a * (A0 - 2 * A2 * Math.Cos(2 * phi0) + 4 * A4 * Math.Cos(4 * phi0) - 6 * A6 * Math.Cos(6 * phi0) + 8 * A8 * Math.Cos(8 * phi0));
-
-            double phi1 = phi0 - f0 / f1;
-
-            counter++;
-
-            if (Math.Abs(phi0 - phi1) < 0.1E-14)
-            {
-                result = phi1;
-
-                break;
-            }
-            else if (counter == 10)
-            {
-                System.Diagnostics.Debug.WriteLine("Calculating Latitude in TMYTOGeodeticLatitude results in NaN");
-
-                return double.NaN;
-            }
-            else
-            {
-                phi0 = phi1;
-            }
-        }
-
-        return result;
-    }
-
-    //*******************************Transformations
     /// <summary>
-    /// 
+    /// Transverse Mercator with central meridian 0, scale 1 and no false origin; y is the distance
+    /// along the meridian from the equator.
     /// </summary>
-    /// <param name="geodeticPoint">(long, lat) pair in degree</param>
+    /// <param name="geodeticPoint">(longitude difference from the central meridian, latitude) in degrees</param>
     /// <param name="ellipsoid"></param>
-    /// <returns></returns>
     public static TPoint GeodeticToTransverseMercator<TPoint>(TPoint geodeticPoint, Ellipsoid<Meter, Degree> ellipsoid) where TPoint : IPoint, new()
     {
-        //'Phi : Geodetic Latitude, in degree
-        //'Lambda : Geodetic Longitude in degree
-
-        double a = ellipsoid.SemiMajorAxis.Value;
-
-        double b = ellipsoid.SemiMinorAxis.Value;
-
-        double e2 = (a * a - b * b) / (a * a);
-
-        double A0 = 1.0 - 1.0 / 4.0 * e2 - 3.0 / 64.0 * e2 * e2 - 5.0 / 256.0 * Math.Pow(e2, 3) - 175.0 / 16384.0 * Math.Pow(e2, 4);
-
-        double A2 = 3.0 / 8.0 * (e2 + e2 * e2 / 4.0 + 15.0 / 128.0 * Math.Pow(e2, 3) - 455.0 / 4096.0 * Math.Pow(e2, 4));
-
-        double A4 = 15.0 / 256.0 * (e2 * e2 + 3.0 / 4.0 * Math.Pow(e2, 3) - 77.0 / 128.0 * Math.Pow(e2, 4));
-
-        double A6 = 35.0 / 3072.0 * (Math.Pow(e2, 3) - 41.0 / 32.0 * Math.Pow(e2, 4));
-
-        double A8 = -315.0 / 131072.0 * Math.Pow(e2, 4);
-
-
-        double N = ellipsoid.CalculateN(new Degree(geodeticPoint.Y, AngleRange.MinusPIToPI)).Value;
-
-        double p = geodeticPoint.Y * degreeToRadianRatio;
-
-        double l = geodeticPoint.X * degreeToRadianRatio;
-
-        double t = Math.Tan(p);
-
-        double noo2 = (a * a - b * b) / (b * b) * Math.Pow(Math.Cos(p), 2.0);
-
-        double CosineP = Math.Cos(p);
-
-        double SineP = Math.Sin(p);
-
-        double x = l * Math.Cos(p) + Math.Pow(l * CosineP, 3) / 6.0 * (1 - t * t + noo2);
-
-        x = x + Math.Pow(l * CosineP, 5) / 120.0 * (5 - 18 * t * t + Math.Pow(t, 4) + 14 * noo2 - 58 * t * t * noo2
-              + 13 * Math.Pow(noo2, 2) + 4 * Math.Pow(noo2, 3) - 64 * Math.Pow(noo2, 2) * t * t - 24 * Math.Pow(noo2, 3) * t * t);
-
-        x = x + Math.Pow(l * CosineP, 7) / 5040.0 * (61 - 479 * t * t + 179 * Math.Pow(t, 4) - Math.Pow(t, 6));
-
-        x = x * N;
-
-        double y = a * (A0 * p - A2 * Math.Sin(2 * p) + A4 * Math.Sin(4 * p) - A6 * Math.Sin(6 * p) + A8 * Math.Sin(8 * p));
-
-        y = y / N + l * l / 2 * SineP * CosineP;
-
-        y = y + Math.Pow(l, 4) / 24.0 * SineP * Math.Pow(CosineP, 3) * (5 - t * t + 9 * noo2 + 4 * noo2 * noo2);
-
-        y = y + Math.Pow(l, 6) / 720.0 * SineP * Math.Pow(CosineP, 5) * (61 - 58 * t * t + Math.Pow(t, 4) + 270 * noo2 - 330 * t * t * noo2
-              + 445 * noo2 * noo2 + 324 * Math.Pow(noo2, 3) - 680 * Math.Pow(noo2, 2) * t * t + 88 * Math.Pow(noo2, 4) - 600 * Math.Pow(noo2, 3) * t * t - 192 * Math.Pow(noo2, 4) * t * t);
-
-        y = y + Math.Pow(l, 8) / 40320.0 * SineP * Math.Pow(CosineP, 7) * (1385 - 311 * t * t + 543 * Math.Pow(t, 4) - Math.Pow(t, 6));
-
-        y = y * N;
+        var (x, y) = KrugerSeries.Forward(geodeticPoint.X, geodeticPoint.Y, ellipsoid.SemiMajorAxis.Value, ellipsoid.SemiMinorAxis.Value);
 
         return new TPoint() { X = x, Y = y };
     }
@@ -644,14 +484,9 @@ public static class MapProjects
     /// <returns></returns>
     public static TPoint[] GeodeticToTransverseMercator<TPoint>(TPoint[] geodeticPoints, Ellipsoid<Meter, Degree> ellipsoid) where TPoint : IPoint, new()
     {
-        //'Phi : Geodetic Latitude, in degree
-        //'Lambda : Geodetic Longitude in degree
+        TPoint[] result = new TPoint[geodeticPoints.Length];
 
-        int numberOfPoints = geodeticPoints.Length;
-
-        TPoint[] result = new TPoint[numberOfPoints];
-
-        for (int i = 0; i < numberOfPoints; i++)
+        for (int i = 0; i < geodeticPoints.Length; i++)
         {
             result[i] = GeodeticToTransverseMercator(geodeticPoints[i], ellipsoid);
         }
@@ -661,137 +496,36 @@ public static class MapProjects
 
     public static double[][] GeodeticToTransverseMercator(double[] longitudes, double[] latitudes, Ellipsoid<Meter, Degree> ellipsoid)
     {
-        //'Phi : Geodetic Latitude, in degree
-        //'Lambda : Geodetic Longitude in degree
-
         if (longitudes.Length != latitudes.Length) return null;
 
-        int numberOfPoints = longitudes.Length;
+        double[] x = new double[longitudes.Length];
 
-        double[] x = new double[numberOfPoints];
+        double[] y = new double[longitudes.Length];
 
-        double[] y = new double[numberOfPoints];
-
-        double a = ellipsoid.SemiMajorAxis.Value;
-
-        double b = ellipsoid.SemiMinorAxis.Value;
-
-        double e2 = (a * a - b * b) / (a * a);
-
-        double A0 = 1.0 - 1.0 / 4.0 * e2 - 3.0 / 64.0 * e2 * e2 - 5.0 / 256.0 * Math.Pow(e2, 3) - 175.0 / 16384.0 * Math.Pow(e2, 4);
-
-        double A2 = 3.0 / 8.0 * (e2 + e2 * e2 / 4.0 + 15.0 / 128.0 * Math.Pow(e2, 3) - 455.0 / 4096.0 * Math.Pow(e2, 4));
-
-        double A4 = 15.0 / 256.0 * (e2 * e2 + 3.0 / 4.0 * Math.Pow(e2, 3) - 77.0 / 128.0 * Math.Pow(e2, 4));
-
-        double A6 = 35.0 / 3072.0 * (Math.Pow(e2, 3) - 41.0 / 32.0 * Math.Pow(e2, 4));
-
-        double A8 = -315.0 / 131072.0 * Math.Pow(e2, 4);
-
-        for (int i = 0; i < numberOfPoints; i++)
+        for (int i = 0; i < longitudes.Length; i++)
         {
-            double N = ellipsoid.CalculateN(new Degree(latitudes[i], AngleRange.MinusPIToPI)).Value;
-
-            double p = latitudes[i] * degreeToRadianRatio;
-
-            double l = longitudes[i] * degreeToRadianRatio;
-
-            double t = Math.Tan(p);
-
-            double noo2 = (a * a - b * b) / (b * b) * Math.Pow(Math.Cos(p), 2.0);
-
-            double CosineP = Math.Cos(p);
-
-            double SineP = Math.Sin(p);
-
-            x[i] = l * Math.Cos(p) + Math.Pow(l * CosineP, 3) / 6.0 * (1 - t * t + noo2);
-
-            x[i] = x[i] + Math.Pow(l * CosineP, 5) / 120.0 * (5 - 18 * t * t + Math.Pow(t, 4) + 14 * noo2 - 58 * t * t * noo2
-                        + 13 * Math.Pow(noo2, 2) + 4 * Math.Pow(noo2, 3) - 64 * Math.Pow(noo2, 2) * t * t - 24 * Math.Pow(noo2, 3) * t * t);
-
-            x[i] = x[i] + Math.Pow(l * CosineP, 7) / 5040.0 * (61 - 479 * t * t + 179 * Math.Pow(t, 4) - Math.Pow(t, 6));
-
-            x[i] = x[i] * N;
-
-            y[i] = a * (A0 * p - A2 * Math.Sin(2 * p) + A4 * Math.Sin(4 * p) - A6 * Math.Sin(6 * p) + A8 * Math.Sin(8 * p));
-
-            y[i] = y[i] / N + l * l / 2 * SineP * CosineP;
-
-            y[i] = y[i] + Math.Pow(l, 4) / 24.0 * SineP * Math.Pow(CosineP, 3) * (5 - t * t + 9 * noo2 + 4 * noo2 * noo2);
-
-            y[i] = y[i] + Math.Pow(l, 6) / 720.0 * SineP * Math.Pow(CosineP, 5) * (61 - 58 * t * t + Math.Pow(t, 4) + 270 * noo2 - 330 * t * t * noo2
-                    + 445 * noo2 * noo2 + 324 * Math.Pow(noo2, 3) - 680 * Math.Pow(noo2, 2) * t * t + 88 * Math.Pow(noo2, 4) - 600 * Math.Pow(noo2, 3) * t * t - 192 * Math.Pow(noo2, 4) * t * t);
-
-            y[i] = y[i] + Math.Pow(l, 8) / 40320.0 * SineP * Math.Pow(CosineP, 7) * (1385 - 311 * t * t + 543 * Math.Pow(t, 4) - Math.Pow(t, 6));
-
-            y[i] = y[i] * N;
+            (x[i], y[i]) = KrugerSeries.Forward(longitudes[i], latitudes[i], ellipsoid.SemiMajorAxis.Value, ellipsoid.SemiMinorAxis.Value);
         }
 
         return [x, y];
     }
 
-
+    /// <summary>
+    /// The inverse of <see cref="GeodeticToTransverseMercator{TPoint}(TPoint, Ellipsoid{Meter, Degree})"/>:
+    /// (longitude difference from the central meridian, latitude) in degrees.
+    /// </summary>
     public static TPoint TransverseMercatorToGeodetic<TPoint>(TPoint tmPoint, Ellipsoid<Meter, Degree> ellipsoid) where TPoint : IPoint, new()
     {
-        double a = ellipsoid.SemiMajorAxis.Value;
-
-        double b = ellipsoid.SemiMinorAxis.Value;
-
-        double e2 = (a * a - b * b) / (a * a);
-
-        double ePrime2 = (a * a - b * b) / (b * b);
-
-        double phiExpansionPoint = TMYTOGeodeticLatitude(tmPoint.Y, ellipsoid);
-
-        if (double.IsNaN(phiExpansionPoint))
-        {
-            //return Point.NaN;
-            return new TPoint() { X = double.NaN, Y = double.NaN };
-        }
-
-        double N = ellipsoid.CalculateN(new Degree(phiExpansionPoint * radianToDegreeRatio /*180 / Math.PI*/, AngleRange.MinusPIToPI)).Value;
-
-        double M = ellipsoid.CalculateM(new Degree(phiExpansionPoint * radianToDegreeRatio /*180 / Math.PI*/, AngleRange.MinusPIToPI)).Value;
-
-        double t = Math.Tan(phiExpansionPoint);
-
-        double noo2 = ePrime2 * Math.Pow(Math.Cos(phiExpansionPoint), 2);
-
-        double longitude = tmPoint.X / N - 1 / 6.0 * Math.Pow(tmPoint.X / N, 3) * (1 + 2 * t * t + noo2);
-
-        longitude = longitude + 1 / 120.0 * Math.Pow(tmPoint.X / N, 5) * (5 + 6 * noo2 + 28 * t * t - 3 * Math.Pow(noo2, 2)
-                 + 8 * t * t * noo2 + 24 * Math.Pow(t, 4) - 4 * Math.Pow(noo2, 3) + 4 * t * t * Math.Pow(noo2, 2) + 24 * t * t * Math.Pow(noo2, 3));
-
-        longitude = longitude - 1 / 5040.0 * Math.Pow(tmPoint.X / N, 7) * (61 + 662 * t * t + 1320 * Math.Pow(t, 4) + 720 * Math.Pow(t, 6));
-
-        longitude = longitude / Math.Cos(phiExpansionPoint) * radianToDegreeRatio /*180 / Math.PI*/;
-
-
-        double latitude = phiExpansionPoint - t * tmPoint.X * tmPoint.X / (2 * M * N);
-
-        latitude = latitude + t * Math.Pow(tmPoint.X, 4) / (24.0 * M * Math.Pow(N, 3)) * (5 + 3 * t * t + noo2 - 4 * Math.Pow(noo2, 2) - 9 * t * t * noo2);
-
-        latitude = latitude - t * Math.Pow(tmPoint.X, 6) / (720.0 * M * Math.Pow(N, 5)) * (61 - 90 * t * t + 46 * noo2
-                 + 45 * Math.Pow(t, 4) - 252 * t * t * noo2 - 3 * Math.Pow(noo2, 2) + 100 * Math.Pow(noo2, 3) - 66 * t * t * Math.Pow(noo2, 2)
-                 - 90 * Math.Pow(t, 4) * noo2 + 88 * Math.Pow(noo2, 4) + 225 * Math.Pow(t, 4) * Math.Pow(noo2, 2) + 84 * t * t * Math.Pow(noo2, 3) - 192 * t * t * Math.Pow(noo2, 4));
-
-        latitude = latitude + t * Math.Pow(tmPoint.X, 8) / (40320.0 * M * Math.Pow(N, 7)) * (1385 + 3633 * t * t + 4095 * Math.Pow(t, 4) + 1575 * Math.Pow(t, 6));
-
-        latitude = latitude * radianToDegreeRatio/*180 / Math.PI*/;
+        var (longitude, latitude) = KrugerSeries.Inverse(tmPoint.X, tmPoint.Y, ellipsoid.SemiMajorAxis.Value, ellipsoid.SemiMinorAxis.Value);
 
         return new TPoint() { X = longitude, Y = latitude };
     }
 
     public static TPoint[] TransverseMercatorToGeodetic<TPoint>(TPoint[] tmPoints, Ellipsoid<Meter, Degree> ellipsoid) where TPoint : IPoint, new()
     {
-        //'Phi : Geodetic Latitude, in degree
-        //'Lambda : Geodetic Longitude in degree
+        TPoint[] result = new TPoint[tmPoints.Length];
 
-        int numberOfPoints = tmPoints.Length;
-
-        TPoint[] result = new TPoint[numberOfPoints];
-
-        for (int i = 0; i < numberOfPoints; i++)
+        for (int i = 0; i < tmPoints.Length; i++)
         {
             result[i] = TransverseMercatorToGeodetic(tmPoints[i], ellipsoid);
         }
@@ -806,51 +540,13 @@ public static class MapProjects
             throw new NotImplementedException();
         }
 
-        double a = ellipsoid.SemiMajorAxis.Value;
-
-        double b = ellipsoid.SemiMinorAxis.Value;
-
-        double e2 = (a * a - b * b) / (a * a);
-
-        double ePrime2 = (a * a - b * b) / (b * b);
-
         double[] longitude = new double[x.Length];
 
         double[] latitude = new double[x.Length];
 
-        double[] phiExpansionPoint = TMYTOGeodeticLatitude(y, ellipsoid);
-
         for (int i = 0; i < x.Length; i++)
         {
-            double N = ellipsoid.CalculateN(new Degree(phiExpansionPoint[i] * radianToDegreeRatio /*180 / Math.PI*/, AngleRange.MinusPIToPI)).Value;
-
-            double M = ellipsoid.CalculateM(new Degree(phiExpansionPoint[i] * radianToDegreeRatio /*180 / Math.PI*/, AngleRange.MinusPIToPI)).Value;
-
-            double t = Math.Tan(phiExpansionPoint[i]);
-
-            double noo2 = ePrime2 * Math.Pow(Math.Cos(phiExpansionPoint[i]), 2);
-
-            longitude[i] = x[i] / N - 1 / 6.0 * Math.Pow(x[i] / N, 3) * (1 + 2 * t * t + noo2);
-
-            longitude[i] = longitude[i] + 1 / 120.0 * Math.Pow(x[i] / N, 5) * (5 + 6 * noo2 + 28 * t * t - 3 * Math.Pow(noo2, 2)
-                        + 8 * t * t * noo2 + 24 * Math.Pow(t, 4) - 4 * Math.Pow(noo2, 3) + 4 * t * t * Math.Pow(noo2, 2) + 24 * t * t * Math.Pow(noo2, 3));
-
-            longitude[i] = longitude[i] - 1 / 5040.0 * Math.Pow(x[i] / N, 7) * (61 + 662 * t * t + 1320 * Math.Pow(t, 4) + 720 * Math.Pow(t, 6));
-
-            longitude[i] = longitude[i] / Math.Cos(phiExpansionPoint[i]) * radianToDegreeRatio /*180 / Math.PI*/;
-
-
-            latitude[i] = phiExpansionPoint[i] - t * x[i] * x[i] / (2 * M * N);
-
-            latitude[i] = latitude[i] + t * Math.Pow(x[i], 4) / (24.0 * M * Math.Pow(N, 3)) * (5 + 3 * t * t + noo2 - 4 * Math.Pow(noo2, 2) - 9 * t * t * noo2);
-
-            latitude[i] = latitude[i] - t * Math.Pow(x[i], 6) / (720.0 * M * Math.Pow(N, 5)) * (61 - 90 * t * t + 46 * noo2
-                     + 45 * Math.Pow(t, 4) - 252 * t * t * noo2 - 3 * Math.Pow(noo2, 2) + 100 * Math.Pow(noo2, 3) - 66 * t * t * Math.Pow(noo2, 2)
-                     - 90 * Math.Pow(t, 4) * noo2 + 88 * Math.Pow(noo2, 4) + 225 * Math.Pow(t, 4) * Math.Pow(noo2, 2) + 84 * t * t * Math.Pow(noo2, 3) - 192 * t * t * Math.Pow(noo2, 4));
-
-            latitude[i] = latitude[i] + t * Math.Pow(x[i], 8) / (40320.0 * M * Math.Pow(N, 7)) * (1385 + 3633 * t * t + 4095 * Math.Pow(t, 4) + 1575 * Math.Pow(t, 6));
-
-            latitude[i] = latitude[i] * radianToDegreeRatio /*180 / Math.PI*/;
+            (longitude[i], latitude[i]) = KrugerSeries.Inverse(x[i], y[i], ellipsoid.SemiMajorAxis.Value, ellipsoid.SemiMinorAxis.Value);
         }
 
         return [longitude, latitude];

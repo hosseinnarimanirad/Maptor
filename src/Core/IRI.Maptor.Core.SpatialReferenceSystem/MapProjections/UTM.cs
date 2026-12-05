@@ -1,13 +1,13 @@
-﻿using IRI.Maptor.Core.Common.Primitives;
-using Ellipsoid = IRI.Maptor.Core.SpatialReferenceSystem.Ellipsoid<IRI.Maptor.Core.Common.Metrics.Meter, IRI.Maptor.Core.Common.Metrics.Degree>;
+﻿using Ellipsoid = IRI.Maptor.Core.SpatialReferenceSystem.Ellipsoid<IRI.Maptor.Core.Common.Metrics.Meter, IRI.Maptor.Core.Common.Metrics.Degree>;
 
 namespace IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;
 
-public class UTM : MapProjectionBase
+/// <summary>
+/// Universal Transverse Mercator: a <see cref="TransverseMercator"/> fixed to a six-degree zone's central
+/// meridian, scale 0.9996, false easting 500 000 m and false northing 0 (north) or 10 000 000 m (south).
+/// </summary>
+public class UTM : TransverseMercator
 {
-    //double _centralLongitude;
-    //readonly double _latitude0, _latitude1, _latitude2, _longitude0, _falseEasting, _falseNorthing;
-
     public override SpatialReferenceType Type
     {
         get
@@ -23,18 +23,14 @@ public class UTM : MapProjectionBase
     /// <param name="isNorthHemisphere">
     /// False for the southern half of the zone, which has a false northing of 10 000 000 m (EPSG 327xx).
     /// </param>
-    public UTM(Ellipsoid ellipsoid, double centralLongitude, bool isNorthHemisphere = true) : base(string.Empty, ellipsoid, 0)
+    public UTM(Ellipsoid ellipsoid, double centralLongitude, bool isNorthHemisphere = true)
+        : base(ellipsoid,
+               centralMeridian: centralLongitude,
+               latitudeOfOrigin: 0,
+               falseEasting: 500000,
+               falseNorthing: isNorthHemisphere ? 0 : SouthFalseNorthing,
+               scaleFactor: 0.9996)
     {
-        this._centralMeridian = centralLongitude;
-
-        this._latitudeOfOrigin = 0;
-
-        this._falseEasting = 500000;
-
-        this._falseNorthing = isNorthHemisphere ? 0 : SouthFalseNorthing;
-
-        this._scaleFactor = 0.9996;
-
         this.IsNorthHemisphere = isNorthHemisphere;
     }
 
@@ -52,50 +48,6 @@ public class UTM : MapProjectionBase
         var centralLongitude = MapProjects.CalculateCentralMeridian(zone);
 
         return new UTM(ellipsoid, centralLongitude, isNorthHemisphere);
-    }
-
-
-
-    //public override Point FromGeodetic(Point point)
-    //{
-    //    return MapProjects.GeodeticToUTM(point, this._ellipsoid);
-    //}
-
-    //public override Point ToGeodetic(Point point)
-    //{
-    //    return MapProjects.UTMToGeodetic(point, this._ellipsoid, this._centralMeridian);
-    //}
-
-    public override TPoint FromGeodetic<TPoint>(TPoint point)
-    {
-        var tempLongitude = point.X - _centralMeridian;
-
-        var tempLatitude = point.Y - _latitudeOfOrigin;
-
-        var result = MapProjects.GeodeticToTransverseMercator(new Point(tempLongitude, tempLatitude), this._ellipsoid);
-
-        return new TPoint()
-        {
-            X = result.X * _scaleFactor + _falseEasting,
-            Y = result.Y * _scaleFactor + _falseNorthing
-        };
-    }
-
-    public override TPoint ToGeodetic<TPoint>(TPoint point)
-    {
-        //return MapProjects.TransverseMercatorToGeodetic(point, this._ellipsoid);
-
-        double tempX = (point.X - _falseEasting) / _scaleFactor;
-
-        double tempY = (point.Y - _falseNorthing) / _scaleFactor;
-
-        Point result = MapProjects.TransverseMercatorToGeodetic(new Point(tempX, tempY), _ellipsoid);
-
-        return new TPoint()
-        {
-            X = result.X + _centralMeridian,
-            Y = result.Y + _latitudeOfOrigin
-        };
     }
 
     public static int GetSrid(int zone, bool isNorthHemisphere = true)

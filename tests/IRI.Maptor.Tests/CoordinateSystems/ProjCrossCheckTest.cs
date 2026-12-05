@@ -1,0 +1,138 @@
+using System.Linq;
+
+using IRI.Maptor.Core.Common.Abstractions;
+using IRI.Maptor.Core.Common.Primitives;
+using IRI.Maptor.Core.SpatialReferenceSystem;
+using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;
+
+using Xunit.Abstractions;
+
+namespace IRI.Maptor.Tests.CoordinateSystems;
+
+/// <summary>
+/// UTM and transverse Mercator checked against PROJ, the reference implementation behind GDAL, QGIS and
+/// pyproj. The reference values are in <see cref="ProjReferenceData"/>, written by
+/// <c>tools/ProjReference/make_projection_reference.py</c> for synthetic points.
+/// </summary>
+public class ProjCrossCheckTest
+{
+    /// <summary>One millimetre, in metres.</summary>
+    private const double Millimetre = 0.001;
+
+    /// <summary>About 1 mm on the ground, in degrees of latitude.</summary>
+    private const double MillimetreInDegrees = 1e-8;
+
+    private readonly ITestOutputHelper _output;
+
+    public ProjCrossCheckTest(ITestOutputHelper output) => _output = output;
+
+    [Fact]
+    public void Utm_FromGeodetic_MatchesProj()
+    {
+        var worst = ProjReferenceData.Utm
+            .Select(r => (row: r, got: MapProjects.GeodeticToUTM(new Point((double)r[2], (double)r[3]), Ellipsoids.WGS84, (int)r[0], (bool)r[1])))
+            .Select(x => (x.row, error: Distance(x.got.X, x.got.Y, (double)x.row[4], (double)x.row[5])))
+            .OrderByDescending(x => x.error)
+            .First();
+
+        Report("UTM forward", worst.row, worst.error, "m");
+
+        Assert.True(worst.error < Millimetre, $"worst: {Describe(worst.row)} off by {worst.error:E3} m");
+    }
+
+    [Fact]
+    public void UtmClass_FromGeodetic_MatchesProj()
+    {
+        var worst = ProjReferenceData.Utm
+            .Select(r => (row: r, got: UTM.CreateForZone(Ellipsoids.WGS84, (int)r[0], (bool)r[1]).FromGeodetic(new Point((double)r[2], (double)r[3]))))
+            .Select(x => (x.row, error: Distance(x.got.X, x.got.Y, (double)x.row[4], (double)x.row[5])))
+            .OrderByDescending(x => x.error)
+            .First();
+
+        Report("UTM class forward", worst.row, worst.error, "m");
+
+        Assert.True(worst.error < Millimetre, $"worst: {Describe(worst.row)} off by {worst.error:E3} m");
+    }
+
+    [Fact]
+    public void Utm_ToGeodetic_MatchesProj()
+    {
+        var worst = ProjReferenceData.Utm
+            .Where(r => Math.Abs((double)r[3]) < 84.0001)
+            .Select(r => (row: r, got: MapProjects.UTMToGeodetic(new Point((double)r[4], (double)r[5]), Ellipsoids.WGS84, MapProjects.CalculateCentralMeridian((int)r[0]), (bool)r[1])))
+            .Select(x => (x.row, error: AngularError(x.got, (double)x.row[2], (double)x.row[3])))
+            .OrderByDescending(x => x.error)
+            .First();
+
+        Report("UTM inverse", worst.row, worst.error, "deg");
+
+        Assert.True(worst.error < MillimetreInDegrees, $"worst: {Describe(worst.row)} off by {worst.error:E3} degrees");
+    }
+
+    [Fact]
+    public void UtmClass_ToGeodetic_MatchesProj()
+    {
+        var worst = ProjReferenceData.Utm
+            .Select(r => (row: r, got: UTM.CreateForZone(Ellipsoids.WGS84, (int)r[0], (bool)r[1]).ToGeodetic(new Point((double)r[4], (double)r[5]))))
+            .Select(x => (x.row, error: AngularError(x.got, (double)x.row[2], (double)x.row[3])))
+            .OrderByDescending(x => x.error)
+            .First();
+
+        Report("UTM class inverse", worst.row, worst.error, "deg");
+
+        Assert.True(worst.error < MillimetreInDegrees, $"worst: {Describe(worst.row)} off by {worst.error:E3} degrees");
+    }
+
+    [Fact]
+    public void WideTransverseMercator_MatchesProj_BothWays()
+    {
+        var tm = new TransverseMercator(Ellipsoids.WGS84, 0, 0, 0, 0, 1);
+
+        var forward = ProjReferenceData.WideTransverseMercator
+            .Select(r => (row: r, got: tm.FromGeodetic(new Point((double)r[0], (double)r[1]))))
+            .Select(x => (x.row, error: Distance(x.got.X, x.got.Y, (double)x.row[2], (double)x.row[3])))
+            .OrderByDescending(x => x.error)
+            .First();
+
+        var inverse = ProjReferenceData.WideTransverseMercator
+            .Select(r => (row: r, got: tm.ToGeodetic(new Point((double)r[2], (double)r[3]))))
+            .Select(x => (x.row, error: AngularError(x.got, (double)x.row[0], (double)x.row[1])))
+            .OrderByDescending(x => x.error)
+            .First();
+
+        Report("wide TM forward", forward.row, forward.error, "m");
+        Report("wide TM inverse", inverse.row, inverse.error, "deg");
+
+        Assert.True(forward.error < Millimetre, $"forward worst: {Describe(forward.row)} off by {forward.error:E3} m");
+        Assert.True(inverse.error < MillimetreInDegrees, $"inverse worst: {Describe(inverse.row)} off by {inverse.error:E3} degrees");
+    }
+
+    [Fact]
+    public void BritishNationalGrid_MatchesProj_BothWays()
+    {
+        var bng = new TransverseMercator(Ellipsoids.Airy1830, -2.0, 49.0, 400_000.0, -100_000.0, 0.9996012717);
+
+        foreach (var r in ProjReferenceData.BritishNationalGrid)
+        {
+            var projected = bng.FromGeodetic(new Point((double)r[0], (double)r[1]));
+
+            Assert.True(Distance(projected.X, projected.Y, (double)r[2], (double)r[3]) < Millimetre, $"forward {Describe(r)}: got ({projected.X}, {projected.Y})");
+
+            var geodetic = bng.ToGeodetic(new Point((double)r[2], (double)r[3]));
+
+            Assert.True(AngularError(geodetic, (double)r[0], (double)r[1]) < MillimetreInDegrees, $"inverse {Describe(r)}: got ({geodetic.X}, {geodetic.Y})");
+        }
+    }
+
+    private static double Distance(double x, double y, double expectedX, double expectedY)
+        => Math.Sqrt((x - expectedX) * (x - expectedX) + (y - expectedY) * (y - expectedY));
+
+    /// <summary>The larger of the latitude error and the longitude error scaled to the ground, in degrees.</summary>
+    private static double AngularError(IPoint got, double longitude, double latitude)
+        => Math.Max(Math.Abs(got.Y - latitude), Math.Abs(MapProjects.NormalizeLongitude(got.X - longitude)) * Math.Cos(latitude * Math.PI / 180.0));
+
+    private static string Describe(object[] row) => "[" + string.Join(", ", row) + "]";
+
+    private void Report(string what, object[] row, double error, string unit)
+        => _output.WriteLine($"{what}: worst {error:E3} {unit} at {Describe(row)}");
+}
