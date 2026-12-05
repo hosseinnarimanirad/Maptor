@@ -46,7 +46,7 @@ public class DataCatalogItem
     public string Description { get; }
 
     /// <summary>The entry is one of the built-in base maps, so it can be put on the map as it is.</summary>
-    public bool CanAddToMap => Entry.BaseMap is not null;
+    public bool CanAddToMap => Entry.BaseMap is not null || Entry.Tiles is not null;
 
     /// <summary>The entry's files that can be downloaded and then put on the map.</summary>
     public IReadOnlyList<DataCatalogDownloadItem> Downloads { get; }

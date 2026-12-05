@@ -1921,6 +1921,10 @@ public abstract class MapViewModelBase : ViewModelBase
 
             else if (result.Entry.BaseMap is { } baseMap)
                 AddAndSelectBaseMap(baseMap);
+
+            else if (result.Entry.Tiles is { } tiles)
+                AddAndSelectBaseMap(new TemplateTileMapProvider(
+                    result.Entry.Publisher, result.Entry.Title, TileUrlTemplate.Parse(tiles.Url, tiles.Subdomains)));
         }
         catch (Exception ex)
         {
@@ -2010,6 +2014,24 @@ public abstract class MapViewModelBase : ViewModelBase
         }
 
         SetTileBaseMap(provider);
+    }
+
+    /// <summary>
+    /// Makes a base map that is not built in the base map, adding it to the offered base maps first when no base map
+    /// of the same name is among them (then that one is selected and <paramref name="provider"/> is not used).
+    /// </summary>
+    private void AddAndSelectBaseMap(TemplateTileMapProvider provider)
+    {
+        var existing = MapProviders.FirstOrDefault(m => m.Is(provider.FullName));
+
+        if (existing is null)
+        {
+            provider.ChangeMode(BaseMapSettings.SelectedTileMapAccessMode, BaseMapSettings.LocalNetworkUrl, BaseMapSettings.ProxyAppUrl);
+
+            MapProviders = new List<TileMapProvider>(MapProviders) { provider };
+        }
+
+        SetTileBaseMap(existing ?? provider);
     }
 
     public void RemoveAllProviders()

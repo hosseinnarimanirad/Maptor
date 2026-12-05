@@ -39,4 +39,7 @@ public enum BaseMapType
     OSM_StamenWatercolor,
 
     Waze_Street,
+
+    /// <summary>A base map that is not built in: made from a tile address template (TemplateTileMapProvider).</summary>
+    Custom,
 }

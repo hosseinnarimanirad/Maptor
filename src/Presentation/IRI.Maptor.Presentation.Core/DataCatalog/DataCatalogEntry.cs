@@ -58,6 +58,12 @@ public class DataCatalogEntry
     /// <summary>The built-in base map this entry stands for, if it is one; such an entry can be added to the map.</summary>
     public BaseMapType? BaseMap { get; set; }
 
+    /// <summary>
+    /// For a base map that is not built in: where its tiles are. Null for every other entry. An entry has either
+    /// this or <see cref="BaseMap"/>, not both.
+    /// </summary>
+    public DataCatalogTiles? Tiles { get; set; }
+
     /// <summary>The description per language (<c>en</c>, <c>fa</c>, …); <c>en</c> is the fallback.</summary>
     public Dictionary<string, string> Description { get; set; } = new();
 
@@ -80,6 +86,16 @@ public class DataCatalogEntry
 
         return texts.TryGetValue("en", out var english) ? english : string.Empty;
     }
+}
+
+/// <summary>The tiles of a base map entry: an address template (see TileServices.TileUrlTemplate) and its server names.</summary>
+public class DataCatalogTiles
+{
+    /// <summary>The tile address with {z}, {x}, {y} and optionally {s}.</summary>
+    public string Url { get; set; } = string.Empty;
+
+    /// <summary>The server names {s} stands for, one character each; null when the address has no {s}.</summary>
+    public string? Subdomains { get; set; }
 }
 
 /// <summary>

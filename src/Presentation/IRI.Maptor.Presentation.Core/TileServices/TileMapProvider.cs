@@ -16,13 +16,13 @@ public class TileMapProvider : ValueObjectNotifier, IDisposable
     public string Title { get { return $"{Provider}-{MapType}"; } }
 
     private string _providerResourceKey { get; set; }
-    public string Provider => LocalizationManager.Instance[_providerResourceKey];
-    public string ProviderEn => LocalizationManager.Instance.GetDefaultValue(_providerResourceKey);
+    public virtual string Provider => LocalizationManager.Instance[_providerResourceKey];
+    public virtual string ProviderEn => LocalizationManager.Instance.GetDefaultValue(_providerResourceKey);
 
 
     private string _mapTypeResourceKey { get; set; }
-    public string MapType => LocalizationManager.Instance[_mapTypeResourceKey];
-    public string MapTypeEn => LocalizationManager.Instance.GetDefaultValue(_mapTypeResourceKey);
+    public virtual string MapType => LocalizationManager.Instance[_mapTypeResourceKey];
+    public virtual string MapTypeEn => LocalizationManager.Instance.GetDefaultValue(_mapTypeResourceKey);
 
 
     private byte[]? _thumbnail;
@@ -103,7 +103,7 @@ public class TileMapProvider : ValueObjectNotifier, IDisposable
     public bool Is(string? fullName) => !string.IsNullOrWhiteSpace(fullName) && FullName.EqualsIgnoreCase(fullName);
 
     // this is the set strategy method for TileMapProvider as the Context of the TileServiceUrlStrategy
-    public void ChangeMode(TileMapAccessMode newMode, string? localNetworkBaseUrl, string? proxyAppBaseUrl)
+    public virtual void ChangeMode(TileMapAccessMode newMode, string? localNetworkBaseUrl, string? proxyAppBaseUrl)
     {
         //if (this.Mode == newMode)
         //    return;

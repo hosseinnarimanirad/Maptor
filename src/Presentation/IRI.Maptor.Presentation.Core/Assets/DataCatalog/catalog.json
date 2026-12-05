@@ -79,18 +79,113 @@
     }
   },
   {
-    "id": "nasa-gibs",
-    "title": "NASA GIBS",
-    "publisher": "NASA EOSDIS",
+    "id": "carto-voyager",
+    "title": "CARTO Voyager",
+    "publisher": "CARTO",
     "category": "BaseMap",
     "mode": "Stream",
-    "format": "WMTS, WMS",
+    "format": "XYZ tiles",
+    "licence": "Data: ODbL 1.0. Tiles: CARTO terms of use",
+    "attribution": "© OpenStreetMap contributors © CARTO",
+    "homePage": "https://carto.com/basemaps",
+    "tiles": {
+      "url": "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+      "subdomains": "abcd"
+    },
+    "description": {
+      "en": "A colourful general-purpose street map. Read CARTO's terms before commercial use.",
+      "fa": "نقشهٔ خیابانی رنگی برای کاربرد عمومی. پیش از استفادهٔ تجاری شرایط CARTO را بخوانید."
+    }
+  },
+  {
+    "id": "osm-humanitarian",
+    "title": "Humanitarian map",
+    "publisher": "OpenStreetMap France",
+    "category": "BaseMap",
+    "mode": "Stream",
+    "format": "XYZ tiles",
+    "licence": "Data: ODbL 1.0. Tiles: OpenStreetMap France terms of use",
+    "attribution": "© OpenStreetMap contributors, tiles: Humanitarian OpenStreetMap Team, hosted by OpenStreetMap France",
+    "homePage": "https://www.openstreetmap.fr/fonds-de-carte/",
+    "tiles": {
+      "url": "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+      "subdomains": "abc"
+    },
+    "description": {
+      "en": "The OpenStreetMap humanitarian style: soft colours that stress roads, buildings and services.",
+      "fa": "سبک بشردوستانهٔ OpenStreetMap: رنگ‌های ملایم با تأکید بر راه‌ها، ساختمان‌ها و خدمات."
+    }
+  },
+  {
+    "id": "nasa-blue-marble",
+    "title": "Blue Marble",
+    "publisher": "NASA",
+    "category": "BaseMap",
+    "mode": "Stream",
+    "format": "XYZ tiles",
     "licence": "Open (NASA data policy)",
     "attribution": "NASA EOSDIS Global Imagery Browse Services (GIBS)",
     "homePage": "https://nasa-gibs.github.io/gibs-api-docs/",
+    "tiles": {
+      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg"
+    },
     "description": {
-      "en": "Satellite imagery of the whole Earth, renewed every day, with hundreds of layers such as true colour, clouds, snow and night lights.",
-      "fa": "تصاویر ماهواره‌ای کل زمین که هر روز تازه می‌شود، با صدها لایه مانند رنگ واقعی، ابر، برف و نور شب."
+      "en": "NASA's picture of the whole Earth with shaded relief and sea-floor depth. It has tiles up to zoom level 8, so it suits world and continent views.",
+      "fa": "تصویر ناسا از کل زمین با سایه‌روشن ناهمواری و عمق بستر دریا. کاشی‌های آن تا سطح بزرگ‌نمایی ۸ است و برای نمای جهان و قاره مناسب است."
+    }
+  },
+  {
+    "id": "nasa-night-lights",
+    "title": "Earth at night",
+    "publisher": "NASA",
+    "category": "BaseMap",
+    "mode": "Stream",
+    "format": "XYZ tiles",
+    "licence": "Open (NASA data policy)",
+    "attribution": "NASA EOSDIS Global Imagery Browse Services (GIBS)",
+    "homePage": "https://nasa-gibs.github.io/gibs-api-docs/",
+    "tiles": {
+      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_CityLights_2012/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpg"
+    },
+    "description": {
+      "en": "City lights of the Earth at night, from the VIIRS instrument (2012). It has tiles up to zoom level 8.",
+      "fa": "نور شهرهای زمین در شب، از سنجندهٔ VIIRS (سال ۲۰۱۲). کاشی‌های آن تا سطح بزرگ‌نمایی ۸ است."
+    }
+  },
+  {
+    "id": "usgs-topo",
+    "title": "USGS Topo",
+    "publisher": "U.S. Geological Survey",
+    "category": "BaseMap",
+    "mode": "Stream",
+    "format": "XYZ tiles",
+    "licence": "Public domain",
+    "attribution": "USGS The National Map",
+    "homePage": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
+    "tiles": {
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}"
+    },
+    "description": {
+      "en": "The topographic base map of the U.S. National Map. Detailed inside the United States, general elsewhere; tiles up to zoom level 16.",
+      "fa": "نقشهٔ پایهٔ توپوگرافی National Map ایالات متحده. در داخل آمریکا پرجزئیات و در جاهای دیگر کلی است؛ کاشی‌ها تا سطح ۱۶."
+    }
+  },
+  {
+    "id": "usgs-imagery",
+    "title": "USGS Imagery",
+    "publisher": "U.S. Geological Survey",
+    "category": "BaseMap",
+    "mode": "Stream",
+    "format": "XYZ tiles",
+    "licence": "Public domain",
+    "attribution": "USGS The National Map",
+    "homePage": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+    "tiles": {
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}"
+    },
+    "description": {
+      "en": "Aerial and satellite imagery of the U.S. National Map. Detailed inside the United States; tiles up to zoom level 16.",
+      "fa": "تصاویر هوایی و ماهواره‌ای National Map ایالات متحده. در داخل آمریکا پرجزئیات است؛ کاشی‌ها تا سطح ۱۶."
     }
   },
   {
