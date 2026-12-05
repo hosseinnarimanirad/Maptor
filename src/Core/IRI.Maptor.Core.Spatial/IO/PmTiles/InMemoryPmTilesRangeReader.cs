@@ -1,10 +1,16 @@
 using System;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace IRI.Maptor.Core.Spatial.IO.PmTiles;
 
-public sealed class InMemoryPmTilesRangeReader : IPmTilesRangeReader
+/// <summary>
+/// Reads byte ranges of a PMTiles archive held in memory. Safe to call from many threads at once (the buffer is
+/// only read). It is also an <see cref="IPmTilesStreamSource"/>, so a <see cref="PmTilesReader"/> can read through
+/// it directly.
+/// </summary>
+public sealed class InMemoryPmTilesRangeReader : IPmTilesRangeReader, IPmTilesStreamSource
 {
     private readonly byte[] _buffer;
 
@@ -15,6 +21,36 @@ public sealed class InMemoryPmTilesRangeReader : IPmTilesRangeReader
 
     public ValueTask<byte[]> ReadAsync(long offset, int length, CancellationToken cancellationToken = default)
     {
+        CheckRange(offset, length);
+
+        var result = new byte[length];
+
+        Array.Copy(_buffer, offset, result, 0, length);
+
+        return new ValueTask<byte[]>(result);
+    }
+
+    ValueTask<ReadOnlyMemory<byte>> IPmTilesStreamSource.ReadAsync(long offset, int length, CancellationToken cancellationToken)
+    {
+        CheckRange(offset, length);
+
+        return new ValueTask<ReadOnlyMemory<byte>>(new ReadOnlyMemory<byte>(_buffer, (int)offset, length));
+    }
+
+    public ValueTask<Stream> OpenStreamAsync(CancellationToken cancellationToken = default)
+    {
+        Stream stream = new MemoryStream(_buffer, writable: false);
+
+        return new ValueTask<Stream>(stream);
+    }
+
+    public ValueTask<long> GetLengthAsync(CancellationToken cancellationToken = default)
+    {
+        return new ValueTask<long>(_buffer.LongLength);
+    }
+
+    private void CheckRange(long offset, int length)
+    {
         if (length < 0)
         {
             throw new ArgumentOutOfRangeException(nameof(length));
@@ -24,15 +60,6 @@ public sealed class InMemoryPmTilesRangeReader : IPmTilesRangeReader
         {
             throw new ArgumentOutOfRangeException(nameof(offset));
         }
-
-        var result = new byte[length];
-        Array.Copy(_buffer, offset, result, 0, length);
-        return new ValueTask<byte[]>(result);
-    }
-
-    public ValueTask<long> GetLengthAsync(CancellationToken cancellationToken = default)
-    {
-        return new ValueTask<long>((long)_buffer.LongLength);
     }
 
     public void Dispose()
@@ -45,4 +72,3 @@ public sealed class InMemoryPmTilesRangeReader : IPmTilesRangeReader
         return default;
     }
 }
-

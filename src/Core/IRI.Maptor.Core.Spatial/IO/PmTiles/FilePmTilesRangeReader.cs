@@ -5,10 +5,18 @@ using System.Threading.Tasks;
 
 namespace IRI.Maptor.Core.Spatial.IO.PmTiles;
 
-public sealed class FilePmTilesRangeReader : IPmTilesRangeReader
+/// <summary>
+/// Reads byte ranges of a PMTiles archive on the disk (or on a network share). Safe to call from many threads at
+/// once: the archive is one <see cref="FileStream"/>, and a read (seek, then read) holds it alone. It is also an
+/// <see cref="IPmTilesStreamSource"/>, so a <see cref="PmTilesReader"/> can read through it directly.
+/// </summary>
+public sealed class FilePmTilesRangeReader : IPmTilesRangeReader, IPmTilesStreamSource
 {
     private readonly string _filePath;
+    private readonly SemaphoreSlim _gate = new(1, 1);
+
     private FileStream? _stream;
+    private bool _disposed;
 
     public FilePmTilesRangeReader(string filePath)
     {
@@ -20,6 +28,8 @@ public sealed class FilePmTilesRangeReader : IPmTilesRangeReader
         _filePath = filePath;
     }
 
+    public string FilePath => _filePath;
+
     public async ValueTask<byte[]> ReadAsync(long offset, int length, CancellationToken cancellationToken = default)
     {
         if (length < 0)
@@ -27,51 +37,106 @@ public sealed class FilePmTilesRangeReader : IPmTilesRangeReader
             throw new ArgumentOutOfRangeException(nameof(length));
         }
 
-        EnsureStream();
-        var buffer = new byte[length];
-        _stream!.Seek(offset, SeekOrigin.Begin);
-        var read = 0;
-        while (read < length)
+        if (offset < 0)
         {
-            var slice = buffer.AsMemory(read, length - read);
-            var result = await _stream.ReadAsync(slice, cancellationToken).ConfigureAwait(false);
-            if (result == 0)
+            throw new ArgumentOutOfRangeException(nameof(offset));
+        }
+
+        var buffer = new byte[length];
+
+        // netstandard2.1 has no positional read: the seek and the read must not interleave with another call's
+        await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
+
+        try
+        {
+            var stream = EnsureStream();
+
+            stream.Seek(offset, SeekOrigin.Begin);
+
+            var read = 0;
+
+            while (read < length)
             {
-                throw new EndOfStreamException("Reached end of file while reading PMTiles data.");
+                var result = await stream.ReadAsync(buffer.AsMemory(read, length - read), cancellationToken).ConfigureAwait(false);
+
+                if (result == 0)
+                {
+                    throw new EndOfStreamException("Reached end of file while reading PMTiles data.");
+                }
+
+                read += result;
             }
-            read += result;
+        }
+        finally
+        {
+            _gate.Release();
         }
 
         return buffer;
     }
 
-    public ValueTask<long> GetLengthAsync(CancellationToken cancellationToken = default)
+    async ValueTask<ReadOnlyMemory<byte>> IPmTilesStreamSource.ReadAsync(long offset, int length, CancellationToken cancellationToken)
     {
-        EnsureStream();
-        return new ValueTask<long>(_stream!.Length);
+        return await ReadAsync(offset, length, cancellationToken).ConfigureAwait(false);
     }
 
-    private void EnsureStream()
+    /// <summary>A stream of its own over the whole file, independent of the range reads.</summary>
+    public ValueTask<Stream> OpenStreamAsync(CancellationToken cancellationToken = default)
     {
-        if (_stream == null)
+        ThrowIfDisposed();
+
+        Stream stream = new FileStream(_filePath, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 4096, useAsync: true);
+
+        return new ValueTask<Stream>(stream);
+    }
+
+    public async ValueTask<long> GetLengthAsync(CancellationToken cancellationToken = default)
+    {
+        await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
+
+        try
         {
-            _stream = new FileStream(_filePath, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 4096, useAsync: true);
+            return EnsureStream().Length;
+        }
+        finally
+        {
+            _gate.Release();
+        }
+    }
+
+    private FileStream EnsureStream()
+    {
+        ThrowIfDisposed();
+
+        // FileShare.ReadWrite | Delete: a reader must not stop the file being replaced on a server share
+        return _stream ??= new FileStream(_filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, bufferSize: 4096, useAsync: true);
+    }
+
+    private void ThrowIfDisposed()
+    {
+        if (_disposed)
+        {
+            throw new ObjectDisposedException(nameof(FilePmTilesRangeReader));
         }
     }
 
     public void Dispose()
     {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _disposed = true;
+
         _stream?.Dispose();
+        _stream = null;
     }
 
     public ValueTask DisposeAsync()
     {
-        if (_stream != null)
-        {
-            _stream.Dispose();
-        }
+        Dispose();
 
         return default;
     }
 }
-
