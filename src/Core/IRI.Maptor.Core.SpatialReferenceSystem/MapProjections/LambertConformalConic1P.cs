@@ -72,13 +72,15 @@ public class LambertConformalConic1P : MapProjectionBase
         double a = this._ellipsoid.SemiMajorAxis.Value;
         double e = this._ellipsoid.FirstEccentricity;
 
-        double rho = Math.Sqrt(x * x + (rho0 - y) * (rho0 - y));
+        // Snyder (15-10, 14-11): rho takes the sign of n, and for a negative n (southern
+        // hemisphere) x, y and rho0 change sign before the angle is taken.
+        double sign = this.n > 0 ? 1 : -1;
 
-        double t = Math.Pow(rho / (this._scaleFactor * a * this.F), 1.0 / this.n) * ((this.n > 0) ? 1 : -1);
+        double rho = sign * Math.Sqrt(x * x + (rho0 - y) * (rho0 - y));
 
-        double zeta = Math.PI / 2.0 - 2.0 * Math.Atan(t);
+        double t = Math.Pow(rho / (this._scaleFactor * a * this.F), 1.0 / this.n);
 
-        double theta = Math.Atan(x / (rho0 - y));
+        double theta = Math.Atan2(sign * x, sign * (rho0 - y));
 
         double lambda = (theta / this.n) * 180.0 / Math.PI + this._centralMeridian;
 
@@ -103,9 +105,9 @@ public class LambertConformalConic1P : MapProjectionBase
                 throw new NotImplementedException();
             }
 
-        } while ((tempPhi - phi) > 1E-10);
+        } while (Math.Abs(tempPhi - phi) > 1E-10);
 
-        phi = phi * 180.0 / Math.PI;
+        phi = tempPhi * 180.0 / Math.PI;
 
         return new Point(lambda, phi);
     }
@@ -117,14 +119,16 @@ public class LambertConformalConic1P : MapProjectionBase
         double a = this._ellipsoid.SemiMajorAxis.Value;
         double e = this._ellipsoid.FirstEccentricity;
 
-        double rho = Math.Sqrt(x * x + (rho0 - y) * (rho0 - y)) * ((this.n > 0) ? 1 : -1);
+        double sign = this.n > 0 ? 1 : -1;
+
+        double rho = sign * Math.Sqrt(x * x + (rho0 - y) * (rho0 - y));
 
         double t = Math.Pow(rho / (this._scaleFactor * a * this.F), 1.0 / this.n);
 
         double zeta = Math.PI / 2.0 - 2.0 * Math.Atan(t);
 
-        //Here x is deltaY and (rho0 - y) is deltaX
-        double theta = Math.Atan2(x, (rho0 - y));
+        //Here x is deltaY and (rho0 - y) is deltaX; for a negative n both change sign (Snyder 14-11)
+        double theta = Math.Atan2(sign * x, sign * (rho0 - y));
 
         double lambda = (theta / this.n) * 180.0 / Math.PI + this._centralMeridian;
 

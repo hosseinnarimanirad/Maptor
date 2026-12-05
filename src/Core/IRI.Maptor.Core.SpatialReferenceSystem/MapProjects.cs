@@ -1430,7 +1430,7 @@ public static class MapProjects
     /// <returns></returns>
     public static double CalculateGridFactor(IPoint geodeticPoint)
     {
-        return CalculateGridFactor(geodeticPoint);
+        return CalculateGridFactor(geodeticPoint, 0, Ellipsoids.WGS84);
     }
 
 }

@@ -35,33 +35,42 @@ public class TransverseMercator : MapProjectionBase
         this._scaleFactor = scaleFactor;
 
         this._latitudeOfOrigin = latitudeOfOrigin;
+
+        // On the central meridian the series gives the meridian arc from the equator.
+        this._meridianArcToOrigin = MapProjects.GeodeticToTransverseMercator(new Point(0, latitudeOfOrigin), ellipsoid).Y;
     }
+
+    /// <summary>
+    /// The meridian arc from the equator to the latitude of origin, unscaled. The latitude of origin
+    /// moves the northing origin along the meridian; it is not an offset of the latitude.
+    /// </summary>
+    private readonly double _meridianArcToOrigin;
 
     public override TPoint FromGeodetic<TPoint>(TPoint point)
     {
         var tempLongitude = point.X - _centralMeridian;
 
-        var tempLatitude = point.Y - _latitudeOfOrigin;
+        var result = MapProjects.GeodeticToTransverseMercator(new Point(tempLongitude, point.Y), this._ellipsoid);
 
-        var result = MapProjects.GeodeticToTransverseMercator(new Point(tempLongitude, tempLatitude), this._ellipsoid);
-
-        return new TPoint() { X = result.X * _scaleFactor + _falseEasting, Y = result.Y * _scaleFactor + _falseNorthing };
+        return new TPoint()
+        {
+            X = result.X * _scaleFactor + _falseEasting,
+            Y = (result.Y - _meridianArcToOrigin) * _scaleFactor + _falseNorthing
+        };
     }
 
     public override TPoint ToGeodetic<TPoint>(TPoint point)
     {
-        //return MapProjects.TransverseMercatorToGeodetic(point, this._ellipsoid);
-
         double tempX = (point.X - _falseEasting) / _scaleFactor;
 
-        double tempY = (point.Y - _falseNorthing) / _scaleFactor;
+        double tempY = (point.Y - _falseNorthing) / _scaleFactor + _meridianArcToOrigin;
 
         Point result = MapProjects.TransverseMercatorToGeodetic(new Point(tempX, tempY), _ellipsoid);
 
         return new TPoint()
         {
             X = result.X + _centralMeridian,
-            Y = result.Y + _latitudeOfOrigin
+            Y = result.Y
         };
     }
 

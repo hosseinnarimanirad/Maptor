@@ -20,7 +20,10 @@ public class UTM : MapProjectionBase
     {
     }
 
-    public UTM(Ellipsoid ellipsoid, double centralLongitude) : base(string.Empty, ellipsoid, 0)
+    /// <param name="isNorthHemisphere">
+    /// False for the southern half of the zone, which has a false northing of 10 000 000 m (EPSG 327xx).
+    /// </param>
+    public UTM(Ellipsoid ellipsoid, double centralLongitude, bool isNorthHemisphere = true) : base(string.Empty, ellipsoid, 0)
     {
         this._centralMeridian = centralLongitude;
 
@@ -28,19 +31,27 @@ public class UTM : MapProjectionBase
 
         this._falseEasting = 500000;
 
+        this._falseNorthing = isNorthHemisphere ? 0 : SouthFalseNorthing;
+
         this._scaleFactor = 0.9996;
+
+        this.IsNorthHemisphere = isNorthHemisphere;
     }
 
-    public static UTM CreateForZone(int zone)
+    public const double SouthFalseNorthing = 10_000_000;
+
+    public bool IsNorthHemisphere { get; }
+
+    public static UTM CreateForZone(int zone, bool isNorthHemisphere = true)
     {
-        return CreateForZone(Ellipsoids.WGS84, zone);
+        return CreateForZone(Ellipsoids.WGS84, zone, isNorthHemisphere);
     }
 
-    public static UTM CreateForZone(Ellipsoid ellipsoid, int zone)
+    public static UTM CreateForZone(Ellipsoid ellipsoid, int zone, bool isNorthHemisphere = true)
     {
         var centralLongitude = MapProjects.CalculateCentralMeridian(zone);
 
-        return new UTM(ellipsoid, centralLongitude);
+        return new UTM(ellipsoid, centralLongitude, isNorthHemisphere);
     }
 
 
@@ -110,6 +121,6 @@ public class UTM : MapProjectionBase
 
     protected override int GetSrid()
     {
-        return GetSrid(true);
+        return GetSrid(IsNorthHemisphere);
     }
 }

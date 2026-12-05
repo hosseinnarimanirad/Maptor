@@ -390,6 +390,25 @@ public class EsriPrjFile
         }
     }
 
+    /// <summary>
+    /// ESRI writes the one-parallel Lambert (EPSG 9801) under the same projection name as the
+    /// two-parallel one, with no <c>Standard_Parallel_2</c> and <c>Latitude_Of_Origin</c> equal to
+    /// <c>Standard_Parallel_1</c>. Some writers repeat the parallel as the second one.
+    /// </summary>
+    private bool IsLambertOneParallel()
+    {
+        var firstParallel = GetParameter(EsriPrjParameterType.StandardParallel_1, double.NaN);
+
+        if (double.IsNaN(firstParallel))
+            return false;
+
+        var secondParallel = GetParameter(EsriPrjParameterType.StandardParallel_2, double.NaN);
+
+        var latitudeOfOrigin = GetParameter(EsriPrjParameterType.LatitudeOfOrigin, firstParallel);
+
+        return (double.IsNaN(secondParallel) || secondParallel == firstParallel) && latitudeOfOrigin == firstParallel;
+    }
+
     private bool HasParameter(EsriPrjParameterType parameter)
     {
         switch (parameter)
@@ -485,7 +504,24 @@ public class EsriPrjFile
                 throw new NotImplementedException(),
 
              SpatialReferenceType.CylindricalEqualArea =>
-                new CylindricalEqualArea(Title, Ellipsoid, Srid),
+                new CylindricalEqualArea(
+                   Title,
+                   Ellipsoid,
+                   Srid,
+                   GetParameter(EsriPrjParameterType.CentralMeridian, 0),
+                   GetParameter(EsriPrjParameterType.StandardParallel_1, 0),
+                   GetParameter(EsriPrjParameterType.FalseEasting, 0),
+                   GetParameter(EsriPrjParameterType.FalseNorthing, 0)),
+
+             SpatialReferenceType.LambertConformalConic when IsLambertOneParallel() =>
+                new LambertConformalConic1P(
+                   Ellipsoid,
+                   GetParameter(EsriPrjParameterType.CentralMeridian, 0),
+                   GetParameter(EsriPrjParameterType.StandardParallel_1, 0),
+                   GetParameter(EsriPrjParameterType.FalseEasting, 0),
+                   GetParameter(EsriPrjParameterType.FalseNorthing, 0),
+                   GetParameter(EsriPrjParameterType.ScaleFactor, 1),
+                   Srid),
 
              SpatialReferenceType.LambertConformalConic =>
                 new LambertConformalConic2P(
@@ -514,7 +550,8 @@ public class EsriPrjFile
 
              SpatialReferenceType.UTM =>
                 new UTM(Ellipsoid,
-                               GetParameter(EsriPrjParameterType.CentralMeridian, 0)),
+                        GetParameter(EsriPrjParameterType.CentralMeridian, 0),
+                        isNorthHemisphere: GetParameter(EsriPrjParameterType.FalseNorthing, 0) == 0),
 
              SpatialReferenceType.WebMercator => SrsBases.WebMercator,
 

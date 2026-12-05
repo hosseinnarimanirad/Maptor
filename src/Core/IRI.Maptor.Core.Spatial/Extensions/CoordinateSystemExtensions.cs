@@ -33,7 +33,9 @@ public static class CoordinateSystemExtensions
                 return AsEsriPrjFile((CylindricalEqualArea)mapProjection);
 
             case SpatialReferenceType.LambertConformalConic:
-                return AsEsriPrjFile((LambertConformalConic2P)mapProjection);
+                return mapProjection is LambertConformalConic1P oneParallel
+                    ? AsEsriPrjFile(oneParallel)
+                    : AsEsriPrjFile((LambertConformalConic2P)mapProjection);
 
             case SpatialReferenceType.Mercator:
                 return AsEsriPrjFile((Mercator)mapProjection);
@@ -50,6 +52,41 @@ public static class CoordinateSystemExtensions
             default:
                 throw new NotImplementedException();
         }
+    }
+
+    /// <summary>
+    /// The ESRI form of the one-parallel Lambert: the same projection name as the two-parallel one,
+    /// with the single parallel as both <c>Standard_Parallel_1</c> and <c>Latitude_Of_Origin</c>.
+    /// </summary>
+    private static EsriPrjFile AsEsriPrjFile(LambertConformalConic1P lcc)
+    {
+        EsriPrjTreeNode root = new EsriPrjTreeNode();
+
+        root.Name = EsriPrjFile._projcs;
+
+        root.Values = new List<string>() { string.IsNullOrWhiteSpace(lcc.Title) ? "LAMBERT CONFORMAL CONIC" : lcc.Title };
+
+        var geogcs = new EsriPrjTreeNode(lcc.Ellipsoid, lcc.DatumName, lcc.Ellipsoid.Srid);
+
+        var projection = new EsriPrjTreeNode(EsriPrjFile._projection, EsriPrjFile._esriLambertConformalConic);
+
+        var falseEasting = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._falseEasting, lcc.FalseEasting.AsExactString());
+
+        var falseNorthing = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._falseNorthing, lcc.FalseNorthing.AsExactString());
+
+        var centralMeridian = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._centralMeridian, lcc.CentralMeridian.AsExactString());
+
+        var standardParallel1 = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._standardParallel1, lcc.LatitudeOfOrigin.AsExactString());
+
+        var scaleFactor = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._scaleFactor, lcc.ScaleFactor.AsExactString());
+
+        var latitudeOfOrigin = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._latitudeOfOrigin, lcc.LatitudeOfOrigin.AsExactString());
+
+        var unit = EsriPrjTreeNode.MeterUnit;
+
+        root.Children = new List<EsriPrjTreeNode>() { geogcs, projection, falseEasting, falseNorthing, centralMeridian, standardParallel1, scaleFactor, latitudeOfOrigin, unit };
+
+        return new EsriPrjFile(root);
     }
 
     private static EsriPrjFile AsEsriPrjFile(LambertConformalConic2P lcc)

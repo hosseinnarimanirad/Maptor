@@ -26,12 +26,15 @@ public static class SridHelper
     // https://epsg.io/54034
     public const int CylindricalEqualArea = 54034;
 
-    public static int GetUtmSrid(int zone) => int.Parse($"326{zone}");
+    /// <summary>
+    /// Returns EPSG SRID for UTM Northern hemisphere (32600 + zone).
+    /// </summary>
+    public static int GetUtmSrid(int zone) => UTM.GetSrid(zone, isNorthHemisphere: true);
 
     /// <summary>
     /// Returns EPSG SRID for UTM Southern hemisphere (32700 + zone).
     /// </summary>
-    public static int GetUtmSouthSrid(int zone) => 32700 + zone;
+    public static int GetUtmSouthSrid(int zone) => UTM.GetSrid(zone, isNorthHemisphere: false);
 
     public static SrsBase? AsSrsBase(int srid)
     {
@@ -71,7 +74,7 @@ public static class SridHelper
                 if (srid >= 32701 && srid <= 32760)
                 {
                     int zone = srid - 32700;
-                    return UTM.CreateForZone(Ellipsoids.WGS84, zone);
+                    return UTM.CreateForZone(Ellipsoids.WGS84, zone, isNorthHemisphere: false);
                 }
                 return null;
         }
