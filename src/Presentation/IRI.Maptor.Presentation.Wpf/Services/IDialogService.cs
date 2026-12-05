@@ -160,7 +160,7 @@ public interface IDialogService
     /// <summary>
     /// The data catalog: the open data sources of <paramref name="viewModel"/>, to read about and to pick one from.
     /// </summary>
-    /// <returns>The entry the user asked to put on the map, or null when the dialog was only closed.</returns>
-    Task<IRI.Maptor.Presentation.Core.DataCatalog.DataCatalogEntry?> ShowDataCatalogAsync(DataCatalogDialogViewModel viewModel, object? ownerWindow = null);
+    /// <returns>What the user asked to put on the map, or null when the dialog was only closed.</returns>
+    Task<DataCatalogDialogViewModel.DataCatalogDialogResult?> ShowDataCatalogAsync(DataCatalogDialogViewModel viewModel, object? ownerWindow = null);
 
 }

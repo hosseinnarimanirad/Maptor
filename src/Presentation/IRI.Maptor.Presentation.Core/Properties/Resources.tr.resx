@@ -4888,4 +4888,22 @@
   <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
     <value>Açık veri kaynaklarına göz atın ve haritaya ekleyin.</value>
   </data>
+  <data name="dialog_dataCatalog_files" xml:space="preserve">
+    <value>İndirilecek dosyalar</value>
+  </data>
+  <data name="dialog_dataCatalog_download" xml:space="preserve">
+    <value>İndir</value>
+  </data>
+  <data name="dialog_dataCatalog_downloading" xml:space="preserve">
+    <value>İndiriliyor: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadedOn" xml:space="preserve">
+    <value>İndirildi: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadFailed" xml:space="preserve">
+    <value>İndirme başarısız oldu: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
+    <value>İndirilen dosyayı sil</value>
+  </data>
 </root>

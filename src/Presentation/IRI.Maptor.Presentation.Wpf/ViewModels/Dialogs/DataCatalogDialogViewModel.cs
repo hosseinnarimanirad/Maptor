@@ -13,8 +13,8 @@ namespace IRI.Maptor.Presentation.Wpf.ViewModels.Dialogs;
 
 /// <summary>
 /// The data catalog dialog: the open data sources of a catalog with a search box and a category filter, the details of
-/// the picked one (publisher, licence, credit line), and its two actions: put it on the map, or open its web page.
-/// The dialog only returns the picked entry; putting it on the map is the caller's job.
+/// the picked one (publisher, licence, credit line) with its downloadable files, and its actions: put it on the map,
+/// or open its web page. The dialog only returns what was picked; putting it on the map is the caller's job.
 /// </summary>
 public class DataCatalogDialogViewModel : DialogViewModelBase
 {
@@ -22,11 +22,15 @@ public class DataCatalogDialogViewModel : DialogViewModelBase
     private CategoryOption _selectedCategory;
     private DataCatalogItem? _selectedItem;
 
-    public DataCatalogDialogViewModel(IReadOnlyList<DataCatalogEntry> entries)
+    /// <param name="library">Where downloads are kept; without it and <paramref name="downloader"/> no download is offered.</param>
+    public DataCatalogDialogViewModel(IReadOnlyList<DataCatalogEntry> entries, LocalDataLibrary? library = null, FileDownloader? downloader = null)
     {
         var l = LocalizationManager.Instance;
 
-        Items = entries.Select(e => new DataCatalogItem(e)).ToList();
+        Items = entries.Select(e => new DataCatalogItem(e, library is null || downloader is null
+                ? null
+                : e.Downloads.Select(d => new DataCatalogDownloadItem(e, d, library, downloader, AddToMap)).ToList()))
+            .ToList();
 
         // "All", then the categories that have an entry, in the enum's order
         Categories = new[] { new CategoryOption(null, l["dialog_dataCatalog_allCategories"]) }
@@ -95,7 +99,7 @@ public class DataCatalogDialogViewModel : DialogViewModelBase
     public bool HasSelection => SelectedItem is not null;
 
     /// <summary>The picked source cannot be put on the map from here yet; the dialog says so and offers its web page.</summary>
-    public bool ShowsNotYetHint => SelectedItem is { CanAddToMap: false };
+    public bool ShowsNotYetHint => SelectedItem is { IsUsableFromHere: false };
 
     /// <summary>The footer's line: how many of the sources the filter shows.</summary>
     public string StatusText => string.Format(LocalizationManager.Instance.CurrentCulture, LocalizationManager.Instance["dialog_dataCatalog_count"], View.Cast<object>().Count(), Items.Count);
@@ -106,8 +110,8 @@ public class DataCatalogDialogViewModel : DialogViewModelBase
 
     public RelayCommand CloseCommand { get; }
 
-    /// <summary>The entry to put on the map, or null when the dialog was only closed.</summary>
-    public DataCatalogEntry? Result { get; private set; }
+    /// <summary>What to put on the map, or null when the dialog was only closed.</summary>
+    public DataCatalogDialogResult? Result { get; private set; }
 
     private bool IsShown(DataCatalogItem item)
     {
@@ -135,10 +139,34 @@ public class DataCatalogDialogViewModel : DialogViewModelBase
         if (SelectedItem?.CanAddToMap != true)
             return;
 
-        Result = SelectedItem.Entry;
+        Result = new DataCatalogDialogResult(SelectedItem.Entry, null);
 
         DialogResult = true;
         RequestClose?.Invoke();
+    }
+
+    /// <summary>A downloaded file's "Add to map".</summary>
+    private void AddToMap(DataCatalogDownloadItem download)
+    {
+        if (download.LocalFile is null)
+            return;
+
+        Result = new DataCatalogDialogResult(download.Entry, download.LocalFile.Path);
+
+        CancelDownloads();
+
+        DialogResult = true;
+        RequestClose?.Invoke();
+    }
+
+    /// <summary>
+    /// Stops every running download. Downloads belong to the open dialog: the view calls this when the window
+    /// closes, however it is closed.
+    /// </summary>
+    public void CancelDownloads()
+    {
+        foreach (var download in Items.SelectMany(i => i.Downloads))
+            download.Cancel();
     }
 
     private void OpenWebPage()
@@ -159,10 +187,18 @@ public class DataCatalogDialogViewModel : DialogViewModelBase
 
     private void Close()
     {
+        CancelDownloads();
+
         Result = null;
         DialogResult = null;
         RequestClose?.Invoke();
     }
+
+    /// <summary>
+    /// What the dialog returns: the entry, and for a downloaded file its path on the disk (null for an entry that is
+    /// put on the map as it is, a base map).
+    /// </summary>
+    public record DataCatalogDialogResult(DataCatalogEntry Entry, string? FilePath);
 
     /// <summary>One choice of the category filter; a null category is "All".</summary>
     public record CategoryOption(DataCatalogCategory? Category, string Title)

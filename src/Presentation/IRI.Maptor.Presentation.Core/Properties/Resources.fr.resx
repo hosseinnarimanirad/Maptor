@@ -4888,4 +4888,22 @@
   <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
     <value>Parcourir les sources de données ouvertes et les ajouter à la carte.</value>
   </data>
+  <data name="dialog_dataCatalog_files" xml:space="preserve">
+    <value>Fichiers à télécharger</value>
+  </data>
+  <data name="dialog_dataCatalog_download" xml:space="preserve">
+    <value>Télécharger</value>
+  </data>
+  <data name="dialog_dataCatalog_downloading" xml:space="preserve">
+    <value>Téléchargement : {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadedOn" xml:space="preserve">
+    <value>Téléchargé le {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadFailed" xml:space="preserve">
+    <value>Le téléchargement a échoué : {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
+    <value>Supprimer le fichier téléchargé</value>
+  </data>
 </root>

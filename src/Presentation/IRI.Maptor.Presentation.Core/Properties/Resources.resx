@@ -5039,4 +5039,22 @@
   <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
     <value>Browse open data sources and add them to the map.</value>
   </data>
+  <data name="dialog_dataCatalog_files" xml:space="preserve">
+    <value>Files to download</value>
+  </data>
+  <data name="dialog_dataCatalog_download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="dialog_dataCatalog_downloading" xml:space="preserve">
+    <value>Downloading: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadedOn" xml:space="preserve">
+    <value>Downloaded on {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadFailed" xml:space="preserve">
+    <value>The download failed: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
+    <value>Delete the downloaded file</value>
+  </data>
 </root>

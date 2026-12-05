@@ -4888,4 +4888,22 @@
   <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
     <value>浏览开放数据源并将其添加到地图。</value>
   </data>
+  <data name="dialog_dataCatalog_files" xml:space="preserve">
+    <value>可下载的文件</value>
+  </data>
+  <data name="dialog_dataCatalog_download" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="dialog_dataCatalog_downloading" xml:space="preserve">
+    <value>正在下载：{0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadedOn" xml:space="preserve">
+    <value>下载于 {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadFailed" xml:space="preserve">
+    <value>下载失败：{0}</value>
+  </data>
+  <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
+    <value>删除已下载的文件</value>
+  </data>
 </root>

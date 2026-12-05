@@ -4888,4 +4888,22 @@
   <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
     <value>سەرچاوەکانی داتای کراوە ببینە و زیادیان بکە بۆ نەخشە.</value>
   </data>
+  <data name="dialog_dataCatalog_files" xml:space="preserve">
+    <value>فایلەکان بۆ داگرتن</value>
+  </data>
+  <data name="dialog_dataCatalog_download" xml:space="preserve">
+    <value>داگرتن</value>
+  </data>
+  <data name="dialog_dataCatalog_downloading" xml:space="preserve">
+    <value>لە داگرتندایە: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadedOn" xml:space="preserve">
+    <value>داگیراوە لە {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadFailed" xml:space="preserve">
+    <value>داگرتن سەرکەوتوو نەبوو: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
+    <value>سڕینەوەی فایلی داگیراو</value>
+  </data>
 </root>

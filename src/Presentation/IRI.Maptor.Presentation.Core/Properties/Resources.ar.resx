@@ -4888,4 +4888,22 @@
   <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
     <value>تصفح مصادر البيانات المفتوحة وأضفها إلى الخريطة.</value>
   </data>
+  <data name="dialog_dataCatalog_files" xml:space="preserve">
+    <value>ملفات للتنزيل</value>
+  </data>
+  <data name="dialog_dataCatalog_download" xml:space="preserve">
+    <value>تنزيل</value>
+  </data>
+  <data name="dialog_dataCatalog_downloading" xml:space="preserve">
+    <value>جارٍ التنزيل: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadedOn" xml:space="preserve">
+    <value>تم التنزيل في {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadFailed" xml:space="preserve">
+    <value>فشل التنزيل: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
+    <value>حذف الملف الذي تم تنزيله</value>
+  </data>
 </root>

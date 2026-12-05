@@ -4888,4 +4888,22 @@
   <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
     <value>Sfogliare le fonti di dati aperti e aggiungerle alla mappa.</value>
   </data>
+  <data name="dialog_dataCatalog_files" xml:space="preserve">
+    <value>File da scaricare</value>
+  </data>
+  <data name="dialog_dataCatalog_download" xml:space="preserve">
+    <value>Scarica</value>
+  </data>
+  <data name="dialog_dataCatalog_downloading" xml:space="preserve">
+    <value>Download in corso: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadedOn" xml:space="preserve">
+    <value>Scaricato il {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadFailed" xml:space="preserve">
+    <value>Download non riuscito: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
+    <value>Elimina il file scaricato</value>
+  </data>
 </root>

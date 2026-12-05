@@ -1866,18 +1866,56 @@ public abstract class MapViewModelBase : ViewModelBase
     protected virtual IReadOnlyList<Core.DataCatalog.DataCatalogEntry> GetDataCatalogEntries() => Core.DataCatalog.DataCatalog.LoadBuiltIn();
 
     /// <summary>
-    /// Shows the data catalog and puts the entry the user picked on the map. For now only the entries that stand for a
-    /// built-in base map can be put on the map; the dialog offers the web page of the others.
+    /// The folder the files downloaded from the data catalog are kept in: <c>%LOCALAPPDATA%\Maptor\DataLibrary</c>, per
+    /// user and shared by the Maptor applications. Apps override this to keep them elsewhere.
+    /// </summary>
+    protected virtual string GetDataLibraryFolder() => Core.DataCatalog.LocalDataLibrary.DefaultRootFolder;
+
+    /// <summary>
+    /// The client the data catalog downloads with: through the proxy of <see cref="ProxySettings"/> when one is set,
+    /// and without a time limit (a download ends when it is whole or cancelled).
+    /// </summary>
+    protected virtual System.Net.Http.HttpClient CreateDownloadHttpClient()
+    {
+        var proxy = ProxySettings?.GetProxy();
+
+        var handler = new System.Net.Http.HttpClientHandler { Proxy = proxy?.Address != null ? proxy : null, UseProxy = proxy?.Address != null };
+
+        var client = new System.Net.Http.HttpClient(handler, disposeHandler: true) { Timeout = Timeout.InfiniteTimeSpan };
+
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("Maptor-DataCatalog/1.0");
+
+        return client;
+    }
+
+    /// <summary>
+    /// Shows the data catalog and puts what the user picked on the map: a built-in base map as the base map, a
+    /// downloaded file through "add data from file". The dialog offers the web page of the other entries.
     /// </summary>
     public virtual async Task ShowDataCatalog(object owner)
     {
         try
         {
-            var viewModel = new Dialogs.DataCatalogDialogViewModel(GetDataCatalogEntries());
+            Dialogs.DataCatalogDialogViewModel.DataCatalogDialogResult? result;
 
-            var entry = await DialogService.ShowDataCatalogAsync(viewModel, owner);
+            // the client lives as long as the dialog: its downloads end when the dialog closes
+            using (var client = CreateDownloadHttpClient())
+            {
+                var viewModel = new Dialogs.DataCatalogDialogViewModel(
+                    GetDataCatalogEntries(),
+                    new Core.DataCatalog.LocalDataLibrary(GetDataLibraryFolder()),
+                    new Core.DataCatalog.FileDownloader(client));
 
-            if (entry?.BaseMap is { } baseMap)
+                result = await DialogService.ShowDataCatalogAsync(viewModel, owner);
+            }
+
+            if (result is null)
+                return;
+
+            if (result.FilePath is not null)
+                await AddDataFromFile(result.FilePath, owner);
+
+            else if (result.Entry.BaseMap is { } baseMap)
                 AddAndSelectBaseMap(baseMap);
         }
         catch (Exception ex)

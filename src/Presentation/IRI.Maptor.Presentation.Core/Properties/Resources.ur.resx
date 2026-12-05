@@ -4888,4 +4888,22 @@
   <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
     <value>کھلے ڈیٹا کے ذرائع دیکھیں اور انہیں نقشے میں شامل کریں۔</value>
   </data>
+  <data name="dialog_dataCatalog_files" xml:space="preserve">
+    <value>ڈاؤن لوڈ کے لیے فائلیں</value>
+  </data>
+  <data name="dialog_dataCatalog_download" xml:space="preserve">
+    <value>ڈاؤن لوڈ کریں</value>
+  </data>
+  <data name="dialog_dataCatalog_downloading" xml:space="preserve">
+    <value>ڈاؤن لوڈ ہو رہا ہے: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadedOn" xml:space="preserve">
+    <value>{0} کو ڈاؤن لوڈ ہوا</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadFailed" xml:space="preserve">
+    <value>ڈاؤن لوڈ ناکام رہا: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
+    <value>ڈاؤن لوڈ شدہ فائل حذف کریں</value>
+  </data>
 </root>

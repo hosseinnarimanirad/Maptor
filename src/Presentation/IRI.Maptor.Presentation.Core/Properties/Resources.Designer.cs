@@ -12839,5 +12839,59 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("ribbon_vector_dataCatalogTooltip", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Files to download.
+        /// </summary>
+        public static string dialog_dataCatalog_files {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_files", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download.
+        /// </summary>
+        public static string dialog_dataCatalog_download {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_download", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downloading: {0}.
+        /// </summary>
+        public static string dialog_dataCatalog_downloading {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_downloading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downloaded on {0}.
+        /// </summary>
+        public static string dialog_dataCatalog_downloadedOn {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_downloadedOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The download failed: {0}.
+        /// </summary>
+        public static string dialog_dataCatalog_downloadFailed {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_downloadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the downloaded file.
+        /// </summary>
+        public static string dialog_dataCatalog_deleteDownload {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_deleteDownload", resourceCulture);
+            }
+        }
     }
 }

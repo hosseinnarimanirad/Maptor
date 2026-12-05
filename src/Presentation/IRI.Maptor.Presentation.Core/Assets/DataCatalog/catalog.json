@@ -103,6 +103,16 @@
     "licence": "Public domain",
     "attribution": "Made with Natural Earth",
     "homePage": "https://www.naturalearthdata.com",
+    "downloads": [
+      {"id": "countries-110m", "title": {"en": "Countries (1:110m)", "fa": "کشورها (۱:۱۱۰ میلیون)"}, "url": "https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip", "open": "ne_110m_admin_0_countries.shp", "sizeMb": 0.2},
+      {"id": "countries-50m", "title": {"en": "Countries (1:50m)", "fa": "کشورها (۱:۵۰ میلیون)"}, "url": "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries.zip", "open": "ne_50m_admin_0_countries.shp", "sizeMb": 0.8},
+      {"id": "states-50m", "title": {"en": "States and provinces (1:50m)", "fa": "استان‌ها و ایالت‌ها (۱:۵۰ میلیون)"}, "url": "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_1_states_provinces.zip", "open": "ne_50m_admin_1_states_provinces.shp", "sizeMb": 0.9},
+      {"id": "places-50m", "title": {"en": "Populated places (1:50m)", "fa": "شهرها و آبادی‌ها (۱:۵۰ میلیون)"}, "url": "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_populated_places.zip", "open": "ne_50m_populated_places.shp", "sizeMb": 0.5},
+      {"id": "rivers-50m", "title": {"en": "Rivers and lake centre lines (1:50m)", "fa": "رودها و خط میانی دریاچه‌ها (۱:۵۰ میلیون)"}, "url": "https://naciscdn.org/naturalearth/50m/physical/ne_50m_rivers_lake_centerlines.zip", "open": "ne_50m_rivers_lake_centerlines.shp", "sizeMb": 0.5},
+      {"id": "lakes-50m", "title": {"en": "Lakes (1:50m)", "fa": "دریاچه‌ها (۱:۵۰ میلیون)"}, "url": "https://naciscdn.org/naturalearth/50m/physical/ne_50m_lakes.zip", "open": "ne_50m_lakes.shp", "sizeMb": 0.3},
+      {"id": "roads-10m", "title": {"en": "Roads (1:10m)", "fa": "راه‌ها (۱:۱۰ میلیون)"}, "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_roads.zip", "open": "ne_10m_roads.shp", "sizeMb": 8.7},
+      {"id": "railroads-10m", "title": {"en": "Railways (1:10m)", "fa": "راه‌آهن‌ها (۱:۱۰ میلیون)"}, "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_railroads.zip", "open": "ne_10m_railroads.shp", "sizeMb": 14.4}
+    ],
     "description": {
       "en": "Countries, provinces, cities, rivers, lakes, roads and railways of the world at three scales (1:10m, 1:50m and 1:110m). Free for any use.",
       "fa": "کشورها، استان‌ها، شهرها، رودها، دریاچه‌ها، راه‌ها و راه‌آهن‌های جهان در سه مقیاس (۱:۱۰، ۱:۵۰ و ۱:۱۱۰ میلیون). برای هر استفاده‌ای آزاد است."
@@ -148,24 +158,15 @@
     "licence": "CC BY 4.0",
     "attribution": "geoBoundaries (www.geoboundaries.org)",
     "homePage": "https://www.geoboundaries.org",
+    "downloads": [
+      {"id": "fra-adm1", "title": {"en": "France: regions (simplified)", "fa": "فرانسه: مناطق (ساده‌شده)"}, "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/FRA/ADM1/geoBoundaries-FRA-ADM1_simplified.geojson", "sizeMb": 1.6},
+      {"id": "deu-adm1", "title": {"en": "Germany: states (simplified)", "fa": "آلمان: ایالت‌ها (ساده‌شده)"}, "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/DEU/ADM1/geoBoundaries-DEU-ADM1_simplified.geojson", "sizeMb": 1.2},
+      {"id": "usa-adm1", "title": {"en": "United States: states (simplified)", "fa": "ایالات متحده: ایالت‌ها (ساده‌شده)"}, "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/USA/ADM1/geoBoundaries-USA-ADM1_simplified.geojson", "sizeMb": 5.2},
+      {"id": "chn-adm1", "title": {"en": "China: provinces (simplified)", "fa": "چین: استان‌ها (ساده‌شده)"}, "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/CHN/ADM1/geoBoundaries-CHN-ADM1_simplified.geojson", "sizeMb": 0.3}
+    ],
     "description": {
       "en": "Administrative boundaries of every country, from the national border down to districts, one file per country and level.",
       "fa": "مرزهای تقسیمات کشوری همهٔ کشورها، از مرز ملی تا بخش‌ها، برای هر کشور و هر سطح یک پرونده."
-    }
-  },
-  {
-    "id": "copernicus-dem",
-    "title": "Copernicus DEM GLO-30",
-    "publisher": "European Space Agency, Copernicus",
-    "category": "Elevation",
-    "mode": "Download",
-    "format": "GeoTIFF",
-    "licence": "Copernicus DEM licence (free, with attribution)",
-    "attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
-    "homePage": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
-    "description": {
-      "en": "Elevation of the land surface of the whole world at about 30 m, in tiles of one degree.",
-      "fa": "ارتفاع سطح زمین در کل جهان با دقت حدود ۳۰ متر، در برگه‌های یک‌درجه‌ای."
     }
   },
   {
@@ -226,21 +227,6 @@
     "description": {
       "en": "Earthquakes of the last hour, day, week or month around the world, renewed every minute.",
       "fa": "زمین‌لرزه‌های ساعت، روز، هفته یا ماه گذشته در سراسر جهان که هر دقیقه تازه می‌شود."
-    }
-  },
-  {
-    "id": "nasa-firms",
-    "title": "NASA FIRMS active fires",
-    "publisher": "NASA LANCE",
-    "category": "Live",
-    "mode": "Feed",
-    "format": "CSV, WMS",
-    "licence": "Open (NASA data policy); free key needed",
-    "attribution": "NASA FIRMS",
-    "homePage": "https://firms.modaps.eosdis.nasa.gov",
-    "description": {
-      "en": "Fires seen by the MODIS and VIIRS satellite sensors within about three hours of the satellite passing.",
-      "fa": "آتش‌سوزی‌هایی که حسگرهای ماهواره‌ای MODIS و VIIRS دیده‌اند، حدود سه ساعت پس از گذر ماهواره."
     }
   },
   {
@@ -313,6 +299,9 @@
     "licence": "CC BY 4.0",
     "attribution": "Global Power Plant Database, World Resources Institute",
     "homePage": "https://datasets.wri.org/dataset/globalpowerplantdatabase",
+    "downloads": [
+      {"id": "plants-csv", "title": {"en": "Power plants of the world (CSV table)", "fa": "نیروگاه‌های جهان (جدول CSV)"}, "url": "https://wri-dataportal-prod.s3.amazonaws.com/manual/global_power_plant_database_v_1_3.zip", "open": "global_power_plant_database.csv", "sizeMb": 4.0}
+    ],
     "description": {
       "en": "About 35,000 power plants in 167 countries with location, fuel and capacity. It is no longer updated.",
       "fa": "حدود ۳۵٬۰۰۰ نیروگاه در ۱۶۷ کشور با موقعیت، نوع سوخت و ظرفیت. این پایگاه دیگر به‌روز نمی‌شود."

@@ -61,17 +61,50 @@ public class DataCatalogEntry
     /// <summary>The description per language (<c>en</c>, <c>fa</c>, …); <c>en</c> is the fallback.</summary>
     public Dictionary<string, string> Description { get; set; } = new();
 
+    /// <summary>The files of this source that can be downloaded and used from the disk; empty when it has none.</summary>
+    public List<DataCatalogDownload> Downloads { get; set; } = new();
+
     /// <summary>
     /// The description for <paramref name="culture"/>: the exact culture, else its language, else English.
     /// </summary>
-    public string GetDescription(CultureInfo culture)
+    public string GetDescription(CultureInfo culture) => PickText(Description, culture);
+
+    /// <summary>The text of <paramref name="texts"/> for a culture: the exact culture, else its language, else English.</summary>
+    internal static string PickText(Dictionary<string, string> texts, CultureInfo culture)
     {
-        if (Description.TryGetValue(culture.Name, out var exact))
+        if (texts.TryGetValue(culture.Name, out var exact))
             return exact;
 
-        if (Description.TryGetValue(culture.TwoLetterISOLanguageName, out var language))
+        if (texts.TryGetValue(culture.TwoLetterISOLanguageName, out var language))
             return language;
 
-        return Description.TryGetValue("en", out var english) ? english : string.Empty;
+        return texts.TryGetValue("en", out var english) ? english : string.Empty;
     }
+}
+
+/// <summary>
+/// One downloadable file of a catalog entry: where it is, and which file to open once it is on the disk.
+/// It only describes the file; <see cref="FileDownloader"/> fetches it and <see cref="LocalDataLibrary"/> keeps it.
+/// </summary>
+public class DataCatalogDownload
+{
+    /// <summary>Key of the file, unique in its entry; also its folder name, so only letters, digits, '-' and '_'.</summary>
+    public string Id { get; set; } = string.Empty;
+
+    /// <summary>What the file holds, per language (<c>en</c>, <c>fa</c>, …); <c>en</c> is the fallback.</summary>
+    public Dictionary<string, string> Title { get; set; } = new();
+
+    /// <summary>The https address of the file.</summary>
+    public string Url { get; set; } = string.Empty;
+
+    /// <summary>
+    /// For a zip archive: the file inside it to open (e.g. <c>countries.shp</c>). Empty for a file that is opened as it
+    /// is.
+    /// </summary>
+    public string Open { get; set; } = string.Empty;
+
+    /// <summary>The download's size in megabytes, shown before it starts; null when not known.</summary>
+    public double? SizeMb { get; set; }
+
+    public string GetTitle(CultureInfo culture) => DataCatalogEntry.PickText(Title, culture);
 }

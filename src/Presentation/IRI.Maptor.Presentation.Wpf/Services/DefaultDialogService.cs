@@ -969,9 +969,12 @@ public class DefaultDialogService : IDialogService
             vm => ((FileGdbDatasetPickerViewModel)vm).RequestClose = () => dialog.Close());
     }
 
-    public Task<IRI.Maptor.Presentation.Core.DataCatalog.DataCatalogEntry?> ShowDataCatalogAsync(DataCatalogDialogViewModel viewModel, object? ownerWindow = null)
+    public Task<DataCatalogDialogViewModel.DataCatalogDialogResult?> ShowDataCatalogAsync(DataCatalogDialogViewModel viewModel, object? ownerWindow = null)
     {
         var dialog = new DataCatalogDialogView();
+
+        // downloads belong to the open dialog: the title bar's close button ends them too
+        dialog.Closed += (_, _) => viewModel.CancelDownloads();
 
         return ShowCustomDialogAsync(
             ownerWindow,

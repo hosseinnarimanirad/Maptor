@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 using IRI.Maptor.Presentation.Core.DataCatalog;
 using IRI.Maptor.Presentation.Core.Localization;
@@ -10,9 +12,11 @@ namespace IRI.Maptor.Presentation.Wpf.Models.DataCatalog;
 /// </summary>
 public class DataCatalogItem
 {
-    public DataCatalogItem(DataCatalogEntry entry)
+    /// <param name="downloads">The rows of the entry's downloadable files; none when downloads are not offered.</param>
+    public DataCatalogItem(DataCatalogEntry entry, IReadOnlyList<DataCatalogDownloadItem>? downloads = null)
     {
         Entry = entry;
+        Downloads = downloads ?? Array.Empty<DataCatalogDownloadItem>();
 
         var l = LocalizationManager.Instance;
 
@@ -41,8 +45,16 @@ public class DataCatalogItem
 
     public string Description { get; }
 
-    /// <summary>The entry is one of the built-in base maps, so it can be put on the map from the dialog.</summary>
+    /// <summary>The entry is one of the built-in base maps, so it can be put on the map as it is.</summary>
     public bool CanAddToMap => Entry.BaseMap is not null;
+
+    /// <summary>The entry's files that can be downloaded and then put on the map.</summary>
+    public IReadOnlyList<DataCatalogDownloadItem> Downloads { get; }
+
+    public bool HasDownloads => Downloads.Count > 0;
+
+    /// <summary>The entry reaches the map from the dialog one way or the other; the list marks such rows.</summary>
+    public bool IsUsableFromHere => CanAddToMap || HasDownloads;
 
     /// <summary>The entry's page can be opened: an http(s) address, nothing else is ever started.</summary>
     public bool HasHomePage => Uri.TryCreate(Entry.HomePage, UriKind.Absolute, out var uri)

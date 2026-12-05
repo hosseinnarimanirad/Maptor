@@ -4947,4 +4947,22 @@
   <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
     <value>مرور منابع دادهٔ باز و افزودن آن‌ها به نقشه.</value>
   </data>
+  <data name="dialog_dataCatalog_files" xml:space="preserve">
+    <value>پرونده‌های قابل دانلود</value>
+  </data>
+  <data name="dialog_dataCatalog_download" xml:space="preserve">
+    <value>دانلود</value>
+  </data>
+  <data name="dialog_dataCatalog_downloading" xml:space="preserve">
+    <value>در حال دانلود: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadedOn" xml:space="preserve">
+    <value>دانلودشده در {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadFailed" xml:space="preserve">
+    <value>دانلود انجام نشد: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
+    <value>حذف پروندهٔ دانلودشده</value>
+  </data>
 </root>

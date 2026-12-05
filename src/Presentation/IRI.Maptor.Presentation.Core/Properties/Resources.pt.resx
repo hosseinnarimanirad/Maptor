@@ -4888,4 +4888,22 @@
   <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
     <value>Explore fontes de dados abertos e adicione-as ao mapa.</value>
   </data>
+  <data name="dialog_dataCatalog_files" xml:space="preserve">
+    <value>Ficheiros para transferir</value>
+  </data>
+  <data name="dialog_dataCatalog_download" xml:space="preserve">
+    <value>Transferir</value>
+  </data>
+  <data name="dialog_dataCatalog_downloading" xml:space="preserve">
+    <value>A transferir: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadedOn" xml:space="preserve">
+    <value>Transferido em {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_downloadFailed" xml:space="preserve">
+    <value>A transferência falhou: {0}</value>
+  </data>
+  <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
+    <value>Eliminar o ficheiro transferido</value>
+  </data>
 </root>

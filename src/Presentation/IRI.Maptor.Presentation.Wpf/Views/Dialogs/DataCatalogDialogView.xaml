@@ -15,7 +15,8 @@
 
     <!--The data catalog (DataCatalogDialogViewModel): the open data sources on one side, grouped by category, with a
         search box and a category filter; the details of the picked one on the other side, with its licence and credit
-        line; "Add to map" for the sources that can be added, "Open web page" for every source.-->
+        line, and its downloadable files (download, cancel, add to map, delete, each with its state); "Add to map" for
+        the base maps, "Open web page" for every source.-->
     <mahApp:MetroWindow.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -73,7 +74,7 @@
                             <!-- a source that can be put on the map from here -->
                             <iconPacks:PackIconMaterial DockPanel.Dock="Right" Kind="MapPlus" Width="14" Height="14" VerticalAlignment="Center" Margin="8,0,0,0"
                                                         Foreground="{DynamicResource MahApps.Brushes.Accent}"
-                                                        Visibility="{Binding CanAddToMap, Converter={StaticResource boolToVisibilityConverter}}"/>
+                                                        Visibility="{Binding IsUsableFromHere, Converter={StaticResource boolToVisibilityConverter}}"/>
                             <StackPanel>
                                 <!-- names of sources are proper names in Latin script -->
                                 <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" HorizontalAlignment="Left"
@@ -128,6 +129,51 @@
                                Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"/>
                     <TextBlock Margin="0,0,0,8" Text="{Binding HomePage}" TextWrapping="Wrap" FlowDirection="LeftToRight" HorizontalAlignment="Left"
                                Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}"/>
+
+                    <!-- The files of the source that can be downloaded: state on the left, the action that fits it on the right -->
+                    <StackPanel Visibility="{Binding HasDownloads, Converter={StaticResource boolToVisibilityConverter}}">
+                        <TextBlock Text="{Binding [dialog_dataCatalog_files], Source={StaticResource Localization}}"
+                                   Style="{StaticResource IRI.Maptor.Styles.TextBlock.SectionHeader}"/>
+                        <ItemsControl ItemsSource="{Binding Downloads}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource MahApps.Brushes.Gray9}" BorderThickness="0,0,0,1" Padding="0,5">
+                                        <DockPanel>
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                                <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+                                                        Content="{Binding [dialog_dataCatalog_download], Source={StaticResource Localization}}"
+                                                        Command="{Binding DownloadCommand}"
+                                                        Visibility="{Binding CanDownload, Converter={StaticResource boolToVisibilityConverter}}"/>
+                                                <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+                                                        Content="{Binding [common_cancel], Source={StaticResource Localization}}"
+                                                        Command="{Binding CancelCommand}"
+                                                        Visibility="{Binding IsDownloading, Converter={StaticResource boolToVisibilityConverter}}"/>
+                                                <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="0,0,4,0"
+                                                        Command="{Binding DeleteCommand}"
+                                                        ToolTip="{Binding [dialog_dataCatalog_deleteDownload], Source={StaticResource Localization}}"
+                                                        AutomationProperties.Name="{Binding [dialog_dataCatalog_deleteDownload], Source={StaticResource Localization}}"
+                                                        Visibility="{Binding IsDownloaded, Converter={StaticResource boolToVisibilityConverter}}">
+                                                    <iconPacks:PackIconMaterial Kind="TrashCanOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                                </Button>
+                                                <Button Style="{StaticResource IRI.Maptor.Styles.Button.Primary.Small}"
+                                                        Content="{Binding [dialog_dataCatalog_addToMap], Source={StaticResource Localization}}"
+                                                        Command="{Binding AddToMapCommand}"
+                                                        Visibility="{Binding IsDownloaded, Converter={StaticResource boolToVisibilityConverter}}"/>
+                                            </StackPanel>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Title}" TextWrapping="Wrap" Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}"/>
+                                                <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource MahApps.Brushes.Gray3}" FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"/>
+                                                <ProgressBar Height="4" Margin="0,3,0,0" Minimum="0" Maximum="100"
+                                                             Value="{Binding ProgressPercent, Mode=OneWay}" IsIndeterminate="{Binding IsProgressUnknown}"
+                                                             Visibility="{Binding IsDownloading, Converter={StaticResource boolToVisibilityConverter}}"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
 
                     <!-- DataContext is the item here, so the dialog's own flag is reached through the window -->
                     <TextBlock Margin="0,4,0,0" TextWrapping="Wrap" Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}"

@@ -58,6 +58,16 @@ public sealed class DataCatalogTest
         Assert.NotEmpty(baseMaps);
         Assert.All(baseMaps, e => Assert.Contains(e.BaseMap!.Value, known));
         Assert.All(baseMaps, e => Assert.Equal(DataCatalogMode.Stream, e.Mode));
+
+        // base maps whose servers ask for a key or an access token are not offered
+        var needKey = new[]
+        {
+            IRI.Maptor.Presentation.Core.BaseMapType.Mapbox_Comic, IRI.Maptor.Presentation.Core.BaseMapType.Mapbox_Satellite,
+            IRI.Maptor.Presentation.Core.BaseMapType.OSM_MapyTourist, IRI.Maptor.Presentation.Core.BaseMapType.OSM_MapyWinter,
+            IRI.Maptor.Presentation.Core.BaseMapType.OSM_StamenWatercolor,
+        };
+
+        Assert.All(baseMaps, e => Assert.DoesNotContain(e.BaseMap!.Value, needKey));
     }
 
     [Fact]
@@ -115,7 +125,8 @@ public sealed class DataCatalogTest
 
         dialog.SelectedItem = streets;
         dialog.AddToMapCommand.Execute(null);
-        Assert.Equal("streets", dialog.Result!.Id);
+        Assert.Equal("streets", dialog.Result!.Entry.Id);
+        Assert.Null(dialog.Result.FilePath);
         Assert.True(dialog.DialogResult);
     }
 
@@ -185,10 +196,17 @@ public sealed class DataCatalogTest
             var styles = new Uri("pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.All.xaml", UriKind.Absolute);
             System.Windows.Application.Current.Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = styles });
 
-            var view = new IRI.Maptor.Presentation.Wpf.Controls.Dialogs.DataCatalogDialogView
-            {
-                DataContext = new DataCatalogDialogViewModel(DataCatalog.LoadBuiltIn()),
-            };
+            // with a library (an empty folder that is never written to) the download rows are there too
+            using var client = new System.Net.Http.HttpClient();
+
+            var dialog = new DataCatalogDialogViewModel(
+                DataCatalog.LoadBuiltIn(),
+                new LocalDataLibrary(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "maptor-catalog-view-" + Guid.NewGuid().ToString("N"))),
+                new FileDownloader(client));
+
+            dialog.SelectedItem = dialog.Items.First(i => i.HasDownloads);
+
+            var view = new IRI.Maptor.Presentation.Wpf.Controls.Dialogs.DataCatalogDialogView { DataContext = dialog };
 
             var content = (System.Windows.FrameworkElement)view.Content;
             var size = new System.Windows.Size(860, 540);
