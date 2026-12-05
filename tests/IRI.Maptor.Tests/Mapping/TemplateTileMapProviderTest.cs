@@ -41,6 +41,36 @@ public class TemplateTileMapProviderTest
         Assert.Equal(3, used);                                              // and every server is used
     }
 
+    [Fact]
+    public void Template_FillsInTheTileExtent_ForAWmsRequest()
+    {
+        var wms = TileUrlTemplate.Parse("https://maps.example.org/wms?service=WMS&version=1.1.1&request=GetMap&layers=a&styles=&format=image/png&srs=EPSG:3857&width=256&height=256&bbox={bbox}");
+
+        // zoom 0: the whole Web Mercator square
+        Assert.EndsWith("&bbox=-20037508.342789244,-20037508.342789244,20037508.342789244,20037508.342789244", wms.GetUrl(new TileInfo(0, 0, 0)));
+
+        // zoom 1, row 0 (north), column 1 (east): the north-east quarter
+        Assert.EndsWith("&bbox=0,0,20037508.342789244,20037508.342789244", wms.GetUrl(new TileInfo(0, 1, 1)));
+
+        // row 2, column 4, zoom 3: 5 009 377 m wide, west edge on the Greenwich meridian
+        var parts = wms.GetUrl(_tile).Split("bbox=")[1].Split(',').Select(v => double.Parse(v, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+
+        Assert.Equal(0, parts[0], 6);
+        Assert.Equal(5009377.085697311, parts[1], 3);
+        Assert.Equal(5009377.085697311, parts[2], 3);
+        Assert.Equal(10018754.171394622, parts[3], 3);
+
+        // the same tile as its neighbours see it: the edges meet exactly
+        var east = wms.GetUrl(new TileInfo(2, 5, 3)).Split("bbox=")[1].Split(',');
+        Assert.Equal(wms.GetUrl(_tile).Split("bbox=")[1].Split(',')[2], east[0]);
+
+        // {bbox} can stand with the tile numbers, and a provider made from it works like any other
+        Assert.Equal("https://maps.example.org/3/4/2?b=0", TileUrlTemplate.Parse("https://maps.example.org/{z}/{x}/{y}?b={bbox}").GetUrl(_tile)[..34]);
+
+        var provider = new TemplateTileMapProvider("Someone", "Depth", wms);
+        Assert.Contains("bbox=0,", provider.GetUrl(_tile));
+    }
+
     [Theory]
     [InlineData(null, null)]
     [InlineData("", null)]
@@ -132,7 +162,6 @@ public class TemplateTileMapProviderTest
         foreach (var entry in tiles)
         {
             Assert.Null(entry.BaseMap);
-            Assert.Equal(DataCatalogCategory.BaseMap, entry.Category);
             Assert.False(string.IsNullOrWhiteSpace(entry.Attribution), entry.Id);
             Assert.False(string.IsNullOrWhiteSpace(entry.Licence), entry.Id);
 

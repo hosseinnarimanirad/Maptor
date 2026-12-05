@@ -32,38 +32,6 @@
     }
   },
   {
-    "id": "carto-light",
-    "title": "CARTO Light",
-    "publisher": "CARTO",
-    "category": "BaseMap",
-    "mode": "Stream",
-    "format": "XYZ tiles",
-    "licence": "Data: ODbL 1.0. Tiles: CARTO terms of use",
-    "attribution": "© OpenStreetMap contributors © CARTO",
-    "homePage": "https://carto.com/basemaps",
-    "baseMap": "Carto_Light",
-    "description": {
-      "en": "A pale, quiet base map that lets the layers drawn over it stand out. Read CARTO's terms before commercial use.",
-      "fa": "نقشهٔ پس‌زمینهٔ روشن و کم‌رنگ که لایه‌های روی آن بهتر دیده می‌شوند. پیش از استفادهٔ تجاری شرایط CARTO را بخوانید."
-    }
-  },
-  {
-    "id": "carto-dark",
-    "title": "CARTO Dark",
-    "publisher": "CARTO",
-    "category": "BaseMap",
-    "mode": "Stream",
-    "format": "XYZ tiles",
-    "licence": "Data: ODbL 1.0. Tiles: CARTO terms of use",
-    "attribution": "© OpenStreetMap contributors © CARTO",
-    "homePage": "https://carto.com/basemaps",
-    "baseMap": "Carto_Dark",
-    "description": {
-      "en": "A dark base map for bright layers and night-time displays. Read CARTO's terms before commercial use.",
-      "fa": "نقشهٔ پس‌زمینهٔ تیره برای لایه‌های روشن و نمایش در شب. پیش از استفادهٔ تجاری شرایط CARTO را بخوانید."
-    }
-  },
-  {
     "id": "protomaps-basemap",
     "title": "Protomaps Basemap",
     "publisher": "Protomaps",
@@ -281,10 +249,13 @@
     "publisher": "GEBCO",
     "category": "Elevation",
     "mode": "Download",
-    "format": "GeoTIFF, NetCDF",
+    "format": "WMS, GeoTIFF, NetCDF",
     "licence": "Public domain (attribution requested)",
     "attribution": "GEBCO Compilation Group, GEBCO Grid",
     "homePage": "https://www.gebco.net",
+    "tiles": {
+      "url": "https://wms.gebco.net/mapserv?service=WMS&version=1.1.1&request=GetMap&layers=GEBCO_LATEST&styles=&format=image/jpeg&srs=EPSG:3857&width=256&height=256&bbox={bbox}"
+    },
     "description": {
       "en": "Depth of the oceans and height of the land in one world grid of 15 arc-seconds.",
       "fa": "ژرفای اقیانوس‌ها و ارتفاع خشکی‌ها در یک شبکهٔ جهانی ۱۵ ثانیه‌ای."

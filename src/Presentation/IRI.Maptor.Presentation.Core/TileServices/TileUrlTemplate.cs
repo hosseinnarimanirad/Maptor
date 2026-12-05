@@ -11,7 +11,10 @@ namespace IRI.Maptor.Presentation.Core.TileServices;
 /// The address of a tile service written as a template, as tile services publish it:
 /// <c>https://{s}.example.org/tiles/{z}/{x}/{y}.png</c>. <c>{z}</c> is the zoom level, <c>{x}</c> the column and
 /// <c>{y}</c> the row (counted from the top, as in Google/OSM tiles); <c>{s}</c> is one of the server names in
-/// <see cref="Subdomains"/>. It only checks the template and fills it in for a tile.
+/// <see cref="Subdomains"/>. A WMS server has no tile numbers: its map request is written with <c>{bbox}</c>, the
+/// tile's extent in Web Mercator metres as <c>minX,minY,maxX,maxY</c>
+/// (<c>https://example.org/wms?service=WMS&amp;version=1.1.1&amp;request=GetMap&amp;layers=a&amp;styles=&amp;format=image/png&amp;srs=EPSG:3857&amp;width=256&amp;height=256&amp;bbox={bbox}</c>).
+/// It only checks the template and fills it in for a tile.
 /// </summary>
 public sealed class TileUrlTemplate
 {
@@ -29,8 +32,8 @@ public sealed class TileUrlTemplate
     public string Subdomains { get; }
 
     /// <summary>
-    /// Checks and takes a template. It must be an https address with <c>{z}</c>, <c>{x}</c> and <c>{y}</c> and no
-    /// placeholder other than those and <c>{s}</c>; <c>{s}</c> needs <paramref name="subdomains"/>.
+    /// Checks and takes a template. It must be an https address with <c>{z}</c>, <c>{x}</c> and <c>{y}</c>, or with
+    /// <c>{bbox}</c>, and no placeholder other than those and <c>{s}</c>; <c>{s}</c> needs <paramref name="subdomains"/>.
     /// </summary>
     /// <exception cref="FormatException">The template breaks one of these rules; the message says which.</exception>
     public static TileUrlTemplate Parse(string? template, string? subdomains = null)
@@ -45,14 +48,18 @@ public sealed class TileUrlTemplate
 
         foreach (var name in names)
         {
-            if (name is not ("x" or "y" or "z" or "s"))
+            if (name is not ("x" or "y" or "z" or "s" or "bbox"))
                 throw new FormatException($"The tile address has an unknown placeholder: {{{name}}}.");
         }
 
-        foreach (var needed in new[] { "z", "x", "y" })
+        // a WMS request names the tile by its extent; every other address by its three numbers
+        if (!names.Contains("bbox"))
         {
-            if (!names.Contains(needed))
-                throw new FormatException($"The tile address has no {{{needed}}}.");
+            foreach (var needed in new[] { "z", "x", "y" })
+            {
+                if (!names.Contains(needed))
+                    throw new FormatException($"The tile address has no {{{needed}}}.");
+            }
         }
 
         if (names.Contains("s") && subdomains.Length == 0)
@@ -94,10 +101,27 @@ public sealed class TileUrlTemplate
         var server = subdomains.Length == 0 ? string.Empty : subdomains[Math.Abs(x + y) % subdomains.Length].ToString();
 
         return template
+            .Replace("{bbox}", GetWebMercatorExtent(x, y, z))
             .Replace("{x}", x.ToString(CultureInfo.InvariantCulture))
             .Replace("{y}", y.ToString(CultureInfo.InvariantCulture))
             .Replace("{z}", z.ToString(CultureInfo.InvariantCulture))
             .Replace("{s}", server);
+    }
+
+    // half the side of the Web Mercator square, in metres
+    private const double WorldHalfSize = 20037508.342789244;
+
+    /// <summary>The extent of a tile of the Google/OSM tile grid in Web Mercator (EPSG:3857), as minX,minY,maxX,maxY.</summary>
+    private static string GetWebMercatorExtent(int x, int y, int z)
+    {
+        var tileSize = 2 * WorldHalfSize / Math.Pow(2, z);
+
+        // every edge from the same formula, so a tile and its neighbour give the very same number for their shared edge
+        double EdgeX(int column) => -WorldHalfSize + column * tileSize;
+        double EdgeY(int row) => WorldHalfSize - row * tileSize;
+
+        return string.Join(",", new[] { EdgeX(x), EdgeY(y + 1), EdgeX(x + 1), EdgeY(y) }
+            .Select(v => v.ToString("R", CultureInfo.InvariantCulture)));
     }
 
     public override string ToString() => Template;
