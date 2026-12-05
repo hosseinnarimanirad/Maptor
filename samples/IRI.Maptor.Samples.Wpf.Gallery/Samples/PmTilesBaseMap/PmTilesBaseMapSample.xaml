@@ -1,0 +1,45 @@
+<UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.PmTilesBaseMap.PmTilesBaseMapSample"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
+             Loaded="OnLoaded" Unloaded="OnUnloaded">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Made-up archive" Style="{StaticResource SampleToolGroupLabel}" />
+
+                <Button Click="OnFromFile" Style="{StaticResource SampleToolButton}" ToolTip="The archive read from the disk">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="FileOutline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="From the file" />
+                    </StackPanel>
+                </Button>
+
+                <Button Click="OnFromServer" Style="{StaticResource SampleToolButton}" ToolTip="The same archive from a small web server on this computer, read with range requests, as from IIS on a LAN">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="ServerNetwork" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="From http://localhost" />
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="swapButton" Click="OnSwap" IsEnabled="False" Style="{StaticResource SampleToolButton}" ToolTip="Replace the file on the server with one of other colours; the map reads the new file without restarting">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="SwapHorizontal" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Swap the server's file" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
+
+                <Button Click="OnOpen" Style="{StaticResource SampleToolButton}" ToolTip="A raster PMTiles archive of your own (PNG, JPEG or WebP tiles)">
+                    <TextBlock Text="Open .pmtiles…" />
+                </Button>
+
+                <TextBlock x:Name="status" Style="{StaticResource SampleHint}" VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <maptor:MapViewer x:Name="map" MapAction="{Binding MapAction, Mode=OneWay}" />
+    </DockPanel>
+</UserControl>

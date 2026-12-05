@@ -151,6 +151,9 @@ public class TileServiceLayer : BaseLayer
 
     private async Task<GeoReferencedImage> DownloadTileAsync(TileInfo tile, WebProxy proxy)
     {
+        if (_mapProvider.TileSource is { } source)
+            return await ReadTileAsync(source, tile, CancellationToken.None);
+
         try
         {
             if (IsOffline && _mapProvider.ShouldBeConnectedToInternet())
@@ -231,6 +234,9 @@ public class TileServiceLayer : BaseLayer
 
     public async Task<GeoReferencedImage> DownloadTileAsync(TileInfo tile, IHttpProtocol client, CancellationToken cancellationToken)
     {
+        if (_mapProvider.TileSource is { } source)
+            return await ReadTileAsync(source, tile, cancellationToken);
+
         try
         {
             if (IsOffline && _mapProvider.ShouldBeConnectedToInternet())
@@ -262,6 +268,49 @@ public class TileServiceLayer : BaseLayer
         }
         catch (Exception)
         {
+            return GetNotFoundImage(tile);
+        }
+    }
+
+    private int _undecodableReported;
+
+    /// <summary>
+    /// A tile from a provider that gives bytes itself (a PMTiles archive). A missing tile, or one that cannot be read,
+    /// stays blank; a tile the picture decoder cannot read (a WebP tile without the Windows WebP codec, a vector
+    /// archive) is reported once per layer, not once per tile.
+    /// </summary>
+    private async Task<GeoReferencedImage> ReadTileAsync(ITileByteSource source, TileInfo tile, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var bytes = await source.GetTileAsync(tile, cancellationToken);
+
+            if (bytes is null || bytes.Length == 0)
+                return GetNotFoundImage(tile);
+
+            if (ImageUtility.CreateBitmapImage(bytes) == null)
+            {
+                if (Interlocked.Exchange(ref _undecodableReported, 1) == 0)
+                {
+                    var kind = (source as PmTilesTileSource)?.TileType?.ToString() ?? "unknown";
+
+                    System.Diagnostics.Trace.TraceWarning(
+                        $"Base map '{ProviderFullName}': tiles of {source.Description} (type {kind}) cannot be shown as pictures; they stay blank.");
+                }
+
+                return GetNotFoundImage(tile);
+            }
+
+            return new GeoReferencedImage(bytes, tile.GeodeticExtent);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Base map tile {tile.ZoomLevel}/{tile.ColumnNumber}/{tile.RowNumber} of {source.Description}: {ex.Message}");
+
             return GetNotFoundImage(tile);
         }
     }

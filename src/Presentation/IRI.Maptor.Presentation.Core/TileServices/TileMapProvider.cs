@@ -52,6 +52,12 @@ public class TileMapProvider : ValueObjectNotifier, IDisposable
     //in the case of google traffic map, caching should be avoided
     public bool AllowCache { get; set; } = true;
 
+    /// <summary>
+    /// Set when the provider gives tile bytes itself (a PMTiles archive) instead of tile addresses; the base map
+    /// layer then asks it and not <see cref="GetUrl"/>. Null for every provider that downloads its tiles.
+    /// </summary>
+    public ITileByteSource? TileSource { get; protected set; }
+
     protected TileMapProvider(TileMapProvider mapProvider)
         : this(mapProvider.Type, mapProvider._providerResourceKey, mapProvider._mapTypeResourceKey, mapProvider.Thumbnail, mapProvider.Thumbnail72, mapProvider.Mode)
     {
@@ -86,7 +92,8 @@ public class TileMapProvider : ValueObjectNotifier, IDisposable
         RaisePropertyChanged(nameof(Title));
     }
 
-    public bool ShouldBeConnectedToInternet() => Mode == TileMapAccessMode.Internet;
+    // a provider with its own bytes reads a file or a LAN server, never the internet
+    public bool ShouldBeConnectedToInternet() => Mode == TileMapAccessMode.Internet && TileSource is null;
 
     public override string ToString() => Title;
 
@@ -159,6 +166,8 @@ public class TileMapProvider : ValueObjectNotifier, IDisposable
             {
                 // Dispose managed resources
                 LocalizationManager.Instance.LanguageChanged -= Instance_LanguageChanged;
+
+                TileSource?.Dispose();
             }
 
             // Dispose unmanaged resources here if any

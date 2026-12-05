@@ -267,7 +267,7 @@ public sealed class PmTilesSourcesTest : IDisposable
     }
 
     /// <summary>A web server for one file that answers range requests as IIS does (206, Content-Range, ETag, If-Match → 412).</summary>
-    private sealed class RangeServer(byte[] file, string? etag) : HttpMessageHandler
+    internal sealed class RangeServer(byte[] file, string? etag) : HttpMessageHandler
     {
         private byte[] _file = file;
         private string? _etag = etag;

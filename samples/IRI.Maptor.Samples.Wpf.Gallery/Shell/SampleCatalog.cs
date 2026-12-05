@@ -5,6 +5,7 @@ using IRI.Maptor.Samples.Wpf.Gallery.Samples.BasicMap;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.ConvertExport;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.OpenFile;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.Rasters;
+using IRI.Maptor.Samples.Wpf.Gallery.Samples.PmTilesBaseMap;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.DayNight;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.DelaunayVoronoi;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.DrawingLegend;
@@ -60,6 +61,10 @@ public static class SampleCatalog
         new("Files", "Rasters",
             "An elevation grid drawn as a shaded relief, and your own MBTiles tile sets and images with a world file.",
             "Rasters", () => new RastersSample(), PackIconMaterialKind.Terrain),
+
+        new("Files", "PMTiles base map",
+            "A PMTiles archive as the base map, from a file or from a web server with range requests; replace the server's file and the map reads the new one.",
+            "PmTilesBaseMap", () => new PmTilesBaseMapSample(), PackIconMaterialKind.MapOutline),
 
         new("Tools", "Drawing and drawing legend",
             "Draw points, polylines, polygons and text on the map; MapDrawingLegendView lists, styles, reorders and removes them.",
