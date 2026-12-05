@@ -4909,4 +4909,10 @@
   <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
     <value>actualisé toutes les {0} min</value>
   </data>
+  <data name="ribbon_backgroundMaps_offlinePmTiles" xml:space="preserve">
+    <value>Fichiers PMTiles</value>
+  </data>
+  <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
+    <value>Carte hors ligne : lire un fichier .pmtiles par fond de carte sur le serveur local au lieu d'un dossier de tuiles</value>
+  </data>
 </root>

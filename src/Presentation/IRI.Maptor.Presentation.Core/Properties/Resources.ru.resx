@@ -4909,4 +4909,10 @@
   <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
     <value>обновляется каждые {0} мин</value>
   </data>
+  <data name="ribbon_backgroundMaps_offlinePmTiles" xml:space="preserve">
+    <value>Файлы PMTiles</value>
+  </data>
+  <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
+    <value>Офлайн-карта: читать один файл .pmtiles на каждую подложку с локального сервера вместо папки тайлов</value>
+  </data>
 </root>

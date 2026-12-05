@@ -4909,4 +4909,10 @@
   <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
     <value>每 {0} 分钟刷新</value>
   </data>
+  <data name="ribbon_backgroundMaps_offlinePmTiles" xml:space="preserve">
+    <value>PMTiles 文件</value>
+  </data>
+  <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
+    <value>离线地图：从本地服务器为每个底图读取一个 .pmtiles 文件，而不是瓦片文件夹</value>
+  </data>
 </root>

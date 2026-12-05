@@ -710,7 +710,7 @@ public abstract class MapViewModelBase : ViewModelBase
     {
         foreach (var item in this.MapProviders)
         {
-            item.ChangeMode(BaseMapSettings.SelectedTileMapAccessMode, BaseMapSettings.LocalNetworkUrl, BaseMapSettings.ProxyAppUrl);
+            item.ChangeMode(BaseMapSettings.SelectedTileMapAccessMode, BaseMapSettings.LocalNetworkUrl, BaseMapSettings.ProxyAppUrl, BaseMapSettings.LocalNetworkTileLayout);
         }
 
         // Swapping the url strategies only affects tiles fetched from here on, so without this the
@@ -2010,7 +2010,7 @@ public abstract class MapViewModelBase : ViewModelBase
                 throw new MaptorMapProviderNotAvailableException();
 
             // the same access mode (internet, local network, proxy) as the base maps already offered
-            provider.ChangeMode(BaseMapSettings.SelectedTileMapAccessMode, BaseMapSettings.LocalNetworkUrl, BaseMapSettings.ProxyAppUrl);
+            provider.ChangeMode(BaseMapSettings.SelectedTileMapAccessMode, BaseMapSettings.LocalNetworkUrl, BaseMapSettings.ProxyAppUrl, BaseMapSettings.LocalNetworkTileLayout);
 
             // a new list, not Add: the base map pickers are bound to the list and only see a new one
             MapProviders = new List<TileMapProvider>(MapProviders) { provider };
@@ -2160,7 +2160,7 @@ public abstract class MapViewModelBase : ViewModelBase
 
         if (existing is null)
         {
-            provider.ChangeMode(BaseMapSettings.SelectedTileMapAccessMode, BaseMapSettings.LocalNetworkUrl, BaseMapSettings.ProxyAppUrl);
+            provider.ChangeMode(BaseMapSettings.SelectedTileMapAccessMode, BaseMapSettings.LocalNetworkUrl, BaseMapSettings.ProxyAppUrl, BaseMapSettings.LocalNetworkTileLayout);
 
             MapProviders = new List<TileMapProvider>(MapProviders) { provider };
         }

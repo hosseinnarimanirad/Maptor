@@ -5060,4 +5060,10 @@
   <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
     <value>refreshed every {0} min</value>
   </data>
+  <data name="ribbon_backgroundMaps_offlinePmTiles" xml:space="preserve">
+    <value>PMTiles files</value>
+  </data>
+  <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
+    <value>Offline map: read one .pmtiles file per base map from the local server instead of a folder of tiles</value>
+  </data>
 </root>

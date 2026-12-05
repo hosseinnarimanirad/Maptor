@@ -4909,4 +4909,10 @@
   <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
     <value>يُحدَّث كل {0} دقيقة</value>
   </data>
+  <data name="ribbon_backgroundMaps_offlinePmTiles" xml:space="preserve">
+    <value>ملفات PMTiles</value>
+  </data>
+  <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
+    <value>الخريطة دون اتصال: قراءة ملف ‎.pmtiles واحد لكل خريطة أساس من الخادم المحلي بدلاً من مجلد البلاطات</value>
+  </data>
 </root>

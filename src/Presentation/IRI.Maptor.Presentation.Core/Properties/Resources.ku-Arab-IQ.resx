@@ -4909,4 +4909,10 @@
   <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
     <value>هەر {0} خولەک جارێک نوێ دەبێتەوە</value>
   </data>
+  <data name="ribbon_backgroundMaps_offlinePmTiles" xml:space="preserve">
+    <value>فایلەکانی PMTiles</value>
+  </data>
+  <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
+    <value>نەخشەی ئۆفلاین: لە جیاتی فۆڵدەری کاشییەکان، بۆ هەر نەخشەیەکی بنەڕەت یەک فایلی ‎.pmtiles لە ڕاژەکاری ناوخۆیی دەخوێنرێتەوە</value>
+  </data>
 </root>

@@ -4909,4 +4909,10 @@
   <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
     <value>se actualiza cada {0} min</value>
   </data>
+  <data name="ribbon_backgroundMaps_offlinePmTiles" xml:space="preserve">
+    <value>Archivos PMTiles</value>
+  </data>
+  <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
+    <value>Mapa sin conexión: leer un archivo .pmtiles por mapa base desde el servidor local en lugar de una carpeta de teselas</value>
+  </data>
 </root>

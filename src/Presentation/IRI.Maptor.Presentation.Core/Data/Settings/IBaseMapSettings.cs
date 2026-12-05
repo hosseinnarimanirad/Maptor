@@ -12,6 +12,9 @@ public interface IBaseMapSettings
     double BaseMapOpacity { get; set; }
 
     string? LocalNetworkUrl { get; set; }
+
+    /// <summary>How the base maps are laid out on the local network server: a folder of tiles or one PMTiles archive per map.</summary>
+    LocalNetworkTileLayout LocalNetworkTileLayout { get; set; }
     string? ProxyAppUrl { get; set; }
 
     TileMapAccessMode SelectedTileMapAccessMode { get; set; }

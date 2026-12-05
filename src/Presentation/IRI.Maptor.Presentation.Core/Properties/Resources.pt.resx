@@ -4909,4 +4909,10 @@
   <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
     <value>atualizado a cada {0} min</value>
   </data>
+  <data name="ribbon_backgroundMaps_offlinePmTiles" xml:space="preserve">
+    <value>Arquivos PMTiles</value>
+  </data>
+  <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
+    <value>Mapa offline: ler um arquivo .pmtiles por mapa base do servidor local em vez de uma pasta de blocos</value>
+  </data>
 </root>

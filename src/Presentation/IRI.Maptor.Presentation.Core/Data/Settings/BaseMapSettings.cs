@@ -19,6 +19,8 @@ public class BaseMapSettings : IBaseMapSettings
 
     public string? LocalNetworkUrl { get; set; }
 
+    public LocalNetworkTileLayout LocalNetworkTileLayout { get; set; } = LocalNetworkTileLayout.Folder;
+
     public string? ProxyAppUrl { get; set; }
 
     public TileMapAccessMode SelectedTileMapAccessMode { get; set; }

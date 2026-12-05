@@ -4909,4 +4909,10 @@
   <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
     <value>hər {0} dəqiqədən bir yenilənir</value>
   </data>
+  <data name="ribbon_backgroundMaps_offlinePmTiles" xml:space="preserve">
+    <value>PMTiles faylları</value>
+  </data>
+  <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
+    <value>Oflayn xəritə: yerli serverdən kafel qovluğu əvəzinə hər əsas xəritə üçün bir .pmtiles faylı oxunur</value>
+  </data>
 </root>

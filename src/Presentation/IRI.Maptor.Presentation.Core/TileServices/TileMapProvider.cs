@@ -56,7 +56,37 @@ public class TileMapProvider : ValueObjectNotifier, IDisposable
     /// Set when the provider gives tile bytes itself (a PMTiles archive) instead of tile addresses; the base map
     /// layer then asks it and not <see cref="GetUrl"/>. Null for every provider that downloads its tiles.
     /// </summary>
-    public ITileByteSource? TileSource { get; protected set; }
+    public ITileByteSource? TileSource
+    {
+        get => _ownTileSource ?? _localNetworkArchive;
+        protected set => _ownTileSource = value;
+    }
+
+    // the provider's own bytes (a PMTiles provider), never replaced by an access mode
+    private ITileByteSource? _ownTileSource;
+
+    // the archive of this base map on the local network server, in the PMTiles layout
+    private PmTilesTileSource? _localNetworkArchive;
+
+    private static readonly Lazy<System.Net.Http.HttpClient> _localNetworkClient = new(() =>
+    {
+        // as the map's own tile client without a proxy: a LAN server is reached directly
+        var client = new System.Net.Http.HttpClient(new System.Net.Http.HttpClientHandler { UseProxy = false, Proxy = null })
+        {
+            Timeout = TimeSpan.FromSeconds(15),
+        };
+
+        client.DefaultRequestHeaders.Add("User-Agent", "app!");
+
+        return client;
+    });
+
+    /// <summary>
+    /// The address of a base map's archive on the local network server in the PMTiles layout:
+    /// <c>{server}/{provider}/{map}.pmtiles</c>, the same two names as the folder layout, escaped.
+    /// </summary>
+    public static string GetLocalNetworkArchiveAddress(string localNetworkBaseUrl, string providerEn, string mapTypeEn) =>
+        $"{localNetworkBaseUrl.TrimEnd('/')}/{Uri.EscapeDataString(providerEn)}/{Uri.EscapeDataString(mapTypeEn)}.pmtiles";
 
     protected TileMapProvider(TileMapProvider mapProvider)
         : this(mapProvider.Type, mapProvider._providerResourceKey, mapProvider._mapTypeResourceKey, mapProvider.Thumbnail, mapProvider.Thumbnail72, mapProvider.Mode)
@@ -110,8 +140,27 @@ public class TileMapProvider : ValueObjectNotifier, IDisposable
     public bool Is(string? fullName) => !string.IsNullOrWhiteSpace(fullName) && FullName.EqualsIgnoreCase(fullName);
 
     // this is the set strategy method for TileMapProvider as the Context of the TileServiceUrlStrategy
-    public virtual void ChangeMode(TileMapAccessMode newMode, string? localNetworkBaseUrl, string? proxyAppBaseUrl)
+    public void ChangeMode(TileMapAccessMode newMode, string? localNetworkBaseUrl, string? proxyAppBaseUrl)
+        => ChangeMode(newMode, localNetworkBaseUrl, proxyAppBaseUrl, LocalNetworkTileLayout.Folder);
+
+    /// <param name="localNetworkLayout">For <see cref="TileMapAccessMode.LocalNetwork"/>: a folder of tiles or one
+    /// PMTiles archive per base map on the server. In the PMTiles layout the provider reads its tiles through
+    /// <see cref="TileSource"/>.</param>
+    public virtual void ChangeMode(TileMapAccessMode newMode, string? localNetworkBaseUrl, string? proxyAppBaseUrl, LocalNetworkTileLayout localNetworkLayout)
     {
+        // tiles still on their way from the old archive end blank; the map redraws after a mode change
+        _localNetworkArchive?.Dispose();
+        _localNetworkArchive = null;
+
+        if (newMode == TileMapAccessMode.LocalNetwork &&
+            localNetworkLayout == LocalNetworkTileLayout.PmTiles &&
+            !string.IsNullOrWhiteSpace(localNetworkBaseUrl))
+        {
+            _localNetworkArchive = new PmTilesTileSource(
+                GetLocalNetworkArchiveAddress(localNetworkBaseUrl!, ProviderEn, MapTypeEn),
+                _localNetworkClient.Value);
+        }
+
         //if (this.Mode == newMode)
         //    return;
 
@@ -167,7 +216,8 @@ public class TileMapProvider : ValueObjectNotifier, IDisposable
                 // Dispose managed resources
                 LocalizationManager.Instance.LanguageChanged -= Instance_LanguageChanged;
 
-                TileSource?.Dispose();
+                _ownTileSource?.Dispose();
+                _localNetworkArchive?.Dispose();
             }
 
             // Dispose unmanaged resources here if any

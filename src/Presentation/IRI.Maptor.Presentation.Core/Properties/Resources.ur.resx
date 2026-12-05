@@ -4909,4 +4909,10 @@
   <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
     <value>ہر {0} منٹ بعد تازہ ہوتا ہے</value>
   </data>
+  <data name="ribbon_backgroundMaps_offlinePmTiles" xml:space="preserve">
+    <value>PMTiles فائلیں</value>
+  </data>
+  <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
+    <value>آف لائن نقشہ: ٹائلوں کے فولڈر کے بجائے مقامی سرور سے ہر بنیادی نقشے کی ایک ‎.pmtiles فائل پڑھیں</value>
+  </data>
 </root>

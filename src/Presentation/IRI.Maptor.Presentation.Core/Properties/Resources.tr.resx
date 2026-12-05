@@ -4909,4 +4909,10 @@
   <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
     <value>{0} dakikada bir yenilenir</value>
   </data>
+  <data name="ribbon_backgroundMaps_offlinePmTiles" xml:space="preserve">
+    <value>PMTiles dosyaları</value>
+  </data>
+  <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
+    <value>Çevrimdışı harita: karo klasörü yerine yerel sunucudan her altlık harita için bir .pmtiles dosyası okunur</value>
+  </data>
 </root>

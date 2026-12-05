@@ -12902,5 +12902,23 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("dialog_dataCatalog_refreshEvery", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PMTiles files.
+        /// </summary>
+        public static string ribbon_backgroundMaps_offlinePmTiles {
+            get {
+                return ResourceManager.GetString("ribbon_backgroundMaps_offlinePmTiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offline map: read one .pmtiles file per base map from the local server instead of a folder of tiles.
+        /// </summary>
+        public static string ribbon_backgroundMaps_offlinePmTilesTooltip {
+            get {
+                return ResourceManager.GetString("ribbon_backgroundMaps_offlinePmTilesTooltip", resourceCulture);
+            }
+        }
     }
 }

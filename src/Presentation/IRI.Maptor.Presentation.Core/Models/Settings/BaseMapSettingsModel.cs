@@ -84,6 +84,31 @@ public class BaseMapSettingsModel : Notifier, IBaseMapSettings
         }
     }
 
+    public LocalNetworkTileLayout LocalNetworkTileLayout
+    {
+        get => _baseMapSettings.LocalNetworkTileLayout;
+        set
+        {
+            if (_baseMapSettings.LocalNetworkTileLayout == value)
+                return;
+
+            _baseMapSettings.LocalNetworkTileLayout = value;
+            RaisePropertyChanged();
+            RaisePropertyChanged(nameof(UsesLocalNetworkArchives));
+
+            // only the local network mode reads it
+            if (SelectedTileMapAccessMode == TileMapAccessMode.LocalNetwork)
+                OnBaseMapUrlChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    /// <summary>The PMTiles layout is on: one archive per base map on the local network server. For a check box.</summary>
+    public bool UsesLocalNetworkArchives
+    {
+        get => LocalNetworkTileLayout == LocalNetworkTileLayout.PmTiles;
+        set => LocalNetworkTileLayout = value ? LocalNetworkTileLayout.PmTiles : LocalNetworkTileLayout.Folder;
+    }
+
     public string? ProxyAppUrl
     {
         get => _baseMapSettings.ProxyAppUrl;

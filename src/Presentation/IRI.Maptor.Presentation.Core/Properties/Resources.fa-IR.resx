@@ -4968,4 +4968,10 @@
   <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
     <value>هر {0} دقیقه تازه می‌شود</value>
   </data>
+  <data name="ribbon_backgroundMaps_offlinePmTiles" xml:space="preserve">
+    <value>فایل‌های PMTiles</value>
+  </data>
+  <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
+    <value>نقشه آفلاین: به‌جای پوشهٔ کاشی‌ها، برای هر نقشهٔ پایه یک فایل ‎.pmtiles از سرور محلی خوانده می‌شود</value>
+  </data>
 </root>

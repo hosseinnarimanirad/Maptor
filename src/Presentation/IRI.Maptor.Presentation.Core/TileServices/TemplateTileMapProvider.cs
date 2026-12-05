@@ -26,11 +26,11 @@ public sealed class TemplateTileMapProvider : CustomTileMapProvider
 
     public TileUrlTemplate Template => _template;
 
-    public override void ChangeMode(TileMapAccessMode newMode, string? localNetworkBaseUrl, string? proxyAppBaseUrl)
+    public override void ChangeMode(TileMapAccessMode newMode, string? localNetworkBaseUrl, string? proxyAppBaseUrl, LocalNetworkTileLayout localNetworkLayout)
     {
         _proxyAppBaseUrl = proxyAppBaseUrl;
 
-        base.ChangeMode(newMode, localNetworkBaseUrl, proxyAppBaseUrl);
+        base.ChangeMode(newMode, localNetworkBaseUrl, proxyAppBaseUrl, localNetworkLayout);
     }
 
     public override string? GetUrl(TileInfo tile)

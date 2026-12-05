@@ -63,6 +63,9 @@ public class TileServiceLayer : BaseLayer
 
     public bool IsOffline { get; set; }
 
+    // an archive (a PMTiles file or a LAN server's archive) is as quick as the cache, and a copy would hide a swapped file
+    private bool UsesDiskCache => IsCacheEnabled && _mapProvider.AllowCache && _mapProvider.TileSource is null;
+
     public override string TocGroup
     {
         get => LegendViewModel.NoneTocGroup;
@@ -126,7 +129,7 @@ public class TileServiceLayer : BaseLayer
     {
         GeoReferencedImage result;
 
-        if (IsCacheEnabled && _mapProvider.AllowCache)
+        if (UsesDiskCache)
         {
             result = _cache.GetTile(tile);
 
@@ -204,7 +207,7 @@ public class TileServiceLayer : BaseLayer
     {
         GeoReferencedImage result;
 
-        if (IsCacheEnabled && _mapProvider.AllowCache)
+        if (UsesDiskCache)
         {
             result = _cache.GetTile(tile);
 
