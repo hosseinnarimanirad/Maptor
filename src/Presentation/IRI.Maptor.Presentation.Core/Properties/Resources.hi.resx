@@ -4906,4 +4906,7 @@
   <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
     <value>डाउनलोड की गई फ़ाइल हटाएँ</value>
   </data>
+  <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
+    <value>हर {0} मिनट में अपडेट</value>
+  </data>
 </root>

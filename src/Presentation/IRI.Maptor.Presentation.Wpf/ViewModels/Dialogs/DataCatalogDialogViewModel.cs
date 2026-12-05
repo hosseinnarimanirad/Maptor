@@ -139,7 +139,7 @@ public class DataCatalogDialogViewModel : DialogViewModelBase
         if (SelectedItem?.CanAddToMap != true)
             return;
 
-        Result = new DataCatalogDialogResult(SelectedItem.Entry, null);
+        Result = new DataCatalogDialogResult(SelectedItem.Entry, null, null);
 
         DialogResult = true;
         RequestClose?.Invoke();
@@ -151,7 +151,7 @@ public class DataCatalogDialogViewModel : DialogViewModelBase
         if (download.LocalFile is null)
             return;
 
-        Result = new DataCatalogDialogResult(download.Entry, download.LocalFile.Path);
+        Result = new DataCatalogDialogResult(download.Entry, download.Download, download.LocalFile.Path);
 
         CancelDownloads();
 
@@ -195,10 +195,10 @@ public class DataCatalogDialogViewModel : DialogViewModelBase
     }
 
     /// <summary>
-    /// What the dialog returns: the entry, and for a downloaded file its path on the disk (null for an entry that is
-    /// put on the map as it is, a base map).
+    /// What the dialog returns: the entry, and for a downloaded file its description and its path on the disk (both
+    /// null for an entry that is put on the map as it is, a base map).
     /// </summary>
-    public record DataCatalogDialogResult(DataCatalogEntry Entry, string? FilePath);
+    public record DataCatalogDialogResult(DataCatalogEntry Entry, DataCatalogDownload? Download, string? FilePath);
 
     /// <summary>One choice of the category filter; a null category is "All".</summary>
     public record CategoryOption(DataCatalogCategory? Category, string Title)

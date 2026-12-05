@@ -106,5 +106,15 @@ public class DataCatalogDownload
     /// <summary>The download's size in megabytes, shown before it starts; null when not known.</summary>
     public double? SizeMb { get; set; }
 
+    /// <summary>
+    /// For a feed, a GeoJSON file that changes: how often, in minutes, a layer made from it fetches it again.
+    /// 0 for a file that is downloaded once.
+    /// </summary>
+    public int RefreshMinutes { get; set; }
+
+    /// <summary>The file is a feed: a layer made from it keeps itself current.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsFeed => RefreshMinutes > 0;
+
     public string GetTitle(CultureInfo culture) => DataCatalogEntry.PickText(Title, culture);
 }

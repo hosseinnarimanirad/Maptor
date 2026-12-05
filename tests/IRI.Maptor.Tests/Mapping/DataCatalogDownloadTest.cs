@@ -319,7 +319,8 @@ public sealed class DataCatalogDownloadTest : IDisposable
             Assert.StartsWith("https://", download.Url);
             Assert.False(string.IsNullOrWhiteSpace(download.Title["en"]), download.Id);
             Assert.False(string.IsNullOrWhiteSpace(download.Title["fa"]), download.Id);
-            Assert.True(download.SizeMb > 0, download.Id);
+            // a feed's size changes all the time, so it gives its refresh interval instead
+            Assert.True(download.IsFeed ? download.Url.EndsWith(".geojson") : download.SizeMb > 0, download.Id);
 
             // the ids are usable as folder names, and a zip names its file
             Assert.Null(library.Find(entry, download));
@@ -358,6 +359,17 @@ public sealed class DataCatalogDownloadTest : IDisposable
                 Assert.True(row.Error is null, $"{entry.Id}/{download.Id}: {row.Error}");
                 Assert.True(new FileInfo(row.LocalFile!.Path).Length > 1000, download.Id);
 
+                if (download.IsFeed)
+                {
+                    var feed = await IRI.Maptor.Core.Persistence.DataSources.GeoJsonFeedDataSource.CreateFromFileAsync(row.LocalFile.Path);
+
+                    await feed.ReloadAsync();
+
+                    Assert.True(feed.FeatureCount >= 0, download.Id);
+
+                    continue;
+                }
+
                 if (!row.LocalFile.Path.EndsWith(".shp", StringComparison.OrdinalIgnoreCase))
                     continue;
 
@@ -368,6 +380,155 @@ public sealed class DataCatalogDownloadTest : IDisposable
                 Assert.True(failure is null, $"{entry.Id}/{download.Id}: {failure?.Message}");
             }
         }
+    }
+
+    // ---- feeds ----
+
+    private static string Quakes(params (double Lon, double Lat, double Mag)[] quakes) =>
+        "{\"type\":\"FeatureCollection\",\"features\":[" +
+        string.Join(",", quakes.Select(q => string.Create(System.Globalization.CultureInfo.InvariantCulture,
+            $"{{\"type\":\"Feature\",\"properties\":{{\"mag\":{q.Mag}}},\"geometry\":{{\"type\":\"Point\",\"coordinates\":[{q.Lon},{q.Lat}]}}}}"))) +
+        "]}";
+
+    private static DataCatalogDownload Feed() => new()
+    {
+        Id = "quakes",
+        Url = "https://example.test/feed/quakes.geojson",
+        RefreshMinutes = 5,
+        Title = { ["en"] = "Earthquakes" },
+    };
+
+    private string FeedFile(string json)
+    {
+        Directory.CreateDirectory(_root);
+
+        var file = Path.Combine(_root, "feed.geojson");
+        File.WriteAllText(file, json);
+
+        return file;
+    }
+
+    [Fact]
+    public async Task FeedSource_ReadsTheFileAgain_AndAcceptsAnEmptyCopy()
+    {
+        var file = FeedFile(Quakes((10, 50, 4.5), (-120, 37, 2.1)));
+
+        var source = await IRI.Maptor.Core.Persistence.DataSources.GeoJsonFeedDataSource.CreateFromFileAsync(file);
+
+        Assert.Equal(2, source.FeatureCount);
+        Assert.Contains(source.Fields, f => f.Name == "mag");
+
+        // longitude first, WGS 84, shown in web Mercator: 10° east is about 1 113 195 m
+        var all = await source.GetAsFeatureSetAsync(source.WebMercatorExtent);
+        Assert.Contains(all.Features, f => Math.Abs(f.TheGeometry.AsPoint().X - 1113194.9) < 1);
+
+        File.WriteAllText(file, Quakes((10, 50, 4.5), (-120, 37, 2.1), (140, 36, 6.0)));
+        await source.ReloadAsync();
+        Assert.Equal(3, source.FeatureCount);
+
+        File.WriteAllText(file, Quakes());
+        await source.ReloadAsync();
+        Assert.Equal(0, source.FeatureCount);
+        Assert.Contains(source.Fields, f => f.Name == "mag");               // the layer's columns stay
+
+        // a copy that is not GeoJSON leaves the features as they were
+        File.WriteAllText(file, Quakes((10, 50, 4.5)));
+        await source.ReloadAsync();
+        File.WriteAllText(file, "<html>service unavailable</html>");
+        await Assert.ThrowsAnyAsync<Exception>(() => source.ReloadAsync());
+        Assert.Equal(1, source.FeatureCount);
+
+        // and a feed that is empty when it is first opened
+        var empty = await IRI.Maptor.Core.Persistence.DataSources.GeoJsonFeedDataSource.CreateFromFileAsync(FeedFile(Quakes()));
+        Assert.Equal(0, empty.FeatureCount);
+    }
+
+    [Fact]
+    public async Task Refresher_FetchesTheFeed_ReloadsTheSource_AndRedraws()
+    {
+        var library = new LocalDataLibrary(Path.Combine(_root, "library"));
+        var source = await IRI.Maptor.Core.Persistence.DataSources.GeoJsonFeedDataSource.CreateFromFileAsync(FeedFile(Quakes((10, 50, 4.5))));
+        var server = new FakeServer(System.Text.Encoding.UTF8.GetBytes(Quakes((10, 50, 4.5), (-120, 37, 2.1), (140, 36, 6.0))), sendLength: false);
+        var redraws = 0;
+        var raised = 0;
+
+        // the source reads the library's copy from now on, as on the map
+        var refresher = new IRI.Maptor.Presentation.Wpf.Services.DataFeedRefresher(
+            source, _entry, Feed(), library, new HttpClient(server), isOnMap: () => true, redraw: () => redraws++);
+
+        refresher.Refreshed += (_, _) => raised++;
+
+        await refresher.RefreshAsync();
+
+        // the library has the new copy, but this source was made from another file: it shows what its own file holds
+        Assert.Null(refresher.LastError);
+        Assert.Equal(1, redraws);
+        Assert.Equal(1, raised);
+        Assert.NotNull(refresher.LastRefreshedUtc);
+        Assert.NotNull(library.Find(_entry, Feed()));
+
+        // made from the library's copy, the source follows the feed
+        var onMap = await IRI.Maptor.Core.Persistence.DataSources.GeoJsonFeedDataSource.CreateFromFileAsync(library.Find(_entry, Feed())!.Path);
+        Assert.Equal(3, onMap.FeatureCount);
+
+        var changing = new FakeServer(System.Text.Encoding.UTF8.GetBytes(Quakes((10, 50, 4.5))));
+        var second = new IRI.Maptor.Presentation.Wpf.Services.DataFeedRefresher(
+            onMap, _entry, Feed(), library, new HttpClient(changing), isOnMap: () => true, redraw: () => redraws++);
+
+        await second.RefreshAsync();
+
+        Assert.Null(second.LastError);
+        Assert.Equal(1, onMap.FeatureCount);
+        Assert.Equal(2, redraws);
+    }
+
+    [Fact]
+    public async Task Refresher_KeepsWhatTheLayerShows_WhenTheRefreshFails_AndStopsWhenTheLayerIsGone()
+    {
+        var library = new LocalDataLibrary(Path.Combine(_root, "library"));
+
+        // a first good copy in the library, and a source on it
+        var first = new DataCatalogDownloadItem(_entry, Feed(), library,
+            new FileDownloader(new HttpClient(new FakeServer(System.Text.Encoding.UTF8.GetBytes(Quakes((10, 50, 4.5), (20, 40, 3.0)))))), _ => { });
+
+        await first.DownloadAsync();
+
+        var source = await IRI.Maptor.Core.Persistence.DataSources.GeoJsonFeedDataSource.CreateFromFileAsync(first.LocalFile!.Path);
+        var redraws = 0;
+        var onMap = true;
+
+        var refresher = new IRI.Maptor.Presentation.Wpf.Services.DataFeedRefresher(
+            source, _entry, Feed(), library, new HttpClient(new FakeServer(new byte[10], HttpStatusCode.ServiceUnavailable)),
+            isOnMap: () => onMap, redraw: () => redraws++);
+
+        await refresher.RefreshAsync();
+
+        Assert.NotNull(refresher.LastError);
+        Assert.Equal(2, source.FeatureCount);
+        Assert.Equal(0, redraws);
+        Assert.NotNull(library.Find(_entry, Feed()));                       // the earlier copy is still there
+        Assert.False(refresher.IsDisposed);
+
+        onMap = false;
+
+        await refresher.RefreshAsync();
+
+        Assert.True(refresher.IsDisposed);
+        Assert.Equal(0, redraws);
+
+        // a download that is not a feed cannot have a refresher
+        Assert.Throws<ArgumentException>(() => new IRI.Maptor.Presentation.Wpf.Services.DataFeedRefresher(
+            source, _entry, PlainDownload(), library, new HttpClient(), () => true, () => { }));
+    }
+
+    [Fact]
+    public void Row_OfAFeed_SaysHowOftenItIsRefreshed()
+    {
+        var row = new DataCatalogDownloadItem(_entry, Feed(), new LocalDataLibrary(_root),
+            new FileDownloader(new HttpClient(new FakeServer(Array.Empty<byte>()))), _ => { });
+
+        Assert.Contains("5", row.StatusText);
+        Assert.DoesNotContain("dialog_dataCatalog", row.StatusText);
     }
 
     /// <summary>Answers every request with the same bytes and status, from memory.</summary>

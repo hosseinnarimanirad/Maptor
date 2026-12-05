@@ -4965,4 +4965,7 @@
   <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
     <value>حذف پروندهٔ دانلودشده</value>
   </data>
+  <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
+    <value>هر {0} دقیقه تازه می‌شود</value>
+  </data>
 </root>

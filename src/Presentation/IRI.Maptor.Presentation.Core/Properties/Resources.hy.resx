@@ -4906,4 +4906,7 @@
   <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
     <value>Ջնջել ներբեռնված ֆայլը</value>
   </data>
+  <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
+    <value>թարմացվում է {0} րոպեն մեկ</value>
+  </data>
 </root>

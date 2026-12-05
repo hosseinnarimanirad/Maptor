@@ -224,6 +224,12 @@
     "licence": "Public domain",
     "attribution": "U.S. Geological Survey",
     "homePage": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+    "downloads": [
+      {"id": "all-day", "title": {"en": "All earthquakes, past day", "fa": "همهٔ زمین‌لرزه‌ها، روز گذشته"}, "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson", "refreshMinutes": 5},
+      {"id": "m25-week", "title": {"en": "Magnitude 2.5 and above, past 7 days", "fa": "بزرگی ۲٫۵ و بیشتر، ۷ روز گذشته"}, "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson", "refreshMinutes": 5},
+      {"id": "m45-month", "title": {"en": "Magnitude 4.5 and above, past 30 days", "fa": "بزرگی ۴٫۵ و بیشتر، ۳۰ روز گذشته"}, "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson", "refreshMinutes": 15},
+      {"id": "significant-month", "title": {"en": "Significant earthquakes, past 30 days", "fa": "زمین‌لرزه‌های مهم، ۳۰ روز گذشته"}, "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson", "refreshMinutes": 15}
+    ],
     "description": {
       "en": "Earthquakes of the last hour, day, week or month around the world, renewed every minute.",
       "fa": "زمین‌لرزه‌های ساعت، روز، هفته یا ماه گذشته در سراسر جهان که هر دقیقه تازه می‌شود."

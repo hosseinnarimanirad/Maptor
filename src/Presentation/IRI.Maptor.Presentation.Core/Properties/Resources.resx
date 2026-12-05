@@ -5057,4 +5057,7 @@
   <data name="dialog_dataCatalog_deleteDownload" xml:space="preserve">
     <value>Delete the downloaded file</value>
   </data>
+  <data name="dialog_dataCatalog_refreshEvery" xml:space="preserve">
+    <value>refreshed every {0} min</value>
+  </data>
 </root>

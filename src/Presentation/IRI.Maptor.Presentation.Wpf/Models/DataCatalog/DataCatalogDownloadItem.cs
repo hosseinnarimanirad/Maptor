@@ -117,7 +117,14 @@ public class DataCatalogDownloadItem : Notifier
             if (LocalFile is { } file)
                 return string.Format(l.CurrentCulture, l["dialog_dataCatalog_downloadedOn"], file.DownloadedOnUtc.ToLocalTime().ToString("d", l.CurrentCulture));
 
-            return Download.SizeMb is { } size ? FormatMegabytes(size) : string.Empty;
+            var sizeText = Download.SizeMb is { } size ? FormatMegabytes(size) : string.Empty;
+
+            if (!Download.IsFeed)
+                return sizeText;
+
+            var refreshText = string.Format(l.CurrentCulture, l["dialog_dataCatalog_refreshEvery"], Download.RefreshMinutes);
+
+            return sizeText.Length == 0 ? refreshText : $"{sizeText} · {refreshText}";
         }
     }
 

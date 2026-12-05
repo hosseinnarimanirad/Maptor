@@ -12893,5 +12893,14 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("dialog_dataCatalog_deleteDownload", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to refreshed every {0} min.
+        /// </summary>
+        public static string dialog_dataCatalog_refreshEvery {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_refreshEvery", resourceCulture);
+            }
+        }
     }
 }

@@ -1912,8 +1912,11 @@ public abstract class MapViewModelBase : ViewModelBase
             if (result is null)
                 return;
 
+            if (result.FilePath is not null && result.Download is { IsFeed: true } feed)
+                await AddDataFeed(result.Entry, feed, result.FilePath);
+
             // the catalog's files are offered by the application, so its size limit for picked files is not applied
-            if (result.FilePath is not null)
+            else if (result.FilePath is not null)
                 await AddDataFromFile(result.FilePath, owner, ignoreSizeLimit: true);
 
             else if (result.Entry.BaseMap is { } baseMap)
@@ -1922,6 +1925,65 @@ public abstract class MapViewModelBase : ViewModelBase
         catch (Exception ex)
         {
             await ShowExceptionMessageAsync(ex);
+        }
+    }
+
+    private readonly List<DataFeedRefresher> _dataFeedRefreshers = new();
+
+    /// <summary>
+    /// Puts a feed of the data catalog on the map as a layer that keeps itself current: it shows the copy in
+    /// <paramref name="filePath"/> at once, and a <see cref="DataFeedRefresher"/> fetches the feed again every
+    /// <see cref="Core.DataCatalog.DataCatalogDownload.RefreshMinutes"/> for as long as the layer is on the map.
+    /// </summary>
+    private async Task AddDataFeed(Core.DataCatalog.DataCatalogEntry entry, Core.DataCatalog.DataCatalogDownload feed, string filePath)
+    {
+        try
+        {
+            IsBusy = true;
+
+            var dataSource = await GeoJsonFeedDataSource.CreateFromFileAsync(filePath);
+
+            var layerName = $"{entry.Title}: {feed.GetTitle(LocalizationManager.Instance.CurrentCulture)}";
+
+            var layer = new VectorLayer(layerName, dataSource,
+                [SimpleSymbolizer.Create(null, BrushHelper.PickBrush(), 3, 1)],
+                LayerType.VectorLayer,
+                RenderMode.Default,
+                RasterizationMethod.GdiPlus,
+                ScaleInterval.All,
+                LegendViewModel.DefaultTocGroup)
+            {
+                IsSearchable = true
+            };
+
+            AddLayer(layer);
+
+            _dataFeedRefreshers.RemoveAll(r => r.IsDisposed);
+
+            var refresher = new DataFeedRefresher(
+                dataSource, entry, feed,
+                new Core.DataCatalog.LocalDataLibrary(GetDataLibraryFolder()),
+                CreateDownloadHttpClient(),
+                isOnMap: () => GetAllLayers(Layers).Any(l => ReferenceEquals(l, layer)),
+                // the same in-place redraw as MapClockBinding: the layer keeps its place and its style
+                redraw: () =>
+                {
+                    ClearLayer(layer, remove: false);
+
+                    AddLayer(layer);
+                });
+
+            _dataFeedRefreshers.Add(refresher);
+
+            refresher.Start();
+        }
+        catch (Exception ex)
+        {
+            await ShowExceptionMessageAsync(ex);
+        }
+        finally
+        {
+            IsBusy = false;
         }
     }
 
