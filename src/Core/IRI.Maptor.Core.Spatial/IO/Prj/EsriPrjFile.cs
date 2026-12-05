@@ -21,6 +21,17 @@ public class EsriPrjFile
     public const string _esriWebMercator = "Mercator_Auxiliary_Sphere";
     public const string _esriAlbers = "Albers";
     public const string _esriLambertAzimuthalEqualArea = "Lambert_Azimuthal_Equal_Area";
+    public const string _esriStereographic = "Stereographic";
+    public const string _esriStereographicNorthPole = "Stereographic_North_Pole";
+    public const string _esriStereographicSouthPole = "Stereographic_South_Pole";
+    public const string _esriPolarStereographicVariantA = "Polar_Stereographic_Variant_A";
+    public const string _esriPolarStereographicVariantB = "Polar_Stereographic_Variant_B";
+    public const string _esriDoubleStereographic = "Double_Stereographic";
+    public const string _esriObliqueStereographic = "Oblique_Stereographic";
+    public const string _esriHotineAzimuthNaturalOrigin = "Hotine_Oblique_Mercator_Azimuth_Natural_Origin";
+    public const string _esriHotineAzimuthCenter = "Hotine_Oblique_Mercator_Azimuth_Center";
+    public const string _esriRectifiedSkewOrthomorphicNaturalOrigin = "Rectified_Skew_Orthomorphic_Natural_Origin";
+    public const string _esriRectifiedSkewOrthomorphicCenter = "Rectified_Skew_Orthomorphic_Center";
 
     public const string _spheroidWgs84 = "WGS_1984";
 
@@ -42,6 +53,10 @@ public class EsriPrjFile
     public const string _latitudeOfOrigin = "Latitude_Of_Origin";
     public const string _standardParallel1 = "Standard_Parallel_1";
     public const string _standardParallel2 = "Standard_Parallel_2";
+    public const string _azimuth = "Azimuth";
+    public const string _longitudeOfCenter = "Longitude_Of_Center";
+    public const string _latitudeOfCenter = "Latitude_Of_Center";
+    public const string _xyPlaneRotation = "XY_Plane_Rotation";
     public const string _auxiliarySphereType = "Auxiliary_Sphere_Type";
     public const string _greenwich = "Greenwich";
     public const string _degree = "degree";
@@ -146,6 +161,26 @@ public class EsriPrjFile
 
                 case _esriLambertAzimuthalEqualArea:
                     return SpatialReferenceType.LambertAzimuthalEqualArea;
+
+                case _esriStereographicNorthPole:
+                case _esriStereographicSouthPole:
+                case _esriPolarStereographicVariantA:
+                case _esriPolarStereographicVariantB:
+                    return SpatialReferenceType.PolarStereographic;
+
+                // ESRI's plain Stereographic is Snyder's single (not double) oblique one: only its polar case is read
+                case _esriStereographic when Math.Abs(Math.Abs(GetParameter(EsriPrjParameterType.LatitudeOfOrigin, 0)) - 90) < 1e-10:
+                    return SpatialReferenceType.PolarStereographic;
+
+                case _esriDoubleStereographic:
+                case _esriObliqueStereographic:
+                    return SpatialReferenceType.ObliqueStereographic;
+
+                case _esriHotineAzimuthNaturalOrigin:
+                case _esriHotineAzimuthCenter:
+                case _esriRectifiedSkewOrthomorphicNaturalOrigin:
+                case _esriRectifiedSkewOrthomorphicCenter:
+                    return SpatialReferenceType.HotineObliqueMercator;
 
                 case "None":
                     return SpatialReferenceType.None;
@@ -403,6 +438,44 @@ public class EsriPrjFile
     /// two-parallel one, with no <c>Standard_Parallel_2</c> and <c>Latitude_Of_Origin</c> equal to
     /// <c>Standard_Parallel_1</c>. Some writers repeat the parallel as the second one.
     /// </summary>
+    /// <summary>
+    /// ESRI's polar stereographic names: <c>Stereographic_North_Pole</c>/<c>_South_Pole</c> and
+    /// <c>Polar_Stereographic_Variant_B</c> give a standard parallel (variant B; the pole names fix its
+    /// sign), <c>Polar_Stereographic_Variant_A</c> and a polar <c>Stereographic</c> a scale factor (variant A).
+    /// </summary>
+    private PolarStereographic PolarStereographicProjection()
+    {
+        var centralMeridian = GetParameter(EsriPrjParameterType.CentralMeridian, 0);
+
+        var falseEasting = GetParameter(EsriPrjParameterType.FalseEasting, 0);
+
+        var falseNorthing = GetParameter(EsriPrjParameterType.FalseNorthing, 0);
+
+        switch (ProjectionName)
+        {
+            case _esriStereographicNorthPole:
+            case _esriStereographicSouthPole:
+            case _esriPolarStereographicVariantB:
+                var standardParallel = GetParameter(EsriPrjParameterType.StandardParallel_1, double.NaN);
+
+                if (ProjectionName == _esriStereographicNorthPole)
+                    standardParallel = Math.Abs(standardParallel);
+                else if (ProjectionName == _esriStereographicSouthPole)
+                    standardParallel = -Math.Abs(standardParallel);
+
+                return PolarStereographic.VariantB(Ellipsoid, standardParallel, centralMeridian, falseEasting, falseNorthing, Srid);
+
+            default:
+                return PolarStereographic.VariantA(Ellipsoid,
+                                                   GetParameter(EsriPrjParameterType.LatitudeOfOrigin, 90) > 0,
+                                                   centralMeridian,
+                                                   GetParameter(EsriPrjParameterType.ScaleFactor, 1),
+                                                   falseEasting,
+                                                   falseNorthing,
+                                                   Srid);
+        }
+    }
+
     private bool IsLambertOneParallel()
     {
         var firstParallel = GetParameter(EsriPrjParameterType.StandardParallel_1, double.NaN);
@@ -417,35 +490,23 @@ public class EsriPrjFile
         return (double.IsNaN(secondParallel) || secondParallel == firstParallel) && latitudeOfOrigin == firstParallel;
     }
 
-    private bool HasParameter(EsriPrjParameterType parameter)
+    private static string ParameterName(EsriPrjParameterType parameter) => parameter switch
     {
-        switch (parameter)
-        {
-            case EsriPrjParameterType.FalseEasting:
-                return HasParameter(_falseEasting);
+        EsriPrjParameterType.FalseEasting => _falseEasting,
+        EsriPrjParameterType.FalseNorthing => _falseNorthing,
+        EsriPrjParameterType.CentralMeridian => _centralMeridian,
+        EsriPrjParameterType.ScaleFactor => _scaleFactor,
+        EsriPrjParameterType.LatitudeOfOrigin => _latitudeOfOrigin,
+        EsriPrjParameterType.StandardParallel_1 => _standardParallel1,
+        EsriPrjParameterType.StandardParallel_2 => _standardParallel2,
+        EsriPrjParameterType.Azimuth => _azimuth,
+        EsriPrjParameterType.LongitudeOfCenter => _longitudeOfCenter,
+        EsriPrjParameterType.LatitudeOfCenter => _latitudeOfCenter,
+        EsriPrjParameterType.XYPlaneRotation => _xyPlaneRotation,
+        _ => throw new NotImplementedException(),
+    };
 
-            case EsriPrjParameterType.FalseNorthing:
-                return HasParameter(_falseNorthing);
-
-            case EsriPrjParameterType.CentralMeridian:
-                return HasParameter(_centralMeridian);
-
-            case EsriPrjParameterType.ScaleFactor:
-                return HasParameter(_scaleFactor);
-
-            case EsriPrjParameterType.LatitudeOfOrigin:
-                return HasParameter(_latitudeOfOrigin);
-
-            case EsriPrjParameterType.StandardParallel_1:
-                return HasParameter(_standardParallel1);
-
-            case EsriPrjParameterType.StandardParallel_2:
-                return HasParameter(_standardParallel2);
-
-            default:
-                throw new NotImplementedException();
-        }
-    }
+    private bool HasParameter(EsriPrjParameterType parameter) => HasParameter(ParameterName(parameter));
 
     private bool HasParameter(string parameterName)
     {
@@ -455,39 +516,7 @@ public class EsriPrjFile
     }
 
     private double GetParameter(EsriPrjParameterType parameter, double defaultValue)
-    {
-        if (!HasParameter(parameter))
-        {
-            return defaultValue;
-        }
-
-        switch (parameter)
-        {
-            case EsriPrjParameterType.FalseEasting:
-                return GetParameter(_falseEasting);
-
-            case EsriPrjParameterType.FalseNorthing:
-                return GetParameter(_falseNorthing);
-
-            case EsriPrjParameterType.CentralMeridian:
-                return GetParameter(_centralMeridian);
-
-            case EsriPrjParameterType.ScaleFactor:
-                return GetParameter(_scaleFactor);
-
-            case EsriPrjParameterType.LatitudeOfOrigin:
-                return GetParameter(_latitudeOfOrigin);
-
-            case EsriPrjParameterType.StandardParallel_1:
-                return GetParameter(_standardParallel1);
-
-            case EsriPrjParameterType.StandardParallel_2:
-                return GetParameter(_standardParallel2);
-
-            default:
-                throw new NotImplementedException();
-        }
-    }
+        => HasParameter(parameter) ? GetParameter(ParameterName(parameter)) : defaultValue;
 
     private double GetParameter(string parameterName)
     {
@@ -523,6 +552,31 @@ public class EsriPrjFile
                    Ellipsoid,
                    GetParameter(EsriPrjParameterType.LatitudeOfOrigin, 0),
                    GetParameter(EsriPrjParameterType.CentralMeridian, 0),
+                   GetParameter(EsriPrjParameterType.FalseEasting, 0),
+                   GetParameter(EsriPrjParameterType.FalseNorthing, 0),
+                   Srid),
+
+             SpatialReferenceType.PolarStereographic => PolarStereographicProjection(),
+
+             SpatialReferenceType.ObliqueStereographic =>
+                new ObliqueStereographic(
+                   Ellipsoid,
+                   GetParameter(EsriPrjParameterType.LatitudeOfOrigin, 0),
+                   GetParameter(EsriPrjParameterType.CentralMeridian, 0),
+                   GetParameter(EsriPrjParameterType.ScaleFactor, 1),
+                   GetParameter(EsriPrjParameterType.FalseEasting, 0),
+                   GetParameter(EsriPrjParameterType.FalseNorthing, 0),
+                   Srid),
+
+             SpatialReferenceType.HotineObliqueMercator =>
+                new HotineObliqueMercator(
+                   Ellipsoid,
+                   ProjectionName.EndsWith("_Center", StringComparison.OrdinalIgnoreCase) ? HotineObliqueMercatorVariant.B : HotineObliqueMercatorVariant.A,
+                   GetParameter(EsriPrjParameterType.LatitudeOfCenter, 0),
+                   GetParameter(EsriPrjParameterType.LongitudeOfCenter, 0),
+                   GetParameter(EsriPrjParameterType.Azimuth, 0),
+                   HasParameter(EsriPrjParameterType.XYPlaneRotation) ? GetParameter(EsriPrjParameterType.XYPlaneRotation, 0) : null,
+                   GetParameter(EsriPrjParameterType.ScaleFactor, 1),
                    GetParameter(EsriPrjParameterType.FalseEasting, 0),
                    GetParameter(EsriPrjParameterType.FalseNorthing, 0),
                    Srid),

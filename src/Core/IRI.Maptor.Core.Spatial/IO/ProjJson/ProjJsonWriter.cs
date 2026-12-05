@@ -11,8 +11,8 @@ namespace IRI.Maptor.Core.Spatial.IO.ProjJson;
 /// GeoParquet asks for: a geographic CRS, or a projected one with its base CRS, projection method and
 /// parameters by their EPSG names and codes. The EPSG code of the CRS itself is added as <c>id</c> when the
 /// SRID is known. The same SRS types as the ESRI <c>.prj</c> writer are covered: geographic, UTM, Transverse
-/// Mercator, Mercator, Web Mercator, Lambert Conformal Conic, Cylindrical Equal Area, Albers Equal Area and
-/// Lambert Azimuthal Equal Area.
+/// Mercator, Mercator, Web Mercator, Lambert Conformal Conic, Cylindrical Equal Area, Albers Equal Area,
+/// Lambert Azimuthal Equal Area, Polar and Oblique Stereographic and Hotine Oblique Mercator.
 /// </summary>
 public static class ProjJsonWriter
 {
@@ -50,6 +50,9 @@ public static class ProjJsonWriter
         SpatialReferenceType.LambertConformalConic => srs is LambertConformalConic2P or LambertConformalConic1P,
         SpatialReferenceType.AlbersEqualAreaConic => srs is AlbersEqualAreaConic,
         SpatialReferenceType.LambertAzimuthalEqualArea => srs is LambertAzimuthalEqualArea,
+        SpatialReferenceType.PolarStereographic => srs is PolarStereographic,
+        SpatialReferenceType.ObliqueStereographic => srs is ObliqueStereographic,
+        SpatialReferenceType.HotineObliqueMercator => srs is HotineObliqueMercator,
         _ => false,
     };
 
@@ -191,6 +194,51 @@ public static class ProjJsonWriter
                 {
                     LatitudeOfNaturalOrigin(p.LatitudeOfOrigin), LongitudeOfNaturalOrigin(), FalseEasting(), FalseNorthing(),
                 });
+
+            case PolarStereographic { Variant: PolarStereographicVariant.A }:
+                return ("Polar Stereographic (variant A)", 9810, new()
+                {
+                    LatitudeOfNaturalOrigin(p.LatitudeOfOrigin), LongitudeOfNaturalOrigin(), ScaleFactor(), FalseEasting(), FalseNorthing(),
+                });
+
+            case PolarStereographic:
+                return ("Polar Stereographic (variant B)", 9829, new()
+                {
+                    ("Latitude of standard parallel", 8832, p.StandardParallel1, "degree"),
+                    ("Longitude of origin", 8833, p.CentralMeridian, "degree"),
+                    FalseEasting(), FalseNorthing(),
+                });
+
+            case ObliqueStereographic:
+                return ("Oblique Stereographic", 9809, new()
+                {
+                    LatitudeOfNaturalOrigin(p.LatitudeOfOrigin), LongitudeOfNaturalOrigin(), ScaleFactor(), FalseEasting(), FalseNorthing(),
+                });
+
+            case HotineObliqueMercator hotine:
+            {
+                var parameters = new List<(string Name, int Code, double Value, string Unit)>()
+                {
+                    ("Latitude of projection centre", 8811, hotine.LatitudeOfOrigin, "degree"),
+                    ("Longitude of projection centre", 8812, hotine.CentralMeridian, "degree"),
+                    ("Azimuth at projection centre", 8813, hotine.Azimuth, "degree"),
+                    ("Angle from Rectified to Skew Grid", 8814, hotine.RectifiedGridAngle, "degree"),
+                    ("Scale factor at projection centre", 8815, hotine.ScaleFactor, "unity"),
+                };
+
+                if (hotine.Variant == HotineObliqueMercatorVariant.A)
+                {
+                    parameters.Add(FalseEasting());
+                    parameters.Add(FalseNorthing());
+
+                    return ("Hotine Oblique Mercator (variant A)", 9812, parameters);
+                }
+
+                parameters.Add(("Easting at projection centre", 8816, hotine.FalseEasting, "metre"));
+                parameters.Add(("Northing at projection centre", 8817, hotine.FalseNorthing, "metre"));
+
+                return ("Hotine Oblique Mercator (variant B)", 9815, parameters);
+            }
 
             case AlbersEqualAreaConic albers:
                 return ("Albers Equal Area", 9822, new()

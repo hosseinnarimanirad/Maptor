@@ -14,5 +14,9 @@ public enum EsriPrjParameterType
     ScaleFactor,
     LatitudeOfOrigin,
     StandardParallel_1,
-    StandardParallel_2
+    StandardParallel_2,
+    Azimuth,
+    LongitudeOfCenter,
+    LatitudeOfCenter,
+    XYPlaneRotation
 }

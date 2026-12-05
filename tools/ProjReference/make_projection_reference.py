@@ -89,15 +89,54 @@ LAEA_CASES = {
 }
 
 
+POLAR_STEREOGRAPHIC_CASES = {
+    "Epsg3413": ("EPSG:3413", [(-45.0, 90.0), (-45.0, 70.0), (120.0, 60.0), (10.0, 85.0), (-170.0, 45.0), (100.0, 10.0)]),
+    "Epsg3031": ("EPSG:3031", [(0.0, -90.0), (166.7, -77.8), (-60.0, -65.0), (77.0, -69.5), (-120.0, -50.0), (30.0, -10.0)]),
+    "Epsg32661": ("EPSG:32661", [(0.0, 90.0), (45.0, 84.0), (-120.0, 86.5), (179.9, 88.0), (-90.0, 60.0)]),
+    "Epsg32761": ("EPSG:32761", [(0.0, -90.0), (45.0, -80.0), (-120.0, -86.5), (179.9, -88.0), (90.0, -60.0)]),
+    "SouthVariantA": ("+proj=stere +lat_0=-90 +lon_0=30 +k=0.97 +x_0=100000 +y_0=200000 +ellps=GRS80",
+                      [(30.0, -90.0), (100.0, -75.0), (-150.0, -60.0), (0.0, -40.0)]),
+}
+
+OBLIQUE_STEREOGRAPHIC_CASES = {
+    "Epsg28992": ("EPSG:28992", [(5.38763888888889, 52.15616055555555), (4.9, 52.37), (6.57, 53.22), (3.6, 51.4),
+                                 (5.7, 50.85), (7.2, 53.5), (12.0, 48.0), (-10.0, 60.0)]),
+    "South": ("+proj=sterea +lat_0=-30 +lon_0=25 +k=0.9999 +x_0=1000 +y_0=2000 +ellps=WGS84",
+              [(25.0, -30.0), (20.0, -25.0), (35.0, -40.0), (60.0, 10.0), (-20.0, -70.0)]),
+    "Equator": ("+proj=sterea +lat_0=0 +lon_0=0 +k=1 +x_0=0 +y_0=0 +ellps=GRS80",
+                [(0.0, 0.0), (10.0, 10.0), (-30.0, -20.0), (50.0, 60.0)]),
+}
+
+HOTINE_OBLIQUE_MERCATOR_CASES = {
+    "Epsg2056": ("EPSG:2056", [(7.439583333333333, 46.95240555555556), (8.54, 47.37), (6.14, 46.2), (9.8, 46.5), (10.4, 47.6), (0.0, 50.0)]),
+    "Epsg21781": ("EPSG:21781", [(7.439583333333333, 46.95240555555556), (8.54, 47.37), (6.14, 46.2)]),
+    "Epsg3375": ("EPSG:3375", [(102.25, 4.0), (101.7, 3.1), (100.3, 5.4), (103.8, 1.5), (104.0, 6.2)]),
+    "Epsg3376": ("EPSG:3376", [(115.0, 4.0), (110.3, 1.55), (118.1, 5.9), (116.1, 6.0)]),
+    "Epsg26931": ("EPSG:26931", [(-133.66666666666666, 57.0), (-135.3, 58.3), (-131.6, 55.3), (-140.0, 60.0)]),
+    "SouthVariantB": ("+proj=omerc +lat_0=-20 +lonc=140 +alpha=30 +gamma=25 +k=0.9996 +x_0=1000 +y_0=2000 +ellps=WGS84",
+                      [(140.0, -20.0), (145.0, -15.0), (135.0, -28.0), (150.0, -10.0)]),
+    "SouthVariantA": ("+proj=omerc +no_uoff +lat_0=-20 +lonc=140 +alpha=30 +gamma=25 +k=0.9996 +x_0=1000 +y_0=2000 +ellps=WGS84",
+                      [(140.0, -20.0), (145.0, -15.0), (135.0, -28.0), (150.0, -10.0)]),
+}
+
+
+def transformer_for(params):
+    """From longitude/latitude to the projection, on the projection's own ellipsoid: no datum shift."""
+    if params.startswith("EPSG:"):
+        crs = CRS.from_user_input(params)
+        return Transformer.from_crs(crs.geodetic_crs, crs, always_xy=True)
+    ellps = params.split("+ellps=")[1].split()[0]
+    return Transformer.from_crs(
+        CRS.from_proj4(f"+proj=longlat +ellps={ellps} +no_defs"),
+        CRS.from_proj4(params + " +units=m +no_defs"),
+        always_xy=True)
+
+
 def case_rows(cases):
     """name, lon, lat, x, y for one of the case tables above."""
     rows = []
     for name, (params, points) in cases.items():
-        ellps = params.split("+ellps=")[1].split()[0]
-        t = Transformer.from_crs(
-            CRS.from_proj4(f"+proj=longlat +ellps={ellps} +no_defs"),
-            CRS.from_proj4(params + " +units=m +no_defs"),
-            always_xy=True)
+        t = transformer_for(params)
         for lon, lat in points:
             x, y = t.transform(lon, lat)
             rows.append((name, lon, lat, x, y))
@@ -114,6 +153,9 @@ def main():
     bng = bng_rows()
     albers = case_rows(ALBERS_CASES)
     laea = case_rows(LAEA_CASES)
+    more = [("PolarStereographic", "Polar stereographic", case_rows(POLAR_STEREOGRAPHIC_CASES)),
+            ("ObliqueStereographic", "Oblique (double) stereographic", case_rows(OBLIQUE_STEREOGRAPHIC_CASES)),
+            ("HotineObliqueMercator", "Hotine oblique Mercator", case_rows(HOTINE_OBLIQUE_MERCATOR_CASES))]
 
     lines = []
     w = lines.append
@@ -161,13 +203,21 @@ def main():
     for name, lon, lat, x, y in laea:
         w(f'        ["{name}", {f(lon)}, {f(lat)}, {f(x)}, {f(y)}],')
     w("    ];")
+    for field, title, rows in more:
+        w("")
+        w(f"    /// <summary>case, longitude, latitude, x, y: {title}, cases in the generator script.</summary>")
+        w(f"    public static readonly object[][] {field} =")
+        w("    [")
+        for name, lon, lat, x, y in rows:
+            w(f'        ["{name}", {f(lon)}, {f(lat)}, {f(x)}, {f(y)}],')
+        w("    ];")
     w("}")
     w("")
 
     with open(OUT, "w", encoding="utf-8", newline="\r\n") as fh:
         fh.write("\n".join(lines))
 
-    print(f"wrote {len(utm)} UTM, {len(tm)} TM, {len(bng)} BNG, {len(albers)} Albers and {len(laea)} LAEA rows to {os.path.normpath(OUT)}")
+    print(f"wrote {len(utm)} UTM, {len(tm)} TM, {len(bng)} BNG, {len(albers)} Albers and {len(laea)} LAEA rows, then {", ".join(f"{len(r)} {n}" for n, _, r in more)} to {os.path.normpath(OUT)}")
 
 
 if __name__ == "__main__":

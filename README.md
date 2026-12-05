@@ -11,7 +11,7 @@
 
 Maptor is an open-source .NET library suite for spatial operations, geospatial data processing, and map visualization. Core packages target **.NET Standard 2.1** (usable from .NET Core 3.0+/.NET 5+ on any platform); the WPF map viewer targets **.NET 8 (Windows)**.
 
-- **Spatial reference systems** — predefined ellipsoids, datum transformations, UTM/Mercator/Web Mercator/Lambert projections, geodetic distance calculations (ellipsoidal and spherical)
+- **Spatial reference systems** — predefined ellipsoids, datum transformations, UTM/Mercator/Web Mercator/Lambert, Albers, Lambert azimuthal, polar and oblique stereographic and Hotine oblique Mercator projections (checked against PROJ), geodetic distance calculations (ellipsoidal and spherical)
 - **Geometry and algorithms** — OGC geometry model (points, lines, polygons and multi-variants), Delaunay triangulation, Voronoi diagrams, convex hull, simplification, KdTree/RTree spatial indexes, graph algorithms, machine learning for spatial data
 - **Data I/O** — Shapefile, GeoJSON, Esri JSON, KML/KMZ, GPX, WKT/WKB, TopoJSON, DXF, SVG, EPS, PDF export, GeoParquet, PMTiles, Mapbox vector tiles, MBTiles, GeoPackage, Cesium terrain (read), GeoTIFF metadata, world files, and OGC services (WMS, WFS, GML, SLD)
 - **Database integration** — SQL Server Spatial, PostgreSQL/PostGIS, SQLite, ESRI Personal Geodatabase, ESRI File Geodatabase (read-only, no GDAL), EF Core spatial mapping without NetTopologySuite

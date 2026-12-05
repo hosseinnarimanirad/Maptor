@@ -19,6 +19,9 @@ public enum SpatialReferenceType
     UTM = 8,
     WebMercator = 9,
     LambertAzimuthalEqualArea = 10,
+    PolarStereographic = 11,
+    ObliqueStereographic = 12,
+    HotineObliqueMercator = 13,
 
     Geodetic = 100,
 }

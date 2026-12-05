@@ -180,6 +180,55 @@ public class ProjCrossCheckTest
         }
     }
 
+    /// <summary>
+    /// A case of the generator script: "Epsg&lt;code&gt;" is the library's own definition of that EPSG code,
+    /// so a mistyped parameter in <see cref="SrsBases"/> fails here; other names are built by <paramref name="custom"/>.
+    /// </summary>
+    private static SrsBase Case(string name, Func<string, SrsBase> custom)
+        => name.StartsWith("Epsg") ? SridHelper.AsSrsBase(int.Parse(name.Substring(4)))! : custom(name);
+
+    private static void AssertMatchesProjBothWays(object[][] rows, Func<string, SrsBase> custom)
+    {
+        foreach (var r in rows)
+        {
+            var srs = Case((string)r[0], custom);
+
+            var projected = srs.FromGeodetic(new Point((double)r[1], (double)r[2]));
+
+            Assert.True(Distance(projected.X, projected.Y, (double)r[3], (double)r[4]) < Millimetre, $"forward {Describe(r)}: got ({projected.X}, {projected.Y})");
+
+            var geodetic = srs.ToGeodetic(new Point((double)r[3], (double)r[4]));
+
+            Assert.True(AngularError(geodetic, (double)r[1], (double)r[2]) < MillimetreInDegrees, $"inverse {Describe(r)}: got ({geodetic.X}, {geodetic.Y})");
+        }
+    }
+
+    [Fact]
+    public void PolarStereographic_MatchesProj_BothWays()
+        => AssertMatchesProjBothWays(ProjReferenceData.PolarStereographic, name => name switch
+        {
+            "SouthVariantA" => PolarStereographic.VariantA(Ellipsoids.GRS80, isNorthPole: false, 30.0, 0.97, 100_000.0, 200_000.0),
+            _ => throw new ArgumentOutOfRangeException(nameof(name), name, null),
+        });
+
+    [Fact]
+    public void ObliqueStereographic_MatchesProj_BothWays()
+        => AssertMatchesProjBothWays(ProjReferenceData.ObliqueStereographic, name => name switch
+        {
+            "South" => new ObliqueStereographic(Ellipsoids.WGS84, -30.0, 25.0, 0.9999, 1_000.0, 2_000.0),
+            "Equator" => new ObliqueStereographic(Ellipsoids.GRS80, 0.0, 0.0, 1.0),
+            _ => throw new ArgumentOutOfRangeException(nameof(name), name, null),
+        });
+
+    [Fact]
+    public void HotineObliqueMercator_MatchesProj_BothWays()
+        => AssertMatchesProjBothWays(ProjReferenceData.HotineObliqueMercator, name => name switch
+        {
+            "SouthVariantB" => new HotineObliqueMercator(Ellipsoids.WGS84, HotineObliqueMercatorVariant.B, -20.0, 140.0, 30.0, 25.0, 0.9996, 1_000.0, 2_000.0),
+            "SouthVariantA" => new HotineObliqueMercator(Ellipsoids.WGS84, HotineObliqueMercatorVariant.A, -20.0, 140.0, 30.0, 25.0, 0.9996, 1_000.0, 2_000.0),
+            _ => throw new ArgumentOutOfRangeException(nameof(name), name, null),
+        });
+
     private static double Distance(double x, double y, double expectedX, double expectedY)
         => Math.Sqrt((x - expectedX) * (x - expectedX) + (y - expectedY) * (y - expectedY));
 

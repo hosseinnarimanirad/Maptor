@@ -31,6 +31,15 @@ public static class CoordinateSystemExtensions
             case SpatialReferenceType.LambertAzimuthalEqualArea:
                 return AsEsriPrjFile((LambertAzimuthalEqualArea)mapProjection);
 
+            case SpatialReferenceType.PolarStereographic:
+                return AsEsriPrjFile((PolarStereographic)mapProjection);
+
+            case SpatialReferenceType.ObliqueStereographic:
+                return AsEsriPrjFile((ObliqueStereographic)mapProjection);
+
+            case SpatialReferenceType.HotineObliqueMercator:
+                return AsEsriPrjFile((HotineObliqueMercator)mapProjection);
+
             case SpatialReferenceType.AzimuthalEquidistant:
                 throw new NotImplementedException();
 
@@ -59,62 +68,102 @@ public static class CoordinateSystemExtensions
         }
     }
 
-    private static EsriPrjFile AsEsriPrjFile(LambertAzimuthalEqualArea laea)
+    /// <summary>
+    /// A projected <c>.prj</c>: the base geographic system, the ESRI projection name and its parameters in
+    /// the given order, in metres. The name of the system is the projection's title, or the projection name.
+    /// </summary>
+    private static EsriPrjFile ProjectedPrj(MapProjectionBase projection, string projectionName, params (string Name, double Value)[] parameters)
     {
-        EsriPrjTreeNode root = new EsriPrjTreeNode();
+        var root = new EsriPrjTreeNode
+        {
+            Name = EsriPrjFile._projcs,
+            Values = new List<string>() { string.IsNullOrWhiteSpace(projection.Title) ? projectionName : projection.Title },
+        };
 
-        root.Name = EsriPrjFile._projcs;
+        root.Children = new List<EsriPrjTreeNode>()
+        {
+            new EsriPrjTreeNode(projection.Ellipsoid, projection.DatumName, projection.Ellipsoid.Srid),
+            new EsriPrjTreeNode(EsriPrjFile._projection, projectionName),
+        };
 
-        root.Values = new List<string>() { string.IsNullOrWhiteSpace(laea.Title) ? "Lambert_Azimuthal_Equal_Area" : laea.Title };
+        root.Children.AddRange(parameters.Select(p => new EsriPrjTreeNode(EsriPrjFile._parameter, p.Name, p.Value.AsExactString())));
 
-        var geogcs = new EsriPrjTreeNode(laea.Ellipsoid, laea.DatumName, laea.Ellipsoid.Srid);
-
-        var projection = new EsriPrjTreeNode(EsriPrjFile._projection, EsriPrjFile._esriLambertAzimuthalEqualArea);
-
-        var falseEasting = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._falseEasting, laea.FalseEasting.AsExactString());
-
-        var falseNorthing = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._falseNorthing, laea.FalseNorthing.AsExactString());
-
-        var centralMeridian = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._centralMeridian, laea.CentralMeridian.AsExactString());
-
-        var latitudeOfOrigin = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._latitudeOfOrigin, laea.LatitudeOfOrigin.AsExactString());
-
-        var unit = EsriPrjTreeNode.MeterUnit;
-
-        root.Children = new List<EsriPrjTreeNode>() { geogcs, projection, falseEasting, falseNorthing, centralMeridian, latitudeOfOrigin, unit };
+        root.Children.Add(EsriPrjTreeNode.MeterUnit);
 
         return new EsriPrjFile(root);
     }
 
+    private static EsriPrjFile AsEsriPrjFile(LambertAzimuthalEqualArea laea)
+        => ProjectedPrj(laea, EsriPrjFile._esriLambertAzimuthalEqualArea,
+            (EsriPrjFile._falseEasting, laea.FalseEasting),
+            (EsriPrjFile._falseNorthing, laea.FalseNorthing),
+            (EsriPrjFile._centralMeridian, laea.CentralMeridian),
+            (EsriPrjFile._latitudeOfOrigin, laea.LatitudeOfOrigin));
+
     private static EsriPrjFile AsEsriPrjFile(AlbersEqualAreaConic albers)
+        => ProjectedPrj(albers, EsriPrjFile._esriAlbers,
+            (EsriPrjFile._falseEasting, albers.FalseEasting),
+            (EsriPrjFile._falseNorthing, albers.FalseNorthing),
+            (EsriPrjFile._centralMeridian, albers.CentralMeridian),
+            (EsriPrjFile._standardParallel1, albers.StandardParallel1),
+            (EsriPrjFile._standardParallel2, albers.StandardParallel2),
+            (EsriPrjFile._latitudeOfOrigin, albers.LatitudeOfOrigin));
+
+    /// <summary>
+    /// Variant B as ESRI's <c>Stereographic_North_Pole</c>/<c>_South_Pole</c> (its standard parallel);
+    /// variant A as <c>Polar_Stereographic_Variant_A</c> (the pole and its scale factor).
+    /// </summary>
+    private static EsriPrjFile AsEsriPrjFile(PolarStereographic polar)
+        => polar.Variant == PolarStereographicVariant.B
+            ? ProjectedPrj(polar, polar.IsNorthPole ? EsriPrjFile._esriStereographicNorthPole : EsriPrjFile._esriStereographicSouthPole,
+                (EsriPrjFile._falseEasting, polar.FalseEasting),
+                (EsriPrjFile._falseNorthing, polar.FalseNorthing),
+                (EsriPrjFile._centralMeridian, polar.CentralMeridian),
+                (EsriPrjFile._standardParallel1, polar.StandardParallel1))
+            : ProjectedPrj(polar, EsriPrjFile._esriPolarStereographicVariantA,
+                (EsriPrjFile._falseEasting, polar.FalseEasting),
+                (EsriPrjFile._falseNorthing, polar.FalseNorthing),
+                (EsriPrjFile._centralMeridian, polar.CentralMeridian),
+                (EsriPrjFile._scaleFactor, polar.ScaleFactor),
+                (EsriPrjFile._latitudeOfOrigin, polar.LatitudeOfOrigin));
+
+    private static EsriPrjFile AsEsriPrjFile(ObliqueStereographic stereographic)
+        => ProjectedPrj(stereographic, EsriPrjFile._esriDoubleStereographic,
+            (EsriPrjFile._falseEasting, stereographic.FalseEasting),
+            (EsriPrjFile._falseNorthing, stereographic.FalseNorthing),
+            (EsriPrjFile._centralMeridian, stereographic.CentralMeridian),
+            (EsriPrjFile._scaleFactor, stereographic.ScaleFactor),
+            (EsriPrjFile._latitudeOfOrigin, stereographic.LatitudeOfOrigin));
+
+    /// <summary>
+    /// ESRI's four names: <c>Hotine_Oblique_Mercator_Azimuth_*</c> when the grid is not rotated from the
+    /// initial line (rectified grid angle = azimuth), <c>Rectified_Skew_Orthomorphic_*</c> with its
+    /// <c>XY_Plane_Rotation</c> otherwise; <c>*_Natural_Origin</c> for variant A, <c>*_Center</c> for B.
+    /// </summary>
+    private static EsriPrjFile AsEsriPrjFile(HotineObliqueMercator hotine)
     {
-        EsriPrjTreeNode root = new EsriPrjTreeNode();
+        bool rotated = hotine.RectifiedGridAngle != hotine.Azimuth;
 
-        root.Name = EsriPrjFile._projcs;
+        bool centre = hotine.Variant == HotineObliqueMercatorVariant.B;
 
-        root.Values = new List<string>() { string.IsNullOrWhiteSpace(albers.Title) ? "Albers_Equal_Area_Conic" : albers.Title };
+        var name = rotated
+            ? (centre ? EsriPrjFile._esriRectifiedSkewOrthomorphicCenter : EsriPrjFile._esriRectifiedSkewOrthomorphicNaturalOrigin)
+            : (centre ? EsriPrjFile._esriHotineAzimuthCenter : EsriPrjFile._esriHotineAzimuthNaturalOrigin);
 
-        var geogcs = new EsriPrjTreeNode(albers.Ellipsoid, albers.DatumName, albers.Ellipsoid.Srid);
+        var parameters = new List<(string, double)>()
+        {
+            (EsriPrjFile._falseEasting, hotine.FalseEasting),
+            (EsriPrjFile._falseNorthing, hotine.FalseNorthing),
+            (EsriPrjFile._scaleFactor, hotine.ScaleFactor),
+            (EsriPrjFile._azimuth, hotine.Azimuth),
+            (EsriPrjFile._longitudeOfCenter, hotine.CentralMeridian),
+            (EsriPrjFile._latitudeOfCenter, hotine.LatitudeOfOrigin),
+        };
 
-        var projection = new EsriPrjTreeNode(EsriPrjFile._projection, EsriPrjFile._esriAlbers);
+        if (rotated)
+            parameters.Add((EsriPrjFile._xyPlaneRotation, hotine.RectifiedGridAngle));
 
-        var falseEasting = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._falseEasting, albers.FalseEasting.AsExactString());
-
-        var falseNorthing = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._falseNorthing, albers.FalseNorthing.AsExactString());
-
-        var centralMeridian = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._centralMeridian, albers.CentralMeridian.AsExactString());
-
-        var standardParallel1 = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._standardParallel1, albers.StandardParallel1.AsExactString());
-
-        var standardParallel2 = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._standardParallel2, albers.StandardParallel2.AsExactString());
-
-        var latitudeOfOrigin = new EsriPrjTreeNode(EsriPrjFile._parameter, EsriPrjFile._latitudeOfOrigin, albers.LatitudeOfOrigin.AsExactString());
-
-        var unit = EsriPrjTreeNode.MeterUnit;
-
-        root.Children = new List<EsriPrjTreeNode>() { geogcs, projection, falseEasting, falseNorthing, centralMeridian, standardParallel1, standardParallel2, latitudeOfOrigin, unit };
-
-        return new EsriPrjFile(root);
+        return ProjectedPrj(hotine, name, parameters.ToArray());
     }
 
     /// <summary>

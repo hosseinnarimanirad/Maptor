@@ -9,7 +9,7 @@ int    Srid          // EPSG identifier
 var    Ellipsoid     // the underlying horizontal datum
 ```
 
-The heavy math lives in the static [`MapProjects`](../MapProjects.cs) class — the projection classes are thin, parameterized wrappers around it.
+The older projections (Mercator, Web Mercator, the Lambert conics, cylindrical equal-area) are thin, parameterized wrappers around the static [`MapProjects`](../MapProjects.cs) class. Transverse Mercator and UTM use Krüger's series to order n⁶ ([`KrugerSeries`](KrugerSeries.cs), Karney 2011), and the newer projections carry their own maths, built on the latitude functions they share in [`AuxiliaryLatitudes`](AuxiliaryLatitudes.cs) (Snyder's m, q and t and their inverses).
 
 ## What is a map projection?
 
@@ -21,8 +21,9 @@ A sphere (or ellipsoid) cannot be flattened onto paper without distortion. Every
 
 1. **The surface** it projects onto — one that *can* be unrolled flat:
    - **Cylindrical** — a cylinder wrapped around the globe (Mercator, Cylindrical Equal-Area; *transverse* aspect wraps it around a meridian instead: Transverse Mercator, UTM)
-   - **Conic** — a cone set over the globe (Lambert Conformal Conic)
-   - **Azimuthal / planar** — a plane touching the globe (polar and hemisphere maps)
+   - **Cylindrical, oblique** — a cylinder tilted to follow a region that runs at an angle (Hotine Oblique Mercator)
+   - **Conic** — a cone set over the globe (Lambert Conformal Conic, Albers)
+   - **Azimuthal / planar** — a plane touching the globe (Lambert Azimuthal Equal-Area, Polar and Oblique Stereographic)
 
    The surface can touch the globe on one line (**tangent**) or cut through it on two (**secant** — UTM and 2-parallel LCC are secant, which spreads the low-distortion band wider).
 
@@ -30,8 +31,8 @@ A sphere (or ellipsoid) cannot be flattened onto paper without distortion. Every
 
    | Class | What survives | What lies | In this library |
    |-------|---------------|-----------|-----------------|
-   | **Conformal** | Angles, local shapes | Areas/sizes | `Mercator`, `TransverseMercator`, `UTM`, `WebMercator`, `LambertConformalConic1P/2P` |
-   | **Equal-area** | Areas | Shapes (they shear) | `CylindricalEqualArea` (also Albers in `MapProjects`) |
+   | **Conformal** | Angles, local shapes | Areas/sizes | `Mercator`, `TransverseMercator`, `UTM`, `WebMercator`, `LambertConformalConic1P/2P`, `PolarStereographic`, `ObliqueStereographic`, `HotineObliqueMercator` |
+   | **Equal-area** | Areas | Shapes (they shear) | `CylindricalEqualArea`, `AlbersEqualAreaConic`, `LambertAzimuthalEqualArea` |
    | **Equidistant** | Distances along chosen lines | The rest | — |
    | **Compromise** | Nothing exactly, everything approximately | A little of all | — (e.g. Robinson, Winkel Tripel) |
 
@@ -47,10 +48,26 @@ Pick the property your map needs — that picks your projection: navigation and 
 | [`WebMercator`](WebMercator.cs) | Conformal, cylindrical (auxiliary sphere) | The web-tile-map projection, EPSG 3857 |
 | [`LambertConformalConic1P`](LambertConformalConic1P.cs) / [`LambertConformalConic2P`](LambertConformalConic2P.cs) | Conformal, conic (1 or 2 standard parallels) | Mid-latitude, east–west regions |
 | [`CylindricalEqualArea`](CylindricalEqualArea.cs) | Equal-area, cylindrical | Preserves areas instead of angles |
+| [`AlbersEqualAreaConic`](AlbersEqualAreaConic.cs) | Equal-area, conic (1 or 2 standard parallels) | Area statistics of mid-latitude countries; EPSG 5070 (USA), 3577 (Australia) |
+| [`LambertAzimuthalEqualArea`](LambertAzimuthalEqualArea.cs) | Equal-area, azimuthal (oblique or polar) | Europe's statistical grid EPSG 3035; North Pole LAEA 3571–3576 |
+| [`PolarStereographic`](PolarStereographic.cs) | Conformal, azimuthal (polar), EPSG variants A and B | Sea ice and Antarctica (3413, 3995, 3031); UPS beyond the UTM band (32661, 32761) |
+| [`ObliqueStereographic`](ObliqueStereographic.cs) | Conformal, azimuthal ("double" stereographic) | The Netherlands' RD New, EPSG 28992 |
+| [`HotineObliqueMercator`](HotineObliqueMercator.cs) | Conformal, cylindrical (oblique), EPSG variants A and B | Switzerland (2056, 21781), Malaysia (3375, 3376), Alaska zone 1 (26931) |
 | [`NoProjection`](NoProjection.cs) | — | Identity pass-through for unprojected geodetic data |
 
 MGRS lives in [`Mgrs/`](Mgrs/) and is **not** in that table, because it is not a projection — see
 [the section below](#mgrs--military-grid-reference-system).
+
+The EPSG codes in the table are ready-made in [`SrsBases`](SrsBases.cs) and found by number with
+`SridHelper.AsSrsBase(srid)`. They are defined on their own ellipsoid: a datum other than WGS 84 (Amersfoort,
+CH1903+, NAD83, GDA94, ETRS89, GDM2000) is taken as is, with no datum shift.
+
+### Accuracy
+
+Every projection in the table is checked in both directions against [PROJ](https://proj.org), the library behind
+GDAL and QGIS, to better than 1 mm (in practice a few nanometres), for synthetic points that reach well beyond each
+projection's own area. The reference values are written by
+[`tools/ProjReference`](../../../../tools/ProjReference/README.md) and checked by `ProjCrossCheckTest`.
 
 ---
 
@@ -163,6 +180,65 @@ var geo = cea.ToGeodetic(xy);
 
 ---
 
+## Equal-area projections: Albers and Lambert azimuthal
+
+Use these when areas must be honest over a whole country or continent — land cover, population density, any
+statistic per square kilometre. **Albers** is a cone cut at two standard parallels (one is allowed too); it suits
+mid-latitude regions that run east–west. **Lambert azimuthal equal-area** is a plane touching the globe at a centre
+point; it suits regions that are roughly round, and the poles.
+
+```csharp
+// NAD83 / Conus Albers (EPSG 5070), or build one: parallels 29.5° and 45.5°, origin 23°N 96°W
+var albers = SrsBases.AlbersConusNad83;
+var mine   = new AlbersEqualAreaConic(Ellipsoids.GRS80, 29.5, 45.5, centralMeridian: -96, latitudeOfOrigin: 23);
+
+// ETRS89 / LAEA Europe (EPSG 3035): centre 52°N 10°E, false origin 4 321 000 / 3 210 000
+var laea = SridHelper.AsSrsBase(3035);
+var xy   = laea.FromGeodetic(new Point(2.352, 48.857));
+```
+
+---
+
+## Stereographic projections: polar and oblique
+
+The stereographic projects from the point opposite the centre onto a plane through it. It is **conformal**, and every
+circle on the globe stays a circle.
+
+- **Polar stereographic** is centred on a pole. EPSG has two variants of it. **Variant A** gives the scale at the
+  pole: UPS, which takes over from UTM beyond 84°N and 80°S, uses k₀ = 0.994. **Variant B** gives the parallel where
+  scale is true instead: the NSIDC sea-ice grid (EPSG 3413) has it at 70°N.
+- **Oblique stereographic** (EPSG 9809, ESRI `Double_Stereographic`) is centred anywhere. It first maps the ellipsoid
+  conformally onto a sphere (Gauss), then projects that sphere.
+
+```csharp
+var ups     = SrsBases.UpsNorth;                                                        // EPSG 32661
+var seaIce  = PolarStereographic.VariantB(Ellipsoids.WGS84, standardParallel: 70, centralMeridian: -45);
+var rdNew   = SrsBases.RdNew;                                                           // EPSG 28992
+```
+
+---
+
+## Hotine Oblique Mercator
+
+A Mercator projection on a cylinder tilted to follow a line at a chosen **azimuth** through a **projection centre**,
+for regions that run obliquely: the Malay Peninsula, the Alaska panhandle, Switzerland. A **rectified grid angle**
+turns the result back so grid north is close to true north. EPSG's **variant A** counts the false easting and
+northing from the natural origin, where the central line crosses the equator of the aposphere. **Variant B** counts
+them from the projection centre.
+
+```csharp
+var lv95 = SrsBases.SwissLv95;                                                          // EPSG 2056, variant B
+
+var rso = new HotineObliqueMercator(Ellipsoids.GRS80, HotineObliqueMercatorVariant.A,
+    latitudeOfCentre: 4, longitudeOfCentre: 102.25, azimuth: 323.0257964666666,
+    rectifiedGridAngle: 323.1301023611111, scaleFactor: 0.99984, falseEasting: 804671); // EPSG 3375
+```
+
+`.prj` files under any of ESRI's four names are read (`Hotine_Oblique_Mercator_Azimuth_Natural_Origin` / `_Center`,
+`Rectified_Skew_Orthomorphic_Natural_Origin` / `_Center`); the writer picks the name that fits.
+
+---
+
 ## MGRS — Military Grid Reference System
 
 MGRS is the odd one out in this folder: it is **not a projection**, it is a *text encoding of UTM
@@ -229,9 +305,9 @@ until it clears it.
 
 ### Coverage
 
-80°S to 84°N — the UTM band. The polar caps (UPS, bands `A`/`B`/`Y`/`Z`) need a polar
-stereographic projection this library does not have, so positions outside that range are rejected:
-the `Try*` methods return `false`, the others throw.
+80°S to 84°N — the UTM band. Positions outside that range are rejected: the `Try*` methods return
+`false`, the others throw. The polar caps (bands `A`/`B`/`Y`/`Z`) would be lettered on the UPS grid,
+which the library has (`SrsBases.UpsNorth`/`UpsSouth`), but their MGRS lettering is not written yet.
 
 ---
 

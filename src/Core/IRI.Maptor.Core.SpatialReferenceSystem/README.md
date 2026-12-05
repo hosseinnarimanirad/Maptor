@@ -13,12 +13,12 @@ dotnet add package IRI.Maptor.Core.SpatialReferenceSystem
 
 ## Features
 
-- Map projections: Mercator, Web Mercator, Transverse Mercator, UTM, cylindrical equal-area, Lambert conformal conic (1- and 2-parallel), and Albers equal-area conic (function form in `MapProjects`)
+- Map projections: Mercator, Web Mercator, Transverse Mercator and UTM (Krüger series), cylindrical equal-area, Lambert conformal conic (1- and 2-parallel), Albers equal-area conic, Lambert azimuthal equal-area, polar stereographic (EPSG variants A and B, UPS), oblique stereographic, and Hotine oblique Mercator (variants A and B). All are checked against PROJ to better than 1 mm
 - MGRS (`MgrsConverter`): reads and writes Military Grid Reference System references such as `31U DQ 52468 11761` at any of the six precisions, including the irregular Norway and Svalbard zones. Not a projection — a text encoding of UTM
 - Reference ellipsoids: predefined models (WGS84, GRS80, Clarke 1866/1880, Bessel 1841, International 1924, …) plus custom ellipsoids via semi-major/semi-minor axis parameters
 - Coordinate system transformations (`Transformations`): geodetic to geocentric Cartesian and back, datum change between ellipsoids (`ChangeDatum`), average/instantaneous terrestrial, local astronomic and local geodetic, horizontal angle, apparent place, and orbital conversions
 - Typed geodetic points (`GeodeticPoint<TLinear, TAngular>`) built on the unit types of `IRI.Maptor.Core.Common`
-- Ready-made SRS definitions (`SrsBases`: `GeodeticWgs84`, `WebMercator`, UTM zones, Lambert variants) and SRID helpers (`SridHelper`: 4326, 3857, 102100)
+- Ready-made SRS definitions (`SrsBases`) found by EPSG code with `SridHelper.AsSrsBase`: 4326, 3857/102100, UTM 32601–32660 and 32701–32760, UPS 32661/32761, 3413, 3995, 3031 (polar), 3035 and 3571–3576 (LAEA), 5070 and 3577 (Albers), 28992 (RD New), 2056 and 21781 (Swiss), 3375 and 3376 (Malaysia), 26931 (Alaska zone 1)
 
 ## Usage
 
@@ -62,7 +62,7 @@ var cartesian = point.ToCartesian<Meter>();
 ## See also
 
 - [Coordinate systems](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/IRI.Maptor.Core.SpatialReferenceSystem/CoordinateSystems/README.md) — the geocentric/topocentric systems and how `Transformations` converts between them
-- [Map projections](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/IRI.Maptor.Core.SpatialReferenceSystem/MapProjections/README.md) — UTM, Web Mercator, the other implemented projections, and MGRS
+- [Map projections](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/IRI.Maptor.Core.SpatialReferenceSystem/MapProjections/README.md) — UTM, Web Mercator, the equal-area, stereographic and oblique Mercator projections, their accuracy against PROJ, and MGRS
 - [Models](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/IRI.Maptor.Core.SpatialReferenceSystem/Models/README.md) — reference ellipsoids and horizontal datums
 
 ---

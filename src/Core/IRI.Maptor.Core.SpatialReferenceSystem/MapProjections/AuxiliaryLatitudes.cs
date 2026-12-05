@@ -84,4 +84,32 @@ internal static class AuxiliaryLatitudes
 
         return Math.Tan(Math.PI / 4 - latitude / 2) / Math.Pow((1 - eSin) / (1 + eSin), e / 2);
     }
+
+    /// <summary>
+    /// The latitude whose <see cref="T"/> is <paramref name="t"/> (t ≥ 0), by Snyder's iteration 7-9:
+    /// φ = π/2 − 2 atan(t ((1 − e sin φ)/(1 + e sin φ))^(e/2)), started from the sphere's φ.
+    /// </summary>
+    public static double LatitudeFromT(double t, double e)
+    {
+        double phi = Math.PI / 2 - 2 * Math.Atan(t);
+
+        if (e == 0)
+            return phi;
+
+        for (int i = 0; i < 30; i++)
+        {
+            double eSin = e * Math.Sin(phi);
+
+            double next = Math.PI / 2 - 2 * Math.Atan(t * Math.Pow((1 - eSin) / (1 + eSin), e / 2));
+
+            double delta = next - phi;
+
+            phi = next;
+
+            if (Math.Abs(delta) < 1e-15)
+                break;
+        }
+
+        return phi;
+    }
 }

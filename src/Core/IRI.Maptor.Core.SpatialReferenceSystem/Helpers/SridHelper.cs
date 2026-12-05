@@ -39,6 +39,39 @@ public static class SridHelper
     public const int LaeaNorthPoleBeringSea = 3571;
     public const int LaeaNorthPoleRussia = 3576;
 
+    // https://epsg.io/3413
+    public const int PolarStereographicNsidcNorth = 3413;
+
+    // https://epsg.io/3995
+    public const int PolarStereographicArctic = 3995;
+
+    // https://epsg.io/3031
+    public const int PolarStereographicAntarctic = 3031;
+
+    // https://epsg.io/32661
+    public const int UpsNorth = 32661;
+
+    // https://epsg.io/32761
+    public const int UpsSouth = 32761;
+
+    // https://epsg.io/28992
+    public const int RdNew = 28992;
+
+    // https://epsg.io/2056
+    public const int SwissLv95 = 2056;
+
+    // https://epsg.io/21781
+    public const int SwissLv03 = 21781;
+
+    // https://epsg.io/3375
+    public const int MalaysiaPeninsulaRso = 3375;
+
+    // https://epsg.io/3376
+    public const int MalaysiaEastBrso = 3376;
+
+    // https://epsg.io/26931
+    public const int AlaskaZone1Nad83 = 26931;
+
     /// <summary>
     /// Returns EPSG SRID for UTM Northern hemisphere (32600 + zone).
     /// </summary>
@@ -89,6 +122,39 @@ public static class SridHelper
 
             case >= LaeaNorthPoleBeringSea and <= LaeaNorthPoleRussia:
                 return SrsBases.LaeaNorthPole(srid);
+
+            case PolarStereographicNsidcNorth:
+                return SrsBases.PolarStereographicNsidcNorth;
+
+            case PolarStereographicArctic:
+                return SrsBases.PolarStereographicArctic;
+
+            case PolarStereographicAntarctic:
+                return SrsBases.PolarStereographicAntarctic;
+
+            case UpsNorth:
+                return SrsBases.UpsNorth;
+
+            case UpsSouth:
+                return SrsBases.UpsSouth;
+
+            case RdNew:
+                return SrsBases.RdNew;
+
+            case SwissLv95:
+                return SrsBases.SwissLv95;
+
+            case SwissLv03:
+                return SrsBases.SwissLv03;
+
+            case MalaysiaPeninsulaRso:
+                return SrsBases.MalaysiaPeninsulaRso;
+
+            case MalaysiaEastBrso:
+                return SrsBases.MalaysiaEastBrso;
+
+            case AlaskaZone1Nad83:
+                return SrsBases.AlaskaZone1Nad83;
 
             default:
                 if (srid >= 32601 && srid <= 32660)
