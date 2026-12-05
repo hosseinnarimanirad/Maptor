@@ -4915,4 +4915,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>آف لائن نقشہ: ٹائلوں کے فولڈر کے بجائے مقامی سرور سے ہر بنیادی نقشے کی ایک ‎.pmtiles فائل پڑھیں</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>اس PMTiles فائل میں ویکٹر ٹائلیں ہیں۔ فی الحال صرف تصویروں والی PMTiles فائلیں (PNG، JPEG، WebP) کھولی جا سکتی ہیں۔</value>
+  </data>
 </root>

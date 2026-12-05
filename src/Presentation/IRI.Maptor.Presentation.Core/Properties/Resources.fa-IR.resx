@@ -4974,4 +4974,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>نقشه آفلاین: به‌جای پوشهٔ کاشی‌ها، برای هر نقشهٔ پایه یک فایل ‎.pmtiles از سرور محلی خوانده می‌شود</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>این فایل PMTiles کاشی‌های برداری دارد. فعلاً فقط فایل‌های PMTiles تصویری (PNG، JPEG، WebP) باز می‌شوند.</value>
+  </data>
 </root>

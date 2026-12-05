@@ -4915,4 +4915,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>Carte hors ligne : lire un fichier .pmtiles par fond de carte sur le serveur local au lieu d'un dossier de tuiles</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>Ce fichier PMTiles contient des tuiles vectorielles. Pour l'instant, seuls les fichiers PMTiles d'images (PNG, JPEG, WebP) peuvent être ouverts.</value>
+  </data>
 </root>

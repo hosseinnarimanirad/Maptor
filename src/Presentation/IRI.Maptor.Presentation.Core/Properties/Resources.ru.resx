@@ -4915,4 +4915,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>Офлайн-карта: читать один файл .pmtiles на каждую подложку с локального сервера вместо папки тайлов</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>Этот файл PMTiles содержит векторные тайлы. Пока можно открывать только файлы PMTiles с изображениями (PNG, JPEG, WebP).</value>
+  </data>
 </root>

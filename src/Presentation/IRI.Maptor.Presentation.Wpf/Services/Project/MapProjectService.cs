@@ -522,6 +522,10 @@ public class MapProjectService
                 await _map.AddMBTiles(path!);
                 break;
 
+            case DataSourceKind.PMTiles:
+                await _map.AddPmTiles(path!);
+                break;
+
             case DataSourceKind.GeoPackage:
                 await _map.AddGeoPackage(path!);
                 break;

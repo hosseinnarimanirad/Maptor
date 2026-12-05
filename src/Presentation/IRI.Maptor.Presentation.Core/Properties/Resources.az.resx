@@ -4915,4 +4915,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>Oflayn xəritə: yerli serverdən kafel qovluğu əvəzinə hər əsas xəritə üçün bir .pmtiles faylı oxunur</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>Bu PMTiles faylında vektor kafelləri var. Hələlik yalnız şəkillərdən ibarət PMTiles faylları (PNG, JPEG, WebP) açıla bilər.</value>
+  </data>
 </root>

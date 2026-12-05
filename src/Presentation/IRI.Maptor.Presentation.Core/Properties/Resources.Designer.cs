@@ -12920,5 +12920,14 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("ribbon_backgroundMaps_offlinePmTilesTooltip", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This PMTiles file holds vector tiles. Only PMTiles files of pictures (PNG, JPEG, WebP) can be opened for now..
+        /// </summary>
+        public static string message_error_vectorPmTilesNotSupported {
+            get {
+                return ResourceManager.GetString("message_error_vectorPmTilesNotSupported", resourceCulture);
+            }
+        }
     }
 }

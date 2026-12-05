@@ -41,6 +41,7 @@ public class DataSourceKindToBrushConverter : IValueConverter
             //DataSourceKind.EPS => ModernUIColors.YellowBrush,
             DataSourceKind.EsriJson => ModernUIColors.BrownBrush,
             DataSourceKind.MBTiles => ModernUIColors.MauveBrush,
+            DataSourceKind.PMTiles => ModernUIColors.MauveBrush,
             DataSourceKind.GeoPackage => ModernUIColors.OliveBrush,
             DataSourceKind.FileGdb => ModernUIColors.YellowBrush,
             // every ModernUIColors brush is taken

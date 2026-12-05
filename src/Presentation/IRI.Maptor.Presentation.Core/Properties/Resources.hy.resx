@@ -4915,4 +4915,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>Անցանց քարտեզ. սալիկների թղթապանակի փոխարեն տեղական սերվերից կարդալ մեկ .pmtiles ֆայլ յուրաքանչյուր հիմնական քարտեզի համար</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>Այս PMTiles ֆայլը պարունակում է վեկտորային սալիկներ։ Առայժմ կարելի է բացել միայն պատկերներով PMTiles ֆայլեր (PNG, JPEG, WebP)։</value>
+  </data>
 </root>

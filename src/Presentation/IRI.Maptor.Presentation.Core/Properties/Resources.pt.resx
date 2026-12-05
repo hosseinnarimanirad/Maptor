@@ -4915,4 +4915,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>Mapa offline: ler um arquivo .pmtiles por mapa base do servidor local em vez de uma pasta de blocos</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>Este arquivo PMTiles contém blocos vetoriais. Por enquanto, só é possível abrir arquivos PMTiles de imagens (PNG, JPEG, WebP).</value>
+  </data>
 </root>

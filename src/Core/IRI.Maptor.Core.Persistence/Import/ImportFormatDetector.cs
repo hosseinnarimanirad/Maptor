@@ -37,6 +37,7 @@ public static class ImportFormatDetector
         DataSourceKind.GML,
         DataSourceKind.GeoParquet,
         DataSourceKind.Grd,
+        DataSourceKind.PMTiles,
     };
 
     /// <summary>The formats that can be pasted as text.</summary>
@@ -88,6 +89,7 @@ public static class ImportFormatDetector
             case ".geoparquet": return DataSourceKind.GeoParquet;
             case ".asc":
             case ".grd": return DataSourceKind.Grd;
+            case ".pmtiles": return DataSourceKind.PMTiles;
 
             case ".txt":
                 return HasTabInFirstLines(ReadStartAsText(filePath)) ? DataSourceKind.Tsv : DataSourceKind.Csv;
@@ -259,6 +261,8 @@ public static class ImportFormatDetector
             case DataSourceKind.GeoPackage:
             // the CRS is in the file's metadata, or WGS 84 when it is left out
             case DataSourceKind.GeoParquet:
+            // always Web Mercator tiles
+            case DataSourceKind.PMTiles:
                 return true;
 
             case DataSourceKind.Shapefile:

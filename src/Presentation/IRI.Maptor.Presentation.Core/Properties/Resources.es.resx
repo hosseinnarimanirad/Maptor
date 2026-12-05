@@ -4915,4 +4915,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>Mapa sin conexión: leer un archivo .pmtiles por mapa base desde el servidor local en lugar de una carpeta de teselas</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>Este archivo PMTiles contiene teselas vectoriales. Por ahora solo se pueden abrir archivos PMTiles de imágenes (PNG, JPEG, WebP).</value>
+  </data>
 </root>

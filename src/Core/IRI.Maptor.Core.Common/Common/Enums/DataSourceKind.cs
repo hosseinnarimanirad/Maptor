@@ -82,6 +82,10 @@ public enum DataSourceKind
     [Description("Eps"), DataSourceKindInfo(Category = Vector, FileFilter = "Encapsulated PostScript (EPS)|*.eps")]
     Eps = 23,
 
+    // an archive of tiles; only archives of pictures are shown
+    [Description("PMTiles"), DataSourceKindInfo(Category = Raster, FileFilter = "PMTiles archive|*.pmtiles")]
+    PMTiles = 24,
+
 
     [Description("..."), DataSourceKindInfo(Category = None, FileFilter = "All files (*.*)|*.*")]
     Other = 100,

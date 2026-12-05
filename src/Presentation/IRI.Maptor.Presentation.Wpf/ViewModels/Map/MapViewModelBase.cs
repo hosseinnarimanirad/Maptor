@@ -7121,6 +7121,61 @@ public abstract class MapViewModelBase : ViewModelBase
     }
 
     /// <summary>
+    /// Opens a PMTiles archive of pictures and adds it to the map as a raster layer in a group of its own, as
+    /// <see cref="AddMBTiles(string)"/> does. An archive of vector tiles is refused with a message.
+    /// </summary>
+    public virtual async Task AddPmTiles(object owner)
+    {
+        IsBusy = true;
+
+        var fileName = await DialogService.ShowOpenFileDialogAsync(DataSourceKind.PMTiles, owner);
+
+        if (string.IsNullOrWhiteSpace(fileName) || !File.Exists(fileName))
+        {
+            IsBusy = false;
+
+            return;
+        }
+
+        await AddPmTiles(fileName);
+    }
+
+    public async Task AddPmTiles(string fileName)
+    {
+        try
+        {
+            IsBusy = true;
+
+            if (string.IsNullOrWhiteSpace(fileName) || !File.Exists(fileName))
+                throw new MaptorFileNotFoundException(fileName);
+
+            var dataSource = await IRI.Maptor.Core.Persistence.RasterDataSources.PmTilesDataSource.OpenAsync(fileName);
+
+            var rasterLayer = new RasterLayer(
+                dataSource,
+                dataSource.Name,
+                LayerType.Raster,
+                1,
+                System.Windows.Visibility.Visible,
+                ScaleInterval.All);
+
+            var groupLayer = new GroupLayer(dataSource.Name);
+
+            groupLayer.AddSubLayer(rasterLayer);
+
+            AddLayer(groupLayer);
+        }
+        catch (Exception ex)
+        {
+            await ShowExceptionMessageAsync(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    /// <summary>
     /// Builds a group layer for a vector MBTiles file: one <see cref="VectorLayer"/> per MVT layer,
     /// all backed by a single shared tile provider so each physical tile is decoded once per extent.
     /// </summary>
@@ -7875,6 +7930,10 @@ public abstract class MapViewModelBase : ViewModelBase
                     await AddGeoParquet(fileName);
                     break;
 
+                case DataSourceKind.PMTiles:
+                    await AddPmTiles(fileName);
+                    break;
+
                 // the file names its CRS (CanAddWithoutOptions checked it): no fallback needed
                 case DataSourceKind.GML:
                     await AddGmlFile(fileName, 0);
@@ -8565,6 +8624,21 @@ public abstract class MapViewModelBase : ViewModelBase
             }
 
             return _addMBTilesCommand;
+        }
+    }
+
+
+    private RelayCommand _addPmTilesCommand;
+    public RelayCommand AddPmTilesCommand
+    {
+        get
+        {
+            if (_addPmTilesCommand == null)
+            {
+                _addPmTilesCommand = new RelayCommand(async param => await AddPmTiles(param));
+            }
+
+            return _addPmTilesCommand;
         }
     }
 

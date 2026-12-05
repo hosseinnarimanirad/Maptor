@@ -4915,4 +4915,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>Mappa offline: leggere un file .pmtiles per mappa di base dal server locale invece di una cartella di tasselli</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>Questo file PMTiles contiene tasselli vettoriali. Per ora si possono aprire solo file PMTiles di immagini (PNG, JPEG, WebP).</value>
+  </data>
 </root>

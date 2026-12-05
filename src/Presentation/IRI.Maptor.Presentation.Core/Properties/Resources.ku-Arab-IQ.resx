@@ -4915,4 +4915,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>نەخشەی ئۆفلاین: لە جیاتی فۆڵدەری کاشییەکان، بۆ هەر نەخشەیەکی بنەڕەت یەک فایلی ‎.pmtiles لە ڕاژەکاری ناوخۆیی دەخوێنرێتەوە</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>ئەم فایلە PMTilesـە کاشیی ڤێکتۆری تێدایە. بۆ ئێستا تەنها فایلی PMTilesـی وێنەیی (PNG، JPEG، WebP) دەکرێنەوە.</value>
+  </data>
 </root>

@@ -4915,4 +4915,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>离线地图：从本地服务器为每个底图读取一个 .pmtiles 文件，而不是瓦片文件夹</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>此 PMTiles 文件包含矢量瓦片。目前只能打开图片类 PMTiles 文件（PNG、JPEG、WebP）。</value>
+  </data>
 </root>

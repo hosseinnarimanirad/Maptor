@@ -134,6 +134,29 @@ public class RasterLayer : BaseLayer
             throw new NotImplementedException();
     }
 
+    // one picture per tile, placed by its WGS 84 box; a tile that is not a picture this PC can decode is left out
+    private List<RasterLayer> ToRasterLayers(List<IRI.Maptor.Core.Common.Model.GeoReferencedImage> tiles)
+    {
+        var result = new List<RasterLayer>(tiles.Count);
+
+        foreach (var item in tiles)
+        {
+            if (item.Image is null)
+                continue;
+
+            var image = Helpers.ImageUtility.CreateBitmapImage(item.Image);
+
+            if (image is null)
+                continue;
+
+            var boundingBox = item.GeodeticWgs84BoundingBox.Transform(MapProjects.GeodeticWgs84ToWebMercator);
+
+            result.Add(new RasterLayer(this, LayerName, Type, Opacity, boundingBox, image));
+        }
+
+        return result;
+    }
+
     private List<RasterLayer> GetRasterLayer(BoundingBox region, double mapScale/*, double unitDistance*/)
     {
         List<RasterLayer> result = new List<RasterLayer>();
@@ -282,7 +305,10 @@ public class RasterLayer : BaseLayer
     /// <param name="placeOnMap">Gives the geometry that draws where the map shows an extent.</param>
     public async Task<List<Path>> ParseToPath(BoundingBox boundingBox, Func<BoundingBox, Geometry> placeOnMap, double mapScale, double unitDistance)
     {
-        List<RasterLayer> layers = GetRasterLayer(boundingBox, mapScale/*, unitDistance*/);
+        // a PMTiles archive is read asynchronously: the tiles of a view are fetched together, off the UI thread
+        List<RasterLayer> layers = DataSource is PmTilesDataSource pmTiles
+            ? ToRasterLayers(await pmTiles.GetTilesAsync(boundingBox.Transform(MapProjects.WebMercatorToGeodeticWgs84), mapScale))
+            : GetRasterLayer(boundingBox, mapScale/*, unitDistance*/);
 
         var result = new List<Path>();
 

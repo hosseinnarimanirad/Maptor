@@ -68,6 +68,7 @@ public class DataSourceKindToGeometryConverter : IValueConverter
         var code = kind switch
         {
             DataSourceKind.MBTiles => "MBT",
+            DataSourceKind.PMTiles => "PMT",
             DataSourceKind.GeoPackage => "GPKG",
             DataSourceKind.FileGdb => "GDB",
             DataSourceKind.GeoParquet => "PQ",

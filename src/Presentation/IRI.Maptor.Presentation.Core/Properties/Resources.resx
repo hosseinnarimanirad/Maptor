@@ -5066,4 +5066,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>Offline map: read one .pmtiles file per base map from the local server instead of a folder of tiles</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>This PMTiles file holds vector tiles. Only PMTiles files of pictures (PNG, JPEG, WebP) can be opened for now.</value>
+  </data>
 </root>

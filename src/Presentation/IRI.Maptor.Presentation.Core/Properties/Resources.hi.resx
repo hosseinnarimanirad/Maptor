@@ -4915,4 +4915,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>ऑफ़लाइन मानचित्र: टाइल फ़ोल्डर के बजाय स्थानीय सर्वर से प्रत्येक आधार मानचित्र की एक .pmtiles फ़ाइल पढ़ें</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>इस PMTiles फ़ाइल में वेक्टर टाइलें हैं। अभी केवल चित्रों वाली PMTiles फ़ाइलें (PNG, JPEG, WebP) खोली जा सकती हैं।</value>
+  </data>
 </root>

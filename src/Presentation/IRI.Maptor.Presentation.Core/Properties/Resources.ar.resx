@@ -4915,4 +4915,7 @@
   <data name="ribbon_backgroundMaps_offlinePmTilesTooltip" xml:space="preserve">
     <value>الخريطة دون اتصال: قراءة ملف ‎.pmtiles واحد لكل خريطة أساس من الخادم المحلي بدلاً من مجلد البلاطات</value>
   </data>
+  <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
+    <value>يحتوي ملف PMTiles هذا على بلاطات متجهة. يمكن حاليًا فتح ملفات PMTiles التي تحتوي على صور فقط (PNG وJPEG وWebP).</value>
+  </data>
 </root>
