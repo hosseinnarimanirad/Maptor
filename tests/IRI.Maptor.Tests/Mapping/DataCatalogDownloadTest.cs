@@ -330,28 +330,43 @@ public sealed class DataCatalogDownloadTest : IDisposable
     }
 
     /// <summary>
-    /// The real thing, over the network: the smallest file of every built-in entry that has downloads is downloaded
-    /// and taken into a library. Runs only with <c>MAPTOR_NETWORK_TEST=1</c>; otherwise it returns at once.
+    /// The real thing, over the network: every download of the built-in catalog arrives, is taken into a library,
+    /// and, when it is a shapefile, is read by the shapefile reader. Runs only with <c>MAPTOR_NETWORK_TEST=1</c>
+    /// (about 35 MB); otherwise it returns at once.
     /// </summary>
     [Fact]
-    public async Task BuiltInCatalog_SmallestDownloadOfEachEntry_ArrivesAndOpens()
+    public async Task BuiltInCatalog_EveryDownload_ArrivesAndOpens()
     {
         if (Environment.GetEnvironmentVariable("MAPTOR_NETWORK_TEST") != "1")
             return;
+
+        System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
 
         using var client = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
         client.DefaultRequestHeaders.UserAgent.ParseAdd("Maptor-DataCatalog/1.0");
 
         var library = new LocalDataLibrary(_root);
 
-        foreach (var entry in DataCatalog.LoadBuiltIn().Where(e => e.Downloads.Count > 0))
+        foreach (var entry in DataCatalog.LoadBuiltIn())
         {
-            var row = new DataCatalogDownloadItem(entry, entry.Downloads.OrderBy(d => d.SizeMb).First(), library, new FileDownloader(client), _ => { });
+            foreach (var download in entry.Downloads)
+            {
+                var row = new DataCatalogDownloadItem(entry, download, library, new FileDownloader(client), _ => { });
 
-            await row.DownloadAsync();
+                await row.DownloadAsync();
 
-            Assert.True(row.Error is null, $"{entry.Id}: {row.Error}");
-            Assert.True(new FileInfo(row.LocalFile!.Path).Length > 1000, entry.Id);
+                Assert.True(row.Error is null, $"{entry.Id}/{download.Id}: {row.Error}");
+                Assert.True(new FileInfo(row.LocalFile!.Path).Length > 1000, download.Id);
+
+                if (!row.LocalFile.Path.EndsWith(".shp", StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                var source = IRI.Maptor.Core.Persistence.DataSources.ShapefileDataSourceFactory.CreateLazy(row.LocalFile.Path, null, null);
+
+                var failure = await Record.ExceptionAsync(() => source.LoadAsync());
+
+                Assert.True(failure is null, $"{entry.Id}/{download.Id}: {failure?.Message}");
+            }
         }
     }
 

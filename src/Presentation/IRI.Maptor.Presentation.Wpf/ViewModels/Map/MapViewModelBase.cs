@@ -1912,8 +1912,9 @@ public abstract class MapViewModelBase : ViewModelBase
             if (result is null)
                 return;
 
+            // the catalog's files are offered by the application, so its size limit for picked files is not applied
             if (result.FilePath is not null)
-                await AddDataFromFile(result.FilePath, owner);
+                await AddDataFromFile(result.FilePath, owner, ignoreSizeLimit: true);
 
             else if (result.Entry.BaseMap is { } baseMap)
                 AddAndSelectBaseMap(baseMap);
@@ -7594,7 +7595,14 @@ public abstract class MapViewModelBase : ViewModelBase
     /// everything needed (KML, KMZ, GPX, GeoPackage, shapefile with a .prj), otherwise after the import options
     /// dialog (CRS and the format's own options). Unknown formats and files over the size limit get a message.
     /// </summary>
-    public async Task AddDataFromFile(string fileName, object owner)
+    public Task AddDataFromFile(string fileName, object owner) => AddDataFromFile(fileName, owner, ignoreSizeLimit: false);
+
+    /// <summary>
+    /// "Add data from file" for <paramref name="fileName"/>. <paramref name="ignoreSizeLimit"/> skips the import size
+    /// limit (<see cref="GetImportSizeLimit"/>): it is for files the application itself offers, the data catalog's
+    /// downloads, not for files the user picks.
+    /// </summary>
+    private async Task AddDataFromFile(string fileName, object owner, bool ignoreSizeLimit)
     {
         DataSourceKind kind;
 
@@ -7605,7 +7613,7 @@ public abstract class MapViewModelBase : ViewModelBase
 
             kind = ImportFormatDetector.DetectFromFile(fileName) ?? throw MaptorUnsupportedFileFormatException.Instance;
 
-            if (ExceedsImportSizeLimit(kind, fileName))
+            if (!ignoreSizeLimit && ExceedsImportSizeLimit(kind, fileName))
                 throw MaptorFileSizeExceedToOpenException.Instance;
         }
         catch (Exception ex)

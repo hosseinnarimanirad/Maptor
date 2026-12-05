@@ -21,6 +21,15 @@ static class ShapeHelper
         if (shape is EsriPolygon || shape is EsriPolygonM || shape is EsriPolygonZ)
         {
             lastIndex = lastIndex - 1;
+
+            // Some files repeat the closing point (A, B, C, A, A): the ring would still end where it starts, which
+            // rings here never do. Drop every such repeat, but keep three points.
+            while (lastIndex - startIndex >= 3 &&
+                    shape.Points[lastIndex].X == shape.Points[startIndex].X &&
+                    shape.Points[lastIndex].Y == shape.Points[startIndex].Y)
+            {
+                lastIndex--;
+            }
         }
 
         var count = lastIndex - startIndex + 1;
