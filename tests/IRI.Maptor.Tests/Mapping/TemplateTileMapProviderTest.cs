@@ -124,7 +124,7 @@ public class TemplateTileMapProviderTest
         var entries = DataCatalog.LoadBuiltIn();
         var tiles = entries.Where(e => e.Tiles is not null).ToList();
 
-        Assert.True(tiles.Count >= 6);
+        Assert.True(tiles.Count >= 5);
 
         var builtInNames = TileMapProviderFactory.GetAll().Select(p => p.FullName).ToList();
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

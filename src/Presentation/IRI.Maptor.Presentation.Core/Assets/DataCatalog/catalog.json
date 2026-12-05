@@ -79,25 +79,6 @@
     }
   },
   {
-    "id": "carto-voyager",
-    "title": "CARTO Voyager",
-    "publisher": "CARTO",
-    "category": "BaseMap",
-    "mode": "Stream",
-    "format": "XYZ tiles",
-    "licence": "Data: ODbL 1.0. Tiles: CARTO terms of use",
-    "attribution": "© OpenStreetMap contributors © CARTO",
-    "homePage": "https://carto.com/basemaps",
-    "tiles": {
-      "url": "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-      "subdomains": "abcd"
-    },
-    "description": {
-      "en": "A colourful general-purpose street map. Read CARTO's terms before commercial use.",
-      "fa": "نقشهٔ خیابانی رنگی برای کاربرد عمومی. پیش از استفادهٔ تجاری شرایط CARTO را بخوانید."
-    }
-  },
-  {
     "id": "osm-humanitarian",
     "title": "Humanitarian map",
     "publisher": "OpenStreetMap France",

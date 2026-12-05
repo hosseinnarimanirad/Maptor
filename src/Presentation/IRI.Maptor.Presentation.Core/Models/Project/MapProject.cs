@@ -27,6 +27,12 @@ public class MapProject
     /// </summary>
     public string? BaseMapFullName { get; set; }
 
+    /// <summary>
+    /// The data catalog id of the base map, when it is one of the catalog's. With it a base map the application
+    /// does not offer by itself (one added from the catalog) comes back; null in files written before it existed.
+    /// </summary>
+    public string? BaseMapCatalogId { get; set; }
+
     public double BaseMapOpacity { get; set; } = 1;
 
     public List<ImportedLayerEntry> ImportedLayers { get; set; } = [];

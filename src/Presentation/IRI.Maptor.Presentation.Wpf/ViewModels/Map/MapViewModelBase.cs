@@ -1922,9 +1922,8 @@ public abstract class MapViewModelBase : ViewModelBase
             else if (result.Entry.BaseMap is { } baseMap)
                 AddAndSelectBaseMap(baseMap);
 
-            else if (result.Entry.Tiles is { } tiles)
-                AddAndSelectBaseMap(new TemplateTileMapProvider(
-                    result.Entry.Publisher, result.Entry.Title, TileUrlTemplate.Parse(tiles.Url, tiles.Subdomains)));
+            else if (result.Entry.Tiles is not null)
+                SelectCatalogBaseMap(result.Entry.Id);
         }
         catch (Exception ex)
         {
@@ -1939,7 +1938,7 @@ public abstract class MapViewModelBase : ViewModelBase
     /// <paramref name="filePath"/> at once, and a <see cref="DataFeedRefresher"/> fetches the feed again every
     /// <see cref="Core.DataCatalog.DataCatalogDownload.RefreshMinutes"/> for as long as the layer is on the map.
     /// </summary>
-    private async Task AddDataFeed(Core.DataCatalog.DataCatalogEntry entry, Core.DataCatalog.DataCatalogDownload feed, string filePath)
+    private async Task AddDataFeed(Core.DataCatalog.DataCatalogEntry entry, Core.DataCatalog.DataCatalogDownload feed, string filePath, string? layerName = null)
     {
         try
         {
@@ -1947,7 +1946,9 @@ public abstract class MapViewModelBase : ViewModelBase
 
             var dataSource = await GeoJsonFeedDataSource.CreateFromFileAsync(filePath);
 
-            var layerName = $"{entry.Title}: {feed.GetTitle(LocalizationManager.Instance.CurrentCulture)}";
+            // a project gives the name the layer was saved under, whatever the language was then
+            if (string.IsNullOrWhiteSpace(layerName))
+                layerName = $"{entry.Title}: {feed.GetTitle(LocalizationManager.Instance.CurrentCulture)}";
 
             var layer = new VectorLayer(layerName, dataSource,
                 [SimpleSymbolizer.Create(null, BrushHelper.PickBrush(), 3, 1)],
@@ -2014,6 +2015,91 @@ public abstract class MapViewModelBase : ViewModelBase
         }
 
         SetTileBaseMap(provider);
+    }
+
+    /// <summary>
+    /// Puts a feed of the data catalog on the map by its ids, for a project that is being opened. When this computer
+    /// has no copy of the feed yet, one is downloaded first. False when the catalog has no such feed or no copy could
+    /// be had; nothing is shown then.
+    /// </summary>
+    public async Task<bool> AddDataFeedFromCatalog(string entryId, string downloadId, string? layerName = null)
+    {
+        var entry = GetDataCatalogEntries().FirstOrDefault(e => e.Id == entryId);
+
+        var feed = entry?.Downloads.FirstOrDefault(d => d.Id == downloadId && d.IsFeed);
+
+        if (entry is null || feed is null)
+            return false;
+
+        try
+        {
+            var library = new Core.DataCatalog.LocalDataLibrary(GetDataLibraryFolder());
+
+            var copy = library.Find(entry, feed);
+
+            if (copy is null)
+            {
+                using var client = CreateDownloadHttpClient();
+
+                var incoming = library.GetIncomingFile(entry, feed);
+
+                await new Core.DataCatalog.FileDownloader(client).DownloadAsync(feed.Url, incoming, null, DataFeedRefresher.MaxFeedBytes);
+
+                copy = await Task.Run(() => library.Add(entry, feed, incoming));
+            }
+
+            var layersBefore = GetAllLayers(Layers).Count;
+
+            await AddDataFeed(entry, feed, copy.Path, layerName);
+
+            return GetAllLayers(Layers).Count > layersBefore;
+        }
+        catch (Exception ex) when (ex is System.Net.Http.HttpRequestException or IOException or InvalidDataException or ArgumentException or TaskCanceledException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// The catalog ids of the feed <paramref name="dataSource"/> is kept current from, or null when it is not the
+    /// data source of a feed layer.
+    /// </summary>
+    public Core.Models.Project.CatalogFeedReference? GetCatalogFeedOf(IDataSource? dataSource)
+    {
+        var refresher = _dataFeedRefreshers.FirstOrDefault(r => !r.IsDisposed && ReferenceEquals(r.Source, dataSource));
+
+        return refresher is null
+            ? null
+            : new Core.Models.Project.CatalogFeedReference { EntryId = refresher.Entry.Id, DownloadId = refresher.Feed.Id };
+    }
+
+    /// <summary>The data catalog id of <paramref name="provider"/>, or null when it is not one of the catalog's base maps.</summary>
+    public string? GetCatalogIdOfBaseMap(TileMapProvider? provider) =>
+        provider is null ? null : Core.DataCatalog.DataCatalogBaseMaps.FindEntry(GetDataCatalogEntries(), provider)?.Id;
+
+    /// <summary>
+    /// Makes the base map of a catalog entry the base map, adding it to the offered base maps when needed. False
+    /// when the catalog has no such entry or the entry is not a base map; the base map then stays as it is.
+    /// </summary>
+    public bool SelectCatalogBaseMap(string? entryId)
+    {
+        var entry = GetDataCatalogEntries().FirstOrDefault(e => e.Id == entryId);
+
+        if (entry?.BaseMap is { } baseMap)
+        {
+            AddAndSelectBaseMap(baseMap);
+
+            return true;
+        }
+
+        if (entry is not null && Core.DataCatalog.DataCatalogBaseMaps.CreateTemplateProvider(entry) is { } provider)
+        {
+            AddAndSelectBaseMap(provider);
+
+            return true;
+        }
+
+        return false;
     }
 
     /// <summary>

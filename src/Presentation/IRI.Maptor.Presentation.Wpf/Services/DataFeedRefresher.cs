@@ -56,6 +56,13 @@ public sealed class DataFeedRefresher : IDisposable
 
     public bool IsDisposed => _disposed;
 
+    /// <summary>The data source of the layer this keeps current.</summary>
+    public GeoJsonFeedDataSource Source => _source;
+
+    public DataCatalogEntry Entry => _entry;
+
+    public DataCatalogDownload Feed => _feed;
+
     /// <summary>When the layer last took a new copy (UTC), or null when it has not yet.</summary>
     public DateTime? LastRefreshedUtc { get; private set; }
 

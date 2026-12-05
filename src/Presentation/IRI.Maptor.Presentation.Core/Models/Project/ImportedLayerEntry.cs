@@ -31,6 +31,12 @@ public class ImportedLayerEntry
     public ImportOptions? Options { get; set; }
 
     /// <summary>
+    /// Set when the layer is a feed of the data catalog: on load it comes back as a feed that keeps itself current,
+    /// not as the file it last held. Null for every other import, and in files written before it existed.
+    /// </summary>
+    public CatalogFeedReference? Feed { get; set; }
+
+    /// <summary>
     /// State of each non-group layer created by this import, matched by layer name on load.
     /// </summary>
     public List<LayerStateEntry> LayerStates { get; set; } = [];

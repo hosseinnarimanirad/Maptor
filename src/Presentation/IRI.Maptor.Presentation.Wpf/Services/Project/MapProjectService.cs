@@ -57,6 +57,7 @@ public class MapProjectService
             SavedOnUtc = DateTime.UtcNow,
             Extent = ToProjectExtent(_map.CurrentExtent),
             BaseMapFullName = _map.SelectedMapProvider?.FullName,
+            BaseMapCatalogId = _map.GetCatalogIdOfBaseMap(_map.SelectedMapProvider),
             BaseMapOpacity = _map.BaseMapSettings.BaseMapOpacity,
             SnapExcludedLayerNames = _map.SketchBar.Snapping.UncheckedLayerNames.ToList(),
             SnapExcludesDrawings = !_map.SketchBar.Snapping.IsDrawingsChecked,
@@ -109,6 +110,7 @@ public class MapProjectService
                         Location = fileLocation,
                         RelativePath = TryGetRelativePath(projectDir, fileLocation.Path),
                         Options = BuildOptions(dataSource),
+                        Feed = _map.GetCatalogFeedOf(dataSource),
                     };
 
                     entriesOfFile.Add(sameImport);
@@ -437,6 +439,14 @@ public class MapProjectService
 
     private async Task<bool> ReplayImportAsync(ImportedLayerEntry entry, string projectDir, MapProjectLoadResult result)
     {
+        // a feed of the data catalog comes back as a feed, also when its last copy is not on this computer. When
+        // the catalog no longer has it (or it cannot be fetched), it is replayed below as the file it last held.
+        if (entry.Feed is { } feed &&
+            await _map.AddDataFeedFromCatalog(feed.EntryId, feed.DownloadId, entry.LayerStates.FirstOrDefault()?.LayerName))
+        {
+            return true;
+        }
+
         string? path = null;
 
         var hasRawText = !string.IsNullOrWhiteSpace(entry.Options?.RawText);
@@ -720,6 +730,10 @@ public class MapProjectService
 
             if (provider is not null)
                 _map.SetTileBaseMap(provider);
+
+            // not among the offered base maps: one that was added from the data catalog
+            else
+                _map.SelectCatalogBaseMap(project.BaseMapCatalogId);
         }
         else if (_map.SelectedMapProvider is not null)
         {
