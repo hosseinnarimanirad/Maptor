@@ -138,6 +138,32 @@ public sealed class LocalDataLibrary
     /// <summary>Deletes the downloaded copy of <paramref name="download"/>, if there is one.</summary>
     public void Remove(DataCatalogEntry entry, DataCatalogDownload download) => DeleteFolder(GetFolder(entry, download));
 
+    /// <summary>
+    /// The id of the catalog entry a file of this library belongs to (the first folder under the root), or null
+    /// when <paramref name="filePath"/> is not inside the library.
+    /// </summary>
+    public string? FindEntryIdOf(string? filePath)
+    {
+        if (string.IsNullOrWhiteSpace(filePath))
+            return null;
+
+        try
+        {
+            var relative = Path.GetRelativePath(Path.GetFullPath(RootFolder), Path.GetFullPath(filePath));
+
+            if (Path.IsPathRooted(relative) || relative.StartsWith("..", StringComparison.Ordinal))
+                return null;
+
+            var parts = relative.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+
+            return parts.Length >= 2 && parts[0].Length > 0 ? parts[0] : null;
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return null;
+        }
+    }
+
     private string GetFolder(DataCatalogEntry entry, DataCatalogDownload download) =>
         Path.Combine(RootFolder, SafeName(entry.Id), SafeName(download.Id));
 

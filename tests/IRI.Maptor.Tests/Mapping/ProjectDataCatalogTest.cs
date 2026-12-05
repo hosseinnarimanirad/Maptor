@@ -30,9 +30,11 @@ public sealed class ProjectDataCatalogTest : IDisposable
     private const string Catalog = """
         [
           { "id": "relief", "title": "Relief", "publisher": "Someone", "category": "BaseMap", "mode": "Stream",
+            "attribution": "(c) Relief makers",
             "tiles": { "url": "https://tiles.example.test/relief/{z}/{x}/{y}.png" } },
           { "id": "dark", "title": "Dark", "publisher": "CARTO", "category": "BaseMap", "mode": "Stream", "baseMap": "Carto_Dark" },
           { "id": "quakes", "title": "Quakes", "publisher": "Someone", "category": "Live", "mode": "Feed",
+            "attribution": "Quake office",
             "downloads": [ { "id": "day", "title": { "en": "Past day" }, "url": "https://feed.example.test/day.geojson", "refreshMinutes": 5 } ] }
         ]
         """;
@@ -233,6 +235,75 @@ public sealed class ProjectDataCatalogTest : IDisposable
         Assert.Equal(1, elsewhere.Requests);
         Assert.Equal(2, ((GeoJsonFeedDataSource)Assert.Single(PasteDataTest.Leaves(elsewhere)).DataSource!).FeatureCount);
     });
+
+    [Fact]
+    public void TheCreditLine_NamesTheCatalogSourcesOnTheMap_AndFollowsTheMap() => WpfTestHost.Run(() =>
+    {
+        var map = NewMap();
+        var raised = 0;
+
+        map.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(MapViewModelBase.MapAttribution))
+                raised++;
+        };
+
+        // the test map starts with whatever base map the settings give; none of the made-up catalog's
+        map.SelectedMapProvider = null;
+        Assert.Equal(string.Empty, map.MapAttribution);
+        Assert.False(map.HasMapAttribution);
+
+        raised = 0;
+        map.SelectCatalogBaseMap("relief");
+
+        Assert.Equal("(c) Relief makers", map.MapAttribution);
+        Assert.True(map.HasMapAttribution);
+        Assert.True(raised > 0);
+
+        raised = 0;
+        PasteDataTest.Pump(() => map.AddDataFeedFromCatalog("quakes", "day"));
+        PasteDataTest.Pump(() => map.AddDataFeedFromCatalog("quakes", "day"));
+
+        // the base map first, then the layers; a source that is on the map twice is named once
+        Assert.Equal("(c) Relief makers | Quake office", map.MapAttribution);
+        Assert.True(raised > 0);
+
+        // a base map with no credit text, and a file that is not from the catalog, add nothing
+        map.SelectCatalogBaseMap("dark");
+
+        var ownFile = Path.Combine(_folder, "own.geojson");
+        File.WriteAllText(ownFile, TwoQuakes);
+        PasteDataTest.Pump(() => map.AddGeoJson(ownFile, null, true, 4326));
+
+        Assert.Equal(3, PasteDataTest.Leaves(map).Count);
+        Assert.Equal("Quake office", map.MapAttribution);
+
+        foreach (var layer in map.Layers.ToList())
+            map.ClearLayer(layer);
+
+        Assert.Equal(string.Empty, map.MapAttribution);
+    });
+
+    [Fact]
+    public void TheLibrary_KnowsWhichEntryAFileBelongsTo()
+    {
+        var library = new LocalDataLibrary(Path.Combine(_folder, "library"));
+
+        Assert.Equal("quakes", library.FindEntryIdOf(Path.Combine(_folder, "library", "quakes", "day", "day.geojson")));
+        Assert.Equal("quakes", library.FindEntryIdOf(Path.Combine(_folder, "LIBRARY", "quakes", "day", "sub", "x.shp").Replace(Path.DirectorySeparatorChar, '/')));
+
+        Assert.Null(library.FindEntryIdOf(Path.Combine(_folder, "elsewhere", "quakes", "day.geojson")));
+        Assert.Null(library.FindEntryIdOf(Path.Combine(_folder, "library", "loose.geojson")));      // not inside an entry's folder
+        Assert.Null(library.FindEntryIdOf(Path.Combine(_folder, "library", "..", "quakes", "x")));
+        Assert.Null(library.FindEntryIdOf(null));
+        Assert.Null(library.FindEntryIdOf("  "));
+
+        Assert.Equal("A | B", DataCatalogAttribution.Build(new[]
+        {
+            new DataCatalogEntry { Attribution = " A " }, null, new DataCatalogEntry { Attribution = "B" },
+            new DataCatalogEntry { Attribution = "a" }, new DataCatalogEntry { Attribution = "" },
+        }));
+    }
 
     [Fact]
     public void AFeedThatCannotComeBackAsAFeed_ComesBackAsItsLastCopy_OrIsReported() => WpfTestHost.Run(() =>

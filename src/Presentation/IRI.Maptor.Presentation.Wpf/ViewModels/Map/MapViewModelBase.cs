@@ -576,6 +576,7 @@ public abstract class MapViewModelBase : ViewModelBase
 
         RaisePropertyChanged(nameof(AllNonGroupLayers));
         RaisePropertyChanged(nameof(HasPendingChanges));
+        RaiseMapAttributionChanged();
     }
 
     //LegendCommand.CreateZoomToExtentCommand(this, layer),
@@ -739,6 +740,7 @@ public abstract class MapViewModelBase : ViewModelBase
         {
             _selectedMapProvider = value;
             RaisePropertyChanged();
+            RaiseMapAttributionChanged();
 
             if (value != null)
                 BaseMapSettings.InitialBaseMap = value.Type;
@@ -2071,6 +2073,52 @@ public abstract class MapViewModelBase : ViewModelBase
         return refresher is null
             ? null
             : new Core.Models.Project.CatalogFeedReference { EntryId = refresher.Entry.Id, DownloadId = refresher.Feed.Id };
+    }
+
+    /// <summary>
+    /// The credit line the map owes to the data catalog sources on it: the base map's, then those of the layers
+    /// whose file is in the data library (downloaded files and feeds), each once. Empty when nothing on the map
+    /// comes from the catalog. Shown on the map and printed on the PDF sheet.
+    /// </summary>
+    public string MapAttribution
+    {
+        get
+        {
+            try
+            {
+                var entries = GetDataCatalogEntries();
+
+                var library = new Core.DataCatalog.LocalDataLibrary(GetDataLibraryFolder());
+
+                var onMap = new List<Core.DataCatalog.DataCatalogEntry?>();
+
+                if (SelectedMapProvider is { } baseMap)
+                    onMap.Add(Core.DataCatalog.DataCatalogBaseMaps.FindEntry(entries, baseMap));
+
+                foreach (var layer in GetAllLayers(Layers))
+                {
+                    var entryId = library.FindEntryIdOf((layer.DataSource?.Location as IRI.Maptor.Core.Persistence.Model.FileLocation)?.Path);
+
+                    if (entryId is not null)
+                        onMap.Add(entries.FirstOrDefault(e => e.Id == entryId));
+                }
+
+                return Core.DataCatalog.DataCatalogAttribution.Build(onMap);
+            }
+            catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException or System.Text.Json.JsonException)
+            {
+                // a credit line must never stop the map
+                return string.Empty;
+            }
+        }
+    }
+
+    public bool HasMapAttribution => MapAttribution.Length > 0;
+
+    private void RaiseMapAttributionChanged()
+    {
+        RaisePropertyChanged(nameof(MapAttribution));
+        RaisePropertyChanged(nameof(HasMapAttribution));
     }
 
     /// <summary>The data catalog id of <paramref name="provider"/>, or null when it is not one of the catalog's base maps.</summary>
@@ -5083,6 +5131,9 @@ public abstract class MapViewModelBase : ViewModelBase
         printOptions.CompanySubtitle = PrintCompanySubtitle;
 
         var decorations = printOptions.IncludeDecorations ? PdfDecorationHelper.BuildDecorations(printOptions) : null;
+
+        if (decorations is not null)
+            PdfDecorationHelper.SetAttribution(decorations, MapAttribution);
 
         // Create base PDF options; the plain (no decorations) export keeps the classic
         // extent-shaped auto page, the decorated one uses the dialog's page setup.

@@ -40,6 +40,8 @@ internal static class PdfMapComposer
 
         DrawNeatLine(gfx, layout.MapFrameRect);
 
+        DrawAttribution(gfx, layout.MapFrameRect, decorations, labelFont);
+
         // Center column: map title in a small bordered box atop the map.
         if (layout.HasTitleBox)
             DrawTitleBox(gfx, layout.TitleBoxRect, decorations, labelFamily, unicode);
@@ -384,6 +386,56 @@ internal static class PdfMapComposer
                 chars[i] = (char)(chars[i] - '0' + 0x06F0);
         }
         return new string(chars);
+    }
+
+    private static readonly XColor _attributionColor = XColor.FromArgb(255, 60, 60, 60);
+
+    /// <summary>
+    /// Draws the data credit line inside the map frame, in its bottom right corner, on a translucent white strip so
+    /// it reads over any base map. It is kept small and never wider than 70% of the frame; a longer line shrinks.
+    /// </summary>
+    private static void DrawAttribution(XGraphics gfx, XRect frame, PdfMapDecorations decorations, XFont labelFont)
+    {
+        const double textHeight = 5.5;
+        const double padding = 1.5;
+        const double inset = 0.5;
+
+        var maxTextWidth = frame.Width * 0.7 - 2 * padding;
+
+        if (maxTextWidth <= 0)
+            return;
+
+        if (decorations.AttributionVector is { IsValid: true } vector)
+        {
+            var scale = Math.Min(textHeight / vector.SourceHeight, maxTextWidth / vector.SourceWidth);
+
+            var width = vector.SourceWidth * scale;
+            var height = vector.SourceHeight * scale;
+
+            var box = new XRect(frame.Right - inset - width - 2 * padding, frame.Bottom - inset - height - 2 * padding, width + 2 * padding, height + 2 * padding);
+
+            gfx.DrawRectangle(new XSolidBrush(_labelBackground), box);
+
+            FillVectorFigures(gfx, vector, box.Left + padding, box.Top + padding, scale, _attributionColor);
+
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(decorations.AttributionText))
+            return;
+
+        var font = new XFont(labelFont.FontFamily.Name, textHeight, XFontStyle.Regular, new XPdfFontOptions(PdfFontEncoding.Unicode));
+        var size = gfx.MeasureString(decorations.AttributionText, font);
+        var textWidth = Math.Min(size.Width, maxTextWidth);
+
+        var textBox = new XRect(frame.Right - inset - textWidth - 2 * padding, frame.Bottom - inset - size.Height - 2 * padding, textWidth + 2 * padding, size.Height + 2 * padding);
+
+        gfx.DrawRectangle(new XSolidBrush(_labelBackground), textBox);
+
+        var state = gfx.Save();
+        gfx.IntersectClip(textBox);
+        gfx.DrawString(decorations.AttributionText, font, new XSolidBrush(_attributionColor), new XPoint(textBox.Left + padding, textBox.Bottom - padding - size.Height * 0.2));
+        gfx.Restore(state);
     }
 
     private static void DrawNeatLine(XGraphics gfx, XRect frame)

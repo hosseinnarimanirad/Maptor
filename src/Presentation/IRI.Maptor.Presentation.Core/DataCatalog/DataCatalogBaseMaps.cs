@@ -29,6 +29,14 @@ public static class DataCatalogBaseMaps
         if (provider.Type != BaseMapType.Custom)
             return entries.FirstOrDefault(e => e.BaseMap == provider.Type);
 
-        return entries.FirstOrDefault(e => CreateTemplateProvider(e)?.Is(provider.FullName) == true);
+        return entries.FirstOrDefault(e => HasName(e, provider.FullName));
+    }
+
+    private static bool HasName(DataCatalogEntry entry, string fullName)
+    {
+        // a provider listens to the language changing until it is disposed
+        using var candidate = CreateTemplateProvider(entry);
+
+        return candidate?.Is(fullName) == true;
     }
 }

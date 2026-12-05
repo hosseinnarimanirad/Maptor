@@ -255,6 +255,35 @@ public class PdfLegendColumnTest
     }
 
     [Fact]
+    public void WriteLayers_Attribution_IsDrawnOnTheSheet_AndOnlyWhenGiven()
+    {
+        var plain = PdfWriter.WriteLayers(MakeSingleLayer(), MapExtent, mapScale: 1000,
+            decorations: new PdfMapDecorations { ShowLegendColumn = true });
+
+        var credited = PdfWriter.WriteLayers(MakeSingleLayer(), MapExtent, mapScale: 1000,
+            decorations: new PdfMapDecorations { ShowLegendColumn = true, AttributionText = "(c) OpenStreetMap contributors | USGS" });
+
+        var blank = PdfWriter.WriteLayers(MakeSingleLayer(), MapExtent, mapScale: 1000,
+            decorations: new PdfMapDecorations { ShowLegendColumn = true, AttributionText = "  " });
+
+        using var plainDoc = Reopen(plain);
+        using var creditedDoc = Reopen(credited);
+        using var blankDoc = Reopen(blank);
+
+        var plainContent = GetAllContentText(plainDoc);
+        var creditedContent = GetAllContentText(creditedDoc);
+
+        // the credit adds its strip and its text to the page, in the credit's dark grey (60/255)
+        Assert.True(creditedContent.Length > plainContent.Length);
+        Assert.Contains("0.235", creditedContent);
+        Assert.DoesNotContain("0.235", plainContent);
+
+        // an empty credit leaves the sheet as it was
+        Assert.Equal(plainContent.Length, GetAllContentText(blankDoc).Length);
+        Assert.Equal(1, creditedDoc.PageCount);
+    }
+
+    [Fact]
     public void WriteLayers_EmptyLegendGroups_KeepsEmptyColumn()
     {
         // No groups: the reserved column must render exactly as before (border + header only).

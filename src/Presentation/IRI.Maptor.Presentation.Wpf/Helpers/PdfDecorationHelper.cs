@@ -33,6 +33,21 @@ public static class PdfDecorationHelper
     // Screen px (1/96") -> PDF points (1/72"): keep printed markers at their on-screen physical size.
     private const double PxToPoint = 72.0 / 96.0;
 
+    /// <summary>
+    /// Puts the data credit line on the sheet (see <see cref="PdfMapDecorations.AttributionText"/>); an empty line
+    /// leaves the sheet without one.
+    /// </summary>
+    public static void SetAttribution(PdfMapDecorations decorations, string? attribution)
+    {
+        if (string.IsNullOrWhiteSpace(attribution))
+            return;
+
+        decorations.AttributionText = attribution;
+
+        // credits are written left to right ("© ..."), also on a right-to-left sheet
+        decorations.AttributionVector = RenderTextToVector(attribution, 16, forceRightToLeft: false);
+    }
+
     public static PdfMapDecorations BuildDecorations(PrintToPdfDialogOptions options)
     {
         // Follow the app's current culture: RTL mirrors the sheet, Persian localizes numbers.

@@ -129,6 +129,16 @@ public class PdfMapDecorations
     public PdfVectorLogo? DateTimeVector { get; set; }
 
     /// <summary>
+    /// The credit line of the data on the map ("© OpenStreetMap contributors"), drawn small in the bottom right
+    /// corner inside the map frame. Latin only as text; <see cref="AttributionVector"/> is the script-safe form.
+    /// Nothing is drawn when both are empty.
+    /// </summary>
+    public string? AttributionText { get; set; }
+
+    /// <summary>The credit line as filled vector glyph outlines (preferred over <see cref="AttributionText"/>).</summary>
+    public PdfVectorLogo? AttributionVector { get; set; }
+
+    /// <summary>
     /// TTF bytes for graticule/scale-bar labels; embedded via a font resolver.
     /// Null falls back to <see cref="LabelFontFamily"/> resolved from system fonts.
     /// </summary>
