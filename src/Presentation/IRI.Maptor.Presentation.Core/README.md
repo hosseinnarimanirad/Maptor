@@ -21,7 +21,10 @@ dotnet add package IRI.Maptor.Presentation.Core
   base maps (OpenStreetMap, OpenTopoMap, Carto light/dark, Bing, Google, Mapy, Waze, Mapbox and others,
   `GetAll()` / `GetDefault()`), `TileMapProvider` (name, thumbnail, URL function), `TileMapWebUrlFactory`
   (XYZ URL templates with server rotation, Bing quadkeys) and URL strategies for the web, a local network
-  tile server or a tile proxy.
+  tile server or a tile proxy. `PmTilesTileMapProvider` makes a base map of one PMTiles archive (a file or an
+  http(s) address), and the local network mode can read one archive per base map instead of a folder of tiles
+  (`LocalNetworkTileLayout`); see the
+  [PMTiles README](https://github.com/hosseinnarimanirad/Maptor/blob/master/src/Core/IRI.Maptor.Core.Spatial/IO/PmTiles/README.md).
 - **Localization** (`IRI.Maptor.Presentation.Core.Localization`): `LocalizationManager.Instance`, the
   resource store of every Maptor UI text in English plus 14 cultures (Persian, Arabic, Urdu, Kurdish,
   Armenian, Azerbaijani, Turkish, French, Italian, Spanish, Portuguese, Russian, Hindi and simplified

@@ -33,6 +33,9 @@ presenter.SelectedMapProvider = provider;
 Raster archives only (PNG, JPEG, WebP; WebP needs the Windows WebP codec). A vector archive's tiles are not
 pictures: they stay blank, and the log says so once.
 
+Serving an archive from IIS (file type, a range check, replacing a file):
+[HOSTING.md](../../../../src/Core/IRI.Maptor.Core.Spatial/IO/PmTiles/HOSTING.md).
+
 ## How to run
 
 Run the gallery and pick **Files › PMTiles base map**.
