@@ -4822,4 +4822,70 @@
   <data name="message_project_notRestored" xml:space="preserve">
     <value>Նախագիծը բացվեց, բայց այս մասերը հնարավոր չեղավ վերականգնել այնպես, ինչպես պահվել էին՝ {0}</value>
   </data>
+  <data name="dialog_dataCatalog_title" xml:space="preserve">
+    <value>Տվյալների կատալոգ</value>
+  </data>
+  <data name="dialog_dataCatalog_search" xml:space="preserve">
+    <value>Որոնել աղբյուրներ</value>
+  </data>
+  <data name="dialog_dataCatalog_allCategories" xml:space="preserve">
+    <value>Բոլոր կատեգորիաները</value>
+  </data>
+  <data name="dialog_dataCatalog_category_baseMap" xml:space="preserve">
+    <value>Հիմնական քարտեզներ</value>
+  </data>
+  <data name="dialog_dataCatalog_category_reference" xml:space="preserve">
+    <value>Հղումային տվյալներ</value>
+  </data>
+  <data name="dialog_dataCatalog_category_elevation" xml:space="preserve">
+    <value>Բարձրություն և ռաստրեր</value>
+  </data>
+  <data name="dialog_dataCatalog_category_live" xml:space="preserve">
+    <value>Ուղիղ հոսքեր</value>
+  </data>
+  <data name="dialog_dataCatalog_category_energy" xml:space="preserve">
+    <value>Էներգետիկա և ենթակառուցվածք</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_stream" xml:space="preserve">
+    <value>Առցանց ծառայություն</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_feed" xml:space="preserve">
+    <value>Ուղիղ հոսք</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_download" xml:space="preserve">
+    <value>Ներբեռնում</value>
+  </data>
+  <data name="dialog_dataCatalog_publisher" xml:space="preserve">
+    <value>Հրատարակիչ</value>
+  </data>
+  <data name="dialog_dataCatalog_format" xml:space="preserve">
+    <value>Ձևաչափ</value>
+  </data>
+  <data name="dialog_dataCatalog_licence" xml:space="preserve">
+    <value>Արտոնագիր</value>
+  </data>
+  <data name="dialog_dataCatalog_attribution" xml:space="preserve">
+    <value>Հղման տեքստ</value>
+  </data>
+  <data name="dialog_dataCatalog_webPage" xml:space="preserve">
+    <value>Վեբ էջ</value>
+  </data>
+  <data name="dialog_dataCatalog_addToMap" xml:space="preserve">
+    <value>Ավելացնել քարտեզին</value>
+  </data>
+  <data name="dialog_dataCatalog_openWebPage" xml:space="preserve">
+    <value>Բացել վեբ էջը</value>
+  </data>
+  <data name="dialog_dataCatalog_notYet" xml:space="preserve">
+    <value>Այս աղբյուրը դեռ հնարավոր չէ այստեղից ավելացնել քարտեզին։ Տվյալները ստանալու համար բացեք դրա վեբ էջը։</value>
+  </data>
+  <data name="dialog_dataCatalog_count" xml:space="preserve">
+    <value>{0}՝ {1} աղբյուրից</value>
+  </data>
+  <data name="ribbon_vector_dataCatalog" xml:space="preserve">
+    <value>Տվյալների կատալոգ</value>
+  </data>
+  <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
+    <value>Դիտեք բաց տվյալների աղբյուրները և ավելացրեք դրանք քարտեզին։</value>
+  </data>
 </root>

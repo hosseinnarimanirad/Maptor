@@ -969,6 +969,18 @@ public class DefaultDialogService : IDialogService
             vm => ((FileGdbDatasetPickerViewModel)vm).RequestClose = () => dialog.Close());
     }
 
+    public Task<IRI.Maptor.Presentation.Core.DataCatalog.DataCatalogEntry?> ShowDataCatalogAsync(DataCatalogDialogViewModel viewModel, object? ownerWindow = null)
+    {
+        var dialog = new DataCatalogDialogView();
+
+        return ShowCustomDialogAsync(
+            ownerWindow,
+            dialog,
+            viewModel,
+            vm => ((DataCatalogDialogViewModel)vm).DialogResult == true ? ((DataCatalogDialogViewModel)vm).Result : null,
+            vm => ((DataCatalogDialogViewModel)vm).RequestClose = () => dialog.Close());
+    }
+
     #endregion
 
 

@@ -1,0 +1,351 @@
+[
+  {
+    "id": "osm-standard",
+    "title": "OpenStreetMap",
+    "publisher": "OpenStreetMap contributors",
+    "category": "BaseMap",
+    "mode": "Stream",
+    "format": "XYZ tiles",
+    "licence": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "homePage": "https://www.openstreetmap.org",
+    "baseMap": "OSM_OpenStreetMap",
+    "description": {
+      "en": "The standard street map of the OpenStreetMap project, drawn from data mapped by volunteers around the world. The public tile server is meant for light use only.",
+      "fa": "نقشهٔ استاندارد راه‌ها از پروژهٔ OpenStreetMap که از داده‌های داوطلبان سراسر جهان ساخته می‌شود. سرور عمومی کاشی‌ها فقط برای استفادهٔ سبک است."
+    }
+  },
+  {
+    "id": "opentopomap",
+    "title": "OpenTopoMap",
+    "publisher": "OpenTopoMap",
+    "category": "BaseMap",
+    "mode": "Stream",
+    "format": "XYZ tiles",
+    "licence": "CC BY-SA 3.0",
+    "attribution": "Map data: © OpenStreetMap contributors, SRTM | Map style: © OpenTopoMap (CC-BY-SA)",
+    "homePage": "https://opentopomap.org",
+    "baseMap": "OSM_OpenTopoMap",
+    "description": {
+      "en": "A topographic map with contour lines and hill shading, made from OpenStreetMap data and SRTM elevation.",
+      "fa": "نقشهٔ توپوگرافی با منحنی‌های میزان و سایه‌روشن ارتفاعی که از داده‌های OpenStreetMap و ارتفاع SRTM ساخته شده است."
+    }
+  },
+  {
+    "id": "carto-light",
+    "title": "CARTO Light",
+    "publisher": "CARTO",
+    "category": "BaseMap",
+    "mode": "Stream",
+    "format": "XYZ tiles",
+    "licence": "Data: ODbL 1.0. Tiles: CARTO terms of use",
+    "attribution": "© OpenStreetMap contributors © CARTO",
+    "homePage": "https://carto.com/basemaps",
+    "baseMap": "Carto_Light",
+    "description": {
+      "en": "A pale, quiet base map that lets the layers drawn over it stand out. Read CARTO's terms before commercial use.",
+      "fa": "نقشهٔ پس‌زمینهٔ روشن و کم‌رنگ که لایه‌های روی آن بهتر دیده می‌شوند. پیش از استفادهٔ تجاری شرایط CARTO را بخوانید."
+    }
+  },
+  {
+    "id": "carto-dark",
+    "title": "CARTO Dark",
+    "publisher": "CARTO",
+    "category": "BaseMap",
+    "mode": "Stream",
+    "format": "XYZ tiles",
+    "licence": "Data: ODbL 1.0. Tiles: CARTO terms of use",
+    "attribution": "© OpenStreetMap contributors © CARTO",
+    "homePage": "https://carto.com/basemaps",
+    "baseMap": "Carto_Dark",
+    "description": {
+      "en": "A dark base map for bright layers and night-time displays. Read CARTO's terms before commercial use.",
+      "fa": "نقشهٔ پس‌زمینهٔ تیره برای لایه‌های روشن و نمایش در شب. پیش از استفادهٔ تجاری شرایط CARTO را بخوانید."
+    }
+  },
+  {
+    "id": "protomaps-basemap",
+    "title": "Protomaps Basemap",
+    "publisher": "Protomaps",
+    "category": "BaseMap",
+    "mode": "Download",
+    "format": "PMTiles",
+    "licence": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors, Protomaps",
+    "homePage": "https://protomaps.com",
+    "description": {
+      "en": "A base map of the whole world, or of a region you cut out, in a single PMTiles file made from OpenStreetMap. One file works without a network.",
+      "fa": "نقشهٔ پس‌زمینهٔ کل جهان یا ناحیهٔ دلخواه در یک پروندهٔ PMTiles که از OpenStreetMap ساخته شده است. همین یک پرونده بدون شبکه کار می‌کند."
+    }
+  },
+  {
+    "id": "nasa-gibs",
+    "title": "NASA GIBS",
+    "publisher": "NASA EOSDIS",
+    "category": "BaseMap",
+    "mode": "Stream",
+    "format": "WMTS, WMS",
+    "licence": "Open (NASA data policy)",
+    "attribution": "NASA EOSDIS Global Imagery Browse Services (GIBS)",
+    "homePage": "https://nasa-gibs.github.io/gibs-api-docs/",
+    "description": {
+      "en": "Satellite imagery of the whole Earth, renewed every day, with hundreds of layers such as true colour, clouds, snow and night lights.",
+      "fa": "تصاویر ماهواره‌ای کل زمین که هر روز تازه می‌شود، با صدها لایه مانند رنگ واقعی، ابر، برف و نور شب."
+    }
+  },
+  {
+    "id": "natural-earth",
+    "title": "Natural Earth",
+    "publisher": "Natural Earth",
+    "category": "Reference",
+    "mode": "Download",
+    "format": "Shapefile, GeoPackage",
+    "licence": "Public domain",
+    "attribution": "Made with Natural Earth",
+    "homePage": "https://www.naturalearthdata.com",
+    "description": {
+      "en": "Countries, provinces, cities, rivers, lakes, roads and railways of the world at three scales (1:10m, 1:50m and 1:110m). Free for any use.",
+      "fa": "کشورها، استان‌ها، شهرها، رودها، دریاچه‌ها، راه‌ها و راه‌آهن‌های جهان در سه مقیاس (۱:۱۰، ۱:۵۰ و ۱:۱۱۰ میلیون). برای هر استفاده‌ای آزاد است."
+    }
+  },
+  {
+    "id": "geofabrik-osm",
+    "title": "OpenStreetMap extracts (Geofabrik)",
+    "publisher": "Geofabrik",
+    "category": "Reference",
+    "mode": "Download",
+    "format": "Shapefile, OSM PBF",
+    "licence": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "homePage": "https://download.geofabrik.de",
+    "description": {
+      "en": "OpenStreetMap data cut by continent, country and region and renewed every day: roads, buildings, land use, waterways, places and points of interest.",
+      "fa": "داده‌های OpenStreetMap به تفکیک قاره، کشور و ناحیه که هر روز تازه می‌شود: راه‌ها، ساختمان‌ها، کاربری زمین، آبراه‌ها، مکان‌ها و نقاط مهم."
+    }
+  },
+  {
+    "id": "overture-maps",
+    "title": "Overture Maps",
+    "publisher": "Overture Maps Foundation",
+    "category": "Reference",
+    "mode": "Download",
+    "format": "GeoParquet",
+    "licence": "CDLA Permissive 2.0, ODbL 1.0 (by theme)",
+    "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+    "homePage": "https://overturemaps.org",
+    "description": {
+      "en": "Buildings, places, roads, addresses and boundaries of the world in one schema, published every month. The licence differs by theme.",
+      "fa": "ساختمان‌ها، مکان‌ها، راه‌ها، نشانی‌ها و مرزهای جهان با یک ساختار یکسان که هر ماه منتشر می‌شود. مجوز هر موضوع متفاوت است."
+    }
+  },
+  {
+    "id": "geoboundaries",
+    "title": "geoBoundaries",
+    "publisher": "William & Mary geoLab",
+    "category": "Reference",
+    "mode": "Download",
+    "format": "GeoJSON, Shapefile, GeoPackage",
+    "licence": "CC BY 4.0",
+    "attribution": "geoBoundaries (www.geoboundaries.org)",
+    "homePage": "https://www.geoboundaries.org",
+    "description": {
+      "en": "Administrative boundaries of every country, from the national border down to districts, one file per country and level.",
+      "fa": "مرزهای تقسیمات کشوری همهٔ کشورها، از مرز ملی تا بخش‌ها، برای هر کشور و هر سطح یک پرونده."
+    }
+  },
+  {
+    "id": "copernicus-dem",
+    "title": "Copernicus DEM GLO-30",
+    "publisher": "European Space Agency, Copernicus",
+    "category": "Elevation",
+    "mode": "Download",
+    "format": "GeoTIFF",
+    "licence": "Copernicus DEM licence (free, with attribution)",
+    "attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "homePage": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+    "description": {
+      "en": "Elevation of the land surface of the whole world at about 30 m, in tiles of one degree.",
+      "fa": "ارتفاع سطح زمین در کل جهان با دقت حدود ۳۰ متر، در برگه‌های یک‌درجه‌ای."
+    }
+  },
+  {
+    "id": "esa-worldcover",
+    "title": "ESA WorldCover",
+    "publisher": "European Space Agency",
+    "category": "Elevation",
+    "mode": "Download",
+    "format": "GeoTIFF",
+    "licence": "CC BY 4.0",
+    "attribution": "© ESA WorldCover project / Contains modified Copernicus Sentinel data processed by ESA WorldCover consortium",
+    "homePage": "https://esa-worldcover.org",
+    "description": {
+      "en": "Land cover of the world at 10 m in 11 classes, such as tree cover, cropland, built-up land and water.",
+      "fa": "پوشش زمین جهان با دقت ۱۰ متر در ۱۱ رده، مانند پوشش درختی، زمین کشاورزی، مناطق ساخته‌شده و آب."
+    }
+  },
+  {
+    "id": "worldpop",
+    "title": "WorldPop",
+    "publisher": "WorldPop, University of Southampton",
+    "category": "Elevation",
+    "mode": "Download",
+    "format": "GeoTIFF",
+    "licence": "CC BY 4.0",
+    "attribution": "WorldPop (www.worldpop.org)",
+    "homePage": "https://www.worldpop.org",
+    "description": {
+      "en": "Estimated number of people in each 100 m or 1 km cell, per country and year.",
+      "fa": "برآورد شمار جمعیت در هر خانهٔ ۱۰۰ متری یا ۱ کیلومتری، به تفکیک کشور و سال."
+    }
+  },
+  {
+    "id": "gebco",
+    "title": "GEBCO Grid",
+    "publisher": "GEBCO",
+    "category": "Elevation",
+    "mode": "Download",
+    "format": "GeoTIFF, NetCDF",
+    "licence": "Public domain (attribution requested)",
+    "attribution": "GEBCO Compilation Group, GEBCO Grid",
+    "homePage": "https://www.gebco.net",
+    "description": {
+      "en": "Depth of the oceans and height of the land in one world grid of 15 arc-seconds.",
+      "fa": "ژرفای اقیانوس‌ها و ارتفاع خشکی‌ها در یک شبکهٔ جهانی ۱۵ ثانیه‌ای."
+    }
+  },
+  {
+    "id": "usgs-earthquakes",
+    "title": "USGS Earthquakes",
+    "publisher": "U.S. Geological Survey",
+    "category": "Live",
+    "mode": "Feed",
+    "format": "GeoJSON",
+    "licence": "Public domain",
+    "attribution": "U.S. Geological Survey",
+    "homePage": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+    "description": {
+      "en": "Earthquakes of the last hour, day, week or month around the world, renewed every minute.",
+      "fa": "زمین‌لرزه‌های ساعت، روز، هفته یا ماه گذشته در سراسر جهان که هر دقیقه تازه می‌شود."
+    }
+  },
+  {
+    "id": "nasa-firms",
+    "title": "NASA FIRMS active fires",
+    "publisher": "NASA LANCE",
+    "category": "Live",
+    "mode": "Feed",
+    "format": "CSV, WMS",
+    "licence": "Open (NASA data policy); free key needed",
+    "attribution": "NASA FIRMS",
+    "homePage": "https://firms.modaps.eosdis.nasa.gov",
+    "description": {
+      "en": "Fires seen by the MODIS and VIIRS satellite sensors within about three hours of the satellite passing.",
+      "fa": "آتش‌سوزی‌هایی که حسگرهای ماهواره‌ای MODIS و VIIRS دیده‌اند، حدود سه ساعت پس از گذر ماهواره."
+    }
+  },
+  {
+    "id": "gdacs",
+    "title": "GDACS disaster alerts",
+    "publisher": "United Nations and European Commission",
+    "category": "Live",
+    "mode": "Feed",
+    "format": "GeoJSON, RSS",
+    "licence": "Open, with attribution",
+    "attribution": "Global Disaster Alert and Coordination System (GDACS)",
+    "homePage": "https://www.gdacs.org",
+    "description": {
+      "en": "Alerts for earthquakes, floods, tropical cyclones, volcanoes, droughts and wildfires around the world.",
+      "fa": "هشدار زمین‌لرزه، سیل، توفان حاره‌ای، آتشفشان، خشکسالی و آتش‌سوزی جنگل در سراسر جهان."
+    }
+  },
+  {
+    "id": "celestrak",
+    "title": "CelesTrak",
+    "publisher": "CelesTrak",
+    "category": "Live",
+    "mode": "Feed",
+    "format": "TLE, OMM",
+    "licence": "Free to use",
+    "attribution": "CelesTrak",
+    "homePage": "https://celestrak.org",
+    "description": {
+      "en": "Orbital elements of satellites in orbit, from which their position at any moment is worked out.",
+      "fa": "عناصر مداری ماهواره‌های در مدار که موقعیت آن‌ها در هر لحظه از روی آن محاسبه می‌شود."
+    }
+  },
+  {
+    "id": "open-meteo",
+    "title": "Open-Meteo",
+    "publisher": "Open-Meteo",
+    "category": "Live",
+    "mode": "Feed",
+    "format": "JSON",
+    "licence": "CC BY 4.0 (free for non-commercial use without a key)",
+    "attribution": "Weather data by Open-Meteo.com",
+    "homePage": "https://open-meteo.com",
+    "description": {
+      "en": "Weather forecast and past weather for any point: temperature, wind, rain and more, from national weather services.",
+      "fa": "پیش‌بینی و سابقهٔ هوا برای هر نقطه: دما، باد، باران و موارد دیگر، از سازمان‌های هواشناسی کشورها."
+    }
+  },
+  {
+    "id": "osm-power",
+    "title": "Open Infrastructure Map",
+    "publisher": "OpenInfraMap, OpenStreetMap contributors",
+    "category": "Energy",
+    "mode": "Download",
+    "format": "OSM PBF, Shapefile (from OpenStreetMap extracts)",
+    "licence": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "homePage": "https://openinframap.org",
+    "description": {
+      "en": "Power lines, towers, substations, power plants and pipelines as mapped in OpenStreetMap. The site shows them; the data comes from OpenStreetMap extracts.",
+      "fa": "خطوط برق، دکل‌ها، پست‌ها، نیروگاه‌ها و خطوط لوله آن‌گونه که در OpenStreetMap ثبت شده‌اند. این سایت آن‌ها را نمایش می‌دهد و خود داده از خروجی‌های OpenStreetMap گرفته می‌شود."
+    }
+  },
+  {
+    "id": "wri-power-plants",
+    "title": "Global Power Plant Database",
+    "publisher": "World Resources Institute",
+    "category": "Energy",
+    "mode": "Download",
+    "format": "CSV",
+    "licence": "CC BY 4.0",
+    "attribution": "Global Power Plant Database, World Resources Institute",
+    "homePage": "https://datasets.wri.org/dataset/globalpowerplantdatabase",
+    "description": {
+      "en": "About 35,000 power plants in 167 countries with location, fuel and capacity. It is no longer updated.",
+      "fa": "حدود ۳۵٬۰۰۰ نیروگاه در ۱۶۷ کشور با موقعیت، نوع سوخت و ظرفیت. این پایگاه دیگر به‌روز نمی‌شود."
+    }
+  },
+  {
+    "id": "global-wind-atlas",
+    "title": "Global Wind Atlas",
+    "publisher": "Technical University of Denmark (DTU), World Bank Group",
+    "category": "Energy",
+    "mode": "Download",
+    "format": "GeoTIFF",
+    "licence": "CC BY 4.0",
+    "attribution": "Global Wind Atlas (globalwindatlas.info), DTU and World Bank Group (ESMAP)",
+    "homePage": "https://globalwindatlas.info",
+    "description": {
+      "en": "Average wind speed and wind power density at several heights above the ground, at 250 m.",
+      "fa": "میانگین سرعت باد و چگالی توان باد در چند ارتفاع از سطح زمین، با دقت ۲۵۰ متر."
+    }
+  },
+  {
+    "id": "global-solar-atlas",
+    "title": "Global Solar Atlas",
+    "publisher": "World Bank Group, Solargis",
+    "category": "Energy",
+    "mode": "Download",
+    "format": "GeoTIFF",
+    "licence": "CC BY 4.0",
+    "attribution": "Global Solar Atlas 2.0, World Bank Group (ESMAP) and Solargis",
+    "homePage": "https://globalsolaratlas.info",
+    "description": {
+      "en": "Long-term average of solar radiation and of the output of a solar power plant, for the whole world.",
+      "fa": "میانگین بلندمدت تابش خورشید و تولید نیروگاه خورشیدی برای کل جهان."
+    }
+  }
+]

@@ -4822,4 +4822,70 @@
   <data name="message_project_notRestored" xml:space="preserve">
     <value>Proje açıldı, ancak şu bölümler kaydedildiği gibi geri yüklenemedi: {0}</value>
   </data>
+  <data name="dialog_dataCatalog_title" xml:space="preserve">
+    <value>Veri kataloğu</value>
+  </data>
+  <data name="dialog_dataCatalog_search" xml:space="preserve">
+    <value>Kaynak ara</value>
+  </data>
+  <data name="dialog_dataCatalog_allCategories" xml:space="preserve">
+    <value>Tüm kategoriler</value>
+  </data>
+  <data name="dialog_dataCatalog_category_baseMap" xml:space="preserve">
+    <value>Altlık haritalar</value>
+  </data>
+  <data name="dialog_dataCatalog_category_reference" xml:space="preserve">
+    <value>Referans verileri</value>
+  </data>
+  <data name="dialog_dataCatalog_category_elevation" xml:space="preserve">
+    <value>Yükseklik ve rasterler</value>
+  </data>
+  <data name="dialog_dataCatalog_category_live" xml:space="preserve">
+    <value>Canlı veriler</value>
+  </data>
+  <data name="dialog_dataCatalog_category_energy" xml:space="preserve">
+    <value>Enerji ve altyapı</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_stream" xml:space="preserve">
+    <value>Çevrimiçi hizmet</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_feed" xml:space="preserve">
+    <value>Canlı akış</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_download" xml:space="preserve">
+    <value>İndirme</value>
+  </data>
+  <data name="dialog_dataCatalog_publisher" xml:space="preserve">
+    <value>Yayıncı</value>
+  </data>
+  <data name="dialog_dataCatalog_format" xml:space="preserve">
+    <value>Biçim</value>
+  </data>
+  <data name="dialog_dataCatalog_licence" xml:space="preserve">
+    <value>Lisans</value>
+  </data>
+  <data name="dialog_dataCatalog_attribution" xml:space="preserve">
+    <value>Atıf metni</value>
+  </data>
+  <data name="dialog_dataCatalog_webPage" xml:space="preserve">
+    <value>Web sayfası</value>
+  </data>
+  <data name="dialog_dataCatalog_addToMap" xml:space="preserve">
+    <value>Haritaya ekle</value>
+  </data>
+  <data name="dialog_dataCatalog_openWebPage" xml:space="preserve">
+    <value>Web sayfasını aç</value>
+  </data>
+  <data name="dialog_dataCatalog_notYet" xml:space="preserve">
+    <value>Bu kaynak henüz buradan haritaya eklenemiyor. Veriyi almak için web sayfasını açın.</value>
+  </data>
+  <data name="dialog_dataCatalog_count" xml:space="preserve">
+    <value>{1} kaynaktan {0}</value>
+  </data>
+  <data name="ribbon_vector_dataCatalog" xml:space="preserve">
+    <value>Veri kataloğu</value>
+  </data>
+  <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
+    <value>Açık veri kaynaklarına göz atın ve haritaya ekleyin.</value>
+  </data>
 </root>

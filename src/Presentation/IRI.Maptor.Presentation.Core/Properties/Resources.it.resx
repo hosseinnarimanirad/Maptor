@@ -4822,4 +4822,70 @@
   <data name="message_project_notRestored" xml:space="preserve">
     <value>Il progetto è stato aperto, ma non è stato possibile ripristinare queste parti com'erano state salvate: {0}</value>
   </data>
+  <data name="dialog_dataCatalog_title" xml:space="preserve">
+    <value>Catalogo dei dati</value>
+  </data>
+  <data name="dialog_dataCatalog_search" xml:space="preserve">
+    <value>Cerca fonti</value>
+  </data>
+  <data name="dialog_dataCatalog_allCategories" xml:space="preserve">
+    <value>Tutte le categorie</value>
+  </data>
+  <data name="dialog_dataCatalog_category_baseMap" xml:space="preserve">
+    <value>Mappe di base</value>
+  </data>
+  <data name="dialog_dataCatalog_category_reference" xml:space="preserve">
+    <value>Dati di riferimento</value>
+  </data>
+  <data name="dialog_dataCatalog_category_elevation" xml:space="preserve">
+    <value>Altimetria e raster</value>
+  </data>
+  <data name="dialog_dataCatalog_category_live" xml:space="preserve">
+    <value>Flussi in tempo reale</value>
+  </data>
+  <data name="dialog_dataCatalog_category_energy" xml:space="preserve">
+    <value>Energia e infrastrutture</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_stream" xml:space="preserve">
+    <value>Servizio online</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_feed" xml:space="preserve">
+    <value>Flusso in tempo reale</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="dialog_dataCatalog_publisher" xml:space="preserve">
+    <value>Editore</value>
+  </data>
+  <data name="dialog_dataCatalog_format" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="dialog_dataCatalog_licence" xml:space="preserve">
+    <value>Licenza</value>
+  </data>
+  <data name="dialog_dataCatalog_attribution" xml:space="preserve">
+    <value>Attribuzione</value>
+  </data>
+  <data name="dialog_dataCatalog_webPage" xml:space="preserve">
+    <value>Pagina web</value>
+  </data>
+  <data name="dialog_dataCatalog_addToMap" xml:space="preserve">
+    <value>Aggiungi alla mappa</value>
+  </data>
+  <data name="dialog_dataCatalog_openWebPage" xml:space="preserve">
+    <value>Apri la pagina web</value>
+  </data>
+  <data name="dialog_dataCatalog_notYet" xml:space="preserve">
+    <value>Questa fonte non può ancora essere aggiunta alla mappa da qui. Aprire la sua pagina web per ottenere i dati.</value>
+  </data>
+  <data name="dialog_dataCatalog_count" xml:space="preserve">
+    <value>{0} di {1} fonti</value>
+  </data>
+  <data name="ribbon_vector_dataCatalog" xml:space="preserve">
+    <value>Catalogo dei dati</value>
+  </data>
+  <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
+    <value>Sfogliare le fonti di dati aperti e aggiungerle alla mappa.</value>
+  </data>
 </root>

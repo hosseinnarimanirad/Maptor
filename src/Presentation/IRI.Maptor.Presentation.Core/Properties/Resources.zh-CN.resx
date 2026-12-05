@@ -4822,4 +4822,70 @@
   <data name="message_project_notRestored" xml:space="preserve">
     <value>项目已打开，但以下部分无法按保存时的状态恢复：{0}</value>
   </data>
+  <data name="dialog_dataCatalog_title" xml:space="preserve">
+    <value>数据目录</value>
+  </data>
+  <data name="dialog_dataCatalog_search" xml:space="preserve">
+    <value>搜索数据源</value>
+  </data>
+  <data name="dialog_dataCatalog_allCategories" xml:space="preserve">
+    <value>所有类别</value>
+  </data>
+  <data name="dialog_dataCatalog_category_baseMap" xml:space="preserve">
+    <value>底图</value>
+  </data>
+  <data name="dialog_dataCatalog_category_reference" xml:space="preserve">
+    <value>参考数据</value>
+  </data>
+  <data name="dialog_dataCatalog_category_elevation" xml:space="preserve">
+    <value>高程与栅格</value>
+  </data>
+  <data name="dialog_dataCatalog_category_live" xml:space="preserve">
+    <value>实时数据</value>
+  </data>
+  <data name="dialog_dataCatalog_category_energy" xml:space="preserve">
+    <value>能源与基础设施</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_stream" xml:space="preserve">
+    <value>在线服务</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_feed" xml:space="preserve">
+    <value>实时源</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_download" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="dialog_dataCatalog_publisher" xml:space="preserve">
+    <value>发布者</value>
+  </data>
+  <data name="dialog_dataCatalog_format" xml:space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="dialog_dataCatalog_licence" xml:space="preserve">
+    <value>许可</value>
+  </data>
+  <data name="dialog_dataCatalog_attribution" xml:space="preserve">
+    <value>署名</value>
+  </data>
+  <data name="dialog_dataCatalog_webPage" xml:space="preserve">
+    <value>网页</value>
+  </data>
+  <data name="dialog_dataCatalog_addToMap" xml:space="preserve">
+    <value>添加到地图</value>
+  </data>
+  <data name="dialog_dataCatalog_openWebPage" xml:space="preserve">
+    <value>打开网页</value>
+  </data>
+  <data name="dialog_dataCatalog_notYet" xml:space="preserve">
+    <value>此数据源暂时无法从这里添加到地图。请打开其网页获取数据。</value>
+  </data>
+  <data name="dialog_dataCatalog_count" xml:space="preserve">
+    <value>{0} / {1} 个数据源</value>
+  </data>
+  <data name="ribbon_vector_dataCatalog" xml:space="preserve">
+    <value>数据目录</value>
+  </data>
+  <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
+    <value>浏览开放数据源并将其添加到地图。</value>
+  </data>
 </root>

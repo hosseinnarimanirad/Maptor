@@ -4822,4 +4822,70 @@
   <data name="message_project_notRestored" xml:space="preserve">
     <value>تم فتح المشروع، لكن تعذّرت استعادة العناصر التالية كما حُفظت: {0}</value>
   </data>
+  <data name="dialog_dataCatalog_title" xml:space="preserve">
+    <value>فهرس البيانات</value>
+  </data>
+  <data name="dialog_dataCatalog_search" xml:space="preserve">
+    <value>البحث في المصادر</value>
+  </data>
+  <data name="dialog_dataCatalog_allCategories" xml:space="preserve">
+    <value>كل الفئات</value>
+  </data>
+  <data name="dialog_dataCatalog_category_baseMap" xml:space="preserve">
+    <value>خرائط الأساس</value>
+  </data>
+  <data name="dialog_dataCatalog_category_reference" xml:space="preserve">
+    <value>بيانات مرجعية</value>
+  </data>
+  <data name="dialog_dataCatalog_category_elevation" xml:space="preserve">
+    <value>الارتفاعات والبيانات النقطية</value>
+  </data>
+  <data name="dialog_dataCatalog_category_live" xml:space="preserve">
+    <value>بيانات مباشرة</value>
+  </data>
+  <data name="dialog_dataCatalog_category_energy" xml:space="preserve">
+    <value>الطاقة والبنية التحتية</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_stream" xml:space="preserve">
+    <value>خدمة عبر الإنترنت</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_feed" xml:space="preserve">
+    <value>تغذية مباشرة</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_download" xml:space="preserve">
+    <value>تنزيل</value>
+  </data>
+  <data name="dialog_dataCatalog_publisher" xml:space="preserve">
+    <value>الناشر</value>
+  </data>
+  <data name="dialog_dataCatalog_format" xml:space="preserve">
+    <value>الصيغة</value>
+  </data>
+  <data name="dialog_dataCatalog_licence" xml:space="preserve">
+    <value>الترخيص</value>
+  </data>
+  <data name="dialog_dataCatalog_attribution" xml:space="preserve">
+    <value>نص الإسناد</value>
+  </data>
+  <data name="dialog_dataCatalog_webPage" xml:space="preserve">
+    <value>صفحة الويب</value>
+  </data>
+  <data name="dialog_dataCatalog_addToMap" xml:space="preserve">
+    <value>إضافة إلى الخريطة</value>
+  </data>
+  <data name="dialog_dataCatalog_openWebPage" xml:space="preserve">
+    <value>فتح صفحة الويب</value>
+  </data>
+  <data name="dialog_dataCatalog_notYet" xml:space="preserve">
+    <value>لا يمكن بعد إضافة هذا المصدر إلى الخريطة من هنا. افتح صفحة الويب الخاصة به للحصول على البيانات.</value>
+  </data>
+  <data name="dialog_dataCatalog_count" xml:space="preserve">
+    <value>{0} من {1} مصدر</value>
+  </data>
+  <data name="ribbon_vector_dataCatalog" xml:space="preserve">
+    <value>فهرس البيانات</value>
+  </data>
+  <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
+    <value>تصفح مصادر البيانات المفتوحة وأضفها إلى الخريطة.</value>
+  </data>
 </root>

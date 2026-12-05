@@ -4822,4 +4822,70 @@
   <data name="message_project_notRestored" xml:space="preserve">
     <value>پروجیکٹ کھل گیا، لیکن یہ حصے محفوظ کردہ حالت میں بحال نہیں ہو سکے: {0}</value>
   </data>
+  <data name="dialog_dataCatalog_title" xml:space="preserve">
+    <value>ڈیٹا کیٹلاگ</value>
+  </data>
+  <data name="dialog_dataCatalog_search" xml:space="preserve">
+    <value>ذرائع تلاش کریں</value>
+  </data>
+  <data name="dialog_dataCatalog_allCategories" xml:space="preserve">
+    <value>تمام زمرے</value>
+  </data>
+  <data name="dialog_dataCatalog_category_baseMap" xml:space="preserve">
+    <value>بنیادی نقشے</value>
+  </data>
+  <data name="dialog_dataCatalog_category_reference" xml:space="preserve">
+    <value>حوالہ جاتی ڈیٹا</value>
+  </data>
+  <data name="dialog_dataCatalog_category_elevation" xml:space="preserve">
+    <value>بلندی اور راسٹر</value>
+  </data>
+  <data name="dialog_dataCatalog_category_live" xml:space="preserve">
+    <value>براہِ راست ڈیٹا</value>
+  </data>
+  <data name="dialog_dataCatalog_category_energy" xml:space="preserve">
+    <value>توانائی اور بنیادی ڈھانچا</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_stream" xml:space="preserve">
+    <value>آن لائن سروس</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_feed" xml:space="preserve">
+    <value>براہِ راست فیڈ</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_download" xml:space="preserve">
+    <value>ڈاؤن لوڈ</value>
+  </data>
+  <data name="dialog_dataCatalog_publisher" xml:space="preserve">
+    <value>ناشر</value>
+  </data>
+  <data name="dialog_dataCatalog_format" xml:space="preserve">
+    <value>فارمیٹ</value>
+  </data>
+  <data name="dialog_dataCatalog_licence" xml:space="preserve">
+    <value>لائسنس</value>
+  </data>
+  <data name="dialog_dataCatalog_attribution" xml:space="preserve">
+    <value>حوالے کی عبارت</value>
+  </data>
+  <data name="dialog_dataCatalog_webPage" xml:space="preserve">
+    <value>ویب صفحہ</value>
+  </data>
+  <data name="dialog_dataCatalog_addToMap" xml:space="preserve">
+    <value>نقشے میں شامل کریں</value>
+  </data>
+  <data name="dialog_dataCatalog_openWebPage" xml:space="preserve">
+    <value>ویب صفحہ کھولیں</value>
+  </data>
+  <data name="dialog_dataCatalog_notYet" xml:space="preserve">
+    <value>یہ ذریعہ ابھی یہاں سے نقشے میں شامل نہیں کیا جا سکتا۔ ڈیٹا حاصل کرنے کے لیے اس کا ویب صفحہ کھولیں۔</value>
+  </data>
+  <data name="dialog_dataCatalog_count" xml:space="preserve">
+    <value>{1} میں سے {0} ذرائع</value>
+  </data>
+  <data name="ribbon_vector_dataCatalog" xml:space="preserve">
+    <value>ڈیٹا کیٹلاگ</value>
+  </data>
+  <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
+    <value>کھلے ڈیٹا کے ذرائع دیکھیں اور انہیں نقشے میں شامل کریں۔</value>
+  </data>
 </root>

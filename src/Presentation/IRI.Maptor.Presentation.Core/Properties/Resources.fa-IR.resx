@@ -4881,4 +4881,70 @@
   <data name="message_project_notRestored" xml:space="preserve">
     <value>پروژه باز شد، اما این موارد مانند زمان ذخیره بازیابی نشدند: {0}</value>
   </data>
+  <data name="dialog_dataCatalog_title" xml:space="preserve">
+    <value>فهرست داده‌ها</value>
+  </data>
+  <data name="dialog_dataCatalog_search" xml:space="preserve">
+    <value>جست‌وجوی منابع</value>
+  </data>
+  <data name="dialog_dataCatalog_allCategories" xml:space="preserve">
+    <value>همهٔ دسته‌ها</value>
+  </data>
+  <data name="dialog_dataCatalog_category_baseMap" xml:space="preserve">
+    <value>نقشه‌های پس‌زمینه</value>
+  </data>
+  <data name="dialog_dataCatalog_category_reference" xml:space="preserve">
+    <value>داده‌های مرجع</value>
+  </data>
+  <data name="dialog_dataCatalog_category_elevation" xml:space="preserve">
+    <value>ارتفاع و رسترها</value>
+  </data>
+  <data name="dialog_dataCatalog_category_live" xml:space="preserve">
+    <value>داده‌های زنده</value>
+  </data>
+  <data name="dialog_dataCatalog_category_energy" xml:space="preserve">
+    <value>انرژی و زیرساخت</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_stream" xml:space="preserve">
+    <value>سرویس برخط</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_feed" xml:space="preserve">
+    <value>خوراک زنده</value>
+  </data>
+  <data name="dialog_dataCatalog_mode_download" xml:space="preserve">
+    <value>دانلود</value>
+  </data>
+  <data name="dialog_dataCatalog_publisher" xml:space="preserve">
+    <value>منتشرکننده</value>
+  </data>
+  <data name="dialog_dataCatalog_format" xml:space="preserve">
+    <value>قالب</value>
+  </data>
+  <data name="dialog_dataCatalog_licence" xml:space="preserve">
+    <value>مجوز</value>
+  </data>
+  <data name="dialog_dataCatalog_attribution" xml:space="preserve">
+    <value>متن ارجاع</value>
+  </data>
+  <data name="dialog_dataCatalog_webPage" xml:space="preserve">
+    <value>صفحهٔ وب</value>
+  </data>
+  <data name="dialog_dataCatalog_addToMap" xml:space="preserve">
+    <value>افزودن به نقشه</value>
+  </data>
+  <data name="dialog_dataCatalog_openWebPage" xml:space="preserve">
+    <value>باز کردن صفحهٔ وب</value>
+  </data>
+  <data name="dialog_dataCatalog_notYet" xml:space="preserve">
+    <value>این منبع هنوز از این‌جا به نقشه افزوده نمی‌شود. برای دریافت داده، صفحهٔ وب آن را باز کنید.</value>
+  </data>
+  <data name="dialog_dataCatalog_count" xml:space="preserve">
+    <value>{0} از {1} منبع</value>
+  </data>
+  <data name="ribbon_vector_dataCatalog" xml:space="preserve">
+    <value>فهرست داده‌ها</value>
+  </data>
+  <data name="ribbon_vector_dataCatalogTooltip" xml:space="preserve">
+    <value>مرور منابع دادهٔ باز و افزودن آن‌ها به نقشه.</value>
+  </data>
 </root>

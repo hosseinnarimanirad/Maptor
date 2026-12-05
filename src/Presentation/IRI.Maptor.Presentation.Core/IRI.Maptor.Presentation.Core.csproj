@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Assets\Images\BaseMaps\**" />
+    <EmbeddedResource Include="Assets\DataCatalog\catalog.json" />
   </ItemGroup>
 
   <ItemGroup>

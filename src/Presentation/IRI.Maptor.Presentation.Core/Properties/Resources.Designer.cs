@@ -12641,5 +12641,203 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("mapPanel_overviewMap_hide", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data catalog.
+        /// </summary>
+        public static string dialog_dataCatalog_title {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search sources.
+        /// </summary>
+        public static string dialog_dataCatalog_search {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All categories.
+        /// </summary>
+        public static string dialog_dataCatalog_allCategories {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_allCategories", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Base maps.
+        /// </summary>
+        public static string dialog_dataCatalog_category_baseMap {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_category_baseMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reference data.
+        /// </summary>
+        public static string dialog_dataCatalog_category_reference {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_category_reference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Elevation and rasters.
+        /// </summary>
+        public static string dialog_dataCatalog_category_elevation {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_category_elevation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Live feeds.
+        /// </summary>
+        public static string dialog_dataCatalog_category_live {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_category_live", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Energy and infrastructure.
+        /// </summary>
+        public static string dialog_dataCatalog_category_energy {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_category_energy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Online service.
+        /// </summary>
+        public static string dialog_dataCatalog_mode_stream {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_mode_stream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Live feed.
+        /// </summary>
+        public static string dialog_dataCatalog_mode_feed {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_mode_feed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download.
+        /// </summary>
+        public static string dialog_dataCatalog_mode_download {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_mode_download", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Publisher.
+        /// </summary>
+        public static string dialog_dataCatalog_publisher {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_publisher", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Format.
+        /// </summary>
+        public static string dialog_dataCatalog_format {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Licence.
+        /// </summary>
+        public static string dialog_dataCatalog_licence {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_licence", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Credit line.
+        /// </summary>
+        public static string dialog_dataCatalog_attribution {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_attribution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Web page.
+        /// </summary>
+        public static string dialog_dataCatalog_webPage {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_webPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add to map.
+        /// </summary>
+        public static string dialog_dataCatalog_addToMap {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_addToMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open web page.
+        /// </summary>
+        public static string dialog_dataCatalog_openWebPage {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_openWebPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This source cannot be added to the map from here yet. Open its web page to get the data..
+        /// </summary>
+        public static string dialog_dataCatalog_notYet {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_notYet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} sources.
+        /// </summary>
+        public static string dialog_dataCatalog_count {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_count", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data catalog.
+        /// </summary>
+        public static string ribbon_vector_dataCatalog {
+            get {
+                return ResourceManager.GetString("ribbon_vector_dataCatalog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse open data sources and add them to the map..
+        /// </summary>
+        public static string ribbon_vector_dataCatalogTooltip {
+            get {
+                return ResourceManager.GetString("ribbon_vector_dataCatalogTooltip", resourceCulture);
+            }
+        }
     }
 }

@@ -1859,6 +1859,58 @@ public abstract class MapViewModelBase : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// The entries the data catalog dialog offers: the catalog shipped with the library. Apps override this to offer
+    /// their own list.
+    /// </summary>
+    protected virtual IReadOnlyList<Core.DataCatalog.DataCatalogEntry> GetDataCatalogEntries() => Core.DataCatalog.DataCatalog.LoadBuiltIn();
+
+    /// <summary>
+    /// Shows the data catalog and puts the entry the user picked on the map. For now only the entries that stand for a
+    /// built-in base map can be put on the map; the dialog offers the web page of the others.
+    /// </summary>
+    public virtual async Task ShowDataCatalog(object owner)
+    {
+        try
+        {
+            var viewModel = new Dialogs.DataCatalogDialogViewModel(GetDataCatalogEntries());
+
+            var entry = await DialogService.ShowDataCatalogAsync(viewModel, owner);
+
+            if (entry?.BaseMap is { } baseMap)
+                AddAndSelectBaseMap(baseMap);
+        }
+        catch (Exception ex)
+        {
+            await ShowExceptionMessageAsync(ex);
+        }
+    }
+
+    /// <summary>
+    /// Makes <paramref name="baseMap"/> the base map, adding it to the offered base maps first when it is not among
+    /// them. The added base map lasts until the application closes.
+    /// </summary>
+    private void AddAndSelectBaseMap(BaseMapType baseMap)
+    {
+        var provider = MapProviders.FirstOrDefault(m => m.Type == baseMap);
+
+        if (provider is null)
+        {
+            provider = TileMapProviderFactory.GetAll().FirstOrDefault(m => m.Type == baseMap);
+
+            if (provider is null)
+                throw new MaptorMapProviderNotAvailableException();
+
+            // the same access mode (internet, local network, proxy) as the base maps already offered
+            provider.ChangeMode(BaseMapSettings.SelectedTileMapAccessMode, BaseMapSettings.LocalNetworkUrl, BaseMapSettings.ProxyAppUrl);
+
+            // a new list, not Add: the base map pickers are bound to the list and only see a new one
+            MapProviders = new List<TileMapProvider>(MapProviders) { provider };
+        }
+
+        SetTileBaseMap(provider);
+    }
+
     public void RemoveAllProviders()
     {
         MapProviders = new List<TileMapProvider>();
@@ -8045,6 +8097,11 @@ public abstract class MapViewModelBase : ViewModelBase
     private RelayCommand? _addFileGeodatabaseCommand;
     /// <summary>An Esri file geodatabase, a folder, picked with a folder dialog.</summary>
     public RelayCommand AddFileGeodatabaseCommand => _addFileGeodatabaseCommand ??= new RelayCommand(async param => await AddFileGeodatabase(param));
+
+
+    private RelayCommand? _showDataCatalogCommand;
+    /// <summary>The catalog of open data sources: read about them, and put one on the map.</summary>
+    public RelayCommand ShowDataCatalogCommand => _showDataCatalogCommand ??= new RelayCommand(async param => await ShowDataCatalog(param));
 
 
     private RelayCommand _addShapefileCommand;

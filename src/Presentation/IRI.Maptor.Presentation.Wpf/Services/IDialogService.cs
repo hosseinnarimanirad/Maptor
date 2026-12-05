@@ -157,4 +157,10 @@ public interface IDialogService
     /// <returns>The ticked datasets and the SRID for those without a coordinate system, or null when the user cancels.</returns>
     Task<(System.Collections.Generic.IReadOnlyList<IRI.Maptor.Core.FileGdb.FileGdbDataset> Datasets, int? FallbackSrid)?> ShowFileGdbDatasetPickerAsync(FileGdbDatasetPickerViewModel viewModel, object? ownerWindow = null);
 
+    /// <summary>
+    /// The data catalog: the open data sources of <paramref name="viewModel"/>, to read about and to pick one from.
+    /// </summary>
+    /// <returns>The entry the user asked to put on the map, or null when the dialog was only closed.</returns>
+    Task<IRI.Maptor.Presentation.Core.DataCatalog.DataCatalogEntry?> ShowDataCatalogAsync(DataCatalogDialogViewModel viewModel, object? ownerWindow = null);
+
 }
