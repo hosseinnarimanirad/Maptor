@@ -242,6 +242,41 @@ public class TopologyPanelsTest
     });
 
     [Fact]
+    public void RulesPanel_AllRules_TurnsEveryRuleOffAndOn_AndShowsTheMixedState() => OnUiThread(() =>
+    {
+        var f = new Fixture();
+        var panel = new TopologyRulesPanelViewModel(f.Workspace);
+        var changed = new List<string?>();
+        panel.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        Assert.True(panel.AreAllEnabled);
+
+        panel.AreAllEnabled = false;
+
+        Assert.False(panel.AreAllEnabled);
+        Assert.All(f.Workspace.RuleSet.Rules, r => Assert.False(r.Enabled));
+        Assert.All(panel.Rules, r => Assert.False(r.IsEnabled));
+        Assert.True(panel.HasSessionChanges);
+
+        // One rule back on: the box shows the mixed state, and setting null changes nothing.
+        changed.Clear();
+        panel.Rules.Single(r => r.Rule.Id == "t.ends").IsEnabled = true;
+
+        Assert.Null(panel.AreAllEnabled);
+        Assert.Contains(nameof(TopologyRulesPanelViewModel.AreAllEnabled), changed);
+
+        panel.AreAllEnabled = null;
+        Assert.Single(f.Workspace.RuleSet.Rules, r => r.Enabled);
+
+        panel.AreAllEnabled = true;
+
+        Assert.True(panel.AreAllEnabled);
+        Assert.All(f.Workspace.RuleSet.Rules, r => Assert.True(r.Enabled));
+
+        return Task.CompletedTask;
+    });
+
+    [Fact]
     public void RulesPanel_ReadsPersianDigits_AndRefusesBadNumbers() => OnUiThread(() =>
     {
         var map = new TestMap();

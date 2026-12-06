@@ -229,12 +229,40 @@ public sealed class TopologyRulesPanelViewModel : Notifier
 
     public ICommand ResetAllCommand { get; }
 
+    /// <summary>
+    /// True when every rule is on, false when none is, null when some are. Setting it turns every rule on or off;
+    /// null (the mixed state) is only shown, never set.
+    /// </summary>
+    public bool? AreAllEnabled
+    {
+        get
+        {
+            if (Rules.Count == 0)
+                return false;
+
+            var enabled = Rules.Count(r => r.IsEnabled);
+
+            return enabled == Rules.Count ? true : enabled == 0 ? false : null;
+        }
+        set
+        {
+            if (value is null)
+                return;
+
+            foreach (var row in Rules)
+                row.IsEnabled = value.Value;
+
+            RaisePropertyChanged();
+        }
+    }
+
     internal TopologyRule? DefaultOf(string ruleId) => _workspace.DefaultRule(ruleId);
 
     internal void RuleChanged(TopologyRule rule)
     {
         _workspace.UpdateRule(rule);
 
+        RaisePropertyChanged(nameof(AreAllEnabled));
         RaisePropertyChanged(nameof(HasSessionChanges));
         RaisePropertyChanged(nameof(Problems));
         RaisePropertyChanged(nameof(HasProblems));
@@ -249,6 +277,7 @@ public sealed class TopologyRulesPanelViewModel : Notifier
             Rules.Add(new TopologyRuleRow(this, rule, _workspace.Catalog.Find(rule.RuleTypeId), _workspace.RuleSet));
 
         RaisePropertyChanged(nameof(Header));
+        RaisePropertyChanged(nameof(AreAllEnabled));
         RaisePropertyChanged(nameof(HasSessionChanges));
         RaisePropertyChanged(nameof(Problems));
         RaisePropertyChanged(nameof(HasProblems));

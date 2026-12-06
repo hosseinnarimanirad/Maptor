@@ -22,6 +22,9 @@
                                 Command="{Binding ResetAllCommand}" MinWidth="90"/>
                         <TextBlock Text="{Binding Header}" Style="{StaticResource topologyLabel}" VerticalAlignment="Center"/>
                     </DockPanel>
+                    <!--Turns every rule on or off; shows the mixed state when only some are on.-->
+                    <CheckBox Margin="0,6,0,0" IsChecked="{Binding AreAllEnabled}"
+                              Content="{Binding [topology_issues_allRules], Source={StaticResource Localization}}"/>
                     <TextBlock Text="{Binding [topology_rules_sessionOnly], Source={StaticResource Localization}}" Style="{StaticResource topologyNote}"/>
                     <TextBlock Text="{Binding Problems}" Style="{StaticResource topologyWarning}"
                                Visibility="{Binding HasProblems, Converter={StaticResource topologyVisible}}"/>
