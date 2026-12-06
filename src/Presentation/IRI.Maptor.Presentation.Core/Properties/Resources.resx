@@ -4083,7 +4083,7 @@
     <value>All rules</value>
   </data>
   <data name="topology_issues_changeAll" xml:space="preserve">
-    <value>All</value>
+    <value>All changes</value>
   </data>
   <data name="topology_issues_changeNew" xml:space="preserve">
     <value>New since the last check</value>

@@ -3991,7 +3991,7 @@
     <value>همهٔ قواعد</value>
   </data>
   <data name="topology_issues_changeAll" xml:space="preserve">
-    <value>همه</value>
+    <value>همهٔ تغییرات</value>
   </data>
   <data name="topology_issues_changeNew" xml:space="preserve">
     <value>جدید نسبت به کنترل قبلی</value>

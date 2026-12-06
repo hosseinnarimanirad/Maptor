@@ -89,6 +89,28 @@ public sealed class TopologyOverlay
         return RedrawAsync();
     }
 
+    /// <summary>
+    /// Changes only the selected issue: its layer is drawn again, the issues are left as they are (a click in the list
+    /// redrew every issue, up to <see cref="Limit"/>).
+    /// </summary>
+    public async Task ShowSelectedAsync(TopologyIssue? selected)
+    {
+        _selected = selected;
+
+        var version = _version;
+
+        _map.ClearLayer(LayerNames[3]);
+
+        if (!IsShown || _map.RequestHighlightGeometries is null || selected is null)
+            return;
+
+        var geometries = Geometries(new[] { selected });
+
+        // a full redraw started meanwhile draws the selection itself
+        if (geometries.Count > 0 && version == _version)
+            await _map.HighlightGeometriesAsync(LayerNames[3], geometries.ToList(), StyleOf(3));
+    }
+
     /// <summary>The fix being previewed; null when none.</summary>
     public TopologyFixProposal? Preview => _preview;
 

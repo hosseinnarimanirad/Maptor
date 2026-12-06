@@ -150,7 +150,7 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
             fixes.Applied += (_, _) => UpdatePending();
         }
 
-        Rows = new ObservableCollection<TopologyIssueRow>();
+        Rows = new ResettableCollection<TopologyIssueRow>();
         View = CollectionViewSource.GetDefaultView(Rows);
         View.Filter = o => o is TopologyIssueRow row && Passes(row);
         View.GroupDescriptions.Add(new PropertyGroupDescription(nameof(TopologyIssueRow.GroupTitle)));
@@ -171,7 +171,7 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
         _overlay.IsShownChanged += (_, _) => _ = DrawAsync();
     }
 
-    public ObservableCollection<TopologyIssueRow> Rows { get; }
+    public ResettableCollection<TopologyIssueRow> Rows { get; }
 
     /// <summary>The filtered, grouped view the list binds to.</summary>
     public ICollectionView View { get; }
@@ -278,7 +278,7 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
             RaisePropertyChanged(nameof(SelectedRuleText));
             BuildSelectedFeatures();
             ZoomToSelected();
-            _ = DrawAsync();
+            _ = _overlay.ShowSelectedAsync(value?.IsGone == false ? value.Issue : null);
             _ = Fix?.SetIssueAsync(value);
         }
     }
@@ -361,14 +361,11 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
         _selectedRule = RuleOptions[0];
         _selectedChange = ChangeOptions[0];
 
-        Rows.Clear();
+        // Sorted once here (groups appear in the order of their first row; the view sorts nothing), and the view is told
+        // once: adding rows one by one to the live grouped view took 28 s for 60 000 issues (2026-12-06).
+        Rows.ReplaceAll(_rows.OrderBy(r => r.GroupSort, StringComparer.Ordinal).ThenByDescending(r => r.Severity).ThenBy(r => r.Issue.Finding.Features.FirstOrDefault()?.FeatureId ?? 0));
 
-        foreach (var row in _rows.OrderBy(r => r.GroupSort, StringComparer.Ordinal).ThenByDescending(r => r.Severity).ThenBy(r => r.Issue.Finding.Features.FirstOrDefault()?.FeatureId ?? 0))
-            Rows.Add(row);
-
-        View.SortDescriptions.Clear();
-        View.SortDescriptions.Add(new SortDescription(nameof(TopologyIssueRow.GroupSort), ListSortDirection.Ascending));
-        View.SortDescriptions.Add(new SortDescription(nameof(TopologyIssueRow.Severity), ListSortDirection.Descending));
+        _drawn = null;
 
         Selected = null;
 
@@ -425,6 +422,9 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
         return true;
     }
 
+    /// <summary>The issues last drawn on the map; a filter that leaves the same issues draws nothing again.</summary>
+    private IReadOnlyList<TopologyIssue>? _drawn;
+
     private void Refilter()
     {
         View.Refresh();
@@ -432,14 +432,22 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
         if (Selected is not null && !Passes(Selected))
             Selected = null;
 
-        _ = DrawAsync();
+        var visible = VisibleIssues;
+
+        if (_drawn is null || !visible.SequenceEqual(_drawn))
+        {
+            _drawn = visible;
+            _ = DrawAsync(visible);
+        }
 
         CommandManager.InvalidateRequerySuggested();
     }
 
-    private async Task DrawAsync()
+    private Task DrawAsync() => DrawAsync(VisibleIssues);
+
+    private async Task DrawAsync(IReadOnlyList<TopologyIssue> visible)
     {
-        await _overlay.ShowAsync(VisibleIssues, Selected?.IsGone == false ? Selected.Issue : null);
+        await _overlay.ShowAsync(visible, Selected?.IsGone == false ? Selected.Issue : null);
 
         RaisePropertyChanged(nameof(LimitNote));
     }

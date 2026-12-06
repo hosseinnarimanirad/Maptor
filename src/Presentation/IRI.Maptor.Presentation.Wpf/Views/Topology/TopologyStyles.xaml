@@ -91,14 +91,30 @@
 
     <!--A severity dot: shape and colour, so it never depends on colour alone (doc 05 §10). The colours are the map
         overlay's own (TopologyOverlay), so the list and the map always match.-->
-    <Style x:Key="topologySeverityDot" TargetType="Path">
+    <!--One severity's shape, for the filter chips (no Severity to bind there).-->
+    <Style x:Key="topologyDotInfo" TargetType="Path">
         <Setter Property="Width" Value="10"/>
         <Setter Property="Height" Value="10"/>
         <Setter Property="Stretch" Value="Uniform"/>
-        <Setter Property="Margin" Value="0,3,6,0"/>
-        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Margin" Value="0,0,6,0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Fill" Value="{x:Static topology:TopologyOverlay.InfoBrush}"/>
         <Setter Property="Data" Value="M 5,0 A 5,5 0 1 1 4.99,0 Z"/>
+    </Style>
+
+    <Style x:Key="topologyDotWarning" TargetType="Path" BasedOn="{StaticResource topologyDotInfo}">
+        <Setter Property="Fill" Value="{x:Static topology:TopologyOverlay.WarningBrush}"/>
+        <Setter Property="Data" Value="M 5,0 L 10,10 L 0,10 Z"/>
+    </Style>
+
+    <Style x:Key="topologyDotError" TargetType="Path" BasedOn="{StaticResource topologyDotInfo}">
+        <Setter Property="Fill" Value="{x:Static topology:TopologyOverlay.ErrorBrush}"/>
+        <Setter Property="Data" Value="M 0,0 L 10,0 L 10,10 L 0,10 Z"/>
+    </Style>
+
+    <Style x:Key="topologySeverityDot" TargetType="Path" BasedOn="{StaticResource topologyDotInfo}">
+        <Setter Property="Margin" Value="0,3,6,0"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
         <Style.Triggers>
             <DataTrigger Binding="{Binding Severity}" Value="Error">
                 <Setter Property="Fill" Value="{x:Static topology:TopologyOverlay.ErrorBrush}"/>

@@ -3995,7 +3995,7 @@
     <value>Tüm kurallar</value>
   </data>
   <data name="topology_issues_changeAll" xml:space="preserve">
-    <value>Tümü</value>
+    <value>Tüm değişiklikler</value>
   </data>
   <data name="topology_issues_changeNew" xml:space="preserve">
     <value>Son denetimden bu yana yeni</value>

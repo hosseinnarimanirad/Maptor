@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
              Background="Transparent">
     <!--Topology › Issues (doc 05 §4). DataContext: TopologyIssuesPanelViewModel. The list is grouped by rule and
         virtualized (a check of a large layer may give many thousands of rows).-->
@@ -12,11 +13,6 @@
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Views/Topology/TopologyStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
-            <Style x:Key="chip" TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
-                <Setter Property="Margin" Value="0,0,6,0"/>
-                <Setter Property="Padding" Value="8,2"/>
-                <Setter Property="MinHeight" Value="24"/>
-            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -38,11 +34,34 @@
                 <TextBlock Text="{Binding SkippedText}" Style="{StaticResource topologyNote}"
                            Visibility="{Binding HasSkipped, Converter={StaticResource topologyVisible}}"/>
 
-                <WrapPanel Margin="0,6,0,0">
-                    <ToggleButton Style="{StaticResource chip}" IsChecked="{Binding ShowErrors}" Content="{Binding ErrorChip}"/>
-                    <ToggleButton Style="{StaticResource chip}" IsChecked="{Binding ShowWarnings}" Content="{Binding WarningChip}"/>
-                    <ToggleButton Style="{StaticResource chip}" IsChecked="{Binding ShowInfos}" Content="{Binding InfoChip}"/>
-                </WrapPanel>
+                <!--severity filters: the list's shapes and colours, with the counts; export at the end of the row-->
+                <DockPanel Margin="0,6,0,0">
+                    <Button DockPanel.Dock="Right" Command="{Binding ExportCommand}" VerticalAlignment="Center"
+                            ToolTip="{Binding [topology_issues_export], Source={StaticResource Localization}}"
+                            Style="{StaticResource IRI.Maptor.Styles.Button.CircleDark.Flat}">
+                        <iconPacks:PackIconMaterial Kind="MicrosoftExcel"/>
+                    </Button>
+                    <WrapPanel VerticalAlignment="Center">
+                        <ToggleButton Style="{StaticResource IRI.Maptor.Styles.ToggleButton.Chip}" IsChecked="{Binding ShowErrors}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource topologyDotError}"/>
+                                <TextBlock Text="{Binding ErrorChip}"/>
+                            </StackPanel>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource IRI.Maptor.Styles.ToggleButton.Chip}" IsChecked="{Binding ShowWarnings}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource topologyDotWarning}"/>
+                                <TextBlock Text="{Binding WarningChip}"/>
+                            </StackPanel>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource IRI.Maptor.Styles.ToggleButton.Chip}" IsChecked="{Binding ShowInfos}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource topologyDotInfo}"/>
+                                <TextBlock Text="{Binding InfoChip}"/>
+                            </StackPanel>
+                        </ToggleButton>
+                    </WrapPanel>
+                </DockPanel>
 
                 <Grid Margin="0,6,0,0">
                     <Grid.ColumnDefinitions>
@@ -55,7 +74,8 @@
                               ToolTip="{Binding [topology_issues_changeTooltip], Source={StaticResource Localization}}"/>
                 </Grid>
                 <TextBox Margin="0,6,0,0" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged, Delay=250}"
-                         ToolTip="{Binding [topology_issues_searchTooltip], Source={StaticResource Localization}}"/>
+                         mahApp:TextBoxHelper.Watermark="{Binding [topology_issues_searchTooltip], Source={StaticResource Localization}}"
+                         mahApp:TextBoxHelper.ClearTextButton="True"/>
             </StackPanel>
         </Border>
 
@@ -65,6 +85,8 @@
         <!--the list-->
         <ListView Grid.Row="2" Margin="6,0"
                   ItemsSource="{Binding View}" SelectedItem="{Binding Selected}"
+                  ItemContainerStyle="{StaticResource IRI.Maptor.Styles.ListBoxItem.Row}"
+                  BorderThickness="0" Background="Transparent"
                   VirtualizingPanel.IsVirtualizing="True"
                   VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                   VirtualizingPanel.VirtualizationMode="Recycling"
@@ -165,11 +187,6 @@
 
         <!--footer-->
         <DockPanel Grid.Row="4" Margin="10,4">
-            <Button DockPanel.Dock="Right" Command="{Binding ExportCommand}"
-                    ToolTip="{Binding [topology_issues_export], Source={StaticResource Localization}}"
-                    Style="{StaticResource IRI.Maptor.Styles.Button.CircleDark.Flat}">
-                <iconPacks:PackIconMaterial Kind="MicrosoftExcel"/>
-            </Button>
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{Binding PendingFixText}" Style="{StaticResource topologyWarning}" TextWrapping="Wrap"
                            Visibility="{Binding HasPendingFixes, Converter={StaticResource topologyVisible}}"/>

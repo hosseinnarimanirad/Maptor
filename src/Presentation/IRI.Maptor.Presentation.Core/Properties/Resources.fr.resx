@@ -3995,7 +3995,7 @@
     <value>Toutes les règles</value>
   </data>
   <data name="topology_issues_changeAll" xml:space="preserve">
-    <value>Tous</value>
+    <value>Tous les changements</value>
   </data>
   <data name="topology_issues_changeNew" xml:space="preserve">
     <value>Nouveaux depuis la dernière vérification</value>
