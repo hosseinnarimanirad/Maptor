@@ -294,4 +294,17 @@ public class StandardRuleTypesTest
             "pointOnLine", "pointOnOneLine", "polygonsNoGap", "polygonsNoOverlap", "sequenceAlongLine", "touchAndReturn",
         }, ids);
     }
+
+    [Fact]
+    public void GeometryValid_ListsOnlyTheKindsALayerTypeCanHave()
+    {
+        var type = new GeometryValidRuleType();
+
+        Assert.Equal(new[] { "NoGeometry", "TooFewPoints", "InvalidCoordinate", "CoordinateOutOfRange" }, type.KindsFor(GeometryType.Point));
+        Assert.Equal(type.KindsFor(GeometryType.Point), type.KindsFor(GeometryType.MultiPoint));
+        Assert.Equal(new[] { "NoGeometry", "RepeatedPoint", "TooFewPoints", "InvalidCoordinate", "CoordinateOutOfRange" }, type.KindsFor(GeometryType.LineString));
+        Assert.Equal(type.Kinds, type.KindsFor(GeometryType.Polygon));
+        var distinct = new DistinctPointsRuleType();
+        Assert.Equal(distinct.Kinds, distinct.KindsFor(GeometryType.Point));
+    }
 }

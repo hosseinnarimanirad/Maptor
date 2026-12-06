@@ -4918,4 +4918,19 @@
   <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
     <value>Bu PMTiles dosyası vektör karolar içeriyor. Şimdilik yalnızca resim içeren PMTiles dosyaları (PNG, JPEG, WebP) açılabilir.</value>
   </data>
+  <data name="topology_check_noRules" xml:space="preserve">
+    <value>Hiçbir kural açık değil: Topoloji kurallarında denetlenecek kuralları açın.</value>
+  </data>
+  <data name="topology_rules_search" xml:space="preserve">
+    <value>Katman veya kural ara</value>
+  </data>
+  <data name="topology_rules_shown" xml:space="preserve">
+    <value>{1} kuraldan {0}</value>
+  </data>
+  <data name="topology_rules_noMatch" xml:space="preserve">
+    <value>Aramayla eşleşen kural yok.</value>
+  </data>
+  <data name="topology_rules_showSettings" xml:space="preserve">
+    <value>Kuralın ayarlarını göster veya gizle</value>
+  </data>
 </root>

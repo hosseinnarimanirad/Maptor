@@ -5069,4 +5069,19 @@
   <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
     <value>This PMTiles file holds vector tiles. Only PMTiles files of pictures (PNG, JPEG, WebP) can be opened for now.</value>
   </data>
+  <data name="topology_check_noRules" xml:space="preserve">
+    <value>No rule is on: in Topology rules, turn on the rules to check.</value>
+  </data>
+  <data name="topology_rules_search" xml:space="preserve">
+    <value>Search layers or rules</value>
+  </data>
+  <data name="topology_rules_shown" xml:space="preserve">
+    <value>{0} of {1} rules</value>
+  </data>
+  <data name="topology_rules_noMatch" xml:space="preserve">
+    <value>No rule matches the search.</value>
+  </data>
+  <data name="topology_rules_showSettings" xml:space="preserve">
+    <value>Show or hide the rule's settings</value>
+  </data>
 </root>

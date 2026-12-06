@@ -2,7 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
-             xmlns:topology="clr-namespace:IRI.Maptor.Presentation.Wpf.Topology"
+             xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
              Background="Transparent">
     <!--Topology › Rules (doc 05 §6). DataContext: TopologyRulesPanelViewModel. Changes last this session only.-->
     <UserControl.Resources>
@@ -19,7 +19,8 @@
                 <StackPanel>
                     <DockPanel>
                         <Button DockPanel.Dock="Right" Content="{Binding [topology_rules_resetAll], Source={StaticResource Localization}}"
-                                Command="{Binding ResetAllCommand}" MinWidth="90"/>
+                                Command="{Binding ResetAllCommand}" MinWidth="90"
+                                Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"/>
                         <TextBlock Text="{Binding Header}" Style="{StaticResource topologyLabel}" VerticalAlignment="Center"/>
                     </DockPanel>
                     <!--Turns every rule on or off; shows the mixed state when only some are on.-->
@@ -28,24 +29,44 @@
                     <TextBlock Text="{Binding [topology_rules_sessionOnly], Source={StaticResource Localization}}" Style="{StaticResource topologyNote}"/>
                     <TextBlock Text="{Binding Problems}" Style="{StaticResource topologyWarning}"
                                Visibility="{Binding HasProblems, Converter={StaticResource topologyVisible}}"/>
+
+                    <!--search by layer or rule; "All rules" above then acts on the rules found-->
+                    <TextBox Margin="0,8,0,0" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged, Delay=200}"
+                             mahApp:TextBoxHelper.Watermark="{Binding [topology_rules_search], Source={StaticResource Localization}}"
+                             mahApp:TextBoxHelper.ClearTextButton="True"/>
+                    <TextBlock Text="{Binding ShownText}" Style="{StaticResource topologyNote}"
+                               Visibility="{Binding IsSearching, Converter={StaticResource topologyVisible}}"/>
                 </StackPanel>
             </Border>
+
+            <TextBlock Text="{Binding [topology_rules_noMatch], Source={StaticResource Localization}}" Style="{StaticResource topologyNote}"
+                       Margin="12,4" Visibility="{Binding HasNoMatch, Converter={StaticResource topologyVisible}}"/>
 
             <ItemsControl ItemsSource="{Binding Rules}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Style="{StaticResource topologyCard}">
+                        <!--one line per rule: on/off, then the title and layers, which open the settings-->
+                        <Border Style="{StaticResource topologyRuleCard}"
+                                Visibility="{Binding IsShown, Converter={StaticResource topologyVisible}}">
                             <StackPanel>
                                 <DockPanel>
-                                    <TextBlock DockPanel.Dock="Right" Text="●" Foreground="{DynamicResource MahApps.Brushes.Accent}"
-                                               ToolTip="{Binding [topology_rules_changed], Source={StaticResource Localization}}"
-                                               Visibility="{Binding IsChanged, Converter={StaticResource topologyVisible}}"/>
-                                    <CheckBox IsChecked="{Binding IsEnabled}">
-                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                                    </CheckBox>
+                                    <CheckBox DockPanel.Dock="Left" IsChecked="{Binding IsEnabled}" VerticalAlignment="Top" Margin="0,2,6,0"/>
+                                    <ToggleButton IsChecked="{Binding IsExpanded}" Style="{StaticResource topologyRuleHeader}"
+                                                  ToolTip="{Binding [topology_rules_showSettings], Source={StaticResource Localization}}">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="●" Margin="6,0,0,0" VerticalAlignment="Top"
+                                                       Foreground="{DynamicResource MahApps.Brushes.Accent}"
+                                                       ToolTip="{Binding [topology_rules_changed], Source={StaticResource Localization}}"
+                                                       Visibility="{Binding IsChanged, Converter={StaticResource topologyVisible}}"/>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding LayersText}" Style="{StaticResource topologyNote}" Margin="0"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </ToggleButton>
                                 </DockPanel>
-                                <TextBlock Text="{Binding LayersText}" Style="{StaticResource topologyNote}"/>
 
+                                <StackPanel Margin="0,6,0,0" Visibility="{Binding IsExpanded, Converter={StaticResource topologyVisible}}">
                                 <ItemsControl ItemsSource="{Binding Parameters}" IsEnabled="{Binding IsEnabled}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
@@ -80,12 +101,13 @@
                                                     <ColumnDefinition Width="110"/>
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock Text="{Binding Text}" VerticalAlignment="Center" TextWrapping="Wrap"/>
-                                                <ComboBox Grid.Column="1" ItemsSource="{x:Static topology:TopologyKindRow.Options}"
+                                                <ComboBox Grid.Column="1" ItemsSource="{Binding SettingOptions}"
                                                           SelectedItem="{Binding Setting}" DisplayMemberPath="Text"/>
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
+                                </StackPanel>
                             </StackPanel>
                         </Border>
                     </DataTemplate>

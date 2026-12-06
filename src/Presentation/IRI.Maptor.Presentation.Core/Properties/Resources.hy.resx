@@ -4918,4 +4918,19 @@
   <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
     <value>Այս PMTiles ֆայլը պարունակում է վեկտորային սալիկներ։ Առայժմ կարելի է բացել միայն պատկերներով PMTiles ֆայլեր (PNG, JPEG, WebP)։</value>
   </data>
+  <data name="topology_check_noRules" xml:space="preserve">
+    <value>Ոչ մի կանոն միացված չէ. Տոպոլոգիայի կանոններում միացրեք ստուգվող կանոնները։</value>
+  </data>
+  <data name="topology_rules_search" xml:space="preserve">
+    <value>Որոնել շերտեր կամ կանոններ</value>
+  </data>
+  <data name="topology_rules_shown" xml:space="preserve">
+    <value>{1} կանոնից {0}</value>
+  </data>
+  <data name="topology_rules_noMatch" xml:space="preserve">
+    <value>Որոնմանը համապատասխանող կանոն չկա։</value>
+  </data>
+  <data name="topology_rules_showSettings" xml:space="preserve">
+    <value>Ցույց տալ կամ թաքցնել կանոնի կարգավորումները</value>
+  </data>
 </root>

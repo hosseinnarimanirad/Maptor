@@ -4977,4 +4977,19 @@
   <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
     <value>این فایل PMTiles کاشی‌های برداری دارد. فعلاً فقط فایل‌های PMTiles تصویری (PNG، JPEG، WebP) باز می‌شوند.</value>
   </data>
+  <data name="topology_check_noRules" xml:space="preserve">
+    <value>هیچ قاعده‌ای روشن نیست: در قواعد توپولوژی، قواعدی را که باید بررسی شوند روشن کنید.</value>
+  </data>
+  <data name="topology_rules_search" xml:space="preserve">
+    <value>جستجوی لایه یا قاعده</value>
+  </data>
+  <data name="topology_rules_shown" xml:space="preserve">
+    <value>{0} از {1} قاعده</value>
+  </data>
+  <data name="topology_rules_noMatch" xml:space="preserve">
+    <value>هیچ قاعده‌ای با جستجو جور نیست.</value>
+  </data>
+  <data name="topology_rules_showSettings" xml:space="preserve">
+    <value>نمایش یا پنهان کردن تنظیمات قاعده</value>
+  </data>
 </root>

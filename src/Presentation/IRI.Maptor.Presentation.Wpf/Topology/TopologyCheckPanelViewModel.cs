@@ -279,6 +279,12 @@ public sealed class TopologyCheckPanelViewModel : Notifier
             messages.Add(TopologyMessages.Text("topology_check_liveNeedsPartialScope") ?? "A Live layer holds only what is in view: check the map extent or a selection, or switch the layer to Cache.");
         }
 
+        if (!_workspace.RuleSet.Rules.Any(r => r.Enabled))
+        {
+            _isBlocked = true;
+            messages.Add(TopologyMessages.Text("topology_check_noRules") ?? "No rule is on: turn on the rules to check in the Rules panel.");
+        }
+
         if (NeedsLayer && SelectedLayer is null)
             _isBlocked = true;
 

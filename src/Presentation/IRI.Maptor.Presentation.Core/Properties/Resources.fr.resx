@@ -4918,4 +4918,19 @@
   <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
     <value>Ce fichier PMTiles contient des tuiles vectorielles. Pour l'instant, seuls les fichiers PMTiles d'images (PNG, JPEG, WebP) peuvent être ouverts.</value>
   </data>
+  <data name="topology_check_noRules" xml:space="preserve">
+    <value>Aucune règle n'est activée : dans Règles de topologie, activez les règles à vérifier.</value>
+  </data>
+  <data name="topology_rules_search" xml:space="preserve">
+    <value>Rechercher des couches ou des règles</value>
+  </data>
+  <data name="topology_rules_shown" xml:space="preserve">
+    <value>{0} règles sur {1}</value>
+  </data>
+  <data name="topology_rules_noMatch" xml:space="preserve">
+    <value>Aucune règle ne correspond à la recherche.</value>
+  </data>
+  <data name="topology_rules_showSettings" xml:space="preserve">
+    <value>Afficher ou masquer les paramètres de la règle</value>
+  </data>
 </root>

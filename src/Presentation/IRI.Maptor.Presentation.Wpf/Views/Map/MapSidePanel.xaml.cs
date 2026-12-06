@@ -103,6 +103,19 @@ public partial class MapSidePanel : NotifiableUserControl
             panel.AddLogicalChild(e.NewValue);
     }
 
+    /// <summary>
+    /// A language switch flips the window's flow direction, but WPF does not pass the new value on to the hosted view
+    /// (a logical child here and a visual child of the content presenter): it kept the old direction and was drawn
+    /// mirrored, text included (2026-12-06). So the view reads it again.
+    /// </summary>
+    protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+    {
+        base.OnPropertyChanged(e);
+
+        if (e.Property == FlowDirectionProperty && PanelContent is DependencyObject content)
+            content.InvalidateProperty(FlowDirectionProperty);
+    }
+
     protected override IEnumerator LogicalChildren
     {
         get

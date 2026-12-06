@@ -4918,4 +4918,19 @@
   <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
     <value>Bu PMTiles faylında vektor kafelləri var. Hələlik yalnız şəkillərdən ibarət PMTiles faylları (PNG, JPEG, WebP) açıla bilər.</value>
   </data>
+  <data name="topology_check_noRules" xml:space="preserve">
+    <value>Heç bir qayda aktiv deyil: Topologiya qaydalarında yoxlanılacaq qaydaları aktivləşdirin.</value>
+  </data>
+  <data name="topology_rules_search" xml:space="preserve">
+    <value>Lay və ya qayda axtar</value>
+  </data>
+  <data name="topology_rules_shown" xml:space="preserve">
+    <value>{1} qaydadan {0}</value>
+  </data>
+  <data name="topology_rules_noMatch" xml:space="preserve">
+    <value>Axtarışa uyğun qayda yoxdur.</value>
+  </data>
+  <data name="topology_rules_showSettings" xml:space="preserve">
+    <value>Qaydanın ayarlarını göstər və ya gizlət</value>
+  </data>
 </root>

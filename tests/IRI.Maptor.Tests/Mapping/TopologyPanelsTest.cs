@@ -88,6 +88,15 @@ public class TopologyPanelsTest
             Workspace = new TopologyWorkspace(Map, Rules(), StandardRuleTypes.CreateCatalog(),
                 entity => layers.TryGetValue(entity, out var layer) ? new[] { layer } : Array.Empty<VectorLayer>());
             Overlay = new TopologyOverlay(Map);
+
+            // Every rule starts off (2026-12-06); these tests check with all of them, as a user who turned them on.
+            TurnOnAllRules();
+        }
+
+        public void TurnOnAllRules()
+        {
+            foreach (var rule in Workspace.RuleSet.Rules)
+                Workspace.UpdateRule(rule.WithEnabled(true));
         }
 
         public MemoryDataSource Towers { get; }
@@ -178,7 +187,46 @@ public class TopologyPanelsTest
         f.Workspace.ResetSettings();
 
         Assert.False(f.Workspace.HasSessionChanges);
+        Assert.All(f.Workspace.RuleSet.Rules, r => Assert.False(r.Enabled));
+
+        f.TurnOnAllRules();
+
+        Assert.False(f.Workspace.HasSessionChanges);
         Assert.Single((await f.CheckAsync()).Issues);
+        Assert.False(f.Workspace.CheckedWithSessionChanges);
+    });
+
+    /// <summary>
+    /// Every rule starts off, whatever the app declares, so a long check never starts by mistake (2026-12-06); switching
+    /// rules on is not a changed setting, and the Check panel says why it cannot run.
+    /// </summary>
+    [Fact]
+    public void Workspace_StartsWithEveryRuleOff_AndTheCheckPanelSaysSo() => OnUiThread(async () =>
+    {
+        var map = new TestMap();
+        var workspace = new TopologyWorkspace(map, Rules(), StandardRuleTypes.CreateCatalog(), _ => Array.Empty<VectorLayer>());
+
+        Assert.All(Rules().Rules, r => Assert.True(r.Enabled));
+        Assert.All(workspace.RuleSet.Rules, r => Assert.False(r.Enabled));
+        Assert.False(workspace.HasSessionChanges);
+        Assert.False(workspace.CanReset);
+
+        var check = new TopologyCheckPanelViewModel(workspace, () => { });
+        await check.RefreshAsync();
+
+        Assert.False(check.CanCheck);
+        Assert.Contains(TopologyMessages.Text("topology_check_noRules")!, check.Warning);
+
+        var rules = new TopologyRulesPanelViewModel(workspace);
+        rules.Rules[0].IsEnabled = true;
+
+        Assert.False(workspace.HasSessionChanges);
+        Assert.True(workspace.CanReset);
+        Assert.False(rules.Rules[0].IsChanged);
+        Assert.True(rules.ResetAllCommand.CanExecute(null));
+
+        rules.ResetAllCommand.Execute(null);
+        Assert.All(workspace.RuleSet.Rules, r => Assert.False(r.Enabled));
     });
 
     [Fact]
@@ -363,7 +411,7 @@ public class TopologyPanelsTest
         Assert.False(panel.AreAllEnabled);
         Assert.All(f.Workspace.RuleSet.Rules, r => Assert.False(r.Enabled));
         Assert.All(panel.Rules, r => Assert.False(r.IsEnabled));
-        Assert.True(panel.HasSessionChanges);
+        Assert.False(panel.HasSessionChanges);
 
         // One rule back on: the box shows the mixed state, and setting null changes nothing.
         changed.Clear();
@@ -379,6 +427,47 @@ public class TopologyPanelsTest
 
         Assert.True(panel.AreAllEnabled);
         Assert.All(f.Workspace.RuleSet.Rules, r => Assert.True(r.Enabled));
+
+        return Task.CompletedTask;
+    });
+
+    /// <summary>
+    /// The Rules panel's search (2026-12-06): words in any order, by layer (entity or shown name) or rule title, Arabic
+    /// ي/ك found by Persian ی/ک; "All rules" then switches only the rules found. Rules start collapsed.
+    /// </summary>
+    [Fact]
+    public void RulesPanel_SearchFindsByLayer_AndAllRulesActsOnTheRulesFound() => OnUiThread(() =>
+    {
+        var ruleSet = new TopologyRuleSet("t", 1,
+            new[] { new TopologyLayer("تيرك", GeometryType.Point), new TopologyLayer("Route", GeometryType.LineString) },
+            new[]
+            {
+                new TopologyRule("t.poles", DistinctPointsRuleType.TypeId, "تيرك"),
+                new TopologyRule("t.routes", GeometryValidRuleType.TypeId, "Route"),
+            });
+        var workspace = new TopologyWorkspace(new TestMap(), ruleSet, StandardRuleTypes.CreateCatalog(), _ => Array.Empty<VectorLayer>());
+        var panel = new TopologyRulesPanelViewModel(workspace);
+
+        Assert.All(panel.Rules, r => Assert.False(r.IsExpanded));
+        Assert.False(panel.IsSearching);
+
+        panel.Search = "تیرک";
+        Assert.Equal(new[] { "t.poles" }, panel.Rules.Where(r => r.IsShown).Select(r => r.Rule.Id));
+        Assert.True(panel.IsSearching);
+
+        panel.AreAllEnabled = true;
+        Assert.True(workspace.RuleSet.FindRule("t.poles")!.Enabled);
+        Assert.False(workspace.RuleSet.FindRule("t.routes")!.Enabled);
+
+        panel.Search = "nothing like it";
+        Assert.True(panel.HasNoMatch);
+
+        panel.Search = "";
+        Assert.All(panel.Rules, r => Assert.True(r.IsShown));
+        Assert.Null(panel.AreAllEnabled);
+
+        // a line layer lists no ring kinds
+        Assert.DoesNotContain(panel.Rules.Single(r => r.Rule.Id == "t.routes").Kinds, k => k.Kind == "ZeroAreaRing");
 
         return Task.CompletedTask;
     });
@@ -664,6 +753,7 @@ public class TopologyPanelsTest
         var ruleSet = new TopologyRuleSet("t", 1, new[] { new TopologyLayer("Tower", GeometryType.Point) },
             new[] { new TopologyRule("t.distinct", DistinctPointsRuleType.TypeId, "Tower") });
         var workspace = new TopologyWorkspace(map, ruleSet, StandardRuleTypes.CreateCatalog(), e => e == "Tower" ? new[] { layer } : Array.Empty<VectorLayer>());
+        workspace.UpdateRule(workspace.RuleSet.Rules[0].WithEnabled(true));
         var overlay = new TopologyOverlay(map);
         var panel = new TopologyIssuesPanelViewModel(workspace, overlay, new TopologyFixSession(workspace));
 
@@ -695,4 +785,60 @@ public class TopologyPanelsTest
         Assert.Equal(new[] { 2 }, (await layer.GetFeaturesAsync()).Features.Select(t => t.Id).ToArray());
     });
     #endregion
+
+    /// <summary>
+    /// A language switch reaches the rules panel (2026-12-06): the view in a side panel takes the new flow direction (it
+    /// kept the old one and was drawn mirrored), and the rows and the severity choices are built in the new language.
+    /// </summary>
+    [Fact]
+    public void RulesPanel_FollowsALanguageSwitch() => OnUiThread(() =>
+    {
+        WpfTestHost.EnsureMahAppsResources();
+
+        var merged = Application.Current.Resources.MergedDictionaries;
+        if (!merged.Any(d => d.Source?.OriginalString.EndsWith("Maptor.All.xaml") == true))
+            merged.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Maptor.All.xaml") });
+
+        var localization = IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance;
+        var previous = localization.CurrentCulture;
+
+        localization.SetCulture(System.Globalization.CultureInfo.GetCultureInfo("en-US"));
+
+        try
+        {
+            var f = new Fixture();
+            var rules = new TopologyRulesPanelViewModel(f.Workspace);
+            var view = new TopologyRulesPanelView { DataContext = rules };
+            var window = new Window
+            {
+                Width = 480, Height = 600, Left = -20000, Top = -20000, ShowActivated = false, ShowInTaskbar = false,
+                WindowStyle = WindowStyle.None, FlowDirection = FlowDirection.RightToLeft,
+                Content = new MapSidePanel { PanelContent = view, IsOpen = true },
+            };
+
+            window.Show();
+            window.UpdateLayout();
+            Assert.Equal(FlowDirection.RightToLeft, view.FlowDirection);
+
+            window.FlowDirection = FlowDirection.LeftToRight;
+            window.UpdateLayout();
+            Assert.Equal(FlowDirection.LeftToRight, view.FlowDirection);
+            window.Close();
+
+            var english = rules.Rules[0].Kinds[0].SettingOptions[0].Text;
+
+            localization.SetCulture(System.Globalization.CultureInfo.GetCultureInfo("fa-IR"));
+
+            var persian = rules.Rules[0].Kinds[0].SettingOptions[0].Text;
+            Assert.NotEqual(english, persian);
+            Assert.Equal(TopologyMessages.SeverityText(IssueSeverity.Error), persian);
+            Assert.Equal(TopologyMessages.RuleTitle(rules.Rules[0].Rule), rules.Rules[0].Title);
+        }
+        finally
+        {
+            localization.SetCulture(previous);
+        }
+
+        return Task.CompletedTask;
+    });
 }

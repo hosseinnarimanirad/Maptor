@@ -1,3 +1,4 @@
+using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Spatial.Analysis;
 using IRI.Maptor.Core.Topology.Findings;
 
@@ -17,6 +18,12 @@ public interface ITopologyRuleType
 
     /// <summary>The kinds this type reports, in the order they are listed.</summary>
     IReadOnlyList<string> Kinds { get; }
+
+    /// <summary>
+    /// The kinds that can occur on a layer of this geometry type (e.g. no ring problems on a point layer), in the
+    /// order of <see cref="Kinds"/>. Every kind unless the type says otherwise.
+    /// </summary>
+    IReadOnlyList<string> KindsFor(GeometryType layerGeometry) => Kinds;
 
     IssueSeverity DefaultSeverityOf(string kind);
 

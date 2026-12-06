@@ -42,21 +42,25 @@ public sealed class TopologyWorkspace : Notifier
     private readonly Func<string, IReadOnlyList<VectorLayer>> _layersOf;
 
     /// <param name="map">The map the layers are on.</param>
-    /// <param name="ruleSet">The app's rule set.</param>
+    /// <param name="ruleSet">The app's rule set. Its rules start switched off, whatever it declares (2026-12-06): a
+    /// check of tens of layers can run long, so the user turns on the rules to check.</param>
     /// <param name="catalog">The rule types the rule set uses.</param>
     /// <param name="layersOf">The loaded map layers that hold an entity of the rule set (none when it is not loaded).</param>
     public TopologyWorkspace(MapViewModelBase map, TopologyRuleSet ruleSet, TopologyRuleCatalog catalog, Func<string, IReadOnlyList<VectorLayer>> layersOf)
     {
         Map = map ?? throw new ArgumentNullException(nameof(map));
-        DefaultRuleSet = ruleSet ?? throw new ArgumentNullException(nameof(ruleSet));
+        DefaultRuleSet = AllOff(ruleSet ?? throw new ArgumentNullException(nameof(ruleSet)));
         Catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         _layersOf = layersOf ?? throw new ArgumentNullException(nameof(layersOf));
-        _ruleSet = ruleSet;
+        _ruleSet = DefaultRuleSet;
     }
+
+    private static TopologyRuleSet AllOff(TopologyRuleSet ruleSet)
+        => ruleSet.Rules.Where(r => r.Enabled).Aggregate(ruleSet, (set, rule) => set.WithRule(rule.WithEnabled(false)));
 
     public MapViewModelBase Map { get; }
 
-    /// <summary>The app's rule set as declared.</summary>
+    /// <summary>The app's rule set with every rule switched off: what Reset all returns to.</summary>
     public TopologyRuleSet DefaultRuleSet { get; }
 
     public TopologyRuleCatalog Catalog { get; }
@@ -72,11 +76,37 @@ public sealed class TopologyWorkspace : Notifier
             _ruleSet = value;
             RaisePropertyChanged();
             RaisePropertyChanged(nameof(HasSessionChanges));
+            RaisePropertyChanged(nameof(CanReset));
             SettingsChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 
-    public bool HasSessionChanges => !DefaultRuleSet.Rules.Select(r => r).SequenceEqual(RuleSet.Rules);
+    /// <summary>
+    /// A rule's distances or kind settings differ from the app's. Switching rules on and off is not a change: every
+    /// rule starts off, so a check always has rules turned on.
+    /// </summary>
+    public bool HasSessionChanges => RuleSet.Rules.Any(r => !SameSettings(r, DefaultRule(r.Id)));
+
+    /// <summary>Anything differs from the app's rule set, switched-on rules included (Reset all has work to do).</summary>
+    public bool CanReset => !DefaultRuleSet.Rules.SequenceEqual(RuleSet.Rules);
+
+    /// <summary>The same distances and kind settings; whether the rules are on is not compared.</summary>
+    public static bool SameSettings(TopologyRule rule, TopologyRule? other)
+    {
+        if (ReferenceEquals(rule, other))
+            return true;
+
+        if (other is null)
+            return false;
+
+        var names = rule.Parameters.Names.ToHashSet(StringComparer.Ordinal);
+
+        return names.SetEquals(other.Parameters.Names)
+               && names.All(n => rule.Parameters.GetTexts(n).SequenceEqual(other.Parameters.GetTexts(n)))
+               && rule.Severities.Count == other.Severities.Count
+               && rule.Severities.All(s => other.Severities.TryGetValue(s.Key, out var severity) && severity == s.Value)
+               && rule.HiddenKinds.ToHashSet(StringComparer.Ordinal).SetEquals(other.HiddenKinds);
+    }
 
     public event EventHandler? SettingsChanged;
 

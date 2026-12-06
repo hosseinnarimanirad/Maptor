@@ -4918,4 +4918,19 @@
   <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
     <value>اس PMTiles فائل میں ویکٹر ٹائلیں ہیں۔ فی الحال صرف تصویروں والی PMTiles فائلیں (PNG، JPEG، WebP) کھولی جا سکتی ہیں۔</value>
   </data>
+  <data name="topology_check_noRules" xml:space="preserve">
+    <value>کوئی اصول فعال نہیں: ٹوپولوجی کے اصول میں جانچے جانے والے اصول فعال کریں۔</value>
+  </data>
+  <data name="topology_rules_search" xml:space="preserve">
+    <value>پرت یا اصول تلاش کریں</value>
+  </data>
+  <data name="topology_rules_shown" xml:space="preserve">
+    <value>{1} میں سے {0} اصول</value>
+  </data>
+  <data name="topology_rules_noMatch" xml:space="preserve">
+    <value>تلاش سے کوئی اصول میل نہیں کھاتا۔</value>
+  </data>
+  <data name="topology_rules_showSettings" xml:space="preserve">
+    <value>اصول کی ترتیبات دکھائیں یا چھپائیں</value>
+  </data>
 </root>

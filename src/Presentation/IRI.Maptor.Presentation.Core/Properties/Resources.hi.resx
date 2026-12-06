@@ -4918,4 +4918,19 @@
   <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
     <value>इस PMTiles फ़ाइल में वेक्टर टाइलें हैं। अभी केवल चित्रों वाली PMTiles फ़ाइलें (PNG, JPEG, WebP) खोली जा सकती हैं।</value>
   </data>
+  <data name="topology_check_noRules" xml:space="preserve">
+    <value>कोई नियम चालू नहीं है: टोपोलॉजी नियम में जाँचे जाने वाले नियम चालू करें।</value>
+  </data>
+  <data name="topology_rules_search" xml:space="preserve">
+    <value>परतें या नियम खोजें</value>
+  </data>
+  <data name="topology_rules_shown" xml:space="preserve">
+    <value>{1} में से {0} नियम</value>
+  </data>
+  <data name="topology_rules_noMatch" xml:space="preserve">
+    <value>खोज से कोई नियम मेल नहीं खाता।</value>
+  </data>
+  <data name="topology_rules_showSettings" xml:space="preserve">
+    <value>नियम की सेटिंग दिखाएँ या छिपाएँ</value>
+  </data>
 </root>

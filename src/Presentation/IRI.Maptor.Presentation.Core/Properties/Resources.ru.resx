@@ -4918,4 +4918,19 @@
   <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
     <value>Этот файл PMTiles содержит векторные тайлы. Пока можно открывать только файлы PMTiles с изображениями (PNG, JPEG, WebP).</value>
   </data>
+  <data name="topology_check_noRules" xml:space="preserve">
+    <value>Ни одно правило не включено: в разделе «Правила топологии» включите правила для проверки.</value>
+  </data>
+  <data name="topology_rules_search" xml:space="preserve">
+    <value>Поиск слоёв или правил</value>
+  </data>
+  <data name="topology_rules_shown" xml:space="preserve">
+    <value>{0} из {1} правил</value>
+  </data>
+  <data name="topology_rules_noMatch" xml:space="preserve">
+    <value>Нет правил, соответствующих поиску.</value>
+  </data>
+  <data name="topology_rules_showSettings" xml:space="preserve">
+    <value>Показать или скрыть настройки правила</value>
+  </data>
 </root>

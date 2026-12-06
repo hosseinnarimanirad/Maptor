@@ -4918,4 +4918,19 @@
   <data name="message_error_vectorPmTilesNotSupported" xml:space="preserve">
     <value>此 PMTiles 文件包含矢量瓦片。目前只能打开图片类 PMTiles 文件（PNG、JPEG、WebP）。</value>
   </data>
+  <data name="topology_check_noRules" xml:space="preserve">
+    <value>没有启用任何规则：请在“拓扑规则”中启用要检查的规则。</value>
+  </data>
+  <data name="topology_rules_search" xml:space="preserve">
+    <value>搜索图层或规则</value>
+  </data>
+  <data name="topology_rules_shown" xml:space="preserve">
+    <value>{1} 条规则中的 {0} 条</value>
+  </data>
+  <data name="topology_rules_noMatch" xml:space="preserve">
+    <value>没有与搜索匹配的规则。</value>
+  </data>
+  <data name="topology_rules_showSettings" xml:space="preserve">
+    <value>显示或隐藏规则的设置</value>
+  </data>
 </root>

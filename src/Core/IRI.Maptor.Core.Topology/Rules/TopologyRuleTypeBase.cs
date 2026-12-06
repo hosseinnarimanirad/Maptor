@@ -1,3 +1,4 @@
+using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Spatial.Analysis;
 using IRI.Maptor.Core.Topology.Findings;
 
@@ -33,6 +34,8 @@ public abstract class TopologyRuleTypeBase : ITopologyRuleType
     public bool NeedsLayerB { get; }
 
     public IReadOnlyList<string> Kinds { get; }
+
+    public virtual IReadOnlyList<string> KindsFor(GeometryType layerGeometry) => Kinds;
 
     public IssueSeverity DefaultSeverityOf(string kind)
         => _defaults.TryGetValue(kind, out var severity) ? severity : IssueSeverity.Warning;

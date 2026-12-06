@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows.Input;
 
 using IRI.Maptor.Core.Spatial.Analysis;
+using IRI.Maptor.Extensions;
 using IRI.Maptor.Core.Topology.Rules;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Core.Localization;
@@ -46,6 +47,9 @@ public sealed class TopologyKindRow : Notifier
         new TopologyFilterOption<TopologyKindSetting>(TopologyKindSetting.Info, TopologyMessages.SeverityText(IssueSeverity.Info)),
         new TopologyFilterOption<TopologyKindSetting>(TopologyKindSetting.Hidden, TopologyMessages.Text("topology_rules_hidden") ?? "Hidden"),
     };
+
+    /// <summary>The combo's items, in the language the row was built in (the rows are built again on a language switch).</summary>
+    public IReadOnlyList<TopologyFilterOption<TopologyKindSetting>> SettingOptions { get; } = Options;
 
     private TopologyKindSetting _setting;
 
@@ -134,6 +138,7 @@ public sealed class TopologyRuleRow : Notifier
         LayersText = rule.LayerB is null
             ? TopologyMessages.LayerName(ruleSet, rule.LayerA)
             : $"{TopologyMessages.LayerName(ruleSet, rule.LayerA)} → {TopologyMessages.LayerName(ruleSet, rule.LayerB)}";
+        SearchText = TopologyRulesPanelViewModel.ForSearch($"{Title} {LayersText} {rule.LayerA} {rule.LayerB}");
 
         foreach (var name in rule.Parameters.Names.OrderBy(n => n, StringComparer.Ordinal))
         {
@@ -143,7 +148,11 @@ public sealed class TopologyRuleRow : Notifier
                 Parameters.Add(new TopologyParameterRow(this, name, value));
         }
 
-        foreach (var kind in ruleType?.Kinds ?? Array.Empty<string>())
+        // only the kinds that can occur on layer A's geometry type (no ring problems on a point layer)
+        var layerA = ruleSet.FindLayer(rule.LayerA);
+        var kinds = ruleType is null ? Array.Empty<string>() : layerA is null ? ruleType.Kinds : ruleType.KindsFor(layerA.GeometryType);
+
+        foreach (var kind in kinds)
         {
             var setting = rule.IsHidden(kind)
                 ? TopologyKindSetting.Hidden
@@ -159,6 +168,45 @@ public sealed class TopologyRuleRow : Notifier
     public string Title { get; }
 
     public string LayersText { get; }
+
+    /// <summary>The title and layer names (shown and entity names) as the search compares them.</summary>
+    internal string SearchText { get; }
+
+    private bool _isExpanded;
+
+    /// <summary>The settings (distances, kinds) are shown; a rule starts collapsed, as one line.</summary>
+    public bool IsExpanded
+    {
+        get => _isExpanded;
+        set
+        {
+            if (value == _isExpanded)
+                return;
+
+            _isExpanded = value;
+            RaisePropertyChanged();
+            _owner.ExpandedChanged(Rule.Id, value);
+        }
+    }
+
+    private bool _isShown = true;
+
+    /// <summary>Matches the panel's search.</summary>
+    public bool IsShown
+    {
+        get => _isShown;
+        internal set
+        {
+            if (value == _isShown)
+                return;
+
+            _isShown = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    /// <summary>Sets the starting state without telling the panel (it is the panel that remembers it).</summary>
+    internal void Expand() => _isExpanded = true;
 
     public ObservableCollection<TopologyParameterRow> Parameters { get; } = new();
 
@@ -177,8 +225,8 @@ public sealed class TopologyRuleRow : Notifier
         }
     }
 
-    /// <summary>Differs from the app's rule set (shown with a dot).</summary>
-    public bool IsChanged => !ReferenceEquals(Rule, _owner.DefaultOf(Rule.Id));
+    /// <summary>Distances or kind settings differ from the app's (shown with a dot); being on is not a change.</summary>
+    public bool IsChanged => !TopologyWorkspace.SameSettings(Rule, _owner.DefaultOf(Rule.Id));
 
     internal void ParameterChanged(string name, double value) => Update(Rule.WithParameters(Rule.Parameters.With(name, value)));
 
@@ -211,14 +259,71 @@ public sealed class TopologyRulesPanelViewModel : Notifier
         {
             _workspace.ResetSettings();
             Load();
-        }, _ => _workspace.HasSessionChanges);
+        }, _ => _workspace.CanReset);
 
         Load();
+
+        // The rows hold their texts; build them again in the new language (from the session's rules, so changes stay).
+        LocalizationManager.Instance.LanguageChanged += Load;
     }
 
     public string Header => TopologyMessages.Format("topology_rules_header", _workspace.RuleSet.Key, _workspace.RuleSet.Version);
 
     public ObservableCollection<TopologyRuleRow> Rules { get; } = new();
+
+    /// <summary>The rules open in the panel, by id; kept when the rows are built again (language, Reset all).</summary>
+    private readonly HashSet<string> _expanded = new(StringComparer.Ordinal);
+
+    private string _search = string.Empty;
+
+    /// <summary>
+    /// Words to find in a rule's title or layer names (any order, each one must be there). Persian and Arabic forms of
+    /// ی and ک are the same, case and zero-width non-joiners are ignored.
+    /// </summary>
+    public string Search
+    {
+        get => _search;
+        set
+        {
+            _search = value ?? string.Empty;
+            RaisePropertyChanged();
+            ApplySearch();
+        }
+    }
+
+    public bool IsSearching => Search.Trim().Length > 0;
+
+    /// <summary>"3 of 41 rules", while searching.</summary>
+    public string ShownText => TopologyMessages.Format("topology_rules_shown", Rules.Count(r => r.IsShown), Rules.Count);
+
+    public bool HasNoMatch => IsSearching && Rules.Count > 0 && !Rules.Any(r => r.IsShown);
+
+    private IEnumerable<TopologyRuleRow> ShownRules => Rules.Where(r => r.IsShown);
+
+    /// <summary>Text as the search compares it.</summary>
+    internal static string ForSearch(string? text)
+        => (text ?? string.Empty).ArabicToFarsi().Replace("‌", " ").Replace("‎", string.Empty).ToLowerInvariant();
+
+    private void ApplySearch()
+    {
+        var words = ForSearch(Search).Split(new[] { ' ', '	' }, StringSplitOptions.RemoveEmptyEntries);
+
+        foreach (var row in Rules)
+            row.IsShown = words.All(w => row.SearchText.Contains(w));
+
+        RaisePropertyChanged(nameof(IsSearching));
+        RaisePropertyChanged(nameof(ShownText));
+        RaisePropertyChanged(nameof(HasNoMatch));
+        RaisePropertyChanged(nameof(AreAllEnabled));
+    }
+
+    internal void ExpandedChanged(string ruleId, bool isExpanded)
+    {
+        if (isExpanded)
+            _expanded.Add(ruleId);
+        else
+            _expanded.Remove(ruleId);
+    }
 
     public bool HasSessionChanges => _workspace.HasSessionChanges;
 
@@ -230,26 +335,28 @@ public sealed class TopologyRulesPanelViewModel : Notifier
     public ICommand ResetAllCommand { get; }
 
     /// <summary>
-    /// True when every rule is on, false when none is, null when some are. Setting it turns every rule on or off;
-    /// null (the mixed state) is only shown, never set.
+    /// True when every shown rule is on, false when none is, null when some are. Setting it turns every shown rule
+    /// on or off (while searching, only the rules found); null (the mixed state) is only shown, never set.
     /// </summary>
     public bool? AreAllEnabled
     {
         get
         {
-            if (Rules.Count == 0)
+            var shown = ShownRules.ToList();
+
+            if (shown.Count == 0)
                 return false;
 
-            var enabled = Rules.Count(r => r.IsEnabled);
+            var enabled = shown.Count(r => r.IsEnabled);
 
-            return enabled == Rules.Count ? true : enabled == 0 ? false : null;
+            return enabled == shown.Count ? true : enabled == 0 ? false : null;
         }
         set
         {
             if (value is null)
                 return;
 
-            foreach (var row in Rules)
+            foreach (var row in ShownRules.ToList())
                 row.IsEnabled = value.Value;
 
             RaisePropertyChanged();
@@ -274,7 +381,16 @@ public sealed class TopologyRulesPanelViewModel : Notifier
         Rules.Clear();
 
         foreach (var rule in _workspace.RuleSet.Rules)
-            Rules.Add(new TopologyRuleRow(this, rule, _workspace.Catalog.Find(rule.RuleTypeId), _workspace.RuleSet));
+        {
+            var row = new TopologyRuleRow(this, rule, _workspace.Catalog.Find(rule.RuleTypeId), _workspace.RuleSet);
+
+            if (_expanded.Contains(rule.Id))
+                row.Expand();
+
+            Rules.Add(row);
+        }
+
+        ApplySearch();
 
         RaisePropertyChanged(nameof(Header));
         RaisePropertyChanged(nameof(AreAllEnabled));

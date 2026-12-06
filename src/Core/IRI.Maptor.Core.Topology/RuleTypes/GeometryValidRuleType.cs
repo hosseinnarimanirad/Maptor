@@ -1,3 +1,4 @@
+using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Spatial.Analysis;
 using IRI.Maptor.Core.Spatial.Validation;
 using IRI.Maptor.Core.Topology.Findings;
@@ -22,6 +23,32 @@ public sealed class GeometryValidRuleType : TopologyRuleTypeBase
             .Select(k => (k.ToString(), k.IsFixedAutomatically() ? IssueSeverity.Info : IssueSeverity.Error))
             .ToArray())
     {
+    }
+
+    private static readonly GeometryIssueKind[] PointKinds =
+    {
+        GeometryIssueKind.NoGeometry, GeometryIssueKind.TooFewPoints, GeometryIssueKind.InvalidCoordinate, GeometryIssueKind.CoordinateOutOfRange,
+    };
+
+    /// <summary>
+    /// What <see cref="GeometryValidator"/> can find on this geometry type: rings only in polygons, repeated points
+    /// only in lines and polygons. Other types (collections, curves) keep every kind.
+    /// </summary>
+    public override IReadOnlyList<string> KindsFor(GeometryType layerGeometry)
+    {
+        IEnumerable<GeometryIssueKind>? kinds = layerGeometry switch
+        {
+            GeometryType.Point or GeometryType.MultiPoint => PointKinds,
+            GeometryType.LineString or GeometryType.MultiLineString => PointKinds.Append(GeometryIssueKind.RepeatedPoint),
+            _ => null,
+        };
+
+        if (kinds is null)
+            return Kinds;
+
+        var names = kinds.Select(k => k.ToString()).ToHashSet(StringComparer.Ordinal);
+
+        return Kinds.Where(names.Contains).ToList();
     }
 
     public override IEnumerable<TopologyFinding> Check(TopologyRuleContext context, CancellationToken cancellationToken)
