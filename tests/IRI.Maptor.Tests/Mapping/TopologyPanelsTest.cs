@@ -242,6 +242,113 @@ public class TopologyPanelsTest
     });
 
     [Fact]
+    public void MapFeatures_OnALiveLayer_UsesWhatIsLoaded_ThenAsksTheServerByIdOnly_NeverTheWholeLayer() => OnUiThread(async () =>
+    {
+        // towers 1 and 2 were loaded with the checked area; tower 7 is only on the server
+        var live = new LiveSource(
+            loaded: new[] { Tower(1, 51.0, 35.7), Tower(2, 51.001, 35.7) },
+            server: new[] { Tower(7, 51.2, 35.9) });
+
+        var towers = Layer("towers", live);
+        var workspace = new TopologyWorkspace(new TestMap(), Rules(), StandardRuleTypes.CreateCatalog(),
+            entity => entity == "Tower" ? new[] { towers } : Array.Empty<VectorLayer>());
+
+        var loadedOnly = await workspace.MapFeaturesAsync("Tower", new long[] { 1 });
+
+        Assert.Equal(1, Assert.Single(loadedOnly).Feature.Id);
+        Assert.Same(towers, loadedOnly[0].Layer);
+        Assert.Equal(0, live.QueryCalls);
+
+        var withServer = await workspace.MapFeaturesAsync("Tower", new long[] { 2, 7 });
+
+        Assert.Equal(new[] { 2, 7 }, withServer.Select(f => f.Feature.Id).OrderBy(id => id).ToArray());
+        Assert.Equal(1, live.QueryCalls);
+        Assert.Equal(new object?[] { 7L }, live.LastAskedIds);
+
+        Assert.Equal(0, live.FullReads);
+    });
+
+    [Fact]
+    public void FeatureSourceById_OnALiveLayer_NeverReadsTheWholeLayer_AndReturnsGeodeticCopies() => OnUiThread(async () =>
+    {
+        // what a fix preview asks for: the issue's features by id
+        var live = new LiveSource(
+            loaded: new[] { Tower(1, 51.0, 35.7) },
+            server: new[] { Tower(7, 51.2, 35.9) });
+
+        var source = new MapLayerFeatureSource(Layer("towers", live), "Tower");
+
+        var found = await source.GetFeaturesByIdsAsync(new long[] { 1, 7, 99 }, Array.Empty<string>(), CancellationToken.None);
+
+        Assert.Equal(new[] { 1, 7 }, found.Select(f => f.Id).OrderBy(id => id).ToArray());
+        Assert.All(found, f => Assert.Equal(SridHelper.GeodeticWGS84, f.TheGeometry.Srid));
+        Assert.Equal(51.2, found.Single(f => f.Id == 7).TheGeometry.Points[0].X, 9);
+
+        Assert.Equal(1, live.QueryCalls);
+        Assert.Equal(new object?[] { 7L, 99L }, live.LastAskedIds);
+        Assert.Equal(0, live.FullReads);
+
+        // the layer's own features are not changed by the geodetic copies
+        Assert.Equal(SridHelper.WebMercator, live.GetLoadedFeatures().Features.Single(f => f.Id == 1).TheGeometry.Srid);
+    });
+
+    /// <summary>A Live source: a whole-layer read would download everything, so it is counted; the server answers id queries.</summary>
+    private sealed class LiveSource(IEnumerable<Feature<Point>> loaded, IEnumerable<Feature<Point>> server)
+        : MemoryDataSource(loaded, resetIds: false), IRI.Maptor.Core.Persistence.Abstractions.IServerQueryableVectorDataSource
+    {
+        private readonly List<Feature<Point>> _server = server.ToList();
+
+        public int FullReads { get; private set; }
+
+        public int QueryCalls { get; private set; }
+
+        public IReadOnlyList<object?>? LastAskedIds { get; private set; }
+
+        public bool CanQueryServer => true;
+
+        public bool IsViewTruncated => false;
+
+        public event EventHandler<bool>? ViewTruncatedChanged { add { } remove { } }
+
+        public FeatureSet<Point> GetLoadedFeatures() => _webMercatorFeatureSet;
+
+        public override Task<FeatureSet<Point>> GetAsFeatureSetAsync(Geometry<Point>? geometry)
+        {
+            if (geometry is null)
+                FullReads++;
+
+            return base.GetAsFeatureSetAsync(geometry);
+        }
+
+        public Task<IRI.Maptor.Core.Persistence.Abstractions.FeatureQueryPage> QueryPageAsync(IRI.Maptor.Core.Spatial.Dtos.FeatureQueryDto query, CancellationToken cancellationToken = default)
+        {
+            QueryCalls++;
+
+            var filter = Assert.Single(query.Filters!);
+            Assert.Equal(IRI.Maptor.Core.Spatial.Dtos.FeatureFilterOperator.In, filter.Operator);
+            Assert.Equal("Id", filter.Field);
+
+            LastAskedIds = filter.Values;
+
+            var ids = filter.Values!.Select(v => Convert.ToInt64(v)).ToHashSet();
+
+            return Task.FromResult(new IRI.Maptor.Core.Persistence.Abstractions.FeatureQueryPage
+            {
+                Features = _server.Where(f => ids.Contains(f.Id)).ToList(),
+                PageSize = query.PageSize,
+            });
+        }
+
+        public Task<IRI.Maptor.Core.Spatial.Dtos.DistinctValuesDto> GetDistinctValuesAsync(string fieldName, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+        public Task<IRI.Maptor.Core.Spatial.Dtos.FieldStatisticsDto> GetFieldStatisticsAsync(string fieldName, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+        public Task<IRI.Maptor.Core.Spatial.Dtos.GroupStatisticsDto> GetGroupStatisticsAsync(string fieldName, string? sumFieldName, string? measureKind, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+        public Task<IRI.Maptor.Core.Spatial.Dtos.GeometryStatisticsDto> GetGeometryStatisticsAsync(string? measureKind, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+    }
+
+    [Fact]
     public void RulesPanel_AllRules_TurnsEveryRuleOffAndOn_AndShowsTheMixedState() => OnUiThread(() =>
     {
         var f = new Fixture();

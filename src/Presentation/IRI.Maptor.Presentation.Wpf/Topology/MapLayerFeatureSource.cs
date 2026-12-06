@@ -8,6 +8,7 @@ using System.Windows.Threading;
 using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Persistence.Abstractions;
+using IRI.Maptor.Core.Spatial.Dtos;
 using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Core.Topology.Checking;
@@ -91,9 +92,68 @@ public sealed class MapLayerFeatureSource : ILayerFeatureSource
 
         var wanted = new HashSet<long>(ids ?? throw new ArgumentNullException(nameof(ids)));
 
-        var features = await ReadAsync(null).ConfigureAwait(false);
+        if (wanted.Count == 0)
+            return Array.Empty<Feature<Point>>();
 
-        return features.Where(f => wanted.Contains(f.Id)).Select(ToGeodetic).ToList();
+        // by id, never the whole layer: a Live layer would download every feature to find these few
+        var features = await OnLayerThreadAsync(async () =>
+        {
+            var result = new List<Feature<Point>>();
+            var seen = new HashSet<int>();
+
+            foreach (var layer in _layers)
+            {
+                foreach (var feature in await FeaturesWithIdsAsync(layer, wanted))
+                {
+                    if (_layers.Count == 1 || seen.Add(feature.Id))
+                        result.Add(feature);
+                }
+            }
+
+            return (IReadOnlyList<Feature<Point>>)result;
+        }).ConfigureAwait(false);
+
+        cancellationToken.ThrowIfCancellationRequested();
+
+        return features.Select(ToGeodetic).ToList();
+    }
+
+    /// <summary>
+    /// The layer's own features with these ids (Web Mercator, as the layer holds them). A Live layer is never read whole:
+    /// its features already in memory are searched first, usually the checked area, and only the ids not found there are
+    /// asked from the server, in chunks (the server refuses an 'In' of more than 1,000 values). Call on the layer's thread.
+    /// </summary>
+    internal static async Task<IReadOnlyList<Feature<Point>>> FeaturesWithIdsAsync(VectorLayer layer, IReadOnlySet<long> wanted)
+    {
+        if (layer.DataSource is not IServerQueryableVectorDataSource { CanQueryServer: true } live)
+            return ((await layer.GetFeaturesAsync())?.Features ?? new List<Feature<Point>>()).Where(f => wanted.Contains(f.Id)).ToList();
+
+        var result = (live.GetLoadedFeatures()?.Features ?? new List<Feature<Point>>()).Where(f => wanted.Contains(f.Id)).ToList();
+
+        var missing = wanted.Except(result.Select(f => (long)f.Id)).ToList();
+
+        if (missing.Count == 0)
+            return result;
+
+        var keyField = layer.GetFields()?.FirstOrDefault(f => string.Equals(f.Name, "Id", StringComparison.OrdinalIgnoreCase))?.Name ?? "Id";
+
+        const int chunkSize = 200;
+
+        for (var i = 0; i < missing.Count; i += chunkSize)
+        {
+            var chunk = missing.Skip(i).Take(chunkSize).ToList();
+
+            var page = await live.QueryPageAsync(new FeatureQueryDto
+            {
+                Filters = new List<FeatureFilterDto> { new() { Field = keyField, Operator = FeatureFilterOperator.In, Values = chunk.Cast<object?>().ToList() } },
+                PageIndex = 0,
+                PageSize = chunk.Count,
+            });
+
+            result.AddRange(page.Features.Where(f => wanted.Contains(f.Id)));
+        }
+
+        return result;
     }
 
     /// <summary>
@@ -128,9 +188,8 @@ public sealed class MapLayerFeatureSource : ILayerFeatureSource
 
     public override string ToString() => $"{LayerName} as {EntityName} ({(IsLive ? "Live" : "Cache")})";
 
-    private async Task<IReadOnlyList<Feature<Point>>> ReadAsync(Geometry<Point>? webMercatorQuery)
-    {
-        async Task<IReadOnlyList<Feature<Point>>> Read()
+    private Task<IReadOnlyList<Feature<Point>>> ReadAsync(Geometry<Point>? webMercatorQuery)
+        => OnLayerThreadAsync(async () =>
         {
             var result = new List<Feature<Point>>();
             var seen = new HashSet<int>();
@@ -146,13 +205,16 @@ public sealed class MapLayerFeatureSource : ILayerFeatureSource
                 }
             }
 
-            return result;
-        }
+            return (IReadOnlyList<Feature<Point>>)result;
+        });
 
+    /// <summary>Runs <paramref name="read"/> on the thread that created this source: map layers are not thread-safe.</summary>
+    private async Task<T> OnLayerThreadAsync<T>(Func<Task<T>> read)
+    {
         if (_dispatcher.CheckAccess())
-            return await Read();
+            return await read();
 
-        return await _dispatcher.InvokeAsync(Read).Task.Unwrap().ConfigureAwait(false);
+        return await _dispatcher.InvokeAsync(read).Task.Unwrap().ConfigureAwait(false);
     }
 
     /// <summary>A copy of the feature with its geometry in geodetic WGS84.</summary>

@@ -199,18 +199,21 @@ public sealed class TopologyWorkspace : Notifier
         return result;
     }
 
-    /// <summary>The map layers' own features with these ids, for "show in attribute table".</summary>
+    /// <summary>
+    /// The map layers' own features with these ids, for "show in attribute table" and fixes. A Live layer is never read
+    /// whole (that downloads the entire layer from the server): its features already in memory are searched first,
+    /// usually the checked area, and only the ids not found there are asked from the server.
+    /// </summary>
     public async Task<IReadOnlyList<(VectorLayer Layer, Feature<Point> Feature)>> MapFeaturesAsync(string entityName, IReadOnlyCollection<long> ids)
     {
         var wanted = new HashSet<long>(ids);
         var found = new List<(VectorLayer, Feature<Point>)>();
 
-        foreach (var layer in MapLayersOf(entityName))
-        {
-            var set = await layer.GetFeaturesAsync();
+        if (wanted.Count == 0)
+            return found;
 
-            found.AddRange((set?.Features ?? new List<Feature<Point>>()).Where(f => wanted.Contains(f.Id)).Select(f => (layer, f)));
-        }
+        foreach (var layer in MapLayersOf(entityName))
+            found.AddRange((await MapLayerFeatureSource.FeaturesWithIdsAsync(layer, wanted)).Select(f => (layer, f)));
 
         return found;
     }

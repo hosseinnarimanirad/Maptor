@@ -108,18 +108,11 @@ public sealed class TopologyFixApplier : ITopologyFixTarget
         return mapped;
     }
 
+    // the workspace's lookup: a Live layer is not downloaded whole to find one feature
     private async Task<(VectorLayer Layer, Feature<Point> Feature)?> FindAsync(FeatureEdit edit)
     {
-        foreach (var layer in _workspace.MapLayersOf(edit.EntityName))
-        {
-            var set = await layer.GetFeaturesAsync();
+        var found = await _workspace.MapFeaturesAsync(edit.EntityName, new[] { edit.FeatureId });
 
-            var feature = (set?.Features ?? new List<Feature<Point>>()).FirstOrDefault(f => f.Id == edit.FeatureId);
-
-            if (feature is not null)
-                return (layer, feature);
-        }
-
-        return null;
+        return found.Count == 0 ? null : found[0];
     }
 }
