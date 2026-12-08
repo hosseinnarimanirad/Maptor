@@ -12,7 +12,7 @@
     "baseMap": "OSM_OpenStreetMap",
     "description": {
       "en": "The standard street map of the OpenStreetMap project, drawn from data mapped by volunteers around the world. The public tile server is meant for light use only.",
-      "fa": "نقشهٔ استاندارد راه‌ها از پروژهٔ OpenStreetMap که از داده‌های داوطلبان سراسر جهان ساخته می‌شود. سرور عمومی کاشی‌ها فقط برای استفادهٔ سبک است."
+      "fa": "نقشهٔ استاندارد راه‌ها از پروژهٔ OpenStreetMap که از داده‌های داوطلبان سراسر جهان ساخته می‌شود. سرور عمومی تایل‌ها فقط برای استفادهٔ سبک است."
     }
   },
   {
@@ -80,7 +80,7 @@
     },
     "description": {
       "en": "NASA's picture of the whole Earth with shaded relief and sea-floor depth. It has tiles up to zoom level 8, so it suits world and continent views.",
-      "fa": "تصویر ناسا از کل زمین با سایه‌روشن ناهمواری و عمق بستر دریا. کاشی‌های آن تا سطح بزرگ‌نمایی ۸ است و برای نمای جهان و قاره مناسب است."
+      "fa": "تصویر ناسا از کل زمین با سایه‌روشن ناهمواری و عمق بستر دریا. تایل‌های آن تا سطح بزرگ‌نمایی ۸ است و برای نمای جهان و قاره مناسب است."
     }
   },
   {
@@ -98,7 +98,7 @@
     },
     "description": {
       "en": "City lights of the Earth at night, from the VIIRS instrument (2012). It has tiles up to zoom level 8.",
-      "fa": "نور شهرهای زمین در شب، از سنجندهٔ VIIRS (سال ۲۰۱۲). کاشی‌های آن تا سطح بزرگ‌نمایی ۸ است."
+      "fa": "نور شهرهای زمین در شب، از سنجندهٔ VIIRS (سال ۲۰۱۲). تایل‌های آن تا سطح بزرگ‌نمایی ۸ است."
     }
   },
   {
@@ -116,7 +116,7 @@
     },
     "description": {
       "en": "The topographic base map of the U.S. National Map. Detailed inside the United States, general elsewhere; tiles up to zoom level 16.",
-      "fa": "نقشهٔ پایهٔ توپوگرافی National Map ایالات متحده. در داخل آمریکا پرجزئیات و در جاهای دیگر کلی است؛ کاشی‌ها تا سطح ۱۶."
+      "fa": "نقشهٔ پایهٔ توپوگرافی National Map ایالات متحده. در داخل آمریکا پرجزئیات و در جاهای دیگر کلی است؛ تایل‌ها تا سطح ۱۶."
     }
   },
   {
@@ -134,7 +134,7 @@
     },
     "description": {
       "en": "Aerial and satellite imagery of the U.S. National Map. Detailed inside the United States; tiles up to zoom level 16.",
-      "fa": "تصاویر هوایی و ماهواره‌ای National Map ایالات متحده. در داخل آمریکا پرجزئیات است؛ کاشی‌ها تا سطح ۱۶."
+      "fa": "تصاویر هوایی و ماهواره‌ای National Map ایالات متحده. در داخل آمریکا پرجزئیات است؛ تایل‌ها تا سطح ۱۶."
     }
   },
   {
