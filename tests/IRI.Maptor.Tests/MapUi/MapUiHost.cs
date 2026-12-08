@@ -50,6 +50,9 @@ internal sealed class MapUiHost
 
     public MapViewer Map { get; private set; } = null!;
 
+    /// <summary>The grid that holds the map alone: a check adds here what an application lays over its map.</summary>
+    public System.Windows.Controls.Grid MapArea { get; private set; } = null!;
+
     private System.Windows.Controls.StackPanel _strip = null!;
 
     /// <summary>Puts <paramref name="element"/> in a strip above the map, as an application's toolbar.</summary>
@@ -133,7 +136,12 @@ internal sealed class MapUiHost
         System.Windows.Controls.DockPanel.SetDock(_strip, System.Windows.Controls.Dock.Top);
 
         layout.Children.Add(_strip);
-        layout.Children.Add(Map);
+        // the map in a grid of its own, so that a check can lay a panel over it as an application does
+        MapArea = new System.Windows.Controls.Grid();
+
+        MapArea.Children.Add(Map);
+
+        layout.Children.Add(MapArea);
 
         _window = new Window
         {
