@@ -558,15 +558,18 @@ public class TopologyPanelsTest
         // by layer
         panel.IsByLayer = true;
         Assert.False(panel.IsByRule);
-        Assert.Equal(new[] { "Tower", "Route", "Pole" }, panel.Groups.Select(g => g.Title));
+        // sorted by layer name, not in the rule set's order
+        Assert.Equal(new[] { "Pole", "Route", "Tower" }, panel.Groups.Select(g => g.Title));
         Assert.All(panel.Groups, g => Assert.True(g.HasHeader));
-        Assert.Equal(new[] { "t.towersValid", "t.onRoute" }, panel.Groups[0].Rows.Select(r => r.Rule.Id));
-        Assert.Equal(new[] { "t.routesValid", "t.onRoute" }, panel.Groups[1].Rows.Select(r => r.Rule.Id));
 
-        var onRoute = panel.Groups[0].Rows[1];
+        var towers = panel.Groups.Single(g => g.Title == "Tower");
+        Assert.Equal(new[] { "t.towersValid", "t.onRoute" }, towers.Rows.Select(r => r.Rule.Id));
+        Assert.Equal(new[] { "t.routesValid", "t.onRoute" }, panel.Groups.Single(g => g.Title == "Route").Rows.Select(r => r.Rule.Id));
+
+        var onRoute = towers.Rows[1];
         Assert.Equal(onRoute.Title, onRoute.Caption);
         Assert.Equal(onRoute.LayersText, onRoute.SubCaption);
-        Assert.False(panel.Groups[0].Rows[0].HasSubCaption);
+        Assert.False(towers.Rows[0].HasSubCaption);
 
         panel.IsByRule = false;   // the unchecked radio button of the pair: nothing happens
         Assert.True(panel.IsByLayer);

@@ -502,7 +502,7 @@ public sealed class TopologyRulesPanelViewModel : Notifier
                 .Select(g => ($"rule:{g.First().Rule.MessageKeyPrefix ?? g.First().Rule.RuleTypeId}", g.Key, g.ToList()))
                 .ToList();
 
-    /// <summary>One group per layer a rule reads (its first or its second), in the order the layers first come.</summary>
+    /// <summary>One group per layer a rule reads (its first or its second), sorted by the layer's shown name.</summary>
     private List<(string Key, string Title, List<TopologyRuleRow> Rows)> ByLayer()
     {
         var groups = new List<(string Key, string Title, List<TopologyRuleRow> Rows)>();
@@ -523,7 +523,8 @@ public sealed class TopologyRulesPanelViewModel : Notifier
             }
         }
 
-        return groups;
+        // by name, so a layer is found where the eye looks for it (the rule set's own order means nothing to the user)
+        return groups.OrderBy(g => g.Title, StringComparer.CurrentCulture).ToList();
     }
 
     /// <summary>The rules open in the panel, by id; kept when the rows are built again (language, Reset all).</summary>

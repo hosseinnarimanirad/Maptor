@@ -57,7 +57,7 @@
                                    Visibility="{Binding IsFiltering, Converter={StaticResource topologyVisible}}"/>
                         <TextBlock Text="{Binding EnabledText}" Style="{StaticResource topologyNote}" Margin="0"/>
                     </StackPanel>
-                    <CheckBox IsChecked="{Binding AreAllEnabled}"
+                    <CheckBox IsChecked="{Binding AreAllEnabled}" Style="{StaticResource IRI.Maptor.Styles.CheckBox.Circle}"
                               Content="{Binding [topology_issues_allRules], Source={StaticResource Localization}}"/>
                 </DockPanel>
 
@@ -79,7 +79,8 @@
                                     Visibility="{Binding IsShown, Converter={StaticResource topologyVisible}}">
                                 <StackPanel>
                                     <DockPanel Visibility="{Binding HasHeader, Converter={StaticResource topologyVisible}}">
-                                        <CheckBox DockPanel.Dock="Left" IsChecked="{Binding AreAllEnabled}" VerticalAlignment="Top" Margin="0,2,6,0"/>
+                                        <CheckBox DockPanel.Dock="Left" IsChecked="{Binding AreAllEnabled}" VerticalAlignment="Top" Margin="0,1,6,0"
+                                                  Style="{StaticResource IRI.Maptor.Styles.CheckBox.Circle}"/>
                                         <ToggleButton IsChecked="{Binding IsOpen}" Style="{StaticResource topologyRuleHeader}">
                                             <DockPanel>
                                                 <TextBlock DockPanel.Dock="Right" Text="{Binding CountText}" Style="{StaticResource topologyNote}"
@@ -106,7 +107,8 @@
                                                 <!--one line per rule: on/off, then its caption, which opens the settings-->
                                                 <StackPanel Margin="0,2" Visibility="{Binding IsShown, Converter={StaticResource topologyVisible}}">
                                                     <DockPanel>
-                                                        <CheckBox DockPanel.Dock="Left" IsChecked="{Binding IsEnabled}" VerticalAlignment="Top" Margin="0,2,6,0"/>
+                                                        <CheckBox DockPanel.Dock="Left" IsChecked="{Binding IsEnabled}" VerticalAlignment="Top" Margin="0,1,6,0"
+                                                                  Style="{StaticResource IRI.Maptor.Styles.CheckBox.Circle}"/>
                                                         <ToggleButton IsChecked="{Binding IsExpanded}" Style="{StaticResource topologyRuleHeader}"
                                                                       ToolTip="{Binding [topology_rules_showSettings], Source={StaticResource Localization}}">
                                                             <DockPanel>

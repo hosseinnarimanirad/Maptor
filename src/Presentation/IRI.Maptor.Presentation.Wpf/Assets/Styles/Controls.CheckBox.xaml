@@ -28,4 +28,62 @@
         <Setter Property="Margin" Value="2"/>
     </Style>
 
+    <!--A round check box (2026-12-09, the Topology rules): for lists where each row is switched on or off, so the
+        marks read as "on" dots down the side. Off: a grey ring. On: an accent disc with a white tick. Some on (null):
+        an accent disc with a white bar. The glyphs are drawn left to right in every language (a mirrored tick reads
+        wrong).-->
+    <Style x:Key="IRI.Maptor.Styles.CheckBox.Circle" TargetType="CheckBox" BasedOn="{StaticResource IRI.Maptor.Styles.CheckBox.Normal}">
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Grid Background="Transparent" SnapsToDevicePixels="True">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Width="18" Height="18" VerticalAlignment="Center" FlowDirection="LeftToRight">
+                            <Ellipse x:Name="disc" Width="16" Height="16" StrokeThickness="1.5"
+                                     Stroke="{DynamicResource MahApps.Brushes.Gray5}" Fill="Transparent"/>
+                            <Path x:Name="tick" Data="M 4.6,9.2 L 7.6,12 L 13.2,6.2" Stroke="White" StrokeThickness="1.8"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Collapsed"/>
+                            <Path x:Name="bar" Data="M 5.5,9 L 12.5,9" Stroke="White" StrokeThickness="1.8"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
+                        </Grid>
+                        <ContentPresenter x:Name="content" Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center"
+                                          RecognizesAccessKey="True"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="HasContent" Value="False">
+                            <Setter TargetName="content" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="disc" Property="Stroke" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="disc" Property="Stroke" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                            <Setter TargetName="disc" Property="StrokeThickness" Value="2"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="disc" Property="Fill" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                            <Setter TargetName="disc" Property="Stroke" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                            <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="{x:Null}">
+                            <Setter TargetName="disc" Property="Fill" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                            <Setter TargetName="disc" Property="Stroke" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                            <Setter TargetName="bar" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 </ResourceDictionary>
