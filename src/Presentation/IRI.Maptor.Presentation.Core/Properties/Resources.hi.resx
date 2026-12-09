@@ -4948,4 +4948,19 @@
   <data name="login_progress_timedOut" xml:space="preserve">
     <value>सर्वर ने {0} सेकंड में जवाब नहीं दिया।</value>
   </data>
+  <data name="topology_rules_groupCount" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="topology_rules_enabledCount" xml:space="preserve">
+    <value>{1} में से {0} नियम चालू</value>
+  </data>
+  <data name="topology_rules_onlyEnabled" xml:space="preserve">
+    <value>केवल चालू</value>
+  </data>
+  <data name="topology_rules_byRule" xml:space="preserve">
+    <value>नियम के अनुसार</value>
+  </data>
+  <data name="topology_rules_byLayer" xml:space="preserve">
+    <value>परत के अनुसार</value>
+  </data>
 </root>

@@ -4948,4 +4948,19 @@
   <data name="login_progress_timedOut" xml:space="preserve">
     <value>服务器在 {0} 秒内未响应。</value>
   </data>
+  <data name="topology_rules_groupCount" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="topology_rules_enabledCount" xml:space="preserve">
+    <value>已启用 {0} / {1} 条规则</value>
+  </data>
+  <data name="topology_rules_onlyEnabled" xml:space="preserve">
+    <value>仅已启用</value>
+  </data>
+  <data name="topology_rules_byRule" xml:space="preserve">
+    <value>按规则</value>
+  </data>
+  <data name="topology_rules_byLayer" xml:space="preserve">
+    <value>按图层</value>
+  </data>
 </root>

@@ -4948,4 +4948,19 @@
   <data name="login_progress_timedOut" xml:space="preserve">
     <value>لم يستجب الخادم خلال {0} ثانية.</value>
   </data>
+  <data name="topology_rules_groupCount" xml:space="preserve">
+    <value>{0} من {1}</value>
+  </data>
+  <data name="topology_rules_enabledCount" xml:space="preserve">
+    <value>{0} من {1} قاعدة مفعّلة</value>
+  </data>
+  <data name="topology_rules_onlyEnabled" xml:space="preserve">
+    <value>المفعّلة فقط</value>
+  </data>
+  <data name="topology_rules_byRule" xml:space="preserve">
+    <value>حسب القاعدة</value>
+  </data>
+  <data name="topology_rules_byLayer" xml:space="preserve">
+    <value>حسب الطبقة</value>
+  </data>
 </root>

@@ -472,6 +472,105 @@ public class TopologyPanelsTest
         return Task.CompletedTask;
     });
 
+    /// <summary>
+    /// The Rules panel's groups (2026-12-09): by rule, the rules with one title share a header and are told apart by
+    /// their layers (a title with one rule is a card of its own); by layer, a rule between two layers is under both. A
+    /// group's box switches its rules, a search opens the groups found, and "only on" lists what the next check runs.
+    /// </summary>
+    [Fact]
+    public void RulesPanel_GroupsByRuleOrLayer_AndAGroupSwitchesItsRules() => OnUiThread(() =>
+    {
+        var ruleSet = new TopologyRuleSet("t", 1,
+            new[] { new TopologyLayer("Tower", GeometryType.Point), new TopologyLayer("Route", GeometryType.LineString), new TopologyLayer("Pole", GeometryType.Point) },
+            new[]
+            {
+                new TopologyRule("t.towersValid", GeometryValidRuleType.TypeId, "Tower"),
+                new TopologyRule("t.routesValid", GeometryValidRuleType.TypeId, "Route"),
+                new TopologyRule("t.polesValid", GeometryValidRuleType.TypeId, "Pole"),
+                new TopologyRule("t.onRoute", PointOnLineRuleType.TypeId, "Tower", "Route"),
+            });
+        var workspace = new TopologyWorkspace(new TestMap(), ruleSet, StandardRuleTypes.CreateCatalog(), _ => Array.Empty<VectorLayer>());
+        var panel = new TopologyRulesPanelViewModel(workspace);
+
+        // by rule
+        Assert.True(panel.IsByRule);
+        Assert.Equal(2, panel.Groups.Count);
+
+        var valid = panel.Groups[0];
+        var single = panel.Groups[1];
+
+        Assert.True(valid.HasHeader);
+        Assert.False(valid.IsOpen);
+        Assert.Equal(new[] { "Tower", "Route", "Pole" }, valid.Rows.Select(r => r.Caption));
+        Assert.All(valid.Rows, r => Assert.False(r.HasSubCaption));
+
+        Assert.False(single.HasHeader);
+        Assert.True(single.IsOpen);
+        Assert.True(single.Rows[0].IsStandalone);
+        Assert.Equal(single.Rows[0].Title, single.Rows[0].Caption);
+        Assert.Equal(single.Rows[0].LayersText, single.Rows[0].SubCaption);
+
+        // a group's box and count
+        Assert.False(valid.AreAllEnabled);
+
+        valid.Rows[0].IsEnabled = true;
+        Assert.Null(valid.AreAllEnabled);
+        Assert.Equal(TopologyMessages.Format("topology_rules_groupCount", 1, 3), valid.CountText);
+
+        valid.AreAllEnabled = true;
+        Assert.True(valid.AreAllEnabled);
+        Assert.Equal(new[] { "t.towersValid", "t.routesValid", "t.polesValid" }, workspace.RuleSet.Rules.Where(r => r.Enabled).Select(r => r.Id));
+        Assert.Equal(TopologyMessages.Format("topology_rules_enabledCount", 3, 4), panel.EnabledText);
+        Assert.Null(panel.AreAllEnabled);
+
+        // a search opens the groups found; closing one by hand lasts until the search changes
+        panel.Search = "pole";
+        Assert.True(valid.IsOpen);
+        Assert.True(valid.IsShown);
+        Assert.False(single.IsShown);
+        Assert.Equal(new[] { "t.polesValid" }, valid.Rows.Where(r => r.IsShown).Select(r => r.Rule.Id));
+
+        valid.IsOpen = false;
+        Assert.False(valid.IsOpen);
+
+        panel.Search = "";
+        Assert.False(valid.IsOpen);
+
+        // only the rules that are on
+        panel.OnlyEnabled = true;
+        Assert.True(panel.IsFiltering);
+        Assert.True(valid.IsOpen);
+        Assert.False(single.IsShown);
+
+        panel.OnlyEnabled = false;
+        Assert.True(single.IsShown);
+
+        // a group opened by hand stays open when the rows are built again
+        valid.IsOpen = true;
+
+        // by layer
+        panel.IsByLayer = true;
+        Assert.False(panel.IsByRule);
+        Assert.Equal(new[] { "Tower", "Route", "Pole" }, panel.Groups.Select(g => g.Title));
+        Assert.All(panel.Groups, g => Assert.True(g.HasHeader));
+        Assert.Equal(new[] { "t.towersValid", "t.onRoute" }, panel.Groups[0].Rows.Select(r => r.Rule.Id));
+        Assert.Equal(new[] { "t.routesValid", "t.onRoute" }, panel.Groups[1].Rows.Select(r => r.Rule.Id));
+
+        var onRoute = panel.Groups[0].Rows[1];
+        Assert.Equal(onRoute.Title, onRoute.Caption);
+        Assert.Equal(onRoute.LayersText, onRoute.SubCaption);
+        Assert.False(panel.Groups[0].Rows[0].HasSubCaption);
+
+        panel.IsByRule = false;   // the unchecked radio button of the pair: nothing happens
+        Assert.True(panel.IsByLayer);
+
+        panel.IsByRule = true;
+        Assert.Equal(2, panel.Groups.Count);
+        Assert.True(panel.Groups[0].IsOpen);
+
+        return Task.CompletedTask;
+    });
+
     [Fact]
     public void RulesPanel_ReadsPersianDigits_AndRefusesBadNumbers() => OnUiThread(() =>
     {

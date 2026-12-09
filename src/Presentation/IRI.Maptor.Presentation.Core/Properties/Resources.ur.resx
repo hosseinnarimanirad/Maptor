@@ -4948,4 +4948,19 @@
   <data name="login_progress_timedOut" xml:space="preserve">
     <value>سرور نے {0} سیکنڈ میں جواب نہیں دیا۔</value>
   </data>
+  <data name="topology_rules_groupCount" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="topology_rules_enabledCount" xml:space="preserve">
+    <value>{1} میں سے {0} اصول فعال</value>
+  </data>
+  <data name="topology_rules_onlyEnabled" xml:space="preserve">
+    <value>صرف فعال</value>
+  </data>
+  <data name="topology_rules_byRule" xml:space="preserve">
+    <value>اصول کے لحاظ سے</value>
+  </data>
+  <data name="topology_rules_byLayer" xml:space="preserve">
+    <value>پرت کے لحاظ سے</value>
+  </data>
 </root>

@@ -5007,4 +5007,19 @@
   <data name="login_progress_timedOut" xml:space="preserve">
     <value>سرور در {0} ثانیه پاسخ نداد.</value>
   </data>
+  <data name="topology_rules_groupCount" xml:space="preserve">
+    <value>{0} از {1}</value>
+  </data>
+  <data name="topology_rules_enabledCount" xml:space="preserve">
+    <value>{0} از {1} قاعده روشن</value>
+  </data>
+  <data name="topology_rules_onlyEnabled" xml:space="preserve">
+    <value>فقط روشن‌ها</value>
+  </data>
+  <data name="topology_rules_byRule" xml:space="preserve">
+    <value>بر اساس قاعده</value>
+  </data>
+  <data name="topology_rules_byLayer" xml:space="preserve">
+    <value>بر اساس لایه</value>
+  </data>
 </root>

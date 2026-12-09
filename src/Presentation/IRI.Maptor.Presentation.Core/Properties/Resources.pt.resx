@@ -4948,4 +4948,19 @@
   <data name="login_progress_timedOut" xml:space="preserve">
     <value>O servidor não respondeu em {0} segundos.</value>
   </data>
+  <data name="topology_rules_groupCount" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="topology_rules_enabledCount" xml:space="preserve">
+    <value>{0} de {1} regras ativadas</value>
+  </data>
+  <data name="topology_rules_onlyEnabled" xml:space="preserve">
+    <value>Só ativadas</value>
+  </data>
+  <data name="topology_rules_byRule" xml:space="preserve">
+    <value>Por regra</value>
+  </data>
+  <data name="topology_rules_byLayer" xml:space="preserve">
+    <value>Por camada</value>
+  </data>
 </root>

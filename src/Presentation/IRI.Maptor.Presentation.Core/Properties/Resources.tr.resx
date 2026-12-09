@@ -4948,4 +4948,19 @@
   <data name="login_progress_timedOut" xml:space="preserve">
     <value>Sunucu {0} saniye içinde yanıt vermedi.</value>
   </data>
+  <data name="topology_rules_groupCount" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="topology_rules_enabledCount" xml:space="preserve">
+    <value>{1} kuraldan {0} açık</value>
+  </data>
+  <data name="topology_rules_onlyEnabled" xml:space="preserve">
+    <value>Yalnızca açık</value>
+  </data>
+  <data name="topology_rules_byRule" xml:space="preserve">
+    <value>Kurala göre</value>
+  </data>
+  <data name="topology_rules_byLayer" xml:space="preserve">
+    <value>Katmana göre</value>
+  </data>
 </root>

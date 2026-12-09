@@ -172,6 +172,30 @@ public sealed class TopologyRuleRow : Notifier
     /// <summary>The title and layer names (shown and entity names) as the search compares them.</summary>
     internal string SearchText { get; }
 
+    /// <summary>The line the row shows: the layers under a rule's header, the rule's title elsewhere.</summary>
+    public string Caption { get; private set; } = string.Empty;
+
+    /// <summary>A second, dimmed line (the layers, when the caption is the title and they are not said by the group).</summary>
+    public string SubCaption { get; private set; } = string.Empty;
+
+    public bool HasSubCaption => SubCaption.Length > 0;
+
+    /// <summary>The only rule of its kind: shown as a card of its own, with no group header above it.</summary>
+    public bool IsStandalone { get; private set; }
+
+    /// <summary>Sets what the row shows in the panel's current grouping.</summary>
+    internal void Present(string caption, string subCaption, bool isStandalone)
+    {
+        Caption = caption;
+        SubCaption = subCaption;
+        IsStandalone = isStandalone;
+
+        RaisePropertyChanged(nameof(Caption));
+        RaisePropertyChanged(nameof(SubCaption));
+        RaisePropertyChanged(nameof(HasSubCaption));
+        RaisePropertyChanged(nameof(IsStandalone));
+    }
+
     private bool _isExpanded;
 
     /// <summary>The settings (distances, kinds) are shown; a rule starts collapsed, as one line.</summary>
@@ -244,8 +268,107 @@ public sealed class TopologyRuleRow : Notifier
 }
 
 /// <summary>
+/// The rules under one header of the Rules panel: every rule with the same title (one per layer), or every rule that
+/// reads one layer. Its box turns its shown rules on or off together.
+/// </summary>
+public sealed class TopologyRuleGroup : Notifier
+{
+    private readonly TopologyRulesPanelViewModel _owner;
+
+    internal TopologyRuleGroup(TopologyRulesPanelViewModel owner, string key, string title, IReadOnlyList<TopologyRuleRow> rows, bool hasHeader, bool isExpanded)
+    {
+        _owner = owner;
+        Key = key;
+        Title = title;
+        Rows = rows;
+        HasHeader = hasHeader;
+        _isExpanded = isExpanded;
+    }
+
+    /// <summary>Names the group across rebuilds (language, Reset all, the other grouping and back).</summary>
+    internal string Key { get; }
+
+    public string Title { get; }
+
+    public IReadOnlyList<TopologyRuleRow> Rows { get; }
+
+    /// <summary>False for a rule that is the only one with its title: its row is the whole card.</summary>
+    public bool HasHeader { get; }
+
+    private bool _isExpanded;
+
+    private bool _isClosedWhileFiltering;
+
+    /// <summary>
+    /// The rows are shown. While the panel is searching or showing only the rules that are on, a group is open (what
+    /// was found is in sight) unless it is closed by hand; that does not change how it is left afterwards.
+    /// </summary>
+    public bool IsOpen
+    {
+        get => !HasHeader || (_owner.IsFiltering ? !_isClosedWhileFiltering : _isExpanded);
+        set
+        {
+            if (value == IsOpen)
+                return;
+
+            if (_owner.IsFiltering)
+            {
+                _isClosedWhileFiltering = !value;
+            }
+            else
+            {
+                _isExpanded = value;
+                _owner.GroupOpenChanged(Key, value);
+            }
+
+            RaisePropertyChanged();
+        }
+    }
+
+    /// <summary>At least one of its rules matches the panel's filters.</summary>
+    public bool IsShown => Rows.Any(r => r.IsShown);
+
+    /// <summary>"3 of 7": the rules that are on, of all the group's rules.</summary>
+    public string CountText => TopologyMessages.Format("topology_rules_groupCount", Rows.Count(r => r.IsEnabled), Rows.Count);
+
+    /// <summary>As the panel's "All rules", for the group's shown rules: true, false, or null when only some are on.</summary>
+    public bool? AreAllEnabled
+    {
+        get => TopologyRulesPanelViewModel.AllEnabled(Rows.Where(r => r.IsShown));
+        set
+        {
+            if (value is null)
+                return;
+
+            foreach (var row in Rows.Where(r => r.IsShown).ToList())
+                row.IsEnabled = value.Value;
+
+            RaisePropertyChanged();
+        }
+    }
+
+    /// <summary>The filters changed: every group opens again on what was found.</summary>
+    internal void FiltersChanged()
+    {
+        _isClosedWhileFiltering = false;
+        Refresh();
+    }
+
+    /// <summary>A rule was switched or the filters moved: the box, the count and whether the group shows.</summary>
+    internal void Refresh()
+    {
+        RaisePropertyChanged(nameof(IsShown));
+        RaisePropertyChanged(nameof(IsOpen));
+        RaisePropertyChanged(nameof(CountText));
+        RaisePropertyChanged(nameof(AreAllEnabled));
+    }
+}
+
+/// <summary>
 /// The Rules panel (doc 05 §6): every rule of the app's set, what it reads, its distances and its kinds' settings. The
-/// expert's changes last this session only (D50); Reset all returns to the app's values.
+/// expert's changes last this session only (D50); Reset all returns to the app's values. The rules are listed in
+/// groups (2026-12-09): by rule (one header per title, its layers below) or by layer (every rule that reads the layer;
+/// a rule between two layers is under both).
 /// </summary>
 public sealed class TopologyRulesPanelViewModel : Notifier
 {
@@ -269,7 +392,139 @@ public sealed class TopologyRulesPanelViewModel : Notifier
 
     public string Header => TopologyMessages.Format("topology_rules_header", _workspace.RuleSet.Key, _workspace.RuleSet.Version);
 
+    /// <summary>Every rule, in the rule set's order; <see cref="Groups"/> is what the panel lists.</summary>
     public ObservableCollection<TopologyRuleRow> Rules { get; } = new();
+
+    public ObservableCollection<TopologyRuleGroup> Groups { get; } = new();
+
+    /// <summary>Groups opened or closed by hand, by key; a group not here starts open when one of its rules is on.</summary>
+    private readonly Dictionary<string, bool> _groupOpen = new(StringComparer.Ordinal);
+
+    private bool _isByLayer;
+
+    /// <summary>Group by layer ("what is checked on this layer?") and not by rule ("where is this rule on?").</summary>
+    public bool IsByLayer
+    {
+        get => _isByLayer;
+        set
+        {
+            if (value == _isByLayer)
+                return;
+
+            _isByLayer = value;
+            RaisePropertyChanged();
+            RaisePropertyChanged(nameof(IsByRule));
+            BuildGroups();
+        }
+    }
+
+    /// <summary>The other choice of the pair; setting it false does nothing (the pair is two radio buttons).</summary>
+    public bool IsByRule
+    {
+        get => !_isByLayer;
+        set
+        {
+            if (value)
+                IsByLayer = false;
+        }
+    }
+
+    private bool _onlyEnabled;
+
+    /// <summary>
+    /// Lists only the rules that are on: what the next check runs. A rule switched off stays in sight until the filter
+    /// is applied again, so it can be switched back.
+    /// </summary>
+    public bool OnlyEnabled
+    {
+        get => _onlyEnabled;
+        set
+        {
+            if (value == _onlyEnabled)
+                return;
+
+            _onlyEnabled = value;
+            RaisePropertyChanged();
+            ApplySearch();
+        }
+    }
+
+    /// <summary>The list is narrowed, by the search or to the rules that are on.</summary>
+    public bool IsFiltering => IsSearching || OnlyEnabled;
+
+    /// <summary>"5 of 41 rules on", always shown.</summary>
+    public string EnabledText => TopologyMessages.Format("topology_rules_enabledCount", Rules.Count(r => r.IsEnabled), Rules.Count);
+
+    internal void GroupOpenChanged(string key, bool isOpen) => _groupOpen[key] = isOpen;
+
+    internal static bool? AllEnabled(IEnumerable<TopologyRuleRow> rows)
+    {
+        var all = rows.ToList();
+
+        if (all.Count == 0)
+            return false;
+
+        var enabled = all.Count(r => r.IsEnabled);
+
+        return enabled == all.Count ? true : enabled == 0 ? false : null;
+    }
+
+    private void BuildGroups()
+    {
+        Groups.Clear();
+
+        var groups = _isByLayer ? ByLayer() : ByRule();
+
+        foreach (var (key, title, rows) in groups)
+        {
+            // by rule, a title with one rule needs no header
+            var hasHeader = _isByLayer || rows.Count > 1;
+
+            foreach (var row in rows)
+            {
+                if (_isByLayer)
+                    row.Present(row.Title, row.Rule.LayerB is null ? string.Empty : row.LayersText, isStandalone: false);
+                else if (hasHeader)
+                    row.Present(row.LayersText, string.Empty, isStandalone: false);
+                else
+                    row.Present(row.Title, row.LayersText, isStandalone: true);
+            }
+
+            var isOpen = _groupOpen.TryGetValue(key, out var chosen) ? chosen : rows.Any(r => r.IsEnabled);
+
+            Groups.Add(new TopologyRuleGroup(this, key, title, rows, hasHeader, isOpen));
+        }
+    }
+
+    /// <summary>One group per rule title, in the order the titles first come in the rule set.</summary>
+    private List<(string Key, string Title, List<TopologyRuleRow> Rows)> ByRule()
+        => Rules.GroupBy(r => r.Title, StringComparer.Ordinal)
+                .Select(g => ($"rule:{g.First().Rule.MessageKeyPrefix ?? g.First().Rule.RuleTypeId}", g.Key, g.ToList()))
+                .ToList();
+
+    /// <summary>One group per layer a rule reads (its first or its second), in the order the layers first come.</summary>
+    private List<(string Key, string Title, List<TopologyRuleRow> Rows)> ByLayer()
+    {
+        var groups = new List<(string Key, string Title, List<TopologyRuleRow> Rows)>();
+        var byLayer = new Dictionary<string, List<TopologyRuleRow>>(StringComparer.Ordinal);
+
+        foreach (var row in Rules)
+        {
+            foreach (var layer in new[] { row.Rule.LayerA, row.Rule.LayerB }.Where(l => !string.IsNullOrEmpty(l)).Distinct(StringComparer.Ordinal))
+            {
+                if (!byLayer.TryGetValue(layer!, out var rows))
+                {
+                    rows = new List<TopologyRuleRow>();
+                    byLayer.Add(layer!, rows);
+                    groups.Add(($"layer:{layer}", TopologyMessages.LayerName(_workspace.RuleSet, layer!), rows));
+                }
+
+                rows.Add(row);
+            }
+        }
+
+        return groups;
+    }
 
     /// <summary>The rules open in the panel, by id; kept when the rows are built again (language, Reset all).</summary>
     private readonly HashSet<string> _expanded = new(StringComparer.Ordinal);
@@ -309,9 +564,14 @@ public sealed class TopologyRulesPanelViewModel : Notifier
         var words = ForSearch(Search).Split(new[] { ' ', '	' }, StringSplitOptions.RemoveEmptyEntries);
 
         foreach (var row in Rules)
-            row.IsShown = words.All(w => row.SearchText.Contains(w));
+            row.IsShown = words.All(w => row.SearchText.Contains(w)) && (!OnlyEnabled || row.IsEnabled);
 
         RaisePropertyChanged(nameof(IsSearching));
+        RaisePropertyChanged(nameof(IsFiltering));
+
+        foreach (var group in Groups)
+            group.FiltersChanged();
+
         RaisePropertyChanged(nameof(ShownText));
         RaisePropertyChanged(nameof(HasNoMatch));
         RaisePropertyChanged(nameof(AreAllEnabled));
@@ -340,17 +600,7 @@ public sealed class TopologyRulesPanelViewModel : Notifier
     /// </summary>
     public bool? AreAllEnabled
     {
-        get
-        {
-            var shown = ShownRules.ToList();
-
-            if (shown.Count == 0)
-                return false;
-
-            var enabled = shown.Count(r => r.IsEnabled);
-
-            return enabled == shown.Count ? true : enabled == 0 ? false : null;
-        }
+        get => AllEnabled(ShownRules);
         set
         {
             if (value is null)
@@ -369,6 +619,10 @@ public sealed class TopologyRulesPanelViewModel : Notifier
     {
         _workspace.UpdateRule(rule);
 
+        foreach (var group in Groups)
+            group.Refresh();
+
+        RaisePropertyChanged(nameof(EnabledText));
         RaisePropertyChanged(nameof(AreAllEnabled));
         RaisePropertyChanged(nameof(HasSessionChanges));
         RaisePropertyChanged(nameof(Problems));
@@ -390,9 +644,11 @@ public sealed class TopologyRulesPanelViewModel : Notifier
             Rules.Add(row);
         }
 
+        BuildGroups();
         ApplySearch();
 
         RaisePropertyChanged(nameof(Header));
+        RaisePropertyChanged(nameof(EnabledText));
         RaisePropertyChanged(nameof(AreAllEnabled));
         RaisePropertyChanged(nameof(HasSessionChanges));
         RaisePropertyChanged(nameof(Problems));
