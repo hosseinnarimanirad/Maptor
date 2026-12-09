@@ -4,9 +4,11 @@
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:topology="clr-namespace:IRI.Maptor.Presentation.Wpf.Topology"
              Background="Transparent">
-    <!--Topology › Issues (doc 05 §4). DataContext: TopologyIssuesPanelViewModel. The list is grouped by rule and
-        virtualized (a check of a large layer may give many thousands of rows).-->
+    <!--Topology › Issues (doc 05 §4). DataContext: TopologyIssuesPanelViewModel. The list is one flat, virtualized
+        list: each rule's issues follow a header row the view model puts in. It is not grouped by the view: a grouped
+        list built every row at once (7 000 issues: 6 s to show, 5 s per filter change, 2026-12-09).-->
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -74,8 +76,8 @@
                               ToolTip="{Binding [topology_issues_changeTooltip], Source={StaticResource Localization}}"/>
                 </Grid>
                 <TextBox Margin="0,6,0,0" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged, Delay=250}"
-                         mahApp:TextBoxHelper.Watermark="{Binding [topology_issues_searchTooltip], Source={StaticResource Localization}}"
-                         mahApp:TextBoxHelper.ClearTextButton="True"/>
+                         Style="{StaticResource IRI.Maptor.Styles.TextBox.Search}"
+                         mahApp:TextBoxHelper.Watermark="{Binding [topology_issues_searchTooltip], Source={StaticResource Localization}}"/>
             </StackPanel>
         </Border>
 
@@ -84,24 +86,28 @@
 
         <!--the list-->
         <ListView Grid.Row="2" Margin="6,0"
-                  ItemsSource="{Binding View}" SelectedItem="{Binding Selected}"
-                  ItemContainerStyle="{StaticResource IRI.Maptor.Styles.ListBoxItem.Row}"
+                  ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}"
                   BorderThickness="0" Background="Transparent"
                   VirtualizingPanel.IsVirtualizing="True"
-                  VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                   VirtualizingPanel.VirtualizationMode="Recycling"
+                  ScrollViewer.CanContentScroll="True"
                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-            <ListView.GroupStyle>
-                <GroupStyle>
-                    <GroupStyle.HeaderTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="0,8,0,2"/>
-                        </DataTemplate>
-                    </GroupStyle.HeaderTemplate>
-                </GroupStyle>
-            </ListView.GroupStyle>
-            <ListView.ItemTemplate>
-                <DataTemplate>
+            <ListView.ItemContainerStyle>
+                <!--a header row is not an issue: it cannot be pointed at or selected-->
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource IRI.Maptor.Styles.ListBoxItem.Row}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsHeader}" Value="True">
+                            <Setter Property="IsHitTestVisible" Value="False"/>
+                            <Setter Property="Focusable" Value="False"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.Resources>
+                <DataTemplate DataType="{x:Type topology:TopologyIssueGroupHeader}">
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type topology:TopologyIssueRow}">
                     <DockPanel Margin="0,2">
                         <Path DockPanel.Dock="Left" Style="{StaticResource topologySeverityDot}" ToolTip="{Binding SeverityText}"/>
                         <TextBlock DockPanel.Dock="Right" Text="{Binding [topology_issues_new], Source={StaticResource Localization}}"
@@ -128,7 +134,7 @@
                         </StackPanel>
                     </DockPanel>
                 </DataTemplate>
-            </ListView.ItemTemplate>
+            </ListView.Resources>
         </ListView>
 
         <!--the selected issue-->

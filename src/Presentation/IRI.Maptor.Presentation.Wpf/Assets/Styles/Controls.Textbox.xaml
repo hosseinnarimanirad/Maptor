@@ -88,6 +88,14 @@
         <Setter Property="BorderBrush" Value="Transparent"/>
     </Style>
 
+    <!--A search field at the top of a list or panel (2026-12-09, the Topology panels): a Normal input with the clear
+        button and no outer margin, so it lines up with the card's other rows. Give it a watermark saying what is searched.-->
+    <Style x:Key="IRI.Maptor.Styles.TextBox.Search" TargetType="TextBox" BasedOn="{StaticResource IRI.Maptor.Styles.TextBox.Normal}">
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="mahApp:TextBoxHelper.ClearTextButton" Value="True"/>
+        <Setter Property="mahApp:TextBoxHelper.SelectAllOnFocus" Value="False"/>
+    </Style>
+
     <Style x:Key="IRI.Maptor.Styles.TextBox.Normal.En" TargetType="TextBox" BasedOn="{StaticResource IRI.Maptor.Styles.TextBox.Normal}">
         <Setter Property="FlowDirection" Value="LeftToRight"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>

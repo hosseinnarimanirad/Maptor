@@ -4975,4 +4975,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>حلقة تتقاطع مع نفسها أو مع حلقة أخرى</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>جارٍ قراءة الطبقات…</value>
+  </data>
 </root>

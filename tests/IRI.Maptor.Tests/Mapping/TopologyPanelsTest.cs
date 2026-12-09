@@ -242,7 +242,14 @@ public class TopologyPanelsTest
         Assert.Equal(2, panel.Rows.Count);
         Assert.Equal(2, panel.ErrorCount);
         Assert.Equal(2, panel.VisibleIssues.Count);
-        Assert.Single(panel.View.Groups);
+        // one flat list: the rule's header row, then its two issues
+        Assert.Equal(3, panel.Items.Count);
+        Assert.IsType<TopologyIssueGroupHeader>(panel.Items[0]);
+        Assert.Equal(2, panel.VisibleRows.Count);
+
+        // a header row is never the selection
+        panel.SelectedItem = panel.Items[0];
+        Assert.Null(panel.Selected);
 
         panel.Search = "4";
         Assert.Single(panel.VisibleIssues);
@@ -252,7 +259,7 @@ public class TopologyPanelsTest
         Assert.Empty(panel.VisibleIssues);
 
         panel.ShowErrors = true;
-        panel.Selected = panel.View.Cast<TopologyIssueRow>().First(r => r.Issue.Kind == PointOnLineRuleType.NearLine);
+        panel.Selected = panel.VisibleRows.First(r => r.Issue.Kind == PointOnLineRuleType.NearLine);
 
         Assert.True(panel.HasSelection);
         Assert.Equal(2, panel.SelectedFeatures.Count);
@@ -775,7 +782,7 @@ public class TopologyPanelsTest
 
         await f.CheckAsync();
 
-        var row = panel.View.Cast<TopologyIssueRow>().Single();
+        var row = panel.VisibleRows.Single();
         panel.Selected = row;
 
         var fix = panel.Fix!;
@@ -858,7 +865,7 @@ public class TopologyPanelsTest
 
         await workspace.CheckAsync(TopologyCheckScope.WholeData, null, CancellationToken.None);
 
-        panel.Selected = panel.View.Cast<TopologyIssueRow>().Single();
+        panel.Selected = panel.VisibleRows.Single();
 
         var fix = panel.Fix!;
         for (int i = 0; i < 200 && fix.IsEvaluating; i++)

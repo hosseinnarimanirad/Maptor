@@ -4975,4 +4975,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>Un anneau se croise lui-même ou croise un autre anneau</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>Lecture des couches…</value>
+  </data>
 </root>

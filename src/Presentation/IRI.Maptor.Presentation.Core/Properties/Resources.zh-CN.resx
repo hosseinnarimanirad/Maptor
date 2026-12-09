@@ -4975,4 +4975,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>环与自身或另一个环相交</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>正在读取图层…</value>
+  </data>
 </root>

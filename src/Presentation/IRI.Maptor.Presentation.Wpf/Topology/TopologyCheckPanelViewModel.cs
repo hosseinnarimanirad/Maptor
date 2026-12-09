@@ -162,18 +162,49 @@ public sealed class TopologyCheckPanelViewModel : Notifier
         {
             _isRunning = value;
             RaisePropertyChanged();
+            RaisePropertyChanged(nameof(IsIdle));
             CommandManager.InvalidateRequerySuggested();
         }
     }
 
+    /// <summary>No check is running: the Check button is shown (Cancel takes its place during a check).</summary>
+    public bool IsIdle => !IsRunning;
+
     private string _progress = string.Empty;
 
+    /// <summary>The step a running check is at: reading the layers, then "rule 3 of 12".</summary>
     public string Progress
     {
         get => _progress;
         private set
         {
             _progress = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    private double _progressValue;
+
+    /// <summary>How far the rules are, 0 to 1 (the rules started, of all the rules).</summary>
+    public double ProgressValue
+    {
+        get => _progressValue;
+        private set
+        {
+            _progressValue = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    private bool _isProgressIndeterminate;
+
+    /// <summary>The layers are being read: how long that takes is not known, so the bar only shows that it is busy.</summary>
+    public bool IsProgressIndeterminate
+    {
+        get => _isProgressIndeterminate;
+        private set
+        {
+            _isProgressIndeterminate = value;
             RaisePropertyChanged();
         }
     }
@@ -316,8 +347,20 @@ public sealed class TopologyCheckPanelViewModel : Notifier
         IsRunning = true;
         Status = string.Empty;
 
+        // until the first rule starts, the layers are being read
+        Progress = TopologyMessages.Text("topology_check_reading") ?? "Reading the layers…";
+        ProgressValue = 0;
+        IsProgressIndeterminate = true;
+
         var progress = new Progress<TopologyCheckProgress>(p =>
-            Progress = TopologyMessages.Format("topology_check_progress", p.RuleIndex + 1, p.RuleCount, RuleTitle(p.RuleId)));
+        {
+            if (!IsRunning)
+                return;
+
+            IsProgressIndeterminate = false;
+            ProgressValue = p.RuleCount <= 0 ? 0 : (double)p.RuleIndex / p.RuleCount;
+            Progress = TopologyMessages.Format("topology_check_progress", p.RuleIndex + 1, p.RuleCount, RuleTitle(p.RuleId));
+        });
 
         try
         {
@@ -337,8 +380,10 @@ public sealed class TopologyCheckPanelViewModel : Notifier
         }
         finally
         {
-            Progress = string.Empty;
             IsRunning = false;
+            Progress = string.Empty;
+            ProgressValue = 0;
+            IsProgressIndeterminate = false;
             _cancel.Dispose();
             _cancel = null;
         }

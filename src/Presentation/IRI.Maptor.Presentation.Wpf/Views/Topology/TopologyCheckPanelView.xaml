@@ -12,47 +12,81 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Style="{StaticResource MahApps.Styles.ScrollViewer}">
-        <StackPanel>
-            <!--what to check-->
-            <Border Style="{StaticResource topologyCard}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
+    <!--One card says what is checked and which layers that needs; it scrolls when it is long. The run card stays at
+        the bottom, so Check (Cancel while running) and the progress are always in sight (2026-12-09).-->
+    <DockPanel>
+        <!--run-->
+        <Border DockPanel.Dock="Bottom" Style="{StaticResource topologyCard}">
+            <StackPanel>
+                <TextBlock Text="{Binding Warning}" Style="{StaticResource topologyWarning}"
+                           Visibility="{Binding HasWarning, Converter={StaticResource topologyVisible}}"/>
 
-                    <TextBlock Grid.ColumnSpan="2" Text="{Binding [topology_check_whatTitle], Source={StaticResource Localization}}" Style="{StaticResource topologyLabel}"/>
+                <!--progress: busy while the layers are read, then the rules started of all the rules-->
+                <StackPanel Visibility="{Binding IsRunning, Converter={StaticResource topologyVisible}}" Margin="0,2,0,4">
+                    <ProgressBar Height="4" Minimum="0" Maximum="1" Value="{Binding ProgressValue, Mode=OneWay}"
+                                 IsIndeterminate="{Binding IsProgressIndeterminate}"
+                                 Foreground="{DynamicResource MahApps.Brushes.Accent}"
+                                 Background="{DynamicResource MahApps.Brushes.Gray9}" BorderThickness="0"/>
+                    <TextBlock Text="{Binding Progress}" Style="{StaticResource topologyNote}" Margin="0,4,0,0"/>
+                </StackPanel>
 
-                    <TextBlock Grid.Row="1" Text="{Binding [topology_check_rulesLabel], Source={StaticResource Localization}}" Margin="0,0,8,6" VerticalAlignment="Center"/>
-                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding RulesText}" TextWrapping="Wrap" Margin="0,0,0,6" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Status}" Style="{StaticResource topologyNote}"
+                           Visibility="{Binding HasStatus, Converter={StaticResource topologyVisible}}"/>
 
-                    <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding [topology_issues_settingsChanged], Source={StaticResource Localization}}"
-                               Style="{StaticResource topologyWarning}"
-                               Visibility="{Binding HasSessionChanges, Converter={StaticResource topologyVisible}}"/>
-
-                    <TextBlock Grid.Row="3" Text="{Binding [topology_check_dataLabel], Source={StaticResource Localization}}" Margin="0,0,8,6" VerticalAlignment="Center"/>
-                    <ComboBox Grid.Row="3" Grid.Column="1" Margin="0,0,0,6"
-                              ItemsSource="{Binding ScopeOptions}" SelectedItem="{Binding SelectedScope}" DisplayMemberPath="Text"/>
-
-                    <TextBlock Grid.Row="4" Text="{Binding [topology_check_layerLabel], Source={StaticResource Localization}}" Margin="0,0,8,6" VerticalAlignment="Center"
-                               Visibility="{Binding NeedsLayer, Converter={StaticResource topologyVisible}}"/>
-                    <ComboBox Grid.Row="4" Grid.Column="1" Margin="0,0,0,6"
-                              ItemsSource="{Binding Layers}" SelectedItem="{Binding SelectedLayer}" DisplayMemberPath="Name"
-                              Visibility="{Binding NeedsLayer, Converter={StaticResource topologyVisible}}"/>
+                <!--Check, and Cancel in its place while a check runs-->
+                <Grid HorizontalAlignment="Right" Margin="0,4,0,0">
+                    <Button Content="{Binding [topology_check_cancel], Source={StaticResource Localization}}"
+                            Command="{Binding CancelCommand}" MinWidth="100"
+                            Style="{StaticResource IRI.Maptor.Styles.Button.Secondary}"
+                            Visibility="{Binding IsRunning, Converter={StaticResource topologyVisible}}"/>
+                    <Button Content="{Binding [topology_check_run], Source={StaticResource Localization}}"
+                            Command="{Binding CheckCommand}" MinWidth="100"
+                            Style="{StaticResource IRI.Maptor.Styles.Button.Primary}"
+                            Visibility="{Binding IsIdle, Converter={StaticResource topologyVisible}}"/>
                 </Grid>
-            </Border>
+            </StackPanel>
+        </Border>
 
-            <!--layers the rules need-->
-            <Border Style="{StaticResource topologyCard}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Style="{StaticResource MahApps.Styles.ScrollViewer}">
+            <Border Style="{StaticResource topologyCard}" VerticalAlignment="Top">
                 <StackPanel>
+                    <!--what to check-->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.ColumnSpan="2" Text="{Binding [topology_check_whatTitle], Source={StaticResource Localization}}" Style="{StaticResource topologyLabel}"/>
+
+                        <TextBlock Grid.Row="1" Text="{Binding [topology_check_rulesLabel], Source={StaticResource Localization}}" Margin="0,0,8,6" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding RulesText}" TextWrapping="Wrap" Margin="0,0,0,6" VerticalAlignment="Center"/>
+
+                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding [topology_issues_settingsChanged], Source={StaticResource Localization}}"
+                                   Style="{StaticResource topologyWarning}"
+                                   Visibility="{Binding HasSessionChanges, Converter={StaticResource topologyVisible}}"/>
+
+                        <TextBlock Grid.Row="3" Text="{Binding [topology_check_dataLabel], Source={StaticResource Localization}}" Margin="0,0,8,6" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="3" Grid.Column="1" Margin="0,0,0,6"
+                                  ItemsSource="{Binding ScopeOptions}" SelectedItem="{Binding SelectedScope}" DisplayMemberPath="Text"/>
+
+                        <TextBlock Grid.Row="4" Text="{Binding [topology_check_layerLabel], Source={StaticResource Localization}}" Margin="0,0,8,6" VerticalAlignment="Center"
+                                   Visibility="{Binding NeedsLayer, Converter={StaticResource topologyVisible}}"/>
+                        <ComboBox Grid.Row="4" Grid.Column="1" Margin="0,0,0,6"
+                                  ItemsSource="{Binding Layers}" SelectedItem="{Binding SelectedLayer}" DisplayMemberPath="Name"
+                                  Visibility="{Binding NeedsLayer, Converter={StaticResource topologyVisible}}"/>
+                    </Grid>
+
+                    <Separator Margin="0,4,0,8" Style="{StaticResource IRI.Maptor.Styles.Separator.Horizontal}"/>
+
+                    <!--layers the rules need-->
                     <DockPanel>
                         <Button DockPanel.Dock="Right" Command="{Binding RefreshCommand}"
                                 ToolTip="{Binding [topology_check_refresh], Source={StaticResource Localization}}"
@@ -86,25 +120,6 @@
                     </ItemsControl>
                 </StackPanel>
             </Border>
-
-            <!--run-->
-            <Border Style="{StaticResource topologyCard}">
-                <StackPanel>
-                    <TextBlock Text="{Binding Warning}" Style="{StaticResource topologyWarning}"
-                               Visibility="{Binding HasWarning, Converter={StaticResource topologyVisible}}"/>
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,0,0">
-                        <Button Content="{Binding [topology_check_cancel], Source={StaticResource Localization}}"
-                                Command="{Binding CancelCommand}" Margin="0,0,8,0" MinWidth="80"
-                                Visibility="{Binding IsRunning, Converter={StaticResource topologyVisible}}"/>
-                        <Button Content="{Binding [topology_check_run], Source={StaticResource Localization}}"
-                                Command="{Binding CheckCommand}" MinWidth="100"
-                                Style="{StaticResource IRI.Maptor.Styles.Button.Primary}"/>
-                    </StackPanel>
-                    <TextBlock Text="{Binding Progress}" Style="{StaticResource topologyNote}"/>
-                    <TextBlock Text="{Binding Status}" Style="{StaticResource topologyNote}"
-                               Visibility="{Binding HasStatus, Converter={StaticResource topologyVisible}}"/>
-                </StackPanel>
-            </Border>
-        </StackPanel>
-    </ScrollViewer>
+        </ScrollViewer>
+    </DockPanel>
 </UserControl>

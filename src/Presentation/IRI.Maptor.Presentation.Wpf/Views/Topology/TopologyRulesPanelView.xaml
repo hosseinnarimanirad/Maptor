@@ -34,8 +34,8 @@
 
                 <!--search by layer or rule; "All rules" below then acts on the rules found-->
                 <TextBox Margin="0,8,0,0" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged, Delay=200}"
-                         mahApp:TextBoxHelper.Watermark="{Binding [topology_rules_search], Source={StaticResource Localization}}"
-                         mahApp:TextBoxHelper.ClearTextButton="True"/>
+                         Style="{StaticResource IRI.Maptor.Styles.TextBox.Search}"
+                         mahApp:TextBoxHelper.Watermark="{Binding [topology_rules_search], Source={StaticResource Localization}}"/>
 
                 <!--how the rules are grouped, and the filter to the rules that are on-->
                 <DockPanel Margin="0,6,0,0">

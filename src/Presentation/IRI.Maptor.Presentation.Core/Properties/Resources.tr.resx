@@ -4975,4 +4975,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>Bir halka kendisiyle veya başka bir halkayla kesişiyor</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>Katmanlar okunuyor…</value>
+  </data>
 </root>

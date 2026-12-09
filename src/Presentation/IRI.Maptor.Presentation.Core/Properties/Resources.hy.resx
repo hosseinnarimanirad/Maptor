@@ -4975,4 +4975,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>Օղակը հատում է ինքն իրեն կամ մեկ այլ օղակ</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>Շերտերը կարդացվում են…</value>
+  </data>
 </root>

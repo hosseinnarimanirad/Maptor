@@ -48,6 +48,8 @@ public enum TopologyGuideCase
     LinesDuplicate,
     LinesSharedStretch,
     TouchAndReturn,
+    LineSelfCross,
+    LineSelfOverlap,
 
     // ---- fixes (before → after)
     FixMoveVertex,

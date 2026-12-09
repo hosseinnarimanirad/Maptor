@@ -5126,4 +5126,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>A ring crosses itself or another ring</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>Reading the layers…</value>
+  </data>
 </root>

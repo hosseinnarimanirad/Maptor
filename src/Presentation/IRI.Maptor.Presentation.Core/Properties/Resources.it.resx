@@ -4975,4 +4975,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>Un anello interseca se stesso o un altro anello</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>Lettura dei livelli…</value>
+  </data>
 </root>

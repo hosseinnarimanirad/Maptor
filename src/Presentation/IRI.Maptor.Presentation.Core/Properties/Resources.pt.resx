@@ -4975,4 +4975,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>Um anel cruza a si mesmo ou outro anel</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>A ler as camadas…</value>
+  </data>
 </root>

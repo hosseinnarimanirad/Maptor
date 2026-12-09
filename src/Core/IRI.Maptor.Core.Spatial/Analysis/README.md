@@ -215,6 +215,7 @@ measured in metres through `LocalMetricFrame`; any other SRS in its own units.
 | `MeasuredLine<T>` | A line, multi-line or polygon boundary with the distance along each part to every vertex; `PointAt`, `Extract` |
 | `LineCoverage`, `LineCoverageIndex<T>` | Which stretches of a line lie within a distance of other lines, optionally only where they run the same way |
 | `SegmentCrossings` | Every crossing of two sets of lines, with its measure along both |
+| `SelfIntersections` | Where each line meets itself: crossings of its own segments, and stretches where it runs back over its own path. For polygon rings, crossings only (a touch at one point is not reported) |
 | `TouchAndReturnPairs` | Among the crossings of one pair of lines, the pairs where a line touches the other and comes straight back (usually drawing noise, not two real crossings) |
 | `LineProximity<T>` | The nearest line to a point within a distance |
 | `PositionClusterer` | Positions within a distance of each other, single linkage, with a chain flag |

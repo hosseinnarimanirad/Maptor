@@ -5034,4 +5034,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>حلقه‌ای خودش یا حلقهٔ دیگری را قطع می‌کند</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>در حال خواندن لایه‌ها…</value>
+  </data>
 </root>

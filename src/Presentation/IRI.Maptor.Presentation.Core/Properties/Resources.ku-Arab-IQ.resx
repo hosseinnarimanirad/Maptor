@@ -4975,4 +4975,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>ئەڵقەیەک خۆی یان ئەڵقەیەکی تر دەبڕێت</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>چینەکان دەخوێنرێنەوە…</value>
+  </data>
 </root>

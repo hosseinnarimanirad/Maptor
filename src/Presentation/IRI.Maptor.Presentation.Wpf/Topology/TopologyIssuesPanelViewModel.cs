@@ -99,6 +99,9 @@ public sealed class TopologyIssueRow : Notifier
     /// <summary>Orders the groups: worst severity first, then rule order.</summary>
     public string GroupSort { get; set; } = string.Empty;
 
+    /// <summary>False: an issue, not a header row of the list (<see cref="TopologyIssueGroupHeader"/>).</summary>
+    public bool IsHeader => false;
+
     private bool _isFixPending;
 
     /// <summary>A fix was applied since the check (pending edits, not saved or checked yet).</summary>
@@ -107,6 +110,17 @@ public sealed class TopologyIssueRow : Notifier
         get => _isFixPending;
         set { if (_isFixPending != value) { _isFixPending = value; RaisePropertyChanged(); } }
     }
+}
+
+/// <summary>A row of the issue list that only names the rule of the issues after it.</summary>
+public sealed class TopologyIssueGroupHeader
+{
+    public TopologyIssueGroupHeader(string title) => Title = title;
+
+    /// <summary>"Rule title (count)".</summary>
+    public string Title { get; }
+
+    public bool IsHeader => true;
 }
 
 /// <summary>A feature of the selected issue, with "show in attribute table".</summary>
@@ -125,7 +139,8 @@ public sealed class TopologyIssueFeature
 
 /// <summary>
 /// The Issues panel (doc 05 §4): the last check's issues grouped by rule, filters, the selected issue's detail, zoom to
-/// it, and the overlay's content. Holds state and commands only; the view groups and virtualizes the list.
+/// it, and the overlay's content. Holds state and commands only. The list is flat (<see cref="Items"/>): the issues
+/// that pass the filters, each rule's after a header row, so that the view can virtualize it.
 /// </summary>
 public sealed class TopologyIssuesPanelViewModel : Notifier
 {
@@ -151,9 +166,7 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
         }
 
         Rows = new ResettableCollection<TopologyIssueRow>();
-        View = CollectionViewSource.GetDefaultView(Rows);
-        View.Filter = o => o is TopologyIssueRow row && Passes(row);
-        View.GroupDescriptions.Add(new PropertyGroupDescription(nameof(TopologyIssueRow.GroupTitle)));
+        Items = new ResettableCollection<object>();
 
         ChangeOptions = new[]
         {
@@ -171,10 +184,14 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
         _overlay.IsShownChanged += (_, _) => _ = DrawAsync();
     }
 
+    /// <summary>Every issue of the last check (and those gone since the one before), in list order.</summary>
     public ResettableCollection<TopologyIssueRow> Rows { get; }
 
-    /// <summary>The filtered, grouped view the list binds to.</summary>
-    public ICollectionView View { get; }
+    /// <summary>What the list shows: the rows that pass the filters, with a <see cref="TopologyIssueGroupHeader"/> before each rule's.</summary>
+    public ResettableCollection<object> Items { get; }
+
+    /// <summary>The rows that pass the filters, in list order.</summary>
+    public IReadOnlyList<TopologyIssueRow> VisibleRows { get; private set; } = Array.Empty<TopologyIssueRow>();
 
     public string Header
     {
@@ -274,6 +291,7 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
 
             _selected = value;
             RaisePropertyChanged();
+            RaisePropertyChanged(nameof(SelectedItem));
             RaisePropertyChanged(nameof(HasSelection));
             RaisePropertyChanged(nameof(SelectedRuleText));
             BuildSelectedFeatures();
@@ -284,6 +302,22 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
     }
 
     public bool HasSelection => Selected is not null;
+
+    /// <summary>True while <see cref="Items"/> is replaced: the list then clears its selection, which is not the user's doing.</summary>
+    private bool _isFillingItems;
+
+    /// <summary>The list's selected row; a header row is never selected.</summary>
+    public object? SelectedItem
+    {
+        get => Selected;
+        set
+        {
+            if (_isFillingItems || value is TopologyIssueGroupHeader)
+                return;
+
+            Selected = value as TopologyIssueRow;
+        }
+    }
 
     /// <summary>"Rule · allowed 0.5 m · Error".</summary>
     public string SelectedRuleText
@@ -311,7 +345,7 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
     public ICommand ExportCommand { get; }
 
     /// <summary>The issues that pass the filters (gone ones excluded), in list order.</summary>
-    public IReadOnlyList<TopologyIssue> VisibleIssues => View.Cast<TopologyIssueRow>().Where(r => !r.IsGone).Select(r => r.Issue).ToList();
+    public IReadOnlyList<TopologyIssue> VisibleIssues => VisibleRows.Where(r => !r.IsGone).Select(r => r.Issue).ToList();
 
     private void Load()
     {
@@ -361,8 +395,7 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
         _selectedRule = RuleOptions[0];
         _selectedChange = ChangeOptions[0];
 
-        // Sorted once here (groups appear in the order of their first row; the view sorts nothing), and the view is told
-        // once: adding rows one by one to the live grouped view took 28 s for 60 000 issues (2026-12-06).
+        // Sorted once here: a rule's rows are together, so a header row goes before the first of each (Refilter).
         Rows.ReplaceAll(_rows.OrderBy(r => r.GroupSort, StringComparer.Ordinal).ThenByDescending(r => r.Severity).ThenBy(r => r.Issue.Finding.Features.FirstOrDefault()?.FeatureId ?? 0));
 
         _drawn = null;
@@ -427,10 +460,40 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
 
     private void Refilter()
     {
-        View.Refresh();
-
         if (Selected is not null && !Passes(Selected))
             Selected = null;
+
+        var shown = Rows.Where(Passes).ToList();
+        var items = new List<object>(shown.Count + 16);
+
+        string? title = null;
+
+        foreach (var row in shown)
+        {
+            if (!string.Equals(row.GroupTitle, title, StringComparison.Ordinal))
+            {
+                title = row.GroupTitle;
+                items.Add(new TopologyIssueGroupHeader(title));
+            }
+
+            items.Add(row);
+        }
+
+        VisibleRows = shown;
+
+        _isFillingItems = true;
+
+        try
+        {
+            Items.ReplaceAll(items);
+        }
+        finally
+        {
+            _isFillingItems = false;
+        }
+
+        // the list dropped its selection with the old items
+        RaisePropertyChanged(nameof(SelectedItem));
 
         var visible = VisibleIssues;
 
@@ -515,7 +578,7 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
         if (string.IsNullOrWhiteSpace(path))
             return;
 
-        var rows = View.Cast<TopologyIssueRow>().Where(r => !r.IsGone).Select(TopologyIssueExport.Row).ToList();
+        var rows = VisibleRows.Where(r => !r.IsGone).Select(TopologyIssueExport.Row).ToList();
 
         ExcelHelper.WriteDictionary(rows, path!, "Topology", null, TopologyIssueExport.Headers());
     }

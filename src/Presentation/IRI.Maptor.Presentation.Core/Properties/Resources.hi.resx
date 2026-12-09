@@ -4975,4 +4975,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>रिंग स्वयं को या किसी दूसरी रिंग को काटती है</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>परतें पढ़ी जा रही हैं…</value>
+  </data>
 </root>

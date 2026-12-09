@@ -4975,4 +4975,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>Halqa özü və ya başqa halqa ilə kəsişir</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>Laylar oxunur…</value>
+  </data>
 </root>

@@ -518,6 +518,21 @@ public sealed class TopologyCaseFigure : FrameworkElement
                 Halo(Notice, 130, 72, 20, 13);
                 break;
 
+            case TopologyGuideCase.LineSelfCross:
+                // one line whose last stretch comes back across its first
+                Line(Role.First, 24, 100, 180, 48, 206, 96, 120, 112, 96, 30);
+                Halo(Error, 108, 72, 14, 14);
+                break;
+
+            case TopologyGuideCase.LineSelfOverlap:
+                // one line that turns round and runs back over its own path (the stretch drawn twice is thick)
+                Halo(Error, 170, 80, 58, 16);
+                Line(Role.Second, 9, false, 124, 80, 216, 80);
+                Line(Role.First, 24, 80, 216, 80, 124, 80);
+                Head(_ink, 70, 80, 1, 0, 7);
+                Head(_ink, 170, 80, -1, 0, 7);
+                break;
+
             // ---------------------------------------------------------------- fixes
             case TopologyGuideCase.FixMoveVertex:
                 Panes(

@@ -4975,4 +4975,7 @@
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
     <value>Кольцо пересекает само себя или другое кольцо</value>
   </data>
+  <data name="topology_check_reading" xml:space="preserve">
+    <value>Чтение слоёв…</value>
+  </data>
 </root>
