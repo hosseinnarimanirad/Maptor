@@ -4978,4 +4978,181 @@
   <data name="topology_check_reading" xml:space="preserve">
     <value>پرتیں پڑھی جا رہی ہیں…</value>
   </data>
+  <data name="topology_rules_guide" xml:space="preserve">
+    <value>یہ قاعدہ کیا جانچتا ہے</value>
+  </data>
+  <data name="topology_ruleGuide_geometryValid" xml:space="preserve">
+    <value>سب سے پہلے ہر فیچر کی اپنی شکل جانچتا ہے۔ جس فیچر کی شکل استعمال نہ ہو سکے وہ یہیں رپورٹ ہوتا ہے اور باقی قواعد سے باہر رکھا جاتا ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_NoGeometry" xml:space="preserve">
+    <value>سطر میں خصوصیات ہیں مگر شکل نہیں، اس لیے اسے نہ بنایا جا سکتا ہے نہ ناپا جا سکتا ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ClosedRing" xml:space="preserve">
+    <value>حلقے کا آخری نقطہ دوبارہ اس کا پہلا نقطہ ہے۔ حلقے بند کرنے والے نقطے کے بغیر محفوظ ہوتے ہیں، اس لیے اس حلقے میں ایک نقطہ زائد ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RepeatedPoint" xml:space="preserve">
+    <value>لگاتار دو نقطے بالکل ایک ہی جگہ پر۔ دوسرا کچھ نہیں بڑھاتا اور صفر لمبائی کا ٹکڑا بناتا ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_TooFewPoints" xml:space="preserve">
+    <value>دو سے کم نقطوں والی لکیر، یا تین سے کم نقطوں والا حلقہ۔ اس کی کوئی شکل نہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ZeroAreaRing" xml:space="preserve">
+    <value>حلقے کے تمام نقطے ایک ہی سیدھی لکیر پر ہیں، اس لیے حلقہ کوئی رقبہ نہیں گھیرتا۔</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_InvalidCoordinate" xml:space="preserve">
+    <value>ایسا x یا y جو عدد نہیں (خالی یا لامتناہی)۔ نقطے کی نقشے پر کوئی جگہ نہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_CoordinateOutOfRange" xml:space="preserve">
+    <value>180° سے آگے طول بلد یا 90° سے آگے عرض بلد۔ اکثر x اور y آپس میں بدل گئے ہوتے ہیں، یا پروجیکشن کے نقاط درجوں کے طور پر محفوظ کیے گئے ہوتے ہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_WrongRingOrientation" xml:space="preserve">
+    <value>ایک حلقہ غلط سمت میں بنایا گیا ہے۔ یہ خودکار طور پر الٹ دیا جاتا ہے؛ یہ صرف اطلاع کے لیے ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>کثیرالاضلاع کی حد خود کو کاٹتی ہے، یا اس کا ایک حلقہ دوسرے کو کاٹتا ہے۔ ایسی صورت میں اس کا رقبہ متعین نہیں۔</value>
+  </data>
+  <data name="topology_ruleGuide_distinctPoints" xml:space="preserve">
+    <value>ایک پرت کے وہ نقطے ڈھونڈتا ہے جو ایک دوسرے کے اوپر ہیں، یا قاعدے کے فاصلے سے زیادہ قریب ہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_samePlace" xml:space="preserve">
+    <value>دو یا زیادہ نقطے بالکل ایک دوسرے کے اوپر۔ عام طور پر ایک فیچر دو بار درج ہوا ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_close" xml:space="preserve">
+    <value>وہ نقطے جو ایک دوسرے کے اوپر نہیں مگر قاعدے کے فاصلے سے زیادہ قریب ہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_chain" xml:space="preserve">
+    <value>کئی نقطے، ہر ایک اگلے کے قریب، جبکہ پہلا اور آخری ایک دوسرے سے دور ہیں۔ واضح نہیں کہ کون سے ایک ساتھ ہیں؛ کسی شخص کو فیصلہ کرنا ہوگا۔</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnLine" xml:space="preserve">
+    <value>پہلی پرت کا ہر نقطہ قاعدے کی رواداری کے اندر دوسری پرت کی کسی لکیر پر ہونا چاہیے۔</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_nearLine" xml:space="preserve">
+    <value>نقطہ لکیر سے رواداری سے زیادہ دور ہے، مگر ایک لکیر قریب ہے۔ مسئلہ اس لکیر کا نام اور فاصلہ بتاتا ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_farFromLines" xml:space="preserve">
+    <value>قاعدے کے تلاش کے فاصلے کے اندر کوئی لکیر نہیں۔ یا تو لکیر نہیں بنائی گئی، یا نقطہ غلط جگہ پر ہے۔</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndCovered" xml:space="preserve">
+    <value>ہر لکیر کے آغاز اور اختتام پر نقطوں کی پرت کا ایک نقطہ ہونا چاہیے۔</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_start" xml:space="preserve">
+    <value>لکیر کے پہلے راس سے قاعدے کے فاصلے کے اندر کوئی نقطہ نہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_end" xml:space="preserve">
+    <value>لکیر کے آخری راس سے قاعدے کے فاصلے کے اندر کوئی نقطہ نہیں۔</value>
+  </data>
+  <data name="topology_ruleGuide_lineCarriesPoints" xml:space="preserve">
+    <value>ہر لکیر پر کم از کم اتنے نقطے ہونے چاہییں جتنے قاعدہ مانگتا ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_lineCarriesPoints_tooFewPoints" xml:space="preserve">
+    <value>لکیر پر قاعدے کے مطلوبہ نقطوں سے کم نقطے ہیں۔ مسئلہ تعداد بتاتا ہے۔</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnOneLine" xml:space="preserve">
+    <value>ان نقطوں کی اطلاع دیتا ہے جو ایک سے زیادہ لکیروں پر ہیں۔ یہ عام طور پر ایک جنکشن ہوتا ہے، اس لیے یہ اطلاع کے لیے ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_pointOnOneLine_onSeveralLines" xml:space="preserve">
+    <value>نقطہ دو یا زیادہ لکیروں پر ہے۔ عام طور پر جنکشن ہے اور ڈیٹا درست ہے۔</value>
+  </data>
+  <data name="topology_ruleGuide_sequenceAlongLine" xml:space="preserve">
+    <value>لکیر پر موجود نقطوں کے نمبر ہوتے ہیں۔ لکیر کے ساتھ ساتھ نمبر بڑھنے چاہییں اور دہرائے نہیں جانے چاہییں۔</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_missing" xml:space="preserve">
+    <value>نقطے کے نمبر کا کالم خالی ہے یا عدد نہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_duplicate" xml:space="preserve">
+    <value>ایک ہی لکیر کے دو نقطوں کا ایک ہی نمبر ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_outOfOrder" xml:space="preserve">
+    <value>نقطے کا نمبر اس کی جگہ سے میل نہیں کھاتا: لکیر کے ساتھ نمبر ایک بار گھٹتے ہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_gap" xml:space="preserve">
+    <value>نمبر بڑھتے ہیں، مگر دو نقطوں کے درمیان ایک یا زیادہ نمبر غائب ہیں۔ ہو سکتا ہے کوئی نقطہ رہ گیا ہو، یا نمبر واقعی ایسے ہی ہوں۔</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_directionUndecided" xml:space="preserve">
+    <value>نمبر لکیر کی دونوں میں سے کسی سمت میں نہیں بڑھتے، اس لیے ان کی ترتیب جانچی نہیں جا سکتی۔</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndsConnect" xml:space="preserve">
+    <value>لکیر کا سرا بالکل کسی دوسری لکیر یا اس کے سرے پر ہونا چاہیے، صرف قریب نہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_unsnappedEnd" xml:space="preserve">
+    <value>دو لکیروں کے سرے بہت قریب ہیں مگر ایک دوسرے پر نہیں۔ نقشے پر جڑے ہوئے لگتے ہیں، مگر یہ الگ لکیریں ہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_overshoot" xml:space="preserve">
+    <value>لکیر دوسری لکیر کو کاٹتی ہے اور تقاطع سے تھوڑا آگے تک جاتی ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_undershoot" xml:space="preserve">
+    <value>لکیر دوسری لکیر سے تھوڑا پہلے رک جاتی ہے اور اس تک نہیں پہنچتی۔</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_freeEnd" xml:space="preserve">
+    <value>اس سرے کے قریب کچھ نہیں۔ یہ نیٹ ورک کا حقیقی اختتام ہو سکتا ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_chain" xml:space="preserve">
+    <value>کئی سرے، ہر ایک اگلے کے قریب، مگر مجموعی طور پر بہت دور دور۔ واضح نہیں کہ کون سے سرے ایک ساتھ ہیں؛ کسی شخص کو فیصلہ کرنا ہوگا۔</value>
+  </data>
+  <data name="topology_ruleGuide_partsJoin" xml:space="preserve">
+    <value>کئی حصوں سے بنا فیچر ایک مسلسل راستہ ہونا چاہیے۔</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_gap" xml:space="preserve">
+    <value>ایک فیچر کے دو حصے ایک دوسرے کو نہیں چھوتے۔ مسئلہ خلا کی لمبائی بتاتا ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_detachedPart" xml:space="preserve">
+    <value>ایک حصہ باقی تمام حصوں سے دور ہے۔ غالباً یہ کسی دوسرے فیچر کا ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_branch" xml:space="preserve">
+    <value>حصوں کے تین یا زیادہ سرے ایک جگہ ملتے ہیں، اس لیے فیچر ایک واحد راستہ نہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_outOfOrder" xml:space="preserve">
+    <value>حصے ایک مسلسل راستہ بناتے ہیں، مگر اس ترتیب میں محفوظ نہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_reversedPart" xml:space="preserve">
+    <value>ایک حصہ باقی حصوں کی سمت کے الٹ بنایا گیا ہے۔</value>
+  </data>
+  <data name="topology_ruleGuide_distinctLines" xml:space="preserve">
+    <value>ایک پرت کی وہ لکیریں ڈھونڈتا ہے جو پوری یا کسی حصے میں دو بار بنائی گئی ہیں۔</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_wholeLine" xml:space="preserve">
+    <value>ایک جیسے راسوں والی دو لکیریں، اسی ترتیب میں یا الٹی ترتیب میں: ایک لکیر دو بار درج ہوئی ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_sharedStretch" xml:space="preserve">
+    <value>دو لکیریں اپنی لمبائی کے ایک حصے میں ایک دوسرے کے اوپر چلتی ہیں۔ مسئلہ مشترک لمبائی بتاتا ہے۔</value>
+  </data>
+  <data name="topology_ruleGuide_touchAndReturn" xml:space="preserve">
+    <value>ایسی دو لکیریں ڈھونڈتا ہے جو تھوڑے فاصلے میں ایک دوسرے کو دو بار کاٹتی ہیں: ایک دوسری پر ذرا سا نکلتی ہے اور فوراً واپس آ جاتی ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_touchAndReturn_touchAndReturn" xml:space="preserve">
+    <value>دو لکیریں قاعدے کے فاصلے کے اندر دو بار کاٹتی ہیں۔ عام طور پر ڈرائنگ کی خامی ہے۔</value>
+  </data>
+  <data name="topology_ruleGuide_lineNoSelfIntersect" xml:space="preserve">
+    <value>لکیر نہ خود کو کاٹے اور نہ اپنے ہی راستے پر واپس چلے۔</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>لکیر کے دو ٹکڑے جو لگاتار نہیں ہیں آپس میں ملتے ہیں: ایک پھندا یا 8 جیسی شکل۔</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>لکیر مڑ کر اپنے ہی راستے پر واپس آتی ہے، اس لیے ایک ٹکڑا دو بار بنا ہے۔</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoOverlap" xml:space="preserve">
+    <value>ایک پرت کے کثیرالاضلاع ایک ہی زمین کو نہ ڈھانپیں۔</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_duplicate" xml:space="preserve">
+    <value>دو کثیرالاضلاع ایک دوسرے کو پوری طرح ڈھانپتے ہیں: ایک کثیرالاضلاع دو بار درج ہوا ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_inside" xml:space="preserve">
+    <value>ایک کثیرالاضلاع پوری طرح دوسرے کے اندر ہے۔ مسئلہ اس کا رقبہ بتاتا ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_overlap" xml:space="preserve">
+    <value>دو کثیرالاضلاع کی زمین مشترک ہے۔ مسئلہ مشترک رقبہ بتاتا ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_thinOverlap" xml:space="preserve">
+    <value>مشترک زمین مشترک حد کے ساتھ ایک تنگ پٹی ہے: دونوں حدیں ایک دوسرے پر نہیں بنائی گئیں۔</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoGap" xml:space="preserve">
+    <value>پڑوسی کثیرالاضلاع کی حد مشترک ہونی چاہیے، ان کے درمیان تنگ جگہ نہ رہے۔</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_sliver" xml:space="preserve">
+    <value>دو پڑوسیوں کی حدیں ایک دوسرے پر ہونے کے بجائے ساتھ ساتھ چلتی ہیں اور بیچ میں تنگ جگہ ہے۔</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
+    <value>ایسی خالی جگہ جو کثیرالاضلاع سے پوری طرح گھری ہوئی ہے۔ ہو سکتا ہے کوئی کثیرالاضلاع رہ گیا ہو، یا جگہ واقعی خالی ہو۔</value>
+  </data>
 </root>

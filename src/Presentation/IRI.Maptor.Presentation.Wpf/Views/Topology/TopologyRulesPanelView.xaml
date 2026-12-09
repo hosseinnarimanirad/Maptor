@@ -81,6 +81,8 @@
                                     <DockPanel Visibility="{Binding HasHeader, Converter={StaticResource topologyVisible}}">
                                         <CheckBox DockPanel.Dock="Left" IsChecked="{Binding AreAllEnabled}" VerticalAlignment="Top" Margin="0,1,6,0"
                                                   Style="{StaticResource IRI.Maptor.Styles.CheckBox.Circle}"/>
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource topologyGuideLamp}" Click="GuideLamp_Click"
+                                                Visibility="{Binding HasGuide, Converter={StaticResource topologyVisible}}"/>
                                         <ToggleButton IsChecked="{Binding IsOpen}" Style="{StaticResource topologyRuleHeader}">
                                             <DockPanel>
                                                 <TextBlock DockPanel.Dock="Right" Text="{Binding CountText}" Style="{StaticResource topologyNote}"
@@ -109,6 +111,8 @@
                                                     <DockPanel>
                                                         <CheckBox DockPanel.Dock="Left" IsChecked="{Binding IsEnabled}" VerticalAlignment="Top" Margin="0,1,6,0"
                                                                   Style="{StaticResource IRI.Maptor.Styles.CheckBox.Circle}"/>
+                                                        <Button DockPanel.Dock="Right" Style="{StaticResource topologyGuideLamp}" Click="GuideLamp_Click"
+                                                                Visibility="{Binding HasGuide, Converter={StaticResource topologyVisible}}"/>
                                                         <ToggleButton IsChecked="{Binding IsExpanded}" Style="{StaticResource topologyRuleHeader}"
                                                                       ToolTip="{Binding [topology_rules_showSettings], Source={StaticResource Localization}}">
                                                             <DockPanel>
@@ -142,12 +146,13 @@
                                                                     <Grid Margin="0,2">
                                                                         <Grid.ColumnDefinitions>
                                                                             <ColumnDefinition/>
-                                                                            <ColumnDefinition Width="80"/>
+                                                                            <ColumnDefinition Width="72"/>
                                                                         </Grid.ColumnDefinitions>
-                                                                        <TextBlock Text="{Binding Label}" VerticalAlignment="Center" TextWrapping="Wrap"/>
-                                                                        <TextBox Grid.Column="1" Text="{Binding Text, UpdateSourceTrigger=LostFocus}" FlowDirection="LeftToRight">
+                                                                        <TextBlock Text="{Binding Label}" Style="{StaticResource topologySettingLabel}"/>
+                                                                        <TextBox Grid.Column="1" Text="{Binding Text, UpdateSourceTrigger=LostFocus}">
                                                                             <TextBox.Style>
-                                                                                <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                                                                                <Style TargetType="TextBox" BasedOn="{StaticResource IRI.Maptor.Styles.TextBox.Small.En}">
+                                                                                    <Setter Property="Margin" Value="0"/>
                                                                                     <Style.Triggers>
                                                                                         <DataTrigger Binding="{Binding IsValid}" Value="False">
                                                                                             <Setter Property="BorderBrush" Value="{DynamicResource IRI.Maptor.Brushes.Invalid}"/>
@@ -167,10 +172,11 @@
                                                                     <Grid Margin="0,2">
                                                                         <Grid.ColumnDefinitions>
                                                                             <ColumnDefinition/>
-                                                                            <ColumnDefinition Width="110"/>
+                                                                            <ColumnDefinition Width="96"/>
                                                                         </Grid.ColumnDefinitions>
-                                                                        <TextBlock Text="{Binding Text}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                                                        <TextBlock Text="{Binding Text}" Style="{StaticResource topologySettingLabel}"/>
                                                                         <ComboBox Grid.Column="1" ItemsSource="{Binding SettingOptions}"
+                                                                                  Style="{StaticResource IRI.Maptor.Styles.ComboBox.Small}"
                                                                                   SelectedItem="{Binding Setting}" DisplayMemberPath="Text"/>
                                                                     </Grid>
                                                                 </DataTemplate>

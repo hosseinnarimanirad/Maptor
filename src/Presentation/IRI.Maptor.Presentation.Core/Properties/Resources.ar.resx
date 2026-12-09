@@ -4978,4 +4978,181 @@
   <data name="topology_check_reading" xml:space="preserve">
     <value>جارٍ قراءة الطبقات…</value>
   </data>
+  <data name="topology_rules_guide" xml:space="preserve">
+    <value>ما الذي تتحقق منه هذه القاعدة</value>
+  </data>
+  <data name="topology_ruleGuide_geometryValid" xml:space="preserve">
+    <value>تتحقق، قبل أي شيء آخر، من شكل كل معلم بذاته. المعلم الذي لا يمكن استخدام شكله يُبلَّغ عنه هنا ويُستبعد من القواعد الأخرى.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_NoGeometry" xml:space="preserve">
+    <value>للصف سمات لكن ليس له شكل، فلا يمكن رسمه ولا قياسه.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ClosedRing" xml:space="preserve">
+    <value>آخر نقطة في الحلقة هي نقطتها الأولى مرة أخرى. تُخزَّن الحلقات بلا نقطة الإغلاق، ولذلك في هذه الحلقة نقطة زائدة.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RepeatedPoint" xml:space="preserve">
+    <value>نقطتان متتاليتان في المكان نفسه تمامًا. الثانية لا تضيف شيئًا وتُنشئ قطعة طولها صفر.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_TooFewPoints" xml:space="preserve">
+    <value>خط بأقل من نقطتين، أو حلقة بأقل من ثلاث نقاط. ليس له شكل.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ZeroAreaRing" xml:space="preserve">
+    <value>كل نقاط الحلقة تقع على خط مستقيم واحد، فلا تحيط الحلقة بأي مساحة.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_InvalidCoordinate" xml:space="preserve">
+    <value>قيمة x أو y ليست عددًا (فارغة أو لانهائية). ليس للنقطة مكان على الخريطة.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_CoordinateOutOfRange" xml:space="preserve">
+    <value>خط طول يتجاوز 180° أو خط عرض يتجاوز 90°. غالبًا تم تبديل x و y، أو خُزِّنت إحداثيات مُسقَطة على أنها درجات.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_WrongRingOrientation" xml:space="preserve">
+    <value>حلقة مرسومة في الاتجاه الخاطئ. تُعكَس تلقائيًا؛ هذا للعلم فقط.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>حدود المضلع تقطع نفسها، أو إحدى حلقاته تقطع حلقة أخرى. عندئذ لا تكون مساحته معرَّفة.</value>
+  </data>
+  <data name="topology_ruleGuide_distinctPoints" xml:space="preserve">
+    <value>تجد نقاط طبقة واحدة التي تقع فوق بعضها، أو أقرب إلى بعضها من مسافة القاعدة.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_samePlace" xml:space="preserve">
+    <value>نقطتان أو أكثر فوق بعضها تمامًا. عادةً معلم واحد أُدخل مرتين.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_close" xml:space="preserve">
+    <value>نقاط ليست فوق بعضها لكنها أقرب من مسافة القاعدة.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_chain" xml:space="preserve">
+    <value>عدة نقاط، كل واحدة قريبة من التالية، بينما الأولى والأخيرة متباعدتان. ليس واضحًا أيها ينتمي إلى بعض؛ يجب أن يقرر شخص.</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnLine" xml:space="preserve">
+    <value>كل نقطة من الطبقة الأولى يجب أن تقع على خط من الطبقة الثانية، ضمن سماحية القاعدة.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_nearLine" xml:space="preserve">
+    <value>النقطة أبعد عن الخط من السماحية، لكن يوجد خط قريب. تذكر المشكلة ذلك الخط وتعطي المسافة.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_farFromLines" xml:space="preserve">
+    <value>لا يوجد أي خط ضمن مسافة البحث للقاعدة. إما أن الخط لم يُرسم، أو أن النقطة في مكان خاطئ.</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndCovered" xml:space="preserve">
+    <value>يجب أن يكون لكل خط نقطة من طبقة النقاط عند بدايته وعند نهايته.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_start" xml:space="preserve">
+    <value>لا توجد نقطة ضمن مسافة القاعدة من الرأس الأول للخط.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_end" xml:space="preserve">
+    <value>لا توجد نقطة ضمن مسافة القاعدة من الرأس الأخير للخط.</value>
+  </data>
+  <data name="topology_ruleGuide_lineCarriesPoints" xml:space="preserve">
+    <value>يجب أن يحمل كل خط على الأقل عدد النقاط الذي تطلبه القاعدة.</value>
+  </data>
+  <data name="topology_kindGuide_lineCarriesPoints_tooFewPoints" xml:space="preserve">
+    <value>يحمل الخط نقاطًا أقل مما تطلبه القاعدة. تعطي المشكلة العدد.</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnOneLine" xml:space="preserve">
+    <value>تُبلِّغ عن النقاط الواقعة على أكثر من خط. هذا عادةً تقاطع، ولذلك هو للعلم.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnOneLine_onSeveralLines" xml:space="preserve">
+    <value>النقطة تقع على خطين أو أكثر. عادةً تقاطع والبيانات صحيحة.</value>
+  </data>
+  <data name="topology_ruleGuide_sequenceAlongLine" xml:space="preserve">
+    <value>تحمل النقاط على الخط أرقامًا. يجب أن تتزايد الأرقام على طول الخط دون تكرار.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_missing" xml:space="preserve">
+    <value>عمود رقم النقطة فارغ أو ليس عددًا.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_duplicate" xml:space="preserve">
+    <value>نقطتان من الخط نفسه تحملان الرقم نفسه.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_outOfOrder" xml:space="preserve">
+    <value>رقم النقطة لا يطابق مكانها: على طول الخط تنخفض الأرقام مرة واحدة.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_gap" xml:space="preserve">
+    <value>الأرقام تتزايد، لكن ينقص رقم أو أكثر بين نقطتين. قد تكون هناك نقطة ناقصة، أو قد يكون الترقيم هكذا فعلًا.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_directionUndecided" xml:space="preserve">
+    <value>الأرقام لا تتزايد في أي من اتجاهي الخط، فلا يمكن التحقق من ترتيبها.</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndsConnect" xml:space="preserve">
+    <value>يجب أن تقع نهاية الخط تمامًا على خط آخر أو على نهايته، لا بالقرب منه فقط.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_unsnappedEnd" xml:space="preserve">
+    <value>نهايتا خطين قريبتان جدًا لكن ليستا فوق بعضهما. تبدوان متصلتين على الخريطة، لكنهما خطان منفصلان.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_overshoot" xml:space="preserve">
+    <value>الخط يقطع خطًا آخر ويستمر قليلًا بعد التقاطع.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_undershoot" xml:space="preserve">
+    <value>الخط يتوقف قبل خط آخر بقليل ولا يصل إليه.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_freeEnd" xml:space="preserve">
+    <value>لا شيء قرب هذه النهاية. قد تكون النهاية الحقيقية للشبكة.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_chain" xml:space="preserve">
+    <value>عدة نهايات، كل واحدة قريبة من التالية، لكنها متباعدة كثيرًا في مجموعها. ليس واضحًا أي النهايات ينتمي إلى بعض؛ يجب أن يقرر شخص.</value>
+  </data>
+  <data name="topology_ruleGuide_partsJoin" xml:space="preserve">
+    <value>المعلم المكوَّن من عدة أجزاء يجب أن يكون مسارًا واحدًا متصلًا.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_gap" xml:space="preserve">
+    <value>جزءان من معلم واحد لا يتلامسان. تعطي المشكلة طول الفجوة.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_detachedPart" xml:space="preserve">
+    <value>جزء واحد بعيد عن كل الأجزاء الأخرى. على الأرجح ينتمي إلى معلم آخر.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_branch" xml:space="preserve">
+    <value>ثلاث نهايات أجزاء أو أكثر تلتقي في مكان واحد، فالمعلم ليس مسارًا واحدًا.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_outOfOrder" xml:space="preserve">
+    <value>الأجزاء تشكل مسارًا متصلًا، لكنها ليست مخزَّنة بهذا الترتيب.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_reversedPart" xml:space="preserve">
+    <value>جزء واحد مرسوم عكس اتجاه الأجزاء الأخرى.</value>
+  </data>
+  <data name="topology_ruleGuide_distinctLines" xml:space="preserve">
+    <value>تجد خطوط طبقة واحدة المرسومة مرتين، كاملةً أو في جزء منها.</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_wholeLine" xml:space="preserve">
+    <value>خطان لهما الرؤوس نفسها، بالترتيب نفسه أو بالترتيب المعاكس: خط واحد أُدخل مرتين.</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_sharedStretch" xml:space="preserve">
+    <value>خطان يسيران فوق بعضهما في جزء من طولهما. تعطي المشكلة الطول المشترك.</value>
+  </data>
+  <data name="topology_ruleGuide_touchAndReturn" xml:space="preserve">
+    <value>تجد خطين يتقاطعان مرتين ضمن مسافة قصيرة: أحدهما يتجاوز الآخر قليلًا ثم يعود مباشرة.</value>
+  </data>
+  <data name="topology_kindGuide_touchAndReturn_touchAndReturn" xml:space="preserve">
+    <value>خطان يتقاطعان مرتين ضمن مسافة القاعدة. عادةً خطأ في الرسم.</value>
+  </data>
+  <data name="topology_ruleGuide_lineNoSelfIntersect" xml:space="preserve">
+    <value>يجب ألا يقطع الخط نفسه وألا يعود فوق مساره.</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>جزءان غير متتاليين من الخط يلتقيان: عروة أو شكل يشبه الرقم 8.</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>الخط يستدير ويعود على مساره نفسه، فيكون جزء منه مرسومًا مرتين.</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoOverlap" xml:space="preserve">
+    <value>يجب ألا تغطي مضلعات الطبقة الواحدة الأرض نفسها.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_duplicate" xml:space="preserve">
+    <value>مضلعان يغطي كل منهما الآخر تمامًا: مضلع واحد أُدخل مرتين.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_inside" xml:space="preserve">
+    <value>مضلع يقع كله داخل مضلع آخر. تعطي المشكلة مساحته.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_overlap" xml:space="preserve">
+    <value>مضلعان يشتركان في أرض. تعطي المشكلة المساحة المشتركة.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_thinOverlap" xml:space="preserve">
+    <value>الأرض المشتركة شريط ضيق على طول الحد المشترك: لم يُرسم الحدّان فوق بعضهما.</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoGap" xml:space="preserve">
+    <value>يجب أن تتشارك المضلعات المتجاورة حدودها، دون ترك فراغ ضيق بينها.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_sliver" xml:space="preserve">
+    <value>حدّا مضلعين متجاورين يسيران جنبًا إلى جنب وبينهما فراغ ضيق، بدل أن يكونا فوق بعضهما.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
+    <value>فراغ محاط تمامًا بالمضلعات. قد يكون هناك مضلع ناقص، أو قد يكون الفراغ فارغًا فعلًا.</value>
+  </data>
 </root>

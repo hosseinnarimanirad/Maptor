@@ -4978,4 +4978,181 @@
   <data name="topology_check_reading" xml:space="preserve">
     <value>正在读取图层…</value>
   </data>
+  <data name="topology_rules_guide" xml:space="preserve">
+    <value>此规则检查什么</value>
+  </data>
+  <data name="topology_ruleGuide_geometryValid" xml:space="preserve">
+    <value>首先检查每个要素自身的形状。形状无法使用的要素在此报告，并从其他规则中排除。</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_NoGeometry" xml:space="preserve">
+    <value>该行有属性但没有形状，因此既不能绘制也不能量测。</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ClosedRing" xml:space="preserve">
+    <value>环的最后一个点又是它的第一个点。环在存储时不带闭合点，因此这个环多了一个点。</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RepeatedPoint" xml:space="preserve">
+    <value>连续两个点完全位于同一位置。第二个点没有任何作用，并产生一条长度为零的线段。</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_TooFewPoints" xml:space="preserve">
+    <value>少于两个点的线，或少于三个点的环。它没有形状。</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ZeroAreaRing" xml:space="preserve">
+    <value>环的所有点都在一条直线上，因此环不包围任何面积。</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_InvalidCoordinate" xml:space="preserve">
+    <value>x 或 y 不是数字（为空或无穷大）。该点在地图上没有位置。</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_CoordinateOutOfRange" xml:space="preserve">
+    <value>经度超出 180° 或纬度超出 90°。通常是 x 与 y 颠倒了，或者把投影坐标当作度存储了。</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_WrongRingOrientation" xml:space="preserve">
+    <value>环的绘制方向错误。会自动调转；仅供参考。</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>多边形的边界与自身相交，或者它的一个环与另一个环相交。这时其面积没有定义。</value>
+  </data>
+  <data name="topology_ruleGuide_distinctPoints" xml:space="preserve">
+    <value>查找同一图层中彼此重叠或距离小于规则距离的点。</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_samePlace" xml:space="preserve">
+    <value>两个或更多点完全重叠。通常是同一要素录入了两次。</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_close" xml:space="preserve">
+    <value>不重叠但距离小于规则距离的点。</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_chain" xml:space="preserve">
+    <value>若干个点，每个都靠近下一个，而第一个和最后一个相距较远。无法确定哪些点属于同一处，需要人工判断。</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnLine" xml:space="preserve">
+    <value>第一图层的每个点都应在规则的容差范围内位于第二图层的某条线上。</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_nearLine" xml:space="preserve">
+    <value>点与线的距离超过容差，但附近有一条线。问题中给出该线的名称和距离。</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_farFromLines" xml:space="preserve">
+    <value>在规则的搜索距离内没有任何线。要么线没有绘制，要么点的位置不对。</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndCovered" xml:space="preserve">
+    <value>每条线的起点和终点都应有一个点图层的点。</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_start" xml:space="preserve">
+    <value>在线的第一个顶点的规则距离内没有点。</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_end" xml:space="preserve">
+    <value>在线的最后一个顶点的规则距离内没有点。</value>
+  </data>
+  <data name="topology_ruleGuide_lineCarriesPoints" xml:space="preserve">
+    <value>每条线上的点数至少应达到规则要求的数量。</value>
+  </data>
+  <data name="topology_kindGuide_lineCarriesPoints_tooFewPoints" xml:space="preserve">
+    <value>线上的点数少于规则的要求。问题中给出点数。</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnOneLine" xml:space="preserve">
+    <value>报告位于多条线上的点。这通常是一个结点，因此仅供参考。</value>
+  </data>
+  <data name="topology_kindGuide_pointOnOneLine_onSeveralLines" xml:space="preserve">
+    <value>该点位于两条或更多条线上。通常是结点，数据是正确的。</value>
+  </data>
+  <data name="topology_ruleGuide_sequenceAlongLine" xml:space="preserve">
+    <value>线上的点带有编号。编号应沿线递增，并且不重复。</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_missing" xml:space="preserve">
+    <value>该点的编号列为空或不是数字。</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_duplicate" xml:space="preserve">
+    <value>同一条线上的两个点编号相同。</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_outOfOrder" xml:space="preserve">
+    <value>点的编号与其位置不符：沿线编号出现了一次下降。</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_gap" xml:space="preserve">
+    <value>编号是递增的，但两个点之间缺少一个或多个编号。可能漏录了一个点，也可能编号本来如此。</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_directionUndecided" xml:space="preserve">
+    <value>沿线的两个方向上编号都不递增，因此无法检查其顺序。</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndsConnect" xml:space="preserve">
+    <value>线的端点应恰好位于另一条线或其端点上，而不只是靠近。</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_unsnappedEnd" xml:space="preserve">
+    <value>两条线的端点非常接近但没有重合。在地图上看似相连，实际上是分开的线。</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_overshoot" xml:space="preserve">
+    <value>线与另一条线相交后又超出交点一小段。</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_undershoot" xml:space="preserve">
+    <value>线在距离另一条线一小段处停止，没有到达。</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_freeEnd" xml:space="preserve">
+    <value>这个端点附近没有任何东西。它可能是网络真正的末端。</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_chain" xml:space="preserve">
+    <value>若干个端点，每个都靠近下一个，但整体相距过远。无法确定哪些端点属于同一处，需要人工判断。</value>
+  </data>
+  <data name="topology_ruleGuide_partsJoin" xml:space="preserve">
+    <value>由多个部分组成的要素应是一条连续的路径。</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_gap" xml:space="preserve">
+    <value>同一要素的两个部分没有相接。问题中给出间隙的长度。</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_detachedPart" xml:space="preserve">
+    <value>有一个部分远离其他所有部分。它可能属于另一个要素。</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_branch" xml:space="preserve">
+    <value>三个或更多部分的端点在同一处相遇，因此该要素不是单一路径。</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_outOfOrder" xml:space="preserve">
+    <value>各部分构成一条连续的路径，但不是按这个顺序存储的。</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_reversedPart" xml:space="preserve">
+    <value>有一个部分的绘制方向与其他部分相反。</value>
+  </data>
+  <data name="topology_ruleGuide_distinctLines" xml:space="preserve">
+    <value>查找同一图层中整条或部分重复绘制的线。</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_wholeLine" xml:space="preserve">
+    <value>两条线的顶点相同，顺序相同或相反：同一条线录入了两次。</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_sharedStretch" xml:space="preserve">
+    <value>两条线在部分长度上重合。问题中给出重合的长度。</value>
+  </data>
+  <data name="topology_ruleGuide_touchAndReturn" xml:space="preserve">
+    <value>查找在短距离内相交两次的两条线：一条略微越过另一条后立即返回。</value>
+  </data>
+  <data name="topology_kindGuide_touchAndReturn_touchAndReturn" xml:space="preserve">
+    <value>两条线在规则距离内相交两次。通常是绘制误差。</value>
+  </data>
+  <data name="topology_ruleGuide_lineNoSelfIntersect" xml:space="preserve">
+    <value>线既不应与自身相交，也不应沿自己的路径折返。</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>线上不相邻的两段相遇：一个环，或 8 字形。</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>线掉头沿自己的路径返回，因此有一段被绘制了两次。</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoOverlap" xml:space="preserve">
+    <value>同一图层的多边形不应覆盖同一块地面。</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_duplicate" xml:space="preserve">
+    <value>两个多边形完全重合：同一个多边形录入了两次。</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_inside" xml:space="preserve">
+    <value>一个多边形完全位于另一个多边形内部。问题中给出其面积。</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_overlap" xml:space="preserve">
+    <value>两个多边形有公共地面。问题中给出公共面积。</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_thinOverlap" xml:space="preserve">
+    <value>公共部分是沿公共边界的一条窄带：两条边界没有画在一起。</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoGap" xml:space="preserve">
+    <value>相邻的多边形应共用边界，中间不留窄缝。</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_sliver" xml:space="preserve">
+    <value>两个相邻多边形的边界并排走向，中间有一条窄缝，而不是重合。</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
+    <value>一块完全被多边形包围的空地。可能缺少一个多边形，也可能确实是空的。</value>
+  </data>
 </root>

@@ -11,6 +11,14 @@ public enum TopologyGuideCase
 
     // ---- geometry
     GeometryInvalid,
+    GeometryClosedRing,
+    GeometryRepeatedPoint,
+    GeometryTooFewPoints,
+    GeometryZeroAreaRing,
+    GeometryInvalidCoordinate,
+    GeometryOutOfRange,
+    GeometryWrongOrientation,
+    GeometryRingCrossing,
 
     // ---- points of one layer
     PointsSamePlace,
@@ -40,6 +48,7 @@ public enum TopologyGuideCase
 
     // ---- parts of one line
     PartsGap,
+    PartsDetached,
     PartsBranch,
     PartsOutOfOrder,
     PartsReversed,
@@ -51,6 +60,14 @@ public enum TopologyGuideCase
     LineSelfCross,
     LineSelfOverlap,
 
+    // ---- polygons of one layer
+    PolygonsDuplicate,
+    PolygonInside,
+    PolygonsOverlap,
+    PolygonsThinOverlap,
+    PolygonsSliver,
+    PolygonsEnclosedGap,
+
     // ---- fixes (before → after)
     FixMoveVertex,
     FixInsertVertex,
@@ -60,6 +77,9 @@ public enum TopologyGuideCase
     FixJoinNearest,
     FixDeleteDuplicatePoint,
     FixDeleteDuplicateLine,
+
+    /// <summary>No picture: only the empty map card (a kind of a rule type the library does not know).</summary>
+    None,
 }
 
 /// <summary>The chip on a guide card: how the case is reported, or that the card shows a fix or correct data.</summary>

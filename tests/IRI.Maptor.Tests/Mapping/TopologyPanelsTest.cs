@@ -517,6 +517,22 @@ public class TopologyPanelsTest
         Assert.Equal(single.Rows[0].Title, single.Rows[0].Caption);
         Assert.Equal(single.Rows[0].LayersText, single.Rows[0].SubCaption);
 
+        // the guide lamp is where the rule is named: on the header, or on the row that stands alone
+        Assert.True(valid.HasGuide);
+        Assert.All(valid.Rows, r => Assert.False(r.HasGuide));
+        Assert.False(single.HasGuide);
+        Assert.True(single.Rows[0].HasGuide);
+
+        // a header's guide shows every kind of its layers once (the line layer adds kinds a point layer cannot have)
+        var guide = TopologyRuleGuide.For(valid.Rows)!;
+        Assert.Equal(valid.Title, guide.Title);
+        Assert.NotEqual(string.Empty, guide.Summary);
+        Assert.Equal(valid.Rows.SelectMany(r => r.Kinds).Select(k => k.Kind).Distinct().Count(), guide.Cards.Count);
+        Assert.True(guide.Cards.Count > valid.Rows[0].Kinds.Count);
+        Assert.All(guide.Cards, c => Assert.NotEqual(string.Empty, c.Text));
+        Assert.All(guide.Cards, c => Assert.NotEqual(IRI.Maptor.Presentation.Wpf.Controls.TopologyGuideCase.None, c.Case));
+        Assert.Contains(guide.Cards, c => c.Badge == IRI.Maptor.Presentation.Wpf.Controls.TopologyGuideBadge.Error);
+
         // a group's box and count
         Assert.False(valid.AreAllEnabled);
 
@@ -558,6 +574,8 @@ public class TopologyPanelsTest
         // by layer
         panel.IsByLayer = true;
         Assert.False(panel.IsByRule);
+        Assert.All(panel.Groups, g => Assert.False(g.HasGuide));
+        Assert.All(panel.Groups.SelectMany(g => g.Rows), r => Assert.True(r.HasGuide));
         // sorted by layer name, not in the rule set's order
         Assert.Equal(new[] { "Pole", "Route", "Tower" }, panel.Groups.Select(g => g.Title));
         Assert.All(panel.Groups, g => Assert.True(g.HasHeader));

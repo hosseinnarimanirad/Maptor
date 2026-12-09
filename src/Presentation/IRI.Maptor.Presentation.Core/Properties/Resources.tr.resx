@@ -4978,4 +4978,181 @@
   <data name="topology_check_reading" xml:space="preserve">
     <value>Katmanlar okunuyor…</value>
   </data>
+  <data name="topology_rules_guide" xml:space="preserve">
+    <value>Bu kural neyi denetler</value>
+  </data>
+  <data name="topology_ruleGuide_geometryValid" xml:space="preserve">
+    <value>Her şeyden önce her nesnenin kendi biçimini denetler. Biçimi kullanılamayan nesne burada bildirilir ve diğer kuralların dışında bırakılır.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_NoGeometry" xml:space="preserve">
+    <value>Satırın öznitelikleri var ama biçimi yok; bu yüzden ne çizilebilir ne de ölçülebilir.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ClosedRing" xml:space="preserve">
+    <value>Halkanın son noktası yine ilk noktasıdır. Halkalar kapanış noktası olmadan saklanır; bu yüzden bu halkada bir nokta fazladır.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RepeatedPoint" xml:space="preserve">
+    <value>Art arda iki nokta tam olarak aynı yerde. İkincisi bir şey eklemez ve sıfır uzunlukta bir parça oluşturur.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_TooFewPoints" xml:space="preserve">
+    <value>İkiden az noktalı bir çizgi ya da üçten az noktalı bir halka. Bir biçimi yoktur.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ZeroAreaRing" xml:space="preserve">
+    <value>Halkanın bütün noktaları tek bir doğru üzerindedir; bu yüzden halka hiçbir alanı çevrelemez.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_InvalidCoordinate" xml:space="preserve">
+    <value>Sayı olmayan bir x ya da y (boş ya da sonsuz). Noktanın haritada bir yeri yoktur.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_CoordinateOutOfRange" xml:space="preserve">
+    <value>180° ötesinde bir boylam ya da 90° ötesinde bir enlem. Çoğu zaman x ile y yer değiştirmiştir ya da izdüşüm koordinatları derece olarak saklanmıştır.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_WrongRingOrientation" xml:space="preserve">
+    <value>Bir halka yanlış yönde çizilmiş. Otomatik olarak çevrilir; yalnızca bilgi içindir.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>Çokgenin sınırı kendini keser ya da halkalarından biri bir başkasını keser. Bu durumda alanı tanımlı değildir.</value>
+  </data>
+  <data name="topology_ruleGuide_distinctPoints" xml:space="preserve">
+    <value>Bir katmanda üst üste olan ya da kuralın mesafesinden daha yakın olan noktaları bulur.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_samePlace" xml:space="preserve">
+    <value>İki ya da daha çok nokta tam olarak üst üste. Genellikle bir nesne iki kez girilmiştir.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_close" xml:space="preserve">
+    <value>Üst üste olmayan ama kuralın mesafesinden daha yakın olan noktalar.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_chain" xml:space="preserve">
+    <value>Her biri bir sonrakine yakın olan birkaç nokta; ilk ile son ise birbirinden uzak. Hangilerinin birlikte olduğu belli değildir; bir kişi karar vermelidir.</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnLine" xml:space="preserve">
+    <value>Birinci katmanın her noktası, kuralın toleransı içinde ikinci katmanın bir çizgisi üzerinde olmalıdır.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_nearLine" xml:space="preserve">
+    <value>Nokta çizgiden toleranstan daha uzakta, ama yakında bir çizgi var. Sorun o çizgiyi adlandırır ve mesafeyi verir.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_farFromLines" xml:space="preserve">
+    <value>Kuralın arama mesafesi içinde hiç çizgi yok. Ya çizgi çizilmemiş ya da nokta yanlış yerde.</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndCovered" xml:space="preserve">
+    <value>Her çizginin başında ve sonunda nokta katmanından bir nokta olmalıdır.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_start" xml:space="preserve">
+    <value>Çizginin ilk köşesine kuralın mesafesi içinde hiç nokta yok.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_end" xml:space="preserve">
+    <value>Çizginin son köşesine kuralın mesafesi içinde hiç nokta yok.</value>
+  </data>
+  <data name="topology_ruleGuide_lineCarriesPoints" xml:space="preserve">
+    <value>Her çizgi en az kuralın istediği sayıda nokta taşımalıdır.</value>
+  </data>
+  <data name="topology_kindGuide_lineCarriesPoints_tooFewPoints" xml:space="preserve">
+    <value>Çizgi kuralın istediğinden daha az nokta taşıyor. Sorun sayıyı verir.</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnOneLine" xml:space="preserve">
+    <value>Birden çok çizgi üzerinde olan noktaları bildirir. Bu genellikle bir kavşaktır; bu yüzden bilgi içindir.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnOneLine_onSeveralLines" xml:space="preserve">
+    <value>Nokta iki ya da daha çok çizgi üzerindedir. Genellikle bir kavşaktır ve veri doğrudur.</value>
+  </data>
+  <data name="topology_ruleGuide_sequenceAlongLine" xml:space="preserve">
+    <value>Bir çizgi üzerindeki noktalar numara taşır. Numaralar çizgi boyunca artmalı ve yinelenmemelidir.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_missing" xml:space="preserve">
+    <value>Noktanın numara sütunu boş ya da sayı değil.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_duplicate" xml:space="preserve">
+    <value>Aynı çizginin iki noktası aynı numarayı taşıyor.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_outOfOrder" xml:space="preserve">
+    <value>Bir noktanın numarası yerine uymuyor: çizgi boyunca numaralar bir kez azalıyor.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_gap" xml:space="preserve">
+    <value>Numaralar artıyor, ama iki nokta arasında bir ya da birkaç numara eksik. Bir nokta eksik olabilir ya da numaralama gerçekten böyle olabilir.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_directionUndecided" xml:space="preserve">
+    <value>Numaralar çizginin iki yönünde de artmıyor; bu yüzden sıraları denetlenemez.</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndsConnect" xml:space="preserve">
+    <value>Bir çizginin ucu, yalnızca yakınında değil, tam olarak başka bir çizginin ya da onun ucunun üzerinde olmalıdır.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_unsnappedEnd" xml:space="preserve">
+    <value>İki çizgi ucu çok yakın ama üst üste değil. Haritada birleşik görünürler, ama ayrı çizgilerdir.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_overshoot" xml:space="preserve">
+    <value>Çizgi başka bir çizgiyi keser ve kesişimin biraz ötesine devam eder.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_undershoot" xml:space="preserve">
+    <value>Çizgi başka bir çizgiye biraz kala biter ve ona ulaşmaz.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_freeEnd" xml:space="preserve">
+    <value>Bu ucun yakınında hiçbir şey yok. Ağın gerçek sonu olabilir.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_chain" xml:space="preserve">
+    <value>Her biri bir sonrakine yakın olan, ama toplamda birbirinden fazla uzak birkaç uç. Hangi uçların birlikte olduğu belli değildir; bir kişi karar vermelidir.</value>
+  </data>
+  <data name="topology_ruleGuide_partsJoin" xml:space="preserve">
+    <value>Birkaç parçadan oluşan bir nesne tek ve kesintisiz bir yol olmalıdır.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_gap" xml:space="preserve">
+    <value>Bir nesnenin iki parçası birbirine değmiyor. Sorun boşluğun uzunluğunu verir.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_detachedPart" xml:space="preserve">
+    <value>Bir parça diğerlerinin hepsinden uzakta. Büyük olasılıkla başka bir nesneye aittir.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_branch" xml:space="preserve">
+    <value>Üç ya da daha çok parça ucu tek bir yerde buluşuyor; bu yüzden nesne tek bir yol değildir.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_outOfOrder" xml:space="preserve">
+    <value>Parçalar kesintisiz bir yol oluşturuyor, ama bu sırayla saklanmamış.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_reversedPart" xml:space="preserve">
+    <value>Bir parça diğerlerinin yönünün tersine çizilmiş.</value>
+  </data>
+  <data name="topology_ruleGuide_distinctLines" xml:space="preserve">
+    <value>Bir katmanda, tamamı ya da bir bölümü iki kez çizilmiş çizgileri bulur.</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_wholeLine" xml:space="preserve">
+    <value>Aynı sırada ya da ters sırada aynı köşelere sahip iki çizgi: bir çizgi iki kez girilmiştir.</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_sharedStretch" xml:space="preserve">
+    <value>İki çizgi uzunluklarının bir bölümünde üst üste gidiyor. Sorun ortak uzunluğu verir.</value>
+  </data>
+  <data name="topology_ruleGuide_touchAndReturn" xml:space="preserve">
+    <value>Kısa bir mesafede birbirini iki kez kesen iki çizgiyi bulur: biri diğerinin üzerine biraz taşar ve hemen geri döner.</value>
+  </data>
+  <data name="topology_kindGuide_touchAndReturn_touchAndReturn" xml:space="preserve">
+    <value>İki çizgi kuralın mesafesi içinde iki kez kesişiyor. Genellikle çizim hatasıdır.</value>
+  </data>
+  <data name="topology_ruleGuide_lineNoSelfIntersect" xml:space="preserve">
+    <value>Bir çizgi ne kendini kesmeli ne de kendi yolu üzerinden geri dönmelidir.</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>Çizginin art arda gelmeyen iki bölümü buluşuyor: bir ilmek ya da sekiz biçiminde bir şekil.</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>Çizgi geri döner ve kendi yolunu izler; bu yüzden bir bölüm iki kez çizilmiştir.</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoOverlap" xml:space="preserve">
+    <value>Bir katmanın çokgenleri aynı alanı örtmemelidir.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_duplicate" xml:space="preserve">
+    <value>İki çokgen birbirini tümüyle örtüyor: bir çokgen iki kez girilmiştir.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_inside" xml:space="preserve">
+    <value>Bir çokgen tümüyle bir başkasının içindedir. Sorun onun alanını verir.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_overlap" xml:space="preserve">
+    <value>İki çokgenin ortak alanı var. Sorun ortak alanı verir.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_thinOverlap" xml:space="preserve">
+    <value>Ortak alan, ortak sınır boyunca dar bir şerittir: iki sınır üst üste çizilmemiştir.</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoGap" xml:space="preserve">
+    <value>Komşu çokgenler sınırlarını paylaşmalı, aralarında dar bir boşluk kalmamalıdır.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_sliver" xml:space="preserve">
+    <value>İki komşunun sınırları üst üste olmak yerine, aralarında dar bir boşlukla yan yana gidiyor.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
+    <value>Çokgenlerle tümüyle çevrili boş bir alan. Bir çokgen eksik olabilir ya da alan gerçekten boş olabilir.</value>
+  </data>
 </root>

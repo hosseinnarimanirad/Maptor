@@ -4159,22 +4159,22 @@
     <value>بین چندضلعی‌ها نباید شکاف باشد</value>
   </data>
   <data name="topology_kind_geometryValid_NoGeometry" xml:space="preserve">
-    <value>عارضه هندسه ندارد</value>
+    <value>عارضه، هندسه ندارد</value>
   </data>
   <data name="topology_kind_geometryValid_ClosedRing" xml:space="preserve">
-    <value>حلقه نقطهٔ اول را تکرار می‌کند</value>
+    <value>حلقه نقطه اول را تکرار می‌کند</value>
   </data>
   <data name="topology_kind_geometryValid_RepeatedPoint" xml:space="preserve">
     <value>یک نقطه دو بار پشت سر هم</value>
   </data>
   <data name="topology_kind_geometryValid_TooFewPoints" xml:space="preserve">
-    <value>نقطه‌ها کافی نیست</value>
+    <value>تعداد نقطه‌ها کافی نیست</value>
   </data>
   <data name="topology_kind_geometryValid_ZeroAreaRing" xml:space="preserve">
-    <value>حلقه‌ای بدون مساحت</value>
+    <value>حلقه بدون مساحت</value>
   </data>
   <data name="topology_kind_geometryValid_InvalidCoordinate" xml:space="preserve">
-    <value>مختصاتی عدد نیست</value>
+    <value>مختصات با مقدار نامعتبر</value>
   </data>
   <data name="topology_kind_geometryValid_CoordinateOutOfRange" xml:space="preserve">
     <value>طول یا عرض جغرافیایی خارج از بازه</value>
@@ -4243,7 +4243,7 @@
     <value>فاصلهٔ خالی {0} بین بخش‌ها</value>
   </data>
   <data name="topology_kind_partsJoin_detachedPart" xml:space="preserve">
-    <value>بخشی به فاصلهٔ {0} از بقیه</value>
+    <value>یک بخش به فاصلهٔ {0} از بقیه</value>
   </data>
   <data name="topology_kind_partsJoin_branch" xml:space="preserve">
     <value>{0} سر بخش در یک نقطه</value>
@@ -4252,7 +4252,7 @@
     <value>بخش‌ها به ترتیب ذخیره نشده‌اند</value>
   </data>
   <data name="topology_kind_partsJoin_reversedPart" xml:space="preserve">
-    <value>بخشی خلاف جهت بقیه رسم شده</value>
+    <value>یک بخش خلاف جهت بقیه رسم شده</value>
   </data>
   <data name="topology_kind_distinctLines_wholeLine" xml:space="preserve">
     <value>خط تکراری</value>
@@ -5032,9 +5032,186 @@
     <value>خط روی مسیر خودش برمی‌گردد</value>
   </data>
   <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
-    <value>حلقه‌ای خودش یا حلقهٔ دیگری را قطع می‌کند</value>
+    <value>یک حلقه، خودش یا حلقه دیگری را قطع می‌کند</value>
   </data>
   <data name="topology_check_reading" xml:space="preserve">
     <value>در حال خواندن لایه‌ها…</value>
+  </data>
+  <data name="topology_rules_guide" xml:space="preserve">
+    <value>این قاعده چه چیزی را کنترل می‌کند</value>
+  </data>
+  <data name="topology_ruleGuide_geometryValid" xml:space="preserve">
+    <value>پیش از هر چیز، شکل خودِ هر عارضه را کنترل می‌کند. عارضه‌ای که شکلش قابل استفاده نباشد همین‌جا گزارش می‌شود و در قاعده‌های دیگر کنار گذاشته می‌شود.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_NoGeometry" xml:space="preserve">
+    <value>سطر اطلاعات توصیفی دارد ولی شکل ندارد؛ پس نه رسم می‌شود و نه اندازه‌گیری.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ClosedRing" xml:space="preserve">
+    <value>آخرین نقطهٔ حلقه همان نقطهٔ اول است. حلقه‌ها بدون نقطهٔ بسته‌کننده ذخیره می‌شوند؛ پس این حلقه یک نقطهٔ اضافه دارد.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RepeatedPoint" xml:space="preserve">
+    <value>دو نقطهٔ پشت سر هم دقیقاً در یک مکان. نقطهٔ دوم چیزی اضافه نمی‌کند و پاره‌خطی با طول صفر می‌سازد.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_TooFewPoints" xml:space="preserve">
+    <value>خطی با کمتر از دو نقطه، یا حلقه‌ای با کمتر از سه نقطه. چنین عارضه‌ای شکل ندارد.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ZeroAreaRing" xml:space="preserve">
+    <value>همهٔ نقطه‌های حلقه روی یک خط‌اند؛ پس حلقه مساحتی را در بر نمی‌گیرد.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_InvalidCoordinate" xml:space="preserve">
+    <value>x یا y عدد نیست (خالی یا بی‌نهایت). نقطه جایی روی نقشه ندارد.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_CoordinateOutOfRange" xml:space="preserve">
+    <value>طول جغرافیایی بیش از ۱۸۰ درجه یا عرض جغرافیایی بیش از ۹۰ درجه. اغلب x و y جابه‌جا شده‌اند، یا مختصات تصویرشده به‌جای درجه ذخیره شده است.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_WrongRingOrientation" xml:space="preserve">
+    <value>حلقه در جهت نادرست رسم شده است. خودکار برگردانده می‌شود؛ فقط برای اطلاع است.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>مرز چندضلعی خودش را قطع می‌کند، یا یکی از حلقه‌هایش حلقهٔ دیگری را قطع می‌کند. در این حالت مساحت آن تعریف‌شده نیست.</value>
+  </data>
+  <data name="topology_ruleGuide_distinctPoints" xml:space="preserve">
+    <value>نقطه‌هایی از یک لایه را پیدا می‌کند که روی هم‌اند یا از فاصلهٔ قاعده به هم نزدیک‌ترند.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_samePlace" xml:space="preserve">
+    <value>دو یا چند نقطه دقیقاً روی هم. معمولاً یک عارضه دو بار وارد شده است.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_close" xml:space="preserve">
+    <value>نقطه‌هایی که روی هم نیستند ولی از فاصلهٔ قاعده به هم نزدیک‌ترند.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_chain" xml:space="preserve">
+    <value>چند نقطه که هر کدام به بعدی نزدیک است ولی اولی و آخری از هم دورند. روشن نیست کدام‌ها یکی هستند؛ باید یک نفر تصمیم بگیرد.</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnLine" xml:space="preserve">
+    <value>هر نقطهٔ لایهٔ اول باید، در حد رواداری قاعده، روی خطی از لایهٔ دوم باشد.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_nearLine" xml:space="preserve">
+    <value>نقطه بیش از رواداری از خط فاصله دارد، ولی خطی در نزدیکی آن هست. در مورد، نام آن خط و فاصله آمده است.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_farFromLines" xml:space="preserve">
+    <value>در فاصلهٔ جست‌وجوی قاعده هیچ خطی نیست. یا خط رسم نشده، یا نقطه جای نادرستی است.</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndCovered" xml:space="preserve">
+    <value>هر خط باید در ابتدا و انتهایش نقطه‌ای از لایهٔ نقطه‌ای داشته باشد.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_start" xml:space="preserve">
+    <value>در فاصلهٔ قاعده از اولین رأس خط نقطه‌ای نیست.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_end" xml:space="preserve">
+    <value>در فاصلهٔ قاعده از آخرین رأس خط نقطه‌ای نیست.</value>
+  </data>
+  <data name="topology_ruleGuide_lineCarriesPoints" xml:space="preserve">
+    <value>هر خط باید دست‌کم به تعدادی که قاعده می‌خواهد نقطه داشته باشد.</value>
+  </data>
+  <data name="topology_kindGuide_lineCarriesPoints_tooFewPoints" xml:space="preserve">
+    <value>خط کمتر از تعدادی که قاعده می‌خواهد نقطه دارد. در مورد، تعداد آمده است.</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnOneLine" xml:space="preserve">
+    <value>نقطه‌هایی را گزارش می‌کند که روی بیش از یک خط‌اند. این معمولاً یک محل انشعاب است؛ پس فقط برای اطلاع است.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnOneLine_onSeveralLines" xml:space="preserve">
+    <value>نقطه روی دو یا چند خط است. معمولاً محل انشعاب است و داده درست است.</value>
+  </data>
+  <data name="topology_ruleGuide_sequenceAlongLine" xml:space="preserve">
+    <value>نقطه‌های روی خط شماره دارند. شماره‌ها باید در طول خط افزایش یابند و تکراری نباشند.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_missing" xml:space="preserve">
+    <value>ستون شمارهٔ نقطه خالی است یا عدد نیست.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_duplicate" xml:space="preserve">
+    <value>دو نقطه از یک خط یک شماره دارند.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_outOfOrder" xml:space="preserve">
+    <value>شمارهٔ نقطه با جای آن نمی‌خواند: در طول خط شماره‌ها یک بار کم می‌شوند.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_gap" xml:space="preserve">
+    <value>شماره‌ها افزایش می‌یابند، ولی بین دو نقطه یک یا چند شماره نیست. شاید نقطه‌ای وارد نشده، یا شماره‌گذاری واقعاً همین است.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_directionUndecided" xml:space="preserve">
+    <value>شماره‌ها در هیچ‌یک از دو جهت خط افزایش نمی‌یابند؛ پس ترتیبشان را نمی‌توان کنترل کرد.</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndsConnect" xml:space="preserve">
+    <value>سر خط باید دقیقاً روی خط دیگر یا سر آن باشد، نه فقط نزدیک آن.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_unsnappedEnd" xml:space="preserve">
+    <value>دو سر خط خیلی به هم نزدیک‌اند ولی روی هم نیستند. روی نقشه متصل دیده می‌شوند، ولی دو خط جدا هستند.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_overshoot" xml:space="preserve">
+    <value>خط از خط دیگری می‌گذرد و کمی پس از محل تقاطع ادامه می‌یابد.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_undershoot" xml:space="preserve">
+    <value>خط کمی مانده به خط دیگر تمام می‌شود و به آن نمی‌رسد.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_freeEnd" xml:space="preserve">
+    <value>نزدیک این سر چیزی نیست. شاید انتهای واقعی شبکه باشد.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_chain" xml:space="preserve">
+    <value>چند سر خط که هر کدام به بعدی نزدیک است ولی در مجموع زیاد از هم دورند. روشن نیست کدام سرها به هم تعلق دارند؛ باید یک نفر تصمیم بگیرد.</value>
+  </data>
+  <data name="topology_ruleGuide_partsJoin" xml:space="preserve">
+    <value>عارضه‌ای که از چند بخش ساخته شده باید یک مسیر پیوسته باشد.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_gap" xml:space="preserve">
+    <value>دو بخش از یک عارضه به هم نمی‌رسند. در مورد، طول فاصلهٔ خالی آمده است.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_detachedPart" xml:space="preserve">
+    <value>یک بخش از همهٔ بخش‌های دیگر دور است. احتمالاً به عارضهٔ دیگری تعلق دارد.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_branch" xml:space="preserve">
+    <value>سه یا چند سر بخش در یک نقطه به هم می‌رسند؛ پس عارضه یک مسیر واحد نیست.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_outOfOrder" xml:space="preserve">
+    <value>بخش‌ها یک مسیر پیوسته می‌سازند، ولی به همان ترتیب ذخیره نشده‌اند.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_reversedPart" xml:space="preserve">
+    <value>یک بخش خلاف جهت بخش‌های دیگر رسم شده است.</value>
+  </data>
+  <data name="topology_ruleGuide_distinctLines" xml:space="preserve">
+    <value>خط‌هایی از یک لایه را پیدا می‌کند که، کامل یا در بخشی از طولشان، دو بار رسم شده‌اند.</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_wholeLine" xml:space="preserve">
+    <value>دو خط با رأس‌های یکسان، به همان ترتیب یا به ترتیب وارونه: یک خط دو بار وارد شده است.</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_sharedStretch" xml:space="preserve">
+    <value>دو خط در بخشی از طولشان روی هم‌اند. در مورد، طول مشترک آمده است.</value>
+  </data>
+  <data name="topology_ruleGuide_touchAndReturn" xml:space="preserve">
+    <value>دو خطی را پیدا می‌کند که در فاصله‌ای کوتاه دو بار یکدیگر را قطع می‌کنند: یکی کمی از روی دیگری رد می‌شود و بلافاصله برمی‌گردد.</value>
+  </data>
+  <data name="topology_kindGuide_touchAndReturn_touchAndReturn" xml:space="preserve">
+    <value>دو خط در فاصلهٔ قاعده دو بار یکدیگر را قطع می‌کنند. معمولاً خطای ترسیم است.</value>
+  </data>
+  <data name="topology_ruleGuide_lineNoSelfIntersect" xml:space="preserve">
+    <value>خط نباید خودش را قطع کند و نباید روی مسیر خودش برگردد.</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>دو تکه از خط که پشت سر هم نیستند به هم می‌رسند: یک حلقه یا شکلی مانند عدد 8.</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>خط دور می‌زند و مسیر خودش را برمی‌گردد؛ پس یک تکه دو بار رسم شده است.</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoOverlap" xml:space="preserve">
+    <value>چندضلعی‌های یک لایه نباید یک زمین را بپوشانند.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_duplicate" xml:space="preserve">
+    <value>دو چندضلعی کاملاً روی هم‌اند: یک چندضلعی دو بار وارد شده است.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_inside" xml:space="preserve">
+    <value>یک چندضلعی کاملاً درون دیگری است. در مورد، مساحت آن آمده است.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_overlap" xml:space="preserve">
+    <value>دو چندضلعی در بخشی از زمین مشترک‌اند. در مورد، مساحت مشترک آمده است.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_thinOverlap" xml:space="preserve">
+    <value>بخش مشترک نواری باریک در امتداد مرز مشترک است: دو مرز روی هم رسم نشده‌اند.</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoGap" xml:space="preserve">
+    <value>چندضلعی‌های همسایه باید مرز مشترک داشته باشند و فضای باریکی بینشان نماند.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_sliver" xml:space="preserve">
+    <value>مرز دو همسایه به‌جای آنکه روی هم باشد، کنار هم و با فضای باریکی در میان کشیده شده است.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
+    <value>فضایی خالی که چندضلعی‌ها آن را کاملاً احاطه کرده‌اند. شاید یک چندضلعی وارد نشده، یا آن فضا واقعاً خالی است.</value>
   </data>
 </root>

@@ -4978,4 +4978,181 @@
   <data name="topology_check_reading" xml:space="preserve">
     <value>Чтение слоёв…</value>
   </data>
+  <data name="topology_rules_guide" xml:space="preserve">
+    <value>Что проверяет это правило</value>
+  </data>
+  <data name="topology_ruleGuide_geometryValid" xml:space="preserve">
+    <value>Прежде всего проверяет собственную форму каждого объекта. Объект, форму которого нельзя использовать, указывается здесь и исключается из остальных правил.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_NoGeometry" xml:space="preserve">
+    <value>У строки есть атрибуты, но нет формы, поэтому её нельзя ни нарисовать, ни измерить.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ClosedRing" xml:space="preserve">
+    <value>Последняя точка кольца снова совпадает с первой. Кольца хранятся без замыкающей точки, поэтому в этом кольце одна точка лишняя.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RepeatedPoint" xml:space="preserve">
+    <value>Две точки подряд точно в одном месте. Вторая ничего не добавляет и создаёт отрезок нулевой длины.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_TooFewPoints" xml:space="preserve">
+    <value>Линия менее чем из двух точек или кольцо менее чем из трёх. У неё нет формы.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ZeroAreaRing" xml:space="preserve">
+    <value>Все точки кольца лежат на одной прямой, поэтому кольцо не охватывает никакой площади.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_InvalidCoordinate" xml:space="preserve">
+    <value>Значение x или y не является числом (пустое или бесконечное). У точки нет места на карте.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_CoordinateOutOfRange" xml:space="preserve">
+    <value>Долгота за пределами 180° или широта за пределами 90°. Часто x и y перепутаны или координаты проекции сохранены как градусы.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_WrongRingOrientation" xml:space="preserve">
+    <value>Кольцо нарисовано в неверном направлении. Оно разворачивается автоматически; это только для сведения.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>Граница полигона пересекает сама себя, или одно из его колец пересекает другое. Его площадь тогда не определена.</value>
+  </data>
+  <data name="topology_ruleGuide_distinctPoints" xml:space="preserve">
+    <value>Находит точки одного слоя, лежащие друг на друге или ближе друг к другу, чем расстояние правила.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_samePlace" xml:space="preserve">
+    <value>Две или более точек точно друг на друге. Обычно один объект введён дважды.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_close" xml:space="preserve">
+    <value>Точки не лежат друг на друге, но находятся ближе, чем расстояние правила.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_chain" xml:space="preserve">
+    <value>Несколько точек, каждая близка к следующей, а первая и последняя далеко друг от друга. Неясно, какие из них относятся друг к другу; решить должен человек.</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnLine" xml:space="preserve">
+    <value>Каждая точка первого слоя должна лежать на линии второго слоя в пределах допуска правила.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_nearLine" xml:space="preserve">
+    <value>Точка дальше от линии, чем допуск, но линия рядом. В проблеме названа эта линия и указано расстояние.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_farFromLines" xml:space="preserve">
+    <value>В пределах расстояния поиска правила нет ни одной линии. Либо линия не нарисована, либо точка стоит не на месте.</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndCovered" xml:space="preserve">
+    <value>У каждой линии в начале и в конце должна быть точка точечного слоя.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_start" xml:space="preserve">
+    <value>В пределах расстояния правила от первой вершины линии нет точки.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_end" xml:space="preserve">
+    <value>В пределах расстояния правила от последней вершины линии нет точки.</value>
+  </data>
+  <data name="topology_ruleGuide_lineCarriesPoints" xml:space="preserve">
+    <value>На каждой линии должно быть не меньше точек, чем требует правило.</value>
+  </data>
+  <data name="topology_kindGuide_lineCarriesPoints_tooFewPoints" xml:space="preserve">
+    <value>На линии меньше точек, чем требует правило. В проблеме указано их число.</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnOneLine" xml:space="preserve">
+    <value>Сообщает о точках, лежащих более чем на одной линии. Обычно это узел, поэтому это только для сведения.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnOneLine_onSeveralLines" xml:space="preserve">
+    <value>Точка лежит на двух или более линиях. Обычно это узел, и данные верны.</value>
+  </data>
+  <data name="topology_ruleGuide_sequenceAlongLine" xml:space="preserve">
+    <value>Точки на линии имеют номера. Вдоль линии номера должны возрастать и не повторяться.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_missing" xml:space="preserve">
+    <value>Столбец номера точки пуст или содержит не число.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_duplicate" xml:space="preserve">
+    <value>Две точки одной линии имеют один и тот же номер.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_outOfOrder" xml:space="preserve">
+    <value>Номер точки не соответствует её месту: вдоль линии номера один раз убывают.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_gap" xml:space="preserve">
+    <value>Номера возрастают, но между двумя точками одного или нескольких не хватает. Возможно, пропущена точка, или нумерация действительно такова.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_directionUndecided" xml:space="preserve">
+    <value>Номера не возрастают ни в одном из двух направлений линии, поэтому их порядок проверить нельзя.</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndsConnect" xml:space="preserve">
+    <value>Конец линии должен лежать точно на другой линии или на её конце, а не просто рядом.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_unsnappedEnd" xml:space="preserve">
+    <value>Два конца линий очень близки, но не совпадают. На карте они выглядят соединёнными, но это отдельные линии.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_overshoot" xml:space="preserve">
+    <value>Линия пересекает другую линию и продолжается немного дальше пересечения.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_undershoot" xml:space="preserve">
+    <value>Линия заканчивается, немного не доходя до другой линии.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_freeEnd" xml:space="preserve">
+    <value>Рядом с этим концом ничего нет. Это может быть настоящий конец сети.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_chain" xml:space="preserve">
+    <value>Несколько концов, каждый близок к следующему, но в целом они слишком далеко друг от друга. Неясно, какие концы относятся друг к другу; решить должен человек.</value>
+  </data>
+  <data name="topology_ruleGuide_partsJoin" xml:space="preserve">
+    <value>Объект из нескольких частей должен быть одним непрерывным путём.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_gap" xml:space="preserve">
+    <value>Две части одного объекта не соприкасаются. В проблеме указана длина разрыва.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_detachedPart" xml:space="preserve">
+    <value>Одна часть лежит далеко от всех остальных. Вероятно, она относится к другому объекту.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_branch" xml:space="preserve">
+    <value>Три или более концов частей сходятся в одном месте, поэтому объект не является единым путём.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_outOfOrder" xml:space="preserve">
+    <value>Части образуют непрерывный путь, но хранятся не в этом порядке.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_reversedPart" xml:space="preserve">
+    <value>Одна часть нарисована против направления остальных.</value>
+  </data>
+  <data name="topology_ruleGuide_distinctLines" xml:space="preserve">
+    <value>Находит линии одного слоя, нарисованные дважды, целиком или на участке.</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_wholeLine" xml:space="preserve">
+    <value>Две линии с одинаковыми вершинами, в том же или в обратном порядке: одна линия введена дважды.</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_sharedStretch" xml:space="preserve">
+    <value>Две линии идут друг по другу на части своей длины. В проблеме указана общая длина.</value>
+  </data>
+  <data name="topology_ruleGuide_touchAndReturn" xml:space="preserve">
+    <value>Находит две линии, которые пересекаются дважды на коротком расстоянии: одна немного заходит за другую и сразу возвращается.</value>
+  </data>
+  <data name="topology_kindGuide_touchAndReturn_touchAndReturn" xml:space="preserve">
+    <value>Две линии пересекаются дважды в пределах расстояния правила. Обычно это неточность рисования.</value>
+  </data>
+  <data name="topology_ruleGuide_lineNoSelfIntersect" xml:space="preserve">
+    <value>Линия не должна ни пересекать саму себя, ни возвращаться по собственному пути.</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>Встречаются два участка линии, не идущие друг за другом: петля или восьмёрка.</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>Линия разворачивается и идёт обратно по собственному пути, поэтому участок нарисован дважды.</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoOverlap" xml:space="preserve">
+    <value>Полигоны одного слоя не должны покрывать одну и ту же территорию.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_duplicate" xml:space="preserve">
+    <value>Два полигона полностью покрывают друг друга: один полигон введён дважды.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_inside" xml:space="preserve">
+    <value>Один полигон целиком лежит внутри другого. В проблеме указана его площадь.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_overlap" xml:space="preserve">
+    <value>У двух полигонов есть общая территория. В проблеме указана общая площадь.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_thinOverlap" xml:space="preserve">
+    <value>Общая территория представляет собой узкую полосу вдоль общей границы: две границы не нарисованы друг по другу.</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoGap" xml:space="preserve">
+    <value>Соседние полигоны должны иметь общую границу, без узкого промежутка между ними.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_sliver" xml:space="preserve">
+    <value>Границы двух соседей идут рядом с узким промежутком между ними, а не друг по другу.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
+    <value>Пустое пространство, полностью окружённое полигонами. Возможно, пропущен полигон, или пространство действительно пустое.</value>
+  </data>
 </root>

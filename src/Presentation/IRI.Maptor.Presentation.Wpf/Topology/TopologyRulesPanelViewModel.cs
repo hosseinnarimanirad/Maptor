@@ -183,12 +183,18 @@ public sealed class TopologyRuleRow : Notifier
     /// <summary>The only rule of its kind: shown as a card of its own, with no group header above it.</summary>
     public bool IsStandalone { get; private set; }
 
+    /// <summary>The row names its rule (it is not one layer under the rule's header), so the rule's guide lamp is on it.</summary>
+    public bool HasGuide { get; private set; }
+
     /// <summary>Sets what the row shows in the panel's current grouping.</summary>
-    internal void Present(string caption, string subCaption, bool isStandalone)
+    internal void Present(string caption, string subCaption, bool isStandalone, bool hasGuide)
     {
         Caption = caption;
         SubCaption = subCaption;
         IsStandalone = isStandalone;
+        HasGuide = hasGuide;
+
+        RaisePropertyChanged(nameof(HasGuide));
 
         RaisePropertyChanged(nameof(Caption));
         RaisePropertyChanged(nameof(SubCaption));
@@ -275,8 +281,9 @@ public sealed class TopologyRuleGroup : Notifier
 {
     private readonly TopologyRulesPanelViewModel _owner;
 
-    internal TopologyRuleGroup(TopologyRulesPanelViewModel owner, string key, string title, IReadOnlyList<TopologyRuleRow> rows, bool hasHeader, bool isExpanded)
+    internal TopologyRuleGroup(TopologyRulesPanelViewModel owner, string key, string title, IReadOnlyList<TopologyRuleRow> rows, bool hasHeader, bool isExpanded, bool hasGuide)
     {
+        HasGuide = hasGuide;
         _owner = owner;
         Key = key;
         Title = title;
@@ -291,6 +298,9 @@ public sealed class TopologyRuleGroup : Notifier
     public string Title { get; }
 
     public IReadOnlyList<TopologyRuleRow> Rows { get; }
+
+    /// <summary>The header names one rule (the list is by rule), so the rule's guide lamp is on it.</summary>
+    public bool HasGuide { get; }
 
     /// <summary>False for a rule that is the only one with its title: its row is the whole card.</summary>
     public bool HasHeader { get; }
@@ -483,16 +493,16 @@ public sealed class TopologyRulesPanelViewModel : Notifier
             foreach (var row in rows)
             {
                 if (_isByLayer)
-                    row.Present(row.Title, row.Rule.LayerB is null ? string.Empty : row.LayersText, isStandalone: false);
+                    row.Present(row.Title, row.Rule.LayerB is null ? string.Empty : row.LayersText, isStandalone: false, hasGuide: true);
                 else if (hasHeader)
-                    row.Present(row.LayersText, string.Empty, isStandalone: false);
+                    row.Present(row.LayersText, string.Empty, isStandalone: false, hasGuide: false);
                 else
-                    row.Present(row.Title, row.LayersText, isStandalone: true);
+                    row.Present(row.Title, row.LayersText, isStandalone: true, hasGuide: true);
             }
 
             var isOpen = _groupOpen.TryGetValue(key, out var chosen) ? chosen : rows.Any(r => r.IsEnabled);
 
-            Groups.Add(new TopologyRuleGroup(this, key, title, rows, hasHeader, isOpen));
+            Groups.Add(new TopologyRuleGroup(this, key, title, rows, hasHeader, isOpen, hasGuide: !_isByLayer && hasHeader));
         }
     }
 

@@ -49,6 +49,17 @@
         </Style.Triggers>
     </Style>
 
+    <!--A compact combo in the UI language (2026-12-09, the Topology rules' settings): 24 px high, as Small.Latin, for
+        a choice that sits in a dense row. No outer margin and no minimum width: the row sets both.-->
+    <Style x:Key="IRI.Maptor.Styles.ComboBox.Small" TargetType="ComboBox" BasedOn="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}">
+        <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"/>
+        <Setter Property="MinHeight" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Compact}"/>
+        <Setter Property="MinWidth" Value="0"/>
+        <Setter Property="Margin" Value="0"/>
+        <!--MahApps pads 4 all round; 3 top and bottom lands 12 px text on Size.Control.Compact (24)-->
+        <Setter Property="Padding" Value="4,3"/>
+    </Style>
+
     <Style x:Key="IRI.Maptor.Styles.ComboBox.Large" TargetType="ComboBox" BasedOn="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}">
         <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Input}"/>
         <Setter Property="MinHeight" Value="35"/>

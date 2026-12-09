@@ -4978,4 +4978,181 @@
   <data name="topology_check_reading" xml:space="preserve">
     <value>परतें पढ़ी जा रही हैं…</value>
   </data>
+  <data name="topology_rules_guide" xml:space="preserve">
+    <value>यह नियम क्या जाँचता है</value>
+  </data>
+  <data name="topology_ruleGuide_geometryValid" xml:space="preserve">
+    <value>सबसे पहले हर फ़ीचर का अपना आकार जाँचता है। जिस फ़ीचर का आकार उपयोग नहीं हो सकता, वह यहीं बताया जाता है और बाक़ी नियमों से बाहर रखा जाता है।</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_NoGeometry" xml:space="preserve">
+    <value>पंक्ति में गुण हैं पर आकार नहीं है, इसलिए इसे न बनाया जा सकता है न नापा जा सकता है।</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ClosedRing" xml:space="preserve">
+    <value>रिंग का अंतिम बिंदु फिर से उसका पहला बिंदु है। रिंग बंद करने वाले बिंदु के बिना सहेजे जाते हैं, इसलिए इस रिंग में एक बिंदु अधिक है।</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RepeatedPoint" xml:space="preserve">
+    <value>लगातार दो बिंदु ठीक एक ही जगह पर। दूसरा कुछ नहीं जोड़ता और शून्य लंबाई का खंड बनाता है।</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_TooFewPoints" xml:space="preserve">
+    <value>दो से कम बिंदुओं वाली रेखा, या तीन से कम बिंदुओं वाला रिंग। इसका कोई आकार नहीं है।</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ZeroAreaRing" xml:space="preserve">
+    <value>रिंग के सभी बिंदु एक ही सीधी रेखा पर हैं, इसलिए रिंग कोई क्षेत्रफल नहीं घेरता।</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_InvalidCoordinate" xml:space="preserve">
+    <value>ऐसा x या y जो संख्या नहीं है (खाली या अनंत)। बिंदु की नक्शे पर कोई जगह नहीं है।</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_CoordinateOutOfRange" xml:space="preserve">
+    <value>180° से आगे का देशांतर या 90° से आगे का अक्षांश। अक्सर x और y आपस में बदल गए होते हैं, या प्रक्षेपित निर्देशांक डिग्री के रूप में सहेजे गए होते हैं।</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_WrongRingOrientation" xml:space="preserve">
+    <value>एक रिंग गलत दिशा में बनाया गया है। यह अपने आप पलट दिया जाता है; यह केवल जानकारी के लिए है।</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>बहुभुज की सीमा खुद को काटती है, या उसका एक रिंग दूसरे को काटता है। तब उसका क्षेत्रफल परिभाषित नहीं होता।</value>
+  </data>
+  <data name="topology_ruleGuide_distinctPoints" xml:space="preserve">
+    <value>एक लेयर के वे बिंदु खोजता है जो एक-दूसरे के ऊपर हैं, या नियम की दूरी से अधिक पास हैं।</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_samePlace" xml:space="preserve">
+    <value>दो या अधिक बिंदु ठीक एक-दूसरे के ऊपर। आमतौर पर एक फ़ीचर दो बार दर्ज हुआ है।</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_close" xml:space="preserve">
+    <value>वे बिंदु जो एक-दूसरे के ऊपर नहीं हैं पर नियम की दूरी से अधिक पास हैं।</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_chain" xml:space="preserve">
+    <value>कई बिंदु, हर एक अगले के पास, जबकि पहला और अंतिम एक-दूसरे से दूर हैं। स्पष्ट नहीं कि कौन से साथ हैं; किसी व्यक्ति को तय करना होगा।</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnLine" xml:space="preserve">
+    <value>पहली लेयर का हर बिंदु नियम की सहनसीमा के भीतर दूसरी लेयर की किसी रेखा पर होना चाहिए।</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_nearLine" xml:space="preserve">
+    <value>बिंदु रेखा से सहनसीमा से अधिक दूर है, पर एक रेखा पास में है। समस्या उस रेखा का नाम और दूरी बताती है।</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_farFromLines" xml:space="preserve">
+    <value>नियम की खोज दूरी के भीतर कोई रेखा नहीं है। या तो रेखा नहीं बनाई गई, या बिंदु गलत जगह पर है।</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndCovered" xml:space="preserve">
+    <value>हर रेखा के आरंभ और अंत पर बिंदु लेयर का एक बिंदु होना चाहिए।</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_start" xml:space="preserve">
+    <value>रेखा के पहले शीर्ष से नियम की दूरी के भीतर कोई बिंदु नहीं है।</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_end" xml:space="preserve">
+    <value>रेखा के अंतिम शीर्ष से नियम की दूरी के भीतर कोई बिंदु नहीं है।</value>
+  </data>
+  <data name="topology_ruleGuide_lineCarriesPoints" xml:space="preserve">
+    <value>हर रेखा पर कम से कम उतने बिंदु होने चाहिए जितने नियम माँगता है।</value>
+  </data>
+  <data name="topology_kindGuide_lineCarriesPoints_tooFewPoints" xml:space="preserve">
+    <value>रेखा पर नियम की माँग से कम बिंदु हैं। समस्या संख्या बताती है।</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnOneLine" xml:space="preserve">
+    <value>उन बिंदुओं की सूचना देता है जो एक से अधिक रेखाओं पर हैं। यह आमतौर पर एक जंक्शन होता है, इसलिए यह जानकारी के लिए है।</value>
+  </data>
+  <data name="topology_kindGuide_pointOnOneLine_onSeveralLines" xml:space="preserve">
+    <value>बिंदु दो या अधिक रेखाओं पर है। आमतौर पर जंक्शन है और डेटा सही है।</value>
+  </data>
+  <data name="topology_ruleGuide_sequenceAlongLine" xml:space="preserve">
+    <value>रेखा पर के बिंदुओं के क्रमांक होते हैं। रेखा के साथ-साथ क्रमांक बढ़ने चाहिए और दोहराए नहीं जाने चाहिए।</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_missing" xml:space="preserve">
+    <value>बिंदु का क्रमांक कॉलम खाली है या संख्या नहीं है।</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_duplicate" xml:space="preserve">
+    <value>एक ही रेखा के दो बिंदुओं का एक ही क्रमांक है।</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_outOfOrder" xml:space="preserve">
+    <value>बिंदु का क्रमांक उसकी जगह से मेल नहीं खाता: रेखा के साथ क्रमांक एक बार घटते हैं।</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_gap" xml:space="preserve">
+    <value>क्रमांक बढ़ते हैं, पर दो बिंदुओं के बीच एक या अधिक क्रमांक नहीं हैं। कोई बिंदु छूट गया हो सकता है, या क्रमांकन सचमुच ऐसा ही हो सकता है।</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_directionUndecided" xml:space="preserve">
+    <value>क्रमांक रेखा की दोनों में से किसी दिशा में नहीं बढ़ते, इसलिए उनका क्रम जाँचा नहीं जा सकता।</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndsConnect" xml:space="preserve">
+    <value>रेखा का सिरा ठीक किसी दूसरी रेखा या उसके सिरे पर होना चाहिए, केवल पास नहीं।</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_unsnappedEnd" xml:space="preserve">
+    <value>दो रेखाओं के सिरे बहुत पास हैं पर एक-दूसरे पर नहीं हैं। नक्शे पर जुड़े दिखते हैं, पर ये अलग रेखाएँ हैं।</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_overshoot" xml:space="preserve">
+    <value>रेखा दूसरी रेखा को काटती है और कटान के थोड़ा आगे तक जाती है।</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_undershoot" xml:space="preserve">
+    <value>रेखा दूसरी रेखा से थोड़ा पहले रुक जाती है और उस तक नहीं पहुँचती।</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_freeEnd" xml:space="preserve">
+    <value>इस सिरे के पास कुछ नहीं है। यह नेटवर्क का वास्तविक अंत हो सकता है।</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_chain" xml:space="preserve">
+    <value>कई सिरे, हर एक अगले के पास, पर कुल मिलाकर बहुत दूर-दूर। स्पष्ट नहीं कि कौन से सिरे साथ हैं; किसी व्यक्ति को तय करना होगा।</value>
+  </data>
+  <data name="topology_ruleGuide_partsJoin" xml:space="preserve">
+    <value>कई भागों से बना फ़ीचर एक निरंतर पथ होना चाहिए।</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_gap" xml:space="preserve">
+    <value>एक फ़ीचर के दो भाग एक-दूसरे को नहीं छूते। समस्या अंतराल की लंबाई बताती है।</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_detachedPart" xml:space="preserve">
+    <value>एक भाग बाक़ी सभी भागों से दूर है। संभवतः यह किसी दूसरे फ़ीचर का है।</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_branch" xml:space="preserve">
+    <value>भागों के तीन या अधिक सिरे एक जगह मिलते हैं, इसलिए फ़ीचर एक अकेला पथ नहीं है।</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_outOfOrder" xml:space="preserve">
+    <value>भाग एक निरंतर पथ बनाते हैं, पर इस क्रम में सहेजे नहीं गए हैं।</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_reversedPart" xml:space="preserve">
+    <value>एक भाग बाक़ी भागों की दिशा के उलट बनाया गया है।</value>
+  </data>
+  <data name="topology_ruleGuide_distinctLines" xml:space="preserve">
+    <value>एक लेयर की वे रेखाएँ खोजता है जो पूरी या किसी हिस्से में दो बार बनाई गई हैं।</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_wholeLine" xml:space="preserve">
+    <value>समान शीर्षों वाली दो रेखाएँ, उसी क्रम में या उलटे क्रम में: एक रेखा दो बार दर्ज हुई है।</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_sharedStretch" xml:space="preserve">
+    <value>दो रेखाएँ अपनी लंबाई के एक हिस्से में एक-दूसरे पर चलती हैं। समस्या साझा लंबाई बताती है।</value>
+  </data>
+  <data name="topology_ruleGuide_touchAndReturn" xml:space="preserve">
+    <value>ऐसी दो रेखाएँ खोजता है जो थोड़ी दूरी में एक-दूसरे को दो बार काटती हैं: एक दूसरी के ऊपर ज़रा-सा निकलती है और तुरंत लौट आती है।</value>
+  </data>
+  <data name="topology_kindGuide_touchAndReturn_touchAndReturn" xml:space="preserve">
+    <value>दो रेखाएँ नियम की दूरी के भीतर दो बार काटती हैं। आमतौर पर यह ड्रॉइंग की त्रुटि है।</value>
+  </data>
+  <data name="topology_ruleGuide_lineNoSelfIntersect" xml:space="preserve">
+    <value>रेखा न खुद को काटे और न अपने ही पथ पर वापस चले।</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>रेखा के दो खंड जो लगातार नहीं हैं आपस में मिलते हैं: एक फंदा या 8 जैसी आकृति।</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>रेखा मुड़कर अपने ही पथ पर लौटती है, इसलिए एक खंड दो बार बना है।</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoOverlap" xml:space="preserve">
+    <value>एक लेयर के बहुभुज एक ही ज़मीन को न ढकें।</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_duplicate" xml:space="preserve">
+    <value>दो बहुभुज एक-दूसरे को पूरी तरह ढकते हैं: एक बहुभुज दो बार दर्ज हुआ है।</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_inside" xml:space="preserve">
+    <value>एक बहुभुज पूरी तरह दूसरे के भीतर है। समस्या उसका क्षेत्रफल बताती है।</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_overlap" xml:space="preserve">
+    <value>दो बहुभुजों की ज़मीन साझा है। समस्या साझा क्षेत्रफल बताती है।</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_thinOverlap" xml:space="preserve">
+    <value>साझा ज़मीन साझा सीमा के साथ एक सँकरी पट्टी है: दोनों सीमाएँ एक-दूसरे पर नहीं बनाई गईं।</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoGap" xml:space="preserve">
+    <value>पड़ोसी बहुभुजों की सीमा साझा होनी चाहिए, उनके बीच सँकरी जगह न रहे।</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_sliver" xml:space="preserve">
+    <value>दो पड़ोसियों की सीमाएँ एक-दूसरे पर होने के बजाय साथ-साथ चलती हैं और बीच में सँकरी जगह है।</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
+    <value>ऐसी खाली जगह जो बहुभुजों से पूरी तरह घिरी है। कोई बहुभुज छूट गया हो सकता है, या जगह सचमुच खाली हो सकती है।</value>
+  </data>
 </root>

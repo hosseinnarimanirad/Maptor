@@ -4978,4 +4978,181 @@
   <data name="topology_check_reading" xml:space="preserve">
     <value>Շերտերը կարդացվում են…</value>
   </data>
+  <data name="topology_rules_guide" xml:space="preserve">
+    <value>Ինչ է ստուգում այս կանոնը</value>
+  </data>
+  <data name="topology_ruleGuide_geometryValid" xml:space="preserve">
+    <value>Ամենից առաջ ստուգում է յուրաքանչյուր օբյեկտի սեփական ձևը։ Օբյեկտը, որի ձևը հնարավոր չէ օգտագործել, նշվում է այստեղ և դուրս է մնում մյուս կանոններից։</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_NoGeometry" xml:space="preserve">
+    <value>Տողն ունի հատկանիշներ, բայց չունի ձև, ուստի այն հնարավոր չէ ոչ գծել, ոչ չափել։</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ClosedRing" xml:space="preserve">
+    <value>Օղակի վերջին կետը կրկին նրա առաջին կետն է։ Օղակները պահվում են առանց փակող կետի, ուստի այս օղակն ունի մեկ ավելորդ կետ։</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RepeatedPoint" xml:space="preserve">
+    <value>Իրար հաջորդող երկու կետ ճիշտ նույն տեղում։ Երկրորդը ոչինչ չի ավելացնում և ստեղծում է զրո երկարությամբ հատված։</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_TooFewPoints" xml:space="preserve">
+    <value>Երկուսից քիչ կետ ունեցող գիծ կամ երեքից քիչ կետ ունեցող օղակ։ Այն ձև չունի։</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ZeroAreaRing" xml:space="preserve">
+    <value>Օղակի բոլոր կետերը մեկ ուղիղի վրա են, ուստի օղակը ոչ մի մակերես չի ընդգրկում։</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_InvalidCoordinate" xml:space="preserve">
+    <value>x կամ y, որը թիվ չէ (դատարկ կամ անվերջ)։ Կետը քարտեզի վրա տեղ չունի։</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_CoordinateOutOfRange" xml:space="preserve">
+    <value>180°-ից դուրս երկայնություն կամ 90°-ից դուրս լայնություն։ Հաճախ x-ը և y-ը փոխված են տեղերով, կամ պրոյեկցված կոորդինատները պահվել են որպես աստիճաններ։</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_WrongRingOrientation" xml:space="preserve">
+    <value>Օղակը գծված է սխալ ուղղությամբ։ Այն ինքնաշխատ շրջվում է. սա միայն տեղեկության համար է։</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>Բազմանկյան սահմանը հատում է ինքն իրեն, կամ նրա օղակներից մեկը հատում է մյուսին։ Այդ դեպքում նրա մակերեսը սահմանված չէ։</value>
+  </data>
+  <data name="topology_ruleGuide_distinctPoints" xml:space="preserve">
+    <value>Գտնում է մեկ շերտի այն կետերը, որոնք իրար վրա են կամ կանոնի հեռավորությունից ավելի մոտ են։</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_samePlace" xml:space="preserve">
+    <value>Երկու կամ ավելի կետ ճիշտ իրար վրա։ Սովորաբար մեկ օբյեկտ մուտքագրվել է երկու անգամ։</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_close" xml:space="preserve">
+    <value>Կետեր, որոնք իրար վրա չեն, բայց կանոնի հեռավորությունից ավելի մոտ են։</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_chain" xml:space="preserve">
+    <value>Մի քանի կետ, յուրաքանչյուրը մոտ է հաջորդին, իսկ առաջինը և վերջինը հեռու են իրարից։ Պարզ չէ, թե որոնք են միասին. պետք է որոշի մարդը։</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnLine" xml:space="preserve">
+    <value>Առաջին շերտի յուրաքանչյուր կետ պետք է գտնվի երկրորդ շերտի գծի վրա՝ կանոնի թույլատրելի շեղման սահմաններում։</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_nearLine" xml:space="preserve">
+    <value>Կետը գծից ավելի հեռու է, քան թույլատրելի շեղումը, բայց մոտակայքում գիծ կա։ Խնդիրը նշում է այդ գիծը և հեռավորությունը։</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_farFromLines" xml:space="preserve">
+    <value>Կանոնի որոնման հեռավորության մեջ ոչ մի գիծ չկա։ Կամ գիծը չի գծվել, կամ կետը սխալ տեղում է։</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndCovered" xml:space="preserve">
+    <value>Յուրաքանչյուր գիծ իր սկզբում և վերջում պետք է ունենա կետային շերտի կետ։</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_start" xml:space="preserve">
+    <value>Գծի առաջին գագաթից կանոնի հեռավորության մեջ կետ չկա։</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_end" xml:space="preserve">
+    <value>Գծի վերջին գագաթից կանոնի հեռավորության մեջ կետ չկա։</value>
+  </data>
+  <data name="topology_ruleGuide_lineCarriesPoints" xml:space="preserve">
+    <value>Յուրաքանչյուր գիծ պետք է ունենա առնվազն այնքան կետ, որքան պահանջում է կանոնը։</value>
+  </data>
+  <data name="topology_kindGuide_lineCarriesPoints_tooFewPoints" xml:space="preserve">
+    <value>Գիծն ունի ավելի քիչ կետ, քան պահանջում է կանոնը։ Խնդիրը նշում է քանակը։</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnOneLine" xml:space="preserve">
+    <value>Հաղորդում է այն կետերի մասին, որոնք մեկից ավելի գծի վրա են։ Սա սովորաբար հանգույց է, ուստի տեղեկության համար է։</value>
+  </data>
+  <data name="topology_kindGuide_pointOnOneLine_onSeveralLines" xml:space="preserve">
+    <value>Կետը երկու կամ ավելի գծի վրա է։ Սովորաբար հանգույց է, և տվյալը ճիշտ է։</value>
+  </data>
+  <data name="topology_ruleGuide_sequenceAlongLine" xml:space="preserve">
+    <value>Գծի վրայի կետերն ունեն համարներ։ Գծի երկայնքով համարները պետք է աճեն և չկրկնվեն։</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_missing" xml:space="preserve">
+    <value>Կետի համարի սյունակը դատարկ է կամ թիվ չէ։</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_duplicate" xml:space="preserve">
+    <value>Նույն գծի երկու կետ ունեն նույն համարը։</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_outOfOrder" xml:space="preserve">
+    <value>Կետի համարը չի համապատասխանում նրա տեղին. գծի երկայնքով համարները մեկ անգամ նվազում են։</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_gap" xml:space="preserve">
+    <value>Համարներն աճում են, բայց երկու կետի միջև մեկ կամ ավելի համար պակասում է։ Հնարավոր է՝ կետ է բաց թողնվել, կամ համարակալումն իսկապես այդպիսին է։</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_directionUndecided" xml:space="preserve">
+    <value>Համարները չեն աճում գծի երկու ուղղություններից ոչ մեկով, ուստի նրանց հերթականությունը հնարավոր չէ ստուգել։</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndsConnect" xml:space="preserve">
+    <value>Գծի ծայրը պետք է լինի ճիշտ մեկ այլ գծի կամ նրա ծայրի վրա, ոչ թե պարզապես մոտ։</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_unsnappedEnd" xml:space="preserve">
+    <value>Երկու գծի ծայրերը շատ մոտ են, բայց իրար վրա չեն։ Քարտեզի վրա միացված են թվում, բայց առանձին գծեր են։</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_overshoot" xml:space="preserve">
+    <value>Գիծը հատում է մեկ այլ գիծ և շարունակվում է հատումից մի փոքր այն կողմ։</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_undershoot" xml:space="preserve">
+    <value>Գիծը կանգ է առնում մեկ այլ գծից մի փոքր առաջ և չի հասնում նրան։</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_freeEnd" xml:space="preserve">
+    <value>Այս ծայրի մոտ ոչինչ չկա։ Այն կարող է լինել ցանցի իրական վերջը։</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_chain" xml:space="preserve">
+    <value>Մի քանի ծայր, յուրաքանչյուրը մոտ է հաջորդին, բայց ընդհանուր առմամբ չափազանց հեռու են իրարից։ Պարզ չէ, թե որ ծայրերն են միասին. պետք է որոշի մարդը։</value>
+  </data>
+  <data name="topology_ruleGuide_partsJoin" xml:space="preserve">
+    <value>Մի քանի մասից կազմված օբյեկտը պետք է լինի մեկ անընդհատ ուղի։</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_gap" xml:space="preserve">
+    <value>Մեկ օբյեկտի երկու մաս իրար չեն հպվում։ Խնդիրը նշում է բացվածքի երկարությունը։</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_detachedPart" xml:space="preserve">
+    <value>Մասերից մեկը հեռու է մնացած բոլորից։ Հավանաբար այն պատկանում է այլ օբյեկտի։</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_branch" xml:space="preserve">
+    <value>Մասերի երեք կամ ավելի ծայր հանդիպում են մեկ տեղում, ուստի օբյեկտը մեկ ուղի չէ։</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_outOfOrder" xml:space="preserve">
+    <value>Մասերը կազմում են անընդհատ ուղի, բայց այդ հերթականությամբ չեն պահված։</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_reversedPart" xml:space="preserve">
+    <value>Մասերից մեկը գծված է մյուսների ուղղությանը հակառակ։</value>
+  </data>
+  <data name="topology_ruleGuide_distinctLines" xml:space="preserve">
+    <value>Գտնում է մեկ շերտի այն գծերը, որոնք գծվել են երկու անգամ՝ ամբողջությամբ կամ մի հատվածում։</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_wholeLine" xml:space="preserve">
+    <value>Նույն գագաթներով երկու գիծ՝ նույն կամ հակառակ հերթականությամբ. մեկ գիծ մուտքագրվել է երկու անգամ։</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_sharedStretch" xml:space="preserve">
+    <value>Երկու գիծ իրենց երկարության մի մասում անցնում են իրար վրայով։ Խնդիրը նշում է ընդհանուր երկարությունը։</value>
+  </data>
+  <data name="topology_ruleGuide_touchAndReturn" xml:space="preserve">
+    <value>Գտնում է երկու գիծ, որոնք կարճ հեռավորության վրա երկու անգամ հատվում են. մեկը մի փոքր անցնում է մյուսի վրայով և անմիջապես վերադառնում։</value>
+  </data>
+  <data name="topology_kindGuide_touchAndReturn_touchAndReturn" xml:space="preserve">
+    <value>Երկու գիծ կանոնի հեռավորության մեջ հատվում են երկու անգամ։ Սովորաբար գծագրման անճշտություն է։</value>
+  </data>
+  <data name="topology_ruleGuide_lineNoSelfIntersect" xml:space="preserve">
+    <value>Գիծը չպետք է ոչ հատի ինքն իրեն, ոչ էլ վերադառնա սեփական ուղու վրայով։</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>Գծի երկու հատված, որոնք իրար չեն հաջորդում, հանդիպում են. հանգույց կամ ութաձև պատկեր։</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>Գիծը շրջվում է և վերադառնում սեփական ուղով, ուստի մի հատված գծված է երկու անգամ։</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoOverlap" xml:space="preserve">
+    <value>Մեկ շերտի բազմանկյունները չպետք է ծածկեն նույն տարածքը։</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_duplicate" xml:space="preserve">
+    <value>Երկու բազմանկյուն ամբողջությամբ ծածկում են իրար. մեկ բազմանկյուն մուտքագրվել է երկու անգամ։</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_inside" xml:space="preserve">
+    <value>Մեկ բազմանկյունն ամբողջությամբ մյուսի ներսում է։ Խնդիրը նշում է նրա մակերեսը։</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_overlap" xml:space="preserve">
+    <value>Երկու բազմանկյուն ունեն ընդհանուր տարածք։ Խնդիրը նշում է ընդհանուր մակերեսը։</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_thinOverlap" xml:space="preserve">
+    <value>Ընդհանուր տարածքը նեղ շերտ է ընդհանուր սահմանի երկայնքով. երկու սահմանները չեն գծվել իրար վրա։</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoGap" xml:space="preserve">
+    <value>Հարևան բազմանկյունները պետք է ունենան ընդհանուր սահման՝ առանց նեղ տարածության նրանց միջև։</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_sliver" xml:space="preserve">
+    <value>Երկու հարևանի սահմաններն անցնում են կողք կողքի՝ նեղ տարածությամբ մեջտեղում, իրար վրա լինելու փոխարեն։</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
+    <value>Դատարկ տարածք, որն ամբողջությամբ շրջապատված է բազմանկյուններով։ Հնարավոր է՝ բազմանկյուն է բաց թողնվել, կամ տարածքն իսկապես դատարկ է։</value>
+  </data>
 </root>

@@ -127,4 +127,48 @@
         </Style.Triggers>
     </Style>
 
+    <!--The name of a setting in a rule's open settings (a distance, a kind): small, beside its compact input.-->
+    <Style x:Key="topologySettingLabel" TargetType="TextBlock" BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock}">
+        <Setter Property="FontSize" Value="{DynamicResource IRI.Maptor.Styles.Size.Text.Small}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="0,0,8,0"/>
+    </Style>
+
+    <!--The lamp beside a rule: opens the rule's guide. A bare glyph, as InfoTip's: muted at rest, accent on hover and
+        keyboard focus.-->
+    <Style x:Key="topologyGuideLamp" TargetType="Button">
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="4,-1,0,0"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Muted}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="ToolTip" Value="{Binding [topology_rules_guide], Source={StaticResource Localization}}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                        <iconPacks:PackIconMaterial Kind="LightbulbOnOutline" Width="14" Height="14"
+                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                    Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                            <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray10}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                            <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray10}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 </ResourceDictionary>

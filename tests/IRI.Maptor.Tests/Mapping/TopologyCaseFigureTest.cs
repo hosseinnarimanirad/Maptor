@@ -65,7 +65,8 @@ public class TopologyCaseFigureTest
 
         foreach (var direction in new[] { FlowDirection.LeftToRight, FlowDirection.RightToLeft })
         {
-            var cases = Enum.GetValues<TopologyGuideCase>();
+            // None is the empty card of a kind the library has no figure for
+            var cases = Enum.GetValues<TopologyGuideCase>().Where(c => c != TopologyGuideCase.None).ToArray();
 
             foreach (var guideCase in cases)
             {

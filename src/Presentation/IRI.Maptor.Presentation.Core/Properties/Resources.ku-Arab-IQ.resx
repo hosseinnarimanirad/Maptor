@@ -4978,4 +4978,181 @@
   <data name="topology_check_reading" xml:space="preserve">
     <value>چینەکان دەخوێنرێنەوە…</value>
   </data>
+  <data name="topology_rules_guide" xml:space="preserve">
+    <value>ئەم یاسایە چی دەپشکنێت</value>
+  </data>
+  <data name="topology_ruleGuide_geometryValid" xml:space="preserve">
+    <value>پێش هەموو شتێک، شێوەی خودی هەر دیاردەیەک دەپشکنێت. ئەو دیاردەیەی شێوەکەی بەکارنایەت لێرە ڕاپۆرت دەکرێت و لە یاساکانی تر دەردەهێنرێت.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_NoGeometry" xml:space="preserve">
+    <value>ڕیزەکە تایبەتمەندیی هەیە بەڵام شێوەی نییە، بۆیە نە دەکێشرێت و نە دەپێورێت.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ClosedRing" xml:space="preserve">
+    <value>دوا خاڵی ئەڵقەکە دیسان یەکەم خاڵیەتی. ئەڵقەکان بەبێ خاڵی داخستن هەڵدەگیرێن، بۆیە ئەم ئەڵقەیە خاڵێکی زیادەی هەیە.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RepeatedPoint" xml:space="preserve">
+    <value>دوو خاڵی یەک لە دوای یەک ڕێک لە هەمان شوێندا. دووەمیان هیچ زیاد ناکات و پارچەیەکی درێژی سفر دروست دەکات.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_TooFewPoints" xml:space="preserve">
+    <value>هێڵێک بە کەمتر لە دوو خاڵ، یان ئەڵقەیەک بە کەمتر لە سێ خاڵ. شێوەی نییە.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ZeroAreaRing" xml:space="preserve">
+    <value>هەموو خاڵەکانی ئەڵقەکە لەسەر یەک هێڵی ڕاستن، بۆیە ئەڵقەکە هیچ ڕووبەرێک ناگرێتەوە.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_InvalidCoordinate" xml:space="preserve">
+    <value>x یان y ـێک کە ژمارە نییە (بەتاڵ یان بێکۆتا). خاڵەکە شوێنی لەسەر نەخشە نییە.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_CoordinateOutOfRange" xml:space="preserve">
+    <value>هێڵی درێژیی زیاتر لە 180° یان هێڵی پانیی زیاتر لە 90°. زۆرجار x و y جێگۆڕکێیان کردووە، یان پۆتانی پڕۆژەکراو وەک پلە هەڵگیراون.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_WrongRingOrientation" xml:space="preserve">
+    <value>ئەڵقەیەک بە ئاراستەی هەڵە کێشراوە. خۆکارانە هەڵدەگەڕێنرێتەوە؛ ئەمە تەنها بۆ زانیارییە.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>سنووری فرەگۆشەکە خۆی دەبڕێت، یان یەکێک لە ئەڵقەکانی ئەڵقەیەکی تر دەبڕێت. ئەوکات ڕووبەرەکەی پێناسە نەکراوە.</value>
+  </data>
+  <data name="topology_ruleGuide_distinctPoints" xml:space="preserve">
+    <value>خاڵەکانی یەک چین دەدۆزێتەوە کە لەسەر یەکترن، یان لە دووریی یاساکە نزیکترن.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_samePlace" xml:space="preserve">
+    <value>دوو خاڵ یان زیاتر ڕێک لەسەر یەکتر. بەزۆری یەک دیاردە دوو جار تۆمار کراوە.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_close" xml:space="preserve">
+    <value>ئەو خاڵانەی لەسەر یەکتر نین بەڵام لە دووریی یاساکە نزیکترن.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_chain" xml:space="preserve">
+    <value>چەند خاڵێک، هەر یەکەیان لە دواتر نزیکە، بەڵام یەکەم و دوایین لە یەکتر دوورن. ڕوون نییە کامیان پێکەوەن؛ دەبێت کەسێک بڕیار بدات.</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnLine" xml:space="preserve">
+    <value>هەر خاڵێکی چینی یەکەم دەبێت لە سنووری لێبوردەیی یاساکەدا لەسەر هێڵێکی چینی دووەم بێت.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_nearLine" xml:space="preserve">
+    <value>خاڵەکە لە لێبوردەیی زیاتر لە هێڵەکە دوورە، بەڵام هێڵێک لە نزیکیدایە. کێشەکە ناوی ئەو هێڵە و دوورییەکە دەدات.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_farFromLines" xml:space="preserve">
+    <value>لە دووریی گەڕانی یاساکەدا هیچ هێڵێک نییە. یان هێڵەکە نەکێشراوە، یان خاڵەکە لە شوێنی هەڵەدایە.</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndCovered" xml:space="preserve">
+    <value>هەر هێڵێک دەبێت لە سەرەتا و کۆتاییدا خاڵێکی چینی خاڵەکانی هەبێت.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_start" xml:space="preserve">
+    <value>لە دووریی یاساکەدا لە یەکەم لووتکەی هێڵەکە هیچ خاڵێک نییە.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_end" xml:space="preserve">
+    <value>لە دووریی یاساکەدا لە دوا لووتکەی هێڵەکە هیچ خاڵێک نییە.</value>
+  </data>
+  <data name="topology_ruleGuide_lineCarriesPoints" xml:space="preserve">
+    <value>هەر هێڵێک دەبێت لانیکەم ئەو ژمارە خاڵەی هەبێت کە یاساکە داوای دەکات.</value>
+  </data>
+  <data name="topology_kindGuide_lineCarriesPoints_tooFewPoints" xml:space="preserve">
+    <value>هێڵەکە لەوەی یاساکە داوای دەکات خاڵی کەمتری هەیە. کێشەکە ژمارەکە دەدات.</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnOneLine" xml:space="preserve">
+    <value>ئەو خاڵانە ڕاپۆرت دەکات کە لەسەر زیاتر لە یەک هێڵن. ئەمە بەزۆری یەکگەیەکە، بۆیە بۆ زانیارییە.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnOneLine_onSeveralLines" xml:space="preserve">
+    <value>خاڵەکە لەسەر دوو هێڵ یان زیاترە. بەزۆری یەکگەیە و داتاکە دروستە.</value>
+  </data>
+  <data name="topology_ruleGuide_sequenceAlongLine" xml:space="preserve">
+    <value>خاڵەکانی سەر هێڵ ژمارەیان هەیە. ژمارەکان دەبێت بە درێژایی هێڵەکە زیاد بکەن و دووبارە نەبنەوە.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_missing" xml:space="preserve">
+    <value>ستوونی ژمارەی خاڵەکە بەتاڵە یان ژمارە نییە.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_duplicate" xml:space="preserve">
+    <value>دوو خاڵی هەمان هێڵ هەمان ژمارەیان هەیە.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_outOfOrder" xml:space="preserve">
+    <value>ژمارەی خاڵەکە لەگەڵ شوێنەکەی ناگونجێت: بە درێژایی هێڵەکە ژمارەکان جارێک کەم دەبنەوە.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_gap" xml:space="preserve">
+    <value>ژمارەکان زیاد دەکەن، بەڵام لە نێوان دوو خاڵدا یەک ژمارە یان زیاتر نییە. لەوانەیە خاڵێک تۆمار نەکرابێت، یان ژمارەدانانەکە بەڕاستی وابێت.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_directionUndecided" xml:space="preserve">
+    <value>ژمارەکان لە هیچ کام لە دوو ئاراستەی هێڵەکەدا زیاد ناکەن، بۆیە ڕیزبەندییان ناپشکنرێت.</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndsConnect" xml:space="preserve">
+    <value>سەری هێڵ دەبێت ڕێک لەسەر هێڵێکی تر یان سەرەکەی بێت، نەک تەنها لە نزیکی.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_unsnappedEnd" xml:space="preserve">
+    <value>دوو سەری هێڵ زۆر نزیکن بەڵام لەسەر یەکتر نین. لەسەر نەخشە بەستراو دەردەکەون، بەڵام دوو هێڵی جیان.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_overshoot" xml:space="preserve">
+    <value>هێڵەکە هێڵێکی تر دەبڕێت و کەمێک دوای یەکتربڕینەکە بەردەوام دەبێت.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_undershoot" xml:space="preserve">
+    <value>هێڵەکە کەمێک پێش هێڵێکی تر دەوەستێت و پێی ناگات.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_freeEnd" xml:space="preserve">
+    <value>هیچ شتێک لە نزیک ئەم سەرە نییە. لەوانەیە کۆتایی ڕاستەقینەی تۆڕەکە بێت.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_chain" xml:space="preserve">
+    <value>چەند سەرێک، هەر یەکەیان لە دواتر نزیکە، بەڵام بە گشتی زۆر لە یەکتر دوورن. ڕوون نییە کام سەرانە پێکەوەن؛ دەبێت کەسێک بڕیار بدات.</value>
+  </data>
+  <data name="topology_ruleGuide_partsJoin" xml:space="preserve">
+    <value>دیاردەیەک کە لە چەند بەشێک پێکهاتووە دەبێت یەک ڕێگای بەردەوام بێت.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_gap" xml:space="preserve">
+    <value>دوو بەشی یەک دیاردە بەر یەکتر ناکەون. کێشەکە درێژیی بۆشاییەکە دەدات.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_detachedPart" xml:space="preserve">
+    <value>بەشێک لە هەموو بەشەکانی تر دوورە. لەوانەیە هی دیاردەیەکی تر بێت.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_branch" xml:space="preserve">
+    <value>سێ سەری بەش یان زیاتر لە یەک شوێن یەک دەگرن، بۆیە دیاردەکە یەک ڕێگای تاک نییە.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_outOfOrder" xml:space="preserve">
+    <value>بەشەکان ڕێگایەکی بەردەوام دروست دەکەن، بەڵام بەو ڕیزبەندییە هەڵنەگیراون.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_reversedPart" xml:space="preserve">
+    <value>بەشێک پێچەوانەی ئاراستەی بەشەکانی تر کێشراوە.</value>
+  </data>
+  <data name="topology_ruleGuide_distinctLines" xml:space="preserve">
+    <value>هێڵەکانی یەک چین دەدۆزێتەوە کە دوو جار کێشراون، بە تەواوی یان لە بەشێکدا.</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_wholeLine" xml:space="preserve">
+    <value>دوو هێڵ بە هەمان لووتکەکان، بە هەمان ڕیزبەندی یان پێچەوانە: یەک هێڵ دوو جار تۆمار کراوە.</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_sharedStretch" xml:space="preserve">
+    <value>دوو هێڵ لە بەشێکی درێژییاندا لەسەر یەکتر دەڕۆن. کێشەکە درێژیی هاوبەش دەدات.</value>
+  </data>
+  <data name="topology_ruleGuide_touchAndReturn" xml:space="preserve">
+    <value>دوو هێڵ دەدۆزێتەوە کە لە دوورییەکی کورتدا دوو جار یەکتر دەبڕن: یەکێکیان کەمێک بەسەر ئەوی تردا تێدەپەڕێت و دەستبەجێ دەگەڕێتەوە.</value>
+  </data>
+  <data name="topology_kindGuide_touchAndReturn_touchAndReturn" xml:space="preserve">
+    <value>دوو هێڵ لە دووریی یاساکەدا دوو جار یەکتر دەبڕن. بەزۆری هەڵەی کێشانە.</value>
+  </data>
+  <data name="topology_ruleGuide_lineNoSelfIntersect" xml:space="preserve">
+    <value>هێڵ نابێت خۆی ببڕێت و نابێت بەسەر ڕێگای خۆیدا بگەڕێتەوە.</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>دوو پارچەی هێڵەکە کە یەک لە دوای یەک نین یەک دەگرن: ئەڵقەیەک یان شێوەیەکی وەک ژمارە 8.</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>هێڵەکە دەسووڕێتەوە و بە ڕێگای خۆیدا دەگەڕێتەوە، بۆیە پارچەیەک دوو جار کێشراوە.</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoOverlap" xml:space="preserve">
+    <value>فرەگۆشەکانی یەک چین نابێت هەمان زەوی داپۆشن.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_duplicate" xml:space="preserve">
+    <value>دوو فرەگۆشە بە تەواوی یەکتر دادەپۆشن: یەک فرەگۆشە دوو جار تۆمار کراوە.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_inside" xml:space="preserve">
+    <value>فرەگۆشەیەک بە تەواوی لە ناو یەکێکی تردایە. کێشەکە ڕووبەرەکەی دەدات.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_overlap" xml:space="preserve">
+    <value>دوو فرەگۆشە زەویی هاوبەشیان هەیە. کێشەکە ڕووبەری هاوبەش دەدات.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_thinOverlap" xml:space="preserve">
+    <value>زەویی هاوبەش شریتێکی تەسکە بە درێژایی سنووری هاوبەش: دوو سنوورەکە لەسەر یەکتر نەکێشراون.</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoGap" xml:space="preserve">
+    <value>فرەگۆشە دراوسێکان دەبێت سنووریان هاوبەش بێت و بۆشاییەکی تەسک لە نێوانیاندا نەمێنێت.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_sliver" xml:space="preserve">
+    <value>سنووری دوو دراوسێ لە جیاتی ئەوەی لەسەر یەکتر بن، لە تەنیشت یەکتر دەڕۆن و بۆشاییەکی تەسک لە نێوانیاندایە.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
+    <value>بۆشاییەکی بەتاڵ کە بە تەواوی بە فرەگۆشەکان دەورە دراوە. لەوانەیە فرەگۆشەیەک تۆمار نەکرابێت، یان بۆشاییەکە بەڕاستی بەتاڵ بێت.</value>
+  </data>
 </root>

@@ -4978,4 +4978,181 @@
   <data name="topology_check_reading" xml:space="preserve">
     <value>Leyendo las capas…</value>
   </data>
+  <data name="topology_rules_guide" xml:space="preserve">
+    <value>Qué comprueba esta regla</value>
+  </data>
+  <data name="topology_ruleGuide_geometryValid" xml:space="preserve">
+    <value>Comprueba, antes que nada, la forma propia de cada entidad. Una entidad cuya forma no se puede usar se notifica aquí y queda fuera de las demás reglas.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_NoGeometry" xml:space="preserve">
+    <value>La fila tiene atributos pero no tiene forma, así que no se puede dibujar ni medir.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ClosedRing" xml:space="preserve">
+    <value>El último punto del anillo es otra vez el primero. Los anillos se guardan sin el punto de cierre, así que a este le sobra un punto.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RepeatedPoint" xml:space="preserve">
+    <value>Dos puntos seguidos exactamente en el mismo lugar. El segundo no aporta nada y crea un segmento de longitud cero.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_TooFewPoints" xml:space="preserve">
+    <value>Una línea con menos de dos puntos, o un anillo con menos de tres. No tiene forma.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_ZeroAreaRing" xml:space="preserve">
+    <value>Todos los puntos del anillo están sobre una misma recta, así que el anillo no encierra ninguna superficie.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_InvalidCoordinate" xml:space="preserve">
+    <value>Una x o una y que no es un número (vacía o infinita). El punto no tiene lugar en el mapa.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_CoordinateOutOfRange" xml:space="preserve">
+    <value>Una longitud mayor de 180° o una latitud mayor de 90°. A menudo se intercambiaron x e y, o se guardaron coordenadas proyectadas como grados.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_WrongRingOrientation" xml:space="preserve">
+    <value>Un anillo está dibujado en el sentido equivocado. Se invierte automáticamente; es solo informativo.</value>
+  </data>
+  <data name="topology_kindGuide_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>El contorno del polígono se cruza a sí mismo, o uno de sus anillos cruza a otro. Su superficie no queda definida.</value>
+  </data>
+  <data name="topology_ruleGuide_distinctPoints" xml:space="preserve">
+    <value>Busca puntos de una capa que están uno sobre otro, o más cerca entre sí que la distancia de la regla.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_samePlace" xml:space="preserve">
+    <value>Dos o más puntos exactamente uno sobre otro. Normalmente una entidad introducida dos veces.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_close" xml:space="preserve">
+    <value>Puntos que no están uno sobre otro, pero sí más cerca que la distancia de la regla.</value>
+  </data>
+  <data name="topology_kindGuide_distinctPoints_chain" xml:space="preserve">
+    <value>Varios puntos, cada uno cerca del siguiente, mientras que el primero y el último están lejos. No está claro cuáles van juntos; debe decidirlo una persona.</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnLine" xml:space="preserve">
+    <value>Cada punto de la primera capa debe estar sobre una línea de la segunda, dentro de la tolerancia de la regla.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_nearLine" xml:space="preserve">
+    <value>El punto está más lejos de la línea que la tolerancia, pero hay una línea cerca. La incidencia nombra esa línea y da la distancia.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnLine_farFromLines" xml:space="preserve">
+    <value>No hay ninguna línea dentro de la distancia de búsqueda de la regla. O no se dibujó la línea, o el punto está en un lugar equivocado.</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndCovered" xml:space="preserve">
+    <value>Cada línea debe tener un punto de la capa de puntos en su inicio y en su final.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_start" xml:space="preserve">
+    <value>No hay ningún punto dentro de la distancia de la regla desde el primer vértice de la línea.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndCovered_end" xml:space="preserve">
+    <value>No hay ningún punto dentro de la distancia de la regla desde el último vértice de la línea.</value>
+  </data>
+  <data name="topology_ruleGuide_lineCarriesPoints" xml:space="preserve">
+    <value>Cada línea debe llevar al menos el número de puntos que pide la regla.</value>
+  </data>
+  <data name="topology_kindGuide_lineCarriesPoints_tooFewPoints" xml:space="preserve">
+    <value>La línea lleva menos puntos de los que pide la regla. La incidencia da el número.</value>
+  </data>
+  <data name="topology_ruleGuide_pointOnOneLine" xml:space="preserve">
+    <value>Notifica los puntos que están sobre más de una línea. Suele ser un cruce, por eso es informativo.</value>
+  </data>
+  <data name="topology_kindGuide_pointOnOneLine_onSeveralLines" xml:space="preserve">
+    <value>El punto está sobre dos o más líneas. Normalmente es un cruce y el dato es correcto.</value>
+  </data>
+  <data name="topology_ruleGuide_sequenceAlongLine" xml:space="preserve">
+    <value>Los puntos de una línea llevan números. A lo largo de la línea los números deben crecer, sin repetirse.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_missing" xml:space="preserve">
+    <value>La columna del número del punto está vacía o no es un número.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_duplicate" xml:space="preserve">
+    <value>Dos puntos de una misma línea llevan el mismo número.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_outOfOrder" xml:space="preserve">
+    <value>El número de un punto no corresponde a su lugar: a lo largo de la línea los números bajan una vez.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_gap" xml:space="preserve">
+    <value>Los números crecen, pero entre dos puntos faltan uno o más. Puede faltar un punto, o la numeración puede ser realmente así.</value>
+  </data>
+  <data name="topology_kindGuide_sequenceAlongLine_directionUndecided" xml:space="preserve">
+    <value>Los números no crecen en ninguno de los dos sentidos de la línea, así que no se puede comprobar su orden.</value>
+  </data>
+  <data name="topology_ruleGuide_lineEndsConnect" xml:space="preserve">
+    <value>El extremo de una línea debe estar exactamente sobre otra línea o sobre su extremo, no solo cerca.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_unsnappedEnd" xml:space="preserve">
+    <value>Dos extremos de línea están muy cerca pero no uno sobre otro. En el mapa parecen unidos, pero son líneas separadas.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_overshoot" xml:space="preserve">
+    <value>La línea cruza otra línea y sigue un poco más allá del cruce.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_undershoot" xml:space="preserve">
+    <value>La línea se detiene un poco antes de otra línea y no llega a ella.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_freeEnd" xml:space="preserve">
+    <value>No hay nada cerca de este extremo. Puede ser el verdadero final de la red.</value>
+  </data>
+  <data name="topology_kindGuide_lineEndsConnect_chain" xml:space="preserve">
+    <value>Varios extremos, cada uno cerca del siguiente, pero demasiado separados en conjunto. No está claro cuáles van juntos; debe decidirlo una persona.</value>
+  </data>
+  <data name="topology_ruleGuide_partsJoin" xml:space="preserve">
+    <value>Una entidad formada por varias partes debe ser un único recorrido continuo.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_gap" xml:space="preserve">
+    <value>Dos partes de una entidad no se tocan. La incidencia da la longitud del hueco.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_detachedPart" xml:space="preserve">
+    <value>Una parte está lejos de todas las demás. Probablemente pertenece a otra entidad.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_branch" xml:space="preserve">
+    <value>Tres o más extremos de parte se encuentran en un mismo lugar, así que la entidad no es un único recorrido.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_outOfOrder" xml:space="preserve">
+    <value>Las partes forman un recorrido continuo, pero no están guardadas en ese orden.</value>
+  </data>
+  <data name="topology_kindGuide_partsJoin_reversedPart" xml:space="preserve">
+    <value>Una parte está dibujada en sentido contrario a las demás.</value>
+  </data>
+  <data name="topology_ruleGuide_distinctLines" xml:space="preserve">
+    <value>Busca líneas de una capa dibujadas dos veces, enteras o en un tramo.</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_wholeLine" xml:space="preserve">
+    <value>Dos líneas con los mismos vértices, en el mismo orden o en el inverso: una línea introducida dos veces.</value>
+  </data>
+  <data name="topology_kindGuide_distinctLines_sharedStretch" xml:space="preserve">
+    <value>Dos líneas van una sobre otra en parte de su longitud. La incidencia da la longitud compartida.</value>
+  </data>
+  <data name="topology_ruleGuide_touchAndReturn" xml:space="preserve">
+    <value>Busca dos líneas que se cruzan dos veces en una distancia corta: una asoma sobre la otra y vuelve enseguida.</value>
+  </data>
+  <data name="topology_kindGuide_touchAndReturn_touchAndReturn" xml:space="preserve">
+    <value>Dos líneas se cruzan dos veces dentro de la distancia de la regla. Normalmente es ruido del dibujo.</value>
+  </data>
+  <data name="topology_ruleGuide_lineNoSelfIntersect" xml:space="preserve">
+    <value>Una línea no debe cruzarse a sí misma ni volver sobre su propio recorrido.</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>Dos tramos de la línea que no son consecutivos se encuentran: un bucle o una figura en forma de ocho.</value>
+  </data>
+  <data name="topology_kindGuide_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>La línea da la vuelta y regresa por su propio recorrido, así que un tramo está dibujado dos veces.</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoOverlap" xml:space="preserve">
+    <value>Los polígonos de una capa no deben cubrir el mismo terreno.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_duplicate" xml:space="preserve">
+    <value>Dos polígonos se cubren por completo: un polígono introducido dos veces.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_inside" xml:space="preserve">
+    <value>Un polígono está totalmente dentro de otro. La incidencia da su superficie.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_overlap" xml:space="preserve">
+    <value>Dos polígonos comparten terreno. La incidencia da la superficie compartida.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoOverlap_thinOverlap" xml:space="preserve">
+    <value>El terreno compartido es una franja estrecha a lo largo del límite común: los dos límites no se dibujaron uno sobre otro.</value>
+  </data>
+  <data name="topology_ruleGuide_polygonsNoGap" xml:space="preserve">
+    <value>Los polígonos vecinos deben compartir su límite, sin dejar un espacio estrecho entre ellos.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_sliver" xml:space="preserve">
+    <value>Los límites de dos vecinos van uno junto al otro con un espacio estrecho en medio, en lugar de ir uno sobre otro.</value>
+  </data>
+  <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
+    <value>Un espacio vacío rodeado por completo de polígonos. Puede faltar un polígono, o el espacio puede estar realmente vacío.</value>
+  </data>
 </root>

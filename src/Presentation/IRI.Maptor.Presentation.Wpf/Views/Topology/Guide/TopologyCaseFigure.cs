@@ -134,6 +134,47 @@ public sealed class TopologyCaseFigure : FrameworkElement
             Vertex(role, xy[i], xy[i + 1]);
     }
 
+    /// <summary>A polygon through the given x, y pairs (closed here), lightly filled, with its vertices.</summary>
+    private void Poly(Role role, params double[] xy) => Area(role, 2.5, xy);
+
+    /// <summary>A polygon with a given outline; a thick one is the copy under a duplicate and gets no vertices.</summary>
+    private void Area(Role role, double thickness, double[] xy)
+    {
+        var brush = BrushOf(role);
+        var color = (brush as SolidColorBrush)?.Color ?? Colors.Gray;
+
+        _dc.DrawGeometry(new SolidColorBrush(Color.FromArgb(0x22, color.R, color.G, color.B)), Stroke(brush, thickness), Closed(xy));
+
+        if (thickness > 4)
+            return;
+
+        for (int i = 0; i < xy.Length; i += 2)
+            Vertex(role, xy[i], xy[i + 1]);
+    }
+
+    /// <summary>The ground an issue is about (an overlap, a gap): filled and outlined in the severity colour.</summary>
+    private void Patch(Brush severity, params double[] xy)
+    {
+        var color = ((SolidColorBrush)severity).Color;
+
+        _dc.DrawGeometry(new SolidColorBrush(Color.FromArgb(0x70, color.R, color.G, color.B)), new Pen(severity, 1.6), Closed(xy));
+    }
+
+    private StreamGeometry Closed(double[] xy)
+    {
+        var geometry = new StreamGeometry();
+
+        using (var g = geometry.Open())
+        {
+            g.BeginFigure(At(xy[0], xy[1]), true, true);
+
+            for (int i = 2; i < xy.Length; i += 2)
+                g.LineTo(At(xy[i], xy[i + 1]), true, true);
+        }
+
+        return geometry;
+    }
+
     private void Vertex(Role role, double x, double y)
         => _dc.DrawEllipse(_paper, new Pen(BrushOf(role), 1.6), At(x, y), 2.7, 2.7);
 
@@ -323,6 +364,71 @@ public sealed class TopologyCaseFigure : FrameworkElement
                 Cross(Error, 130, 70);
                 break;
 
+            case TopologyGuideCase.GeometryClosedRing:
+                // a ring whose last point is its first again
+                Poly(Role.First, 60, 104, 130, 34, 200, 104);
+                Halo(Error, 60, 104, 13, 13);
+                Vertex(Role.First, 60, 104);
+                Text(60, 118, Number(1) + " = " + Number(4), Error, 12, true);
+                Text(130, 12, Number(2), _ink, 12, true);
+                Text(200, 118, Number(3), _ink, 12, true);
+                break;
+
+            case TopologyGuideCase.GeometryRepeatedPoint:
+                Line(Role.First, 24, 100, 100, 64, 180, 64, 236, 100);
+                Halo(Error, 100, 64, 13, 13);
+                Vertex(Role.First, 100, 64);
+                Text(100, 30, Number(2) + " = " + Number(3), Error, 12, true);
+                break;
+
+            case TopologyGuideCase.GeometryTooFewPoints:
+                // a "line" of one point: the second was never entered
+                Line(Role.Before, 130, 76, 214, 48);
+                Halo(Error, 130, 76, 15, 15);
+                Vertex(Role.First, 130, 76);
+                Text(130, 96, Number(1), Error, 12, true);
+                break;
+
+            case TopologyGuideCase.GeometryZeroAreaRing:
+                // a ring that goes out and comes back on one line
+                Halo(Error, 130, 70, 104, 17);
+                Line(Role.First, 40, 70, 130, 70, 220, 70);
+                Head(_ink, 85, 56, 1, 0, 5.5);
+                Head(_ink, 175, 84, -1, 0, 5.5);
+                break;
+
+            case TopologyGuideCase.GeometryInvalidCoordinate:
+                Line(Role.First, 24, 100, 96, 66);
+                Line(Role.First, 204, 66, 240, 100);
+                _dc.DrawLine(Stroke(Error, 2, true), At(100, 64), At(128, 54));
+                _dc.DrawLine(Stroke(Error, 2, true), At(172, 54), At(200, 64));
+                Halo(Error, 150, 50, 22, 15);
+                Text(150, 41, "?", Error, 13, true);
+                break;
+
+            case TopologyGuideCase.GeometryOutOfRange:
+                // the frame is the world (180° by 90°); the point is outside it
+                _dc.DrawRectangle(null, Stroke(_faded, 1.5), new Rect(At(24, 30), new Size(150, 80)));
+                Text(99, 36, Number(180) + "°   " + Number(90) + "°", _text, 10.5, false);
+                Pt(70, 78);
+                Pt(130, 64);
+                Halo(Error, 216, 70, 15, 15);
+                Pt(216, 70);
+                break;
+
+            case TopologyGuideCase.GeometryWrongOrientation:
+                Poly(Role.First, 60, 108, 130, 32, 200, 108);
+                Head(Notice, 95, 70, 70, -76, 7);
+                Head(Notice, 165, 70, 70, 76, 7);
+                Head(Notice, 130, 108, -1, 0, 7);
+                break;
+
+            case TopologyGuideCase.GeometryRingCrossing:
+                // a bow tie: two sides of the ring cross
+                Poly(Role.First, 50, 40, 210, 100, 210, 40, 50, 100);
+                Halo(Error, 130, 70, 14, 14);
+                break;
+
             // ---------------------------------------------------------------- points of one layer
             case TopologyGuideCase.PointsSamePlace:
                 Line(Role.First, 3, false, 20, 78, 240, 78);
@@ -471,6 +577,13 @@ public sealed class TopologyCaseFigure : FrameworkElement
                 Dim(112, 100, 148, 93, 6, 0, 13);
                 break;
 
+            case TopologyGuideCase.PartsDetached:
+                Line(Role.First, 20, 104, 70, 96, 124, 100);
+                Halo(Error, 204, 36, 44, 17);
+                Line(Role.First, 172, 42, 236, 30);
+                Dim(124, 88, 172, 54, 40, 18, 2);
+                break;
+
             case TopologyGuideCase.PartsBranch:
                 Line(Role.First, 20, 70, 130, 70);
                 Line(Role.First, 130, 70, 240, 40);
@@ -531,6 +644,45 @@ public sealed class TopologyCaseFigure : FrameworkElement
                 Line(Role.First, 24, 80, 216, 80, 124, 80);
                 Head(_ink, 70, 80, 1, 0, 7);
                 Head(_ink, 170, 80, -1, 0, 7);
+                break;
+
+            // ---------------------------------------------------------------- polygons of one layer
+            case TopologyGuideCase.PolygonsDuplicate:
+                Halo(Error, 130, 70, 100, 54);
+                Area(Role.Second, 8, new double[] { 62, 106, 62, 34, 198, 34, 198, 106 });
+                Poly(Role.First, 62, 106, 62, 34, 198, 34, 198, 106);
+                break;
+
+            case TopologyGuideCase.PolygonInside:
+                Poly(Role.First, 36, 118, 36, 22, 224, 22, 224, 118);
+                Patch(Error, 100, 92, 100, 48, 172, 48, 172, 92);
+                Poly(Role.Second, 100, 92, 100, 48, 172, 48, 172, 92);
+                break;
+
+            case TopologyGuideCase.PolygonsOverlap:
+                Poly(Role.First, 28, 106, 28, 26, 150, 26, 150, 106);
+                Poly(Role.Second, 110, 118, 110, 50, 232, 50, 232, 118);
+                Patch(Error, 110, 50, 150, 50, 150, 106, 110, 106);
+                break;
+
+            case TopologyGuideCase.PolygonsThinOverlap:
+                Poly(Role.First, 28, 110, 28, 30, 135, 30, 135, 110);
+                Poly(Role.Second, 125, 110, 125, 30, 232, 30, 232, 110);
+                Patch(Warning, 125, 30, 135, 30, 135, 110, 125, 110);
+                break;
+
+            case TopologyGuideCase.PolygonsSliver:
+                Poly(Role.First, 28, 110, 28, 30, 124, 30, 128, 110);
+                Poly(Role.Second, 136, 30, 232, 30, 232, 110, 132, 110);
+                Patch(Warning, 124, 30, 136, 30, 132, 110, 128, 110);
+                break;
+
+            case TopologyGuideCase.PolygonsEnclosedGap:
+                Poly(Role.First, 30, 118, 30, 22, 100, 22, 100, 118);
+                Poly(Role.First, 160, 22, 230, 22, 230, 118, 160, 118);
+                Poly(Role.First, 100, 22, 160, 22, 160, 50, 100, 50);
+                Poly(Role.First, 100, 90, 160, 90, 160, 118, 100, 118);
+                Patch(Notice, 100, 50, 160, 50, 160, 90, 100, 90);
                 break;
 
             // ---------------------------------------------------------------- fixes
