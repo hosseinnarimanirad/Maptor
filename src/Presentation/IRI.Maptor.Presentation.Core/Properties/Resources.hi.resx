@@ -4933,4 +4933,19 @@
   <data name="topology_rules_showSettings" xml:space="preserve">
     <value>नियम की सेटिंग दिखाएँ या छिपाएँ</value>
   </data>
+  <data name="login_progress_signingIn" xml:space="preserve">
+    <value>साइन इन हो रहा है…</value>
+  </data>
+  <data name="login_progress_cancelled" xml:space="preserve">
+    <value>साइन-इन रद्द किया गया।</value>
+  </data>
+  <data name="login_progress_slowServer" xml:space="preserve">
+    <value>सर्वर धीमे जवाब दे रहा है…</value>
+  </data>
+  <data name="login_progress_checkServerAddress" xml:space="preserve">
+    <value>सर्वर का पता जाँचें</value>
+  </data>
+  <data name="login_progress_timedOut" xml:space="preserve">
+    <value>सर्वर ने {0} सेकंड में जवाब नहीं दिया।</value>
+  </data>
 </root>

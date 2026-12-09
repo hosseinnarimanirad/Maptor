@@ -4933,4 +4933,19 @@
   <data name="topology_rules_showSettings" xml:space="preserve">
     <value>إظهار إعدادات القاعدة أو إخفاؤها</value>
   </data>
+  <data name="login_progress_signingIn" xml:space="preserve">
+    <value>جارٍ تسجيل الدخول…</value>
+  </data>
+  <data name="login_progress_cancelled" xml:space="preserve">
+    <value>تم إلغاء تسجيل الدخول.</value>
+  </data>
+  <data name="login_progress_slowServer" xml:space="preserve">
+    <value>استجابة الخادم بطيئة…</value>
+  </data>
+  <data name="login_progress_checkServerAddress" xml:space="preserve">
+    <value>تحقق من عنوان الخادم</value>
+  </data>
+  <data name="login_progress_timedOut" xml:space="preserve">
+    <value>لم يستجب الخادم خلال {0} ثانية.</value>
+  </data>
 </root>

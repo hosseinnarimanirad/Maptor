@@ -1,4 +1,6 @@
 using System;
+using System.Diagnostics;
+using System.Threading;
 using System.Threading.Tasks;
 using IRI.Maptor.Core.Common.Services;
 using IRI.Maptor.Presentation.Wpf.Services;
@@ -25,6 +27,16 @@ public class AccountViewModel : DialogViewModelBase
 
     //login
     public Func<IUserEmailPassword, Task<bool>> RequestAuthenticateAsync;
+
+    /// <summary>
+    /// The cancellable sign-in; when set it is used instead of <see cref="RequestAuthenticateAsync"/>, and the
+    /// login shows <see cref="IsSigningIn"/> instead of <see cref="IsBusy"/>, with Cancel and a time limit
+    /// (<see cref="SignInTimeout"/>). The token is cancelled by the user or by the time limit. The app must
+    /// pass it to its HTTP call and throw <see cref="OperationCanceledException"/> (e.g.
+    /// <c>ThrowIfCancellationRequested</c>) before it applies anything it got back (token, user, settings),
+    /// so a sign-in the user cancelled never completes behind their back.
+    /// </summary>
+    public Func<IUserEmailPassword, CancellationToken, Task<bool>> RequestAuthenticateCancellableAsync;
 
     public Action<Response<GoogleOAuthUserInfoResult>> RequestLoginWithGoogleOAuth;
 
@@ -71,6 +83,7 @@ public class AccountViewModel : DialogViewModelBase
             {
                 SignUpMessage = string.Empty;
                 LoginMessage = string.Empty;
+                LoginNotice = string.Empty;
             }
 
             _isBusy = value;
@@ -151,6 +164,58 @@ public class AccountViewModel : DialogViewModelBase
     }
 
     public bool HasLoginMessage => LoginMessage?.Length > 0;
+
+    #endregion
+
+    #region Properties (Cancellable sign-in)
+
+    /// <summary>How long a cancellable sign-in may take before it is given up as timed out.</summary>
+    public TimeSpan SignInTimeout { get; set; } = TimeSpan.FromSeconds(30);
+
+    /// <summary>After this long a cancellable sign-in shows the "server is responding slowly" hint.</summary>
+    public TimeSpan SlowSignInDelay { get; set; } = TimeSpan.FromSeconds(8);
+
+    private bool _isSigningIn;
+
+    /// <summary>A cancellable sign-in is waiting for the server.</summary>
+    public bool IsSigningIn
+    {
+        get { return _isSigningIn; }
+        private set
+        {
+            _isSigningIn = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    private bool _isSlowSignIn;
+
+    /// <summary>The sign-in has taken longer than <see cref="SlowSignInDelay"/>.</summary>
+    public bool IsSlowSignIn
+    {
+        get { return _isSlowSignIn; }
+        private set
+        {
+            _isSlowSignIn = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    private string _loginNotice;
+
+    /// <summary>A neutral message on the login form (not an error), e.g. "Sign-in cancelled".</summary>
+    public string LoginNotice
+    {
+        get { return _loginNotice; }
+        set
+        {
+            _loginNotice = value;
+            RaisePropertyChanged();
+            RaisePropertyChanged(nameof(HasLoginNotice));
+        }
+    }
+
+    public bool HasLoginNotice => LoginNotice?.Length > 0;
 
 
     #endregion
@@ -331,6 +396,45 @@ public class AccountViewModel : DialogViewModelBase
             }
 
             return _loginCommand;
+        }
+    }
+
+    //****************************************************   Cancel Login  **********************************************
+    private RelayCommand _cancelLoginCommand;
+
+    /// <summary>Stops a cancellable sign-in (Cancel button, Esc); does nothing when none is running.</summary>
+    public RelayCommand CancelLoginCommand
+    {
+        get
+        {
+            if (_cancelLoginCommand == null)
+            {
+                _cancelLoginCommand = new RelayCommand(param => _signInCancellation?.Cancel());
+            }
+
+            return _cancelLoginCommand;
+        }
+    }
+
+    //****************************************************   Check Server Address  **************************************
+    private RelayCommand _checkServerAddressCommand;
+
+    /// <summary>The slow-sign-in hint's link: stops the sign-in and opens the server tab.</summary>
+    public RelayCommand CheckServerAddressCommand
+    {
+        get
+        {
+            if (_checkServerAddressCommand == null)
+            {
+                _checkServerAddressCommand = new RelayCommand(param =>
+                {
+                    _signInCancellation?.Cancel();
+
+                    IsSettingsMode = true;
+                });
+            }
+
+            return _checkServerAddressCommand;
         }
     }
 
@@ -737,8 +841,19 @@ public class AccountViewModel : DialogViewModelBase
     #endregion
 
 
+    private CancellationTokenSource? _signInCancellation;
+
+    private int _signInAttempt;
+
     protected async void Login(object parameter)
     {
+        if (RequestAuthenticateCancellableAsync != null)
+        {
+            await SignInCancellableAsync(parameter as IUserEmailPassword);
+
+            return;
+        }
+
         try
         {
             IsBusy = true;
@@ -779,6 +894,84 @@ public class AccountViewModel : DialogViewModelBase
         {
             IsBusy = false;
         }
+    }
+
+    /// <summary>
+    /// Sign-in with Cancel and a time limit. Only the button shows progress (<see cref="IsSigningIn"/>), so the
+    /// window stays usable for Cancel. A cancelled or timed-out sign-in keeps what the user typed, so a retry
+    /// is one click; a refused one clears the password, as before.
+    /// </summary>
+    private async Task SignInCancellableAsync(IUserEmailPassword? input)
+    {
+        // Enter on the busy button still reaches the command
+        if (input is null || IsSigningIn)
+            return;
+
+        using var userCancellation = new CancellationTokenSource();
+        using var timeout = new CancellationTokenSource(SignInTimeout);
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(userCancellation.Token, timeout.Token);
+
+        _signInCancellation = userCancellation;
+
+        var attempt = ++_signInAttempt;
+
+        LoginMessage = string.Empty;
+        LoginNotice = string.Empty;
+        IsSlowSignIn = false;
+        IsSigningIn = true;
+
+        _ = ShowSlowSignInHintAsync(attempt);
+
+        try
+        {
+            if (await RequestAuthenticateCancellableAsync(input, linked.Token))
+            {
+                IsSignedIn = true;
+
+                DialogResult = true;
+            }
+            else
+            {
+                IsSignedIn = false;
+
+                input.ClearInputValues();
+                input.Password?.Clear();
+            }
+        }
+        catch (OperationCanceledException) when (userCancellation.IsCancellationRequested)
+        {
+            LoginNotice = LocalizationManager.Instance[nameof(Resources.login_progress_cancelled)];
+        }
+        catch (OperationCanceledException) when (timeout.IsCancellationRequested)
+        {
+            LoginMessage = string.Format(
+                LocalizationManager.Instance[nameof(Resources.login_progress_timedOut)],
+                LocalizationManager.GetLocalizedNumberString((int)SignInTimeout.TotalSeconds));
+        }
+        catch (Exception ex)
+        {
+            // the apps report their own failures; this is only what slipped past them
+            Trace.TraceError($"Sign-in failed: {ex}");
+
+            if (!HasLoginMessage)
+                LoginMessage = ex.Message;
+        }
+        finally
+        {
+            _signInCancellation = null;
+
+            IsSigningIn = false;
+            IsSlowSignIn = false;
+        }
+    }
+
+    private async Task ShowSlowSignInHintAsync(int attempt)
+    {
+        await Task.Delay(SlowSignInDelay);
+
+        // only the sign-in that started this wait, and only while it is still waiting
+        if (attempt == _signInAttempt && IsSigningIn)
+            IsSlowSignIn = true;
     }
 
 }

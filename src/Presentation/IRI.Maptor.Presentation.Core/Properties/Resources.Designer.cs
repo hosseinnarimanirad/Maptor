@@ -12524,6 +12524,51 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("common_signInTitle", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Signing in….
+        /// </summary>
+        public static string login_progress_signingIn {
+            get {
+                return ResourceManager.GetString("login_progress_signingIn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sign-in cancelled..
+        /// </summary>
+        public static string login_progress_cancelled {
+            get {
+                return ResourceManager.GetString("login_progress_cancelled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The server is responding slowly….
+        /// </summary>
+        public static string login_progress_slowServer {
+            get {
+                return ResourceManager.GetString("login_progress_slowServer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Check server address.
+        /// </summary>
+        public static string login_progress_checkServerAddress {
+            get {
+                return ResourceManager.GetString("login_progress_checkServerAddress", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The server did not answer within {0} seconds..
+        /// </summary>
+        public static string login_progress_timedOut {
+            get {
+                return ResourceManager.GetString("login_progress_timedOut", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Sign out.

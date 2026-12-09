@@ -3,6 +3,7 @@
                     xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
                     xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
                     xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
+                    xmlns:behaviors="clr-namespace:IRI.Maptor.Presentation.Wpf.Behaviors"
                     xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core">
 
     <ResourceDictionary.MergedDictionaries>
@@ -106,6 +107,24 @@
                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}"/>
                 <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray10}"/>
                 <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Gray8}"/>
+            </Trigger>
+            <!--Busy (ButtonBusyAssist): a spinner and the busy text in the button's own colours, the fill
+                kept, the mouse ignored. Not disabled, which would grey the button out.-->
+            <Trigger Property="behaviors:ButtonBusyAssist.IsBusy" Value="True">
+                <Setter Property="IsHitTestVisible" Value="False"/>
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <mahApp:ProgressRing Width="18" Height="18" MinWidth="0" MinHeight="0" IsActive="True" Margin="0,0,8,0"
+                                                     VerticalAlignment="Center"
+                                                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                                <ContentPresenter VerticalAlignment="Center"
+                                                  Content="{Binding (behaviors:ButtonBusyAssist.BusyContent), RelativeSource={RelativeSource AncestorType=Button}}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
             </Trigger>
         </Style.Triggers>
     </Style>

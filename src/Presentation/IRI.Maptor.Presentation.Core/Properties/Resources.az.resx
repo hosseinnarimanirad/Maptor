@@ -4933,4 +4933,19 @@
   <data name="topology_rules_showSettings" xml:space="preserve">
     <value>Qaydanın ayarlarını göstər və ya gizlət</value>
   </data>
+  <data name="login_progress_signingIn" xml:space="preserve">
+    <value>Daxil olunur…</value>
+  </data>
+  <data name="login_progress_cancelled" xml:space="preserve">
+    <value>Giriş ləğv edildi.</value>
+  </data>
+  <data name="login_progress_slowServer" xml:space="preserve">
+    <value>Server yavaş cavab verir…</value>
+  </data>
+  <data name="login_progress_checkServerAddress" xml:space="preserve">
+    <value>Server ünvanını yoxlayın</value>
+  </data>
+  <data name="login_progress_timedOut" xml:space="preserve">
+    <value>Server {0} saniyə ərzində cavab vermədi.</value>
+  </data>
 </root>

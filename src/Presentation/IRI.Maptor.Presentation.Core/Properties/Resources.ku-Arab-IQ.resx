@@ -4933,4 +4933,19 @@
   <data name="topology_rules_showSettings" xml:space="preserve">
     <value>پیشاندان یان شاردنەوەی ڕێکخستنەکانی یاسا</value>
   </data>
+  <data name="login_progress_signingIn" xml:space="preserve">
+    <value>چوونەژوورەوە…</value>
+  </data>
+  <data name="login_progress_cancelled" xml:space="preserve">
+    <value>چوونەژوورەوە هەڵوەشێنرایەوە.</value>
+  </data>
+  <data name="login_progress_slowServer" xml:space="preserve">
+    <value>وەڵامی ڕاژەکار هێواشە…</value>
+  </data>
+  <data name="login_progress_checkServerAddress" xml:space="preserve">
+    <value>ناونیشانی ڕاژەکار بپشکنە</value>
+  </data>
+  <data name="login_progress_timedOut" xml:space="preserve">
+    <value>ڕاژەکار لە ماوەی {0} چرکەدا وەڵامی نەدایەوە.</value>
+  </data>
 </root>

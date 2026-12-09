@@ -4933,4 +4933,19 @@
   <data name="topology_rules_showSettings" xml:space="preserve">
     <value>显示或隐藏规则的设置</value>
   </data>
+  <data name="login_progress_signingIn" xml:space="preserve">
+    <value>正在登录…</value>
+  </data>
+  <data name="login_progress_cancelled" xml:space="preserve">
+    <value>已取消登录。</value>
+  </data>
+  <data name="login_progress_slowServer" xml:space="preserve">
+    <value>服务器响应缓慢…</value>
+  </data>
+  <data name="login_progress_checkServerAddress" xml:space="preserve">
+    <value>检查服务器地址</value>
+  </data>
+  <data name="login_progress_timedOut" xml:space="preserve">
+    <value>服务器在 {0} 秒内未响应。</value>
+  </data>
 </root>

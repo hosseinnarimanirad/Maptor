@@ -4933,4 +4933,19 @@
   <data name="topology_rules_showSettings" xml:space="preserve">
     <value>Ցույց տալ կամ թաքցնել կանոնի կարգավորումները</value>
   </data>
+  <data name="login_progress_signingIn" xml:space="preserve">
+    <value>Մուտք է գործվում…</value>
+  </data>
+  <data name="login_progress_cancelled" xml:space="preserve">
+    <value>Մուտքը չեղարկվեց։</value>
+  </data>
+  <data name="login_progress_slowServer" xml:space="preserve">
+    <value>Սերվերը դանդաղ է պատասխանում…</value>
+  </data>
+  <data name="login_progress_checkServerAddress" xml:space="preserve">
+    <value>Ստուգել սերվերի հասցեն</value>
+  </data>
+  <data name="login_progress_timedOut" xml:space="preserve">
+    <value>Սերվերը չպատասխանեց {0} վայրկյանի ընթացքում։</value>
+  </data>
 </root>

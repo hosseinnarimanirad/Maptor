@@ -4933,4 +4933,19 @@
   <data name="topology_rules_showSettings" xml:space="preserve">
     <value>Показать или скрыть настройки правила</value>
   </data>
+  <data name="login_progress_signingIn" xml:space="preserve">
+    <value>Выполняется вход…</value>
+  </data>
+  <data name="login_progress_cancelled" xml:space="preserve">
+    <value>Вход отменён.</value>
+  </data>
+  <data name="login_progress_slowServer" xml:space="preserve">
+    <value>Сервер отвечает медленно…</value>
+  </data>
+  <data name="login_progress_checkServerAddress" xml:space="preserve">
+    <value>Проверить адрес сервера</value>
+  </data>
+  <data name="login_progress_timedOut" xml:space="preserve">
+    <value>Сервер не ответил в течение {0} с.</value>
+  </data>
 </root>
