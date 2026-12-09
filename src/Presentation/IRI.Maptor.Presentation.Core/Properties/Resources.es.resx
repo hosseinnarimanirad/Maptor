@@ -4963,4 +4963,16 @@
   <data name="topology_rules_byLayer" xml:space="preserve">
     <value>Por capa</value>
   </data>
+  <data name="topology_rule_lineNoSelfIntersect" xml:space="preserve">
+    <value>La línea no debe cruzarse a sí misma</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>La línea se cruza a sí misma</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>La línea vuelve sobre su propio trazado</value>
+  </data>
+  <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>Un anillo se cruza a sí mismo o cruza otro anillo</value>
+  </data>
 </root>

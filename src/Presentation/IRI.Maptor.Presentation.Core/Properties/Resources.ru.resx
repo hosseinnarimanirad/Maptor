@@ -4963,4 +4963,16 @@
   <data name="topology_rules_byLayer" xml:space="preserve">
     <value>По слоям</value>
   </data>
+  <data name="topology_rule_lineNoSelfIntersect" xml:space="preserve">
+    <value>Линия не должна пересекать саму себя</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>Линия пересекает саму себя</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>Линия возвращается по собственному пути</value>
+  </data>
+  <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>Кольцо пересекает само себя или другое кольцо</value>
+  </data>
 </root>

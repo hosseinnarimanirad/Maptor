@@ -4963,4 +4963,16 @@
   <data name="topology_rules_byLayer" xml:space="preserve">
     <value>Laya görə</value>
   </data>
+  <data name="topology_rule_lineNoSelfIntersect" xml:space="preserve">
+    <value>Xətt özü ilə kəsişməməlidir</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>Xətt özü ilə kəsişir</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>Xətt öz yolu üzərindən geri qayıdır</value>
+  </data>
+  <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>Halqa özü və ya başqa halqa ilə kəsişir</value>
+  </data>
 </root>

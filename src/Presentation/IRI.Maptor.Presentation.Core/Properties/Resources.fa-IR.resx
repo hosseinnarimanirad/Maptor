@@ -5022,4 +5022,16 @@
   <data name="topology_rules_byLayer" xml:space="preserve">
     <value>بر اساس لایه</value>
   </data>
+  <data name="topology_rule_lineNoSelfIntersect" xml:space="preserve">
+    <value>خط نباید خودش را قطع کند</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>خط خودش را قطع می‌کند</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>خط روی مسیر خودش برمی‌گردد</value>
+  </data>
+  <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>حلقه‌ای خودش یا حلقهٔ دیگری را قطع می‌کند</value>
+  </data>
 </root>

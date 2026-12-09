@@ -4963,4 +4963,16 @@
   <data name="topology_rules_byLayer" xml:space="preserve">
     <value>Ըստ շերտի</value>
   </data>
+  <data name="topology_rule_lineNoSelfIntersect" xml:space="preserve">
+    <value>Գիծը չպետք է հատի ինքն իրեն</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>Գիծը հատում է ինքն իրեն</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>Գիծը վերադառնում է իր իսկ հետագծով</value>
+  </data>
+  <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>Օղակը հատում է ինքն իրեն կամ մեկ այլ օղակ</value>
+  </data>
 </root>

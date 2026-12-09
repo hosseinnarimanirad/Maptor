@@ -92,7 +92,7 @@ or not about one of the chosen features, are then dropped.
 
 | Id | Layers | Finds | Kinds (default severity) | Parameters |
 |---|---|---|---|---|
-| `geometryValid` | A | What `GeometryValidator` reports | The `GeometryIssueKind` names: `WrongRingOrientation` information, the rest errors | — |
+| `geometryValid` | A | What `GeometryValidator` reports; on a polygon layer also a ring that crosses itself or another ring of its feature | The `GeometryIssueKind` names: `WrongRingOrientation` information, the rest errors; `RingSelfIntersection` error | — |
 | `distinctPoints` | A points | Points within `distance` of each other, one finding per group (single linkage, `PositionClusterer`) | `samePlace` warning, `close` warning, `chain` (more than twice the distance across) error | `distance` = the rule set's same-place distance |
 | `pointOnLine` | A points, B lines | A point farther than `distance` from every line | `nearLine` (a line within `nearDistance`; names it, with the distance), `farFromLines` — errors | `distance` 0.5, `nearDistance` 50, `fixDistance` 5 (for the fix) |
 | `lineEndCovered` | A lines, B points | A line end with no point on it; ends where two parts of one line meet are skipped | `start`, `end` — warnings | `distance` 0.5, `interiorPartEnds` 0 |
@@ -102,6 +102,7 @@ or not about one of the chosen features, are then dropped.
 | `partsJoin` | A lines | Parts of a multi-part line that do not make one path | `gap` warning, `detachedPart` error (only when `maxGap` is set), `branch` warning, `outOfOrder` information, `reversedPart` information | `distance` 0.5, `maxGap` (no limit by default) |
 | `distinctLines` | A lines | Duplicate lines | `wholeLine` error (same vertices within `distance`, either direction), `sharedStretch` warning (only with `sharedStretch` 1) | `distance` = same place, `minimumLength` 10 |
 | `touchAndReturn` | A lines (or A against `otherLayer`) | Two crossings within `distance` of each other along both lines | `touchAndReturn` information | `distance` 0.5, `otherLayer` |
+| `lineNoSelfIntersect` | A lines | A line that meets itself; a closed line and parts joining at their ends are not reported | `crosses` error (two segments that do not follow each other meet), `overlaps` error (the line runs back over its own path) | — |
 | `polygonsNoOverlap` | A polygons | Polygons sharing area | `duplicate`, `inside`, `overlap` errors, `thinOverlap` warning (narrower than `sliverWidth`) | `minimumArea` 0.01 m², `minimumWidth` = same place, `sliverWidth` 0.5 |
 | `polygonsNoGap` | A polygons | Narrow empty space between neighbours, or space they enclose | `sliver` warning, `enclosedGap` information (only with `enclosedGaps` 1) | `distance` 0.5, `minimumLength` 1, `maximumGapArea` |
 | `sequenceAlongLine` | A points, B lines | Numbers that do not rise along the line | `missing` warning, `duplicate` error, `outOfOrder` error, `gap` information, `directionUndecided` warning | `sequenceField` (required), `distance` 0.5 |

@@ -4963,4 +4963,16 @@
   <data name="topology_rules_byLayer" xml:space="preserve">
     <value>按图层</value>
   </data>
+  <data name="topology_rule_lineNoSelfIntersect" xml:space="preserve">
+    <value>线不得自相交</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>线自相交</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>线沿自身路径折回</value>
+  </data>
+  <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>环与自身或另一个环相交</value>
+  </data>
 </root>

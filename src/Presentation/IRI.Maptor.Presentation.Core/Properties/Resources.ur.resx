@@ -4963,4 +4963,16 @@
   <data name="topology_rules_byLayer" xml:space="preserve">
     <value>پرت کے لحاظ سے</value>
   </data>
+  <data name="topology_rule_lineNoSelfIntersect" xml:space="preserve">
+    <value>لائن خود کو نہیں کاٹنی چاہیے</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>لائن خود کو کاٹتی ہے</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>لائن اپنے ہی راستے پر واپس آتی ہے</value>
+  </data>
+  <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>رِنگ خود کو یا کسی دوسری رِنگ کو کاٹتی ہے</value>
+  </data>
 </root>

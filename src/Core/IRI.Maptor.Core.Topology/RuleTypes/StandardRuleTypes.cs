@@ -21,6 +21,7 @@ public static class StandardRuleTypes
         new PartsJoinRuleType(),
         new DistinctLinesRuleType(),
         new TouchAndReturnRuleType(),
+        new LineNoSelfIntersectRuleType(),
         new PolygonsNoOverlapRuleType(),
         new PolygonsNoGapRuleType(),
     };

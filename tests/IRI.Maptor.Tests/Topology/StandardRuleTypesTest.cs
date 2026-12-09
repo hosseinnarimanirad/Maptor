@@ -290,7 +290,7 @@ public class StandardRuleTypesTest
 
         Assert.Equal(new[]
         {
-            "distinctLines", "distinctPoints", "geometryValid", "lineCarriesPoints", "lineEndCovered", "lineEndsConnect", "partsJoin",
+            "distinctLines", "distinctPoints", "geometryValid", "lineCarriesPoints", "lineEndCovered", "lineEndsConnect", "lineNoSelfIntersect", "partsJoin",
             "pointOnLine", "pointOnOneLine", "polygonsNoGap", "polygonsNoOverlap", "sequenceAlongLine", "touchAndReturn",
         }, ids);
     }

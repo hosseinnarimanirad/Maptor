@@ -4963,4 +4963,16 @@
   <data name="topology_rules_byLayer" xml:space="preserve">
     <value>بەپێی چین</value>
   </data>
+  <data name="topology_rule_lineNoSelfIntersect" xml:space="preserve">
+    <value>هێڵ نابێت خۆی ببڕێت</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>هێڵەکە خۆی دەبڕێت</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>هێڵەکە بەسەر ڕێڕەوی خۆیدا دەگەڕێتەوە</value>
+  </data>
+  <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>ئەڵقەیەک خۆی یان ئەڵقەیەکی تر دەبڕێت</value>
+  </data>
 </root>

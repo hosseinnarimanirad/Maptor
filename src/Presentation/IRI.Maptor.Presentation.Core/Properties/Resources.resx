@@ -5114,4 +5114,16 @@
   <data name="topology_rules_byLayer" xml:space="preserve">
     <value>By layer</value>
   </data>
+  <data name="topology_rule_lineNoSelfIntersect" xml:space="preserve">
+    <value>Line must not intersect itself</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_crosses" xml:space="preserve">
+    <value>The line crosses itself</value>
+  </data>
+  <data name="topology_kind_lineNoSelfIntersect_overlaps" xml:space="preserve">
+    <value>The line runs back over itself</value>
+  </data>
+  <data name="topology_kind_geometryValid_RingSelfIntersection" xml:space="preserve">
+    <value>A ring crosses itself or another ring</value>
+  </data>
 </root>

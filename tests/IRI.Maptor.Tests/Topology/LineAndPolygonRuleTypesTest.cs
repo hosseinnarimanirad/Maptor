@@ -16,7 +16,7 @@ using Xunit;
 
 namespace IRI.Maptor.Tests.Topology;
 
-/// <summary>R20–R23, R40 and R41 on small synthetic layers (projected, metres).</summary>
+/// <summary>R20–R24, R40 and R41 on small synthetic layers (projected, metres).</summary>
 public class LineAndPolygonRuleTypesTest
 {
     private static Feature<Point> F(int id, string wkt) => new(Geometry<Point>.FromWkt(wkt, 0)) { Id = id };
@@ -241,6 +241,66 @@ public class LineAndPolygonRuleTypesTest
 
         Assert.Equal(new[] { "Route:1", "Route:2" }, issue.Finding.Features.Select(f => f.ToString()).ToArray());
         Assert.InRange(issue.Finding.Value!.Value, 0.1, 0.5);
+    }
+
+    [Theory]
+    [InlineData("LINESTRING(0 0, 10 0, 10 10, 5 -5)", 1, 0)]                          // the last segment crosses the first
+    [InlineData("LINESTRING(0 0, 10 0, 10 10, 5 10, 5 0)", 1, 0)]                     // the end rests on the line's own body
+    [InlineData("LINESTRING(0 0, 10 0, 10 10, 0 10, -1 -5, 5 -5, 5 20)", 2, 0)]       // two crossings, each reported
+    [InlineData("LINESTRING(0 0, 10 0, 4 0)", 0, 1)]                                  // turns straight back
+    [InlineData("LINESTRING(0 0, 10 0, 10 10, 10 0, 0 0)", 0, 2)]                     // drawn there and back: overlaps only
+    [InlineData("LINESTRING(0 0, 10 0, 20 5)", 0, 0)]
+    [InlineData("LINESTRING(0 0, 10 0, 10 10, 0 0)", 0, 0)]                           // a closed line
+    [InlineData("MULTILINESTRING((0 0, 10 0),(10 0, 20 0))", 0, 0)]                   // parts joining at their ends
+    [InlineData("MULTILINESTRING((0 0, 10 0),(5 0, 5 10))", 0, 0)]                    // a part branching off another
+    [InlineData("MULTILINESTRING((0 0, 10 0),(5 -5, 5 5))", 1, 0)]                    // a part crossing another
+    public async Task SelfIntersection_OfALine_IsFound(string line, int crosses, int overlaps)
+    {
+        var type = line.StartsWith("MULTI") ? GeometryType.MultiLineString : GeometryType.LineString;
+
+        // a second line crossing the first must not matter: the rule looks inside each line
+        var issues = await CheckAsync(new TopologyRule("self", LineNoSelfIntersectRuleType.TypeId, "Route"),
+            ("Route", type, new[] { F(1, line), F(2, "LINESTRING(-50 -50, 50 50)") }));
+
+        Assert.Equal(crosses, Count(issues, LineNoSelfIntersectRuleType.Crosses));
+        Assert.Equal(overlaps, Count(issues, LineNoSelfIntersectRuleType.Overlaps));
+        Assert.All(issues, i => Assert.Equal("Route:1", Assert.Single(i.Finding.Features).ToString()));
+        Assert.Equal(issues.Count, issues.Select(i => i.Finding.Discriminator).Distinct().Count());
+    }
+
+    [Fact]
+    public async Task SelfIntersection_OfALine_IsLocatedWhereItCrosses()
+    {
+        var issue = Assert.Single(await CheckAsync(new TopologyRule("self", LineNoSelfIntersectRuleType.TypeId, "Route"),
+            ("Route", GeometryType.LineString, new[] { F(1, "LINESTRING(0 0, 10 0, 10 10, 5 -5)") })));
+
+        var at = issue.Finding.Location!.Points![0];
+
+        Assert.Equal(20 / 3.0, at.X, 6);
+        Assert.Equal(0, at.Y, 6);
+    }
+
+    [Theory]
+    [InlineData("POLYGON((0 0, 10 10, 10 0, 0 20, 0 0))", 1)]                                  // a bow-tie
+    [InlineData("POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))", 0)]
+    [InlineData("POLYGON((0 0, 10 0, 10 10, 0 10, 0 0),(0 5, 5 3, 5 7, 0 5))", 0)]             // a hole touching the outer ring at one point
+    [InlineData("POLYGON((0 0, 10 0, 10 10, 0 10, 0 0),(5 5, 15 5, 15 7, 5 7, 5 5))", 2)]      // a hole crossing the outer ring
+    public async Task GeometryValid_OnPolygons_FindsARingCrossingItselfOrAnother(string polygon, int expected)
+    {
+        var issues = await CheckAsync(new TopologyRule("valid", GeometryValidRuleType.TypeId, "Parcel"),
+            ("Parcel", GeometryType.Polygon, new[] { F(1, polygon) }));
+
+        Assert.Equal(expected, Count(issues, GeometryValidRuleType.RingSelfIntersection));
+    }
+
+    [Fact]
+    public void GeometryValid_ListsTheRingCrossing_OnlyForPolygons()
+    {
+        var type = new GeometryValidRuleType();
+
+        Assert.Contains(GeometryValidRuleType.RingSelfIntersection, type.KindsFor(GeometryType.Polygon));
+        Assert.DoesNotContain(GeometryValidRuleType.RingSelfIntersection, type.KindsFor(GeometryType.LineString));
+        Assert.DoesNotContain(GeometryValidRuleType.RingSelfIntersection, type.KindsFor(GeometryType.Point));
     }
 
     #endregion
