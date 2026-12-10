@@ -63,6 +63,8 @@ public static class SubmissionService
 
         ValidateNoDuplicateTargets(submission);
 
+        await ValidateTargetsExistAsync(context, submission, layers, cancellationToken);
+
         var session = new VersionSession
         {
             EditorUserId = editorUserId,
@@ -173,6 +175,35 @@ public static class SubmissionService
         }
 
         return layers;
+    }
+
+    /// <summary>
+    /// A change to a feature that is not in the live table could only ever be rejected, so it is
+    /// refused here: the editor's map is out of date and has to be reloaded.
+    /// </summary>
+    private static async Task ValidateTargetsExistAsync(
+        DbContext context, SessionSubmitDto submission, Dictionary<Guid, VersionedLayer> layers, CancellationToken cancellationToken)
+    {
+        var targetsByLayer = submission.Proposals
+            .Where(p => p.ChangeType != ProposalChangeType.Create && p.TargetFeatureId is not null)
+            .GroupBy(p => p.LayerKey);
+
+        foreach (var group in targetsByLayer)
+        {
+            var entityType = LiveFeatureReader.FindEntityType(context, layers[group.Key].EntityName);
+
+            if (entityType is null)
+                continue;
+
+            var ids = group.Select(p => p.TargetFeatureId!.Value).ToList();
+
+            var live = await LiveFeatureReader.GetRowVersionsAsync(context, entityType, ids, cancellationToken);
+
+            var missing = ids.Where(id => !live.ContainsKey(id)).ToList();
+
+            if (missing.Count > 0)
+                throw new VersioningException("InvalidProposal", $"feature(s) {string.Join(", ", missing)} of '{layers[group.Key].EntityName}' do not exist in live.");
+        }
     }
 
     private static void ValidateNoDuplicateTargets(SessionSubmitDto submission)

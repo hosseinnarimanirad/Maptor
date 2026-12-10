@@ -162,6 +162,7 @@ public class Versioning_GateAndValidationScenarioTest : VersioningScenarioTestBa
             ["no geometry"] = await SubmitAsync(noGeometry),
             ["no attributes"] = await SubmitAsync(noAttributes),
             ["same feature twice"] = await SubmitAsync(Update(), Update()),
+            ["feature that does not exist"] = await SubmitAsync(missingFeature),
             ["one good, one bad"] = await SubmitAsync(Update(3), updateWithoutBase),
         };
 
@@ -180,15 +181,9 @@ public class Versioning_GateAndValidationScenarioTest : VersioningScenarioTestBa
         Assert.Equal(Error("InvalidSubmission"), answers["same feature twice"]);
         Assert.Equal(Error("InvalidProposal"), answers["one good, one bad"]);
 
+        Assert.Equal(Error("InvalidProposal"), answers["feature that does not exist"]);
+
         Assert.Empty(await ProposalsAsync(host));
-
-        // known issue: a change to a feature that does not exist is taken in; it reaches the reviewer
-        // as a proposal that can only be rejected
-        Assert.Null(await SubmitAsync(missingFeature));
-
-        var review = await OpenReviewAsync(host, Rosa);
-
-        Assert.True(Assert.Single(review.AllRows).Item.IsOrphaned);
     });
 
     [SqlServerFact]
