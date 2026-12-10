@@ -132,7 +132,72 @@ public class SldEditorTipsTest
             tips[0].ExampleCommand!.Execute("8 4 2 1");
 
             Assert.Equal("8 4 2 1", vm.DashArray);
+
+            // every example shows what it looks like; the Ends tip is pictures to look at, not to click
+            var ends = tips[1].Examples!.Cast<InfoTipExample>().ToList();
+
+            Assert.Equal(5, ends.Count);
+            Assert.Null(tips[1].ExampleCommand);
+
+            var pictures = examples.Concat(ends).Select(e => e.Picture).ToList();
+
+            Assert.All(pictures, p => Assert.NotNull(p));
+            Assert.All(ends, e => Assert.False(string.IsNullOrWhiteSpace(e.Label)));
+
+            SavePictures("tip-pattern", examples);
+            SavePictures("tip-ends", ends);
         });
+    }
+
+    [Fact]
+    public void AddASymbolTip_HoldsTheOrderHint_AndThePictureOfALineWithAnEdge()
+    {
+        static SldEditorViewModel Editor()
+        {
+            var editor = new SldEditorViewModel { LayerName = "roads" };
+            var rule = new RuleViewModel { Title = "Roads" };
+
+            editor.Rules.Add(rule);
+            editor.SelectedRule = rule;
+
+            return editor;
+        }
+
+        Show(() => new SldEditorView { DataContext = Editor() }, view =>
+        {
+            var tip = Descendants<InfoTip>(view).Single(t => t.GuideSection == "Idea");
+
+            Assert.Equal(Guide, tip.GuideSource);
+            Assert.False(string.IsNullOrWhiteSpace(tip.Footer));
+
+            var example = Assert.Single(tip.Examples!.Cast<InfoTipExample>());
+
+            Assert.NotNull(example.Picture);
+
+            SavePictures("tip-add", new[] { example });
+        });
+    }
+
+    // with MAPTOR_SYMBOLOGY_FIGURES set (as for SymbologyGuideTest), the tips' pictures are written there too
+    private static void SavePictures(string name, IEnumerable<InfoTipExample> examples)
+    {
+        var folder = Environment.GetEnvironmentVariable("MAPTOR_SYMBOLOGY_FIGURES");
+
+        if (string.IsNullOrWhiteSpace(folder))
+            return;
+
+        System.IO.Directory.CreateDirectory(folder);
+
+        int i = 0;
+
+        foreach (var example in examples)
+        {
+            var encoder = new System.Windows.Media.Imaging.PngBitmapEncoder();
+            encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create((System.Windows.Media.Imaging.BitmapSource)example.Picture!));
+
+            using var stream = System.IO.File.Create(System.IO.Path.Combine(folder, $"{name}-{i++}.png"));
+            encoder.Save(stream);
+        }
     }
 
     public static TheoryData<string> SymbolViews => new() { "Line", "Polygon", "Point", "Text" };

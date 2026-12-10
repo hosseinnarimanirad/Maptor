@@ -20,8 +20,8 @@ namespace IRI.Maptor.Presentation.Wpf.Controls;
 /// </summary>
 public sealed class SymbologyGuideFigure : Border
 {
-    private const int TileWidth = 250;
-    private const int TileHeight = 140;
+    private const int TileWidth = 180;
+    private const int TileHeight = 100;
 
     private readonly Image _image = new() { Width = TileWidth, Height = TileHeight, Stretch = Stretch.None };
 
@@ -100,7 +100,15 @@ public sealed class SymbologyGuideFigure : Border
     }
 
     /// <summary>The sample as a picture of the figure's size; null when its style cannot be read or drawn.</summary>
-    public static ImageSource? Render(SymbologyGuideSample sample)
+    public static ImageSource? Render(SymbologyGuideSample sample) => Render(sample, TileWidth, TileHeight);
+
+    /// <summary>
+    /// The sample as a picture of <paramref name="width"/> by <paramref name="height"/> pixels (the small pictures of the
+    /// SLD editor's tips); null when its style cannot be read or drawn. The shape scales with the size, the line widths
+    /// and marker sizes do not. Labels are left out. <paramref name="straight"/>: the legend's swatch shape (a line
+    /// almost straight across) instead of the bent preview line, so a dash pattern or a line end reads in a short strip.
+    /// </summary>
+    public static ImageSource? Render(SymbologyGuideSample sample, int width, int height, bool straight = false)
     {
         try
         {
@@ -109,7 +117,9 @@ public sealed class SymbologyGuideFigure : Border
             if (rule is null)
                 return null;
 
-            using var bitmap = LegendSwatchFactory.CreatePreviewBitmap(rule, TileWidth, TileHeight);
+            using var bitmap = straight
+                ? LegendSwatchFactory.CreateSwatchBitmap(rule, new SldLegendOptions { SwatchWidth = width, SwatchHeight = height, SwatchPadding = 6 })
+                : LegendSwatchFactory.CreatePreviewBitmap(rule, width, height);
 
             return SldLegendBuilder.ToFrozenBitmapImage(bitmap);
         }

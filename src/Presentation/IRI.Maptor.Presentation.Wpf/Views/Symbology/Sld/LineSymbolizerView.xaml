@@ -81,10 +81,10 @@
                             GuideTitle="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}">
                 <maptor:InfoTip.Examples>
                     <models:InfoTipExampleCollection>
-                        <models:InfoTipExample Label="{Binding [sldEditor_dash_dashed], Source={StaticResource Localization}}" Value="8 4"/>
-                        <models:InfoTipExample Label="{Binding [sldEditor_dash_dotted], Source={StaticResource Localization}}" Value="2 4"/>
-                        <models:InfoTipExample Label="{Binding [sldEditor_dash_dashDot], Source={StaticResource Localization}}" Value="10 4 2 4"/>
-                        <models:InfoTipExample Label="{Binding [sldEditor_tip_pattern_twoDashes], Source={StaticResource Localization}}" Value="8 4 2 1"/>
+                        <models:InfoTipExample Label="{Binding [sldEditor_dash_dashed], Source={StaticResource Localization}}" Value="8 4" Picture="{maptor:SymbologyPicture LineDashed, Straight=True, Width=120, Height=16}"/>
+                        <models:InfoTipExample Label="{Binding [sldEditor_dash_dotted], Source={StaticResource Localization}}" Value="2 4" Picture="{maptor:SymbologyPicture LineDotted, Straight=True, Width=120, Height=16}"/>
+                        <models:InfoTipExample Label="{Binding [sldEditor_dash_dashDot], Source={StaticResource Localization}}" Value="10 4 2 4" Picture="{maptor:SymbologyPicture LineDashDot, Straight=True, Width=120, Height=16}"/>
+                        <models:InfoTipExample Label="{Binding [sldEditor_tip_pattern_twoDashes], Source={StaticResource Localization}}" Value="8 4 2 1" Picture="{maptor:SymbologyPicture LineLongShort, Straight=True, Width=120, Height=16}"/>
                     </models:InfoTipExampleCollection>
                 </maptor:InfoTip.Examples>
             </maptor:InfoTip>
@@ -148,7 +148,19 @@
                             Text="{Binding [sldEditor_tip_ends_text], Source={StaticResource Localization}}"
                             Footer="{Binding [sldEditor_tip_ends_footer], Source={StaticResource Localization}}"
                             GuideSource="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology" GuideSection="LineEnds"
-                            GuideTitle="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
+                            GuideTitle="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}">
+                <!--pictures only (no ExampleCommand): each drawn by the map's renderer; Square is left out while it draws
+                    like Flat-->
+                <maptor:InfoTip.Examples>
+                    <models:InfoTipExampleCollection>
+                        <models:InfoTipExample Label="{Binding [sldEditor_cap_butt], Source={StaticResource Localization}}" Picture="{maptor:SymbologyPicture LineDashFlat, Straight=True, Width=120, Height=20}"/>
+                        <models:InfoTipExample Label="{Binding [sldEditor_cap_round], Source={StaticResource Localization}}" Picture="{maptor:SymbologyPicture LineDashRound, Straight=True, Width=120, Height=20}"/>
+                        <models:InfoTipExample Label="{Binding [sldEditor_join_mitre], Source={StaticResource Localization}}" Picture="{maptor:SymbologyPicture LineJoinMitre, Width=104, Height=46}"/>
+                        <models:InfoTipExample Label="{Binding [sldEditor_join_round], Source={StaticResource Localization}}" Picture="{maptor:SymbologyPicture LineJoinRound, Width=104, Height=46}"/>
+                        <models:InfoTipExample Label="{Binding [sldEditor_join_bevel], Source={StaticResource Localization}}" Picture="{maptor:SymbologyPicture LineJoinBevel, Width=104, Height=46}"/>
+                    </models:InfoTipExampleCollection>
+                </maptor:InfoTip.Examples>
+            </maptor:InfoTip>
         </StackPanel>
 
         <!--two short settings side by side; colours and field pickers keep a row each-->

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Windows;
+using System.Windows.Media;
 
 namespace IRI.Maptor.Presentation.Wpf.Models;
 
@@ -45,6 +46,19 @@ public class InfoTipExample : DependencyObject
 
     public static readonly DependencyProperty ValueProperty =
         DependencyProperty.Register(nameof(Value), typeof(string), typeof(InfoTipExample), new PropertyMetadata(string.Empty));
+
+    /// <summary>
+    /// A small picture shown before the label: what the example looks like (a line pattern, a line end). Optional;
+    /// an example may be a picture and a label with no <see cref="Value"/>.
+    /// </summary>
+    public ImageSource? Picture
+    {
+        get => (ImageSource?)GetValue(PictureProperty);
+        set => SetValue(PictureProperty, value);
+    }
+
+    public static readonly DependencyProperty PictureProperty =
+        DependencyProperty.Register(nameof(Picture), typeof(ImageSource), typeof(InfoTipExample), new PropertyMetadata(null));
 }
 
 /// <summary>A list of <see cref="InfoTipExample"/> that XAML can create for <c>InfoTip.Examples</c>.</summary>

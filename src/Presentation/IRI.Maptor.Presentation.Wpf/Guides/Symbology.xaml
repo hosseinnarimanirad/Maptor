@@ -25,7 +25,7 @@
     <Paragraph>A <Bold>Line</Bold> symbol draws a stroke along the feature. Its settings come in three groups: the stroke itself, <Bold>Pattern</Bold>, and <Bold>Ends and corners</Bold>.</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -48,7 +48,7 @@
     <Paragraph><Bold>Dash pattern</Bold> is a row of numbers read in pairs: the length of a dash, then the length of the gap after it. Choose a ready pattern from the list or type your own. An empty box is a solid line.</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -75,7 +75,7 @@
     <Paragraph>These two settings show on wide lines; on a line of 1 or 2 pixels they make no visible difference.</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -101,7 +101,7 @@
     <Paragraph Name="LineTwoSymbols" Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Two lines in one rule</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -116,7 +116,7 @@
     <Paragraph>A <Bold>Marker</Bold> symbol draws a small shape at each point. Choose the <Bold>Shape</Bold>, its <Bold>Size</Bold> in pixels, then the <Bold>Fill</Bold> and the <Bold>Outline</Bold>.</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -154,7 +154,7 @@
     <Paragraph>A <Bold>Fill</Bold> symbol draws polygons. It has two parts: the <Bold>Fill</Bold> inside and the <Bold>Outline</Bold> around it, each with its own colour and opacity.</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -183,7 +183,7 @@
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Font and halo</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -205,7 +205,7 @@
     <Paragraph>With <Bold>Choose the position automatically</Bold> on, the map decides: beside a point, along a line, inside a polygon. Switch it off to fix the position yourself.</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>

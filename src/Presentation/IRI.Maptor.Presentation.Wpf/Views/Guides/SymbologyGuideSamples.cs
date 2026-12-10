@@ -5,7 +5,10 @@ using IRI.Maptor.Core.Ogc.SLD;
 
 namespace IRI.Maptor.Presentation.Wpf.Controls;
 
-/// <summary>The styles the symbology guide shows, one figure each.</summary>
+/// <summary>
+/// The styles the symbology guide shows, one figure each, and the small pictures of the SLD editor's tips (the
+/// samples listed in <see cref="SymbologyGuideSamples.TipOnly"/> are shown only there).
+/// </summary>
 public enum SymbologyGuideSample
 {
     LineSimple,
@@ -14,6 +17,8 @@ public enum SymbologyGuideSample
     LineDashed,
     LineDotted,
     LineDashDot,
+    LineLongShort,
+    LineDashFlat,
     LineDashRound,
     LineJoinMitre,
     LineJoinRound,
@@ -71,6 +76,8 @@ public static class SymbologyGuideSamples
         [SymbologyGuideSample.LineDashed] = Line(Blue, 3, Dash("8 4")),
         [SymbologyGuideSample.LineDotted] = Line(Blue, 3, Dash("2 4")),
         [SymbologyGuideSample.LineDashDot] = Line(Blue, 3, Dash("10 4 2 4")),
+        [SymbologyGuideSample.LineLongShort] = Line(Blue, 3, Dash("8 4 2 1")),
+        [SymbologyGuideSample.LineDashFlat] = Line(Blue, 6, Dash("3 3") + Cap("butt")),
         [SymbologyGuideSample.LineDashRound] = Line(Blue, 6, Dash("3 3") + Cap("round")),
         [SymbologyGuideSample.LineJoinMitre] = Line(Blue, 14, Join("mitre")),
         [SymbologyGuideSample.LineJoinRound] = Line(Blue, 14, Join("round")),
@@ -105,6 +112,16 @@ public static class SymbologyGuideSamples
         [SymbologyGuideSample.LabelHalo] = new(15, false, Ink, 2, White, 0.5, 0.5),
         [SymbologyGuideSample.LabelBold] = new(20, true, Ink, 2, White, 0.5, 0.5),
         [SymbologyGuideSample.LabelBesidePoint] = new(13, false, Ink, 2, White, PointX + 0.13, PointY - 0.13),
+    };
+
+    /// <summary>
+    /// The samples drawn only as small pictures in the SLD editor's tips (<see cref="SymbologyPictureExtension"/>), not
+    /// as figures of the guide page: a pattern and a line end the guide describes in words.
+    /// </summary>
+    public static IReadOnlyCollection<SymbologyGuideSample> TipOnly { get; } = new[]
+    {
+        SymbologyGuideSample.LineLongShort,
+        SymbologyGuideSample.LineDashFlat,
     };
 
     /// <summary>The label drawn over the sample's picture; null for a sample without one.</summary>

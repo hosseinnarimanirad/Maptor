@@ -149,8 +149,8 @@ public class SymbologyGuideTest
 
         Assert.Equal(englishFigures, Figures(persian.Blocks).ToList());
 
-        // each sample once: none forgotten, none repeated
-        Assert.Equal(Enum.GetValues<SymbologyGuideSample>().OrderBy(s => s), englishFigures.OrderBy(s => s));
+        // each sample once: none forgotten, none repeated; the tip-only ones are not on the page
+        Assert.Equal(Enum.GetValues<SymbologyGuideSample>().Except(SymbologyGuideSamples.TipOnly).OrderBy(s => s), englishFigures.OrderBy(s => s));
     });
 
     [Fact]

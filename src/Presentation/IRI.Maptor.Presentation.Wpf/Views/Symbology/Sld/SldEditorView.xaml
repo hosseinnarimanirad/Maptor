@@ -8,6 +8,7 @@
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.Symbology.Sld"
              xmlns:controls="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+             xmlns:models="clr-namespace:IRI.Maptor.Presentation.Wpf.Models"
              xmlns:vm="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.Symbology"
              mc:Ignorable="d"
              x:Name="root"
@@ -451,7 +452,14 @@
                                                               Text="{Binding [sldEditor_tip_add_text], Source={StaticResource Localization}}"
                                                               Footer="{Binding [sldEditor_symbolizer_orderHint], Source={StaticResource Localization}}"
                                                               GuideSource="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology" GuideSection="Idea"
-                                                              GuideTitle="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
+                                                              GuideTitle="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}">
+                                                <!--the road with an edge the text describes: two Line symbols-->
+                                                <controls:InfoTip.Examples>
+                                                    <models:InfoTipExampleCollection>
+                                                        <models:InfoTipExample Picture="{controls:SymbologyPicture LineCasing, Width=120, Height=44}"/>
+                                                    </models:InfoTipExampleCollection>
+                                                </controls:InfoTip.Examples>
+                                            </controls:InfoTip>
                                         </StackPanel>
                                         <WrapPanel>
                                             <Button Style="{StaticResource addButton}" Command="{Binding AddPolygonSymbolizerCommand}"

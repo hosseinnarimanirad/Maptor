@@ -147,26 +147,45 @@
                                Text="{Binding Text, ElementName=root}"
                                Visibility="{Binding Text, ElementName=root, Converter={StaticResource stringNotNullOrEmptyToVisibilityConverter}}"/>
 
-                    <!--label column shared across rows, so the examples line up-->
+                    <!--picture and label columns shared across rows, so the examples line up-->
                     <ItemsControl ItemsSource="{Binding Examples, ElementName=root}"
                                   Grid.IsSharedSizeScope="True" Focusable="False" Margin="-8,0">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type models:InfoTipExample}">
                                 <Button Style="{StaticResource ExampleRow}" Click="Example_Click"
-                                        AutomationProperties.Name="{Binding Value}">
+                                        AutomationProperties.Name="{Binding Value}"
+                                        AutomationProperties.HelpText="{Binding Label}">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="picture"/>
                                             <ColumnDefinition Width="Auto" SharedSizeGroup="label"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
+                                        <!--what the example looks like (optional): a picture on the canvas colour of the guide's
+                                            figures, always left to right, so it is the same picture in every language-->
+                                        <Border CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}" Margin="0,0,10,0"
+                                                BorderThickness="1" VerticalAlignment="Center" FlowDirection="LeftToRight" SnapsToDevicePixels="True"
+                                                Background="{DynamicResource IRI.Maptor.Brushes.Surface.Canvas}"
+                                                BorderBrush="{DynamicResource IRI.Maptor.Brushes.Surface.Border}">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Picture}" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <Image Source="{Binding Picture}" Stretch="None" SnapsToDevicePixels="True"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" VerticalAlignment="Center"
                                                    Margin="0,0,12,0" Text="{Binding Label}"/>
                                         <!--the example: its own left-to-right element in the Latin face.
                                             Left is resolved in the parent's direction, so it sits at the
                                             start edge of the UI language (right in Persian); stretched,
                                             its LTR text would hug the far edge instead.-->
-                                        <TextBlock Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue.Latin}"
-                                                   HorizontalAlignment="Left"
+                                        <TextBlock Grid.Column="2" Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue.Latin}"
+                                                   HorizontalAlignment="Left" VerticalAlignment="Center"
                                                    TextWrapping="Wrap" TextTrimming="None"
                                                    Text="{Binding Value}"/>
                                     </Grid>

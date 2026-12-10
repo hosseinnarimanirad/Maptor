@@ -26,7 +26,7 @@
     <Paragraph>نماد <Bold>خط</Bold> در امتداد عارضه یک خط می‌کشد. تنظیم‌هایش سه گروه‌اند: خودِ خط، <Bold>الگو</Bold> و <Bold>انتها و گوشه‌ها</Bold>.</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -49,7 +49,7 @@
     <Paragraph><Bold>الگوی خط‌چین</Bold> ردیفی از عددهاست که جفت‌جفت خوانده می‌شوند: طول یک تکه خط و سپس طول فاصلهٔ پس از آن. یکی از الگوهای آماده را از فهرست بردارید یا الگوی خودتان را بنویسید. کادر خالی یعنی خط پیوسته.</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -76,7 +76,7 @@
     <Paragraph>این دو تنظیم روی خط‌های پهن دیده می‌شوند؛ روی خطِ ۱ یا ۲ پیکسلی تفاوتی به چشم نمی‌آید.</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -102,7 +102,7 @@
     <Paragraph Name="LineTwoSymbols" Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">دو خط در یک قاعده</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -117,7 +117,7 @@
     <Paragraph>نماد <Bold>نشانه</Bold> روی هر نقطه یک شکل کوچک می‌کشد. <Bold>شکل</Bold> و <Bold>اندازهٔ</Bold> آن را بر حسب پیکسل برگزینید و سپس <Bold>رنگ داخل</Bold> و <Bold>حاشیه</Bold> را.</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -155,7 +155,7 @@
     <Paragraph>نماد <Bold>رنگ داخل</Bold> چندضلعی‌ها را رسم می‌کند. دو بخش دارد: <Bold>رنگ داخل</Bold> و <Bold>حاشیهٔ</Bold> دور آن، هر کدام با رنگ و شفافیت خودش.</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -184,7 +184,7 @@
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">قلم و هاله</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
@@ -206,7 +206,7 @@
     <Paragraph>با روشن بودنِ <Bold>انتخاب خودکار جای برچسب</Bold>، نقشه خودش تصمیم می‌گیرد: کنار نقطه، در امتداد خط، درون چندضلعی. برای تعیین جای ثابت آن را خاموش کنید.</Paragraph>
     <Table>
         <Table.Columns>
-            <TableColumn Width="270"/>
+            <TableColumn Width="196"/>
             <TableColumn/>
         </Table.Columns>
         <TableRowGroup>
