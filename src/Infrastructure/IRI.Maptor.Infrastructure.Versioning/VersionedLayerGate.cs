@@ -31,13 +31,21 @@ public static class VersionedLayerGate
 
                 cache = new HashSet<string>(enabled, StringComparer.OrdinalIgnoreCase);
             }
-            catch
+            catch (Exception ex) when (IsMissingTable(ex))
             {
-                // Pre-migration database (registry table absent) or transient failure:
-                // fail open so non-versioned deployments keep working — a real
-                // connectivity problem will surface on the write itself anyway.
+                // Pre-migration database (registry table absent): nothing is under
+                // versioning, so non-versioned deployments keep working.
                 cache = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             }
+            catch when (cache is not null)
+            {
+                // The registry could not be read (timeout, dropped connection): keep judging
+                // by the last list that was read, and ask again on the next write.
+                return cache.Contains(entityName);
+            }
+
+            // No list was ever read and the registry cannot be read now: the exception goes
+            // to the caller, so the write is refused instead of skipping review.
 
             lock (_lock)
             {
@@ -50,6 +58,21 @@ public static class VersionedLayerGate
     }
 
     /// <summary>Call after any registry-admin change so the gate reflects it immediately.</summary>
+    /// <summary>"Invalid object name" on SQL Server (208), "undefined table" on PostgreSQL (42P01).</summary>
+    private static bool IsMissingTable(Exception exception)
+    {
+        for (var current = exception; current is not null; current = current.InnerException)
+        {
+            if (current is Microsoft.Data.SqlClient.SqlException { Number: 208 })
+                return true;
+
+            if (current is System.Data.Common.DbException { SqlState: "42P01" })
+                return true;
+        }
+
+        return false;
+    }
+
     public static void InvalidateCache()
     {
         lock (_lock)

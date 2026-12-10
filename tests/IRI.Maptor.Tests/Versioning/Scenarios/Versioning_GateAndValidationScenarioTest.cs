@@ -81,6 +81,39 @@ public class Versioning_GateAndValidationScenarioTest : VersioningScenarioTestBa
         await Assert.ThrowsAnyAsync<Exception>(() => stations.Source.SaveChangesAsync());
     });
 
+    /// <summary>
+    /// When the door cannot read which layers are under versioning, it must not let the write through:
+    /// with no list read yet the error goes to the caller; a database that has no versioning tables at
+    /// all is the one case that means "nothing is under versioning".
+    /// </summary>
+    [SqlServerFact]
+    public void Door_StaysShut_WhenTheRegistryCannotBeRead() => Scenario(async host =>
+    {
+        // a server that does not answer
+        var unreachable = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(host.ConnectionString)
+        {
+            DataSource = "tcp:127.0.0.1,1",
+            ConnectTimeout = 2,
+        }.ConnectionString;
+
+        VersionedLayerGate.InvalidateCache();
+
+        await using (var broken = new SampleVersioningContext(unreachable))
+            await Assert.ThrowsAnyAsync<Exception>(() => VersionedLayerGate.IsVersioningEnabledAsync(broken, Pipes));
+
+        // the failure was not remembered as "nothing is under versioning"
+        await using (var db = host.Db())
+            Assert.True(await VersionedLayerGate.IsVersioningEnabledAsync(db, Pipes));
+
+        // a database without the versioning tables
+        VersionedLayerGate.InvalidateCache();
+
+        await using (var bare = new SampleVersioningContext(SampleDatabase.ConnectionStringFor("tempdb")))
+            Assert.False(await VersionedLayerGate.IsVersioningEnabledAsync(bare, Pipes));
+
+        VersionedLayerGate.InvalidateCache();
+    });
+
     [SqlServerFact]
     public void Session_ThatBreaksARule_IsRefusedWhole() => Scenario(async host =>
     {
