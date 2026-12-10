@@ -301,11 +301,25 @@ public static class ReviewService
             throw new VersioningException("InvalidGrouping", "proposals must belong to one layer.");
 
         var target = proposals.OrderBy(p => p.CompetitionId).First().Competition!;
-        var emptiedCompetitions = proposals
+        var sourceCompetitions = proposals
             .Select(p => p.Competition!)
             .Where(c => c.Id != target.Id)
             .DistinctBy(c => c.Id)
             .ToList();
+
+        // A source competition that still holds a pending proposal of someone else stays open:
+        // dissolving it would take that proposal out of every queue.
+        var sourceIds = sourceCompetitions.Select(c => c.Id).ToList();
+
+        var stillInUse = await context.Set<Proposal>()
+            .Where(p => sourceIds.Contains(p.CompetitionId)
+                     && p.State == ProposalState.Submitted
+                     && !request.ProposalIds.Contains(p.Id))
+            .Select(p => p.CompetitionId)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+
+        var emptiedCompetitions = sourceCompetitions.Where(c => !stillInUse.Contains(c.Id)).ToList();
 
         var now = DateTime.UtcNow;
 

@@ -21,13 +21,6 @@ namespace IRI.Maptor.Infrastructure.Versioning.Services;
 /// </summary>
 public static class LiveEntityWriter
 {
-    private static readonly HashSet<string> _skippedAttributeKeys = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "RowVersion", "Id", "OBJECTID", "ObjectId",
-        "CreatedById", "CreatedByFullName", "CreatedAt",
-        "LastUpdatedById", "LastUpdatedByFullName", "LastUpdatedAt",
-    };
-
     /// <summary>Creates and tracks a new live entity from a create-proposal. Returns the tracked entry.</summary>
     public static EntityEntry ApplyCreate(
         DbContext context, IEntityType entityType, Proposal winner,
@@ -92,7 +85,7 @@ public static class LiveEntityWriter
 
         foreach (var (key, value) in attributes)
         {
-            if (_skippedAttributeKeys.Contains(key))
+            if (VersioningSystemAttributes.Contains(key))
                 continue;
 
             if (!propertiesByName.TryGetValue(key, out var property) || property.ClrType == typeof(Geometry<Point>))

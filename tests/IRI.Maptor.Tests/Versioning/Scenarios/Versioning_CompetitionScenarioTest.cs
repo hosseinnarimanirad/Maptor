@@ -260,21 +260,22 @@ public class Versioning_CompetitionScenarioTest : VersioningScenarioTestBase
     });
 
     /// <summary>
-    /// Known issue: the grid lists every column of the live row, system columns included, and marks a cell
-    /// as changed whenever the proposal does not carry the same text. A client that leaves the key and the
-    /// audit columns out of the attributes it sends (they are never written from a proposal anyway) gets
-    /// those rows highlighted on every proposal, next to the one field the editor really changed.
+    /// The grid marks what the editor changed and nothing else. The key and the audit columns of the
+    /// live row are not listed at all: a proposal never sets them.
     /// </summary>
     [SqlServerFact]
-    public void KnownIssue_CompareGrid_AlsoMarksSystemColumnsTheEditorNeverTouched() => Scenario(async host =>
+    public void CompareGrid_MarksOnlyTheFieldsTheEditorChanged() => Scenario(async host =>
     {
         await SubmitRenameAsync(host, Erik, 2, "Main 02 / Erik");
 
         var review = await OpenReviewAsync(host, Rosa);
         var compare = await OpenCompareAsync(review, review.RowFor(2));
 
-        var marked = compare.AttributeRows.Where(r => r.Cells[0].IsChanged).Select(r => r.FieldName).OrderBy(n => n).ToList();
+        var marked = compare.AttributeRows.Where(r => r.Cells[0].IsChanged).Select(r => r.FieldName).ToList();
 
-        Assert.Equal(new[] { "CreatedAt", "Id", "Name" }, marked);
+        Assert.Equal(new[] { "Name" }, marked);
+        Assert.Equal(
+            new[] { "DiameterMm", "InstalledAt", "IsActive", "Material", "Name", "PressureBar" },
+            compare.AttributeRows.Select(r => r.FieldName));
     });
 }

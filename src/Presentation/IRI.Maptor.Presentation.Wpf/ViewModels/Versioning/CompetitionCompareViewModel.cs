@@ -127,6 +127,8 @@ public class CompetitionCompareViewModel : Notifier
         var fieldNames = live.Keys
             .Concat(_competition.Proposals.SelectMany(p => p.Attributes?.Keys ?? Enumerable.Empty<string>()))
             .Distinct(StringComparer.OrdinalIgnoreCase)
+            // the key and the audit stamps are never written from a proposal: they are not a change
+            .Where(k => !VersioningSystemAttributes.Contains(k))
             .OrderBy(k => k, StringComparer.OrdinalIgnoreCase);
 
         foreach (var field in fieldNames)

@@ -108,12 +108,12 @@ public class Versioning_CreateGroupingScenarioTest : VersioningScenarioTestBase
     });
 
     /// <summary>
-    /// Known issue (B2), reachable through the API only (the window groups single new features only):
-    /// taking one proposal out of a competition of two closes that competition as "dissolved" and leaves
-    /// the other proposal in it, where no queue shows it any more.
+    /// Through the API a proposal can be taken out of a group of two into an older competition.
+    /// The group it leaves keeps its other proposal and stays in the reviewer's queue.
+    /// (The window cannot do this: it groups single new features only.)
     /// </summary>
     [SqlServerFact]
-    public void KnownIssue_GroupingThroughTheApi_CanStrandAProposal() => Scenario(async host =>
+    public void Regrouping_LeavesTheOtherProposalInItsOpenCompetition() => Scenario(async host =>
     {
         await DrawSamePipeAsync(host, Jonas, "New main / Jonas");
         await DrawSamePipeAsync(host, Erik, "New main / Erik");
@@ -133,13 +133,19 @@ public class Versioning_CreateGroupingScenarioTest : VersioningScenarioTestBase
         var eriks = proposals.Single(p => p.EditorUserId == Erik.Id);
 
         Assert.Equal(ProposalState.Submitted, eriks.State);
-        Assert.Equal(CompetitionState.Dissolved, eriks.Competition!.State);
+        Assert.Equal(CompetitionState.Open, eriks.Competition!.State);
 
-        // the reviewer no longer sees Erik's drawing anywhere, Erik still sees it as waiting
+        // Mila's own first competition is empty and gone; Mila and Jonas share the oldest one
+        Assert.Equal(1, (await CompetitionsAsync(host)).Count(c => c.State == CompetitionState.Dissolved));
+        Assert.Equal(
+            proposals.Single(p => p.EditorUserId == Jonas.Id).CompetitionId,
+            proposals.Single(p => p.EditorUserId == Mila.Id).CompetitionId);
+
+        // the reviewer sees both: Erik's drawing alone, and the group of two
         var review = await OpenReviewAsync(host, Rosa);
 
-        Assert.DoesNotContain(review.AllRows, r => r.Item.AuthorDisplayNames.Contains(Erik.Name));
-        Assert.Contains((await OpenMyPendingAsync(host, Erik)).Rows, r => r.Item.ProposalId == eriks.Id);
+        Assert.Equal(Erik.Name, Assert.Single(Assert.Single(review.Queue.Singles).Item.AuthorDisplayNames));
+        Assert.Equal(2, Assert.Single(review.Queue.Competitions).Item.ProposalCount);
     });
 
     [SqlServerFact]
