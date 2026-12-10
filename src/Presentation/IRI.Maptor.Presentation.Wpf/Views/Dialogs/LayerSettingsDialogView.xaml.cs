@@ -23,9 +23,16 @@ namespace IRI.Maptor.Presentation.Wpf.Controls.Dialogs;
 /// </summary>
 public partial class LayerSettingsDialogView : MetroWindow
 {
+    // the share of the screen's working area the window may take in height
+    private const double MaxHeightShare = 0.85;
+
     public LayerSettingsDialogView()
     {
         InitializeComponent();
+
+        // The window takes its height from its content. Whatever a tab lists, it stays on the screen: a
+        // tab that needs more scrolls its lists.
+        MaxHeight = SystemParameters.WorkArea.Height * MaxHeightShare;
     }
 
     // Close-only footer: no Cancel button to carry IsCancel, so Esc is handled here.

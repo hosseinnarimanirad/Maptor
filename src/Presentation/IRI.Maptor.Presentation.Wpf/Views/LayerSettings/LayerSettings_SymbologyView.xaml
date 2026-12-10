@@ -115,7 +115,8 @@
                         <TextBlock DockPanel.Dock="Top" Style="{StaticResource Symbology.PanelTitle}"
                                    Text="{Binding [layerStyles_tab_styles], Source={StaticResource Localization}}"/>
 
-                        <ListBox ItemsSource="{Binding Styles}" SelectedItem="{Binding SelectedStyle}"
+                        <!--capped like the lists of the other tabs: the window sizes to its content, so many styles would grow it-->
+                        <ListBox ItemsSource="{Binding Styles}" SelectedItem="{Binding SelectedStyle}" MaxHeight="300"
                                  BorderThickness="0" Background="Transparent"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                             <ListBox.ItemContainerStyle>
@@ -221,7 +222,8 @@
                                    Text="{Binding [layerStyles_tab_simpleHint], Source={StaticResource Localization}}"
                                    Visibility="{Binding IsSimple, Converter={StaticResource boolToVisibilityConverter}}"/>
 
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <!--capped: a style with hundreds of categories scrolls here and does not grow the window-->
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="300">
                             <ItemsControl ItemsSource="{Binding LegendRows}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
