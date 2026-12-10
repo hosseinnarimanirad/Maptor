@@ -1,0 +1,266 @@
+<FlowDocument xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:controls="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+              FlowDirection="RightToLeft">
+
+    <!--Guide of layer symbology (the SLD editor), Persian. Keep in step with Symbology.xaml (the neutral English page): same headings, rows and figures (SymbologyGuideTest checks it). Names of settings are the editor's own Persian labels (sldEditor_* keys in Resources.fa-IR.resx). Latin text of more than one word (a dash pattern, a scale, a label template) is a left-to-right TextBlock in an InlineUIContainer, so the bidi order of the Persian sentence cannot rearrange it.-->
+
+    <FlowDocument.Resources>
+        <ResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Guide.xaml"/>
+    </FlowDocument.Resources>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Title}">نمادشناسی</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Lead}">سبک یک لایه در ویرایشگر سبک چگونه ساخته می‌شود و هر تنظیم چه چیزی رسم می‌کند. همهٔ شکل‌های این صفحه را خودِ نقشه از یک سبک واقعی رسم کرده است؛ پس همان چیزی را می‌بینید که روی نقشه خواهید دید.</Paragraph>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">سبک چگونه ساخته می‌شود</Paragraph>
+    <Paragraph>سبک فهرستی از <Bold>قاعده‌ها</Bold> است که در یک سوی ویرایشگر دیده می‌شود. هر قاعده دو چیز را می‌گوید: کدام عارضه‌ها را رسم می‌کند و چگونه.</Paragraph>
+    <List>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>کدام عارضه‌ها.</Bold> زبانهٔ <Bold>فیلتر و مقیاس</Bold>. قاعدهٔ بدون فیلتر همهٔ عارضه‌های لایه را رسم می‌کند.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>چگونه.</Bold> زبانهٔ <Bold>نمادشناسی</Bold> نمادهای قاعده را دارد: <Bold>نشانه</Bold>، <Bold>خط</Bold>، <Bold>رنگ داخل</Bold>، <Bold>برچسب</Bold> یا <Bold>رستر</Bold>. با <Bold>افزودن نماد</Bold> نماد تازه بیفزایید؛ یک قاعده می‌تواند چند نماد داشته باشد.</Paragraph></ListItem>
+    </List>
+    <Paragraph>ترتیب در دو جا مهم است. درون یک قاعده، نمادها به ترتیب فهرست رسم می‌شوند؛ پس نماد پایین‌تر روی بقیه رسم می‌شود. میان قاعده‌ها هم همین است: هر عارضه با همهٔ قاعده‌هایی که با آن جورند رسم می‌شود و قاعده‌های پایین‌تر رو قرار می‌گیرند.</Paragraph>
+    <Paragraph><Bold>پیش‌نمایش</Bold> در کنار تنظیم‌ها، قاعدهٔ انتخاب‌شده را هم‌زمان با تغییرهای شما نشان می‌دهد. تا «اعمال» یا «تایید» را نزنید چیزی روی نقشه عوض نمی‌شود.</Paragraph>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">خط</Paragraph>
+    <Paragraph>نماد <Bold>خط</Bold> در امتداد عارضه یک خط می‌کشد. تنظیم‌هایش سه گروه‌اند: خودِ خط، <Bold>الگو</Bold> و <Bold>انتها و گوشه‌ها</Bold>.</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineSimple"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>رنگ و پهنا.</Bold> ساده‌ترین خط: یک رنگ، با پهنای ۳ پیکسل. پهنا بر حسب پیکسل صفحه است؛ پس خط در هر بزرگ‌نمایی یک‌جور دیده می‌شود.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineWide"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>خط پهن‌تر.</Bold> همان سبک با پهنای ۹. با پهنا می‌توان عارضه‌ها را رده‌بندی کرد: خط اصلی پهن، انشعاب باریک.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineOpacity"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>شفافیت.</Bold> در ۱۰۰٪ خط هرچه را زیرش است می‌پوشاند؛ با مقدار کمتر، زیرِ آن دیده می‌شود. این‌جا یک خط پهن نارنجی با ۴۵٪ روی یک خط باریک تیره افتاده و خط تیره هنوز پیداست.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">الگو</Paragraph>
+    <Paragraph><Bold>الگوی خط‌چین</Bold> ردیفی از عددهاست که جفت‌جفت خوانده می‌شوند: طول یک تکه خط و سپس طول فاصلهٔ پس از آن. یکی از الگوهای آماده را از فهرست بردارید یا الگوی خودتان را بنویسید. کادر خالی یعنی خط پیوسته.</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineDashed"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>خط‌چین</Bold>، <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="8 4"/></InlineUIContainer>. یک تکه خط به طول ۸، یک فاصله به طول ۴ و همین‌طور تا آخر خط.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineDotted"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>نقطه‌چین</Bold>، <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="2 4"/></InlineUIContainer>. تکه‌های کوتاه با فاصله‌های بلندتر مانند نقطه دیده می‌شوند.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineDashDot"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>خط‌نقطه</Bold>، <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="10 4 2 4"/></InlineUIContainer>. چهار عدد دو تکهٔ متفاوت می‌سازد: یک تکهٔ بلند، فاصله، یک تکهٔ کوتاه، فاصله.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+    <Section Style="{StaticResource IRI.Maptor.Styles.Guide.Note}">
+        <Paragraph>طول‌ها بر حسب پهنای خط شمرده می‌شوند، نه پیکسل. هر سه خط بالا ۳ پیکسل پهنا دارند؛ پس <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="8 4"/></InlineUIContainer> تکه‌هایی ۲۴ پیکسلی با فاصله‌های ۱۲ پیکسلی می‌کشد. اگر خط را پهن‌تر کنید تکه‌ها هم با آن بلندتر می‌شوند و شکل الگو حفظ می‌شود.</Paragraph>
+    </Section>
+    <Paragraph><Bold>جابه‌جایی الگو</Bold> آغاز الگو را به همان اندازه در امتداد خط جلو می‌برد. وقتی دو خطِ خط‌چین روی هم افتاده‌اند و باید تکه‌هایشان یک‌درمیان دیده شود به کار می‌آید.</Paragraph>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">انتها و گوشه‌ها</Paragraph>
+    <Paragraph>این دو تنظیم روی خط‌های پهن دیده می‌شوند؛ روی خطِ ۱ یا ۲ پیکسلی تفاوتی به چشم نمی‌آید.</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineDashRound"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>انتهای خط: گرد.</Bold> دو سرِ هر تکه را گرد می‌کند؛ <Bold>صاف</Bold> آن‌ها را راست می‌بُرد، مانند شکل‌های بالا. این‌جا: پهنای ۶ و الگوی <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="3 3"/></InlineUIContainer>.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineJoinMitre"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>گوشه‌ها: تیز.</Bold> جایی که خط می‌شکند، دو لبهٔ آن ادامه می‌یابند تا در یک نوک به هم برسند.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineJoinRound"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>گوشه‌ها: گرد.</Bold> شکستگی گرد می‌شود. انتخاب معمول برای راه، لوله و رودخانه.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineJoinBevel"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>گوشه‌ها: پخ.</Bold> نوکِ شکستگی صاف بریده می‌شود.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">دو خط در یک قاعده</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineCasing"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>خط لبه‌دار.</Bold> دو نماد خط به قاعده بیفزایید: اول یک خط تیره با پهنای ۱۱ و سپس، پایین‌تر از آن در فهرست، یک خط روشن با پهنای ۷. نماد پایین‌تر رو رسم می‌شود؛ پس از هر طرف ۲ پیکسل از خط تیره پیدا می‌ماند.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">نشانه</Paragraph>
+    <Paragraph>نماد <Bold>نشانه</Bold> روی هر نقطه یک شکل کوچک می‌کشد. <Bold>شکل</Bold> و <Bold>اندازهٔ</Bold> آن را بر حسب پیکسل برگزینید و سپس <Bold>رنگ داخل</Bold> و <Bold>حاشیه</Bold> را.</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkCircle"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>دایره.</Bold> ساده‌ترین نشانه، با اندازهٔ ۱۶. وقتی لایه نقطه‌های زیادی نزدیک هم دارد مناسب است.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkSquare"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>مربع.</Bold> همان اندازه و رنگ؛ خودِ شکل دو لایه را از هم جدا می‌کند.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkTriangle"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>مثلث.</Bold></Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkStar"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>ستاره.</Bold> میان شکل‌های دیگر به چشم می‌آید؛ برای چند عارضه‌ای که از همه مهم‌ترند به کار ببرید.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkX"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>ضربدر.</Bold> دو خط متقاطع؛ یک جای دقیق را نشان می‌دهد.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkLarge"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>اندازه.</Bold> همان دایره با اندازهٔ ۳۲. مانند پهنای خط، اندازه بر حسب پیکسل صفحه است و با بزرگ‌نمایی عوض نمی‌شود.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkOutline"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>رنگ داخل و حاشیه.</Bold> داخلِ روشن با حاشیهٔ تیره به پهنای ۳. حاشیهٔ روشن و مشخص، نشانه را روی هر نقشهٔ پایه‌ای خوانا نگه می‌دارد.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">رنگ داخل</Paragraph>
+    <Paragraph>نماد <Bold>رنگ داخل</Bold> چندضلعی‌ها را رسم می‌کند. دو بخش دارد: <Bold>رنگ داخل</Bold> و <Bold>حاشیهٔ</Bold> دور آن، هر کدام با رنگ و شفافیت خودش.</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="FillSolid"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>رنگ داخل و حاشیه.</Bold> یک رنگ یکدست در داخل و یک حاشیهٔ باریک تیره.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="FillOpacity"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>شفافیت رنگ داخل.</Bold> همان سبک با شفافیت ۳۵٪ برای داخل. هرچه زیر چندضلعی است (نقشهٔ پایه، لایه‌های دیگر) دیده می‌شود و حاشیه واضح می‌ماند.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="FillOutlineOnly"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>فقط حاشیه.</Bold> شفافیت رنگ داخل را ۰٪ کنید تا فقط مرز رسم شود. برای مرزی که روی داده‌های دیگر می‌افتد مناسب است.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="FillWideOutline"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>حاشیهٔ پهن.</Bold> حاشیه با پهنای ۸ و گوشه‌های گرد. حاشیه روی مرز وسط‌چین است: نیمی از آن درون چندضلعی می‌افتد.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">برچسب</Paragraph>
+    <Paragraph>نماد <Bold>برچسب</Bold> کنار هر عارضه متنی می‌نویسد. آن را به همان قاعده‌ای بیفزایید که نشانه، خط یا رنگ داخلِ مربوط در آن است.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">متن</Paragraph>
+    <Paragraph><Bold>متن از فیلد</Bold> فیلدی را نام می‌برد که مقدارش نوشته می‌شود. برای بیش از یک فیلد، هر فیلد را در آکولاد بنویسید و متن دلخواه را میانشان بگذارید، مانند <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="{}{number} / {line}"/></InlineUIContainer>؛ برای سطر جدید <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="\n"/></InlineUIContainer> بنویسید. <Bold>افزودن فیلد</Bold> یک فیلد را خودش در متن می‌گذارد. <Bold>شکستن متن در</Bold> برچسب بلند را در آن پهنا (بر حسب پیکسل) چند سطری می‌کند؛ ۰ یعنی یک سطر.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">قلم و هاله</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LabelPlain"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>قلم، اندازه و رنگ.</Bold> متن تیره با اندازهٔ ۱۵ روی یک چندضلعی رنگ‌شده. بدون کمک، برچسب روی زمینه‌ای با تیرگی نزدیک به خودش سخت خوانده می‌شود.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LabelHalo"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>هاله.</Bold> همان برچسب با روشن بودنِ <Bold>دور متن هاله رسم شود</Bold>: هالهٔ سفید با پهنای ۲. هاله متن را از هرچه زیر آن است جدا می‌کند.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LabelBold"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>پررنگ و بزرگ‌تر.</Bold> اندازهٔ ۲۰، پررنگ، با همان هاله. برای برچسب‌هایی که باید اول خوانده شوند.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">جانمایی</Paragraph>
+    <Paragraph>با روشن بودنِ <Bold>انتخاب خودکار جای برچسب</Bold>، نقشه خودش تصمیم می‌گیرد: کنار نقطه، در امتداد خط، درون چندضلعی. برای تعیین جای ثابت آن را خاموش کنید.</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LabelBesidePoint"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>جای برچسب.</Bold> جدول نُه‌خانه‌ای می‌گوید برچسب کجای نقطه بنشیند؛ این‌جا «بالا راست». سپس <Bold>جابه‌جایی</Bold> آن را چند پیکسل به راست و بالا می‌برد.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+    <List>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>اگر جا پر بود، سمت‌های دیگر امتحان شود.</Bold> وقتی برچسب دیگری جای انتخاب‌شده را گرفته است، پیش از کنار گذاشتن برچسب، سمت‌های دیگرِ نقطه امتحان می‌شوند.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>چرخش برچسب در راستای خط.</Bold> برچسبِ خط هم‌راستای خودِ خط نوشته می‌شود.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>فاصله از برچسب‌های دیگر.</Bold> فضای خالی‌ای که میان این برچسب و برچسب‌های دیگر نگه داشته می‌شود.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>کمترین فاصلهٔ متن تکراری.</Bold> نمی‌گذارد یک متن تکراری (نام یک راه روی تکه‌های زیاد) در کمتر از آن فاصله دوباره نوشته شود.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>فیلد اولویت.</Bold> جایی که برچسب‌ها برای جا رقابت می‌کنند، عارضه‌هایی که مقدار این فیلدشان بیشتر است اول برچسب می‌گیرند. خالی: عارضه‌های بزرگ‌تر اول.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>همیشه نمایش داده شود.</Bold> برچسب نوشته می‌شود حتی اگر روی برچسب‌های دیگر بیفتد.</Paragraph></ListItem>
+    </List>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">رستر</Paragraph>
+    <Paragraph>نماد <Bold>رستر</Bold> سبکِ یک لایهٔ تصویری است. <Bold>شفافیت</Bold> می‌گذارد زیرِ تصویر دیده شود. <Bold>نقشه رنگ</Bold> مقدار سلول‌ها را به رنگ تبدیل می‌کند: هر مدخل یک مقدار (<Bold>کمیت</Bold>)، <Bold>رنگ</Bold> آن، یک <Bold>برچسب</Bold> و یک <Bold>شفافیت</Bold> دارد. برای هر مقداری که رنگ باید در آن عوض شود یک مدخل بیفزایید.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">فیلتر و مقیاس</Paragraph>
+    <Paragraph>زبانهٔ <Bold>فیلتر و مقیاس</Bold> می‌گوید قاعده چه وقت رسم می‌کند. هر دو بخش اختیاری‌اند؛ قاعده‌ای که هیچ‌کدام را ندارد همهٔ عارضه‌ها را در همهٔ مقیاس‌ها رسم می‌کند.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">فیلتر</Paragraph>
+    <Paragraph><Bold>فقط عارضه‌هایی رسم شوند که با یک شرط جور باشند</Bold> را تیک بزنید و شرط را از سه بخش بسازید: یک <Bold>ویژگی</Bold> (فیلدی از لایه)، یک <Bold>عملگر</Bold> (برابر با، نابرابر با، کوچک‌تر از، حداکثر، بزرگ‌تر از، دست‌کم) و یک <Bold>مقدار</Bold>. شرطِ ساخته‌شده زیر کادرها برایتان بازخوانی می‌شود.</Paragraph>
+    <List>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}">ولتاژ برابر با ۴۰۰: فقط خط‌های ۴۰۰ کیلوولت سبک این قاعده را می‌گیرند.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}">جمعیت دست‌کم ۱۰۰۰۰۰: یک قاعده برای شهرهای بزرگ با نشانهٔ بزرگ‌تر؛ قاعدهٔ دومِ بدون فیلتر، بالاتر از آن، همهٔ شهرها را کوچک رسم می‌کند.</Paragraph></ListItem>
+    </List>
+    <Section Style="{StaticResource IRI.Maptor.Styles.Guide.Note}">
+        <Paragraph>هر عارضه با همهٔ قاعده‌هایی که با آن جورند رسم می‌شود. برای این‌که هر گروه فقط یک سبک بگیرد، شرط‌ها را طوری بنویسید که هم‌پوشانی نداشته باشند، یا بگذارید قاعدهٔ بعدی روی قبلی را بپوشاند.</Paragraph>
+    </Section>
+    <Paragraph>سبکی که از فایل وارد شده ممکن است شرطی داشته باشد که برای این کادرها پیچیده است. چنین شرطی «فیلتر پیشرفته» نشان داده می‌شود و همان‌طور که هست می‌ماند، مگر این‌که فیلدی انتخاب کنید و آن را جایگزین کنید.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">بازهٔ مقیاس</Paragraph>
+    <Paragraph>قاعده را می‌توان به بازه‌ای از مقیاس‌های نقشه محدود کرد. <Bold>حد بزرگ‌نمایی</Bold> و <Bold>حد کوچک‌نمایی</Bold> به شکل مقیاس نقشه نوشته می‌شوند: ۱ به یک عدد؛ برای نداشتن حد، آن را خالی بگذارید. <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="1:5,000"/></InlineUIContainer> از <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="1:50,000"/></InlineUIContainer> نزدیک‌تر است؛ پس حد بزرگ‌نمایی باید عدد کوچک‌تر باشد.</Paragraph>
+    <List>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}">برچسب فقط در نمای نزدیک: نماد برچسب را در قاعده‌ای جدا بگذارید و حد کوچک‌نمایی آن را <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="1:25,000"/></InlineUIContainer> کنید.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}">سبک ساده‌تر از دور: دو قاعده برای همان عارضه‌ها، یکی تا <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="1:100,000"/></InlineUIContainer> با خط‌های باریک و دیگری از آن به دورتر با یک رنگ.</Paragraph></ListItem>
+    </List>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">جزئیات</Paragraph>
+    <Paragraph>در زبانهٔ <Bold>جزئیات</Bold>، <Bold>عنوان</Bold> متنی است که راهنمای نقشه برای قاعده نشان می‌دهد؛ پس آن را برای خوانندهٔ نقشه بنویسید. <Bold>نام</Bold> فقط قاعده را درون سبک مشخص می‌کند.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">ساخت قاعده از مقادیر فیلد</Paragraph>
+    <Paragraph>برای رنگ کردن عارضه‌ها بر اساس یک فیلد (خط‌ها بر اساس ولتاژ، قطعه‌ها بر اساس کاربری) لازم نیست برای هر مقدار یک قاعده بنویسید. در فهرست قاعده‌ها، <Bold>ساخت قواعد از مقادیر فیلد</Bold> آن‌ها را برایتان می‌نویسد.</Paragraph>
+    <List>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>فیلد.</Bold> فیلدی که عارضه‌ها بر اساس آن دسته‌بندی می‌شوند.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>مقادیر.</Bold> <Bold>مقادیر موجود در لایه</Bold> برای هر مقداری که داده اکنون دارد یک قاعده می‌سازد؛ <Bold>همهٔ مقادیر دامنه</Bold> برای هر مقداری که فیلد می‌تواند بگیرد، حتی آن‌ها که هنوز به کار نرفته‌اند.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>رنگ‌ها.</Bold> <Bold>پالت پیش‌فرض</Bold>، یا <Bold>رنگ‌های دامنه</Bold> وقتی دامنهٔ فیلد آن‌ها را تعریف کرده است.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>افزودن قاعده برای سایر مقادیر.</Bold> یک قاعدهٔ دیگر برای عارضه‌هایی که مقدارشان قاعدهٔ خودش را ندارد.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>جایگزینی قواعد فعلی.</Bold> روشن: قاعده‌های تازه جای قاعده‌های سبک را می‌گیرند. خاموش: به آن‌ها افزوده می‌شوند.</Paragraph></ListItem>
+    </List>
+    <Paragraph><Bold>پیش‌نمایش</Bold> پیش از هر تغییری مقدارها را با رنگشان فهرست می‌کند. پس از <Bold>ساخت قواعد</Bold>، هر مقدار یک قاعدهٔ معمولی است: رنگ، متن راهنما یا نمادهایش را مانند هر قاعدهٔ دیگر تغییر دهید.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">چند سبک برای یک لایه</Paragraph>
+    <Paragraph>یک لایه می‌تواند بیش از یک سبک داشته باشد؛ مثلاً یکی بر اساس ولتاژ و یکی بر اساس مالک. سبک‌ها در تنظیمات لایه، زبانهٔ سمبل‌گذاری، زیر <Bold>سبک‌ها</Bold> نگه داشته می‌شوند.</Paragraph>
+    <List>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>ساده</Bold> یا <Bold>سبک‌ها (SLD)</Bold>. لایه با یک سبک ساده شروع می‌شود که یک رنگ داخل و یک رنگ خط است؛ <Bold>ویرایش سریع</Bold> آن‌ها را تغییر می‌دهد. برای قاعده‌های مبتنی بر فیلد، برچسب و چند سمبل‌گذاریِ قابل انتخاب به «سبک‌ها» بروید.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>افزودن</Bold>، <Bold>رونوشت</Bold>، <Bold>ویرایش</Bold>، <Bold>حذف</Bold>. «ویرایش» سبک را در همان ویرایشگری باز می‌کند که این راهنما توضیح می‌دهد. «رونوشت» راه سریعِ ساختن یک گونهٔ دیگر است.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>پیش‌فرض شود.</Bold> سبک پیش‌فرض همان است که لایه اول با آن رسم می‌شود. سبک‌های دیگر را می‌توان از زبانهٔ سمبل‌گذاری یا از راهنمای نقشه انتخاب کرد.</Paragraph></ListItem>
+    </List>
+    <Paragraph>در لایه‌ای که از سرور می‌آید، تغییرهای شما در پروژهٔ خودتان نگه داشته می‌شود و سرور را تغییر نمی‌دهد. <Bold>بازگرداندن سبک‌های مدیر</Bold> آن‌ها را برمی‌دارد و لایه را همان‌طور که سرور تعریف کرده رسم می‌کند.</Paragraph>
+</FlowDocument>

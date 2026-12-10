@@ -72,6 +72,10 @@
                                        Text="{Binding [dialog_symbology_resetToDefault], Source={StaticResource Localization}}"/>
                         </StackPanel>
                     </Button>
+                    <!--the symbology guide (Guides/Symbology*.xaml)-->
+                    <maptor:GuideButton Margin="8,0,0,0" VerticalAlignment="Center" Cursor="Hand"
+                                        Source="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology"
+                                        Title="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
                 </StackPanel>
 
                 <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="PaletteOutline" VerticalAlignment="Center" Margin="0,0,10,0"

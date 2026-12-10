@@ -1,0 +1,265 @@
+<FlowDocument xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:controls="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls">
+
+    <!--Guide of layer symbology (the SLD editor), English (the neutral page; Symbology.fa.xaml is the Persian one). Opened by the graduation cap in the header of SldEditorWindow through GuideWindow. Keep the two pages in step by hand: same headings, rows and figures (SymbologyGuideTest checks it). The figures are not drawn by hand: each is a sample style of SymbologyGuideSamples drawn by the map's renderer, so a text beside a figure must describe that sample. Names of settings are the editor's own labels (sldEditor_* keys).-->
+
+    <FlowDocument.Resources>
+        <ResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Guide.xaml"/>
+    </FlowDocument.Resources>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Title}">Symbology</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Lead}">How a layer's style is built in the style editor, and what each setting draws. Every figure on this page is drawn by the map itself from a real style, so it shows what you will get.</Paragraph>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">How a style is built</Paragraph>
+    <Paragraph>A style is a list of <Bold>rules</Bold>, shown on one side of the editor. A rule says two things: which features it draws, and how.</Paragraph>
+    <List>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Which features.</Bold> The <Bold>Filter and scale</Bold> tab. A rule without a filter draws every feature of the layer.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>How.</Bold> The <Bold>Symbology</Bold> tab holds the rule's symbols: <Bold>Marker</Bold>, <Bold>Line</Bold>, <Bold>Fill</Bold>, <Bold>Label</Bold> or <Bold>Raster</Bold>. Add one with <Bold>Add a symbol</Bold>; a rule may hold several.</Paragraph></ListItem>
+    </List>
+    <Paragraph>Order matters twice. Inside a rule, the symbols are drawn in list order, so a lower one is drawn on top. Between rules it is the same: a feature is drawn by every rule it matches, and lower rules draw on top.</Paragraph>
+    <Paragraph>The <Bold>Preview</Bold> beside the settings shows the selected rule as you change it. Nothing on the map changes until you press Apply or OK.</Paragraph>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Lines</Paragraph>
+    <Paragraph>A <Bold>Line</Bold> symbol draws a stroke along the feature. Its settings come in three groups: the stroke itself, <Bold>Pattern</Bold>, and <Bold>Ends and corners</Bold>.</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineSimple"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Colour and Width.</Bold> The plainest line: one colour, 3 pixels wide. The width is in screen pixels, so the line looks the same at every zoom.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineWide"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>A wider line.</Bold> The same style with Width 9. Use width to rank features: a main line wide, a branch thin.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineOpacity"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Opacity.</Bold> At 100% the line hides what is under it; lower values let it show through. Here a wide orange line at 45% lies over a thin dark one, which stays visible.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Pattern</Paragraph>
+    <Paragraph><Bold>Dash pattern</Bold> is a row of numbers read in pairs: the length of a dash, then the length of the gap after it. Choose a ready pattern from the list or type your own. An empty box is a solid line.</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineDashed"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Dashed</Bold>, <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">8 4</Span>. A dash of 8, a gap of 4, and so on along the line.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineDotted"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Dotted</Bold>, <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">2 4</Span>. Short dashes with longer gaps read as dots.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineDashDot"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Dash-dot</Bold>, <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">10 4 2 4</Span>. Four numbers make two different dashes: a long one, a gap, a short one, a gap.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+    <Section Style="{StaticResource IRI.Maptor.Styles.Guide.Note}">
+        <Paragraph>The lengths count in line widths, not in pixels. All three lines above are 3 pixels wide, so <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">8 4</Span> draws dashes of 24 pixels with gaps of 12. Make the line wider and the dashes grow with it, so the pattern keeps its look.</Paragraph>
+    </Section>
+    <Paragraph><Bold>Pattern offset</Bold> moves the start of the pattern along the line by that length. It matters when two dashed lines lie on each other and their dashes should alternate.</Paragraph>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Ends and corners</Paragraph>
+    <Paragraph>These two settings show on wide lines; on a line of 1 or 2 pixels they make no visible difference.</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineDashRound"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Line ends: Round.</Bold> Rounds both ends of every dash; <Bold>Flat</Bold> cuts them straight, as in the figures above. Here: Width 6, pattern <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">3 3</Span>.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineJoinMitre"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Corners: Sharp.</Bold> Where the line bends, the two sides run on until they meet in a point.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineJoinRound"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Corners: Round.</Bold> The bend is rounded off. The usual choice for roads, pipes and rivers.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineJoinBevel"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Corners: Bevelled.</Bold> The point of the bend is cut off flat.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Two lines in one rule</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LineCasing"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>A line with an edge.</Bold> Add two Line symbols to the rule: first a dark one of Width 11, then, below it in the list, a light one of Width 7. The lower symbol is drawn on top, so 2 pixels of the dark line show on each side.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Markers</Paragraph>
+    <Paragraph>A <Bold>Marker</Bold> symbol draws a small shape at each point. Choose the <Bold>Shape</Bold>, its <Bold>Size</Bold> in pixels, then the <Bold>Fill</Bold> and the <Bold>Outline</Bold>.</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkCircle"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Circle.</Bold> The plainest marker, at Size 16. Good when a layer has many points close together.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkSquare"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Square.</Bold> The same size and colour; the shape alone tells two layers apart.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkTriangle"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Triangle.</Bold></Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkStar"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Star.</Bold> Stands out among other shapes; use it for the few features that matter most.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkX"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>X.</Bold> Two crossing strokes; it marks one exact place.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkLarge"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Size.</Bold> The circle again at Size 32. Like a line's width, the size is in screen pixels and does not change with the zoom.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="MarkOutline"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Fill and Outline.</Bold> A light fill with a dark outline of Width 3. A clear outline keeps a marker readable on any base map.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Fills</Paragraph>
+    <Paragraph>A <Bold>Fill</Bold> symbol draws polygons. It has two parts: the <Bold>Fill</Bold> inside and the <Bold>Outline</Bold> around it, each with its own colour and opacity.</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="FillSolid"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Fill and Outline.</Bold> A solid colour inside and a thin dark outline.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="FillOpacity"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Fill opacity.</Bold> The same style with the fill at 35%. What lies under the polygon (a base map, other layers) shows through, while the outline stays sharp.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="FillOutlineOnly"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Outline only.</Bold> Set the fill's Opacity to 0% and only the boundary is drawn. Use it for a border laid over other data.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="FillWideOutline"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>A wide outline.</Bold> Outline Width 8 with Corners set to Round. The outline is centred on the boundary: half of it lies inside the polygon.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Labels</Paragraph>
+    <Paragraph>A <Bold>Label</Bold> symbol writes a text at each feature. Add it to the same rule as the marker, line or fill it belongs to.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">The text</Paragraph>
+    <Paragraph><Bold>Text from field</Bold> names the field whose value is written. For more than one field, write each in braces with your own text between them, for example <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">{number} / {line}</Span>; write <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">\n</Span> for a new line. <Bold>Add a field</Bold> puts a field into the text for you. <Bold>Wrap at</Bold> breaks a long label into lines at that width in pixels; 0 keeps it on one line.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Font and halo</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LabelPlain"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Font, Size and Colour.</Bold> Dark text of Size 15 on a filled polygon. Without help, a label is hard to read on a background of similar darkness.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LabelHalo"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Halo.</Bold> The same label with <Bold>Draw a halo around the text</Bold> on: a white halo of Width 2. The halo separates the text from whatever is under it.</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LabelBold"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Bold and a larger size.</Bold> Size 20, Bold, with the same halo. Use it for the labels that should be read first.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Placement</Paragraph>
+    <Paragraph>With <Bold>Choose the position automatically</Bold> on, the map decides: beside a point, along a line, inside a polygon. Switch it off to fix the position yourself.</Paragraph>
+    <Table>
+        <Table.Columns>
+            <TableColumn Width="270"/>
+            <TableColumn/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><BlockUIContainer><controls:SymbologyGuideFigure Sample="LabelBesidePoint"/></BlockUIContainer></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Bold>Position.</Bold> The grid of nine cells says where the label sits against its point; here Above right. <Bold>Offset</Bold> then moves it by a number of pixels to the right and upwards.</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+    <List>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>If taken, try the other sides.</Bold> When the chosen place is already used by another label, the other sides of the point are tried before the label is left out.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Turn labels along lines.</Bold> A line's label follows the direction of the line.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Space around.</Bold> The free space kept between this label and other labels.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Same text no closer than.</Bold> Keeps a repeated text (a road name on many pieces) from being written again within that distance.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Priority field.</Bold> Where labels compete for room, features with a higher value in this field are labelled first. Empty: larger features first.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Always show.</Bold> The label is written even if it lies over other labels.</Paragraph></ListItem>
+    </List>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Rasters</Paragraph>
+    <Paragraph>A <Bold>Raster</Bold> symbol styles an image layer. <Bold>Opacity</Bold> lets what is under the image show through. The <Bold>Color map</Bold> turns cell values into colours: each entry gives a value (<Bold>Quantity</Bold>), its <Bold>Color</Bold>, a <Bold>Label</Bold> and an <Bold>Opacity</Bold>. Add an entry for each value where the colour should change.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Filter and scale</Paragraph>
+    <Paragraph>The <Bold>Filter and scale</Bold> tab says when a rule draws. Both parts are optional; a rule with neither draws every feature at every scale.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Filter</Paragraph>
+    <Paragraph>Tick <Bold>Draw only features that match a condition</Bold>, then build the condition from three parts: a <Bold>Property</Bold> (a field of the layer), an <Bold>Operator</Bold> (equals, is not, less than, at most, greater than, at least) and a <Bold>Value</Bold>. The condition is read back to you under the boxes.</Paragraph>
+    <List>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}">Voltage equals 400: only the 400 kV lines get this rule's style.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}">Population at least 100000: one rule for the large towns, with a bigger marker; a second rule without a filter above it draws all towns small.</Paragraph></ListItem>
+    </List>
+    <Section Style="{StaticResource IRI.Maptor.Styles.Guide.Note}">
+        <Paragraph>A feature is drawn by every rule it matches. To give each group one style only, make the conditions exclude each other, or let the later rule simply paint over the earlier one.</Paragraph>
+    </Section>
+    <Paragraph>A style imported from a file may hold a condition too complex for these boxes. It is shown as an advanced filter and kept as it is, unless you choose a field and replace it.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Scale range</Paragraph>
+    <Paragraph>A rule can be limited to a range of map scales. The <Bold>Zoomed-in limit</Bold> and the <Bold>Zoomed-out limit</Bold> are written as a map scale, 1 to a number; leave a limit empty for none. <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:5,000</Span> is closer in than <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:50,000</Span>, so the zoomed-in limit must be the smaller number.</Paragraph>
+    <List>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}">Labels only when zoomed in: put the Label symbol in a rule of its own and give it a zoomed-out limit of <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:25,000</Span>.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}">A simpler style from far away: two rules for the same features, one up to <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:100,000</Span> with thin lines, one beyond it with a single colour.</Paragraph></ListItem>
+    </List>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Details</Paragraph>
+    <Paragraph>On the <Bold>Details</Bold> tab, the <Bold>Title</Bold> is the text the map legend shows for the rule, so write it for the reader of the map. The <Bold>Name</Bold> only identifies the rule inside the style.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Rules from field values</Paragraph>
+    <Paragraph>To colour features by a field (lines by voltage, parcels by land use) you do not have to write one rule per value. In the rules list, <Bold>Generate rules from field values</Bold> writes them for you.</Paragraph>
+    <List>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Field.</Bold> The field to sort the features by.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Values.</Bold> <Bold>Values in the layer</Bold> makes a rule for each value the data has now; <Bold>All domain values</Bold> makes one for every value the field may take, also those not used yet.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Colors.</Bold> The <Bold>Built-in palette</Bold>, or the <Bold>Domain colors</Bold> when the field's domain defines them.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Add a rule for other values.</Bold> One more rule for features whose value has no rule of its own.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Replace the current rules.</Bold> On: the new rules replace the style's rules. Off: they are added to them.</Paragraph></ListItem>
+    </List>
+    <Paragraph>The <Bold>Preview</Bold> lists the values with their colours before anything is changed. After <Bold>Generate</Bold>, each value is an ordinary rule: change its colour, its legend text or its symbols like any other.</Paragraph>
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Several styles for one layer</Paragraph>
+    <Paragraph>A layer can have more than one style, for example one by voltage and one by owner. They are kept in the layer's settings, on the <Bold>Symbology</Bold> tab, under <Bold>Styles</Bold>.</Paragraph>
+    <List>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Simple</Bold> or <Bold>Styles (SLD)</Bold>. A layer starts with one simple style made of a fill and a stroke colour; <Bold>Quick edit</Bold> changes them. Switch to Styles for rules by attribute, labels and several symbologies to choose from.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Add</Bold>, <Bold>Copy</Bold>, <Bold>Edit</Bold>, <Bold>Delete</Bold>. Edit opens the style in the style editor this guide describes. Copy is the quick way to make a variant.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Set as default.</Bold> The default style is the one the layer is drawn with first. The other styles can be chosen from the Symbology tab or from the map legend.</Paragraph></ListItem>
+    </List>
+    <Paragraph>On a layer that comes from the server, your changes are kept in your project and do not change the server. <Bold>Restore admin styles</Bold> undoes them and draws the layer as the server defines it.</Paragraph>
+</FlowDocument>
