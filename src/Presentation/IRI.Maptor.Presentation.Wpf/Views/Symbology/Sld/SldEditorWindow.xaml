@@ -30,6 +30,14 @@
             <Style x:Key="headerButton" TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}">
                 <Setter Property="Margin" Value="6,0,0,0"/>
             </Style>
+
+            <!--a header button that opens a panel under the header; the same size as headerButton, filled while open-->
+            <Style x:Key="headerToggle" TargetType="ToggleButton" BasedOn="{StaticResource sld.SegmentToggle}">
+                <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Compact}"/>
+                <Setter Property="MinWidth" Value="0"/>
+                <Setter Property="Padding" Value="8,0"/>
+                <Setter Property="Margin" Value="6,0,0,0"/>
+            </Style>
         </ResourceDictionary>
     </maptor:LocalizedMetroWindow.Resources>
 
@@ -40,12 +48,31 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!--header: the layer and its rule count; import, export and reset on the far side-->
+        <!--header: the layer and its rule count; on the far side import, export and reset, then the switches of
+            the two panels about the whole style (its name and description, the SLD as XML), which open under
+            this header-->
         <!--Border.Toolbar rather than a stock ToolBar: ToolBar coerces its children into its own chrome, so
             the Maptor button styles would never reach these buttons.-->
         <Border Grid.Row="0" Style="{StaticResource IRI.Maptor.Styles.Border.Toolbar}">
             <DockPanel Margin="10,6">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!--the whole-style panels first, so they sit next to the title-->
+                    <ToggleButton Style="{StaticResource headerToggle}" IsChecked="{Binding IsStylePanelOpen}">
+                        <StackPanel Orientation="Horizontal">
+                            <iconPacks:PackIconMaterial Kind="TagTextOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}"
+                                       Text="{Binding [sldEditor_style_panel], Source={StaticResource Localization}}"/>
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton Style="{StaticResource headerToggle}" IsChecked="{Binding IsXmlPanelOpen}">
+                        <StackPanel Orientation="Horizontal">
+                            <iconPacks:PackIconMaterial Kind="CodeTags" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}"
+                                       Text="{Binding [sldEditor_common_xmlPreview], Source={StaticResource Localization}}"/>
+                        </StackPanel>
+                    </ToggleButton>
+                    <Border Width="1" Height="16" Margin="10,0,4,0" VerticalAlignment="Center"
+                            Background="{DynamicResource MahApps.Brushes.Gray8}"/>
                     <Button Style="{StaticResource headerButton}" Command="{Binding ImportSldCommand}"
                             ToolTip="{Binding [sldEditor_common_importTooltip], Source={StaticResource Localization}}">
                         <StackPanel Orientation="Horizontal">

@@ -23,7 +23,12 @@
         <Setter Property="Margin" Value="4"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.BodyLarge}"/>
+        <!--Height, not only MinHeight: 14 px text in the Persian font plus MahApps' 4 px padding made a combo
+            about 33 px, taller than the text boxes and pickers beside it. Fixed like TextBox.Normal, with no
+            vertical padding, so every Normal input is Size.Control.Default (2026-12-10).-->
         <Setter Property="MinHeight" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Default}"/>
+        <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Default}"/>
+        <Setter Property="Padding" Value="4,0"/>
         <Setter Property="MinWidth" Value="150"/>
         <Setter Property="Cursor" Value="Hand"/>
 
@@ -54,6 +59,7 @@
     <Style x:Key="IRI.Maptor.Styles.ComboBox.Small" TargetType="ComboBox" BasedOn="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}">
         <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"/>
         <Setter Property="MinHeight" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Compact}"/>
+        <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Compact}"/>
         <Setter Property="MinWidth" Value="0"/>
         <Setter Property="Margin" Value="0"/>
         <!--MahApps pads 4 all round; 3 top and bottom lands 12 px text on Size.Control.Compact (24)-->
@@ -63,6 +69,7 @@
     <Style x:Key="IRI.Maptor.Styles.ComboBox.Large" TargetType="ComboBox" BasedOn="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}">
         <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Input}"/>
         <Setter Property="MinHeight" Value="35"/>
+        <Setter Property="Height" Value="35"/>
     </Style>
 
     <Style x:Key="IRI.Maptor.Styles.ComboBox.Normal.Latin" TargetType="ComboBox" BasedOn="{StaticResource IRI.Maptor.Styles.ComboBox.Base}">
@@ -72,6 +79,7 @@
     <Style x:Key="IRI.Maptor.Styles.ComboBox.Small.Latin" TargetType="ComboBox" BasedOn="{StaticResource IRI.Maptor.Styles.ComboBox.Normal.Latin}">
         <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"/>
         <Setter Property="MinHeight" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Compact}"/>
+        <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Compact}"/>
         <!--MahApps pads 4 all round; 3 top and bottom lands 12 px text on Size.Control.Compact (24)-->
         <Setter Property="Padding" Value="4,3"/>
     </Style>
@@ -79,5 +87,6 @@
     <Style x:Key="IRI.Maptor.Styles.ComboBox.Large.Latin" TargetType="ComboBox" BasedOn="{StaticResource IRI.Maptor.Styles.ComboBox.Normal.Latin}">
         <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Input}"/>
         <Setter Property="MinHeight" Value="35"/>
+        <Setter Property="Height" Value="35"/>
     </Style>
 </ResourceDictionary> 

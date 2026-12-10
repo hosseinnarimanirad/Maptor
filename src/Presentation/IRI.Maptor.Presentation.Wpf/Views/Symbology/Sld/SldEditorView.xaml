@@ -78,13 +78,6 @@
                 <Setter Property="Height" Value="12"/>
             </Style>
 
-            <!--the bottom-panel switches: a flat tab with a chevron-->
-            <Style x:Key="drawerToggle" TargetType="ToggleButton" BasedOn="{StaticResource sld.SegmentToggle}">
-                <Setter Property="Height" Value="30"/>
-                <Setter Property="Padding" Value="10,0"/>
-                <Setter Property="Margin" Value="0,0,6,0"/>
-            </Style>
-
             <!--a label inside the preview summary-->
             <Style x:Key="summaryLabel" TargetType="TextBlock" BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}">
                 <Setter Property="Margin" Value="0,4,8,0"/>
@@ -112,11 +105,11 @@
     </UserControl.Resources>
 
     <Grid Margin="{StaticResource IRI.Maptor.Styles.Thickness.ViewContent}">
+        <!--banner, the open whole-style panel (its switches are in SldEditorWindow's header), rules | editor-->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!--the loaded document holds styles or layers beyond the one edited here; they are saved unchanged-->
@@ -133,7 +126,7 @@
         </Border>
 
         <!--rules, with the preview under them | editor. The rules column is no narrower than the 200 px preview picture.-->
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="240" MinWidth="220"/>
                 <ColumnDefinition Width="Auto"/>
@@ -585,26 +578,8 @@
 
         </Grid>
 
-        <!--bottom panel switches: the style's own fields, the SLD as XML-->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,6,0,0">
-            <ToggleButton Style="{StaticResource drawerToggle}" IsChecked="{Binding IsStylePanelOpen}">
-                <StackPanel Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="TagTextOutline" Style="{StaticResource sld.ToggleIcon}" Margin="0,0,6,0"/>
-                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal}" VerticalAlignment="Center"
-                               Text="{Binding [sldEditor_style_panel], Source={StaticResource Localization}}"/>
-                </StackPanel>
-            </ToggleButton>
-            <ToggleButton Style="{StaticResource drawerToggle}" IsChecked="{Binding IsXmlPanelOpen}">
-                <StackPanel Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="CodeTags" Style="{StaticResource sld.ToggleIcon}" Margin="0,0,6,0"/>
-                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal}" VerticalAlignment="Center"
-                               Text="{Binding [sldEditor_common_xmlPreview], Source={StaticResource Localization}}"/>
-                </StackPanel>
-            </ToggleButton>
-        </StackPanel>
-
-        <!--the style's name, title and abstract-->
-        <Border Grid.Row="3" Style="{StaticResource IRI.Maptor.Styles.Border.Panel}" Margin="0,6,0,0" Height="210"
+        <!--the style's name, title and abstract; as tall as its three fields-->
+        <Border Grid.Row="1" Style="{StaticResource IRI.Maptor.Styles.Border.Panel}" Margin="0,0,0,6" MaxHeight="210"
                 Visibility="{Binding IsStylePanelOpen, Converter={StaticResource boolToVisibilityConverter}}">
             <ScrollViewer Style="{StaticResource sld.TabScroll}">
                 <Grid>
@@ -651,22 +626,24 @@
                             </Grid>
                         </Border>
                     </StackPanel>
-                    <Border Grid.Column="2" Style="{StaticResource sld.FieldCard}" Padding="10,4,4,4" VerticalAlignment="Top">
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}" Margin="0,4,0,0"
+                    <!--Height="Auto" undoes TextBox.Normal's fixed one-row height, so the box fills the card,
+                        which the grid stretches to the three fields beside it-->
+                    <Border Grid.Column="2" Style="{StaticResource sld.FieldCard}" Padding="10,4,4,4">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}" Margin="0,4,0,0"
                                        Text="{Binding [sldEditor_common_abstract], Source={StaticResource Localization}}"/>
                             <TextBox Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}"
-                                     Height="100" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True"
+                                     Height="Auto" MinHeight="50" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True"
                                      VerticalScrollBarVisibility="Auto"
                                      Text="{Binding StyleAbstract, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                        </StackPanel>
+                        </DockPanel>
                     </Border>
                 </Grid>
             </ScrollViewer>
         </Border>
 
         <!--the SLD as it will be saved, kept current while open-->
-        <Border Grid.Row="3" Style="{StaticResource IRI.Maptor.Styles.Border.Panel}" Margin="0,6,0,0" Height="240"
+        <Border Grid.Row="1" Style="{StaticResource IRI.Maptor.Styles.Border.Panel}" Margin="0,0,0,6" Height="240"
                 Visibility="{Binding IsXmlPanelOpen, Converter={StaticResource boolToVisibilityConverter}}">
             <Grid>
                 <Grid.RowDefinitions>

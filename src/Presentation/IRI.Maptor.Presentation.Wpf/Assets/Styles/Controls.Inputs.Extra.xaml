@@ -67,6 +67,9 @@
     <Style x:Key="IRI.Maptor.Styles.DatePicker.Normal" TargetType="DatePicker">
         <Setter Property="Margin" Value="4"/>
         <Setter Property="MinHeight" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Default}"/>
+        <!--fixed like the other inputs: on MinHeight alone MahApps' padding made it 31-->
+        <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Default}"/>
+        <Setter Property="Padding" Value="4,0"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="FlowDirection" Value="LeftToRight"/>
@@ -75,6 +78,7 @@
 
     <Style x:Key="IRI.Maptor.Styles.DatePicker.Small" TargetType="DatePicker" BasedOn="{StaticResource IRI.Maptor.Styles.DatePicker.Normal}">
         <Setter Property="MinHeight" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Compact}"/>
+        <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Compact}"/>
         <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"/>
     </Style>
 
