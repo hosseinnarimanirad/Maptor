@@ -13,7 +13,9 @@ with a README that explains it and links to the source.
 | Basic map | [Samples/BasicMap](Samples/BasicMap/README.md) | Navigation commands, base-map picker, `Scalebar`, `CoordinatePanelView` |
 | Go to | [Samples/GoTo](Samples/GoTo/README.md) | `GoToCommand` dialog and `GoToView` hosted inline |
 | Map grids | [Samples/MapGrids](Samples/MapGrids/README.md) | Lat/long, UTM, MGRS and Web Mercator grids sharing the edges of the map, switched through `MapGrids` |
+| Projections | [Samples/Projections](Samples/Projections/README.md) | Six projections drawing circles of one size over Europe; scale, area and angle measured at a click |
 | Map legend | [Samples/MapLegend](Samples/MapLegend/README.md) | `MapLegendView`, in-memory `VectorLayer`, add shapefile / GeoJSON |
+| Labeling | [Samples/Labeling](Samples/Labeling/README.md) | Point, line and polygon labels without overlaps; placement, priority and halo switched live |
 | Attribute table | [Samples/AttributeTable](Samples/AttributeTable/README.md) | `FeatureTabControl`, `SelectedLayer`, opening a table from code |
 | Map markers | [Samples/MapMarkers](Samples/MapMarkers/README.md) | `SpecialPointLayer`, `Locateable`, built-in markers, a custom command |
 | Open a file | [Samples/OpenFile](Samples/OpenFile/README.md) | `AddDataFromFile` for every format the map can add, `ImportFormatDetector.CanAddWithoutOptions`, `AddData` with known options |
@@ -27,6 +29,7 @@ with a README that explains it and links to the source.
 | Measurement | [Samples/Measurement](Samples/Measurement/README.md) | `MeasureLengthCommand`, `MeasureAreaCommand` |
 | Identify | [Samples/Identify](Samples/Identify/README.md) | `IdentifyModeCommand`, Identify results window |
 | Delaunay and Voronoi | [Samples/DelaunayVoronoi](Samples/DelaunayVoronoi/README.md) | `DelaunayTriangulation`, `VoronoiDiagram`, clipping unbounded cells |
+| Spatial analysis | [Samples/SpatialAnalysis](Samples/SpatialAnalysis/README.md) | Simplification (four methods), convex hull, clusters and IDW on a made-up scene, each with one slider |
 | Day and night | [Samples/DayNight](Samples/DayNight/README.md) | `DayNightDataSource` + `DayNightLayers` twilight overlay, `MapClock` + `MapClockBinding` (live / play / fixed time), `Sun.GetSolarDay` at a clicked place |
 | Satellite positions | [Samples/SatellitePosition](Samples/SatellitePosition/README.md) | `TleReader`/`OmmJsonReader`, `Sgp4Propagator`, `SatellitesDataSource` (track, footprint, swath), `SatelliteLayers` (click to choose), `PassFinder` (visible / imaged passes over a region), deep space (GPS, Galileo, geostationary), `ElementStore` + CelesTrak groups, `MapTimeBar` |
 | Theme and controls | [Samples/ThemeAndControls](Samples/ThemeAndControls/README.md) | Every design-system token over a live accent + light/dark switch; `ThemeHelper`, `FollowWindowsMode` |

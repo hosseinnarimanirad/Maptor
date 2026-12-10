@@ -33,7 +33,9 @@ base-map provider, so the WPF samples need internet access to show a background 
 | [Basic map](IRI.Maptor.Samples.Wpf.Gallery/Samples/BasicMap/README.md) | Navigation commands, base-map picker, `Scalebar`, `CoordinatePanelView` |
 | [Go to](IRI.Maptor.Samples.Wpf.Gallery/Samples/GoTo/README.md) | `GoToCommand` dialog and `GoToView` hosted inline |
 | [Map grids](IRI.Maptor.Samples.Wpf.Gallery/Samples/MapGrids/README.md) | Lat/long, UTM, MGRS and Web Mercator grids sharing the edges of the map, switched through `MapGrids` |
+| [Projections](IRI.Maptor.Samples.Wpf.Gallery/Samples/Projections/README.md) | Six projections drawing circles of one size over Europe; scale, area and angle measured at a click |
 | [Map legend](IRI.Maptor.Samples.Wpf.Gallery/Samples/MapLegend/README.md) | `MapLegendView`, in-memory `VectorLayer`, add shapefile / GeoJSON |
+| [Labeling](IRI.Maptor.Samples.Wpf.Gallery/Samples/Labeling/README.md) | Point, line and polygon labels without overlaps; placement, priority and halo switched live |
 | [Attribute table](IRI.Maptor.Samples.Wpf.Gallery/Samples/AttributeTable/README.md) | `FeatureTabControl`, `SelectedLayer`, opening a layer's table from code |
 | [Map markers](IRI.Maptor.Samples.Wpf.Gallery/Samples/MapMarkers/README.md) | `SpecialPointLayer`, `Locateable`, built-in markers, extending `MapViewModelBase` with a command |
 | [Open a file](IRI.Maptor.Samples.Wpf.Gallery/Samples/OpenFile/README.md) | `AddDataFromFile` for every format the map can add, adding with known options |
@@ -46,6 +48,7 @@ base-map provider, so the WPF samples need internet access to show a background 
 | [Measurement](IRI.Maptor.Samples.Wpf.Gallery/Samples/Measurement/README.md) | `MeasureLengthCommand`, `MeasureAreaCommand` |
 | [Identify](IRI.Maptor.Samples.Wpf.Gallery/Samples/Identify/README.md) | `IdentifyModeCommand`, the Identify results window, overlapping layers |
 | [Delaunay and Voronoi](IRI.Maptor.Samples.Wpf.Gallery/Samples/DelaunayVoronoi/README.md) | `DelaunayTriangulation`, `VoronoiDiagram`, clipping unbounded cells, toggling layer visibility |
+| [Spatial analysis](IRI.Maptor.Samples.Wpf.Gallery/Samples/SpatialAnalysis/README.md) | Simplification (four methods), convex hull, clusters and IDW on a made-up scene, each with one slider |
 | [Day and night](IRI.Maptor.Samples.Wpf.Gallery/Samples/DayNight/README.md) | `DayNightLayers` twilight overlay, `MapClock` + `MapClockBinding`, `Sun.GetSolarDay` |
 | [Satellite positions](IRI.Maptor.Samples.Wpf.Gallery/Samples/SatellitePosition/README.md) | TLE/OMM reading, `Sgp4Propagator`, `SatelliteLayers`, `PassFinder` |
 | [Theme and controls](IRI.Maptor.Samples.Wpf.Gallery/Samples/ThemeAndControls/README.md) | Every design-system token over a live accent + light/dark switch; `ThemeHelper`, `FollowWindowsMode` |

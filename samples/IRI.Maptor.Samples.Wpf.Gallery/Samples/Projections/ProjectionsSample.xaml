@@ -1,0 +1,131 @@
+<UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.Projections.ProjectionsSample"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
+             xmlns:models="clr-namespace:IRI.Maptor.Presentation.Wpf.Models;assembly=IRI.Maptor.Presentation.Wpf"
+             Loaded="OnLoaded">
+
+    <!-- The Maptor screen grammar: light cards on the grey canvas, 6 px apart. The projection to look at is chosen
+         above the map; the map shows how it draws circles of one size on the ground, and a click measures it there. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ============================== tools ============================== -->
+        <!-- the chosen projection's button is tinted -->
+        <Border Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <WrapPanel>
+                <TextBlock Text="Projection" Style="{StaticResource SampleToolGroupLabel}" />
+                <Button x:Name="webMercatorButton" Click="OnProjection" Style="{StaticResource SampleToolButton}"
+                        ToolTip="The map's own projection: conformal, and areas grow towards the poles">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Earth" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Web Mercator" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="utmButton" Click="OnProjection" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Transverse Mercator, each place in its own 6° zone">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Grid" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="UTM" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="laeaButton" Click="OnProjection" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Lambert azimuthal equal-area for Europe (EPSG:3035)">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="EqualBox" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="LAEA Europe" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="polarButton" Click="OnProjection" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Polar stereographic north (EPSG:3413)">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Snowflake" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Polar stereographic" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="rdButton" Click="OnProjection" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Oblique stereographic of the Netherlands (EPSG:28992)">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="MapMarkerRadiusOutline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="RD New" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="swissButton" Click="OnProjection" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Oblique Mercator of Switzerland (EPSG:2056)">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="VectorLine" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Swiss LV95" />
+                    </StackPanel>
+                </Button>
+
+                <!-- what the page is about -->
+                <maptor:InfoTip VerticalAlignment="Center" Margin="8,0,4,0"
+                                Title="Projections"
+                                Text="Every circle is 240 km across on the ground. Its outline is that circle as this map draws it; the filled shape is the same circle as the chosen projection draws it, at the map's scale at that place. Where the two agree, the projection keeps the true size and shape there."
+                                Footer="Click anywhere to read the chosen projection's coordinates and its scale and area distortion at that place.">
+                    <maptor:InfoTip.Examples>
+                        <models:InfoTipExampleCollection>
+                            <models:InfoTipExample Label="Conformal" Value="round shapes, sizes change" />
+                            <models:InfoTipExample Label="Equal-area" Value="true sizes, squeezed shapes" />
+                        </models:InfoTipExampleCollection>
+                    </maptor:InfoTip.Examples>
+                </maptor:InfoTip>
+            </WrapPanel>
+        </Border>
+
+        <!-- ============================== the map ============================== -->
+        <Border Grid.Row="1" Style="{StaticResource SampleMapFrame}">
+            <Grid>
+                <maptor:MapViewer x:Name="map" MapAction="{Binding MapAction, Mode=OneWay}"
+                                  PreviewMouseLeftButtonDown="OnMapMouseDown" PreviewMouseLeftButtonUp="OnMapMouseUp" />
+
+                <!-- the chosen projection, and what it measures at the place clicked last -->
+                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8" Padding="12,10" Width="270"
+                        Style="{StaticResource SampleMapReadout}">
+                    <StackPanel>
+                        <TextBlock x:Name="titleText" FontWeight="SemiBold" FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Body}" />
+                        <TextBlock x:Name="noteText" TextWrapping="Wrap" Margin="0,2,0,0" Opacity="0.8"
+                                   FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}" />
+                        <Border Height="1" Margin="0,8" Background="{StaticResource IRI.Maptor.Brushes.OnMap.Border}" />
+                        <TextBlock x:Name="placeText" TextWrapping="Wrap" FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"
+                                   Text="Click the map to measure this projection there." />
+                        <Grid x:Name="measures" Margin="0,6,0,0" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                            </Grid.RowDefinitions>
+                            <Grid.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Small}" />
+                                    <Setter Property="Margin" Value="0,1,10,1" />
+                                </Style>
+                            </Grid.Resources>
+                            <TextBlock Text="x, y" Opacity="0.7" />
+                            <TextBlock x:Name="xyText" Grid.Column="1" />
+                            <TextBlock Grid.Row="1" Text="Scale north–south" Opacity="0.7" />
+                            <TextBlock x:Name="hText" Grid.Row="1" Grid.Column="1" />
+                            <TextBlock Grid.Row="2" Text="Scale east–west" Opacity="0.7" />
+                            <TextBlock x:Name="kText" Grid.Row="2" Grid.Column="1" />
+                            <TextBlock Grid.Row="3" Text="Area" Opacity="0.7" />
+                            <TextBlock x:Name="areaText" Grid.Row="3" Grid.Column="1" />
+                            <TextBlock Grid.Row="4" Text="Angles" Opacity="0.7" VerticalAlignment="Top" />
+                            <TextBlock x:Name="shapeText" Grid.Row="4" Grid.Column="1" TextWrapping="Wrap" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <maptor:Scalebar HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8"
+                                 CurrentScale="{Binding MapScale_CurrentPoint}"
+                                 ZoomLevel="{Binding NearestGoogleZoomLevel}"
+                                 ShowScaleValue="True" ShowZoomLevel="True" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

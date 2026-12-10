@@ -12,13 +12,16 @@ using IRI.Maptor.Samples.Wpf.Gallery.Samples.DrawingLegend;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.EditGeometry;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.GoTo;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.Identify;
+using IRI.Maptor.Samples.Wpf.Gallery.Samples.Labeling;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.Localization;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.MapGrids;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.MapLegend;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.MapMarkers;
+using IRI.Maptor.Samples.Wpf.Gallery.Samples.Projections;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.Measurement;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.SatellitePosition;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.Snapping;
+using IRI.Maptor.Samples.Wpf.Gallery.Samples.SpatialAnalysis;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.ThemeAndControls;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.Topology;
 
@@ -44,9 +47,17 @@ public static class SampleCatalog
             "Lat/long, UTM, MGRS and Web Mercator grids over the Alps, where two UTM zones meet. Switch them on together: they share the values along the edges of the map instead of writing over each other.",
             "MapGrids", () => new MapGridsSample(), PackIconMaterialKind.Grid),
 
+        new("Navigation", "Projections",
+            "Circles of one size on the ground over Europe, drawn as Web Mercator, UTM, LAEA Europe, polar stereographic, RD New or Swiss LV95 would draw them. Click to read a projection's coordinates and its scale and area distortion there.",
+            "Projections", () => new ProjectionsSample(), PackIconMaterialKind.EarthBox),
+
         new("Layers and legend", "Map legend",
             "MapLegendView as the table of contents: layer visibility, order, symbology and per-layer commands. Add an in-memory layer, a shapefile or a GeoJSON file.",
             "MapLegend", () => new MapLegendSample(), PackIconMaterialKind.LayersOutline),
+
+        new("Layers and legend", "Labeling",
+            "Cities, rail routes and survey sectors labelled over satellite imagery: beside points, along lines, inside polygons. Turn off overlap avoidance, the best position, priorities or the halo to see what each does.",
+            "Labeling", () => new LabelingSample(), PackIconMaterialKind.Label),
 
         new("Layers and legend", "Attribute table",
             "FeatureTabControl shows one tab per selected layer with its features; zoom to a row, edit attributes, remove the tab.",
@@ -99,6 +110,10 @@ public static class SampleCatalog
         new("Analysis", "Delaunay and Voronoi",
             "Scatter random points over Europe, then draw the Delaunay triangulation and the Voronoi diagram Maptor derives from them. Show either, or both.",
             "DelaunayVoronoi", () => new DelaunayVoronoiSample(), PackIconMaterialKind.VectorTriangle),
+
+        new("Analysis", "Spatial analysis",
+            "Simplify a coastline and a lake by four methods, wrap points in a convex hull, group points into clusters, and interpolate a surface by IDW, each on a made-up scene with one slider.",
+            "SpatialAnalysis", () => new SpatialAnalysisSample(), PackIconMaterialKind.ChartScatterPlot),
 
         new("Astronomy", "Day and night",
             "Shade the night side of the Earth, with civil, nautical and astronomical twilight, for any date and time. Follow the clock, or play time forward and watch the terminator sweep west.",

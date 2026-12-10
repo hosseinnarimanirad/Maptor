@@ -1,0 +1,100 @@
+<UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.SpatialAnalysis.SpatialAnalysisSample"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
+             xmlns:models="clr-namespace:IRI.Maptor.Presentation.Wpf.Models;assembly=IRI.Maptor.Presentation.Wpf"
+             Loaded="OnLoaded">
+
+    <!-- The Maptor screen grammar: light cards on the grey canvas, 6 px apart. One analysis at a time: its button is
+         tinted, and its one setting is the slider beside it. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ============================== tools ============================== -->
+        <Border Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <WrapPanel>
+                <TextBlock Text="Analysis" Style="{StaticResource SampleToolGroupLabel}" />
+                <Button x:Name="simplifyButton" Click="OnMode" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Fewer vertices for a coastline and a lake, by one of four methods">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="VectorPolyline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Simplify" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="hullButton" Click="OnMode" Style="{StaticResource SampleToolButton}"
+                        ToolTip="The smallest convex polygon around a set of points">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="VectorPolygon" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Convex hull" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="clustersButton" Click="OnMode" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Points within a distance of each other, grouped">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="ChartScatterPlot" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Clusters" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="idwButton" Click="OnMode" Style="{StaticResource SampleToolButton}"
+                        ToolTip="A surface interpolated from a few measured points, by inverse distance weighting">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="GradientVertical" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="IDW" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
+
+                <ComboBox x:Name="methodCombo" Width="190" VerticalAlignment="Center" Margin="4,0,8,0"
+                          Style="{StaticResource IRI.Maptor.Styles.ComboBox.Small.Latin}"
+                          SelectionChanged="OnMethodChanged" ToolTip="The simplification method" />
+                <TextBlock x:Name="settingLabel" Style="{StaticResource SampleToolGroupLabel}" />
+                <Slider x:Name="settingSlider" Width="170" VerticalAlignment="Center" Margin="4,0,8,0"
+                        Style="{StaticResource IRI.Maptor.Styles.Slider.Small}" ValueChanged="OnSettingChanged" />
+                <TextBlock x:Name="settingValue" MinWidth="60" VerticalAlignment="Center"
+                           FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}" />
+
+                <!-- what the page is about -->
+                <maptor:InfoTip VerticalAlignment="Center" Margin="8,0,4,0"
+                                Title="Spatial analysis"
+                                Text="Four of the analyses in Maptor's core library, each on a made-up scene: simplify lines and rings, wrap points in a convex hull, group points into clusters, and interpolate a surface from a few measurements. Move the slider and the map follows."
+                                Footer="Distances are metres on the ground; the scene is made up.">
+                    <maptor:InfoTip.Examples>
+                        <models:InfoTipExampleCollection>
+                            <models:InfoTipExample Label="Simplify" Value="Douglas–Peucker, Visvalingam–Whyatt, …" />
+                            <models:InfoTipExample Label="Convex hull" Value="ComputationalGeometry" />
+                            <models:InfoTipExample Label="Clusters" Value="PositionClusterer" />
+                            <models:InfoTipExample Label="IDW" Value="Idw" />
+                        </models:InfoTipExampleCollection>
+                    </maptor:InfoTip.Examples>
+                </maptor:InfoTip>
+            </WrapPanel>
+        </Border>
+
+        <!-- ============================== the map ============================== -->
+        <!-- no base map: the frame's colour is the land the scene is drawn on -->
+        <Border Grid.Row="1" Style="{StaticResource SampleMapFrame}" Background="#F4F1EA">
+            <Grid>
+                <maptor:MapViewer x:Name="map" MapAction="{Binding MapAction, Mode=OneWay}" />
+
+                <!-- what the analysis found -->
+                <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8" Padding="12,8" MinWidth="220"
+                        Style="{StaticResource SampleMapReadout}">
+                    <StackPanel>
+                        <TextBlock x:Name="readoutTitle" FontWeight="SemiBold" FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}" />
+                        <TextBlock x:Name="readoutText" Margin="0,4,0,0" FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}" />
+                    </StackPanel>
+                </Border>
+
+                <maptor:Scalebar HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8"
+                                 CurrentScale="{Binding MapScale_CurrentPoint}"
+                                 ZoomLevel="{Binding NearestGoogleZoomLevel}"
+                                 ShowScaleValue="True" ShowZoomLevel="True" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
