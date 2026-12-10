@@ -35,102 +35,123 @@
             </Grid>
         </Border>
 
-        <Border Style="{StaticResource sld.FieldCard}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
-                           Text="{Binding [sldEditor_field_width], Source={StaticResource Localization}}"/>
-                <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" Value="{Binding StrokeWidth, Mode=TwoWay}"
-                                      Minimum="0" Maximum="50" Interval="0.5"/>
-                <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
-            </Grid>
-        </Border>
-
-        <Border Style="{StaticResource sld.FieldCard}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
-                           Text="{Binding [sldEditor_field_opacity], Source={StaticResource Localization}}"/>
-                <Slider Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.Slider.Normal}" Value="{Binding StrokeOpacity, Mode=TwoWay}"
-                        Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1" TickFrequency="0.01" IsSnapToTickEnabled="True"/>
-                <TextBlock Grid.Column="2" Style="{StaticResource sld.PercentText}" Text="{Binding StrokeOpacity, Converter={StaticResource sld.PercentConverter}}"/>
-            </Grid>
-        </Border>
+        <!--two short settings side by side; colours and field pickers keep a row each-->
+        <UniformGrid Columns="2">
+            <Border Style="{StaticResource sld.FieldCard}" Margin="0,0,6,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [sldEditor_field_width], Source={StaticResource Localization}}"/>
+                    <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" MinWidth="90" Value="{Binding StrokeWidth, Mode=TwoWay}"
+                                          Minimum="0" Maximum="50" Interval="0.5"/>
+                    <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource sld.FieldCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [sldEditor_field_opacity], Source={StaticResource Localization}}"/>
+                    <Slider Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.Slider.Normal}" Value="{Binding StrokeOpacity, Mode=TwoWay}"
+                            Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1" TickFrequency="0.01" IsSnapToTickEnabled="True"/>
+                    <TextBlock Grid.Column="2" Style="{StaticResource sld.PercentText}" Text="{Binding StrokeOpacity, Converter={StaticResource sld.PercentConverter}}"/>
+                </Grid>
+            </Border>
+        </UniformGrid>
 
         <TextBlock Style="{StaticResource sld.GroupHeader}"
                    Text="{Binding [sldEditor_section_pattern], Source={StaticResource Localization}}"/>
 
         <!--presets fill the box; any other "dash gap …" pattern can still be typed-->
-        <Border Style="{StaticResource sld.FieldCard}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
-                           Text="{Binding [sldEditor_field_dashPattern], Source={StaticResource Localization}}"/>
-                <ComboBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal.Latin}" IsEditable="True" FlowDirection="LeftToRight"
-                          ItemsSource="{x:Static vm:SldEditorOptions.DashPresets}"
-                          ItemTemplate="{StaticResource sld.DashOptionTemplate}"
-                          TextSearch.TextPath="Pattern"
-                          mahApp:TextBoxHelper.Watermark="{Binding [sldEditor_dash_solid], Source={StaticResource Localization}}"
-                          Text="{Binding DashArray, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-            </Grid>
-        </Border>
-
-        <Border Style="{StaticResource sld.FieldCard}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
-                           Text="{Binding [sldEditor_field_dashOffset], Source={StaticResource Localization}}"/>
-                <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" Value="{Binding DashOffset, Mode=TwoWay}"
-                                      Minimum="0" Interval="1"/>
-                <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
-            </Grid>
-        </Border>
+        <!--two short settings side by side; colours and field pickers keep a row each-->
+        <UniformGrid Columns="2">
+            <Border Style="{StaticResource sld.FieldCard}" Margin="0,0,6,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [sldEditor_field_dashPattern], Source={StaticResource Localization}}"/>
+                    <ComboBox MinWidth="0" Grid.Column="1" IsEditable="True" FlowDirection="LeftToRight"
+                              ItemsSource="{x:Static vm:SldEditorOptions.DashPresets}"
+                              ItemTemplate="{StaticResource sld.DashOptionTemplate}"
+                              TextSearch.TextPath="Pattern"
+                              mahApp:TextBoxHelper.Watermark="{Binding [sldEditor_dash_solid], Source={StaticResource Localization}}"
+                              Text="{Binding DashArray, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                        <!--left to right for a typed pattern ("8 4"); its placeholder (the solid line's name) is UI-language text, so in
+                            a right-to-left UI it sits on the right like the other choices' text, in the UI font-->
+                        <ComboBox.Style>
+                            <Style TargetType="ComboBox" BasedOn="{StaticResource IRI.Maptor.Styles.ComboBox.Normal.Latin}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Source={StaticResource Localization}, Path=IsRightToLeft}" Value="True">
+                                        <Setter Property="mahApp:TextBoxHelper.WatermarkAlignment" Value="Right"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Source={StaticResource Localization}, Path=IsPersian}" Value="True">
+                                        <Setter Property="FontFamily" Value="{DynamicResource iranSans}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ComboBox.Style>
+                    </ComboBox>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource sld.FieldCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [sldEditor_field_dashOffset], Source={StaticResource Localization}}"/>
+                    <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" MinWidth="90" Value="{Binding DashOffset, Mode=TwoWay}"
+                                          Minimum="0" Interval="1"/>
+                    <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
+                </Grid>
+            </Border>
+        </UniformGrid>
 
         <TextBlock Style="{StaticResource sld.GroupHeader}"
                    Text="{Binding [sldEditor_section_ends], Source={StaticResource Localization}}"/>
 
-        <Border Style="{StaticResource sld.FieldCard}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
-                           Text="{Binding [sldEditor_field_cap], Source={StaticResource Localization}}"/>
-                <ComboBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}"
-                          ItemsSource="{x:Static vm:SldEditorOptions.LineCaps}" DisplayMemberPath="Name"
-                          SelectedValuePath="Value" SelectedValue="{Binding LineCap}"/>
-            </Grid>
-        </Border>
-
-        <Border Style="{StaticResource sld.FieldCard}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
-                           Text="{Binding [sldEditor_field_join], Source={StaticResource Localization}}"/>
-                <ComboBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}"
-                          ItemsSource="{x:Static vm:SldEditorOptions.LineJoins}" DisplayMemberPath="Name"
-                          SelectedValuePath="Value" SelectedValue="{Binding LineJoin}"/>
-            </Grid>
-        </Border>
+        <!--two short settings side by side; colours and field pickers keep a row each-->
+        <UniformGrid Columns="2">
+            <Border Style="{StaticResource sld.FieldCard}" Margin="0,0,6,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [sldEditor_field_cap], Source={StaticResource Localization}}"/>
+                    <ComboBox MinWidth="0" Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}"
+                              ItemsSource="{x:Static vm:SldEditorOptions.LineCaps}" DisplayMemberPath="Name"
+                              SelectedValuePath="Value" SelectedValue="{Binding LineCap}"/>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource sld.FieldCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [sldEditor_field_join], Source={StaticResource Localization}}"/>
+                    <ComboBox MinWidth="0" Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}"
+                              ItemsSource="{x:Static vm:SldEditorOptions.LineJoins}" DisplayMemberPath="Name"
+                              SelectedValuePath="Value" SelectedValue="{Binding LineJoin}"/>
+                </Grid>
+            </Border>
+        </UniformGrid>
 
         <TextBlock Style="{StaticResource sld.GroupHeader}"
                    Text="{Binding [sldEditor_section_geometry], Source={StaticResource Localization}}"/>

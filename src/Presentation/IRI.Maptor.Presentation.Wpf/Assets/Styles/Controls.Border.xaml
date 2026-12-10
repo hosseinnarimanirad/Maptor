@@ -20,7 +20,7 @@
         <Setter Property="CornerRadius" Value="{StaticResource IRI.Maptor.Styles.CornerRadius.Surface}"/>
         <!--MinHeight, not Height: cards that hold more than one row (option groups,
             page setup) must be allowed to grow instead of clipping their content.-->
-        <Setter Property="MinHeight" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Large}"/>
+        <Setter Property="MinHeight" Value="{StaticResource IRI.Maptor.Styles.Size.Row.Card}"/>
     </Style>
 
     <!--Framed content surface: the outer shell of a list/detail view, so the content does not

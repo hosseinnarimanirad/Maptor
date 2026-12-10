@@ -144,17 +144,22 @@
     <sys:Double x:Key="IRI.Maptor.Styles.Size.Icon.Indicator">10</sys:Double>
 
     <!--square command-bar button, e.g. the SLD editor's rule toolbar-->
-    <sys:Double x:Key="IRI.Maptor.Styles.Size.Button.IconSquare">32</sys:Double>
+    <sys:Double x:Key="IRI.Maptor.Styles.Size.Button.IconSquare">28</sys:Double>
 
     <!--Control heights. Three steps; every button, input and combo box uses one of them, so
         controls placed side by side line up. Before 2026-10-25 inputs also used 26, 35, 38 and
-        39. The 35-high Large inputs of the signed-off Security screens are deliberately still 35.-->
+        39. The 35-high Large inputs of the signed-off Security screens are deliberately still 35.
+        Default was 32 until 2026-12-10, when every control went to 28 to make the dialogs more compact.-->
 
     <!--dense rows: grid toolbars, filter bars, the Small input variants-->
     <sys:Double x:Key="IRI.Maptor.Styles.Size.Control.Compact">24</sys:Double>
 
-    <!--the default for every control-->
-    <sys:Double x:Key="IRI.Maptor.Styles.Size.Control.Default">32</sys:Double>
+    <!--the default for every control: inputs, buttons, panel and card header rows. Round icon buttons
+        (Button/ToggleButton.CircleLight, CircleDark) stay 32: never smaller than the 30 px legend tools.-->
+    <sys:Double x:Key="IRI.Maptor.Styles.Size.Control.Default">28</sys:Double>
+
+    <!--a grey setting row (Border.Card): a Default input and its 4 px margin above and below-->
+    <sys:Double x:Key="IRI.Maptor.Styles.Size.Row.Card">36</sys:Double>
 
     <!--large action buttons, card and section-header rows-->
     <sys:Double x:Key="IRI.Maptor.Styles.Size.Control.Large">40</sys:Double>

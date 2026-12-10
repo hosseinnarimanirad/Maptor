@@ -15,7 +15,7 @@ namespace IRI.Maptor.Tests.Mapping;
 /// <summary>
 /// The tabs of the attribute tables can live apart from the tables (FeatureTabStrip in a card header,
 /// FeatureTabControl.ShowTabStrip = false). Both must build, i.e. every StaticResource resolves, and the strip
-/// must fit the 32 px header row. Built and laid out off-screen, never shown; the view model is a stand-in.
+/// must fit the 28 px header row (Size.Control.Default). Built and laid out off-screen, never shown; the view model is a stand-in.
 /// </summary>
 [Collection(WpfCollection.Name)]
 public class FeatureTabStripTest
@@ -48,11 +48,11 @@ public class FeatureTabStripTest
     }
 
     /// <summary>
-    /// The attribute table's card: CardHeader.IsCompact makes the header row 24 px instead of 32, and the compact
+    /// The attribute table's card: CardHeader.IsCompact makes the header row 24 px instead of 28, and the compact
     /// strip in it must not push it higher.
     /// </summary>
     [Theory]
-    [InlineData(false, 32)]
+    [InlineData(false, 28)]
     [InlineData(true, 24)]
     public void CompactStrip_InACompactCardHeader_KeepsTheRowAt24(bool isCompact, double expectedHeaderHeight)
     {
@@ -151,15 +151,15 @@ public class FeatureTabStripTest
             var strip = new FeatureTabStrip { DataContext = model };
             var control = new FeatureTabControl { DataContext = model, ShowTabStrip = false };
 
-            Layout(strip, 600, 32);
+            Layout(strip, 600, 28);
             Layout(control, 800, 220);
 
             model.CurrentLayer = model.SelectedLayers[1];
-            Layout(strip, 600, 32);
+            Layout(strip, 600, 28);
 
             model.SelectedLayers.RemoveAt(1);
 
-            Layout(strip, 600, 32);
+            Layout(strip, 600, 28);
             Layout(control, 800, 220);
 
             Assert.NotNull(model.CurrentLayer);
@@ -168,7 +168,7 @@ public class FeatureTabStripTest
 
             model.SelectedLayers.Clear();
 
-            Layout(strip, 600, 32);
+            Layout(strip, 600, 28);
             Layout(control, 800, 220);
 
             Assert.Null(model.CurrentLayer);

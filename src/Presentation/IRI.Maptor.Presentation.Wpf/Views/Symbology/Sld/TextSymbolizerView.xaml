@@ -168,21 +168,6 @@
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
-                               Text="{Binding [sldEditor_field_width], Source={StaticResource Localization}}"/>
-                    <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" Value="{Binding HaloRadius, Mode=TwoWay}"
-                                          Minimum="0" Maximum="10" Interval="0.5"/>
-                    <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
-                </Grid>
-            </Border>
-
-            <Border Style="{StaticResource sld.FieldCard}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
@@ -191,20 +176,38 @@
                 </Grid>
             </Border>
 
-            <Border Style="{StaticResource sld.FieldCard}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
-                               Text="{Binding [sldEditor_field_opacity], Source={StaticResource Localization}}"/>
-                    <Slider Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.Slider.Normal}" Value="{Binding HaloOpacity, Mode=TwoWay}"
-                            Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1" TickFrequency="0.01" IsSnapToTickEnabled="True"/>
-                    <TextBlock Grid.Column="2" Style="{StaticResource sld.PercentText}" Text="{Binding HaloOpacity, Converter={StaticResource sld.PercentConverter}}"/>
-                </Grid>
-            </Border>
+            <!--two short settings side by side; colours and field pickers keep a row each-->
+            <UniformGrid Columns="2">
+                <Border Style="{StaticResource sld.FieldCard}" Margin="0,0,6,6">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                                   Text="{Binding [sldEditor_field_width], Source={StaticResource Localization}}"/>
+                        <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" MinWidth="90" Value="{Binding HaloRadius, Mode=TwoWay}"
+                                              Minimum="0" Maximum="10" Interval="0.5"/>
+                        <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource sld.FieldCard}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                                   Text="{Binding [sldEditor_field_opacity], Source={StaticResource Localization}}"/>
+                        <Slider Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.Slider.Normal}" Value="{Binding HaloOpacity, Mode=TwoWay}"
+                                Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1" TickFrequency="0.01" IsSnapToTickEnabled="True"/>
+                        <TextBlock Grid.Column="2" Style="{StaticResource sld.PercentText}" Text="{Binding HaloOpacity, Converter={StaticResource sld.PercentConverter}}"/>
+                    </Grid>
+                </Border>
+            </UniformGrid>
+
         </StackPanel>
 
         <TextBlock Style="{StaticResource sld.GroupHeader}"
@@ -328,22 +331,40 @@
                   IsEnabled="{Binding IsAutomaticPosition}"
                   IsChecked="{Binding FollowLine, Mode=TwoWay}"/>
 
-        <Border Style="{StaticResource sld.FieldCard}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
-                           Text="{Binding [sldEditor_field_spaceAround], Source={StaticResource Localization}}"/>
-                <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" Value="{Binding SpaceAround, Mode=TwoWay}"
-                                      Minimum="0" Maximum="100" Interval="1"/>
-                <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
-            </Grid>
-        </Border>
+        <!--two short settings side by side; colours and field pickers keep a row each-->
+        <UniformGrid Columns="2">
+            <Border Style="{StaticResource sld.FieldCard}" Margin="0,0,6,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [sldEditor_field_spaceAround], Source={StaticResource Localization}}"/>
+                    <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" MinWidth="90" Value="{Binding SpaceAround, Mode=TwoWay}"
+                                          Minimum="0" Maximum="100" Interval="1"/>
+                    <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource sld.FieldCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [sldEditor_field_repeatDistance], Source={StaticResource Localization}}"/>
+                    <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" MinWidth="90" Value="{Binding RepeatDistance, Mode=TwoWay}"
+                                          Minimum="0" Maximum="5000" Interval="50"/>
+                    <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
+                </Grid>
+            </Border>
+        </UniformGrid>
 
         <!--the layer's fields, as for the label field; empty means larger features first-->
+        <!--0 lets the same text repeat freely-->
         <Border Style="{StaticResource sld.FieldCard}">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -356,22 +377,6 @@
                           ItemsSource="{Binding DataContext.FieldNames, RelativeSource={RelativeSource AncestorType=sldViews:SldEditorView}}"
                           mahApp:TextBoxHelper.Watermark="{Binding [sldEditor_field_priorityWatermark], Source={StaticResource Localization}}"
                           Text="{Binding PriorityField, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-            </Grid>
-        </Border>
-
-        <!--0 lets the same text repeat freely-->
-        <Border Style="{StaticResource sld.FieldCard}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
-                           Text="{Binding [sldEditor_field_repeatDistance], Source={StaticResource Localization}}"/>
-                <mahApp:NumericUpDown Grid.Column="1" Style="{StaticResource sld.NumberBox}" Value="{Binding RepeatDistance, Mode=TwoWay}"
-                                      Minimum="0" Maximum="5000" Interval="50"/>
-                <TextBlock Grid.Column="2" Style="{StaticResource sld.Unit}" Text="px"/>
             </Grid>
         </Border>
 
