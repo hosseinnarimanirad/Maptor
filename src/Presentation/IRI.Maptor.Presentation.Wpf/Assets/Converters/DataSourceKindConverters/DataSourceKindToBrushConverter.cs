@@ -37,6 +37,7 @@ public class DataSourceKindToBrushConverter : IValueConverter
             DataSourceKind.ZippedImagePyramid => ModernUIColors.RedBrush,
             DataSourceKind.GeoTiff => ModernUIColors.OrangeBrush,
             DataSourceKind.Dxf => ModernUIColors.AmberBrush,
+            DataSourceKind.Dwg => ModernUIColors.AmberBrush,
 
             //DataSourceKind.EPS => ModernUIColors.YellowBrush,
             DataSourceKind.EsriJson => ModernUIColors.BrownBrush,

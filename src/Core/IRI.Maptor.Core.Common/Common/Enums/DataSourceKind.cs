@@ -86,6 +86,10 @@ public enum DataSourceKind
     [Description("PMTiles"), DataSourceKindInfo(Category = Raster, FileFilter = "PMTiles archive|*.pmtiles")]
     PMTiles = 24,
 
+    // read only: 2004, 2010, 2013 and 2018 drawings
+    [Description("Dwg"), DataSourceKindInfo(Category = Vector, FileFilter = "AutoCAD Drawing (DWG)|*.dwg")]
+    Dwg = 25,
+
 
     [Description("..."), DataSourceKindInfo(Category = None, FileFilter = "All files (*.*)|*.*")]
     Other = 100,

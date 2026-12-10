@@ -166,6 +166,7 @@ public class ImportOptionsDialogViewModel : DialogViewModelBase
         DataSourceKind.Csv => "CSV",
         DataSourceKind.Tsv => "TSV",
         DataSourceKind.Dxf => "DXF",
+        DataSourceKind.Dwg => "DWG",
         DataSourceKind.Kml => "KML",
         DataSourceKind.Kmz => "KMZ",
         DataSourceKind.Gpx => "GPX",
@@ -185,7 +186,7 @@ public class ImportOptionsDialogViewModel : DialogViewModelBase
         {
             DataSourceKind.Csv or DataSourceKind.Tsv => new[] { DataSourceKind.Csv, DataSourceKind.Tsv },
             DataSourceKind.GeoJson or DataSourceKind.TopoJson or DataSourceKind.EsriJson => new[] { DataSourceKind.GeoJson, DataSourceKind.TopoJson, DataSourceKind.EsriJson },
-            DataSourceKind.Dxf or DataSourceKind.Shapefile => new[] { _kind },
+            DataSourceKind.Dxf or DataSourceKind.Dwg or DataSourceKind.Shapefile => new[] { _kind },
             _ => Array.Empty<DataSourceKind>(),
         };
     }
@@ -520,6 +521,12 @@ public class ImportOptionsDialogViewModel : DialogViewModelBase
                     _fileSrid = preview.DetectedSrid;
                     break;
 
+                case DataSourceKind.Dwg:
+                    var drawingPreview = await IRI.Maptor.Core.Spatial.IO.Dwg.DwgReader.GetPreviewAsync(path, PreviewPointCount);
+                    _filePoints = drawingPreview.SamplePoints;
+                    _fileSrid = drawingPreview.DetectedSrid;
+                    break;
+
                 case DataSourceKind.Shapefile:
                     var box = await Task.Run(() => IRI.Maptor.Core.ShapefileFormat.Shapefile.GetFileHeader(path).MinimumBoundingBox);
                     _filePoints = new[] { new Point(box.XMin, box.YMin), new Point(box.XMax, box.YMax) };
@@ -661,6 +668,7 @@ public class ImportOptionsDialogViewModel : DialogViewModelBase
                 return ReadKmlPoints(CurrentText);
 
             case DataSourceKind.Dxf:
+            case DataSourceKind.Dwg:
                 detectedSrid = _fileSrid;
                 return _filePoints;
 

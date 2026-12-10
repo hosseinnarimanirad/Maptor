@@ -4,6 +4,7 @@ using IRI.Maptor.Extensions;
 using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Primitives;
+using IRI.Maptor.Core.Spatial.IO.Cad;
 using IRI.Maptor.Core.Spatial.IO.Prj;
 using IRI.Maptor.Core.SpatialReferenceSystem;
 
@@ -147,67 +148,15 @@ public class DxfReader
 
         defaultSrid = defaultSrid ?? SridHelper.GeodeticWGS84;
 
-        var layerColors = ParseLayerColors(lines);
-
-        var blocks = ParseBlocks(lines, defaultSrid.Value);
-
-        var entities = ParseEntities(lines, defaultSrid.Value, blocks, layerColors);
-
-        // ************************************************************************************
-        // process polygons with holes
-        // in the case of a polygon with holes they should not be returned as separated polygons
-        // but they should be returned as a single polygon with holes. but in the case of multi-polygons
-        // they should be returned as separated polygons
-        var result = entities.Where(e => e.Geometry.Type != GeometryType.Polygon).ToList();
-
-        // Real features and annotation are pooled separately so an arrowhead or hatch ring can
-        // never be swallowed as the hole of a real parcel (and vice versa).
-        foreach (var pool in entities.Where(e => e.Geometry.Type == GeometryType.Polygon).GroupBy(e => e.IsAnnotation))
+        var drawing = new CadDrawing
         {
-            // Every polygon entity contributes single rings; remember which entity owns each ring
-            // (Geometry has reference equality) to re-attach the CAD context after reassembly.
-            var ringOwners = new Dictionary<Geometry<Point>, DxfFeature>();
+            LayerColors = ParseLayerColors(lines),
+            Blocks = ParseBlocks(lines, defaultSrid.Value),
+            Entities = ParseEntities(lines, defaultSrid.Value),
+        };
 
-            var rings = new List<Geometry<Point>>();
-
-            foreach (var entity in pool)
-            {
-                foreach (var ring in entity.Geometry.Geometries ?? [])
-                {
-                    rings.Add(ring);
-                    ringOwners[ring] = entity;
-                }
-            }
-
-            if (rings.IsNullOrEmpty())
-                continue;
-
-            var polygonOrMultiPolygon = Geometry<Point>.CreatePolygonOrMultiPolygon(rings, defaultSrid.Value);
-
-            List<Geometry<Point>> polygons = polygonOrMultiPolygon.Type == GeometryType.MultiPolygon
-                ? polygonOrMultiPolygon.Geometries!
-                : [polygonOrMultiPolygon];
-
-            foreach (var polygon in polygons)
-            {
-                // the exterior ring instance survives reassembly, so it identifies the source entity
-                var owner = polygon.Geometries?.Count > 0 && ringOwners.TryGetValue(polygon.Geometries[0], out var o)
-                    ? o
-                    : pool.First();
-
-                result.Add(new DxfFeature
-                {
-                    Geometry = polygon,
-                    DxfLayerName = owner.DxfLayerName,
-                    EntityType = owner.EntityType,
-                    Color = owner.Color,
-                    IsAnnotation = owner.IsAnnotation,
-                });
-            }
-        }
-        // ************************************************************************************
-
-        return result;
+        // blocks, annotation, colors and polygons with holes are the same for every CAD format
+        return CadFeatureBuilder.Build(drawing, defaultSrid.Value);
     }
 
     /// <summary>
@@ -256,7 +205,7 @@ public class DxfReader
     /// first, then annotation. The insertion point of an anonymous block (*U, *D, ...) is skipped:
     /// it is drawing machinery (usually 0,0), not a location in the drawing.
     /// </summary>
-    private static List<Point> ExtractSamplePoints(List<DxfFeature> features, int maxSamplePoints)
+    internal static List<Point> ExtractSamplePoints(List<DxfFeature> features, int maxSamplePoints)
     {
         return features
             .Where(f => !(f.EntityType == "INSERT" && f.IsAnnotation && f.Geometry.Type == GeometryType.Point))
@@ -266,10 +215,13 @@ public class DxfReader
             .ToList();
     }
 
-    private static List<DxfFeature> ParseEntities(string[] lines, int srid, Dictionary<string, DxfBlock> blocks,
-        Dictionary<string, string> layerColors)
+    /// <summary>
+    /// Decodes the ENTITIES section into CAD entities, in file order. An entity whose data is
+    /// malformed is still listed, with no geometry; the feature builder leaves it out.
+    /// </summary>
+    private static List<CadEntity> ParseEntities(string[] lines, int srid)
     {
-        var features = new List<DxfFeature>();
+        var entities = new List<CadEntity>();
 
         // Find ENTITIES section
         int entitiesStart = -1;
@@ -286,11 +238,7 @@ public class DxfReader
         }
 
         if (entitiesStart == -1)
-            return features;
-
-        // Resolved block geometries are cached per block name — heavily reused
-        // blocks (symbols placed hundreds of times) are expanded only once.
-        var blockCache = new Dictionary<string, List<Geometry<Point>>>(StringComparer.OrdinalIgnoreCase);
+            return entities;
 
         // Parse entities
         int i_entity = entitiesStart;
@@ -307,89 +255,44 @@ public class DxfReader
                 if (entityType == "ENDSEC" || entityType == "EOF")
                     break;
 
-                var meta = ScanEntityMetadata(lines, i_entity);
+                var entity = ScanEntityHeader(lines, i_entity, entityType);
 
                 if (entityType == "INSERT")
                 {
-                    var insert = ParseInsert(lines, ref i_entity);
-
-                    if (insert != null)
-                    {
-                        // Anonymous blocks (*D dimensions, *X hatches, *U ad-hoc groups) are
-                        // drawing machinery, not placed real-world symbols.
-                        bool isAnnotation = insert.BlockName.StartsWith("*") || IsAnnotationLayer(meta.Layer);
-
-                        // The insertion point is emitted as a Point feature (this matches
-                        // ArcMap's CAD point feature class), followed by the referenced
-                        // block's geometry transformed to the insertion site.
-                        features.Add(CreateFeature(
-                            Geometry<Point>.Create(insert.Ocs.ToWorldX(insert.X), insert.Y, srid),
-                            entityType, meta, layerColors, isAnnotation));
-
-                        var expanded = new List<Geometry<Point>>();
-                        AppendInsertGeometries(expanded, ExpandInsert(insert, blocks, blockCache, srid, depth: 0), srid);
-
-                        foreach (var geometry in expanded)
-                            features.Add(CreateFeature(geometry, entityType, meta, layerColors, isAnnotation));
-                    }
+                    entity.Insert = ParseInsert(lines, ref i_entity);
+                    entities.Add(entity);
                 }
                 else if (entityType == "TEXT" || entityType == "MTEXT" || entityType == "ATTRIB")
                 {
                     // TEXT/ATTRIB insertion points are OCS, MTEXT's is WCS
-                    var (geometry, text) = ParseTextEntity(lines, ref i_entity, srid, applyOcs: entityType != "MTEXT");
-
-                    if (geometry != null)
-                    {
-                        var feature = CreateFeature(geometry, entityType, meta, layerColors, isAnnotation: true);
-                        feature.Text = text;
-                        features.Add(feature);
-                    }
+                    (entity.Geometry, entity.Text) = ParseTextEntity(lines, ref i_entity, srid, applyOcs: entityType != "MTEXT");
+                    entities.Add(entity);
                 }
                 else if (entityType == "LEADER")
                 {
-                    var geometry = ParseLeader(lines, ref i_entity, srid);
-
-                    if (geometry != null)
-                        features.Add(CreateFeature(geometry, entityType, meta, layerColors, isAnnotation: true));
+                    entity.Geometry = ParseLeader(lines, ref i_entity, srid);
+                    entities.Add(entity);
                 }
                 else if (entityType == "HATCH")
                 {
-                    var geometry = ParseHatch(lines, ref i_entity, srid);
-
-                    if (geometry != null)
-                        features.Add(CreateFeature(geometry, entityType, meta, layerColors, isAnnotation: true));
+                    entity.Geometry = ParseHatch(lines, ref i_entity, srid);
+                    entities.Add(entity);
                 }
                 else if (entityType == "WIPEOUT")
                 {
-                    var geometry = ParseWipeout(lines, ref i_entity, srid);
-
-                    if (geometry != null)
-                        features.Add(CreateFeature(geometry, entityType, meta, layerColors, isAnnotation: true));
+                    entity.Geometry = ParseWipeout(lines, ref i_entity, srid);
+                    entities.Add(entity);
                 }
                 else if (entityType == "DIMENSION")
                 {
-                    // A DIMENSION renders through an anonymous block (group 2) whose content is
-                    // already drawn at the final position (base point 0,0) — use it untransformed.
-                    var blockName = ParseDimensionBlockName(lines, ref i_entity);
-
-                    if (blockName != null)
-                    {
-                        var expanded = new List<Geometry<Point>>();
-
-                        // clone: the resolved geometries are shared via the block cache
-                        AppendInsertGeometries(expanded,
-                            ResolveBlockGeometries(blockName, blocks, blockCache, srid, depth: 0).Select(g => g.Clone()).ToList(),
-                            srid);
-
-                        foreach (var geometry in expanded)
-                            features.Add(CreateFeature(geometry, entityType, meta, layerColors, isAnnotation: true));
-                    }
+                    // A DIMENSION renders through an anonymous block (group 2)
+                    entity.BlockName = ParseDimensionBlockName(lines, ref i_entity);
+                    entities.Add(entity);
                 }
                 else if (TryParseDrawableEntity(entityType, lines, ref i_entity, srid, out var geometry))
                 {
-                    if (geometry != null)
-                        features.Add(CreateFeature(geometry, entityType, meta, layerColors,
-                            IsAnnotationEntityType(entityType) || IsAnnotationLayer(meta.Layer)));
+                    entity.Geometry = geometry;
+                    entities.Add(entity);
                 }
                 else if (entityType == "SEQEND")
                 {
@@ -408,7 +311,7 @@ public class DxfReader
             }
         }
 
-        return features;
+        return entities;
     }
 
     /// <summary>
@@ -426,38 +329,14 @@ public class DxfReader
     }
 
     /// <summary>
-    /// SOLID/TRACE are filled 2D shapes used almost exclusively for arrowheads and hatching
-    /// decoration; 3DFACE is a 3D visualization facet (TIN/model surface), not a mapped feature.
+    /// Starts the entity at <paramref name="index"/> (positioned at the entity type value) with the
+    /// group codes shared by every DXF entity: 8 (layer), 62 (ACI color), 420 (true color). Nothing
+    /// is consumed. Stops at the next group 0, so for POLYLINE only the header, where these codes
+    /// live, is inspected.
     /// </summary>
-    private static bool IsAnnotationEntityType(string entityType) => entityType is "SOLID" or "TRACE" or "3DFACE";
-
-    /// <summary>
-    /// DEFPOINTS is AutoCAD's non-plotting layer holding dimension definition points.
-    /// </summary>
-    private static bool IsAnnotationLayer(string layerName) =>
-        layerName.Equals("DEFPOINTS", StringComparison.OrdinalIgnoreCase);
-
-    /// <summary>
-    /// Common group codes shared by every DXF entity: 8 (layer), 62 (ACI color), 420 (true color).
-    /// </summary>
-    private struct DxfEntityMeta
+    private static CadEntity ScanEntityHeader(string[] lines, int index, string entityType)
     {
-        public string Layer { get; set; }
-
-        public int? Aci { get; set; }
-
-        public int? TrueColor { get; set; }
-    }
-
-    /// <summary>
-    /// Reads the common codes of the entity starting at <paramref name="index"/> (positioned at
-    /// the entity type value) without consuming it. Stops at the next group 0, so for POLYLINE
-    /// only the header — where these codes live — is inspected.
-    /// </summary>
-    private static DxfEntityMeta ScanEntityMetadata(string[] lines, int index)
-    {
-        string layer = "0";
-        int? aci = null, trueColor = null;
+        var entity = new CadEntity { Type = entityType };
 
         for (int i = index + 1; i < lines.Length - 1; i += 2)
         {
@@ -471,50 +350,22 @@ public class DxfReader
             switch (groupCode)
             {
                 case "8":
-                    layer = value;
+                    entity.Layer = value;
                     break;
 
                 case "62":
                     if (int.TryParse(value, out var colorIndex))
-                        aci = colorIndex;
+                        entity.Aci = colorIndex;
                     break;
 
                 case "420":
                     if (int.TryParse(value, out var rgb))
-                        trueColor = rgb;
+                        entity.TrueColor = rgb;
                     break;
             }
         }
 
-        return new DxfEntityMeta { Layer = layer, Aci = aci, TrueColor = trueColor };
-    }
-
-    private static DxfFeature CreateFeature(Geometry<Point> geometry, string entityType, in DxfEntityMeta meta,
-        Dictionary<string, string> layerColors, bool isAnnotation)
-    {
-        return new DxfFeature
-        {
-            Geometry = geometry,
-            EntityType = entityType,
-            DxfLayerName = meta.Layer,
-            Color = ResolveEntityColor(meta, layerColors),
-            IsAnnotation = isAnnotation,
-        };
-    }
-
-    /// <summary>
-    /// Entity true color (420) wins over an explicit ACI color (62); 0 (ByBlock), 256 (ByLayer)
-    /// and negative values fall back to the color of the entity's DXF layer.
-    /// </summary>
-    private static string? ResolveEntityColor(in DxfEntityMeta meta, Dictionary<string, string> layerColors)
-    {
-        if (meta.TrueColor.HasValue)
-            return $"#{meta.TrueColor.Value & 0xFFFFFF:X6}";
-
-        if (meta.Aci is > 0 and < 256)
-            return DxfAciColor.ToHex(meta.Aci.Value);
-
-        return layerColors.TryGetValue(meta.Layer, out var layerColor) ? layerColor : null;
+        return entity;
     }
 
     /// <summary>
@@ -593,14 +444,10 @@ public class DxfReader
         if (string.IsNullOrEmpty(layerName))
             return;
 
-        if (trueColor.HasValue)
-        {
-            colors[layerName] = $"#{trueColor.Value & 0xFFFFFF:X6}";
-        }
-        else if (aci.HasValue && Math.Abs(aci.Value) is >= 1 and <= 255)
-        {
-            colors[layerName] = DxfAciColor.ToHex(Math.Abs(aci.Value));
-        }
+        var color = CadColor.OfLayer(aci, trueColor);
+
+        if (color != null)
+            colors[layerName] = color;
     }
 
     /// <summary>
@@ -657,7 +504,7 @@ public class DxfReader
         if (!hasX || !hasY)
             return (null, null);
 
-        return (Geometry<Point>.Create(ocs.ToWorldX(x), y, srid), text.Length == 0 ? null : text.ToString());
+        return (CadGeometryFactory.Point(x, y, srid, ocs.IsMirrored), text.Length == 0 ? null : text.ToString());
     }
 
     /// <summary>
@@ -701,13 +548,7 @@ public class DxfReader
             }
         }
 
-        if (points.Count == 0)
-            return null;
-
-        if (points.Count == 1)
-            return Geometry<Point>.Create(points[0].X, points[0].Y, srid);
-
-        return Geometry<Point>.Create(points, GeometryType.LineString, srid);
+        return CadGeometryFactory.Leader(points, srid);
     }
 
     /// <summary>
@@ -842,7 +683,7 @@ public class DxfReader
                 case "73": // Arc edge ccw flag — the arc edge's terminal code: sample it now
                     if (currentRing != null && !inPolylinePath && edgeType == 2 && arcRadius > 0)
                     {
-                        AppendSampledArc(currentRing, arcCenterX, arcCenterY, arcRadius, arcStartDeg, arcEndDeg,
+                        CadGeometryFactory.AppendSampledArc(currentRing, arcCenterX, arcCenterY, arcRadius, arcStartDeg, arcEndDeg,
                             counterClockwise: value != "0");
                         arcRadius = 0;
                     }
@@ -855,44 +696,7 @@ public class DxfReader
             }
         }
 
-        var ringGeometries = new List<Geometry<Point>>();
-
-        foreach (var ring in rings)
-        {
-            RemoveRepeatedClosingPoint(ring);
-
-            if (ring.Count >= 3)
-                ringGeometries.Add(Geometry<Point>.Create(ring, GeometryType.LineString, srid));
-        }
-
-        if (ringGeometries.Count == 0)
-            return null;
-
-        // outer/hole nesting is settled later by the file-wide polygon reassembly
-        return Geometry<Point>.Create(ringGeometries, GeometryType.Polygon, srid);
-    }
-
-    private static void AppendSampledArc(List<Point> ring, double centerX, double centerY, double radius,
-        double startDeg, double endDeg, bool counterClockwise, int segments = 8)
-    {
-        double start = startDeg * Math.PI / 180.0;
-        double end = endDeg * Math.PI / 180.0;
-
-        if (end <= start)
-            end += 2 * Math.PI;
-
-        var sampled = new List<Point>(segments + 1);
-
-        for (int i = 0; i <= segments; i++)
-        {
-            double angle = start + (end - start) * i / segments;
-            sampled.Add(new Point(centerX + radius * Math.Cos(angle), centerY + radius * Math.Sin(angle)));
-        }
-
-        if (!counterClockwise)
-            sampled.Reverse();
-
-        ring.AddRange(sampled);
+        return CadGeometryFactory.Hatch(rings, srid);
     }
 
     /// <summary>
@@ -964,33 +768,7 @@ public class DxfReader
             }
         }
 
-        if (boundary.Count == 2) // rectangular clip: two opposite corners
-        {
-            boundary = new List<Point>
-            {
-                boundary[0],
-                new Point(boundary[1].X, boundary[0].Y),
-                boundary[1],
-                new Point(boundary[0].X, boundary[1].Y),
-            };
-        }
-
-        if (boundary.Count < 3)
-            return null;
-
-        var points = boundary
-            .Select(p => new Point(
-                insertX + uX * (p.X + 0.5) + vX * (0.5 - p.Y),
-                insertY + uY * (p.X + 0.5) + vY * (0.5 - p.Y)))
-            .ToList();
-
-        RemoveRepeatedClosingPoint(points);
-
-        if (points.Count < 3)
-            return null;
-
-        var ring = Geometry<Point>.Create(points, GeometryType.LineString, srid);
-        return Geometry<Point>.Create(new List<Geometry<Point>> { ring }, GeometryType.Polygon, srid);
+        return CadGeometryFactory.Wipeout(insertX, insertY, uX, uY, vX, vY, boundary, srid);
     }
 
     /// <summary>
@@ -1092,17 +870,6 @@ public class DxfReader
         /// True when the entity is drawn on a plane whose normal is (0,0,-1); its X values are mirrored.
         /// </summary>
         public bool IsMirrored => _hasZ && _z < 0 && Math.Abs(_x) < 1e-10 && Math.Abs(_y) < 1e-10;
-
-        public double ToWorldX(double x) => IsMirrored ? -x : x;
-
-        public void ToWorld(List<Point> points)
-        {
-            if (!IsMirrored)
-                return;
-
-            for (int i = 0; i < points.Count; i++)
-                points[i] = new Point(-points[i].X, points[i].Y);
-        }
     }
 
     private static Geometry<Point>? ParsePoint(string[] lines, ref int index, int srid)
@@ -1140,10 +907,7 @@ public class DxfReader
             }
         }
 
-        if (hasX && hasY)
-            return Geometry<Point>.Create(x, y, srid);
-
-        return null;
+        return hasX && hasY ? CadGeometryFactory.Point(x, y, srid) : null;
     }
 
     private static Geometry<Point>? ParseLine(string[] lines, ref int index, int srid)
@@ -1191,13 +955,7 @@ public class DxfReader
             }
         }
 
-        if (hasStart && hasEnd)
-        {
-            var points = new List<Point> { new Point(x1, y1), new Point(x2, y2) };
-            return Geometry<Point>.Create(points, GeometryType.LineString, srid);
-        }
-
-        return null;
+        return hasStart && hasEnd ? CadGeometryFactory.Line(x1, y1, x2, y2, srid) : null;
     }
 
     private static Geometry<Point>? ParseLwPolyline(string[] lines, ref int index, int srid)
@@ -1256,44 +1014,7 @@ public class DxfReader
             }
         }
 
-        if (points.Count == 0)
-            return null;
-
-        ocs.ToWorld(points);
-
-        if (points.Count == 1)
-            return Geometry<Point>.Create(points[0].X, points[0].Y, srid);
-
-        if (isClosed)
-        {
-            RemoveRepeatedClosingPoint(points);
-
-            if (points.Count >= 3)
-            {
-                // Create a polygon
-                var ring = Geometry<Point>.Create(points, GeometryType.LineString, srid);
-                return Geometry<Point>.Create(new List<Geometry<Point>> { ring }, GeometryType.Polygon, srid);
-            }
-        }
-
-        // Create a line string
-        return Geometry<Point>.Create(points, GeometryType.LineString, srid);
-    }
-
-    /// <summary>
-    /// A DXF closed polyline may or may not repeat its first vertex as the last one, but the ring
-    /// consumers (<see cref="Analysis.SpatialUtility.GetSignedEuclideanArea{T}"/> and therefore
-    /// <see cref="Geometry{T}.CreatePolygonOrMultiPolygon"/>) require rings whose closing point is
-    /// not repeated. Drop it so both spellings produce the same polygon.
-    /// </summary>
-    private static void RemoveRepeatedClosingPoint(List<Point> points)
-    {
-        while (points.Count > 1 &&
-               points[0].X == points[points.Count - 1].X &&
-               points[0].Y == points[points.Count - 1].Y)
-        {
-            points.RemoveAt(points.Count - 1);
-        }
+        return CadGeometryFactory.Polyline(points, isClosed, ocs.IsMirrored, srid);
     }
 
     private static Geometry<Point>? ParsePolyline(string[] lines, ref int index, int srid)
@@ -1406,26 +1127,7 @@ public class DxfReader
             }
         }
 
-        if (points.Count == 0)
-            return null;
-
-        ocs.ToWorld(points);
-
-        if (points.Count == 1)
-            return Geometry<Point>.Create(points[0].X, points[0].Y, srid);
-
-        if (isClosed)
-        {
-            RemoveRepeatedClosingPoint(points);
-
-            if (points.Count >= 3)
-            {
-                var ring = Geometry<Point>.Create(points, GeometryType.LineString, srid);
-                return Geometry<Point>.Create(new List<Geometry<Point>> { ring }, GeometryType.Polygon, srid);
-            }
-        }
-
-        return Geometry<Point>.Create(points, GeometryType.LineString, srid);
+        return CadGeometryFactory.Polyline(points, isClosed, ocs.IsMirrored, srid);
     }
 
     private static Geometry<Point>? ParseCircle(string[] lines, ref int index, int srid, int segments = 32)
@@ -1473,25 +1175,7 @@ public class DxfReader
             }
         }
 
-        if (hasCenter && hasRadius && radius > 0)
-        {
-            centerX = ocs.ToWorldX(centerX);
-
-            // Approximate circle as a polygon
-            var points = new List<Point>();
-            for (int i = 0; i < segments; i++)
-            {
-                double angle = 2 * Math.PI * i / segments;
-                double x = centerX + radius * Math.Cos(angle);
-                double y = centerY + radius * Math.Sin(angle);
-                points.Add(new Point(x, y));
-            }
-
-            var ring = Geometry<Point>.Create(points, GeometryType.LineString, srid);
-            return Geometry<Point>.Create(new List<Geometry<Point>> { ring }, GeometryType.Polygon, srid);
-        }
-
-        return null;
+        return hasCenter && hasRadius ? CadGeometryFactory.Circle(centerX, centerY, radius, ocs.IsMirrored, srid, segments) : null;
     }
 
     private static Geometry<Point>? ParseArc(string[] lines, ref int index, int srid, int segments = 32)
@@ -1551,35 +1235,8 @@ public class DxfReader
             }
         }
 
-        if (hasCenter && hasRadius && hasStartAngle && hasEndAngle && radius > 0)
-        {
-            // Convert angles from degrees to radians
-            double startRad = startAngle * Math.PI / 180.0;
-            double endRad = endAngle * Math.PI / 180.0;
-
-            // Handle angle wrapping
-            if (endRad < startRad)
-                endRad += 2 * Math.PI;
-
-            double angleRange = endRad - startRad;
-
-            // Approximate arc as a line string. The centre and the angles are expressed in the
-            // entity's OCS, so the arc is sampled there first and mirrored into the WCS afterwards.
-            var points = new List<Point>();
-            for (int i = 0; i <= segments; i++)
-            {
-                double t = (double)i / segments;
-                double angle = startRad + angleRange * t;
-                double x = centerX + radius * Math.Cos(angle);
-                double y = centerY + radius * Math.Sin(angle);
-                points.Add(new Point(x, y));
-            }
-
-            ocs.ToWorld(points);
-
-            if (points.Count >= 2)
-                return Geometry<Point>.Create(points, GeometryType.LineString, srid);
-        }
+        if (hasCenter && hasRadius && hasStartAngle && hasEndAngle)
+            return CadGeometryFactory.Arc(centerX, centerY, radius, startAngle, endAngle, ocs.IsMirrored, srid, segments);
 
         return null;
     }
@@ -1587,53 +1244,12 @@ public class DxfReader
     #region Blocks & INSERT
 
     /// <summary>
-    /// Guard against self-referencing block definitions; real drawings rarely nest deeper than 2-3 levels.
-    /// </summary>
-    private const int MaxBlockNestingDepth = 8;
-
-    /// <summary>
-    /// A block definition from the BLOCKS section: geometry in block-local coordinates
-    /// plus any nested block references, expanded lazily on INSERT.
-    /// </summary>
-    private class DxfBlock
-    {
-        public string Name = string.Empty;
-
-        public double BaseX, BaseY; // group 10/20 of the BLOCK header
-
-        public List<Geometry<Point>> LocalGeometries = new();
-
-        public List<DxfInsert> NestedInserts = new();
-    }
-
-    /// <summary>
-    /// An INSERT (block reference) entity: which block to place, where, and how it is
-    /// scaled/rotated. Columns/rows describe MINSERT arrays (a grid of copies).
-    /// </summary>
-    private class DxfInsert
-    {
-        public string BlockName = string.Empty; // group 2
-
-        public double X, Y;                     // 10/20 insertion point (in the insert's OCS)
-
-        public double ScaleX = 1, ScaleY = 1;   // 41/42 (negative = mirrored)
-
-        public double RotationDeg;              // 50
-
-        public Ocs Ocs;                         // 210/220/230
-
-        public int Columns = 1, Rows = 1;       // 70/71 (MINSERT)
-
-        public double ColumnSpacing, RowSpacing; // 44/45 (MINSERT)
-    }
-
-    /// <summary>
     /// Parses the BLOCKS section into a name → definition lookup. Block names are
     /// case-insensitive in DXF. Returns an empty dictionary when the section is absent.
     /// </summary>
-    private static Dictionary<string, DxfBlock> ParseBlocks(string[] lines, int srid)
+    private static Dictionary<string, CadBlock> ParseBlocks(string[] lines, int srid)
     {
-        var blocks = new Dictionary<string, DxfBlock>(StringComparer.OrdinalIgnoreCase);
+        var blocks = new Dictionary<string, CadBlock>(StringComparer.OrdinalIgnoreCase);
 
         // Find BLOCKS section
         int blocksStart = -1;
@@ -1685,9 +1301,9 @@ public class DxfReader
         return blocks;
     }
 
-    private static DxfBlock? ParseBlock(string[] lines, ref int index, int srid)
+    private static CadBlock? ParseBlock(string[] lines, ref int index, int srid)
     {
-        var block = new DxfBlock();
+        var block = new CadBlock();
 
         index++; // Move past "BLOCK"
 
@@ -1767,9 +1383,10 @@ public class DxfReader
         return block;
     }
 
-    private static DxfInsert? ParseInsert(string[] lines, ref int index)
+    private static CadInsert? ParseInsert(string[] lines, ref int index)
     {
-        var insert = new DxfInsert();
+        var insert = new CadInsert();
+        var ocs = new Ocs();
 
         index++; // Move past entity type
 
@@ -1834,151 +1451,14 @@ public class DxfReader
                     break;
 
                 default:
-                    insert.Ocs.Read(groupCode, value);
+                    ocs.Read(groupCode, value);
                     break;
             }
         }
+
+        insert.IsMirrored = ocs.IsMirrored;
 
         return insert.BlockName.Length > 0 ? insert : null;
-    }
-
-    /// <summary>
-    /// Returns a block's complete geometry in block-local coordinates: its own entities plus the
-    /// recursively expanded geometry of any nested block references. Results are memoized per
-    /// block name so repeatedly inserted symbols are resolved only once.
-    /// </summary>
-    private static List<Geometry<Point>> ResolveBlockGeometries(string blockName, Dictionary<string, DxfBlock> blocks,
-        Dictionary<string, List<Geometry<Point>>> cache, int srid, int depth)
-    {
-        if (depth > MaxBlockNestingDepth || !blocks.TryGetValue(blockName, out var block))
-            return new List<Geometry<Point>>();
-
-        if (cache.TryGetValue(blockName, out var cached))
-            return cached;
-
-        var result = new List<Geometry<Point>>(block.LocalGeometries);
-
-        foreach (var nested in block.NestedInserts)
-        {
-            result.AddRange(ExpandInsert(nested, blocks, cache, srid, depth + 1));
-        }
-
-        cache[blockName] = result;
-
-        return result;
-    }
-
-    /// <summary>
-    /// Expands a block reference into world (parent) coordinates:
-    /// translate by −base point → scale → rotate → translate to the insertion point,
-    /// all inside the insert's OCS, then mirror the whole result when the OCS is (0,0,-1).
-    /// MINSERT arrays repeat the expansion on a column/row grid.
-    /// </summary>
-    private static List<Geometry<Point>> ExpandInsert(DxfInsert insert, Dictionary<string, DxfBlock> blocks,
-        Dictionary<string, List<Geometry<Point>>> cache, int srid, int depth)
-    {
-        var result = new List<Geometry<Point>>();
-
-        if (depth > MaxBlockNestingDepth || !blocks.TryGetValue(insert.BlockName, out var block))
-            return result;
-
-        var localGeometries = ResolveBlockGeometries(insert.BlockName, blocks, cache, srid, depth);
-
-        if (localGeometries.Count == 0)
-            return result;
-
-        double rotation = insert.RotationDeg * Math.PI / 180.0;
-        double cos = Math.Cos(rotation), sin = Math.Sin(rotation);
-        bool mirrored = insert.Ocs.IsMirrored;
-
-        for (int col = 0; col < insert.Columns; col++)
-        {
-            for (int row = 0; row < insert.Rows; row++)
-            {
-                double columnOffset = col * insert.ColumnSpacing;
-                double rowOffset = row * insert.RowSpacing;
-
-                foreach (var geometry in localGeometries)
-                {
-                    result.Add(geometry.Transform(p =>
-                    {
-                        double x = (p.X - block.BaseX) * insert.ScaleX + columnOffset;
-                        double y = (p.Y - block.BaseY) * insert.ScaleY + rowOffset;
-
-                        double worldX = x * cos - y * sin + insert.X;
-                        double worldY = x * sin + y * cos + insert.Y;
-
-                        if (mirrored)
-                            worldX = -worldX;
-
-                        return new Point(worldX, worldY);
-                    }, srid));
-                }
-            }
-        }
-
-        return result;
-    }
-
-    /// <summary>
-    /// A block reference is one symbol, so its expanded geometry is merged into (at most) one
-    /// multi-part feature per geometry class — mirroring how ArcMap surfaces block references —
-    /// instead of flooding the result with one feature per entity inside the block.
-    /// </summary>
-    private static void AppendInsertGeometries(List<Geometry<Point>> target, List<Geometry<Point>> expanded, int srid)
-    {
-        if (expanded.Count == 0)
-            return;
-
-        var points = new List<Geometry<Point>>();
-        var lineStrings = new List<Geometry<Point>>();
-        var polygons = new List<Geometry<Point>>();
-
-        foreach (var geometry in expanded)
-        {
-            switch (geometry.Type)
-            {
-                case GeometryType.Point:
-                    points.Add(geometry);
-                    break;
-
-                case GeometryType.MultiPoint:
-                    points.AddRange(geometry.Geometries);
-                    break;
-
-                case GeometryType.LineString:
-                    lineStrings.Add(geometry);
-                    break;
-
-                case GeometryType.MultiLineString:
-                    lineStrings.AddRange(geometry.Geometries);
-                    break;
-
-                case GeometryType.Polygon:
-                    polygons.Add(geometry);
-                    break;
-
-                case GeometryType.MultiPolygon:
-                    polygons.AddRange(geometry.Geometries);
-                    break;
-            }
-        }
-
-        if (points.Count == 1)
-            target.Add(points[0]);
-        else if (points.Count > 1)
-            target.Add(Geometry<Point>.Create(points, GeometryType.MultiPoint, srid));
-
-        if (lineStrings.Count == 1)
-            target.Add(lineStrings[0]);
-        else if (lineStrings.Count > 1)
-            target.Add(Geometry<Point>.Create(lineStrings, GeometryType.MultiLineString, srid));
-
-        // Polygons stay multi-part even when there is only one, so a symbol's rings do not get
-        // pulled into the file-wide polygon/hole reassembly in Read() — concentric circles of a
-        // symbol are sibling parts of one feature, not holes of some enclosing parcel.
-        if (polygons.Count > 0)
-            target.Add(Geometry<Point>.Create(polygons, GeometryType.MultiPolygon, srid));
     }
 
     #endregion
@@ -2047,34 +1527,7 @@ public class DxfReader
         if (!hasCenter || !hasMajor)
             return null;
 
-        if (endParam <= startParam)
-            endParam += 2 * Math.PI;
-
-        double range = endParam - startParam;
-        bool isFullEllipse = range >= 2 * Math.PI - 1e-9;
-
-        // Minor axis = ratio × (major axis rotated 90° CCW)
-        double minorX = -majorY * ratio;
-        double minorY = majorX * ratio;
-
-        var points = new List<Point>();
-        int pointCount = isFullEllipse ? segments : segments + 1; // rings do not repeat the closing point
-
-        for (int i = 0; i < pointCount; i++)
-        {
-            double t = startParam + range * i / segments;
-            double x = centerX + Math.Cos(t) * majorX + Math.Sin(t) * minorX;
-            double y = centerY + Math.Cos(t) * majorY + Math.Sin(t) * minorY;
-            points.Add(new Point(x, y));
-        }
-
-        if (isFullEllipse && points.Count >= 3)
-        {
-            var ring = Geometry<Point>.Create(points, GeometryType.LineString, srid);
-            return Geometry<Point>.Create(new List<Geometry<Point>> { ring }, GeometryType.Polygon, srid);
-        }
-
-        return Geometry<Point>.Create(points, GeometryType.LineString, srid);
+        return CadGeometryFactory.Ellipse(centerX, centerY, majorX, majorY, ratio, startParam, endParam, srid, segments);
     }
 
     private static Geometry<Point>? ParseSpline(string[] lines, ref int index, int srid)
@@ -2153,101 +1606,7 @@ public class DxfReader
             }
         }
 
-        // The curve passes through fit points, so they are already a faithful approximation;
-        // otherwise evaluate the B-spline, falling back to the control polygon on degenerate data.
-        List<Point> points;
-        if (fitPoints.Count >= 2)
-            points = fitPoints;
-        else if (controlPoints.Count >= 2)
-            points = EvaluateBSpline(controlPoints, knots, weights, degree) ?? controlPoints;
-        else
-            return null;
-
-        if (isClosed)
-        {
-            points = new List<Point>(points);
-            RemoveRepeatedClosingPoint(points);
-
-            if (points.Count >= 3)
-            {
-                var ring = Geometry<Point>.Create(points, GeometryType.LineString, srid);
-                return Geometry<Point>.Create(new List<Geometry<Point>> { ring }, GeometryType.Polygon, srid);
-            }
-        }
-
-        return Geometry<Point>.Create(points, GeometryType.LineString, srid);
-    }
-
-    /// <summary>
-    /// Samples a (rational) B-spline with the de Boor algorithm. Returns null when the knot
-    /// vector does not match the control points/degree so the caller can fall back.
-    /// </summary>
-    private static List<Point>? EvaluateBSpline(List<Point> controlPoints, List<double> knots, List<double> weights, int degree)
-    {
-        int n = controlPoints.Count;
-
-        if (degree < 1 || degree >= n || knots.Count != n + degree + 1)
-            return null;
-
-        bool isRational = weights.Count == n;
-
-        double tStart = knots[degree];
-        double tEnd = knots[n];
-
-        if (!(tEnd > tStart))
-            return null;
-
-        int samples = Math.Max(32, 4 * n);
-        var result = new List<Point>(samples + 1);
-
-        for (int s = 0; s <= samples; s++)
-        {
-            double t = tStart + (tEnd - tStart) * s / samples;
-
-            // Find the knot span k with knots[k] <= t < knots[k+1] (clamped to the last span)
-            int k = degree;
-            for (int i = degree; i < n; i++)
-            {
-                k = i;
-                if (t < knots[i + 1])
-                    break;
-            }
-
-            // de Boor recursion on homogeneous coordinates (x·w, y·w, w)
-            var dx = new double[degree + 1];
-            var dy = new double[degree + 1];
-            var dw = new double[degree + 1];
-
-            for (int j = 0; j <= degree; j++)
-            {
-                int idx = j + k - degree;
-                double w = isRational ? weights[idx] : 1.0;
-                dx[j] = controlPoints[idx].X * w;
-                dy[j] = controlPoints[idx].Y * w;
-                dw[j] = w;
-            }
-
-            for (int r = 1; r <= degree; r++)
-            {
-                for (int j = degree; j >= r; j--)
-                {
-                    int i = j + k - degree;
-                    double denominator = knots[i + degree - r + 1] - knots[i];
-                    double alpha = denominator <= 0 ? 0 : (t - knots[i]) / denominator;
-
-                    dx[j] = (1 - alpha) * dx[j - 1] + alpha * dx[j];
-                    dy[j] = (1 - alpha) * dy[j - 1] + alpha * dy[j];
-                    dw[j] = (1 - alpha) * dw[j - 1] + alpha * dw[j];
-                }
-            }
-
-            if (dw[degree] == 0)
-                return null;
-
-            result.Add(new Point(dx[degree] / dw[degree], dy[degree] / dw[degree]));
-        }
-
-        return result;
+        return CadGeometryFactory.Spline(controlPoints, fitPoints, knots, weights, degree, isClosed, srid);
     }
 
     /// <summary>
@@ -2298,39 +1657,7 @@ public class DxfReader
             }
         }
 
-        if (!hasCorner[0] || !hasCorner[1] || !hasCorner[2])
-            return null;
-
-        // SOLID stores its corners in zigzag order (1,2,4,3 traces the outline);
-        // 3DFACE stores them already in ring order.
-        var ringOrder = zigzagOrder ? new[] { 0, 1, 3, 2 } : new[] { 0, 1, 2, 3 };
-
-        var points = new List<Point>();
-        foreach (var corner in ringOrder)
-        {
-            if (!hasCorner[corner])
-                continue;
-
-            var candidate = new Point(corners[corner, 0], corners[corner, 1]);
-
-            // Skip consecutive duplicates (triangles repeat a corner)
-            if (points.Count == 0 || points[points.Count - 1].X != candidate.X || points[points.Count - 1].Y != candidate.Y)
-                points.Add(candidate);
-        }
-
-        ocs.ToWorld(points);
-        RemoveRepeatedClosingPoint(points);
-
-        if (points.Count >= 3)
-        {
-            var ring = Geometry<Point>.Create(points, GeometryType.LineString, srid);
-            return Geometry<Point>.Create(new List<Geometry<Point>> { ring }, GeometryType.Polygon, srid);
-        }
-
-        if (points.Count == 2)
-            return Geometry<Point>.Create(points, GeometryType.LineString, srid);
-
-        return null;
+        return CadGeometryFactory.FourCornerShape(corners, hasCorner, zigzagOrder, ocs.IsMirrored, srid);
     }
 }
 

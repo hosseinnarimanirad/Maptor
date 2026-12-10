@@ -29,6 +29,7 @@ public static class ImportFormatDetector
         DataSourceKind.Gpx,
         DataSourceKind.GeoPackage,
         DataSourceKind.Dxf,
+        DataSourceKind.Dwg,
         DataSourceKind.GeoJson,
         DataSourceKind.TopoJson,
         DataSourceKind.EsriJson,
@@ -82,6 +83,7 @@ public static class ImportFormatDetector
             case ".gpx": return DataSourceKind.Gpx;
             case ".gpkg": return DataSourceKind.GeoPackage;
             case ".dxf": return DataSourceKind.Dxf;
+            case ".dwg": return DataSourceKind.Dwg;
             case ".csv": return DataSourceKind.Csv;
             case ".tsv": return DataSourceKind.Tsv;
             case ".gml": return DataSourceKind.GML;

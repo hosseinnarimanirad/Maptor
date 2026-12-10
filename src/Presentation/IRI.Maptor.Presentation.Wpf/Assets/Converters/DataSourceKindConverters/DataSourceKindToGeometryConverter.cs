@@ -28,6 +28,7 @@ public class DataSourceKindToGeometryConverter : IValueConverter
             DataSourceKind.Kml => "kml",
             DataSourceKind.Gpx => "gpx",
             DataSourceKind.Dxf => "dxf",
+            DataSourceKind.Dwg => "dxf", // the CAD drawing icon
             DataSourceKind.WebApi => "rest",
             DataSourceKind.GRPC => "grpc",
             DataSourceKind.GeoJson => "json",

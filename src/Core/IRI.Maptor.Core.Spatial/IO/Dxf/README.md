@@ -6,6 +6,9 @@ color/fill styling and coordinate-reference-system awareness. Output is AutoCAD 
 format. Ships in the [IRI.Maptor.Core.Spatial](../../README.md) package; WPF integration lives in
 `IRI.Maptor.Presentation.Wpf`.
 
+DWG drawings are read by [`DwgReader`](../Dwg/README.md), which gives the same result types; both
+readers share the entity model, the geometry building and the feature building in `IO/Cad`.
+
 ## Supported capabilities
 
 | Capability | Supported | Implemented in |

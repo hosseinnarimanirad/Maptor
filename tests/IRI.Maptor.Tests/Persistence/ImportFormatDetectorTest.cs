@@ -43,6 +43,7 @@ public sealed class ImportFormatDetectorTest : IDisposable
     [InlineData("a.gpx", DataSourceKind.Gpx)]
     [InlineData("a.gpkg", DataSourceKind.GeoPackage)]
     [InlineData("a.dxf", DataSourceKind.Dxf)]
+    [InlineData("a.DWG", DataSourceKind.Dwg)]
     [InlineData("a.csv", DataSourceKind.Csv)]
     [InlineData("a.tsv", DataSourceKind.Tsv)]
     public void ExtensionDecidesWithoutReadingTheFile(string fileName, DataSourceKind expected)

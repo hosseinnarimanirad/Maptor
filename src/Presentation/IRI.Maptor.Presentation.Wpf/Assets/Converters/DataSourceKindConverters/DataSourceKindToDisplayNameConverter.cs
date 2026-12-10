@@ -24,6 +24,7 @@ public class DataSourceKindToDisplayNameConverter : IValueConverter
             DataSourceKind.Kml => "KML",
             DataSourceKind.Gpx => "GPX",
             DataSourceKind.Dxf => "DXF",
+            DataSourceKind.Dwg => "DWG",
             DataSourceKind.GeoJson => "GeoJSON",
             DataSourceKind.TopoJson => "TopoJSON",
             DataSourceKind.EsriJson => "EsriJSON",

@@ -134,6 +134,7 @@ public sealed class AddDataFromFileTest : IDisposable
     [InlineData("roads.json", """{"type":"Topology","objects":{},"arcs":[]}""", DataSourceKind.TopoJson)]
     [InlineData("roads.json", """{"geometryType":"esriGeometryPoint","features":[]}""", DataSourceKind.EsriJson)]
     [InlineData("drawing.dxf", "0\nEOF\n", DataSourceKind.Dxf)]
+    [InlineData("drawing.dwg", "not read: the extension decides", DataSourceKind.Dwg)]
     [InlineData("roads.shp", "not read: only its .prj is looked for", DataSourceKind.Shapefile)]
     [InlineData("dem.asc", "ncols 1\nnrows 1\nxllcorner 0\nyllcorner 0\ncellsize 1\n5\n", DataSourceKind.Grd)]
     [InlineData("wells.gml", """<c xmlns:gml="http://www.opengis.net/gml"><gml:featureMember><w><g><gml:Point><gml:coordinates>1,2</gml:coordinates></gml:Point></g></w></gml:featureMember></c>""", DataSourceKind.GML)]
@@ -148,6 +149,52 @@ public sealed class AddDataFromFileTest : IDisposable
         Assert.Equal(path, call.FilePath);
         Assert.Empty(dialogs.Errors);
         Assert.False(isBusy);
+    }
+
+    [Fact]
+    public void DwgDrawingBecomesLayersThatNeverWriteTheFile()
+    {
+        var path = Path.Combine(_folder, "town.dwg");
+        var file = IRI.Maptor.Tests.Assets.DwgSamples.Dwg("AC1032");
+        File.WriteAllBytes(path, file);
+
+        var dialogService = DispatchProxy.Create<IDialogService, DialogRecorder>();
+        var sourceKinds = new List<DataSourceKind>();
+
+        WpfTestHost.Run(() =>
+        {
+            var added = new List<object>();
+            var map = new TestMap { DialogService = dialogService, RequestAddLayer = layer => added.Add(layer) };
+
+            // the layers are made on the UI thread after the file is read, so the wait must keep that thread working
+            var dispatcher = System.Windows.Threading.Dispatcher.CurrentDispatcher;
+            System.Threading.SynchronizationContext.SetSynchronizationContext(new System.Windows.Threading.DispatcherSynchronizationContext(dispatcher));
+
+            var frame = new System.Windows.Threading.DispatcherFrame();
+            var task = map.AddDxffile(path, null!, 32633);
+            task.ContinueWith(_ => frame.Continue = false);
+            System.Windows.Threading.Dispatcher.PushFrame(frame);
+            task.GetAwaiter().GetResult();
+
+            Assert.Empty(((DialogRecorder)(object)dialogService).ErrorMessages);
+
+            var group = added.OfType<IRI.Maptor.Presentation.Wpf.Layers.GroupLayer>().Single();
+
+            foreach (var layer in group.SubLayers.OfType<IRI.Maptor.Presentation.Wpf.Layers.VectorLayer>())
+            {
+                var source = Assert.IsType<IRI.Maptor.Core.Persistence.DataSources.DwgDataSource>(layer.DataSource);
+
+                sourceKinds.Add(source.DataSourceKind);
+
+                // saving keeps the changes in memory: DWG is read only
+                source.SaveChangesAsync().GetAwaiter().GetResult();
+            }
+        });
+
+        Assert.Empty(((DialogRecorder)(object)dialogService).Errors);
+        Assert.NotEmpty(sourceKinds);
+        Assert.All(sourceKinds, kind => Assert.Equal(DataSourceKind.Dwg, kind));
+        Assert.Equal(file, File.ReadAllBytes(path));
     }
 
     [Fact]

@@ -30,7 +30,7 @@ These libraries have no dependency on WPF or any UI framework — the UI layer (
 
 Format support is spread across `IRI.Maptor.Core.Spatial` (its `IO/` folder) and the sibling projects above:
 
-- **Vector**: GeoJSON, Esri JSON, Shapefile, KML/KMZ, GML (geometries and feature collections), GPX, WKT/WKB, TopoJSON (with quantization), DXF, SVG, EPS
+- **Vector**: GeoJSON, Esri JSON, Shapefile, KML/KMZ, GML (geometries and feature collections), GPX, WKT/WKB, TopoJSON (with quantization), DXF, DWG (read only: 2004, 2010, 2013, 2018), SVG, EPS
 - **Geodatabase**: ESRI File Geodatabase (**read only**)
 - **Tiles**: PMTiles, Mapbox vector tiles
 - **Raster / grid**: GeoTIFF metadata, world files, GRD

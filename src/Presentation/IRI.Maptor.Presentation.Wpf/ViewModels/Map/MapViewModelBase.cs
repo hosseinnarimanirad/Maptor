@@ -6830,7 +6830,12 @@ public abstract class MapViewModelBase : ViewModelBase
                 throw new MaptorFileNotFoundException(fileName);
             //throw new System.IO.FileNotFoundException($"DXF file '{fileName}' was not found.", fileName);
 
-            var dxfFeatures = await DxfReader.ReadFeaturesFromFile(fileName, sourceSrid);
+            // a DWG drawing gives the same features as a DXF one, and is read only
+            bool isDwg = string.Equals(Path.GetExtension(fileName), ".dwg", StringComparison.OrdinalIgnoreCase);
+
+            var dxfFeatures = isDwg
+                ? await IRI.Maptor.Core.Spatial.IO.Dwg.DwgReader.ReadFeaturesFromFile(fileName, sourceSrid)
+                : await DxfReader.ReadFeaturesFromFile(fileName, sourceSrid);
 
             if (dxfFeatures.IsNullOrEmpty())
             {
@@ -6897,7 +6902,9 @@ public abstract class MapViewModelBase : ViewModelBase
 
             foreach (var (group, features) in groups.Zip(groupFeatures))
             {
-                var dataSource = DxfDataSource.Create(fileName, features, sourceSrid);
+                MemoryDataSource dataSource = isDwg
+                    ? DwgDataSource.Create(fileName, features, sourceSrid)
+                    : DxfDataSource.Create(fileName, features, sourceSrid);
 
                 //var geometryType = features.First().GeometryType/*TheGeometry.Type*/;
 
@@ -8239,7 +8246,7 @@ public abstract class MapViewModelBase : ViewModelBase
                 await AddKmlText(options.RawText);
                 break;
 
-            case DataSourceKind.Dxf when options.FilePath is not null:
+            case DataSourceKind.Dxf or DataSourceKind.Dwg when options.FilePath is not null:
                 await AddDxffile(options.FilePath, owner, options.SourceSrid);
                 break;
 

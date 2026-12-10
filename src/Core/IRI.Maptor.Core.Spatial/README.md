@@ -37,6 +37,7 @@ dotnet add package IRI.Maptor.Core.Spatial
 | WKT / WKB (OGC SFA) | Yes | Yes | |
 | TopoJSON | Yes | Yes | Topology encoding and quantization |
 | DXF | Yes | Yes | AutoCAD interchange with styling |
+| DWG | Yes | No | AutoCAD drawings 2004, 2010, 2013 and 2018; same result as DXF |
 | SVG | Yes | Yes | |
 | EPS | Yes | Yes | |
 | GPX | Yes | Yes | Waypoints, routes, tracks |

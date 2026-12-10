@@ -15,4 +15,9 @@
     <ProjectReference Include="..\IRI.Maptor.Core.Graph\IRI.Maptor.Core.Graph.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- the format engines (DWG, ...) are internal; their tests read them directly -->
+    <InternalsVisibleTo Include="IRI.Maptor.Tests" />
+  </ItemGroup>
+
 </Project>

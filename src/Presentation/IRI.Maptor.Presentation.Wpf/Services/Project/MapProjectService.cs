@@ -229,7 +229,7 @@ public class MapProjectService
         EsriJsonDataSource esriJson => new ImportOptions { SourceSrid = esriJson.OriginalSrid, RawText = esriJson.RawJson },
         // pasted KML only: a KML file needs no options (always WGS84)
         KmlDataSource { RawKml: not null } kml => new ImportOptions { RawText = kml.RawKml },
-        _ when dataSource.DataSourceKind == DataSourceKind.Dxf => new ImportOptions { SourceSrid = dataSource.OriginalSrid },
+        _ when dataSource.DataSourceKind is DataSourceKind.Dxf or DataSourceKind.Dwg =>new ImportOptions { SourceSrid = dataSource.OriginalSrid },
         _ when dataSource.DataSourceKind is DataSourceKind.Worldfile or DataSourceKind.GeoTiff or DataSourceKind.Grd => new ImportOptions { SourceSrid = dataSource.Srid },
         // a fallback on replay: the file's own srsName wins when it names one
         GmlDataSource gml => new ImportOptions { SourceSrid = gml.OriginalSrid },
@@ -498,6 +498,7 @@ public class MapProjectService
                 break;
 
             case DataSourceKind.Dxf:
+            case DataSourceKind.Dwg:
                 await _map.AddDxffile(path!, owner, options?.SourceSrid ?? SridHelper.GeodeticWGS84);
                 break;
 
