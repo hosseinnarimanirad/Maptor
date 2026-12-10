@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>打开指南</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>保存在样式中，供其他程序（如 GeoServer）使用。Maptor 始终绘制图层自身的几何。</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>如何填写虚线图案</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>按成对的数字填写：短划的长度，然后是其后的间隔。使用四个或更多数字时，各段短划可以不同。留空则绘制实线。点击示例即可使用。</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>长度以线宽为单位：在 3 px 宽的线上，长度为 8 的短划实际为 24 px。</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>长短交替</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>线端决定每段短划两端的形状：平直截断或圆头。拐角决定线在折点处如何转弯：尖角、圆角或斜角。</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>两者在宽线上才明显；在 1 或 2 px 的线上看不出差别。</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>规则中的符号</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>一条规则可以用多个符号绘制每个要素，例如一条宽的深色线，上面叠一条较窄的浅色线，形成带边的道路。只提供此图层几何能够绘制的符号类型。</value>
+  </data>
 </root>

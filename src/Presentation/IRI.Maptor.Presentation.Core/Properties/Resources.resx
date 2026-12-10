@@ -5345,4 +5345,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>Open the guide</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>Saved in the style for other programs, such as GeoServer. Maptor always draws the layer's own geometry.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>Writing a dash pattern</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>Type numbers in pairs: the length of a dash, then the gap after it. With four or more numbers the dashes can differ. An empty box draws a solid line. Click an example to use it.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>Lengths count in line widths: on a line 3 px wide, a dash of 8 is 24 px long.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>Long and short</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>Line ends shape the two ends of each dash: Flat cuts them straight, Round rounds them. Corners set how the line turns at a bend: Sharp, Round or Bevelled.</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>Both show on wide lines; on a line of 1 or 2 px they make no visible difference.</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>Symbols in a rule</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>A rule can draw each feature with several symbols, for example a wide dark line with a narrower light line over it: a road with an edge. Only the kinds this layer's geometry can draw are offered.</value>
+  </data>
 </root>

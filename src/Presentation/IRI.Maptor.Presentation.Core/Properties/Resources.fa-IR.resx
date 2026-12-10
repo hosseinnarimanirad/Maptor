@@ -5253,4 +5253,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>باز کردن راهنما</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>پیشرفته</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>در سبک ذخیره می‌شود تا برنامه‌های دیگر، مانند GeoServer، از آن استفاده کنند. Maptor همیشه هندسهٔ خود لایه را رسم می‌کند.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>نوشتن الگوی خط‌چین</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>عددها را دوتا دوتا بنویسید: طول خط، سپس فاصلهٔ بعد از آن. با چهار عدد یا بیشتر، خط‌ها می‌توانند با هم فرق داشته باشند. کادر خالی یعنی خط پیوسته. برای استفاده از یک نمونه، روی آن بزنید.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>طول‌ها با پهنای خط شمرده می‌شوند: روی خطی به پهنای ۳ پیکسل، خطی با طول ۸ در واقع ۲۴ پیکسل می‌شود.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>بلند و کوتاه</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>«انتهای خط» شکل دو سرِ هر تکهٔ خط‌چین است: «صاف» آن را راست می‌بُرد و «گرد» گردش می‌کند. «گوشه‌ها» نشان می‌دهد خط در خم‌ها چگونه بچرخد: تیز، گرد یا پخ.</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>هر دو روی خط‌های پهن دیده می‌شوند؛ روی خطی با پهنای ۱ یا ۲ پیکسل تفاوتی دیده نمی‌شود.</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>نمادهای یک قاعده</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>یک قاعده می‌تواند هر عارضه را با چند نماد رسم کند؛ مثلاً یک خط پهن تیره و رویِ آن یک خط باریک‌تر روشن، برای جاده‌ای با لبه. فقط نمادهایی پیشنهاد می‌شوند که هندسهٔ این لایه می‌تواند رسم کند.</value>
+  </data>
 </root>

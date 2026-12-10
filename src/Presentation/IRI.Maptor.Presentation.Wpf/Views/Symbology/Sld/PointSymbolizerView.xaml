@@ -148,21 +148,27 @@
             </Border>
         </UniformGrid>
 
-        <TextBlock Style="{StaticResource sld.GroupHeader}"
-                   Text="{Binding [sldEditor_section_geometry], Source={StaticResource Localization}}"/>
-
-        <Border Style="{StaticResource sld.FieldCard}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
-                           Text="{Binding [sldEditor_common_geometryProperty], Source={StaticResource Localization}}"/>
-                <TextBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}"
-                         mahApp:TextBoxHelper.Watermark="{Binding [sldEditor_field_geometryDefault], Source={StaticResource Localization}}"
-                         Text="{Binding GeometryPropertyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-            </Grid>
-        </Border>
+        <!--the geometry property is kept in the saved style for other programs; Maptor always draws the layer's own
+            geometry, so it waits in a fold, open only when the style names one-->
+        <Expander Style="{StaticResource sld.AdvancedFold}" Tag="{Binding GeometryPropertyName}"
+                  Header="{Binding [sldEditor_section_advanced], Source={StaticResource Localization}}">
+            <StackPanel>
+                <Border Style="{StaticResource sld.FieldCard}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                                   Text="{Binding [sldEditor_common_geometryProperty], Source={StaticResource Localization}}"/>
+                        <TextBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}"
+                                 mahApp:TextBoxHelper.Watermark="{Binding [sldEditor_field_geometryDefault], Source={StaticResource Localization}}"
+                                 Text="{Binding GeometryPropertyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                </Border>
+                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}" TextWrapping="Wrap"
+                           Text="{Binding [sldEditor_geometry_hint], Source={StaticResource Localization}}"/>
+            </StackPanel>
+        </Expander>
     </StackPanel>
 </UserControl>

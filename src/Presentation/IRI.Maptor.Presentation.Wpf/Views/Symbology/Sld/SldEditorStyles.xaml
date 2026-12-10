@@ -40,6 +40,56 @@
         <Setter Property="Margin" Value="0,8,0,2"/>
     </Style>
 
+    <!--a group heading with a tip (InfoTip) right after its text: the heading's own margin is on the row-->
+    <Style x:Key="sld.GroupHeaderRow" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Horizontal"/>
+        <Setter Property="Margin" Value="0,4,0,0"/>
+    </Style>
+
+    <!--Advanced: a fold for settings few people need (the geometry property), drawn like a group heading with a
+        chevron. Closed, unless Tag (bound to the setting's value) holds text, so a value read from a file is seen.-->
+    <Style x:Key="sld.AdvancedFold" TargetType="Expander">
+        <Setter Property="Margin" Value="0,8,0,0"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Expander">
+                    <StackPanel>
+                        <ToggleButton Cursor="Hand" Focusable="True" HorizontalAlignment="Left" Background="Transparent" BorderThickness="0"
+                                      IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                      AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border Background="Transparent" Padding="0,2">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial x:Name="chevron" Kind="ChevronRight" Width="10" Height="10" Margin="0,0,6,0"
+                                                            VerticalAlignment="Center" Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
+                                <TextBlock Style="{StaticResource sld.GroupHeader}" Margin="0" VerticalAlignment="Center"
+                                           Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            </StackPanel>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="body" Margin="0,4,0,0" Visibility="Collapsed"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="body" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="chevron" Property="Kind" Value="ChevronDown"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}, Converter={StaticResource stringNotNullOrEmptyToVisibilityConverter}}" Value="Visible">
+                <Setter Property="IsExpanded" Value="True"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
     <!--widths, sizes, scales: always Latin digits, left to right, not stretched across the card-->
     <Style x:Key="sld.NumberBox" TargetType="mahApp:NumericUpDown" BasedOn="{StaticResource IRI.Maptor.Styles.NumericUpDown.Normal}">
         <Setter Property="FlowDirection" Value="LeftToRight"/>

@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>Abrir la guía</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>Avanzado</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>Se guarda en el estilo para otros programas, como GeoServer. Maptor siempre dibuja la geometría propia de la capa.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>Cómo escribir un patrón de trazos</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>Escriba los números por pares: la longitud de un trazo y luego el hueco que le sigue. Con cuatro números o más, los trazos pueden ser distintos. Un cuadro vacío dibuja una línea continua. Haga clic en un ejemplo para usarlo.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>Las longitudes se miden en anchos de línea: en una línea de 3 px, un trazo de 8 mide 24 px.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>Largo y corto</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>Los extremos dan forma a las dos puntas de cada trazo: cortadas rectas o redondeadas. Las esquinas indican cómo gira la línea en un quiebre: en punta, redondeadas o biseladas.</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>Ambos se notan en líneas anchas; en una línea de 1 o 2 px no hay diferencia visible.</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>Símbolos de una regla</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>Una regla puede dibujar cada entidad con varios símbolos, por ejemplo una línea ancha oscura y encima otra más estrecha y clara: una carretera con borde. Solo se ofrecen los tipos que la geometría de esta capa puede dibujar.</value>
+  </data>
 </root>

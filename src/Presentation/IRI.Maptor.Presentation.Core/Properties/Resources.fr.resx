@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>Ouvrir le guide</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>Avancé</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>Enregistré dans le style pour d'autres programmes, comme GeoServer. Maptor dessine toujours la géométrie propre à la couche.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>Écrire un motif de tirets</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>Saisissez les nombres par paires : la longueur d'un tiret, puis l'espace qui le suit. Avec quatre nombres ou plus, les tirets peuvent différer. Une case vide trace une ligne continue. Cliquez sur un exemple pour l'utiliser.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>Les longueurs se comptent en largeurs de ligne : sur une ligne de 3 px, un tiret de 8 mesure 24 px.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>Long et court</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>Les extrémités donnent la forme des deux bouts de chaque tiret : coupés droit ou arrondis. Les angles disent comment la ligne tourne à un coude : vif, arrondi ou biseauté.</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>Les deux se voient sur les lignes larges ; sur une ligne de 1 ou 2 px, aucune différence n'est visible.</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>Symboles d'une règle</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>Une règle peut dessiner chaque entité avec plusieurs symboles, par exemple une ligne large et foncée surmontée d'une ligne plus fine et claire : une route avec une bordure. Seuls les types que la géométrie de cette couche peut dessiner sont proposés.</value>
+  </data>
 </root>

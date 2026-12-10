@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>Apri la guida</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>Avanzate</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>Salvata nello stile per altri programmi, come GeoServer. Maptor disegna sempre la geometria propria del livello.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>Scrivere un motivo del tratteggio</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>Scrivi i numeri a coppie: la lunghezza di un trattino, poi lo spazio che lo segue. Con quattro o più numeri i trattini possono essere diversi. Una casella vuota disegna una linea continua. Fai clic su un esempio per usarlo.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>Le lunghezze si contano in larghezze di linea: su una linea larga 3 px, un trattino di 8 è lungo 24 px.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>Lungo e corto</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>Le estremità danno forma ai due capi di ogni trattino: tagliati dritti o arrotondati. Gli angoli indicano come la linea gira a una piega: vivi, arrotondati o smussati.</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>Entrambi si vedono sulle linee larghe; su una linea di 1 o 2 px non c'è differenza visibile.</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>Simboli di una regola</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>Una regola può disegnare ogni elemento con più simboli, per esempio una linea larga e scura con sopra una linea più sottile e chiara: una strada con il bordo. Sono proposti solo i tipi che la geometria di questo livello può disegnare.</value>
+  </data>
 </root>

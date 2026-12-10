@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>गाइड खोलें</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>उन्नत</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>अन्य प्रोग्रामों, जैसे GeoServer, के लिए स्टाइल में सहेजा जाता है। Maptor हमेशा लेयर की अपनी ज्यामिति बनाता है।</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>डैश पैटर्न लिखना</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>संख्याएँ जोड़ियों में लिखें: डैश की लंबाई, फिर उसके बाद का अंतर। चार या अधिक संख्याओं से डैश अलग-अलग हो सकते हैं। खाली बॉक्स ठोस रेखा बनाता है। किसी उदाहरण को इस्तेमाल करने के लिए उस पर क्लिक करें।</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>लंबाइयाँ रेखा की चौड़ाई में गिनी जाती हैं: 3 px चौड़ी रेखा पर 8 लंबाई का डैश 24 px का होता है।</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>लंबा और छोटा</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>सिरे हर डैश के दोनों छोरों का आकार तय करते हैं: सीधे कटे या गोल। कोने तय करते हैं कि मोड़ पर रेखा कैसे घूमे: नुकीला, गोल या कटा हुआ।</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>दोनों चौड़ी रेखाओं पर दिखते हैं; 1 या 2 px की रेखा पर कोई अंतर नहीं दिखता।</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>नियम में प्रतीक</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>एक नियम हर फ़ीचर को कई प्रतीकों से बना सकता है, जैसे किनारे वाली सड़क के लिए एक चौड़ी गहरी रेखा और उसके ऊपर एक पतली हल्की रेखा। केवल वही प्रकार दिए जाते हैं जिन्हें इस लेयर की ज्यामिति बना सकती है।</value>
+  </data>
 </root>

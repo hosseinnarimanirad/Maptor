@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>Bələdçini aç</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>Ətraflı</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>Üslubda digər proqramlar, məsələn GeoServer üçün saxlanılır. Maptor həmişə layın öz həndəsəsini çəkir.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>Qırıq xətt naxışının yazılması</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>Rəqəmləri cüt-cüt yazın: qırığın uzunluğu, sonra ondan sonrakı boşluq. Dörd və ya daha çox rəqəmlə qırıqlar fərqli ola bilər. Boş xana bütöv xətt çəkir. İstifadə etmək üçün nümunəyə klikləyin.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>Uzunluqlar xəttin eni ilə ölçülür: eni 3 px olan xəttdə uzunluğu 8 olan qırıq 24 px olur.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>Uzun və qısa</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>Uclar hər qırığın iki ucunun formasını müəyyən edir: düz kəsilmiş və ya yumru. Künclər xəttin döngədə necə döndüyünü müəyyən edir: iti, yumru və ya kəsik.</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>Hər ikisi enli xətlərdə görünür; eni 1 və ya 2 px olan xəttdə fərq görünmür.</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>Qaydada simvollar</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>Qayda hər obyekti bir neçə simvolla çəkə bilər, məsələn, kənarı olan yol üçün enli tünd xətt və onun üzərində daha nazik açıq xətt. Yalnız bu layın həndəsəsinin çəkə bildiyi növlər təklif olunur.</value>
+  </data>
 </root>

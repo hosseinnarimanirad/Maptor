@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>Բացել ուղեցույցը</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>Ընդլայնված</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>Պահվում է ոճում այլ ծրագրերի համար, օրինակ՝ GeoServer-ի։ Maptor-ը միշտ նկարում է շերտի սեփական երկրաչափությունը։</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>Ինչպես գրել ընդհատ գծի նախշը</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>Գրեք թվերը զույգերով՝ գծիկի երկարությունը, ապա դրան հաջորդող բացը։ Չորս կամ ավելի թվերի դեպքում գծիկները կարող են տարբեր լինել։ Դատարկ դաշտը նկարում է հոծ գիծ։ Սեղմեք օրինակի վրա՝ այն օգտագործելու համար։</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>Երկարությունները չափվում են գծի լայնությամբ՝ 3 px լայնությամբ գծի վրա 8 երկարությամբ գծիկը 24 px է։</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>Երկար և կարճ</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>Ծայրերը որոշում են յուրաքանչյուր գծիկի երկու ծայրի ձևը՝ ուղիղ կտրված կամ կլորացված։ Անկյունները որոշում են, թե ինչպես է գիծը թեքվում՝ սուր, կլոր կամ կտրված։</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>Երկուսն էլ երևում են լայն գծերի վրա․ 1 կամ 2 px գծի վրա տարբերություն չի երևում։</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>Նշանները կանոնում</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>Կանոնը կարող է յուրաքանչյուր օբյեկտ նկարել մի քանի նշանով, օրինակ՝ լայն մուգ գիծ և դրա վրա ավելի նեղ բաց գիծ՝ եզրով ճանապարհի համար։ Առաջարկվում են միայն այն տեսակները, որոնք այս շերտի երկրաչափությունը կարող է նկարել։</value>
+  </data>
 </root>

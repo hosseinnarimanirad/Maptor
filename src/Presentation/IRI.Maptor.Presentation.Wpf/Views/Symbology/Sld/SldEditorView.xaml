@@ -441,9 +441,18 @@
                                                        Text="{Binding [sldEditor_symbolizer_none], Source={StaticResource Localization}}"/>
                                         </Border>
 
-                                        <!--add: only the kinds that draw on this layer's geometry-->
-                                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="0,4,0,4"
-                                                   Text="{Binding [sldEditor_symbolizer_add], Source={StaticResource Localization}}"/>
+                                        <!--add: only the kinds that draw on this layer's geometry; the tip says so, and holds the
+                                            drawing order (lower symbols on top)-->
+                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,2">
+                                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" VerticalAlignment="Center"
+                                                       Text="{Binding [sldEditor_symbolizer_add], Source={StaticResource Localization}}"/>
+                                            <controls:InfoTip Margin="4,0,0,0" VerticalAlignment="Center"
+                                                              Title="{Binding [sldEditor_tip_add_title], Source={StaticResource Localization}}"
+                                                              Text="{Binding [sldEditor_tip_add_text], Source={StaticResource Localization}}"
+                                                              Footer="{Binding [sldEditor_symbolizer_orderHint], Source={StaticResource Localization}}"
+                                                              GuideSource="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology" GuideSection="Idea"
+                                                              GuideTitle="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
+                                        </StackPanel>
                                         <WrapPanel>
                                             <Button Style="{StaticResource addButton}" Command="{Binding AddPolygonSymbolizerCommand}"
                                                     Visibility="{Binding DataContext.CanAddPolygonSymbolizer, ElementName=root, Converter={StaticResource boolToVisibilityConverter}}">
@@ -482,9 +491,6 @@
                                                 </StackPanel>
                                             </Button>
                                         </WrapPanel>
-
-                                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}" TextWrapping="Wrap" Margin="0,2,0,0"
-                                                   Text="{Binding [sldEditor_symbolizer_orderHint], Source={StaticResource Localization}}"/>
                                     </StackPanel>
                                 </ScrollViewer>
                             </TabItem>

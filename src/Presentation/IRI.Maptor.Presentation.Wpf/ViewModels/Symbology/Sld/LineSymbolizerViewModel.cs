@@ -1,12 +1,21 @@
 using System;
 using System.Linq;
+using System.Windows.Input;
 using IRI.Maptor.Core.Ogc.SLD;
 
 namespace IRI.Maptor.Presentation.Wpf.ViewModels.Symbology;
 
 public class LineSymbolizerViewModel : SymbolizerViewModelBase
 {
+    public LineSymbolizerViewModel()
+    {
+        SetDashArrayCommand = new RelayCommand(p => DashArray = p as string ?? "");
+    }
+
     public override string SymbolizerType => "Line";
+
+    /// <summary>Sets <see cref="DashArray"/> to the parameter (a pattern such as "8 4"): the Pattern tip's examples.</summary>
+    public ICommand SetDashArrayCommand { get; }
 
     private System.Windows.Media.Color _strokeColor = System.Windows.Media.Colors.Blue;
     public System.Windows.Media.Color StrokeColor

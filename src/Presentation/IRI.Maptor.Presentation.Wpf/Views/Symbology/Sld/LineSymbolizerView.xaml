@@ -6,6 +6,7 @@
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
              xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+             xmlns:models="clr-namespace:IRI.Maptor.Presentation.Wpf.Models"
              xmlns:vm="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.Symbology"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=vm:LineSymbolizerViewModel}"
@@ -67,8 +68,27 @@
             </Border>
         </UniformGrid>
 
-        <TextBlock Style="{StaticResource sld.GroupHeader}"
-                   Text="{Binding [sldEditor_section_pattern], Source={StaticResource Localization}}"/>
+        <!--the tip: how a pattern is written; its examples fill the box (SetDashArrayCommand)-->
+        <StackPanel Style="{StaticResource sld.GroupHeaderRow}">
+            <TextBlock Style="{StaticResource sld.GroupHeader}" Margin="0" VerticalAlignment="Center"
+                       Text="{Binding [sldEditor_section_pattern], Source={StaticResource Localization}}"/>
+            <maptor:InfoTip Margin="4,0,0,0" VerticalAlignment="Center"
+                            Title="{Binding [sldEditor_tip_pattern_title], Source={StaticResource Localization}}"
+                            Text="{Binding [sldEditor_tip_pattern_text], Source={StaticResource Localization}}"
+                            Footer="{Binding [sldEditor_tip_pattern_footer], Source={StaticResource Localization}}"
+                            ExampleCommand="{Binding SetDashArrayCommand}"
+                            GuideSource="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology" GuideSection="LinePattern"
+                            GuideTitle="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}">
+                <maptor:InfoTip.Examples>
+                    <models:InfoTipExampleCollection>
+                        <models:InfoTipExample Label="{Binding [sldEditor_dash_dashed], Source={StaticResource Localization}}" Value="8 4"/>
+                        <models:InfoTipExample Label="{Binding [sldEditor_dash_dotted], Source={StaticResource Localization}}" Value="2 4"/>
+                        <models:InfoTipExample Label="{Binding [sldEditor_dash_dashDot], Source={StaticResource Localization}}" Value="10 4 2 4"/>
+                        <models:InfoTipExample Label="{Binding [sldEditor_tip_pattern_twoDashes], Source={StaticResource Localization}}" Value="8 4 2 1"/>
+                    </models:InfoTipExampleCollection>
+                </maptor:InfoTip.Examples>
+            </maptor:InfoTip>
+        </StackPanel>
 
         <!--presets fill the box; any other "dash gap …" pattern can still be typed-->
         <!--two short settings side by side; colours and field pickers keep a row each-->
@@ -120,8 +140,16 @@
             </Border>
         </UniformGrid>
 
-        <TextBlock Style="{StaticResource sld.GroupHeader}"
-                   Text="{Binding [sldEditor_section_ends], Source={StaticResource Localization}}"/>
+        <StackPanel Style="{StaticResource sld.GroupHeaderRow}">
+            <TextBlock Style="{StaticResource sld.GroupHeader}" Margin="0" VerticalAlignment="Center"
+                       Text="{Binding [sldEditor_section_ends], Source={StaticResource Localization}}"/>
+            <maptor:InfoTip Margin="4,0,0,0" VerticalAlignment="Center"
+                            Title="{Binding [sldEditor_section_ends], Source={StaticResource Localization}}"
+                            Text="{Binding [sldEditor_tip_ends_text], Source={StaticResource Localization}}"
+                            Footer="{Binding [sldEditor_tip_ends_footer], Source={StaticResource Localization}}"
+                            GuideSource="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology" GuideSection="LineEnds"
+                            GuideTitle="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
+        </StackPanel>
 
         <!--two short settings side by side; colours and field pickers keep a row each-->
         <UniformGrid Columns="2">
@@ -153,21 +181,27 @@
             </Border>
         </UniformGrid>
 
-        <TextBlock Style="{StaticResource sld.GroupHeader}"
-                   Text="{Binding [sldEditor_section_geometry], Source={StaticResource Localization}}"/>
-
-        <Border Style="{StaticResource sld.FieldCard}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
-                           Text="{Binding [sldEditor_common_geometryProperty], Source={StaticResource Localization}}"/>
-                <TextBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}"
-                         mahApp:TextBoxHelper.Watermark="{Binding [sldEditor_field_geometryDefault], Source={StaticResource Localization}}"
-                         Text="{Binding GeometryPropertyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-            </Grid>
-        </Border>
+        <!--the geometry property is kept in the saved style for other programs; Maptor always draws the layer's own
+            geometry, so it waits in a fold, open only when the style names one-->
+        <Expander Style="{StaticResource sld.AdvancedFold}" Tag="{Binding GeometryPropertyName}"
+                  Header="{Binding [sldEditor_section_advanced], Source={StaticResource Localization}}">
+            <StackPanel>
+                <Border Style="{StaticResource sld.FieldCard}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                                   Text="{Binding [sldEditor_common_geometryProperty], Source={StaticResource Localization}}"/>
+                        <TextBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}"
+                                 mahApp:TextBoxHelper.Watermark="{Binding [sldEditor_field_geometryDefault], Source={StaticResource Localization}}"
+                                 Text="{Binding GeometryPropertyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                </Border>
+                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}" TextWrapping="Wrap"
+                           Text="{Binding [sldEditor_geometry_hint], Source={StaticResource Localization}}"/>
+            </StackPanel>
+        </Expander>
     </StackPanel>
 </UserControl>

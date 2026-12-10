@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>گائیڈ کھولیں</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>ایڈوانسڈ</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>دوسرے پروگراموں، جیسے GeoServer، کے لیے اسٹائل میں محفوظ ہوتا ہے۔ Maptor ہمیشہ لیئر کی اپنی جیومیٹری بناتا ہے۔</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>ڈیش پیٹرن لکھنا</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>اعداد جوڑوں میں لکھیں: ڈیش کی لمبائی، پھر اس کے بعد کا خلا۔ چار یا زیادہ اعداد سے ڈیش مختلف ہو سکتے ہیں۔ خالی خانہ مسلسل لکیر بناتا ہے۔ کسی مثال کو استعمال کرنے کے لیے اس پر کلک کریں۔</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>لمبائیاں لکیر کی چوڑائی میں گنی جاتی ہیں: 3 px چوڑی لکیر پر 8 لمبائی کا ڈیش 24 px کا ہوتا ہے۔</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>لمبا اور چھوٹا</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>سرے ہر ڈیش کے دونوں کناروں کی شکل طے کرتے ہیں: سیدھے کٹے یا گول۔ کونے طے کرتے ہیں کہ موڑ پر لکیر کیسے مڑے: نوکیلا، گول یا ترچھا کٹا۔</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>دونوں چوڑی لکیروں پر نظر آتے ہیں؛ 1 یا 2 px کی لکیر پر کوئی فرق نظر نہیں آتا۔</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>اصول میں علامتیں</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>ایک اصول ہر فیچر کو کئی علامتوں سے بنا سکتا ہے، مثلاً کنارے والی سڑک کے لیے ایک چوڑی گہری لکیر اور اس کے اوپر ایک پتلی ہلکی لکیر۔ صرف وہی اقسام پیش کی جاتی ہیں جنہیں اس لیئر کی جیومیٹری بنا سکتی ہے۔</value>
+  </data>
 </root>

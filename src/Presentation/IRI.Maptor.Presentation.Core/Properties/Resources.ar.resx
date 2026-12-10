@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>افتح الدليل</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>متقدم</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>يُحفظ في النمط لتستخدمه برامج أخرى مثل GeoServer. يرسم Maptor دائمًا هندسة الطبقة نفسها.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>كتابة نمط التقطيع</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>اكتب الأرقام أزواجًا: طول الشرطة، ثم الفراغ بعدها. مع أربعة أرقام أو أكثر يمكن أن تختلف الشرطات. المربع الفارغ يرسم خطًا متصلًا. انقر على مثال لاستخدامه.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>تُقاس الأطوال بعرض الخط: على خط عرضه 3 بكسل، تصبح الشرطة التي طولها 8 بطول 24 بكسل.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>طويل وقصير</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>تحدد النهايات شكل طرفي كل شرطة: مقطوعة باستقامة أو مستديرة. وتحدد الزوايا كيف ينعطف الخط عند الانحناء: حادة أو مستديرة أو مشطوفة.</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>يظهر كلاهما على الخطوط العريضة؛ أما على خط بعرض 1 أو 2 بكسل فلا يظهر فرق.</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>الرموز في القاعدة</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>يمكن للقاعدة أن ترسم كل معلم بعدة رموز، مثل خط عريض داكن فوقه خط أضيق فاتح، لطريق ذي حافة. لا تُعرض إلا الأنواع التي تستطيع هندسة هذه الطبقة رسمها.</value>
+  </data>
 </root>

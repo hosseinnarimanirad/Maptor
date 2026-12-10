@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>Открыть руководство</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>Дополнительно</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>Сохраняется в стиле для других программ, например GeoServer. Maptor всегда рисует собственную геометрию слоя.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>Как записать шаблон штриховки</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>Вводите числа парами: длина штриха, затем промежуток после него. При четырёх и более числах штрихи могут различаться. Пустое поле — сплошная линия. Щёлкните пример, чтобы применить его.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>Длины считаются в ширинах линии: на линии шириной 3 px штрих длиной 8 занимает 24 px.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>Длинный и короткий</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>Концы задают форму обоих концов каждого штриха: прямой срез или скругление. Углы задают, как линия поворачивает на изломе: острый, скруглённый или скошенный.</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>Оба параметра заметны на широких линиях; на линии в 1 или 2 px разницы не видно.</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>Символы в правиле</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>Правило может рисовать каждый объект несколькими символами, например широкой тёмной линией и поверх неё более узкой светлой — дорога с обочиной. Предлагаются только те виды, которые может нарисовать геометрия этого слоя.</value>
+  </data>
 </root>

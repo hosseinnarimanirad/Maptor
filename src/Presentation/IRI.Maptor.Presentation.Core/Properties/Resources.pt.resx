@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>Abrir o guia</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>Avançado</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>Guardado no estilo para outros programas, como o GeoServer. O Maptor desenha sempre a geometria própria da camada.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>Como escrever um padrão de traços</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>Escreva os números aos pares: o comprimento de um traço e depois o espaço que o segue. Com quatro números ou mais, os traços podem ser diferentes. Uma caixa vazia desenha uma linha contínua. Clique num exemplo para o usar.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>Os comprimentos contam-se em larguras de linha: numa linha de 3 px, um traço de 8 mede 24 px.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>Longo e curto</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>As extremidades dão forma às duas pontas de cada traço: cortadas a direito ou arredondadas. Os cantos definem como a linha vira numa dobra: em bico, arredondados ou chanfrados.</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>Ambos se veem em linhas largas; numa linha de 1 ou 2 px não há diferença visível.</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>Símbolos de uma regra</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>Uma regra pode desenhar cada elemento com vários símbolos, por exemplo uma linha larga e escura com outra mais fina e clara por cima: uma estrada com margem. Só são oferecidos os tipos que a geometria desta camada consegue desenhar.</value>
+  </data>
 </root>

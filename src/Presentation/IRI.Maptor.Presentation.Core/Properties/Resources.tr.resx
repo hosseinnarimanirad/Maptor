@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>Kılavuzu aç</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>Gelişmiş</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>GeoServer gibi başka programlar için stilde saklanır. Maptor her zaman katmanın kendi geometrisini çizer.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>Kesik çizgi deseni yazma</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>Sayıları çiftler halinde yazın: bir parçanın uzunluğu, sonra ardından gelen boşluk. Dört veya daha fazla sayıyla parçalar farklı olabilir. Boş kutu düz bir çizgi çizer. Kullanmak için bir örneğe tıklayın.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>Uzunluklar çizgi genişliği cinsinden sayılır: 3 px genişliğindeki bir çizgide 8 uzunluğundaki bir parça 24 px olur.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>Uzun ve kısa</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>Uçlar her parçanın iki ucunun biçimini belirler: düz kesik ya da yuvarlak. Köşeler çizginin bir kırılmada nasıl döndüğünü belirler: sivri, yuvarlak ya da pahlı.</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>İkisi de geniş çizgilerde görünür; 1 veya 2 px'lik bir çizgide fark görülmez.</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>Bir kuraldaki semboller</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>Bir kural her detayı birkaç sembolle çizebilir; örneğin kenarlı bir yol için geniş koyu bir çizgi ve üzerinde daha ince açık bir çizgi. Yalnızca bu katmanın geometrisinin çizebildiği türler sunulur.</value>
+  </data>
 </root>

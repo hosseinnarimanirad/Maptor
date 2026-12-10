@@ -5194,4 +5194,34 @@
   <data name="infoTip_openGuide" xml:space="preserve">
     <value>ڕێبەرەکە بکەرەوە</value>
   </data>
+  <data name="sldEditor_section_advanced" xml:space="preserve">
+    <value>پێشکەوتوو</value>
+  </data>
+  <data name="sldEditor_geometry_hint" xml:space="preserve">
+    <value>لە شێوازەکەدا هەڵدەگیرێت بۆ بەرنامەکانی تر، وەک GeoServer. Maptor هەمیشە ئەندازەی خودی چینەکە دەکێشێت.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_title" xml:space="preserve">
+    <value>نووسینی نەخشەی هێڵ‌هێڵ</value>
+  </data>
+  <data name="sldEditor_tip_pattern_text" xml:space="preserve">
+    <value>ژمارەکان جووت جووت بنووسە: درێژی پارچەیەک، پاشان بۆشایی دوای ئەو. بە چوار ژمارە یان زیاتر پارچەکان دەتوانن جیاواز بن. خانەی بەتاڵ هێڵێکی تەواو دەکێشێت. بۆ بەکارهێنانی نموونەیەک کلیکی لەسەر بکە.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_footer" xml:space="preserve">
+    <value>درێژییەکان بە پانی هێڵ دەژمێردرێن: لەسەر هێڵێک بە پانی 3 px، پارچەیەک بە درێژی 8 دەبێتە 24 px.</value>
+  </data>
+  <data name="sldEditor_tip_pattern_twoDashes" xml:space="preserve">
+    <value>درێژ و کورت</value>
+  </data>
+  <data name="sldEditor_tip_ends_text" xml:space="preserve">
+    <value>کۆتاییەکان شێوەی هەردوو سەری هەر پارچەیەک دیاری دەکەن: ڕاست بڕاو یان خڕ. گۆشەکان دیاری دەکەن هێڵ چۆن لە پێچدا دەسووڕێتەوە: تیژ، خڕ یان لێبڕاو.</value>
+  </data>
+  <data name="sldEditor_tip_ends_footer" xml:space="preserve">
+    <value>هەردووکیان لەسەر هێڵی پان دەردەکەون؛ لەسەر هێڵێکی 1 یان 2 px جیاوازییەک دیار نییە.</value>
+  </data>
+  <data name="sldEditor_tip_add_title" xml:space="preserve">
+    <value>هێماکانی یاسایەک</value>
+  </data>
+  <data name="sldEditor_tip_add_text" xml:space="preserve">
+    <value>یاسایەک دەتوانێت هەر تەنێک بە چەند هێمایەک بکێشێت، بۆ نموونە هێڵێکی پانی تاریک و لەسەری هێڵێکی باریکتری ڕووناک، بۆ ڕێگایەک بە لێوار. تەنها ئەو جۆرانە پێشنیار دەکرێن کە ئەندازەی ئەم چینە دەتوانێت بیانکێشێت.</value>
+  </data>
 </root>
