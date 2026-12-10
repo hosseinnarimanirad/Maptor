@@ -19,6 +19,7 @@
     </List>
     <Paragraph>Order matters twice. Inside a rule, the symbols are drawn in list order, so a lower one is drawn on top. Between rules it is the same: a feature is drawn by every rule it matches, and lower rules draw on top.</Paragraph>
     <Paragraph>The picture under the list of rules shows the selected rule as you change it. Nothing on the map changes until you press Apply or OK.</Paragraph>
+    <Paragraph>The buttons at the top of the window work on the whole style, not on one rule. <Bold>Style name and description</Bold> opens the style's name, title and abstract; <Bold>XML preview</Bold> shows the style as it will be saved and follows every change. Each opens under the top bar, and pressing it again closes it. <Bold>Import</Bold> reads a style from an <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">SLD</Span> file and <Bold>Export</Bold> saves this one to a file. <Bold>Reset to default</Bold>, when it is shown, brings back the layer's original style.</Paragraph>
 
     <Paragraph Name="Line" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Lines</Paragraph>
     <Paragraph>A <Bold>Line</Bold> symbol draws a stroke along the feature. Its settings come in three groups: the stroke itself, <Bold>Pattern</Bold>, and <Bold>Ends and corners</Bold>.</Paragraph>

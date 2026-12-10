@@ -628,12 +628,12 @@
                     </StackPanel>
                     <!--Height="Auto" undoes TextBox.Normal's fixed one-row height, so the box fills the card,
                         which the grid stretches to the three fields beside it-->
-                    <Border Grid.Column="2" Style="{StaticResource sld.FieldCard}" Padding="10,4,4,4">
+                    <Border Grid.Column="2" Style="{StaticResource sld.FieldCard}" Padding="10,4,4,4" VerticalAlignment="Stretch">
                         <DockPanel>
                             <TextBlock DockPanel.Dock="Top" Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}" Margin="0,4,0,0"
                                        Text="{Binding [sldEditor_common_abstract], Source={StaticResource Localization}}"/>
                             <TextBox Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}"
-                                     Height="Auto" MinHeight="50" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True"
+                                     Height="Auto" MinHeight="50" VerticalAlignment="Stretch" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True"
                                      VerticalScrollBarVisibility="Auto"
                                      Text="{Binding StyleAbstract, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                         </DockPanel>
