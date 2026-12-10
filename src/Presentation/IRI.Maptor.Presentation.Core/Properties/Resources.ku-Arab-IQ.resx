@@ -3206,7 +3206,7 @@
     <value>وەشانبەندی بۆ ئەم چینە چالاک نییە؛ بە ڕێگای ئاسایی پاشەکەوت بکە.</value>
   </data>
   <data name="message_error_versioningProposalUnderApproval" xml:space="preserve">
-    <value>پێشنیارە پێشووەکەت بۆ ئەم دیاردەیە چاوەڕێی پەسەندکردنی کۆتاییە؛ پێش ناردنەوە چاوەڕێی جێگیرکردن یان گەڕاندنەوەی بکە.</value>
+    <value>پێشنیارە پێشووەکەت بۆ دیاردەی {0} چاوەڕێی پەسەندکردنی کۆتاییە؛ پێش ناردنەوە چاوەڕێی جێگیرکردن یان گەڕاندنەوەی بکە.</value>
   </data>
   <data name="message_error_versioningConcurrentSubmission" xml:space="preserve">
     <value>ناردنێکی تر لە هەمان کاتدا دەستی لە هەمان دیاردە دا؛ نوێ بکەرەوە و دووبارە هەوڵ بدە.</value>

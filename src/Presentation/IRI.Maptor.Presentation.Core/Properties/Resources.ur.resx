@@ -3206,7 +3206,7 @@
     <value>اس لیئر کے لیے ورژننگ فعال نہیں ہے؛ معمول کے طریقے سے محفوظ کریں۔</value>
   </data>
   <data name="message_error_versioningProposalUnderApproval" xml:space="preserve">
-    <value>اس فیچر کے لیے آپ کی پچھلی تجویز حتمی منظوری کی منتظر ہے؛ دوبارہ جمع کرانے سے پہلے اس کے کمٹ ہونے یا واپس آنے کا انتظار کریں۔</value>
+    <value>فیچر {0} کے لیے آپ کی پچھلی تجویز حتمی منظوری کی منتظر ہے؛ دوبارہ جمع کرانے سے پہلے اس کے کمٹ ہونے یا واپس آنے کا انتظار کریں۔</value>
   </data>
   <data name="message_error_versioningConcurrentSubmission" xml:space="preserve">
     <value>اسی لمحے کسی اور جمع کرائی گئی تبدیلی نے اسی فیچر کو چھوا؛ ریفریش کریں اور دوبارہ کوشش کریں۔</value>

@@ -3206,7 +3206,7 @@
     <value>Le versionnement n'est pas activé pour cette couche ; enregistrez par la voie normale.</value>
   </data>
   <data name="message_error_versioningProposalUnderApproval" xml:space="preserve">
-    <value>Votre proposition précédente pour cette entité attend l'approbation finale ; attendez sa validation ou son renvoi avant de soumettre à nouveau.</value>
+    <value>Votre proposition précédente pour l'entité {0} attend l'approbation finale ; attendez sa validation ou son renvoi avant de soumettre à nouveau.</value>
   </data>
   <data name="message_error_versioningConcurrentSubmission" xml:space="preserve">
     <value>Une autre soumission a touché la même entité au même moment ; actualisez et réessayez.</value>

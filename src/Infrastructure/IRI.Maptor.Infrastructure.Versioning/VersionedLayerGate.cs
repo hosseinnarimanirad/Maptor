@@ -7,6 +7,14 @@ namespace IRI.Maptor.Infrastructure.Versioning;
 /// The direct-sync write gate: layers with versioning enabled must reject the ordinary
 /// sync path so every live change provably went through review. Consulted on every sync,
 /// so the enabled set is cached per process.
+/// <para>
+/// The cached set is read again after 60 seconds. So a change of
+/// <see cref="VersionedLayer.IsVersioningEnabled"/> made in the database takes up to 60 seconds
+/// to apply in each process: after switching a layer on, direct saves to it are still accepted
+/// (and skip review) during that time; after switching it off, they are still refused. Code that
+/// changes the flag should call <see cref="InvalidateCache"/> in the same process; with several
+/// API processes the others still wait, so restart them when the switch must apply at once.
+/// </para>
 /// </summary>
 public static class VersionedLayerGate
 {
@@ -57,7 +65,6 @@ public static class VersionedLayerGate
         return cache.Contains(entityName);
     }
 
-    /// <summary>Call after any registry-admin change so the gate reflects it immediately.</summary>
     /// <summary>"Invalid object name" on SQL Server (208), "undefined table" on PostgreSQL (42P01).</summary>
     private static bool IsMissingTable(Exception exception)
     {
@@ -73,6 +80,7 @@ public static class VersionedLayerGate
         return false;
     }
 
+    /// <summary>Call after any registry-admin change so the gate reflects it immediately (in this process only).</summary>
     public static void InvalidateCache()
     {
         lock (_lock)

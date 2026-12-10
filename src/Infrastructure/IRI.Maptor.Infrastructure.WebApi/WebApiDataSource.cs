@@ -339,7 +339,7 @@ public partial class WebApiDataSource : MemoryDataSource
                 {
                     // Typed versioning errors (e.g. the D26 direct-sync gate) rethrow as
                     // DomainExceptions so the standard dialog path localizes them.
-                    throw IRI.Maptor.Core.Versioning.VersioningApiErrors.ToException(response.Error?.Title, response.Error?.Detail)
+                    throw IRI.Maptor.Core.Versioning.VersioningApiErrors.ToException(response.Error?.Title, response.Error?.Detail, response.Error?.Parameters)
                         ?? new Exception(response.ErrorMessage);
                 }
             }

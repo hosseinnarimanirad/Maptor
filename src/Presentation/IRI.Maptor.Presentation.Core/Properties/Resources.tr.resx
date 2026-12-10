@@ -3206,7 +3206,7 @@
     <value>Bu katman için sürümleme etkin değil; normal yoldan kaydedin.</value>
   </data>
   <data name="message_error_versioningProposalUnderApproval" xml:space="preserve">
-    <value>Bu öğe için önceki öneriniz son onayı bekliyor; yeniden göndermeden önce işlenmesini veya geri gönderilmesini bekleyin.</value>
+    <value>{0} numaralı öğe için önceki öneriniz son onayı bekliyor; yeniden göndermeden önce işlenmesini veya geri gönderilmesini bekleyin.</value>
   </data>
   <data name="message_error_versioningConcurrentSubmission" xml:space="preserve">
     <value>Başka bir gönderim aynı anda aynı öğeyi değiştirdi; yenileyip tekrar deneyin.</value>

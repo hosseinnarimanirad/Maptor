@@ -49,11 +49,13 @@ public class Versioning_GateAndValidationScenarioTest : VersioningScenarioTestBa
     });
 
     /// <summary>
-    /// Known issue (B3): the door remembers its list of versioned layers for 60 seconds and nothing tells it
-    /// that a layer was switched on, so direct saves still go into the live table during that time.
+    /// The door remembers its list of versioned layers for 60 seconds (it is asked on every save). A layer
+    /// switched on in the database by hand is therefore still open to direct saves until the door reads the
+    /// list again: after the 60 seconds, after a restart, or when the code that switched it tells the door.
+    /// This is the documented behaviour (the package README, "Switching versioning on or off for a layer").
     /// </summary>
     [SqlServerFact]
-    public void KnownIssue_SwitchingVersioningOn_LeavesTheDoorOpenUntilTheCacheExpires() => Scenario(async host =>
+    public void SwitchingVersioningOn_AppliesWhenTheDoorReadsItsListAgain() => Scenario(async host =>
     {
         var stations = await host.OpenLayerAsync(Erik, Stations);
         var station = stations.Features.First();

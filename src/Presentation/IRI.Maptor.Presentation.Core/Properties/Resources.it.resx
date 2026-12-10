@@ -3206,7 +3206,7 @@
     <value>Il controllo delle versioni non è attivo per questo livello; salva nel modo consueto.</value>
   </data>
   <data name="message_error_versioningProposalUnderApproval" xml:space="preserve">
-    <value>La tua proposta precedente per questo elemento è in attesa di approvazione finale; attendi la sua conferma o il rinvio prima di inviare di nuovo.</value>
+    <value>La tua proposta precedente per l'elemento {0} è in attesa di approvazione finale; attendi la sua conferma o il rinvio prima di inviare di nuovo.</value>
   </data>
   <data name="message_error_versioningConcurrentSubmission" xml:space="preserve">
     <value>Un altro invio ha modificato lo stesso elemento nello stesso momento; aggiorna e riprova.</value>

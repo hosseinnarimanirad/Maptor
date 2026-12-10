@@ -13,15 +13,24 @@ public class VersioningException : DomainException
     public const string ResourceKeyPrefix = "message_error_versioning";
 
     public VersioningException(string code, string technicalMessage)
+        : this(code, technicalMessage, null)
+    {
+    }
+
+    /// <param name="messageParameters">Values for the placeholders of the localized message (e.g. the feature id).</param>
+    public VersioningException(string code, string technicalMessage, object[]? messageParameters)
         : base($"{code}: {technicalMessage}")
     {
         Code = code;
+        MessageResourceParameters = messageParameters;
     }
 
     /// <summary>Stable error code (doc 04 §8) — also the API envelope's resource-key suffix.</summary>
     public string Code { get; }
 
     public override string MessageResourceKey => $"{ResourceKeyPrefix}{Code}";
+
+    public override object[]? MessageResourceParameters { get; }
 }
 
 /// <summary>
@@ -32,7 +41,7 @@ public class VersioningException : DomainException
 /// </summary>
 public static class VersioningApiErrors
 {
-    public static DomainException? ToException(string? typeName, string? resourceKey)
+    public static DomainException? ToException(string? typeName, string? resourceKey, object[]? messageParameters = null)
     {
         if (typeName == nameof(VersionedLayerWriteRejectedException))
             return new VersionedLayerWriteRejectedException("(reported by the server)");
@@ -43,7 +52,8 @@ public static class VersioningApiErrors
         {
             return new VersioningException(
                 resourceKey.Substring(VersioningException.ResourceKeyPrefix.Length),
-                "reported by the server.");
+                "reported by the server.",
+                messageParameters);
         }
 
         return null;

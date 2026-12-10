@@ -3206,7 +3206,7 @@
     <value>إدارة الإصدارات غير مفعّلة لهذه الطبقة؛ احفظ بالطريقة العادية.</value>
   </data>
   <data name="message_error_versioningProposalUnderApproval" xml:space="preserve">
-    <value>مقترحك السابق لهذا المعلم بانتظار الموافقة النهائية؛ انتظر اعتماده أو إرجاعه قبل إعادة الإرسال.</value>
+    <value>مقترحك السابق للمعلم {0} بانتظار الموافقة النهائية؛ انتظر اعتماده أو إرجاعه قبل إعادة الإرسال.</value>
   </data>
   <data name="message_error_versioningConcurrentSubmission" xml:space="preserve">
     <value>عدّل إرسال آخر المعلم نفسه في اللحظة نفسها؛ حدّث وأعد المحاولة.</value>

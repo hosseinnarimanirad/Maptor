@@ -35,6 +35,34 @@ Notes:
   by hand (geography grid; no bounding box required).
 - Services (submission, review, commit, inbox, history) are in `Services/`.
 
+## Switching versioning on or off for a layer
+
+A layer is under versioning when its `VersionedLayer` row has `IsVersioningEnabled = true`.
+Every direct save asks `VersionedLayerGate` whether its layer is under versioning; if it is,
+the save is refused and the edit has to be submitted as a proposal.
+
+The gate reads the list of enabled layers from the database and keeps it for **60 seconds**
+in each process, because it is asked on every save. So a change of the flag does not apply
+at once:
+
+| You do | During the next 60 seconds | After that |
+|---|---|---|
+| Switch a layer **on** | Direct saves are still accepted and go to the live table without review | Direct saves are refused |
+| Switch a layer **off** | Direct saves are still refused; proposals are still required | Direct saves are accepted |
+
+What to do:
+
+- If you change the flag in the database by hand, **restart the API** (or wait a minute, with
+  no editor saving to that layer meanwhile). Switching on while editors are working is the
+  case that matters: a save in that minute skips review.
+- If your own code changes the flag, call `VersionedLayerGate.InvalidateCache()` right after
+  the change. It clears the list of the process it runs in; other API processes still wait
+  up to 60 seconds.
+
+When the list cannot be read (a timeout, a dropped connection), the gate does not open: it
+keeps judging by the last list it read, or refuses the save when it has never read one. Only
+a database without the versioning tables counts as "no layer is under versioning".
+
 ---
 [NuGet package](https://www.nuget.org/packages/IRI.Maptor.Infrastructure.Versioning/) ·
 [Report issues](https://github.com/hosseinnarimanirad/Maptor/issues) ·

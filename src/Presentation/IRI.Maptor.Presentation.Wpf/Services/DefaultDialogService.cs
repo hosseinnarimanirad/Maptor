@@ -690,7 +690,7 @@ public class DefaultDialogService : IDialogService
 
     public async Task ShowErrorMessage(DomainException exception, object? ownerWindow = null)
     {
-        var message = LocalizationManager.Instance[exception.MessageResourceKey];
+        var message = exception.GetLocalizedMessage();
 
         var title = LocalizationManager.Instance["message_error_title"];
 

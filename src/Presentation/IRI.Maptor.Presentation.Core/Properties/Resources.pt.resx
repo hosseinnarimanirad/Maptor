@@ -3206,7 +3206,7 @@
     <value>O versionamento não está ativado para esta camada; salve pelo caminho normal.</value>
   </data>
   <data name="message_error_versioningProposalUnderApproval" xml:space="preserve">
-    <value>Sua proposta anterior para esta feição aguarda a aprovação final; espere a confirmação ou a devolução antes de reenviar.</value>
+    <value>Sua proposta anterior para a feição {0} aguarda a aprovação final; espere a confirmação ou a devolução antes de reenviar.</value>
   </data>
   <data name="message_error_versioningConcurrentSubmission" xml:space="preserve">
     <value>Outro envio alterou a mesma feição no mesmo momento; atualize e tente novamente.</value>

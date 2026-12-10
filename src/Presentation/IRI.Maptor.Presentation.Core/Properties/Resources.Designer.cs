@@ -6604,7 +6604,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Your earlier proposal for this feature is awaiting final approval; wait for its commit or return before resubmitting..
+        ///   Looks up a localized string similar to Your earlier proposal for feature {0} is awaiting final approval; wait for its commit or return before resubmitting..
         /// </summary>
         public static string message_error_versioningProposalUnderApproval {
             get {

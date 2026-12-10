@@ -26,6 +26,7 @@ public static class HttpTransport
     {
         public string? ResourceKey { get; set; }
         public string? Code { get; set; }
+        public object[]? Parameters { get; set; }
     }
 
     public static Task<Response<T>> GetAsync<T>(
@@ -499,6 +500,7 @@ public static class HttpTransport
                  !string.IsNullOrWhiteSpace(parsed.Detail) ||
                  parsed.Status.HasValue))
             {
+                parsed.Parameters = ToTexts(parsed.Parameters);
                 return parsed;
             }
         }
@@ -514,7 +516,8 @@ public static class HttpTransport
                 return new ProblemDetails
                 {
                     Title = apiError?.Error?.Code,
-                    Detail = apiError?.Error?.ResourceKey
+                    Detail = apiError?.Error?.ResourceKey,
+                    Parameters = ToTexts(apiError?.Error?.Parameters)
                 };
             }
         }
@@ -524,6 +527,12 @@ public static class HttpTransport
 
         return null;
     }
+
+    // Message parameters arrive as JSON elements; the client only puts them into a text.
+    private static object[]? ToTexts(object[]? parameters)
+        => parameters is null || parameters.Length == 0
+            ? null
+            : parameters.Select(p => (object)(p?.ToString() ?? string.Empty)).ToArray();
 
     private static string GetDefaultTitle(HttpStatusCode statusCode, string? reasonPhrase)
     {

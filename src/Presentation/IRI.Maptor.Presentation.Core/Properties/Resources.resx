@@ -1916,7 +1916,7 @@
     <value>Versioning is not enabled for this layer; save through the normal path.</value>
   </data>
   <data name="message_error_versioningProposalUnderApproval" xml:space="preserve">
-    <value>Your earlier proposal for this feature is awaiting final approval; wait for its commit or return before resubmitting.</value>
+    <value>Your earlier proposal for feature {0} is awaiting final approval; wait for its commit or return before resubmitting.</value>
   </data>
   <data name="message_error_versioningConcurrentSubmission" xml:space="preserve">
     <value>Another submission touched the same feature at the same moment; refresh and retry.</value>

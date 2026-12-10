@@ -56,4 +56,12 @@ public class ProblemDetails
     [JsonPropertyName("instance")]
     [JsonPropertyOrder(-1)]
     public string? Instance { get; set; }
+
+    //
+    // Summary:
+    //     Values for the placeholders of the localized message that Detail names (not
+    //     part of RFC 7807): e.g. the id of the feature the error is about.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("parameters")]
+    public object[]? Parameters { get; set; }
 }

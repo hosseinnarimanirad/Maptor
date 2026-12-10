@@ -1882,7 +1882,7 @@
     <value>نسخه‌بندی برای این لایه فعال نیست؛ از مسیر عادی ذخیره کنید.</value>
   </data>
   <data name="message_error_versioningProposalUnderApproval" xml:space="preserve">
-    <value>پیشنهاد قبلی شما برای این عارضه در انتظار تأیید نهایی است؛ تا تثبیت یا بازگشت آن صبر کنید.</value>
+    <value>پیشنهاد قبلی شما برای عارضه {0} در انتظار تأیید نهایی است؛ تا تثبیت یا بازگشت آن صبر کنید.</value>
   </data>
   <data name="message_error_versioningConcurrentSubmission" xml:space="preserve">
     <value>ارسال هم‌زمان دیگری روی همین عارضه انجام شد؛ به‌روزرسانی کرده و دوباره تلاش کنید.</value>

@@ -143,11 +143,12 @@ public class Versioning_StaleAndQueueScenarioTest : VersioningScenarioTestBase
     });
 
     /// <summary>
-    /// Known issue (B10): one feature that is already with the approver refuses the editor's whole session,
-    /// the other features in it included. The edits stay on the map, unsaved.
+    /// A session is sent whole or not at all: one feature that is already with the approver refuses the
+    /// editor's whole session, the other features in it included. The edits stay on the map, unsaved, and
+    /// the message names the feature that is in the way, so the editor knows which edit to undo.
     /// </summary>
     [SqlServerFact]
-    public void KnownIssue_OneFeatureWithTheApprover_RefusesTheWholeSession() => Scenario(async host =>
+    public void OneFeatureWithTheApprover_RefusesTheWholeSession_AndNamesTheFeature() => Scenario(async host =>
     {
         await SubmitRenameAsync(host, Erik, 2, "Main 02 / Erik");
         await ReviewAndSelectAsync(host, Rosa, 2, Erik);
@@ -160,6 +161,8 @@ public class Versioning_StaleAndQueueScenarioTest : VersioningScenarioTestBase
         var refused = await Assert.ThrowsAsync<VersioningException>(() => layer.SubmitAsync("two pipes"));
 
         Assert.Equal("ProposalUnderApproval", refused.Code);
+        Assert.Equal("2", Assert.Single(refused.MessageResourceParameters!).ToString());
+        Assert.Contains("feature 2 ", IRI.Maptor.Extensions.DomainExceptionExtensions.GetLocalizedMessage(refused));
         Assert.True(layer.Source.HasPendingChanges);
         Assert.Equal(2, layer.Versioned.CountPendingChanges());
         Assert.Single(await ProposalsAsync(host));

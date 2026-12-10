@@ -68,7 +68,7 @@ public class VersioningWebDataSource : WebApiDataSource, IVersionedEditTarget
                 _parameters.HttpClient);
 
             if (!response.IsSuccess || response.Result is null)
-                throw VersioningApiErrors.ToException(response.Error?.Title, response.Error?.Detail)
+                throw VersioningApiErrors.ToException(response.Error?.Title, response.Error?.Detail, response.Error?.Parameters)
                     ?? new Exception(response.Error?.Detail ?? response.Error?.Title ?? "Version session submission failed.");
 
             LastSubmissionResult = response.Result;

@@ -3206,7 +3206,7 @@
     <value>El control de versiones no está habilitado para esta capa; guarde por la vía normal.</value>
   </data>
   <data name="message_error_versioningProposalUnderApproval" xml:space="preserve">
-    <value>Su propuesta anterior para esta entidad espera la aprobación final; espere a que se confirme o se devuelva antes de volver a enviarla.</value>
+    <value>Su propuesta anterior para la entidad {0} espera la aprobación final; espere a que se confirme o se devuelva antes de volver a enviarla.</value>
   </data>
   <data name="message_error_versioningConcurrentSubmission" xml:space="preserve">
     <value>Otro envío modificó la misma entidad en el mismo momento; actualice e inténtelo de nuevo.</value>

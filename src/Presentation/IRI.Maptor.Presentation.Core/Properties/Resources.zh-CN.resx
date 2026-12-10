@@ -3206,7 +3206,7 @@
     <value>此图层未启用版本管理；请按常规方式保存。</value>
   </data>
   <data name="message_error_versioningProposalUnderApproval" xml:space="preserve">
-    <value>您之前对此要素的提案正在等待最终审批；请等其入库或退回后再重新提交。</value>
+    <value>您之前对要素 {0} 的提案正在等待最终审批；请等其入库或退回后再重新提交。</value>
   </data>
   <data name="message_error_versioningConcurrentSubmission" xml:space="preserve">
     <value>另一次提交在同一时刻涉及了同一要素；请刷新后重试。</value>

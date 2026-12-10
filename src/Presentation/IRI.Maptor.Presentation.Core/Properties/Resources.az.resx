@@ -3206,7 +3206,7 @@
     <value>Bu lay üçün versiyalaşdırma aktiv deyil; adi yolla saxlayın.</value>
   </data>
   <data name="message_error_versioningProposalUnderApproval" xml:space="preserve">
-    <value>Bu obyekt üçün əvvəlki təklifiniz son təsdiqi gözləyir; yenidən göndərməzdən əvvəl onun təsdiqlənməsini və ya geri qaytarılmasını gözləyin.</value>
+    <value>{0} obyekti üçün əvvəlki təklifiniz son təsdiqi gözləyir; yenidən göndərməzdən əvvəl onun təsdiqlənməsini və ya geri qaytarılmasını gözləyin.</value>
   </data>
   <data name="message_error_versioningConcurrentSubmission" xml:space="preserve">
     <value>Başqa bir göndəriş eyni anda eyni obyektə toxundu; yeniləyin və yenidən cəhd edin.</value>

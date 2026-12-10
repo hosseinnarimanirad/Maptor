@@ -90,7 +90,7 @@ public sealed class SampleApi : IAsyncDisposable
         }
         catch (DomainException ex)
         {
-            await WriteErrorAsync(context, StatusCodes.Status400BadRequest, ex.GetType().Name, ex.MessageResourceKey, ex.Message);
+            await WriteErrorAsync(context, StatusCodes.Status400BadRequest, ex.GetType().Name, ex.MessageResourceKey, ex.Message, ex.MessageResourceParameters);
         }
         catch (Exception ex)
         {
@@ -98,12 +98,12 @@ public sealed class SampleApi : IAsyncDisposable
         }
     }
 
-    private static Task WriteErrorAsync(HttpContext context, int status, string title, string detail, string technical)
+    private static Task WriteErrorAsync(HttpContext context, int status, string title, string detail, string technical, object[]? parameters = null)
     {
         context.Response.Clear();
         context.Response.StatusCode = status;
 
-        return context.Response.WriteAsJsonAsync(new { title, detail, status, technical });
+        return context.Response.WriteAsJsonAsync(new { title, detail, status, technical, parameters });
     }
 
     private sealed class SampleAccessDeniedException : Exception

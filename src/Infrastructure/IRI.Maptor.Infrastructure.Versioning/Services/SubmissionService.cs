@@ -316,7 +316,7 @@ public static class SubmissionService
             return null;
 
         if (!VersioningGuards.CanWithdrawProposal(existing.State, existing.Competition!.State))
-            throw new VersioningException("ProposalUnderApproval", $"you already have a proposal for feature {dto.TargetFeatureId} in a resolved competition; wait for its commit or return before resubmitting.");
+            throw new VersioningException("ProposalUnderApproval", $"you already have a proposal for feature {dto.TargetFeatureId} in a resolved competition; wait for its commit or return before resubmitting.", [dto.TargetFeatureId.Value]);
 
         existing.State = ProposalState.Withdrawn;
         existing.WithdrawCause = WithdrawCause.Superseded;

@@ -10,5 +10,23 @@ namespace IRI.Maptor.Extensions;
 
 public static class DomainExceptionExtensions
 {
-    public static string GetLocalizedMessage(this DomainException exception) => LocalizationManager.Instance[exception.MessageResourceKey];
+    /// <summary>The exception's message in the current language, with its parameters (if any) put into the placeholders.</summary>
+    public static string GetLocalizedMessage(this DomainException exception)
+    {
+        var message = LocalizationManager.Instance[exception.MessageResourceKey];
+
+        var parameters = exception.MessageResourceParameters;
+
+        if (parameters is null || parameters.Length == 0 || string.IsNullOrEmpty(message))
+            return message;
+
+        try
+        {
+            return string.Format(message, parameters);
+        }
+        catch (FormatException)
+        {
+            return message;
+        }
+    }
 }
