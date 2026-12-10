@@ -7,6 +7,10 @@ mistakes are planted in it. No base map and no data file.
 
 ![Topology](screenshot.png)
 
+The same in a 75-second video:
+
+https://github.com/user-attachments/assets/3d0b4597-1fdb-4e0c-9c64-9c73172dc020
+
 ## What it shows
 
 - **Rules** lists the rule set: five rules over five layers. Every rule starts switched off; switch on the ones to
