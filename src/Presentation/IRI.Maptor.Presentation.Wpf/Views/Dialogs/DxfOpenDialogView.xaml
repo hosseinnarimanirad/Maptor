@@ -98,30 +98,9 @@
                                     Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Normal}"/>
 
                 <ToggleButton Grid.Column="2" IsChecked="{Binding IsNorthHemisphere, Mode=TwoWay}"
-                              Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}"  FlowDirection="LeftToRight"
+                              Style="{StaticResource IRI.Maptor.Styles.ToggleButton.Hemisphere}"
                               ToolTip="{Binding [dialog_dxfOpen_hemisphereTooltip], Source={StaticResource Localization}}"
-                              AutomationProperties.Name="{Binding [dialog_dxfOpen_hemisphereTooltip], Source={StaticResource Localization}}">
-                    <iconPacks:PackIconPhosphorIcons Kind="CircleHalfFill" RenderTransformOrigin="0.5,0.5">
-                        <iconPacks:PackIconPhosphorIcons.Style>
-                            <Style TargetType="iconPacks:PackIconPhosphorIcons" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}">
-                                <Setter Property="RenderTransform">
-                                    <Setter.Value>
-                                        <RotateTransform Angle="-90"/>
-                                    </Setter.Value>
-                                </Setter>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsNorthHemisphere}" Value="False">
-                                        <Setter Property="RenderTransform">
-                                            <Setter.Value>
-                                                <RotateTransform Angle="90"/>
-                                            </Setter.Value>
-                                        </Setter>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </iconPacks:PackIconPhosphorIcons.Style>
-                    </iconPacks:PackIconPhosphorIcons>
-                </ToggleButton>
+                              AutomationProperties.Name="{Binding [dialog_dxfOpen_hemisphereTooltip], Source={StaticResource Localization}}"/>
             </Grid>
         </Border>
 

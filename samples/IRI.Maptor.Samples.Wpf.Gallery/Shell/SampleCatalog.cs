@@ -19,6 +19,7 @@ using IRI.Maptor.Samples.Wpf.Gallery.Samples.Measurement;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.SatellitePosition;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.Snapping;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.ThemeAndControls;
+using IRI.Maptor.Samples.Wpf.Gallery.Samples.Topology;
 
 namespace IRI.Maptor.Samples.Wpf.Gallery.Shell;
 
@@ -77,6 +78,10 @@ public static class SampleCatalog
         new("Tools", "Snapping",
             "Points jump onto line ends, vertices, intersections, midpoints and edges while you draw, measure or edit; a marker says which. A made-up neighbourhood has a clear spot for each.",
             "Snapping", () => new SnappingSample(), PackIconMaterialKind.Magnet),
+
+        new("Tools", "Topology",
+            "Rules say what right data looks like: valves on mains, pipes that meet, parcels without overlaps or gaps. Check a made-up network, see every issue on the map, and preview a fix before you apply it.",
+            "Topology", () => new TopologySample(), PackIconMaterialKind.VectorPolylineRemove),
 
         new("Tools", "Measurement",
             "Measure lengths and areas interactively; SketchBarView offers finish/undo/cancel while a sketch is in progress.",

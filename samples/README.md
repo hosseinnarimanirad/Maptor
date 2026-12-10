@@ -41,6 +41,7 @@ base-map provider, so the WPF samples need internet access to show a background 
 | [Drawing and drawing legend](IRI.Maptor.Samples.Wpf.Gallery/Samples/DrawingLegend/README.md) | Draw commands, `MapDrawingLegendView`, `SketchBarView` |
 | [Edit geometry](IRI.Maptor.Samples.Wpf.Gallery/Samples/EditGeometry/README.md) | Editing, snapping, guides, cursor box, `MapDrawingLegendView` |
 | [Snapping](IRI.Maptor.Samples.Wpf.Gallery/Samples/Snapping/README.md) | The five snap kinds and their markers, choosing the layers, a map with no base map |
+| [Topology](IRI.Maptor.Samples.Wpf.Gallery/Samples/Topology/README.md) | A rule set as data, the Rules, Check and Issues panels beside the map, issues drawn on the map, fixes with a preview |
 | [Measurement](IRI.Maptor.Samples.Wpf.Gallery/Samples/Measurement/README.md) | `MeasureLengthCommand`, `MeasureAreaCommand` |
 | [Identify](IRI.Maptor.Samples.Wpf.Gallery/Samples/Identify/README.md) | `IdentifyModeCommand`, the Identify results window, overlapping layers |
 | [Delaunay and Voronoi](IRI.Maptor.Samples.Wpf.Gallery/Samples/DelaunayVoronoi/README.md) | `DelaunayTriangulation`, `VoronoiDiagram`, clipping unbounded cells, toggling layer visibility |

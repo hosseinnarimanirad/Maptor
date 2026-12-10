@@ -1,0 +1,125 @@
+<UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.Topology.TopologySample"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
+             xmlns:models="clr-namespace:IRI.Maptor.Presentation.Wpf.Models;assembly=IRI.Maptor.Presentation.Wpf"
+             Loaded="OnLoaded">
+
+    <!-- The Maptor screen grammar: light cards on the grey canvas, 6 px apart. The tools sit above the map; the three
+         topology panels share the place beside it, one at a time. -->
+    <Border>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="300" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ============================== tools ============================== -->
+            <!-- the three steps in the order they are taken; a button is tinted while its panel is open -->
+            <Border Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+                <WrapPanel>
+                    <TextBlock Text="Topology" Style="{StaticResource SampleToolGroupLabel}" />
+                    <Button x:Name="rulesButton" Click="OnRules" Tag="{Binding IsOpen, ElementName=rulesPanel}" Style="{StaticResource SampleToolButton}"
+                            ToolTip="Choose the rules to check, and their distances">
+                        <StackPanel Orientation="Horizontal">
+                            <iconPacks:PackIconMaterial Kind="TuneVariant" Style="{StaticResource SampleToolIcon}" />
+                            <TextBlock Text="Rules" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="checkButton" Click="OnCheck" Tag="{Binding IsOpen, ElementName=checkPanel}" Style="{StaticResource SampleToolButton}"
+                            ToolTip="Check the layers against the rules that are switched on">
+                        <StackPanel Orientation="Horizontal">
+                            <iconPacks:PackIconMaterial Kind="CheckDecagram" Style="{StaticResource SampleToolIcon}" />
+                            <TextBlock Text="Check" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="issuesButton" Click="OnIssues" Tag="{Binding IsOpen, ElementName=issuesPanel}" Style="{StaticResource SampleToolButton}"
+                            ToolTip="The issues the last check found, and a fix for each"
+                            IsEnabled="False">
+                        <StackPanel Orientation="Horizontal">
+                            <iconPacks:PackIconMaterial Kind="FormatListChecks" Style="{StaticResource SampleToolIcon}" />
+                            <TextBlock Text="Issues" />
+                        </StackPanel>
+                    </Button>
+
+                    <Separator Style="{StaticResource SampleToolSeparator}" />
+
+                    <Button x:Name="overlayButton" Click="OnShowOnMap" Tag="True" Style="{StaticResource SampleToolButton}"
+                            ToolTip="Draw the issues on the map, coloured by how serious they are">
+                        <StackPanel Orientation="Horizontal">
+                            <iconPacks:PackIconMaterial Kind="MapMarkerAlertOutline" Style="{StaticResource SampleToolIcon}" />
+                            <TextBlock Text="Show on map" />
+                        </StackPanel>
+                    </Button>
+
+                    <Separator Style="{StaticResource SampleToolSeparator}" />
+
+                    <Button x:Name="startOverButton" Click="OnStartOver" Style="{StaticResource SampleToolButton}"
+                            ToolTip="Put the mistakes back and forget the last check">
+                        <StackPanel Orientation="Horizontal">
+                            <iconPacks:PackIconMaterial Kind="Restart" Style="{StaticResource SampleToolIcon}" />
+                            <TextBlock Text="Start over" />
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+            </Border>
+
+            <!-- ============================== the map ============================== -->
+            <!-- no base map: the frame's colour is the land the scene is drawn on -->
+            <Border Grid.Row="1" Style="{StaticResource SampleMapFrame}" Background="#F4F1EA">
+                <Grid>
+                    <maptor:MapViewer x:Name="map" MapAction="{Binding MapAction, Mode=OneWay}" />
+
+                    <!-- what the page is about, over the corner of the first parcel's neighbour-free side -->
+                    <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8" Padding="10,6,8,6"
+                            Style="{StaticResource SampleMapReadout}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="A network with nine mistakes" FontWeight="SemiBold" VerticalAlignment="Center"
+                                       FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}" />
+                            <maptor:InfoTip VerticalAlignment="Center" Margin="10,0,0,0"
+                                            Title="Topology"
+                                            Text="The map looks right, and it is not. Switch on rules, check, and go through the issues: each one is drawn on the map, and most come with a fix you can preview before you apply it."
+                                            Footer="A fix changes the layer in memory, as an edit would. Start over puts the mistakes back.">
+                                <maptor:InfoTip.Examples>
+                                    <models:InfoTipExampleCollection>
+                                        <models:InfoTipExample Label="Valves" Value="two stand beside their main" />
+                                        <models:InfoTipExample Label="Service pipes" Value="two stop short, one runs past" />
+                                        <models:InfoTipExample Label="Meters" Value="one was entered twice" />
+                                        <models:InfoTipExample Label="Parcels" Value="one overlap, two gaps" />
+                                    </models:InfoTipExampleCollection>
+                                </maptor:InfoTip.Examples>
+                            </maptor:InfoTip>
+                        </StackPanel>
+                    </Border>
+
+                    <maptor:Scalebar HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8"
+                                     CurrentScale="{Binding MapScale_CurrentPoint}"
+                                     ZoomLevel="{Binding NearestGoogleZoomLevel}"
+                                     ShowScaleValue="True" ShowZoomLevel="True" />
+                </Grid>
+            </Border>
+
+            <!-- ============================== the panels ============================== -->
+            <!-- Maptor's own panels and views, as an application hosts them. Each is a direct child of the grid: a panel
+                 measures the widest it may be against its parent. -->
+            <maptor:MapSidePanel x:Name="rulesPanel" Grid.Column="1" Grid.RowSpan="2" PreferredWidth="380" IconKind="TuneVariant"
+                                 Title="{Binding [topology_panel_rulesTitle], Source={StaticResource Localization}}">
+                <maptor:TopologyRulesPanelView />
+            </maptor:MapSidePanel>
+            <maptor:MapSidePanel x:Name="checkPanel" Grid.Column="1" Grid.RowSpan="2" PreferredWidth="380" IconKind="CheckDecagram"
+                                 Title="{Binding [topology_panel_checkTitle], Source={StaticResource Localization}}">
+                <maptor:TopologyCheckPanelView />
+            </maptor:MapSidePanel>
+            <maptor:MapSidePanel x:Name="issuesPanel" Grid.Column="1" Grid.RowSpan="2" PreferredWidth="380" IconKind="FormatListChecks"
+                                 ScrollsContent="False"
+                                 Title="{Binding [topology_panel_issuesTitle], Source={StaticResource Localization}}">
+                <maptor:TopologyIssuesPanelView />
+            </maptor:MapSidePanel>
+        </Grid>
+    </Border>
+</UserControl>

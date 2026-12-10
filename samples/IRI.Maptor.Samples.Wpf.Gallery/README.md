@@ -22,6 +22,7 @@ with a README that explains it and links to the source.
 | Drawing and drawing legend | [Samples/DrawingLegend](Samples/DrawingLegend/README.md) | Draw commands, `MapDrawingLegendView`, `SketchBarView` |
 | Edit geometry | [Samples/EditGeometry](Samples/EditGeometry/README.md) | Editing, snapping, guides, cursor box, `MapDrawingLegendView` |
 | Snapping | [Samples/Snapping](Samples/Snapping/README.md) | The five snap kinds and their markers, choosing the layers, a map with no base map |
+| Topology | [Samples/Topology](Samples/Topology/README.md) | A rule set as data, the Rules, Check and Issues panels beside the map, issues drawn on the map, fixes with a preview |
 | Measurement | [Samples/Measurement](Samples/Measurement/README.md) | `MeasureLengthCommand`, `MeasureAreaCommand` |
 | Identify | [Samples/Identify](Samples/Identify/README.md) | `IdentifyModeCommand`, Identify results window |
 | Delaunay and Voronoi | [Samples/DelaunayVoronoi](Samples/DelaunayVoronoi/README.md) | `DelaunayTriangulation`, `VoronoiDiagram`, clipping unbounded cells |

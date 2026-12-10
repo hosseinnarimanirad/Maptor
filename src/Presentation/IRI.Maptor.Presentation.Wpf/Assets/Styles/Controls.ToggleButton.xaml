@@ -72,6 +72,37 @@
         <Setter Property="helpers:CircleButton.IsFlat" Value="True"/>
     </Style>
 
+    <!--The north/south hemisphere toggle of a UTM zone (IsChecked = north): a half-filled circle, filled
+        half up for north and half down for south, in the button's own text colour so it contrasts with
+        the button's fill. Only IsChecked, ToolTip and AutomationProperties.Name are set where it is used.-->
+    <Style x:Key="IRI.Maptor.Styles.ToggleButton.Hemisphere" TargetType="{x:Type ToggleButton}"
+           BasedOn="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}">
+        <!--north stays up in a right-to-left window-->
+        <Setter Property="FlowDirection" Value="LeftToRight"/>
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <iconPacks:PackIconPhosphorIcons x:Name="icon" Kind="CircleHalfFill" Width="24" Height="24" Margin="0"
+                                                     VerticalAlignment="Center" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5"
+                                                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}">
+                        <iconPacks:PackIconPhosphorIcons.RenderTransform>
+                            <RotateTransform Angle="-90"/>
+                        </iconPacks:PackIconPhosphorIcons.RenderTransform>
+                    </iconPacks:PackIconPhosphorIcons>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="False">
+                            <Setter TargetName="icon" Property="RenderTransform">
+                                <Setter.Value>
+                                    <RotateTransform Angle="90"/>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!--24 px instead of 32, for a toolbar under a table (see Button.CircleLight.Flat.Compact)-->
     <Style x:Key="IRI.Maptor.Styles.ToggleButton.CircleLight.Flat.Compact" TargetType="{x:Type ToggleButton}"
            BasedOn="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}">
