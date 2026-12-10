@@ -5191,4 +5191,7 @@
   <data name="layerSettings_geometry_stale" xml:space="preserve">
     <value>Katman bu denetimden sonra düzenlendi. Listeyi güncellemek için yeniden denetleyin.</value>
   </data>
+  <data name="infoTip_openGuide" xml:space="preserve">
+    <value>Kılavuzu aç</value>
+  </data>
 </root>

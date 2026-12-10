@@ -5342,4 +5342,7 @@
   <data name="layerSettings_geometry_stale" xml:space="preserve">
     <value>The layer was edited after this check. Check again to update the list.</value>
   </data>
+  <data name="infoTip_openGuide" xml:space="preserve">
+    <value>Open the guide</value>
+  </data>
 </root>

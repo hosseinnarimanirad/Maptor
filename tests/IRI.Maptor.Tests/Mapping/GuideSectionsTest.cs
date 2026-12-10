@@ -58,6 +58,52 @@ public class GuideSectionsTest
         Assert.Null(sections[0].Heading);
     });
 
+    // Page(...) with every block named after its text, spaces dropped ("A sub" becomes "Asub")
+    private static FlowDocument NamedPage(params string[] headings)
+    {
+        var document = Page(headings);
+
+        foreach (var block in document.Blocks)
+            block.Name = new TextRange(block.ContentStart, block.ContentEnd).Text.Replace(" ", string.Empty);
+
+        return document;
+    }
+
+    [Fact]
+    public void IndexOf_WithDocument_FindsTheSectionThatHoldsANamedSubheading() => WpfTestHost.Run(() =>
+    {
+        var document = NamedPage("A", "B", "C");
+        var sections = GuideSections.Find(document);
+
+        // a main heading as before
+        Assert.Equal(1, GuideSections.IndexOf(document, sections, "B"));
+
+        // any other named block: the section it is in
+        Assert.Equal(0, GuideSections.IndexOf(document, sections, "Asub"));
+        Assert.Equal(1, GuideSections.IndexOf(document, sections, "bsubbody"));
+        Assert.Equal(2, GuideSections.IndexOf(document, sections, "Cbody"));
+
+        // the title and lead, before the first heading, open the first section
+        Assert.Equal(0, GuideSections.IndexOf(document, sections, "Lead"));
+
+        Assert.Equal(-1, GuideSections.IndexOf(document, sections, "Nothing"));
+        Assert.Equal(-1, GuideSections.IndexOf(document, sections, null));
+    });
+
+    [Fact]
+    public void FindBlock_FindsByName_IgnoringCase() => WpfTestHost.Run(() =>
+    {
+        var document = NamedPage("A", "B");
+
+        var block = GuideSections.FindBlock(document, "bsub");
+
+        Assert.NotNull(block);
+        Assert.Equal("Bsub", block!.Name);
+
+        Assert.Null(GuideSections.FindBlock(document, "Nothing"));
+        Assert.Null(GuideSections.FindBlock(document, " "));
+    });
+
     [Fact]
     public void TakeSection_FirstSectionKeepsTitleAndLead_OthersStartAtTheirHeading() => WpfTestHost.Run(() =>
     {

@@ -5191,4 +5191,7 @@
   <data name="layerSettings_geometry_stale" xml:space="preserve">
     <value>اس جانچ کے بعد لیئر میں ترمیم کی گئی ہے۔ فہرست تازہ کرنے کے لیے دوبارہ جانچیں۔</value>
   </data>
+  <data name="infoTip_openGuide" xml:space="preserve">
+    <value>گائیڈ کھولیں</value>
+  </data>
 </root>

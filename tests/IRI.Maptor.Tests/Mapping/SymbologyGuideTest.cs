@@ -136,6 +136,15 @@ public class SymbologyGuideTest
         Assert.Equal(-1, GuideSections.IndexOf(englishSections, "NoSuchSection"));
         Assert.Equal(-1, GuideSections.IndexOf(englishSections, null));
 
+        // the tips beside single settings open a subheading of the Lines section by its name, in both pages
+        var line = GuideSections.IndexOf(englishSections, "Line");
+
+        foreach (var key in new[] { "LinePattern", "LineEnds", "LineTwoSymbols" })
+        {
+            Assert.Equal(line, GuideSections.IndexOf(english, englishSections, key));
+            Assert.Equal(line, GuideSections.IndexOf(persian, persianSections, key));
+        }
+
         var englishFigures = Figures(english.Blocks).ToList();
 
         Assert.Equal(englishFigures, Figures(persian.Blocks).ToList());

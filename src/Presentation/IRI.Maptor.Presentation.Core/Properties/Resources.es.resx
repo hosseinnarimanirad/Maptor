@@ -5191,4 +5191,7 @@
   <data name="layerSettings_geometry_stale" xml:space="preserve">
     <value>La capa se editó después de esta comprobación. Vuelva a comprobar para actualizar la lista.</value>
   </data>
+  <data name="infoTip_openGuide" xml:space="preserve">
+    <value>Abrir la guía</value>
+  </data>
 </root>

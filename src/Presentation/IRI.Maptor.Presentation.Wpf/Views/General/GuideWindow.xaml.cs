@@ -53,6 +53,9 @@ public partial class GuideWindow : MetroWindow
 
     private int _index;
 
+    // the named block (a subheading) to bring into view once the current section is shown; then cleared
+    private string? _anchor;
+
     private bool _fillingList;
 
     private GuideWindow(string source, Func<string?> title)
@@ -76,8 +79,9 @@ public partial class GuideWindow : MetroWindow
 
     /// <summary>
     /// As <see cref="Open(string, Func{string?}, Window?)"/>, on the section whose heading is named
-    /// <paramref name="section"/> (see <see cref="GuideSections.IndexOf"/>); a name the page does not have, or none,
-    /// leaves the window where it is (a new one starts at the top).
+    /// <paramref name="section"/>, or that holds the block (a subheading) of that name, which is then scrolled into
+    /// view (see <see cref="GuideSections.IndexOf(FlowDocument, IReadOnlyList{GuideSection}, string?)"/>); a name the
+    /// page does not have, or none, leaves the window where it is (a new one starts at the top).
     /// </summary>
     public static bool Open(string source, Func<string?> title, Window? owner, string? section)
     {
@@ -107,7 +111,8 @@ public partial class GuideWindow : MetroWindow
         else
             window.WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
-        window._index = Math.Max(0, GuideSections.IndexOf(GuideSections.Find(document), section));
+        window._index = Math.Max(0, GuideSections.IndexOf(document, GuideSections.Find(document), section));
+        window._anchor = section;
 
         window.Show(document);
 
@@ -182,10 +187,21 @@ public partial class GuideWindow : MetroWindow
     // through the contents list, so the list and the page move together
     private void GoTo(string? section)
     {
-        var index = GuideSections.IndexOf(_sections, section);
-
-        if (index < 0 || _sections.Count < 2)
+        if (_wholePage is null)
             return;
+
+        var index = GuideSections.IndexOf(_wholePage, _sections, section);
+
+        if (index < 0)
+            return;
+
+        _anchor = section;
+
+        if (_sections.Count < 2)
+        {
+            ShowCurrent();
+            return;
+        }
 
         if (contentsList.SelectedIndex == index)
             ShowCurrent();
@@ -249,12 +265,20 @@ public partial class GuideWindow : MetroWindow
 
         footer.Visibility = whole ? Visibility.Collapsed : Visibility.Visible;
 
+        var anchor = _anchor;
+
+        _anchor = null;
+
         if (whole)
         {
             if (!ReferenceEquals(viewer.Document, _wholePage))
                 viewer.Document = _wholePage;
 
-            if (_sections.Count > 1)
+            var target = GuideSections.FindBlock(_wholePage, anchor);
+
+            if (target is not null)
+                JumpTo(target);
+            else if (_sections.Count > 1)
                 JumpTo(_index == 0 ? _wholePage.Blocks.FirstBlock : _sections[_index].Heading);
 
             return;
@@ -271,6 +295,12 @@ public partial class GuideWindow : MetroWindow
         Prepare(page);
 
         viewer.Document = page;
+
+        // a subheading inside the section: scrolled to; the section's own heading is already at the top
+        var subheading = GuideSections.FindBlock(page, anchor);
+
+        if (subheading is not null && !ReferenceEquals(subheading, page.Blocks.FirstBlock))
+            JumpTo(subheading);
 
         previousButton.Visibility = _index > 0 ? Visibility.Visible : Visibility.Hidden;
         nextButton.Visibility = _index < _sections.Count - 1 ? Visibility.Visible : Visibility.Hidden;

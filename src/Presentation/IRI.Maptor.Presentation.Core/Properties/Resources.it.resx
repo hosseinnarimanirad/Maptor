@@ -5191,4 +5191,7 @@
   <data name="layerSettings_geometry_stale" xml:space="preserve">
     <value>Il livello è stato modificato dopo questo controllo. Controlla di nuovo per aggiornare l'elenco.</value>
   </data>
+  <data name="infoTip_openGuide" xml:space="preserve">
+    <value>Apri la guida</value>
+  </data>
 </root>

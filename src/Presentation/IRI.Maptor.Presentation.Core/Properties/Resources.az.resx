@@ -5191,4 +5191,7 @@
   <data name="layerSettings_geometry_stale" xml:space="preserve">
     <value>Bu yoxlamadan sonra qat redaktə olunub. Siyahını yeniləmək üçün yenidən yoxlayın.</value>
   </data>
+  <data name="infoTip_openGuide" xml:space="preserve">
+    <value>Bələdçini aç</value>
+  </data>
 </root>

@@ -5191,4 +5191,7 @@
   <data name="layerSettings_geometry_stale" xml:space="preserve">
     <value>Շերտը խմբագրվել է այս ստուգումից հետո։ Ցանկը թարմացնելու համար նորից ստուգեք։</value>
   </data>
+  <data name="infoTip_openGuide" xml:space="preserve">
+    <value>Բացել ուղեցույցը</value>
+  </data>
 </root>

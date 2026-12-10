@@ -5250,4 +5250,7 @@
   <data name="layerSettings_geometry_stale" xml:space="preserve">
     <value>لایه پس از این بررسی ویرایش شده است. برای به‌روز شدن فهرست، دوباره بررسی کنید.</value>
   </data>
+  <data name="infoTip_openGuide" xml:space="preserve">
+    <value>باز کردن راهنما</value>
+  </data>
 </root>

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -21,6 +22,8 @@ namespace IRI.Maptor.Presentation.Wpf.Controls;
 /// <para>With <see cref="ExampleCommand"/> set, each example is a button: clicking runs the command with
 /// <see cref="InfoTipExample.Value"/> and closes the pop-up (e.g. to fill the input). Without it the
 /// examples are plain text.</para>
+/// <para>With <see cref="GuideSource"/> set, the pop-up ends with an "Open the guide" button: the short answer here,
+/// the long one in the guide window, opened on the part that explains this input (<see cref="GuideSection"/>).</para>
 /// <para>The lightbulb, not an "i": an "i" is the Identify tool's symbol.</para>
 /// </remarks>
 public partial class InfoTip : UserControl
@@ -85,6 +88,44 @@ public partial class InfoTip : UserControl
     public static readonly DependencyProperty FooterProperty =
         DependencyProperty.Register(nameof(Footer), typeof(string), typeof(InfoTip), new PropertyMetadata(null));
 
+    /// <summary>
+    /// A guide that explains the input at length (a <see cref="GuideWindow"/> base path, as for
+    /// <see cref="GuideButton.Source"/>). When set, the pop-up ends with a button that closes it and opens the guide
+    /// on <see cref="GuideSection"/>. Optional.
+    /// </summary>
+    public string? GuideSource
+    {
+        get => (string?)GetValue(GuideSourceProperty);
+        set => SetValue(GuideSourceProperty, value);
+    }
+
+    public static readonly DependencyProperty GuideSourceProperty =
+        DependencyProperty.Register(nameof(GuideSource), typeof(string), typeof(InfoTip), new PropertyMetadata(null));
+
+    /// <summary>
+    /// Where the guide opens: the name of a heading or a subheading of its page (see
+    /// <see cref="GuideSections.IndexOf(System.Windows.Documents.FlowDocument, IReadOnlyList{GuideSection}, string?)"/>).
+    /// Empty: the top.
+    /// </summary>
+    public string? GuideSection
+    {
+        get => (string?)GetValue(GuideSectionProperty);
+        set => SetValue(GuideSectionProperty, value);
+    }
+
+    public static readonly DependencyProperty GuideSectionProperty =
+        DependencyProperty.Register(nameof(GuideSection), typeof(string), typeof(InfoTip), new PropertyMetadata(null));
+
+    /// <summary>The guide window's title, usually the tool's name; bind it to a key, as for <see cref="GuideButton.Title"/>.</summary>
+    public string? GuideTitle
+    {
+        get => (string?)GetValue(GuideTitleProperty);
+        set => SetValue(GuideTitleProperty, value);
+    }
+
+    public static readonly DependencyProperty GuideTitleProperty =
+        DependencyProperty.Register(nameof(GuideTitle), typeof(string), typeof(InfoTip), new PropertyMetadata(null));
+
     /// <summary>Whether the pop-up is open.</summary>
     public bool IsOpen
     {
@@ -126,6 +167,17 @@ public partial class InfoTip : UserControl
         IsOpen = false;
 
         command.Execute(example.Value);
+    }
+
+    // the pop-up closes first: the guide window takes the focus, and an open pop-up would stay over it
+    private void GuideButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(GuideSource))
+            return;
+
+        IsOpen = false;
+
+        GuideWindow.Open(GuideSource, () => GuideTitle, Window.GetWindow(this), GuideSection);
     }
 
     private void Popup_KeyDown(object sender, KeyEventArgs e)

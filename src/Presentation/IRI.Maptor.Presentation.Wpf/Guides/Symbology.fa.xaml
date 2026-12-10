@@ -45,7 +45,7 @@
         </TableRowGroup>
     </Table>
 
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">الگو</Paragraph>
+    <Paragraph Name="LinePattern" Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">الگو</Paragraph>
     <Paragraph><Bold>الگوی خط‌چین</Bold> ردیفی از عددهاست که جفت‌جفت خوانده می‌شوند: طول یک تکه خط و سپس طول فاصلهٔ پس از آن. یکی از الگوهای آماده را از فهرست بردارید یا الگوی خودتان را بنویسید. کادر خالی یعنی خط پیوسته.</Paragraph>
     <Table>
         <Table.Columns>
@@ -72,7 +72,7 @@
     </Section>
     <Paragraph><Bold>جابه‌جایی الگو</Bold> آغاز الگو را به همان اندازه در امتداد خط جلو می‌برد. وقتی دو خطِ خط‌چین روی هم افتاده‌اند و باید تکه‌هایشان یک‌درمیان دیده شود به کار می‌آید.</Paragraph>
 
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">انتها و گوشه‌ها</Paragraph>
+    <Paragraph Name="LineEnds" Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">انتها و گوشه‌ها</Paragraph>
     <Paragraph>این دو تنظیم روی خط‌های پهن دیده می‌شوند؛ روی خطِ ۱ یا ۲ پیکسلی تفاوتی به چشم نمی‌آید.</Paragraph>
     <Table>
         <Table.Columns>
@@ -99,7 +99,7 @@
         </TableRowGroup>
     </Table>
 
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">دو خط در یک قاعده</Paragraph>
+    <Paragraph Name="LineTwoSymbols" Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">دو خط در یک قاعده</Paragraph>
     <Table>
         <Table.Columns>
             <TableColumn Width="270"/>

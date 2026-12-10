@@ -44,7 +44,7 @@
         </TableRowGroup>
     </Table>
 
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Pattern</Paragraph>
+    <Paragraph Name="LinePattern" Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Pattern</Paragraph>
     <Paragraph><Bold>Dash pattern</Bold> is a row of numbers read in pairs: the length of a dash, then the length of the gap after it. Choose a ready pattern from the list or type your own. An empty box is a solid line.</Paragraph>
     <Table>
         <Table.Columns>
@@ -71,7 +71,7 @@
     </Section>
     <Paragraph><Bold>Pattern offset</Bold> moves the start of the pattern along the line by that length. It matters when two dashed lines lie on each other and their dashes should alternate.</Paragraph>
 
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Ends and corners</Paragraph>
+    <Paragraph Name="LineEnds" Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Ends and corners</Paragraph>
     <Paragraph>These two settings show on wide lines; on a line of 1 or 2 pixels they make no visible difference.</Paragraph>
     <Table>
         <Table.Columns>
@@ -98,7 +98,7 @@
         </TableRowGroup>
     </Table>
 
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Two lines in one rule</Paragraph>
+    <Paragraph Name="LineTwoSymbols" Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Two lines in one rule</Paragraph>
     <Table>
         <Table.Columns>
             <TableColumn Width="270"/>

@@ -5191,4 +5191,7 @@
   <data name="layerSettings_geometry_stale" xml:space="preserve">
     <value>इस जाँच के बाद लेयर संपादित की गई है। सूची अद्यतन करने के लिए दोबारा जाँचें।</value>
   </data>
+  <data name="infoTip_openGuide" xml:space="preserve">
+    <value>गाइड खोलें</value>
+  </data>
 </root>

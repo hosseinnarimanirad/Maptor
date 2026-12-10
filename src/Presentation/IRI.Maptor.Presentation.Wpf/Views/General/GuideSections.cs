@@ -57,6 +57,51 @@ public static class GuideSections
     }
 
     /// <summary>
+    /// As <see cref="IndexOf(IReadOnlyList{GuideSection}, string?)"/>, but <paramref name="key"/> may also name any
+    /// other block of <paramref name="document"/> (a subheading, say): then it is the index of the section that holds
+    /// that block. <paramref name="sections"/> must be <see cref="Find"/> of <paramref name="document"/>. -1 for none.
+    /// </summary>
+    public static int IndexOf(FlowDocument document, IReadOnlyList<GuideSection> sections, string? key)
+    {
+        var index = IndexOf(sections, key);
+
+        if (index >= 0)
+            return index;
+
+        var block = FindBlock(document, key);
+
+        if (block is null)
+            return -1;
+
+        var all = document.Blocks.ToList();
+
+        var at = all.IndexOf(block);
+
+        // the last section whose heading comes before the block; blocks before the first heading open section 0
+        for (int i = sections.Count - 1; i > 0; i--)
+        {
+            var heading = sections[i].Heading;
+
+            if (heading is not null && all.IndexOf(heading) < at)
+                return i;
+        }
+
+        return 0;
+    }
+
+    /// <summary>
+    /// The top-level block of <paramref name="document"/> named <paramref name="key"/> (its <c>Name</c>; case is
+    /// ignored), or null. What a lamp names to open the guide on a subheading rather than on a whole section.
+    /// </summary>
+    public static Block? FindBlock(FlowDocument document, string? key)
+    {
+        if (string.IsNullOrWhiteSpace(key))
+            return null;
+
+        return document.Blocks.FirstOrDefault(b => string.Equals(b.Name, key, System.StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>
     /// Moves the blocks of section <paramref name="index"/> (as found by <see cref="Find"/>) out of
     /// <paramref name="document"/> into a new page that shares its resources. The source document is consumed:
     /// split a fresh copy for each section.

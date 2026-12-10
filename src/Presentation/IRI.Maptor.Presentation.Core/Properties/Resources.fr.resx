@@ -5191,4 +5191,7 @@
   <data name="layerSettings_geometry_stale" xml:space="preserve">
     <value>La couche a été modifiée après cette vérification. Vérifiez à nouveau pour mettre la liste à jour.</value>
   </data>
+  <data name="infoTip_openGuide" xml:space="preserve">
+    <value>Ouvrir le guide</value>
+  </data>
 </root>

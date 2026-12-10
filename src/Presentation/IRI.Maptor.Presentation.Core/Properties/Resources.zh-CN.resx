@@ -5191,4 +5191,7 @@
   <data name="layerSettings_geometry_stale" xml:space="preserve">
     <value>此次检查后图层已被编辑。请重新检查以更新列表。</value>
   </data>
+  <data name="infoTip_openGuide" xml:space="preserve">
+    <value>打开指南</value>
+  </data>
 </root>

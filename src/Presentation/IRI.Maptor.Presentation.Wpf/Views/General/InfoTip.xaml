@@ -179,6 +179,17 @@
                                TextWrapping="Wrap" Margin="0,6,0,0"
                                Text="{Binding Footer, ElementName=root}"
                                Visibility="{Binding Footer, ElementName=root, Converter={StaticResource stringNotNullOrEmptyToVisibilityConverter}}"/>
+
+                    <!--the way on to the long explanation (GuideSource): the guide window, on GuideSection-->
+                    <Button x:Name="guideButton" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+                            HorizontalAlignment="Left" Margin="0,10,0,0" Click="GuideButton_Click"
+                            Visibility="{Binding GuideSource, ElementName=root, Converter={StaticResource stringNotNullOrEmptyToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <iconPacks:PackIconMaterial Kind="SchoolOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}"
+                                       Text="{Binding [infoTip_openGuide], Source={StaticResource Localization}}"/>
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Border>
         </Popup>
