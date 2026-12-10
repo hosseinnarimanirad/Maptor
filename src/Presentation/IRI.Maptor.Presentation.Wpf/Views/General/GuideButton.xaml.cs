@@ -63,6 +63,28 @@ public partial class GuideButton : UserControl
         DependencyProperty.Register(nameof(IsLamp), typeof(bool), typeof(GuideButton),
             new PropertyMetadata(false, (d, e) => ((GuideButton)d).button.Style = (Style)((GuideButton)d).Resources[(bool)e.NewValue ? "LampButton" : "CapButton"]));
 
+    /// <summary>
+    /// A short text for the tooltip instead of "Help": the one-line answer, for which nobody has to open the guide.
+    /// </summary>
+    public string? Hint
+    {
+        get => (string?)GetValue(HintProperty);
+        set => SetValue(HintProperty, value);
+    }
+
+    public static readonly DependencyProperty HintProperty =
+        DependencyProperty.Register(nameof(Hint), typeof(string), typeof(GuideButton),
+            new PropertyMetadata(null, (d, e) =>
+            {
+                // a local value while there is a hint; cleared, the "Help" binding of the markup comes back
+                var button = ((GuideButton)d).button;
+
+                if (string.IsNullOrWhiteSpace(e.NewValue as string))
+                    button.ClearValue(ToolTipProperty);
+                else
+                    button.ToolTip = new ToolTip { Content = new TextBlock { Text = (string)e.NewValue, TextWrapping = TextWrapping.Wrap, MaxWidth = 320 } };
+            }));
+
     private void Button_Click(object sender, RoutedEventArgs e)
     {
         if (string.IsNullOrWhiteSpace(Source))

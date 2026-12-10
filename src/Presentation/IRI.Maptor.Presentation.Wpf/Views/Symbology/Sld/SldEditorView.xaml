@@ -72,7 +72,8 @@
             <!--a small marker on a rule row: has a scale range, has a filter-->
             <Style x:Key="ruleMarker" TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.Indicator}">
                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}"/>
-                <Setter Property="Margin" Value="0,0,6,0"/>
+                <Setter Property="Margin" Value="4,0,0,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
                 <Setter Property="Width" Value="12"/>
                 <Setter Property="Height" Value="12"/>
             </Style>
@@ -155,6 +156,11 @@
                             <Border DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Pill}" VerticalAlignment="Center">
                                 <TextBlock Style="{StaticResource IRI.Maptor.Styles.Pill.Text}" Text="{Binding Rules.Count}"/>
                             </Border>
+                            <!--how rules work: the short answer in the tooltip (it was a hint under the list), the guide on click-->
+                            <controls:GuideButton DockPanel.Dock="Right" IsLamp="True" Section="Idea" Margin="0,-2,4,-2"
+                                                  Hint="{Binding [sldEditor_rules_hint], Source={StaticResource Localization}}"
+                                                  Source="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology"
+                                                  Title="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" Margin="0" VerticalAlignment="Center"
                                        Text="{Binding [sldEditor_common_rules], Source={StaticResource Localization}}"/>
                         </DockPanel>
@@ -174,7 +180,9 @@
                         </ListBox.InputBindings>
                         <ListBox.ItemTemplate>
                             <DataTemplate DataType="{x:Type vm:RuleViewModel}">
-                                <Grid MinHeight="34">
+                                <!--a short row: the swatch sets its height (30); the negative margin takes back most of the
+                                    shared row style's 5 px padding, so more rules fit-->
+                                <Grid Margin="0,-3">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
@@ -186,10 +194,9 @@
                                                RenderOptions.BitmapScalingMode="HighQuality"/>
                                     </Border>
 
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal}" Text="{Binding DisplayTitle}"
-                                                   ToolTip="{Binding DisplayTitle}" TextTrimming="CharacterEllipsis"/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                    <!--one line: the title, then the markers at the row's end-->
+                                    <DockPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0">
                                             <iconPacks:PackIconMaterial Kind="MagnifyScan" Style="{StaticResource ruleMarker}"
                                                                         ToolTip="{Binding ScaleRangeText}"
                                                                         Visibility="{Binding HasScaleRange, Converter={StaticResource boolToVisibilityConverter}}"/>
@@ -203,7 +210,9 @@
                                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Text="{Binding [sldEditor_rules_empty], Source={StaticResource Localization}}"
                                                        Visibility="{Binding HasSymbolizers, Converter={StaticResource boolToInverseVisibilityConverter}}"/>
                                         </StackPanel>
-                                    </StackPanel>
+                                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal}" Text="{Binding DisplayTitle}" VerticalAlignment="Center"
+                                                   ToolTip="{Binding DisplayTitle}" TextTrimming="CharacterEllipsis"/>
+                                    </DockPanel>
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
@@ -217,9 +226,6 @@
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.EmptyState}" TextWrapping="Wrap" TextAlignment="Center"
                                    Text="{Binding [sldEditor_rules_none], Source={StaticResource Localization}}"/>
                     </StackPanel>
-
-                    <TextBlock Grid.Row="2" Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}" Margin="8,4" TextWrapping="Wrap"
-                               Text="{Binding [sldEditor_rules_hint], Source={StaticResource Localization}}"/>
 
                     <Border Grid.Row="3" Style="{StaticResource IRI.Maptor.Styles.Border.Toolbar}" Padding="4,2">
                         <StackPanel Orientation="Horizontal">

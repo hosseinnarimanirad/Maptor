@@ -18,7 +18,7 @@
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>How.</Bold> The <Bold>Symbology</Bold> tab holds the rule's symbols: <Bold>Marker</Bold>, <Bold>Line</Bold>, <Bold>Fill</Bold>, <Bold>Label</Bold> or <Bold>Raster</Bold>. Add one with <Bold>Add a symbol</Bold>; a rule may hold several.</Paragraph></ListItem>
     </List>
     <Paragraph>Order matters twice. Inside a rule, the symbols are drawn in list order, so a lower one is drawn on top. Between rules it is the same: a feature is drawn by every rule it matches, and lower rules draw on top.</Paragraph>
-    <Paragraph>The <Bold>Preview</Bold> beside the settings shows the selected rule as you change it. Nothing on the map changes until you press Apply or OK.</Paragraph>
+    <Paragraph>The picture under the list of rules shows the selected rule as you change it. Nothing on the map changes until you press Apply or OK.</Paragraph>
 
     <Paragraph Name="Line" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Lines</Paragraph>
     <Paragraph>A <Bold>Line</Bold> symbol draws a stroke along the feature. Its settings come in three groups: the stroke itself, <Bold>Pattern</Bold>, and <Bold>Ends and corners</Bold>.</Paragraph>
