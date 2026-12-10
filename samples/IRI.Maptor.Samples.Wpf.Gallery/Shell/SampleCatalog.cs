@@ -13,6 +13,7 @@ using IRI.Maptor.Samples.Wpf.Gallery.Samples.EditGeometry;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.GoTo;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.Identify;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.Localization;
+using IRI.Maptor.Samples.Wpf.Gallery.Samples.MapGrids;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.MapLegend;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.MapMarkers;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.Measurement;
@@ -38,6 +39,10 @@ public static class SampleCatalog
         new("Navigation", "Go to",
             "Move the map to a typed position with the Go To dialog, or host the same GoToView inline in your own layout.",
             "GoTo", () => new GoToSample(), PackIconMaterialKind.CrosshairsGps),
+
+        new("Navigation", "Map grids",
+            "Lat/long, UTM, MGRS and Web Mercator grids over the Alps, where two UTM zones meet. Switch them on together: they share the values along the edges of the map instead of writing over each other.",
+            "MapGrids", () => new MapGridsSample(), PackIconMaterialKind.Grid),
 
         new("Layers and legend", "Map legend",
             "MapLegendView as the table of contents: layer visibility, order, symbology and per-layer commands. Add an in-memory layer, a shapefile or a GeoJSON file.",

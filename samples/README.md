@@ -32,6 +32,7 @@ base-map provider, so the WPF samples need internet access to show a background 
 | [Hello map](IRI.Maptor.Samples.Wpf.HelloMap/README.md) | `App.xaml` resources, `MapViewModelBase`, `MapInitializationHelper`, a base map — the complete startup path |
 | [Basic map](IRI.Maptor.Samples.Wpf.Gallery/Samples/BasicMap/README.md) | Navigation commands, base-map picker, `Scalebar`, `CoordinatePanelView` |
 | [Go to](IRI.Maptor.Samples.Wpf.Gallery/Samples/GoTo/README.md) | `GoToCommand` dialog and `GoToView` hosted inline |
+| [Map grids](IRI.Maptor.Samples.Wpf.Gallery/Samples/MapGrids/README.md) | Lat/long, UTM, MGRS and Web Mercator grids sharing the edges of the map, switched through `MapGrids` |
 | [Map legend](IRI.Maptor.Samples.Wpf.Gallery/Samples/MapLegend/README.md) | `MapLegendView`, in-memory `VectorLayer`, add shapefile / GeoJSON |
 | [Attribute table](IRI.Maptor.Samples.Wpf.Gallery/Samples/AttributeTable/README.md) | `FeatureTabControl`, `SelectedLayer`, opening a layer's table from code |
 | [Map markers](IRI.Maptor.Samples.Wpf.Gallery/Samples/MapMarkers/README.md) | `SpecialPointLayer`, `Locateable`, built-in markers, extending `MapViewModelBase` with a command |

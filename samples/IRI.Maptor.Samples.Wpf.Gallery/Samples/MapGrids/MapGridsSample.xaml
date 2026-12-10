@@ -1,0 +1,129 @@
+<UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.MapGrids.MapGridsSample"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
+             xmlns:models="clr-namespace:IRI.Maptor.Presentation.Wpf.Models;assembly=IRI.Maptor.Presentation.Wpf"
+             Loaded="OnLoaded">
+
+    <!-- The Maptor screen grammar: light cards on the grey canvas, 6 px apart. The tools sit above the map: which grids
+         are drawn, how their values are written, and two places to look at them. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ============================== tools ============================== -->
+        <!-- a grid button is tinted while its grid is on the map -->
+        <Border Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <WrapPanel>
+                <TextBlock Text="Grids" Style="{StaticResource SampleToolGroupLabel}" />
+                <Button x:Name="geodeticButton" Click="OnGrid" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Meridians and parallels, in degrees and minutes">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Earth" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Lat/long" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="utmButton" Click="OnGrid" Style="{StaticResource SampleToolButton}"
+                        ToolTip="The UTM grid of every zone in view, in metres; a dashed line where two zones meet">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Grid" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="UTM" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="mgrsButton" Click="OnGrid" Style="{StaticResource SampleToolButton}"
+                        ToolTip="MGRS: grid zones, then 100 km squares, then finer squares as you zoom in">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="GridLarge" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="MGRS" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="webMercatorButton" Click="OnGrid" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Lines of constant x and y in the map's own projection, Web Mercator">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Pound" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Web Mercator" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
+
+                <TextBlock Text="Values" Style="{StaticResource SampleToolGroupLabel}" />
+                <Button x:Name="innerValuesButton" Click="OnOption" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Write values on the lines inside the map too, not only along its edges">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Numeric" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Inside" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="minorValuesButton" Click="OnOption" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Write values on the finer lines between the main ones as well">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="FormatLineSpacing" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Finer" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="ticksButton" Click="OnOption" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Short ticks along the edges for the lat/long grid">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="RulerSquare" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Ticks" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="turnButton" Click="OnOption" Style="{StaticResource SampleToolButton}"
+                        ToolTip="Turn the values on the left and right edges to run along the edge">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="FormatTextRotationUp" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Turn sides" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Style="{StaticResource SampleToolSeparator}" />
+
+                <Button Click="OnRegion" Style="{StaticResource SampleToolButton}"
+                        ToolTip="The Alps, where UTM zones 32 and 33 meet at 12° east">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Terrain" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Seam" />
+                    </StackPanel>
+                </Button>
+                <Button Click="OnCloseUp" Style="{StaticResource SampleToolButton}"
+                        ToolTip="A few kilometres across the seam: kilometre squares, and two UTM grids side by side">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="MagnifyPlusOutline" Style="{StaticResource SampleToolIcon}" />
+                        <TextBlock Text="Close up" />
+                    </StackPanel>
+                </Button>
+
+                <!-- what the page is about -->
+                <maptor:InfoTip VerticalAlignment="Center" Margin="8,0,4,0"
+                                Title="Map grids"
+                                Text="Switch grids on and pan or zoom: the spacing changes with the scale, and every grid writes its values along the edges of the map. When two grids are on, they share the edges instead of writing over each other."
+                                Footer="Lat/long and UTM are on when the page opens.">
+                    <maptor:InfoTip.Examples>
+                        <models:InfoTipExampleCollection>
+                            <models:InfoTipExample Label="Lat/long" Value="degrees and minutes" />
+                            <models:InfoTipExample Label="UTM" Value="metres, zone by zone" />
+                            <models:InfoTipExample Label="MGRS" Value="zones and lettered squares" />
+                            <models:InfoTipExample Label="Web Mercator" Value="the map's own metres" />
+                        </models:InfoTipExampleCollection>
+                    </maptor:InfoTip.Examples>
+                </maptor:InfoTip>
+            </WrapPanel>
+        </Border>
+
+        <!-- ============================== the map ============================== -->
+        <Border Grid.Row="1" Style="{StaticResource SampleMapFrame}">
+            <Grid>
+                <maptor:MapViewer x:Name="map" MapAction="{Binding MapAction, Mode=OneWay}" />
+
+                <maptor:Scalebar HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="64,8,8,40"
+                                 CurrentScale="{Binding MapScale_CurrentPoint}"
+                                 ZoomLevel="{Binding NearestGoogleZoomLevel}"
+                                 ShowScaleValue="True" ShowZoomLevel="True" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
