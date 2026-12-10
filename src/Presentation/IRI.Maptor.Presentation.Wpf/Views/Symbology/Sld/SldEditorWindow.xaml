@@ -16,7 +16,7 @@
         ShowIconOnTitleBar="False"
         ShowInTaskbar="False"
         Title="{Binding [sldEditor_common_editorTitle], Source={StaticResource Localization}}"
-        Height="780" Width="1180" MinHeight="560" MinWidth="960">
+        Height="680" Width="900" MinHeight="560" MinWidth="760">
 
     <!--Header (what is being styled + file actions), the editor, and the footer. Keys: F2 edits the selected
         rule's legend text; the rule list takes Del, Ctrl+D and Alt+↑/↓.-->

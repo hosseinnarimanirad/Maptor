@@ -15,8 +15,8 @@
              d:DesignHeight="720" d:DesignWidth="1160"
              Background="{DynamicResource MahApps.Brushes.ThemeBackground}">
 
-    <!--The SLD editor in three panes: the style's rules on the leading side, the selected rule's editor in
-        the middle (Symbology / Filter and scale / Details), and a live preview on the trailing side. The
+    <!--The SLD editor in two panes: the style's rules on the leading side with a live preview of the selected
+        rule under them, and that rule's editor beside them (Symbology / Filter and scale / Details). The
         style's own name and the SLD as XML sit in a bottom panel that opens on demand. Hosted by
         SldEditorWindow, and by ServerLayerSettingsWindow for a server layer's SLD.-->
 
@@ -86,7 +86,14 @@
 
             <!--a label inside the preview summary-->
             <Style x:Key="summaryLabel" TargetType="TextBlock" BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}">
-                <Setter Property="Margin" Value="0,6,0,0"/>
+                <Setter Property="Margin" Value="0,4,8,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="summaryValue" TargetType="TextBlock" BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}">
+                <Setter Property="Margin" Value="0,4,0,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
             </Style>
 
             <!--bold and italic of the preview's sample label-->
@@ -124,14 +131,12 @@
             </DockPanel>
         </Border>
 
-        <!--rules | editor | preview-->
+        <!--rules, with the preview under them | editor. The rules column is no narrower than the 200 px preview picture.-->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="260" MinWidth="200"/>
+                <ColumnDefinition Width="240" MinWidth="220"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*" MinWidth="400"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="270" MinWidth="220"/>
             </Grid.ColumnDefinitions>
 
             <!--RULES-->
@@ -139,7 +144,8 @@
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*" MinHeight="64"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
@@ -249,6 +255,53 @@
                                     AutomationProperties.Name="{Binding [sldEditor_rules_delete], Source={StaticResource Localization}}">
                                 <iconPacks:PackIconMaterial Kind="DeleteOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
                             </Button>
+                        </StackPanel>
+                    </Border>
+                    <!--PREVIEW of the selected rule, under its list (was a third pane, with a second list of the rules)-->
+                    <Border Grid.Row="4" BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,1,0,0" Padding="8,8,8,6">
+                        <StackPanel>
+                            <!--the selected rule, large: its geometry symbols with a sample label over them-->
+                            <Border Height="118" Background="{StaticResource sld.CheckerBrush}"
+                                    BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="1"
+                                    CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Control}"
+                                    FlowDirection="LeftToRight" ClipToBounds="True">
+                                <Grid>
+                                    <Grid DataContext="{Binding SelectedRule}"
+                                          Visibility="{Binding DataContext.HasSelectedRule, ElementName=root, Converter={StaticResource boolToVisibilityConverter}}">
+                                        <Image Source="{Binding PreviewImage}" Width="200" Height="110" Stretch="None"
+                                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <!--the label is SLD data, drawn with its own font, colour and halo-->
+                                        <maptor:HaloTextBlock Style="{StaticResource previewLabel}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                              Text="{Binding [sldEditor_preview_labelSample], Source={StaticResource Localization}}"
+                                                              FontFamily="{Binding PreviewLabel.FontFamily}" FontSize="{Binding PreviewLabel.FontSize}"
+                                                              HaloWidth="{Binding PreviewLabel.PreviewHaloWidth}"
+                                                              Visibility="{Binding HasPreviewLabel, Converter={StaticResource boolToVisibilityConverter}}">
+                                            <maptor:HaloTextBlock.Foreground>
+                                                <SolidColorBrush Color="{Binding PreviewLabel.FontColor}"/>
+                                            </maptor:HaloTextBlock.Foreground>
+                                            <maptor:HaloTextBlock.HaloBrush>
+                                                <SolidColorBrush Color="{Binding PreviewLabel.HaloColor}" Opacity="{Binding PreviewLabel.HaloOpacity}"/>
+                                            </maptor:HaloTextBlock.HaloBrush>
+                                        </maptor:HaloTextBlock>
+                                    </Grid>
+                                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.EmptyState}" TextWrapping="Wrap" TextAlignment="Center"
+                                               Text="{Binding [sldEditor_preview_none], Source={StaticResource Localization}}"
+                                               Visibility="{Binding HasSelectedRule, Converter={StaticResource boolToInverseVisibilityConverter}}"/>
+                                </Grid>
+                            </Border>
+
+                            <!--when and where the rule draws: one line each, the whole text in the tooltip-->
+                            <StackPanel DataContext="{Binding SelectedRule}" Margin="0,2,0,0"
+                                        Visibility="{Binding DataContext.HasSelectedRule, ElementName=root, Converter={StaticResource boolToVisibilityConverter}}">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Style="{StaticResource summaryLabel}" Text="{Binding [sldEditor_common_scaleRange], Source={StaticResource Localization}}"/>
+                                    <TextBlock Style="{StaticResource summaryValue}" Text="{Binding ScaleRangeText}" ToolTip="{Binding ScaleRangeText}"/>
+                                </DockPanel>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Style="{StaticResource summaryLabel}" Text="{Binding [sldEditor_common_filter], Source={StaticResource Localization}}"/>
+                                    <TextBlock Style="{StaticResource summaryValue}" Text="{Binding FilterDescription}" ToolTip="{Binding FilterDescription}"/>
+                                </DockPanel>
+                            </StackPanel>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -525,99 +578,6 @@
                 </Grid>
             </Border>
 
-            <GridSplitter Grid.Column="3" Style="{StaticResource IRI.Maptor.Styles.GridSplitter.Vertical}"/>
-
-            <!--PREVIEW-->
-            <Border Grid.Column="4" Style="{StaticResource IRI.Maptor.Styles.Border.Panel}">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-
-                    <Border Grid.Row="0" Style="{StaticResource IRI.Maptor.Styles.Border.Toolbar}">
-                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" Margin="4,2" VerticalAlignment="Center"
-                                   Text="{Binding [sldEditor_preview_title], Source={StaticResource Localization}}"/>
-                    </Border>
-
-                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                        <StackPanel Margin="10">
-                            <!--the selected rule, large: its geometry symbols with a sample label over them-->
-                            <Border Height="160" Background="{StaticResource sld.CheckerBrush}"
-                                    BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="1"
-                                    CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Control}"
-                                    FlowDirection="LeftToRight" ClipToBounds="True">
-                                <Grid>
-                                    <Grid DataContext="{Binding SelectedRule}"
-                                          Visibility="{Binding DataContext.HasSelectedRule, ElementName=root, Converter={StaticResource boolToVisibilityConverter}}">
-                                        <Image Source="{Binding PreviewImage}" Width="240" Height="150" Stretch="Uniform"
-                                               RenderOptions.BitmapScalingMode="HighQuality"/>
-                                        <!--the label is SLD data, drawn with its own font, colour and halo-->
-                                        <maptor:HaloTextBlock Style="{StaticResource previewLabel}" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                              Text="{Binding [sldEditor_preview_labelSample], Source={StaticResource Localization}}"
-                                                              FontFamily="{Binding PreviewLabel.FontFamily}" FontSize="{Binding PreviewLabel.FontSize}"
-                                                              HaloWidth="{Binding PreviewLabel.PreviewHaloWidth}"
-                                                              Visibility="{Binding HasPreviewLabel, Converter={StaticResource boolToVisibilityConverter}}">
-                                            <maptor:HaloTextBlock.Foreground>
-                                                <SolidColorBrush Color="{Binding PreviewLabel.FontColor}"/>
-                                            </maptor:HaloTextBlock.Foreground>
-                                            <maptor:HaloTextBlock.HaloBrush>
-                                                <SolidColorBrush Color="{Binding PreviewLabel.HaloColor}" Opacity="{Binding PreviewLabel.HaloOpacity}"/>
-                                            </maptor:HaloTextBlock.HaloBrush>
-                                        </maptor:HaloTextBlock>
-                                    </Grid>
-                                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.EmptyState}" TextWrapping="Wrap" TextAlignment="Center"
-                                               Text="{Binding [sldEditor_preview_none], Source={StaticResource Localization}}"
-                                               Visibility="{Binding HasSelectedRule, Converter={StaticResource boolToInverseVisibilityConverter}}"/>
-                                </Grid>
-                            </Border>
-
-                            <!--when and where the rule draws-->
-                            <StackPanel DataContext="{Binding SelectedRule}" Margin="0,4,0,0"
-                                        Visibility="{Binding DataContext.HasSelectedRule, ElementName=root, Converter={StaticResource boolToVisibilityConverter}}">
-                                <TextBlock Style="{StaticResource summaryLabel}" Text="{Binding [sldEditor_common_scaleRange], Source={StaticResource Localization}}"/>
-                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}" TextWrapping="Wrap" Text="{Binding ScaleRangeText}"/>
-                                <TextBlock Style="{StaticResource summaryLabel}" Text="{Binding [sldEditor_common_filter], Source={StaticResource Localization}}"/>
-                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}" TextWrapping="Wrap" Text="{Binding FilterDescription}"/>
-                            </StackPanel>
-
-                            <Border Style="{StaticResource IRI.Maptor.Styles.Border.Divider}" Margin="0,12,0,8"/>
-
-                            <!--the whole style as the map legend will list it; a row selects its rule-->
-                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}"
-                                       Text="{Binding [sldEditor_preview_legend], Source={StaticResource Localization}}"/>
-                            <ItemsControl ItemsSource="{Binding Rules}" Focusable="False">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type vm:RuleViewModel}">
-                                        <!--FontWeight: the implicit MahApps button style is bold-->
-                                        <Button Command="{Binding DataContext.SelectRuleCommand, ElementName=root}" CommandParameter="{Binding}"
-                                                Cursor="Hand" Focusable="False" HorizontalContentAlignment="Stretch" FontWeight="Normal">
-                                            <Button.Template>
-                                                <ControlTemplate TargetType="Button">
-                                                    <Border x:Name="row" Background="Transparent" Padding="2,3" CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Surface}">
-                                                        <ContentPresenter/>
-                                                    </Border>
-                                                    <ControlTemplate.Triggers>
-                                                        <Trigger Property="IsMouseOver" Value="True">
-                                                            <Setter TargetName="row" Property="Background" Value="{DynamicResource MahApps.Brushes.Gray10}"/>
-                                                        </Trigger>
-                                                    </ControlTemplate.Triggers>
-                                                </ControlTemplate>
-                                            </Button.Template>
-                                            <DockPanel>
-                                                <Image DockPanel.Dock="Left" Source="{Binding SwatchImage}" Width="32" Height="24" Margin="0,0,8,0"
-                                                       FlowDirection="LeftToRight" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}" VerticalAlignment="Center"
-                                                           Text="{Binding DisplayTitle}" TextTrimming="CharacterEllipsis"/>
-                                            </DockPanel>
-                                        </Button>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                    </ScrollViewer>
-                </Grid>
-            </Border>
         </Grid>
 
         <!--bottom panel switches: the style's own fields, the SLD as XML-->

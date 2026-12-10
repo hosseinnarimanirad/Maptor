@@ -373,8 +373,9 @@ public class RuleViewModel : Notifier
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
-    private const int PreviewWidth = 240;
-    private const int PreviewHeight = 150;
+    // the size the editor shows it at (SldEditorView), so widths and sizes are seen pixel for pixel
+    private const int PreviewWidth = 200;
+    private const int PreviewHeight = 110;
 
     private ImageSource? _previewImage;
     private bool _previewDirty = true;
