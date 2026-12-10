@@ -121,6 +121,21 @@ public class SymbologyGuideTest
         // the Persian page is its own text
         Assert.All(persianSections, s => Assert.Contains(s.Title, ch => ch >= 0x0600 && ch <= 0x06FF));
 
+        // the lamps of the editor open a section by its heading's name: the same names in both pages, and one for
+        // every kind of symbol (SymbolizerType), the filter and scale tab, the rule generator and the styles panel
+        var keys = englishSections.Select(s => s.Heading!.Name).ToList();
+
+        Assert.Equal(keys, persianSections.Select(s => s.Heading!.Name));
+
+        foreach (var key in new[] { "Point", "Line", "Polygon", "Text", "Raster", "FilterScale", "Generator", "Styles" })
+        {
+            Assert.True(GuideSections.IndexOf(englishSections, key) > 0, $"no section named {key}");
+            Assert.Equal(GuideSections.IndexOf(englishSections, key), GuideSections.IndexOf(persianSections, key.ToLowerInvariant()));
+        }
+
+        Assert.Equal(-1, GuideSections.IndexOf(englishSections, "NoSuchSection"));
+        Assert.Equal(-1, GuideSections.IndexOf(englishSections, null));
+
         var englishFigures = Figures(english.Blocks).ToList();
 
         Assert.Equal(englishFigures, Figures(persian.Blocks).ToList());

@@ -2,7 +2,7 @@
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
               xmlns:controls="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls">
 
-    <!--Guide of layer symbology (the SLD editor), English (the neutral page; Symbology.fa.xaml is the Persian one). Opened by the graduation cap in the header of SldEditorWindow through GuideWindow. Keep the two pages in step by hand: same headings, rows and figures (SymbologyGuideTest checks it). The figures are not drawn by hand: each is a sample style of SymbologyGuideSamples drawn by the map's renderer, so a text beside a figure must describe that sample. Names of settings are the editor's own labels (sldEditor_* keys).-->
+    <!--Guide of layer symbology (the SLD editor), English (the neutral page; Symbology.fa.xaml is the Persian one). Opened by the graduation cap in the header of SldEditorWindow through GuideWindow. Keep the two pages in step by hand: same headings, rows and figures (SymbologyGuideTest checks it). The figures are not drawn by hand: each is a sample style of SymbologyGuideSamples drawn by the map's renderer, so a text beside a figure must describe that sample. The headings are named (Name=): a lamp in the editor opens its section by that name, so keep the names the same in both pages; Line, Point, Polygon, Text and Raster are the symbols' SymbolizerType. Names of settings are the editor's own labels (sldEditor_* keys).-->
 
     <FlowDocument.Resources>
         <ResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Guide.xaml"/>
@@ -11,7 +11,7 @@
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Title}">Symbology</Paragraph>
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Lead}">How a layer's style is built in the style editor, and what each setting draws. Every figure on this page is drawn by the map itself from a real style, so it shows what you will get.</Paragraph>
 
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">How a style is built</Paragraph>
+    <Paragraph Name="Idea" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">How a style is built</Paragraph>
     <Paragraph>A style is a list of <Bold>rules</Bold>, shown on one side of the editor. A rule says two things: which features it draws, and how.</Paragraph>
     <List>
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Which features.</Bold> The <Bold>Filter and scale</Bold> tab. A rule without a filter draws every feature of the layer.</Paragraph></ListItem>
@@ -20,7 +20,7 @@
     <Paragraph>Order matters twice. Inside a rule, the symbols are drawn in list order, so a lower one is drawn on top. Between rules it is the same: a feature is drawn by every rule it matches, and lower rules draw on top.</Paragraph>
     <Paragraph>The <Bold>Preview</Bold> beside the settings shows the selected rule as you change it. Nothing on the map changes until you press Apply or OK.</Paragraph>
 
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Lines</Paragraph>
+    <Paragraph Name="Line" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Lines</Paragraph>
     <Paragraph>A <Bold>Line</Bold> symbol draws a stroke along the feature. Its settings come in three groups: the stroke itself, <Bold>Pattern</Bold>, and <Bold>Ends and corners</Bold>.</Paragraph>
     <Table>
         <Table.Columns>
@@ -111,7 +111,7 @@
         </TableRowGroup>
     </Table>
 
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Markers</Paragraph>
+    <Paragraph Name="Point" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Markers</Paragraph>
     <Paragraph>A <Bold>Marker</Bold> symbol draws a small shape at each point. Choose the <Bold>Shape</Bold>, its <Bold>Size</Bold> in pixels, then the <Bold>Fill</Bold> and the <Bold>Outline</Bold>.</Paragraph>
     <Table>
         <Table.Columns>
@@ -149,7 +149,7 @@
             </TableRow>
         </TableRowGroup>
     </Table>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Fills</Paragraph>
+    <Paragraph Name="Polygon" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Fills</Paragraph>
     <Paragraph>A <Bold>Fill</Bold> symbol draws polygons. It has two parts: the <Bold>Fill</Bold> inside and the <Bold>Outline</Bold> around it, each with its own colour and opacity.</Paragraph>
     <Table>
         <Table.Columns>
@@ -175,7 +175,7 @@
             </TableRow>
         </TableRowGroup>
     </Table>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Labels</Paragraph>
+    <Paragraph Name="Text" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Labels</Paragraph>
     <Paragraph>A <Bold>Label</Bold> symbol writes a text at each feature. Add it to the same rule as the marker, line or fill it belongs to.</Paragraph>
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">The text</Paragraph>
     <Paragraph><Bold>Text from field</Bold> names the field whose value is written. For more than one field, write each in braces with your own text between them, for example <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">{number} / {line}</Span>; write <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">\n</Span> for a new line. <Bold>Add a field</Bold> puts a field into the text for you. <Bold>Wrap at</Bold> breaks a long label into lines at that width in pixels; 0 keeps it on one line.</Paragraph>
@@ -222,9 +222,9 @@
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Priority field.</Bold> Where labels compete for room, features with a higher value in this field are labelled first. Empty: larger features first.</Paragraph></ListItem>
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Always show.</Bold> The label is written even if it lies over other labels.</Paragraph></ListItem>
     </List>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Rasters</Paragraph>
+    <Paragraph Name="Raster" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Rasters</Paragraph>
     <Paragraph>A <Bold>Raster</Bold> symbol styles an image layer. <Bold>Opacity</Bold> lets what is under the image show through. The <Bold>Color map</Bold> turns cell values into colours: each entry gives a value (<Bold>Quantity</Bold>), its <Bold>Color</Bold>, a <Bold>Label</Bold> and an <Bold>Opacity</Bold>. Add an entry for each value where the colour should change.</Paragraph>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Filter and scale</Paragraph>
+    <Paragraph Name="FilterScale" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Filter and scale</Paragraph>
     <Paragraph>The <Bold>Filter and scale</Bold> tab says when a rule draws. Both parts are optional; a rule with neither draws every feature at every scale.</Paragraph>
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Filter</Paragraph>
     <Paragraph>Tick <Bold>Draw only features that match a condition</Bold>, then build the condition from three parts: a <Bold>Property</Bold> (a field of the layer), an <Bold>Operator</Bold> (equals, is not, less than, at most, greater than, at least) and a <Bold>Value</Bold>. The condition is read back to you under the boxes.</Paragraph>
@@ -244,7 +244,7 @@
     </List>
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Details</Paragraph>
     <Paragraph>On the <Bold>Details</Bold> tab, the <Bold>Title</Bold> is the text the map legend shows for the rule, so write it for the reader of the map. The <Bold>Name</Bold> only identifies the rule inside the style.</Paragraph>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Rules from field values</Paragraph>
+    <Paragraph Name="Generator" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Rules from field values</Paragraph>
     <Paragraph>To colour features by a field (lines by voltage, parcels by land use) you do not have to write one rule per value. In the rules list, <Bold>Generate rules from field values</Bold> writes them for you.</Paragraph>
     <List>
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Field.</Bold> The field to sort the features by.</Paragraph></ListItem>
@@ -254,7 +254,7 @@
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Replace the current rules.</Bold> On: the new rules replace the style's rules. Off: they are added to them.</Paragraph></ListItem>
     </List>
     <Paragraph>The <Bold>Preview</Bold> lists the values with their colours before anything is changed. After <Bold>Generate</Bold>, each value is an ordinary rule: change its colour, its legend text or its symbols like any other.</Paragraph>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Several styles for one layer</Paragraph>
+    <Paragraph Name="Styles" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Several styles for one layer</Paragraph>
     <Paragraph>A layer can have more than one style, for example one by voltage and one by owner. They are kept in the layer's settings, on the <Bold>Symbology</Bold> tab, under <Bold>Styles</Bold>.</Paragraph>
     <List>
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>Simple</Bold> or <Bold>Styles (SLD)</Bold>. A layer starts with one simple style made of a fill and a stroke colour; <Bold>Quick edit</Bold> changes them. Switch to Styles for rules by attribute, labels and several symbologies to choose from.</Paragraph></ListItem>

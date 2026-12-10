@@ -7,6 +7,7 @@
              xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.Symbology.Sld"
+             xmlns:controls="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
              xmlns:vm="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.Symbology"
              mc:Ignorable="d"
              x:Name="root"
@@ -320,6 +321,10 @@
                                                             <!--card header: click to open or close; order and remove on the far side-->
                                                             <DockPanel Margin="6,4">
                                                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                                    <!--the symbol's section of the symbology guide: the headings there are named by SymbolizerType-->
+                                                                    <controls:GuideButton IsLamp="True" Section="{Binding SymbolizerType}"
+                                                                                          Source="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology"
+                                                                                          Title="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
                                                                     <Button Style="{StaticResource cardButton}"
                                                                             Command="{Binding DataContext.SelectedRule.MoveSymbolizerUpCommand, ElementName=root}" CommandParameter="{Binding}"
                                                                             ToolTip="{Binding [sldEditor_symbolizer_moveUp], Source={StaticResource Localization}}"
@@ -439,15 +444,25 @@
                                     <StackPanel>
                                         <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
                                             <StackPanel>
-                                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}"
-                                                           Text="{Binding [sldEditor_common_scaleRange], Source={StaticResource Localization}}"/>
+                                                <DockPanel>
+                                                    <controls:GuideButton DockPanel.Dock="Right" IsLamp="True" Section="FilterScale"
+                                                                          Source="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology"
+                                                                          Title="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
+                                                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" VerticalAlignment="Center"
+                                                               Text="{Binding [sldEditor_common_scaleRange], Source={StaticResource Localization}}"/>
+                                                </DockPanel>
                                                 <maptor:ScaleRangeEditorView/>
                                             </StackPanel>
                                         </Border>
                                         <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
                                             <StackPanel>
-                                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}"
-                                                           Text="{Binding [sldEditor_common_filter], Source={StaticResource Localization}}"/>
+                                                <DockPanel>
+                                                    <controls:GuideButton DockPanel.Dock="Right" IsLamp="True" Section="FilterScale"
+                                                                          Source="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology"
+                                                                          Title="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
+                                                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" VerticalAlignment="Center"
+                                                               Text="{Binding [sldEditor_common_filter], Source={StaticResource Localization}}"/>
+                                                </DockPanel>
                                                 <maptor:SimpleFilterEditorView/>
                                             </StackPanel>
                                         </Border>

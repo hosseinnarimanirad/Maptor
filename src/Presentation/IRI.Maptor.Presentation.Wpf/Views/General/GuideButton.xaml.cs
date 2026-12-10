@@ -39,11 +39,35 @@ public partial class GuideButton : UserControl
     public static readonly DependencyProperty TitleProperty =
         DependencyProperty.Register(nameof(Title), typeof(string), typeof(GuideButton), new PropertyMetadata(null));
 
+    /// <summary>The section the guide opens on: the name of its heading in the page (see <see cref="GuideSections.IndexOf"/>). Empty: the top.</summary>
+    public string? Section
+    {
+        get => (string?)GetValue(SectionProperty);
+        set => SetValue(SectionProperty, value);
+    }
+
+    public static readonly DependencyProperty SectionProperty =
+        DependencyProperty.Register(nameof(Section), typeof(string), typeof(GuideButton), new PropertyMetadata(null));
+
+    /// <summary>
+    /// The small lamp instead of the cap: for a button beside one part of a tool (a card, a group of settings) that
+    /// opens the guide on that part's <see cref="Section"/>. The cap stays the tool's one way into the whole guide.
+    /// </summary>
+    public bool IsLamp
+    {
+        get => (bool)GetValue(IsLampProperty);
+        set => SetValue(IsLampProperty, value);
+    }
+
+    public static readonly DependencyProperty IsLampProperty =
+        DependencyProperty.Register(nameof(IsLamp), typeof(bool), typeof(GuideButton),
+            new PropertyMetadata(false, (d, e) => ((GuideButton)d).button.Style = (Style)((GuideButton)d).Resources[(bool)e.NewValue ? "LampButton" : "CapButton"]));
+
     private void Button_Click(object sender, RoutedEventArgs e)
     {
         if (string.IsNullOrWhiteSpace(Source))
             return;
 
-        GuideWindow.Open(Source, () => Title, Window.GetWindow(this));
+        GuideWindow.Open(Source, () => Title, Window.GetWindow(this), Section);
     }
 }

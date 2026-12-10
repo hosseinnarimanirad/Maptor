@@ -39,6 +39,24 @@ public static class GuideSections
     }
 
     /// <summary>
+    /// The index of the section whose heading is named <paramref name="key"/> (the paragraph's <c>Name</c>, the same
+    /// in every language of a guide; case is ignored), or -1. A lamp beside a part of a tool opens its section by it.
+    /// </summary>
+    public static int IndexOf(IReadOnlyList<GuideSection> sections, string? key)
+    {
+        if (string.IsNullOrWhiteSpace(key))
+            return -1;
+
+        for (int i = 0; i < sections.Count; i++)
+        {
+            if (string.Equals(sections[i].Heading?.Name, key, System.StringComparison.OrdinalIgnoreCase))
+                return i;
+        }
+
+        return -1;
+    }
+
+    /// <summary>
     /// Moves the blocks of section <paramref name="index"/> (as found by <see cref="Find"/>) out of
     /// <paramref name="document"/> into a new page that shares its resources. The source document is consumed:
     /// split a fresh copy for each section.

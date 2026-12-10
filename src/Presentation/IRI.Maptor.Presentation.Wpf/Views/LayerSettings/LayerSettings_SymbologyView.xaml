@@ -4,6 +4,7 @@
                 xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
                 xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
                 xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+                xmlns:controls="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                 xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core" >
     <UserControl.Resources>
         <ResourceDictionary>
@@ -112,8 +113,14 @@
                 <Border DockPanel.Dock="Left" Width="260" Style="{StaticResource Symbology.Panel}"
                         Visibility="{Binding HasMultipleStyles, Converter={StaticResource boolToVisibilityConverter}}">
                     <DockPanel>
-                        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Symbology.PanelTitle}"
-                                   Text="{Binding [layerStyles_tab_styles], Source={StaticResource Localization}}"/>
+                        <DockPanel DockPanel.Dock="Top">
+                            <!--"Several styles for one layer" in the symbology guide-->
+                            <controls:GuideButton DockPanel.Dock="Right" IsLamp="True" Section="Styles"
+                                                  Source="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology"
+                                                  Title="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
+                            <TextBlock Style="{StaticResource Symbology.PanelTitle}" VerticalAlignment="Center"
+                                       Text="{Binding [layerStyles_tab_styles], Source={StaticResource Localization}}"/>
+                        </DockPanel>
 
                         <!--capped like the lists of the other tabs: the window sizes to its content, so many styles would grow it-->
                         <ListBox ItemsSource="{Binding Styles}" SelectedItem="{Binding SelectedStyle}" MaxHeight="300"

@@ -72,7 +72,14 @@ public partial class GuideWindow : MetroWindow
     /// <param name="title">Read for the window title now and after every language switch.</param>
     /// <param name="owner">The window the guide belongs to; it opens centred on it.</param>
     /// <returns>False when no page of the guide could be loaded; nothing is shown then.</returns>
-    public static bool Open(string source, Func<string?> title, Window? owner)
+    public static bool Open(string source, Func<string?> title, Window? owner) => Open(source, title, owner, section: null);
+
+    /// <summary>
+    /// As <see cref="Open(string, Func{string?}, Window?)"/>, on the section whose heading is named
+    /// <paramref name="section"/> (see <see cref="GuideSections.IndexOf"/>); a name the page does not have, or none,
+    /// leaves the window where it is (a new one starts at the top).
+    /// </summary>
+    public static bool Open(string source, Func<string?> title, Window? owner, string? section)
     {
         if (string.IsNullOrWhiteSpace(source))
             return false;
@@ -82,6 +89,7 @@ public partial class GuideWindow : MetroWindow
             if (existing.WindowState == WindowState.Minimized)
                 existing.WindowState = WindowState.Normal;
 
+            existing.GoTo(section);
             existing.Activate();
 
             return true;
@@ -98,6 +106,8 @@ public partial class GuideWindow : MetroWindow
             window.Owner = owner;
         else
             window.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+
+        window._index = Math.Max(0, GuideSections.IndexOf(GuideSections.Find(document), section));
 
         window.Show(document);
 
@@ -167,6 +177,22 @@ public partial class GuideWindow : MetroWindow
             complete(document);
 
         return document;
+    }
+
+    // through the contents list, so the list and the page move together
+    private void GoTo(string? section)
+    {
+        var index = GuideSections.IndexOf(_sections, section);
+
+        if (index < 0 || _sections.Count < 2)
+            return;
+
+        if (contentsList.SelectedIndex == index)
+            ShowCurrent();
+        else
+            contentsList.SelectedIndex = index;
+
+        contentsList.ScrollIntoView(contentsList.SelectedItem);
     }
 
     private void Show(FlowDocument document)

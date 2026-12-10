@@ -137,9 +137,13 @@
                 CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Surface}">
             <DockPanel>
                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                    <!--"Rules from field values" in the symbology guide-->
+                    <maptor:GuideButton DockPanel.Dock="Right" IsLamp="True" Section="Generator"
+                                        Source="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology"
+                                        Title="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
                     <mahApp:ProgressRing DockPanel.Dock="Right" IsActive="{Binding IsBusy}" Style="{StaticResource IRI.Maptor.Styles.ProgressRing.Inline}"
                                          Visibility="{Binding IsBusy, Converter={StaticResource boolToVisibilityConverter}}"/>
-                    <TextBlock FontWeight="SemiBold" Text="{Binding [sldGenerator_preview], Source={StaticResource Localization}}"/>
+                    <TextBlock FontWeight="SemiBold" VerticalAlignment="Center" Text="{Binding [sldGenerator_preview], Source={StaticResource Localization}}"/>
                     <TextBlock Margin="12,0,0,0" Foreground="{DynamicResource MahApps.Brushes.Gray3}" Text="{Binding Summary}" TextTrimming="CharacterEllipsis"/>
                 </DockPanel>
 

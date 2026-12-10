@@ -3,7 +3,7 @@
               xmlns:controls="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
               FlowDirection="RightToLeft">
 
-    <!--Guide of layer symbology (the SLD editor), Persian. Keep in step with Symbology.xaml (the neutral English page): same headings, rows and figures (SymbologyGuideTest checks it). Names of settings are the editor's own Persian labels (sldEditor_* keys in Resources.fa-IR.resx). Latin text of more than one word (a dash pattern, a scale, a label template) is a left-to-right TextBlock in an InlineUIContainer, so the bidi order of the Persian sentence cannot rearrange it.-->
+    <!--Guide of layer symbology (the SLD editor), Persian. Keep in step with Symbology.xaml (the neutral English page): same headings, rows and figures (SymbologyGuideTest checks it). The headings are named (Name=): a lamp in the editor opens its section by that name, so keep the names the same in both pages; Line, Point, Polygon, Text and Raster are the symbols' SymbolizerType. Names of settings are the editor's own Persian labels (sldEditor_* keys in Resources.fa-IR.resx). Latin text of more than one word (a dash pattern, a scale, a label template) is a left-to-right TextBlock in an InlineUIContainer, so the bidi order of the Persian sentence cannot rearrange it.-->
 
     <FlowDocument.Resources>
         <ResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Guide.xaml"/>
@@ -12,7 +12,7 @@
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Title}">نمادشناسی</Paragraph>
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Lead}">سبک یک لایه در ویرایشگر سبک چگونه ساخته می‌شود و هر تنظیم چه چیزی رسم می‌کند. همهٔ شکل‌های این صفحه را خودِ نقشه از یک سبک واقعی رسم کرده است؛ پس همان چیزی را می‌بینید که روی نقشه خواهید دید.</Paragraph>
 
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">سبک چگونه ساخته می‌شود</Paragraph>
+    <Paragraph Name="Idea" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">سبک چگونه ساخته می‌شود</Paragraph>
     <Paragraph>سبک فهرستی از <Bold>قاعده‌ها</Bold> است که در یک سوی ویرایشگر دیده می‌شود. هر قاعده دو چیز را می‌گوید: کدام عارضه‌ها را رسم می‌کند و چگونه.</Paragraph>
     <List>
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>کدام عارضه‌ها.</Bold> زبانهٔ <Bold>فیلتر و مقیاس</Bold>. قاعدهٔ بدون فیلتر همهٔ عارضه‌های لایه را رسم می‌کند.</Paragraph></ListItem>
@@ -21,7 +21,7 @@
     <Paragraph>ترتیب در دو جا مهم است. درون یک قاعده، نمادها به ترتیب فهرست رسم می‌شوند؛ پس نماد پایین‌تر روی بقیه رسم می‌شود. میان قاعده‌ها هم همین است: هر عارضه با همهٔ قاعده‌هایی که با آن جورند رسم می‌شود و قاعده‌های پایین‌تر رو قرار می‌گیرند.</Paragraph>
     <Paragraph><Bold>پیش‌نمایش</Bold> در کنار تنظیم‌ها، قاعدهٔ انتخاب‌شده را هم‌زمان با تغییرهای شما نشان می‌دهد. تا «اعمال» یا «تایید» را نزنید چیزی روی نقشه عوض نمی‌شود.</Paragraph>
 
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">خط</Paragraph>
+    <Paragraph Name="Line" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">خط</Paragraph>
     <Paragraph>نماد <Bold>خط</Bold> در امتداد عارضه یک خط می‌کشد. تنظیم‌هایش سه گروه‌اند: خودِ خط، <Bold>الگو</Bold> و <Bold>انتها و گوشه‌ها</Bold>.</Paragraph>
     <Table>
         <Table.Columns>
@@ -112,7 +112,7 @@
         </TableRowGroup>
     </Table>
 
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">نشانه</Paragraph>
+    <Paragraph Name="Point" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">نشانه</Paragraph>
     <Paragraph>نماد <Bold>نشانه</Bold> روی هر نقطه یک شکل کوچک می‌کشد. <Bold>شکل</Bold> و <Bold>اندازهٔ</Bold> آن را بر حسب پیکسل برگزینید و سپس <Bold>رنگ داخل</Bold> و <Bold>حاشیه</Bold> را.</Paragraph>
     <Table>
         <Table.Columns>
@@ -150,7 +150,7 @@
             </TableRow>
         </TableRowGroup>
     </Table>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">رنگ داخل</Paragraph>
+    <Paragraph Name="Polygon" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">رنگ داخل</Paragraph>
     <Paragraph>نماد <Bold>رنگ داخل</Bold> چندضلعی‌ها را رسم می‌کند. دو بخش دارد: <Bold>رنگ داخل</Bold> و <Bold>حاشیهٔ</Bold> دور آن، هر کدام با رنگ و شفافیت خودش.</Paragraph>
     <Table>
         <Table.Columns>
@@ -176,7 +176,7 @@
             </TableRow>
         </TableRowGroup>
     </Table>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">برچسب</Paragraph>
+    <Paragraph Name="Text" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">برچسب</Paragraph>
     <Paragraph>نماد <Bold>برچسب</Bold> کنار هر عارضه متنی می‌نویسد. آن را به همان قاعده‌ای بیفزایید که نشانه، خط یا رنگ داخلِ مربوط در آن است.</Paragraph>
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">متن</Paragraph>
     <Paragraph><Bold>متن از فیلد</Bold> فیلدی را نام می‌برد که مقدارش نوشته می‌شود. برای بیش از یک فیلد، هر فیلد را در آکولاد بنویسید و متن دلخواه را میانشان بگذارید، مانند <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="{}{number} / {line}"/></InlineUIContainer>؛ برای سطر جدید <InlineUIContainer BaselineAlignment="Baseline"><TextBlock FlowDirection="LeftToRight" FontFamily="Segoe UI" Text="\n"/></InlineUIContainer> بنویسید. <Bold>افزودن فیلد</Bold> یک فیلد را خودش در متن می‌گذارد. <Bold>شکستن متن در</Bold> برچسب بلند را در آن پهنا (بر حسب پیکسل) چند سطری می‌کند؛ ۰ یعنی یک سطر.</Paragraph>
@@ -223,9 +223,9 @@
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>فیلد اولویت.</Bold> جایی که برچسب‌ها برای جا رقابت می‌کنند، عارضه‌هایی که مقدار این فیلدشان بیشتر است اول برچسب می‌گیرند. خالی: عارضه‌های بزرگ‌تر اول.</Paragraph></ListItem>
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>همیشه نمایش داده شود.</Bold> برچسب نوشته می‌شود حتی اگر روی برچسب‌های دیگر بیفتد.</Paragraph></ListItem>
     </List>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">رستر</Paragraph>
+    <Paragraph Name="Raster" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">رستر</Paragraph>
     <Paragraph>نماد <Bold>رستر</Bold> سبکِ یک لایهٔ تصویری است. <Bold>شفافیت</Bold> می‌گذارد زیرِ تصویر دیده شود. <Bold>نقشه رنگ</Bold> مقدار سلول‌ها را به رنگ تبدیل می‌کند: هر مدخل یک مقدار (<Bold>کمیت</Bold>)، <Bold>رنگ</Bold> آن، یک <Bold>برچسب</Bold> و یک <Bold>شفافیت</Bold> دارد. برای هر مقداری که رنگ باید در آن عوض شود یک مدخل بیفزایید.</Paragraph>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">فیلتر و مقیاس</Paragraph>
+    <Paragraph Name="FilterScale" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">فیلتر و مقیاس</Paragraph>
     <Paragraph>زبانهٔ <Bold>فیلتر و مقیاس</Bold> می‌گوید قاعده چه وقت رسم می‌کند. هر دو بخش اختیاری‌اند؛ قاعده‌ای که هیچ‌کدام را ندارد همهٔ عارضه‌ها را در همهٔ مقیاس‌ها رسم می‌کند.</Paragraph>
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">فیلتر</Paragraph>
     <Paragraph><Bold>فقط عارضه‌هایی رسم شوند که با یک شرط جور باشند</Bold> را تیک بزنید و شرط را از سه بخش بسازید: یک <Bold>ویژگی</Bold> (فیلدی از لایه)، یک <Bold>عملگر</Bold> (برابر با، نابرابر با، کوچک‌تر از، حداکثر، بزرگ‌تر از، دست‌کم) و یک <Bold>مقدار</Bold>. شرطِ ساخته‌شده زیر کادرها برایتان بازخوانی می‌شود.</Paragraph>
@@ -245,7 +245,7 @@
     </List>
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">جزئیات</Paragraph>
     <Paragraph>در زبانهٔ <Bold>جزئیات</Bold>، <Bold>عنوان</Bold> متنی است که راهنمای نقشه برای قاعده نشان می‌دهد؛ پس آن را برای خوانندهٔ نقشه بنویسید. <Bold>نام</Bold> فقط قاعده را درون سبک مشخص می‌کند.</Paragraph>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">ساخت قاعده از مقادیر فیلد</Paragraph>
+    <Paragraph Name="Generator" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">ساخت قاعده از مقادیر فیلد</Paragraph>
     <Paragraph>برای رنگ کردن عارضه‌ها بر اساس یک فیلد (خط‌ها بر اساس ولتاژ، قطعه‌ها بر اساس کاربری) لازم نیست برای هر مقدار یک قاعده بنویسید. در فهرست قاعده‌ها، <Bold>ساخت قواعد از مقادیر فیلد</Bold> آن‌ها را برایتان می‌نویسد.</Paragraph>
     <List>
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>فیلد.</Bold> فیلدی که عارضه‌ها بر اساس آن دسته‌بندی می‌شوند.</Paragraph></ListItem>
@@ -255,7 +255,7 @@
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>جایگزینی قواعد فعلی.</Bold> روشن: قاعده‌های تازه جای قاعده‌های سبک را می‌گیرند. خاموش: به آن‌ها افزوده می‌شوند.</Paragraph></ListItem>
     </List>
     <Paragraph><Bold>پیش‌نمایش</Bold> پیش از هر تغییری مقدارها را با رنگشان فهرست می‌کند. پس از <Bold>ساخت قواعد</Bold>، هر مقدار یک قاعدهٔ معمولی است: رنگ، متن راهنما یا نمادهایش را مانند هر قاعدهٔ دیگر تغییر دهید.</Paragraph>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">چند سبک برای یک لایه</Paragraph>
+    <Paragraph Name="Styles" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">چند سبک برای یک لایه</Paragraph>
     <Paragraph>یک لایه می‌تواند بیش از یک سبک داشته باشد؛ مثلاً یکی بر اساس ولتاژ و یکی بر اساس مالک. سبک‌ها در تنظیمات لایه، زبانهٔ سمبل‌گذاری، زیر <Bold>سبک‌ها</Bold> نگه داشته می‌شوند.</Paragraph>
     <List>
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}"><Bold>ساده</Bold> یا <Bold>سبک‌ها (SLD)</Bold>. لایه با یک سبک ساده شروع می‌شود که یک رنگ داخل و یک رنگ خط است؛ <Bold>ویرایش سریع</Bold> آن‌ها را تغییر می‌دهد. برای قاعده‌های مبتنی بر فیلد، برچسب و چند سمبل‌گذاریِ قابل انتخاب به «سبک‌ها» بروید.</Paragraph></ListItem>
