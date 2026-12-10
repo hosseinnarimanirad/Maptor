@@ -156,11 +156,10 @@
                             <Border DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Pill}" VerticalAlignment="Center">
                                 <TextBlock Style="{StaticResource IRI.Maptor.Styles.Pill.Text}" Text="{Binding Rules.Count}"/>
                             </Border>
-                            <!--how rules work: the short answer in the tooltip (it was a hint under the list), the guide on click-->
-                            <controls:GuideButton DockPanel.Dock="Right" IsLamp="True" Section="Idea" Margin="0,-2,4,-2"
-                                                  Hint="{Binding [sldEditor_rules_hint], Source={StaticResource Localization}}"
-                                                  Source="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology"
-                                                  Title="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
+                            <!--how rules work: the note that was under the list, in a pop-up-->
+                            <controls:InfoTip DockPanel.Dock="Right" Margin="0,-2,4,-4" VerticalAlignment="Center"
+                                              Title="{Binding [sldEditor_common_rules], Source={StaticResource Localization}}"
+                                              Text="{Binding [sldEditor_rules_hint], Source={StaticResource Localization}}"/>
                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" Margin="0" VerticalAlignment="Center"
                                        Text="{Binding [sldEditor_common_rules], Source={StaticResource Localization}}"/>
                         </DockPanel>

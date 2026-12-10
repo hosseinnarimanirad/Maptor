@@ -28,6 +28,9 @@ public partial class InfoTip : UserControl
     public InfoTip()
     {
         InitializeComponent();
+
+        toggle.GotKeyboardFocus += (_, _) => IsFocusShown = InputManager.Current.MostRecentInputDevice is KeyboardDevice;
+        toggle.LostKeyboardFocus += (_, _) => IsFocusShown = false;
     }
 
     #region Dependency properties
@@ -92,6 +95,21 @@ public partial class InfoTip : UserControl
     public static readonly DependencyProperty IsOpenProperty =
         DependencyProperty.Register(nameof(IsOpen), typeof(bool), typeof(InfoTip),
             new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
+
+    /// <summary>
+    /// Whether the lamp shows that it has the focus: only when the focus came by keyboard (Tab, or Escape out of the
+    /// pop-up). A click leaves the focus on the lamp as well, and it must not stay highlighted for that.
+    /// </summary>
+    public bool IsFocusShown
+    {
+        get => (bool)GetValue(IsFocusShownProperty);
+        private set => SetValue(IsFocusShownPropertyKey, value);
+    }
+
+    private static readonly DependencyPropertyKey IsFocusShownPropertyKey =
+        DependencyProperty.RegisterReadOnly(nameof(IsFocusShown), typeof(bool), typeof(InfoTip), new PropertyMetadata(false));
+
+    public static readonly DependencyProperty IsFocusShownProperty = IsFocusShownPropertyKey.DependencyProperty;
 
     #endregion
 

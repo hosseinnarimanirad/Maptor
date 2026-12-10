@@ -39,14 +39,17 @@
                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <ControlTemplate.Triggers>
+                                <!--Gray9, not Gray10: a header bar is Gray10 itself, and the hover box would not show on it-->
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
-                                    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray10}"/>
+                                    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray9}"/>
                                 </Trigger>
-                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                <!--focus reached with the keyboard only: a click leaves the focus here too, and the lamp
+                                    would stay accent after its pop-up has closed (InfoTip.IsFocusShown)-->
+                                <DataTrigger Binding="{Binding IsFocusShown, ElementName=root}" Value="True">
                                     <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
-                                    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray10}"/>
-                                </Trigger>
+                                    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray9}"/>
+                                </DataTrigger>
                                 <Trigger Property="IsChecked" Value="True">
                                     <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
                                 </Trigger>
