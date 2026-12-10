@@ -512,6 +512,13 @@ public sealed class TopologyRulesPanelViewModel : Notifier
                 .Select(g => ($"rule:{g.First().Rule.MessageKeyPrefix ?? g.First().Rule.RuleTypeId}", g.Key, g.ToList()))
                 .ToList();
 
+    /// <summary>
+    /// The guide of every rule, as the lamps show them one at a time: one page per rule title, in the rule set's order,
+    /// whether the rule is on or not, each kind with its current setting. For the app's main guide.
+    /// </summary>
+    public IReadOnlyList<TopologyRuleGuidePage> GuidePages()
+        => ByRule().Select(g => TopologyRuleGuide.For(g.Rows)).Where(p => p is not null).Select(p => p!).ToList();
+
     /// <summary>One group per layer a rule reads (its first or its second), sorted by the layer's shown name.</summary>
     private List<(string Key, string Title, List<TopologyRuleRow> Rows)> ByLayer()
     {

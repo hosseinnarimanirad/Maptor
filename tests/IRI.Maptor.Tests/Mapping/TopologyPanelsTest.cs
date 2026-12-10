@@ -297,6 +297,38 @@ public class TopologyPanelsTest
     });
 
     [Fact]
+    public void RulesPanel_GuidePages_OnePerRule_OnOrOff_WithTheCurrentSettings() => OnUiThread(() =>
+    {
+        // every rule off, as a session starts: the main guide still shows them all
+        var workspace = new TopologyWorkspace(new TestMap(), Rules(), StandardRuleTypes.CreateCatalog(), _ => Array.Empty<VectorLayer>());
+        var panel = new TopologyRulesPanelViewModel(workspace);
+
+        // by layer in the panel: the guide is by rule all the same
+        panel.IsByLayer = true;
+
+        var pages = panel.GuidePages();
+
+        Assert.Equal(panel.Rules.Select(r => r.Title).Distinct(), pages.Select(p => p.Title));
+        Assert.All(pages, p =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(p.Summary), p.Title);
+            Assert.NotEmpty(p.Cards);
+            Assert.All(p.Cards, c => Assert.NotEqual(IRI.Maptor.Presentation.Wpf.Controls.TopologyGuideCase.None, c.Case));
+        });
+
+        var onRoute = panel.Rules.Single(r => r.Rule.Id == "t.onRoute");
+        var near = onRoute.Kinds.Single(k => k.Kind == PointOnLineRuleType.NearLine);
+
+        near.Setting = TopologyKindRow.Options.Single(o => o.Value == TopologyKindSetting.Info);
+
+        var card = panel.GuidePages().Single(p => p.Title == onRoute.Title).Cards.Single(c => c.Title == near.Text);
+
+        Assert.Equal(IRI.Maptor.Presentation.Wpf.Controls.TopologyGuideBadge.Notice, card.Badge);
+
+        return Task.CompletedTask;
+    });
+
+    [Fact]
     public void MapFeatures_OnALiveLayer_UsesWhatIsLoaded_ThenAsksTheServerByIdOnly_NeverTheWholeLayer() => OnUiThread(async () =>
     {
         // towers 1 and 2 were loaded with the checked area; tower 7 is only on the server

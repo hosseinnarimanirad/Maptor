@@ -32,10 +32,15 @@ namespace IRI.Maptor.Presentation.Wpf.Controls;
 /// with fewer headings is shown whole, without the list. Guide pages need nothing for this beyond their headings.</para>
 /// <para>One window per guide: opening the same guide again brings its window to the front. A language switch
 /// reloads the page and the title in the new language, on the same section.</para>
+/// <para>A guide may have a part that is built, not written (the rules of a rule set, say): <see cref="Complete"/>
+/// names what adds it, and every page of that guide is passed through it after loading.</para>
 /// </remarks>
 public partial class GuideWindow : MetroWindow
 {
     private static readonly Dictionary<string, GuideWindow> _openWindows = new(StringComparer.OrdinalIgnoreCase);
+
+    // what finishes a guide's freshly loaded page, by source (see Complete)
+    private static readonly Dictionary<string, Action<FlowDocument>> _completions = new(StringComparer.OrdinalIgnoreCase);
 
     private readonly string _source;
 
@@ -82,7 +87,7 @@ public partial class GuideWindow : MetroWindow
             return true;
         }
 
-        var document = LoadDocument(source, LocalizationManager.Instance.CurrentCulture);
+        var document = LoadPage(source, LocalizationManager.Instance.CurrentCulture);
 
         if (document is null)
             return false;
@@ -136,6 +141,32 @@ public partial class GuideWindow : MetroWindow
         Debug.WriteLine($"GuideWindow: no page found for '{source}'.");
 
         return null;
+    }
+
+    /// <summary>
+    /// Names what finishes the pages of the guide <paramref name="source"/>: <paramref name="complete"/> gets every
+    /// freshly loaded page of it (any language, any way it is opened) and may add blocks. Null removes it.
+    /// </summary>
+    public static void Complete(string source, Action<FlowDocument>? complete)
+    {
+        if (string.IsNullOrWhiteSpace(source))
+            return;
+
+        if (complete is null)
+            _completions.Remove(source);
+        else
+            _completions[source] = complete;
+    }
+
+    /// <summary>The page as the window shows it: <see cref="LoadDocument"/>, then what <see cref="Complete"/> named for the guide.</summary>
+    public static FlowDocument? LoadPage(string source, CultureInfo culture)
+    {
+        var document = LoadDocument(source, culture);
+
+        if (document is not null && _completions.TryGetValue(source, out var complete))
+            complete(document);
+
+        return document;
     }
 
     private void Show(FlowDocument document)
@@ -204,7 +235,7 @@ public partial class GuideWindow : MetroWindow
         }
 
         // a section page is cut from its own copy, so the whole page stays intact for "Show all"
-        var copy = LoadDocument(_source, LocalizationManager.Instance.CurrentCulture);
+        var copy = LoadPage(_source, LocalizationManager.Instance.CurrentCulture);
 
         if (copy is null || GuideSections.Find(copy).Count != _sections.Count)
             return;
@@ -268,7 +299,7 @@ public partial class GuideWindow : MetroWindow
             if (!IsLoaded)
                 return;
 
-            var document = LoadDocument(_source, LocalizationManager.Instance.CurrentCulture);
+            var document = LoadPage(_source, LocalizationManager.Instance.CurrentCulture);
 
             if (document is not null)
                 SetDocument(document);
