@@ -99,11 +99,11 @@ public class Versioning_StaleAndQueueScenarioTest : VersioningScenarioTestBase
     });
 
     /// <summary>
-    /// Known issue (B1): the approver cannot return a competition while a later proposal waits behind it.
-    /// Returning reopens the competition, and the database allows one open competition per feature.
+    /// The approver returns a competition while a later proposal waits behind it: the late arrival joins
+    /// the reopened competition, so the reviewer chooses again among all of them.
     /// </summary>
     [SqlServerFact]
-    public void KnownIssue_Return_FailsWhileALateArrivalWaits() => Scenario(async host =>
+    public void Return_WhileALateArrivalWaits_PutsItIntoTheReopenedCompetition() => Scenario(async host =>
     {
         await SubmitRenameAsync(host, Erik, 2, "Main 02 / Erik");
         await ReviewAndSelectAsync(host, Rosa, 2, Erik);
@@ -113,13 +113,33 @@ public class Versioning_StaleAndQueueScenarioTest : VersioningScenarioTestBase
 
         await ReturnAsync(approval, approval.RowFor(2), "Please look again");
 
-        // an unexplained error instead of a versioning message, and nothing changed
-        Assert.Equal("message_error_unexpected", Assert.Single(host.Messages));
+        Assert.Empty(host.Messages);
+        Assert.Empty(approval.Queue.Rows);
 
         var competitions = await CompetitionsAsync(host);
 
-        Assert.Equal(CompetitionState.Resolved, competitions[0].State);
-        Assert.Equal(CompetitionState.Open, competitions[1].State);
+        Assert.Equal(CompetitionState.Open, competitions[0].State);
+        Assert.Equal(CompetitionState.Dissolved, competitions[1].State);
+        Assert.All(await ProposalsAsync(host), p =>
+        {
+            Assert.Equal(ProposalState.Submitted, p.State);
+            Assert.Equal(competitions[0].Id, p.CompetitionId);
+        });
+
+        // one competition of two, free to decide; the late one wins and goes live
+        var review = await OpenReviewAsync(host, Rosa);
+        var row = Assert.Single(review.AllRows);
+
+        Assert.Equal(2, row.Item.ProposalCount);
+        Assert.False(row.Item.IsBlockedByPredecessor);
+
+        var compare = await OpenCompareAsync(review, row);
+
+        await SelectWinnerAsync(review, compare, Mila, reason: "Mila's is the newer survey");
+        await ApproveAllAsync(host, Anton);
+
+        Assert.Empty(host.Messages);
+        Assert.Equal("Main 02 / Mila", (await LivePipeAsync(host, 2))!.Name);
     });
 
     /// <summary>

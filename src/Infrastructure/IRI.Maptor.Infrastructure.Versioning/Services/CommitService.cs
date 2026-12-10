@@ -323,6 +323,31 @@ public static class CommitService
         if (string.IsNullOrWhiteSpace(request.Reason))
             throw new VersioningException("ReturnReasonRequired", "a return must explain why (D17).");
 
+        if (context.Database.CurrentTransaction is not null)
+        {
+            await ReturnCoreAsync(context, request, approverUserId, approverDisplayName, cancellationToken);
+            return;
+        }
+
+        var strategy = context.Database.CreateExecutionStrategy();
+
+        await strategy.ExecuteAsync(async () =>
+        {
+            context.ChangeTracker.Clear();
+
+            await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
+
+            await ReturnCoreAsync(context, request, approverUserId, approverDisplayName, cancellationToken);
+
+            await transaction.CommitAsync(cancellationToken);
+        });
+    }
+
+    private static async Task ReturnCoreAsync(
+        DbContext context, ReturnRequestDto request, int approverUserId, string approverDisplayName,
+        CancellationToken cancellationToken)
+    {
+
         var competition = await context.Set<Competition>()
                 .Include(c => c.Proposals.Where(p => p.State == ProposalState.SelectedForApproval
                                                   || p.State == ProposalState.ProvisionallyRejected))
@@ -336,6 +361,29 @@ public static class CommitService
             context.Entry(competition).Property(nameof(Competition.RowVersion)).OriginalValue = request.CompetitionRowVersion;
 
         var now = DateTime.UtcNow;
+
+        // Proposals that arrived while this competition was with the approver wait in a queued
+        // competition. Reopening this one beside it would make two open competitions for one
+        // feature, so the late arrivals join this competition and the queued one is dissolved.
+        // Saved first: the database allows one open competition per feature at any moment.
+        var queued = await context.Set<Competition>()
+            .Include(c => c.Proposals.Where(p => p.State == ProposalState.Submitted))
+            .Where(c => c.PredecessorCompetitionId == competition.Id && c.State == CompetitionState.Open)
+            .ToListAsync(cancellationToken);
+
+        if (queued.Count > 0)
+        {
+            foreach (var waiting in queued)
+            {
+                foreach (var proposal in waiting.Proposals)
+                    proposal.CompetitionId = competition.Id;
+
+                waiting.State = CompetitionState.Dissolved;
+                waiting.FinalizedAt = now;
+            }
+
+            await SaveGuardedAsync(context, cancellationToken);
+        }
 
         // Everything comes back into play — losers' provisional rejections evaporate (D17).
         foreach (var proposal in competition.Proposals)
