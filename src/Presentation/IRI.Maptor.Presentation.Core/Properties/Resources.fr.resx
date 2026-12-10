@@ -4307,7 +4307,7 @@
     <value>Une correction a été appliquée. Enregistrez la couche, puis vérifiez à nouveau.</value>
   </data>
   <data name="topology_fix_pendingFooter" xml:space="preserve">
-    <value>{0} corrections appliquées. Enregistrez les couches pour les conserver, puis vérifiez à nouveau.</value>
+    <value>Corrections appliquées : {0}. Enregistrez les couches pour les conserver, puis vérifiez à nouveau.</value>
   </data>
   <data name="topology_fix_failed" xml:space="preserve">
     <value>La correction n'a pas pu être appliquée : {0}</value>

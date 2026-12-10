@@ -4307,7 +4307,7 @@
     <value>È stata applicata una correzione. Salva il livello, poi verifica di nuovo.</value>
   </data>
   <data name="topology_fix_pendingFooter" xml:space="preserve">
-    <value>{0} correzioni applicate. Salva i livelli per mantenerle, poi verifica di nuovo.</value>
+    <value>Correzioni applicate: {0}. Salva i livelli per mantenerle, poi verifica di nuovo.</value>
   </data>
   <data name="topology_fix_failed" xml:space="preserve">
     <value>Impossibile applicare la correzione: {0}</value>

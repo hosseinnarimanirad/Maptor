@@ -4307,7 +4307,7 @@
     <value>Se aplicó una corrección. Guarde la capa y vuelva a comprobar.</value>
   </data>
   <data name="topology_fix_pendingFooter" xml:space="preserve">
-    <value>{0} correcciones aplicadas. Guarde las capas para conservarlas y vuelva a comprobar.</value>
+    <value>Correcciones aplicadas: {0}. Guarde las capas para conservarlas y vuelva a comprobar.</value>
   </data>
   <data name="topology_fix_failed" xml:space="preserve">
     <value>No se pudo aplicar la corrección: {0}</value>

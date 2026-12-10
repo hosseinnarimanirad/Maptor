@@ -4307,7 +4307,7 @@
     <value>تم تطبيق إصلاح. احفظ الطبقة ثم افحص مجددًا.</value>
   </data>
   <data name="topology_fix_pendingFooter" xml:space="preserve">
-    <value>تم تطبيق {0} إصلاح. احفظ الطبقات للإبقاء عليها، ثم افحص مجددًا.</value>
+    <value>الإصلاحات المطبّقة: {0}. احفظ الطبقات للإبقاء عليها، ثم افحص مجددًا.</value>
   </data>
   <data name="topology_fix_failed" xml:space="preserve">
     <value>تعذّر تطبيق الإصلاح: {0}</value>

@@ -4307,7 +4307,7 @@
     <value>ایک درستی لاگو کی گئی۔ لیئر محفوظ کریں، پھر دوبارہ جانچیں۔</value>
   </data>
   <data name="topology_fix_pendingFooter" xml:space="preserve">
-    <value>{0} درستیاں لاگو کی گئیں۔ انہیں برقرار رکھنے کے لیے لیئرز محفوظ کریں، پھر دوبارہ جانچیں۔</value>
+    <value>لاگو کی گئی درستیاں: {0}۔ انہیں برقرار رکھنے کے لیے لیئرز محفوظ کریں، پھر دوبارہ جانچیں۔</value>
   </data>
   <data name="topology_fix_failed" xml:space="preserve">
     <value>درستی لاگو نہیں ہو سکی: {0}</value>

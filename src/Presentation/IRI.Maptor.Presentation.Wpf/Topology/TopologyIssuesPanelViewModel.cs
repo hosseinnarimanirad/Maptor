@@ -274,7 +274,7 @@ public sealed class TopologyIssuesPanelViewModel : Notifier
 
     public bool HasPendingFixes => _fixes?.PendingCount > 0;
 
-    /// <summary>"2 fixes applied. Save the layers to keep them, then check again."</summary>
+    /// <summary>"Fixes applied: 2. Save the layers to keep them, then check again."</summary>
     public string PendingFixText => HasPendingFixes ? TopologyMessages.Format("topology_fix_pendingFooter", _fixes!.PendingCount) : string.Empty;
 
     #region Selected issue

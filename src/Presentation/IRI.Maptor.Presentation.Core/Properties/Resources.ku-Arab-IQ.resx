@@ -4307,7 +4307,7 @@
     <value>چاککردنێک جێبەجێکرا. چینەکە پاشەکەوت بکە، پاشان دووبارە بپشکنە.</value>
   </data>
   <data name="topology_fix_pendingFooter" xml:space="preserve">
-    <value>{0} چاککردن جێبەجێکران. بۆ هێشتنەوەیان چینەکان پاشەکەوت بکە، پاشان دووبارە بپشکنە.</value>
+    <value>چاککردنە جێبەجێکراوەکان: {0}. بۆ هێشتنەوەیان چینەکان پاشەکەوت بکە، پاشان دووبارە بپشکنە.</value>
   </data>
   <data name="topology_fix_failed" xml:space="preserve">
     <value>چاککردنەکە جێبەجێ نەکرا: {0}</value>

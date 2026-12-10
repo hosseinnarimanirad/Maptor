@@ -4307,7 +4307,7 @@
     <value>एक सुधार लागू किया गया। लेयर सहेजें, फिर दोबारा जाँचें।</value>
   </data>
   <data name="topology_fix_pendingFooter" xml:space="preserve">
-    <value>{0} सुधार लागू किए गए। उन्हें रखने के लिए लेयर सहेजें, फिर दोबारा जाँचें।</value>
+    <value>लागू किए गए सुधार: {0}। उन्हें रखने के लिए लेयर सहेजें, फिर दोबारा जाँचें।</value>
   </data>
   <data name="topology_fix_failed" xml:space="preserve">
     <value>सुधार लागू नहीं किया जा सका: {0}</value>
