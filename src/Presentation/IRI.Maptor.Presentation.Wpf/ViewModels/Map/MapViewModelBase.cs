@@ -2460,6 +2460,39 @@ public abstract class MapViewModelBase : ViewModelBase
         await ShowHighlightedFeatures([feature!], null);
     }
 
+    // more features than this are zoomed to but not highlighted: the highlight draws every one of them
+    private const int MaxFeaturesHighlightedTogether = 500;
+
+    /// <summary>
+    /// Zooms to the extent of <paramref name="features"/> together and highlights them (rows selected in a
+    /// list). Features with no usable extent are left out; very many are zoomed to only.
+    /// </summary>
+    public async Task ShowFeaturesOnMapAsync(IReadOnlyList<Feature<Point>> features)
+    {
+        var shown = (features ?? [])
+            .Where(f => f?.TheGeometry is { } geometry && !geometry.IsEmpty() && !geometry.GetBoundingBox().IsNaN())
+            .ToList();
+
+        if (shown.Count == 0)
+        {
+            ClearFeatureHighlight();
+            return;
+        }
+
+        if (shown.Count == 1)
+        {
+            await ShowFeatureOnMapAsync(shown[0]);
+            return;
+        }
+
+        ZoomToExtent(BoundingBox.GetMergedBoundingBox(shown.Select(f => f.TheGeometry.GetBoundingBox())), isExactExtent: false, isNewExtent: true);
+
+        if (shown.Count <= MaxFeaturesHighlightedTogether)
+            await ShowHighlightedFeatures(shown, null);
+        else
+            ClearFeatureHighlight();
+    }
+
     /// <summary>Removes the highlight drawn by <see cref="ShowFeatureOnMapAsync"/>.</summary>
     public void ClearFeatureHighlight()
     {

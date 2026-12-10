@@ -5155,4 +5155,40 @@
   <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
     <value>Un espace vide entièrement entouré de polygones. Un polygone peut manquer, ou l'espace peut vraiment être vide.</value>
   </data>
+  <data name="layerSettings_common_showInTable" xml:space="preserve">
+    <value>Afficher dans la table attributaire</value>
+  </data>
+  <data name="layerSettings_common_progress" xml:space="preserve">
+    <value>{0} sur {1}</value>
+  </data>
+  <data name="layerSettings_common_stopped" xml:space="preserve">
+    <value>Arrêté après {0} sur {1}.</value>
+  </data>
+  <data name="layerSettings_common_saving" xml:space="preserve">
+    <value>Enregistrement…</value>
+  </data>
+  <data name="layerSettings_common_filterTip" xml:space="preserve">
+    <value>Afficher ou masquer ces lignes</value>
+  </data>
+  <data name="layerSettings_common_filterEmpty" xml:space="preserve">
+    <value>Aucune ligne des types activés.</value>
+  </data>
+  <data name="layerSettings_geometry_checking" xml:space="preserve">
+    <value>Vérification des géométries…</value>
+  </data>
+  <data name="layerSettings_geometry_fixing" xml:space="preserve">
+    <value>Correction des géométries…</value>
+  </data>
+  <data name="layerSettings_geometry_deleting" xml:space="preserve">
+    <value>Suppression des entités…</value>
+  </data>
+  <data name="layerSettings_geometry_deleteManyConfirm" xml:space="preserve">
+    <value>Supprimer {0} entités ? Leurs géométries ne peuvent pas être réparées.</value>
+  </data>
+  <data name="layerSettings_geometry_deletedMany" xml:space="preserve">
+    <value>{0} entités supprimées. Enregistrez pour conserver les modifications.</value>
+  </data>
+  <data name="layerSettings_geometry_stale" xml:space="preserve">
+    <value>La couche a été modifiée après cette vérification. Vérifiez à nouveau pour mettre la liste à jour.</value>
+  </data>
 </root>

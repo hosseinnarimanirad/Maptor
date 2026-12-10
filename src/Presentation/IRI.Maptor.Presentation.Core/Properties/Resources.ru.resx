@@ -5155,4 +5155,40 @@
   <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
     <value>Пустое пространство, полностью окружённое полигонами. Возможно, пропущен полигон, или пространство действительно пустое.</value>
   </data>
+  <data name="layerSettings_common_showInTable" xml:space="preserve">
+    <value>Показать в таблице атрибутов</value>
+  </data>
+  <data name="layerSettings_common_progress" xml:space="preserve">
+    <value>{0} из {1}</value>
+  </data>
+  <data name="layerSettings_common_stopped" xml:space="preserve">
+    <value>Остановлено после {0} из {1}.</value>
+  </data>
+  <data name="layerSettings_common_saving" xml:space="preserve">
+    <value>Сохранение…</value>
+  </data>
+  <data name="layerSettings_common_filterTip" xml:space="preserve">
+    <value>Показать или скрыть эти строки</value>
+  </data>
+  <data name="layerSettings_common_filterEmpty" xml:space="preserve">
+    <value>Нет строк включённых видов.</value>
+  </data>
+  <data name="layerSettings_geometry_checking" xml:space="preserve">
+    <value>Проверка геометрий…</value>
+  </data>
+  <data name="layerSettings_geometry_fixing" xml:space="preserve">
+    <value>Исправление геометрий…</value>
+  </data>
+  <data name="layerSettings_geometry_deleting" xml:space="preserve">
+    <value>Удаление объектов…</value>
+  </data>
+  <data name="layerSettings_geometry_deleteManyConfirm" xml:space="preserve">
+    <value>Удалить объекты ({0})? Их геометрию нельзя исправить.</value>
+  </data>
+  <data name="layerSettings_geometry_deletedMany" xml:space="preserve">
+    <value>Удалено объектов: {0}. Сохраните, чтобы оставить изменения.</value>
+  </data>
+  <data name="layerSettings_geometry_stale" xml:space="preserve">
+    <value>Слой был изменён после этой проверки. Проверьте снова, чтобы обновить список.</value>
+  </data>
 </root>

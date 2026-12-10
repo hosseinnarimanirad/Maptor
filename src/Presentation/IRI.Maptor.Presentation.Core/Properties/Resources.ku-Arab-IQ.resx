@@ -5155,4 +5155,40 @@
   <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
     <value>بۆشاییەکی بەتاڵ کە بە تەواوی بە فرەگۆشەکان دەورە دراوە. لەوانەیە فرەگۆشەیەک تۆمار نەکرابێت، یان بۆشاییەکە بەڕاستی بەتاڵ بێت.</value>
   </data>
+  <data name="layerSettings_common_showInTable" xml:space="preserve">
+    <value>پیشاندان لە خشتەی تایبەتمەندییەکان</value>
+  </data>
+  <data name="layerSettings_common_progress" xml:space="preserve">
+    <value>{0} لە {1}</value>
+  </data>
+  <data name="layerSettings_common_stopped" xml:space="preserve">
+    <value>دوای {0} لە {1} وەستێنرا.</value>
+  </data>
+  <data name="layerSettings_common_saving" xml:space="preserve">
+    <value>پاشەکەوت دەکرێت…</value>
+  </data>
+  <data name="layerSettings_common_filterTip" xml:space="preserve">
+    <value>پیشاندان یان شاردنەوەی ئەم ڕیزانە</value>
+  </data>
+  <data name="layerSettings_common_filterEmpty" xml:space="preserve">
+    <value>هیچ ڕیزێک لە جۆرە چالاککراوەکان نییە.</value>
+  </data>
+  <data name="layerSettings_geometry_checking" xml:space="preserve">
+    <value>ئەندازەکان دەپشکنرێن…</value>
+  </data>
+  <data name="layerSettings_geometry_fixing" xml:space="preserve">
+    <value>ئەندازەکان ڕاست دەکرێنەوە…</value>
+  </data>
+  <data name="layerSettings_geometry_deleting" xml:space="preserve">
+    <value>دیاردەکان دەسڕدرێنەوە…</value>
+  </data>
+  <data name="layerSettings_geometry_deleteManyConfirm" xml:space="preserve">
+    <value>{0} دیاردە بسڕدرێنەوە؟ ئەندازەکانیان ڕاست ناکرێنەوە.</value>
+  </data>
+  <data name="layerSettings_geometry_deletedMany" xml:space="preserve">
+    <value>{0} دیاردە سڕانەوە. بۆ هێشتنەوەی گۆڕانکارییەکان پاشەکەوت بکە.</value>
+  </data>
+  <data name="layerSettings_geometry_stale" xml:space="preserve">
+    <value>چینەکە دوای ئەم پشکنینە دەستکاری کراوە. بۆ نوێکردنەوەی لیستەکە دووبارە بپشکنە.</value>
+  </data>
 </root>

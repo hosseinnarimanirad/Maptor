@@ -31,8 +31,14 @@ public class FeatureChangesViewModel : Notifier
             return !string.IsNullOrEmpty(field?.Alias) ? field.Alias! : name;
         }
 
+        // an updated feature: what differs from its saved state. An added one has no saved state, so every
+        // value it has is new; a deleted one has no new state, so the values it was saved with are all old.
+        var (before, after) = _feature.Status == FeatureStatus.Removed
+            ? (_feature.OldVersion?.Attributes ?? _feature.Attributes, (Dictionary<string, object>?)null)
+            : (_feature.OldVersion?.Attributes, _feature.Attributes);
+
         ChangedAttributes = new ObservableCollection<AttributeChange>(
-            DictionaryHelper.GetChangedAttributes(_feature.OldVersion?.Attributes, _feature.Attributes)
+            DictionaryHelper.GetChangedAttributes(before, after)
                 .Select(t => new AttributeChange(t.Name, GetDisplayName(t.Name), t.OldValue, t.NewValue)));
          
 

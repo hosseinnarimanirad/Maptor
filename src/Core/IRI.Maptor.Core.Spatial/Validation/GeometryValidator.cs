@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using IRI.Maptor.Core.Common.Abstractions;
 using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Spatial.Analysis;
@@ -24,6 +25,13 @@ public static class GeometryValidator
     /// the features to add. Null entries are ignored.
     /// </summary>
     public static GeometryValidationReport<T> Validate<T>(IReadOnlyList<Feature<T>> features) where T : IPoint, new()
+        => Validate(features, CancellationToken.None);
+
+    /// <summary>
+    /// Checks every feature, for a long list: it can be stopped (<see cref="OperationCanceledException"/>) and
+    /// says how many features it has checked, every <see cref="ProgressStep"/> features and at the end.
+    /// </summary>
+    public static GeometryValidationReport<T> Validate<T>(IReadOnlyList<Feature<T>> features, CancellationToken cancellationToken, IProgress<int>? progress = null) where T : IPoint, new()
     {
         if (features is null)
             throw new ArgumentNullException(nameof(features));
@@ -32,6 +40,14 @@ public static class GeometryValidator
 
         for (int i = 0; i < features.Count; i++)
         {
+            if (i % ProgressStep == 0)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+
+                if (i > 0)
+                    progress?.Report(i);
+            }
+
             if (features[i] is null)
                 continue;
 
@@ -41,8 +57,13 @@ public static class GeometryValidator
                 problems.Add(result);
         }
 
+        progress?.Report(features.Count);
+
         return new GeometryValidationReport<T>(features, problems);
     }
+
+    /// <summary>How many features are checked between two progress reports (and two looks at the cancellation).</summary>
+    public const int ProgressStep = 1000;
 
     /// <summary>
     /// Checks one feature; returns null when nothing was found.

@@ -5155,4 +5155,40 @@
   <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
     <value>فراغ محاط تمامًا بالمضلعات. قد يكون هناك مضلع ناقص، أو قد يكون الفراغ فارغًا فعلًا.</value>
   </data>
+  <data name="layerSettings_common_showInTable" xml:space="preserve">
+    <value>عرض في جدول السمات</value>
+  </data>
+  <data name="layerSettings_common_progress" xml:space="preserve">
+    <value>{0} من {1}</value>
+  </data>
+  <data name="layerSettings_common_stopped" xml:space="preserve">
+    <value>توقّف بعد {0} من {1}.</value>
+  </data>
+  <data name="layerSettings_common_saving" xml:space="preserve">
+    <value>جارٍ الحفظ…</value>
+  </data>
+  <data name="layerSettings_common_filterTip" xml:space="preserve">
+    <value>إظهار هذه الصفوف أو إخفاؤها</value>
+  </data>
+  <data name="layerSettings_common_filterEmpty" xml:space="preserve">
+    <value>لا توجد صفوف من الأنواع المفعّلة.</value>
+  </data>
+  <data name="layerSettings_geometry_checking" xml:space="preserve">
+    <value>جارٍ فحص الهندسات…</value>
+  </data>
+  <data name="layerSettings_geometry_fixing" xml:space="preserve">
+    <value>جارٍ إصلاح الهندسات…</value>
+  </data>
+  <data name="layerSettings_geometry_deleting" xml:space="preserve">
+    <value>جارٍ حذف المعالم…</value>
+  </data>
+  <data name="layerSettings_geometry_deleteManyConfirm" xml:space="preserve">
+    <value>حذف {0} من المعالم؟ لا يمكن إصلاح هندساتها.</value>
+  </data>
+  <data name="layerSettings_geometry_deletedMany" xml:space="preserve">
+    <value>تم حذف {0} من المعالم. احفظ للإبقاء على التغييرات.</value>
+  </data>
+  <data name="layerSettings_geometry_stale" xml:space="preserve">
+    <value>عُدّلت الطبقة بعد هذا الفحص. افحص مجددًا لتحديث القائمة.</value>
+  </data>
 </root>

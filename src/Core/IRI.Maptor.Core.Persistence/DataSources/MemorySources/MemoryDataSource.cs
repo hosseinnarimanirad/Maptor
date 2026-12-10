@@ -204,6 +204,13 @@ public class MemoryDataSource : VectorDataSource, IEditableVectorDataSource
         UpdateHasPendingChanges();
     }
 
+    public void UndoChanges(IReadOnlyCollection<Feature<Point>> features)
+    {
+        _webMercatorFeatureSet.UndoFeatureChanges(features);
+
+        UpdateHasPendingChanges();
+    }
+
     public void UndoAllChanges()
     {
         _webMercatorFeatureSet.UndoAllChanges();

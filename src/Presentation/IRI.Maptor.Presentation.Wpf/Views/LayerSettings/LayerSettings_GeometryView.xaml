@@ -7,11 +7,13 @@
              xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:viewModels="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.LayerSettings"
+             xmlns:local="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.LayerSettings"
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              d:DataContext="{d:DesignInstance Type=viewModels:LayerSettings_GeometryViewModel, IsDesignTimeCreatable=False}"
              mc:Ignorable="d">
 
-    <!--Layer Settings › Geometry (LayerSettings_GeometryViewModel): check, list, show on map, fix/delete, save.-->
+    <!--Layer Settings › Geometry (LayerSettings_GeometryViewModel): check, list, show on map or in the attribute table,
+        fix/delete, save.-->
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -45,6 +47,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -53,18 +56,6 @@
         <Border Grid.Row="0" Style="{StaticResource IRI.Maptor.Styles.Border.Card}" Padding="10,8">
             <DockPanel LastChildFill="True">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
-                    <mahApp:ProgressRing IsActive="{Binding IsBusy}" Margin="0,0,8,0"
-                                         Style="{StaticResource IRI.Maptor.Styles.ProgressRing.Inline}"
-                                         Visibility="{Binding IsBusy, Converter={StaticResource boolToVisibilityConverter}}"/>
-                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0,0,8,0"
-                            Command="{Binding CancelCommand}"
-                            Visibility="{Binding IsBusy, Converter={StaticResource boolToVisibilityConverter}}">
-                        <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="Close" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
-                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
-                                       Text="{Binding [common_cancel], Source={StaticResource Localization}}"/>
-                        </StackPanel>
-                    </Button>
                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Primary}" Margin="0"
                             Command="{Binding CheckCommand}">
                         <StackPanel Orientation="Horizontal">
@@ -79,8 +70,11 @@
             </DockPanel>
         </Border>
 
+        <!--the running job (check, fix, delete, save): its text with the count, a bar, Cancel-->
+        <local:LayerSettings_BusyBar Grid.Row="1" DataContext="{Binding Busy}"/>
+
         <!--limits: live layer (loaded features only), no editing-->
-        <StackPanel Grid.Row="1" Margin="8,2">
+        <StackPanel Grid.Row="2" Margin="8,2">
             <DockPanel Margin="0,2" Visibility="{Binding IsLiveLayer, Converter={StaticResource boolToVisibilityConverter}}">
                 <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="CloudOutline" Width="14" Height="14" Margin="0,0,6,0"
                                             VerticalAlignment="Center" Foreground="{DynamicResource IRI.Maptor.Brushes.Warning}"/>
@@ -94,13 +88,13 @@
             </DockPanel>
         </StackPanel>
 
-        <TextBlock Grid.Row="2" Margin="8,4" TextWrapping="Wrap"
+        <TextBlock Grid.Row="3" Margin="8,4" TextWrapping="Wrap"
                    Style="{StaticResource IRI.Maptor.Styles.TextBlock.Error}"
                    Text="{Binding ErrorMessage}"
                    Visibility="{Binding ErrorMessage, Converter={StaticResource stringNotNullOrEmptyToVisibilityConverter}}"/>
 
-        <!--summary: counts per kind of problem-->
-        <Border Grid.Row="3" Style="{StaticResource Geometry.Panel}"
+        <!--summary: counts per kind of problem; each count is an on/off filter of the list-->
+        <Border Grid.Row="4" Style="{StaticResource Geometry.Panel}"
                 Visibility="{Binding HasResult, Converter={StaticResource boolToVisibilityConverter}}">
             <StackPanel>
                 <DockPanel>
@@ -128,32 +122,66 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate DataType="{x:Type viewModels:GeometryIssueGroupRow}">
-                            <Border Margin="0,2,6,2" Padding="8,2" CornerRadius="10"
-                                    Background="{DynamicResource MahApps.Brushes.Gray9}">
+                            <ToggleButton Style="{StaticResource IRI.Maptor.Styles.ToggleButton.Chip}" Margin="0,2,6,2"
+                                          IsChecked="{Binding IsShown}"
+                                          ToolTip="{Binding [layerSettings_common_filterTip], Source={StaticResource Localization}}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="{Binding Title}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"/>
                                     <TextBlock Margin="6,0,0,0" FontWeight="SemiBold" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
                                                Text="{Binding Count, Converter={StaticResource localizedNumberConverter}}"/>
                                 </StackPanel>
-                            </Border>
+                            </ToggleButton>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <TextBlock Margin="24,4,0,0" Style="{StaticResource Geometry.Note}" Text="{Binding OrientationNote}"
                            Visibility="{Binding OrientationNote, Converter={StaticResource stringNotNullOrEmptyToVisibilityConverter}}"/>
+                <!--the layer was edited after the check-->
+                <DockPanel Margin="24,4,0,0" Visibility="{Binding IsStale, Converter={StaticResource boolToVisibilityConverter}}">
+                    <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="Refresh" Width="14" Height="14" Margin="0,0,6,0"
+                                                VerticalAlignment="Center" Foreground="{DynamicResource IRI.Maptor.Brushes.Warning}"/>
+                    <TextBlock Style="{StaticResource Geometry.Note}"
+                               Text="{Binding [layerSettings_geometry_stale], Source={StaticResource Localization}}"/>
+                </DockPanel>
             </StackPanel>
         </Border>
 
-        <!--the features with problems: selecting one shows it on the map-->
-        <DataGrid Grid.Row="4" Margin="4" MinHeight="120" MaxHeight="280"
-                  ItemsSource="{Binding Problems}" SelectedItem="{Binding SelectedProblem, Mode=TwoWay}"
+        <!--the features with problems: selecting rows shows the features on the map-->
+        <DataGrid Grid.Row="5" x:Name="problemsGrid" Margin="4" MinHeight="120" MaxHeight="280"
+                  ItemsSource="{Binding Problems}"
+                  SelectionChanged="problemsGrid_SelectionChanged"
+                  PreviewMouseRightButtonDown="problemsGrid_PreviewMouseRightButtonDown"
                   Style="{StaticResource IRI.Maptor.Styles.DataGrid.ReadOnly}"
-                  AutoGenerateColumns="False" HeadersVisibility="Column" SelectionMode="Single"
+                  AutoGenerateColumns="False" HeadersVisibility="Column" SelectionMode="Extended"
                   GridLinesVisibility="Horizontal"
                   BorderBrush="{DynamicResource MahApps.Brushes.Gray7}" BorderThickness="1"
                   FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"
                   VirtualizingPanel.IsVirtualizing="True"
                   Visibility="{Binding HasProblems, Converter={StaticResource boolToVisibilityConverter}}">
+            <!--the same commands as the buttons, for the selected rows; the menu inherits the tab's view model from the grid-->
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Command="{Binding ShowInTableCommand}"
+                              Header="{Binding [layerSettings_common_showInTable], Source={StaticResource Localization}}">
+                        <MenuItem.Icon>
+                            <iconPacks:PackIconMaterial Kind="TableArrowRight" Width="14" Height="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <Separator/>
+                    <MenuItem Command="{Binding FixSelectedCommand}"
+                              Header="{Binding [layerSettings_geometry_fix], Source={StaticResource Localization}}">
+                        <MenuItem.Icon>
+                            <iconPacks:PackIconMaterial Kind="AutoFix" Width="14" Height="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Command="{Binding DeleteSelectedCommand}"
+                              Header="{Binding [layerSettings_geometry_delete], Source={StaticResource Localization}}">
+                        <MenuItem.Icon>
+                            <iconPacks:PackIconMaterial Kind="DeleteOutline" Width="14" Height="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding FeatureLabel}" Width="*">
                     <DataGridTextColumn.Header>
@@ -188,8 +216,15 @@
             </DataGrid.Columns>
         </DataGrid>
 
+        <!--problems, but none of the kinds switched on-->
+        <TextBlock Grid.Row="5" Margin="16,48,16,24" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                   IsHitTestVisible="False"
+                   Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
+                   Text="{Binding [layerSettings_common_filterEmpty], Source={StaticResource Localization}}"
+                   Visibility="{Binding IsFilterEmpty, Converter={StaticResource boolToVisibilityConverter}}"/>
+
         <!--nothing checked yet-->
-        <StackPanel Grid.Row="4" Margin="16,24" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Grid.Row="5" Margin="16,24" HorizontalAlignment="Center" VerticalAlignment="Center">
             <StackPanel.Visibility>
                 <MultiBinding Converter="{StaticResource multiBooleanToVisibilityConverter}">
                     <Binding Path="HasResult" Converter="{StaticResource notConverter}"/>
@@ -204,9 +239,17 @@
         </StackPanel>
 
         <!--actions: fix/delete the selected feature, fix all, save; and the result of the last one-->
-        <DockPanel Grid.Row="5" Margin="4,4,4,0" LastChildFill="True"
+        <DockPanel Grid.Row="6" Margin="4,4,4,0" LastChildFill="True"
                    Visibility="{Binding HasResult, Converter={StaticResource boolToVisibilityConverter}}">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0,0,8,0"
+                        Command="{Binding ShowInTableCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="TableArrowRight" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
+                                   Text="{Binding [layerSettings_common_showInTable], Source={StaticResource Localization}}"/>
+                    </StackPanel>
+                </Button>
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0,0,8,0"
                         Command="{Binding DeleteSelectedCommand}">
                     <StackPanel Orientation="Horizontal">

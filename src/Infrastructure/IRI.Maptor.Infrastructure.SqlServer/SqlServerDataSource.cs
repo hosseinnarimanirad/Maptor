@@ -526,6 +526,11 @@ public class SqlServerDataSource : VectorDataSource, IEditableVectorDataSource
         throw new NotImplementedException();
     }
 
+    public void UndoChanges(IReadOnlyCollection<Feature<Point>> features)
+    {
+        throw new NotImplementedException();
+    }
+
     public void UndoAllChanges()
     {
         throw new NotImplementedException();

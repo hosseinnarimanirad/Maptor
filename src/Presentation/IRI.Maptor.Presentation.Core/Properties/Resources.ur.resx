@@ -5155,4 +5155,40 @@
   <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
     <value>ایسی خالی جگہ جو کثیرالاضلاع سے پوری طرح گھری ہوئی ہے۔ ہو سکتا ہے کوئی کثیرالاضلاع رہ گیا ہو، یا جگہ واقعی خالی ہو۔</value>
   </data>
+  <data name="layerSettings_common_showInTable" xml:space="preserve">
+    <value>خصوصیات کے جدول میں دکھائیں</value>
+  </data>
+  <data name="layerSettings_common_progress" xml:space="preserve">
+    <value>{1} میں سے {0}</value>
+  </data>
+  <data name="layerSettings_common_stopped" xml:space="preserve">
+    <value>{1} میں سے {0} کے بعد روک دیا گیا۔</value>
+  </data>
+  <data name="layerSettings_common_saving" xml:space="preserve">
+    <value>محفوظ کیا جا رہا ہے…</value>
+  </data>
+  <data name="layerSettings_common_filterTip" xml:space="preserve">
+    <value>یہ قطاریں دکھائیں یا چھپائیں</value>
+  </data>
+  <data name="layerSettings_common_filterEmpty" xml:space="preserve">
+    <value>فعال اقسام کی کوئی قطار نہیں ہے۔</value>
+  </data>
+  <data name="layerSettings_geometry_checking" xml:space="preserve">
+    <value>جیومیٹریز جانچی جا رہی ہیں…</value>
+  </data>
+  <data name="layerSettings_geometry_fixing" xml:space="preserve">
+    <value>جیومیٹریز درست کی جا رہی ہیں…</value>
+  </data>
+  <data name="layerSettings_geometry_deleting" xml:space="preserve">
+    <value>فیچرز حذف کیے جا رہے ہیں…</value>
+  </data>
+  <data name="layerSettings_geometry_deleteManyConfirm" xml:space="preserve">
+    <value>{0} فیچرز حذف کریں؟ ان کی جیومیٹری درست نہیں ہو سکتی۔</value>
+  </data>
+  <data name="layerSettings_geometry_deletedMany" xml:space="preserve">
+    <value>{0} فیچرز حذف کر دیے گئے۔ تبدیلیاں رکھنے کے لیے محفوظ کریں۔</value>
+  </data>
+  <data name="layerSettings_geometry_stale" xml:space="preserve">
+    <value>اس جانچ کے بعد لیئر میں ترمیم کی گئی ہے۔ فہرست تازہ کرنے کے لیے دوبارہ جانچیں۔</value>
+  </data>
 </root>

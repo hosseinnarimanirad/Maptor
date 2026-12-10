@@ -4,14 +4,15 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
-             xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:viewModels="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.LayerSettings"
+             xmlns:local="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.LayerSettings"
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              d:DataContext="{d:DesignInstance Type=viewModels:LayerSettings_TrackChangesViewModel, IsDesignTimeCreatable=False}"
              mc:Ignorable="d">
 
-    <!--Layer Settings › Track Changes (LayerSettings_TrackChangesViewModel): the layer's unsaved changes, show on map, undo, save.-->
+    <!--Layer Settings › Track Changes (LayerSettings_TrackChangesViewModel): the layer's unsaved changes, show on map or in
+        the attribute table, view what changed, undo, save.-->
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -28,11 +29,10 @@
                 <Setter Property="VerticalAlignment" Value="Center"/>
             </Style>
 
-            <Style x:Key="TrackChanges.Chip" TargetType="Border">
+            <!--a count of one kind of change; on/off, it shows or hides the rows of that kind-->
+            <Style x:Key="TrackChanges.Chip" TargetType="ToggleButton" BasedOn="{StaticResource IRI.Maptor.Styles.ToggleButton.Chip}">
                 <Setter Property="Margin" Value="0,2,6,2"/>
-                <Setter Property="Padding" Value="8,2"/>
-                <Setter Property="CornerRadius" Value="10"/>
-                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray9}"/>
+                <Setter Property="ToolTip" Value="{Binding [layerSettings_common_filterTip], Source={StaticResource Localization}}"/>
             </Style>
         </ResourceDictionary>
     </UserControl.Resources>
@@ -41,54 +41,56 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!--how many of each kind-->
+        <!--how many of each kind; each count is an on/off filter of the list-->
         <Border Grid.Row="0" Style="{StaticResource IRI.Maptor.Styles.Border.Card}" Padding="10,6">
-            <DockPanel LastChildFill="False">
-                <mahApp:ProgressRing DockPanel.Dock="Right" IsActive="{Binding IsBusy}"
-                                     Style="{StaticResource IRI.Maptor.Styles.ProgressRing.Inline}"
-                                     Visibility="{Binding IsBusy, Converter={StaticResource boolToVisibilityConverter}}"/>
-                <WrapPanel DockPanel.Dock="Left">
-                    <Border Style="{StaticResource TrackChanges.Chip}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
-                                       Text="{Binding [layerSettings_trackChanges_added], Source={StaticResource Localization}}"/>
-                            <TextBlock Margin="6,0,0,0" FontWeight="SemiBold" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
-                                       Text="{Binding AddedCount, Converter={StaticResource localizedNumberConverter}}"/>
-                        </StackPanel>
-                    </Border>
-                    <Border Style="{StaticResource TrackChanges.Chip}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
-                                       Text="{Binding [layerSettings_trackChanges_updated], Source={StaticResource Localization}}"/>
-                            <TextBlock Margin="6,0,0,0" FontWeight="SemiBold" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
-                                       Text="{Binding UpdatedCount, Converter={StaticResource localizedNumberConverter}}"/>
-                        </StackPanel>
-                    </Border>
-                    <Border Style="{StaticResource TrackChanges.Chip}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
-                                       Text="{Binding [layerSettings_trackChanges_deleted], Source={StaticResource Localization}}"/>
-                            <TextBlock Margin="6,0,0,0" FontWeight="SemiBold" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
-                                       Text="{Binding DeletedCount, Converter={StaticResource localizedNumberConverter}}"/>
-                        </StackPanel>
-                    </Border>
-                </WrapPanel>
-            </DockPanel>
+            <WrapPanel>
+                <ToggleButton Style="{StaticResource TrackChanges.Chip}" IsChecked="{Binding ShowAdded}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
+                                   Text="{Binding [layerSettings_trackChanges_added], Source={StaticResource Localization}}"/>
+                        <TextBlock Margin="6,0,0,0" FontWeight="SemiBold" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
+                                   Text="{Binding AddedCount, Converter={StaticResource localizedNumberConverter}}"/>
+                    </StackPanel>
+                </ToggleButton>
+                <ToggleButton Style="{StaticResource TrackChanges.Chip}" IsChecked="{Binding ShowUpdated}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
+                                   Text="{Binding [layerSettings_trackChanges_updated], Source={StaticResource Localization}}"/>
+                        <TextBlock Margin="6,0,0,0" FontWeight="SemiBold" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
+                                   Text="{Binding UpdatedCount, Converter={StaticResource localizedNumberConverter}}"/>
+                    </StackPanel>
+                </ToggleButton>
+                <ToggleButton Style="{StaticResource TrackChanges.Chip}" IsChecked="{Binding ShowDeleted}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
+                                   Text="{Binding [layerSettings_trackChanges_deleted], Source={StaticResource Localization}}"/>
+                        <TextBlock Margin="6,0,0,0" FontWeight="SemiBold" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
+                                   Text="{Binding DeletedCount, Converter={StaticResource localizedNumberConverter}}"/>
+                    </StackPanel>
+                </ToggleButton>
+            </WrapPanel>
         </Border>
 
-        <TextBlock Grid.Row="1" Margin="8,4" TextWrapping="Wrap"
+        <!--the running job (a save): its text and a bar-->
+        <local:LayerSettings_BusyBar Grid.Row="1" DataContext="{Binding Busy}"/>
+
+        <TextBlock Grid.Row="2" Margin="8,4" TextWrapping="Wrap"
                    Style="{StaticResource IRI.Maptor.Styles.TextBlock.Error}"
                    Text="{Binding ErrorMessage}"
                    Visibility="{Binding ErrorMessage, Converter={StaticResource stringNotNullOrEmptyToVisibilityConverter}}"/>
 
-        <!--the unsaved changes: selecting one shows the feature on the map-->
-        <DataGrid Grid.Row="2" x:Name="changesGrid" Margin="4" MinHeight="140" MaxHeight="300"
+        <!--the unsaved changes: selecting rows shows the features on the map, a double-click opens what changed-->
+        <DataGrid Grid.Row="3" x:Name="changesGrid" Margin="4" MinHeight="140" MaxHeight="300"
                   ItemsSource="{Binding Changes}"
                   SelectionChanged="changesGrid_SelectionChanged"
+                  MouseDoubleClick="changesGrid_MouseDoubleClick"
+                  PreviewMouseRightButtonDown="changesGrid_PreviewMouseRightButtonDown"
                   Style="{StaticResource IRI.Maptor.Styles.DataGrid.ReadOnly}"
                   AutoGenerateColumns="False" HeadersVisibility="Column" SelectionMode="Extended"
                   GridLinesVisibility="Horizontal"
@@ -96,6 +98,30 @@
                   FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"
                   VirtualizingPanel.IsVirtualizing="True"
                   Visibility="{Binding HasChanges, Converter={StaticResource boolToVisibilityConverter}}">
+            <!--the same commands as the buttons, for the selected rows; the menu inherits the tab's view model from the grid-->
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Command="{Binding ViewChangesCommand}"
+                              Header="{Binding [featureChanges_viewChanges], Source={StaticResource Localization}}">
+                        <MenuItem.Icon>
+                            <iconPacks:PackIconMaterial Kind="History" Width="14" Height="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Command="{Binding ShowInTableCommand}"
+                              Header="{Binding [layerSettings_common_showInTable], Source={StaticResource Localization}}">
+                        <MenuItem.Icon>
+                            <iconPacks:PackIconMaterial Kind="TableArrowRight" Width="14" Height="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <Separator/>
+                    <MenuItem Command="{Binding UndoSelectedCommand}"
+                              Header="{Binding [layerSettings_trackChanges_undoSelected], Source={StaticResource Localization}}">
+                        <MenuItem.Icon>
+                            <iconPacks:PackIconMaterial Kind="Undo" Width="14" Height="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
             <DataGrid.Columns>
                 <!--the same icon and colour as the attribute table's row header-->
                 <DataGridTemplateColumn Width="28" CanUserResize="False">
@@ -127,7 +153,7 @@
                         <TextBlock Text="{Binding [layerSettings_trackChanges_columnChange], Source={StaticResource Localization}}"/>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
-                <DataGridTextColumn Binding="{Binding ChangedText}" Width="2*">
+                <DataGridTextColumn Binding="{Binding ChangedText, Mode=OneWay}" Width="2*">
                     <DataGridTextColumn.Header>
                         <TextBlock Text="{Binding [layerSettings_trackChanges_columnWhat], Source={StaticResource Localization}}"/>
                     </DataGridTextColumn.Header>
@@ -145,8 +171,15 @@
             </DataGrid.Columns>
         </DataGrid>
 
+        <!--changes, but none of the kinds switched on-->
+        <TextBlock Grid.Row="3" Margin="16,48,16,24" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                   IsHitTestVisible="False"
+                   Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
+                   Text="{Binding [layerSettings_common_filterEmpty], Source={StaticResource Localization}}"
+                   Visibility="{Binding IsFilterEmpty, Converter={StaticResource boolToVisibilityConverter}}"/>
+
         <!--nothing unsaved-->
-        <StackPanel Grid.Row="2" Margin="16,24" HorizontalAlignment="Center" VerticalAlignment="Center"
+        <StackPanel Grid.Row="3" Margin="16,24" HorizontalAlignment="Center" VerticalAlignment="Center"
                     Visibility="{Binding IsEmpty, Converter={StaticResource boolToVisibilityConverter}}">
             <iconPacks:PackIconMaterial Kind="CheckCircleOutline" Width="40" Height="40" HorizontalAlignment="Center"
                                         Foreground="{DynamicResource MahApps.Brushes.Gray7}"/>
@@ -155,8 +188,29 @@
                        Text="{Binding [layerSettings_trackChanges_empty], Source={StaticResource Localization}}"/>
         </StackPanel>
 
+        <!--for the selected rows: what changed, and the attribute table-->
+        <StackPanel Grid.Row="4" Margin="4,4,4,0" Orientation="Horizontal"
+                    Visibility="{Binding HasChanges, Converter={StaticResource boolToVisibilityConverter}}">
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0,0,8,0"
+                    Command="{Binding ViewChangesCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <iconPacks:PackIconMaterial Kind="History" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
+                               Text="{Binding [featureChanges_viewChanges], Source={StaticResource Localization}}"/>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0"
+                    Command="{Binding ShowInTableCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <iconPacks:PackIconMaterial Kind="TableArrowRight" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
+                               Text="{Binding [layerSettings_common_showInTable], Source={StaticResource Localization}}"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
         <!--actions: undo the selected changes, undo all, save; and the result of the last one-->
-        <DockPanel Grid.Row="3" Margin="4,4,4,0" LastChildFill="True">
+        <DockPanel Grid.Row="5" Margin="4,4,4,0" LastChildFill="True">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0,0,8,0"
                         Command="{Binding UndoSelectedCommand}">

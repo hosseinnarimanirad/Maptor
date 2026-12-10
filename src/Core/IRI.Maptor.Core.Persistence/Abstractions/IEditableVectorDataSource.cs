@@ -36,6 +36,12 @@ public interface IEditableVectorDataSource : IDataSource
     void UndoChanges(Feature<Point> feature);
 
     /// <summary>
+    /// Undoes the unsaved changes of several features at once: one pass over the source and one
+    /// <see cref="ChangesChanged"/>, where a call per feature costs a search of the source each.
+    /// </summary>
+    void UndoChanges(IReadOnlyCollection<Feature<Point>> features);
+
+    /// <summary>
     /// Reverts all pending changes on this data source (New and Updated features).
     /// New features are removed; Updated features are reverted to their previous state.
     /// </summary>

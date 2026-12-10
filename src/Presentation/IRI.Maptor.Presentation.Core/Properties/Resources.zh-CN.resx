@@ -5155,4 +5155,40 @@
   <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
     <value>一块完全被多边形包围的空地。可能缺少一个多边形，也可能确实是空的。</value>
   </data>
+  <data name="layerSettings_common_showInTable" xml:space="preserve">
+    <value>在属性表中显示</value>
+  </data>
+  <data name="layerSettings_common_progress" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="layerSettings_common_stopped" xml:space="preserve">
+    <value>已在 {0} / {1} 后停止。</value>
+  </data>
+  <data name="layerSettings_common_saving" xml:space="preserve">
+    <value>正在保存…</value>
+  </data>
+  <data name="layerSettings_common_filterTip" xml:space="preserve">
+    <value>显示或隐藏这些行</value>
+  </data>
+  <data name="layerSettings_common_filterEmpty" xml:space="preserve">
+    <value>没有已启用类型的行。</value>
+  </data>
+  <data name="layerSettings_geometry_checking" xml:space="preserve">
+    <value>正在检查几何…</value>
+  </data>
+  <data name="layerSettings_geometry_fixing" xml:space="preserve">
+    <value>正在修复几何…</value>
+  </data>
+  <data name="layerSettings_geometry_deleting" xml:space="preserve">
+    <value>正在删除要素…</value>
+  </data>
+  <data name="layerSettings_geometry_deleteManyConfirm" xml:space="preserve">
+    <value>删除 {0} 个要素？其几何无法修复。</value>
+  </data>
+  <data name="layerSettings_geometry_deletedMany" xml:space="preserve">
+    <value>已删除 {0} 个要素。请保存以保留更改。</value>
+  </data>
+  <data name="layerSettings_geometry_stale" xml:space="preserve">
+    <value>此次检查后图层已被编辑。请重新检查以更新列表。</value>
+  </data>
 </root>

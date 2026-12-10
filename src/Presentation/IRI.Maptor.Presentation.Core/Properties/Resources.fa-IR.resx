@@ -5214,4 +5214,40 @@
   <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
     <value>فضایی خالی که چندضلعی‌ها آن را کاملاً احاطه کرده‌اند. شاید یک چندضلعی وارد نشده، یا آن فضا واقعاً خالی است.</value>
   </data>
+  <data name="layerSettings_common_showInTable" xml:space="preserve">
+    <value>نمایش در اطلاعات توصیفی</value>
+  </data>
+  <data name="layerSettings_common_progress" xml:space="preserve">
+    <value>{0} از {1}</value>
+  </data>
+  <data name="layerSettings_common_stopped" xml:space="preserve">
+    <value>پس از {0} از {1} متوقف شد.</value>
+  </data>
+  <data name="layerSettings_common_saving" xml:space="preserve">
+    <value>در حال ذخیره…</value>
+  </data>
+  <data name="layerSettings_common_filterTip" xml:space="preserve">
+    <value>نمایش یا پنهان‌کردن این ردیف‌ها</value>
+  </data>
+  <data name="layerSettings_common_filterEmpty" xml:space="preserve">
+    <value>ردیفی از انواع انتخاب‌شده وجود ندارد.</value>
+  </data>
+  <data name="layerSettings_geometry_checking" xml:space="preserve">
+    <value>در حال بررسی هندسه‌ها…</value>
+  </data>
+  <data name="layerSettings_geometry_fixing" xml:space="preserve">
+    <value>در حال اصلاح هندسه‌ها…</value>
+  </data>
+  <data name="layerSettings_geometry_deleting" xml:space="preserve">
+    <value>در حال حذف عارضه‌ها…</value>
+  </data>
+  <data name="layerSettings_geometry_deleteManyConfirm" xml:space="preserve">
+    <value>{0} عارضه حذف شود؟ هندسهٔ آن‌ها قابل اصلاح نیست.</value>
+  </data>
+  <data name="layerSettings_geometry_deletedMany" xml:space="preserve">
+    <value>{0} عارضه حذف شد. برای ماندگاری تغییرات، ذخیره کنید.</value>
+  </data>
+  <data name="layerSettings_geometry_stale" xml:space="preserve">
+    <value>لایه پس از این بررسی ویرایش شده است. برای به‌روز شدن فهرست، دوباره بررسی کنید.</value>
+  </data>
 </root>

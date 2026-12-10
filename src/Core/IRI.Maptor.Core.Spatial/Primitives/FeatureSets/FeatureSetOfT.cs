@@ -287,12 +287,48 @@ public class FeatureSet<T> where T : IPoint, new()
         if (_allFeatures.IsNullOrEmpty())
             return;
 
-        if (!_allFeatures.Contains(feature))
-            return;
-
         if (feature is null)
             return;
 
+        if (!_allFeatures.Contains(feature))
+            return;
+
+        if (Revert(feature))
+            _allFeatures.Remove(feature);
+    }
+
+    /// <summary>
+    /// Undoes the unsaved changes of several features of this set in one pass over it. The same as
+    /// <see cref="UndoSingleFeatureChanges"/> for each, which looks the feature up in the whole set every time.
+    /// Features of another set and null entries are ignored.
+    /// </summary>
+    public void UndoFeatureChanges(IEnumerable<Feature<T>> features)
+    {
+        if (features is null || _allFeatures.IsNullOrEmpty())
+            return;
+
+        // Feature has no Equals of its own, so these are sets of object references
+        var own = new HashSet<Feature<T>>(_allFeatures);
+
+        var cancelled = new HashSet<Feature<T>>();
+
+        foreach (var feature in features)
+        {
+            if (feature is null || !own.Contains(feature))
+                continue;
+
+            if (Revert(feature))
+                cancelled.Add(feature);
+        }
+
+        if (cancelled.Count > 0)
+            _allFeatures.RemoveAll(cancelled.Contains);
+    }
+
+    // Takes a feature of this set back to its saved state. True when it has none (it was added and never
+    // saved): the caller then takes it out of the set.
+    private static bool Revert(Feature<T> feature)
+    {
         if (feature.Status == FeatureStatus.Updated && feature.OldVersion != null)
         {
             feature.UpdateGeometry(feature.OldVersion.TheGeometry);
@@ -306,9 +342,7 @@ public class FeatureSet<T> where T : IPoint, new()
             // feature that no save ever sends.
             feature.MarkAsRemoved();
 
-            _allFeatures.Remove(feature);
-
-            return;
+            return true;
         }
         else if (feature.Status == FeatureStatus.Removed)
         {
@@ -323,6 +357,8 @@ public class FeatureSet<T> where T : IPoint, new()
         }
 
         feature.MarkAsSaved();
+
+        return false;
     }
 
     /// <summary>
@@ -334,12 +370,7 @@ public class FeatureSet<T> where T : IPoint, new()
             return;
 
         // a copy: undoing a new feature takes it out of the list being walked
-        var toProcess = GetCurrentChanges().ToList();
-
-        foreach (var feature in toProcess)
-        {
-            UndoSingleFeatureChanges(feature);
-        }
+        UndoFeatureChanges(GetCurrentChanges().ToList());
     }
 
     public void ApplyChanges()

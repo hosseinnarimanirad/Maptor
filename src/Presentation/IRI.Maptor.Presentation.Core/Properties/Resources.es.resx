@@ -5155,4 +5155,40 @@
   <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
     <value>Un espacio vacío rodeado por completo de polígonos. Puede faltar un polígono, o el espacio puede estar realmente vacío.</value>
   </data>
+  <data name="layerSettings_common_showInTable" xml:space="preserve">
+    <value>Mostrar en la tabla de atributos</value>
+  </data>
+  <data name="layerSettings_common_progress" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="layerSettings_common_stopped" xml:space="preserve">
+    <value>Detenido tras {0} de {1}.</value>
+  </data>
+  <data name="layerSettings_common_saving" xml:space="preserve">
+    <value>Guardando…</value>
+  </data>
+  <data name="layerSettings_common_filterTip" xml:space="preserve">
+    <value>Mostrar u ocultar estas filas</value>
+  </data>
+  <data name="layerSettings_common_filterEmpty" xml:space="preserve">
+    <value>No hay filas de los tipos activados.</value>
+  </data>
+  <data name="layerSettings_geometry_checking" xml:space="preserve">
+    <value>Comprobando geometrías…</value>
+  </data>
+  <data name="layerSettings_geometry_fixing" xml:space="preserve">
+    <value>Corrigiendo geometrías…</value>
+  </data>
+  <data name="layerSettings_geometry_deleting" xml:space="preserve">
+    <value>Eliminando entidades…</value>
+  </data>
+  <data name="layerSettings_geometry_deleteManyConfirm" xml:space="preserve">
+    <value>¿Eliminar {0} entidades? Sus geometrías no se pueden reparar.</value>
+  </data>
+  <data name="layerSettings_geometry_deletedMany" xml:space="preserve">
+    <value>{0} entidades eliminadas. Guarde para conservar los cambios.</value>
+  </data>
+  <data name="layerSettings_geometry_stale" xml:space="preserve">
+    <value>La capa se editó después de esta comprobación. Vuelva a comprobar para actualizar la lista.</value>
+  </data>
 </root>

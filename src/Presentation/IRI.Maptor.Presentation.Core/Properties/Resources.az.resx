@@ -5155,4 +5155,40 @@
   <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
     <value>Çoxbucaqlılarla tam əhatə olunmuş boş sahə. Bir çoxbucaqlı buraxılmış ola bilər, ya da sahə həqiqətən boşdur.</value>
   </data>
+  <data name="layerSettings_common_showInTable" xml:space="preserve">
+    <value>Atribut cədvəlində göstər</value>
+  </data>
+  <data name="layerSettings_common_progress" xml:space="preserve">
+    <value>{1} ədəddən {0}</value>
+  </data>
+  <data name="layerSettings_common_stopped" xml:space="preserve">
+    <value>Dayandırıldı: {1} ədəddən {0}.</value>
+  </data>
+  <data name="layerSettings_common_saving" xml:space="preserve">
+    <value>Yadda saxlanılır…</value>
+  </data>
+  <data name="layerSettings_common_filterTip" xml:space="preserve">
+    <value>Bu sətirləri göstər və ya gizlət</value>
+  </data>
+  <data name="layerSettings_common_filterEmpty" xml:space="preserve">
+    <value>Aktiv növlərdən sətir yoxdur.</value>
+  </data>
+  <data name="layerSettings_geometry_checking" xml:space="preserve">
+    <value>Həndəsələr yoxlanılır…</value>
+  </data>
+  <data name="layerSettings_geometry_fixing" xml:space="preserve">
+    <value>Həndəsələr düzəldilir…</value>
+  </data>
+  <data name="layerSettings_geometry_deleting" xml:space="preserve">
+    <value>Obyektlər silinir…</value>
+  </data>
+  <data name="layerSettings_geometry_deleteManyConfirm" xml:space="preserve">
+    <value>{0} obyekt silinsin? Onların həndəsəsini düzəltmək mümkün deyil.</value>
+  </data>
+  <data name="layerSettings_geometry_deletedMany" xml:space="preserve">
+    <value>{0} obyekt silindi. Dəyişiklikləri saxlamaq üçün yadda saxlayın.</value>
+  </data>
+  <data name="layerSettings_geometry_stale" xml:space="preserve">
+    <value>Bu yoxlamadan sonra qat redaktə olunub. Siyahını yeniləmək üçün yenidən yoxlayın.</value>
+  </data>
 </root>

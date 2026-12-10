@@ -484,20 +484,54 @@ public class SelectedLayer : Notifier
 
         var rows = new List<Feature<Point>>();
 
+        // looked up in sets, not by walking the rows for each feature: thousands of features may come at once
+        // (Feature has no Equals of its own, so the sets hold object references)
+        var listed = new HashSet<Feature<Point>>(Features);
+
+        var taken = new HashSet<Feature<Point>>();
+
+        Dictionary<int, Feature<Point>>? rowOfId = null;
+
         foreach (var feature in features ?? Enumerable.Empty<Feature<Point>>())
         {
             if (feature is null)
                 continue;
 
-            var row = Features.FirstOrDefault(f => ReferenceEquals(f, feature) || (feature.Id != 0 && f.Id == feature.Id));
+            Feature<Point>? row = null;
+
+            if (listed.Contains(feature))
+            {
+                row = feature;
+            }
+            else if (feature.Id != 0)
+            {
+                if (rowOfId is null)
+                {
+                    rowOfId = new Dictionary<int, Feature<Point>>();
+
+                    foreach (var existing in Features)
+                    {
+                        if (existing.Id != 0)
+                            rowOfId.TryAdd(existing.Id, existing);
+                    }
+                }
+
+                rowOfId.TryGetValue(feature.Id, out row);
+            }
 
             if (row is null)
             {
                 row = feature;
+
                 Features.Add(row);
+
+                listed.Add(row);
+
+                if (row.Id != 0)
+                    rowOfId?.TryAdd(row.Id, row);
             }
 
-            if (!rows.Contains(row))
+            if (taken.Add(row))
                 rows.Add(row);
         }
 

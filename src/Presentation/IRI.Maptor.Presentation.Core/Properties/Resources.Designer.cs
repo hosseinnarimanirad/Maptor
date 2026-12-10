@@ -12974,5 +12974,113 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("message_error_vectorPmTilesNotSupported", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show in attribute table.
+        /// </summary>
+        public static string layerSettings_common_showInTable {
+            get {
+                return ResourceManager.GetString("layerSettings_common_showInTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1}.
+        /// </summary>
+        public static string layerSettings_common_progress {
+            get {
+                return ResourceManager.GetString("layerSettings_common_progress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped after {0} of {1}..
+        /// </summary>
+        public static string layerSettings_common_stopped {
+            get {
+                return ResourceManager.GetString("layerSettings_common_stopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saving….
+        /// </summary>
+        public static string layerSettings_common_saving {
+            get {
+                return ResourceManager.GetString("layerSettings_common_saving", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show or hide these rows.
+        /// </summary>
+        public static string layerSettings_common_filterTip {
+            get {
+                return ResourceManager.GetString("layerSettings_common_filterTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No rows of the kinds that are switched on..
+        /// </summary>
+        public static string layerSettings_common_filterEmpty {
+            get {
+                return ResourceManager.GetString("layerSettings_common_filterEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking geometries….
+        /// </summary>
+        public static string layerSettings_geometry_checking {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_checking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fixing geometries….
+        /// </summary>
+        public static string layerSettings_geometry_fixing {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_fixing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deleting features….
+        /// </summary>
+        public static string layerSettings_geometry_deleting {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_deleting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete {0} features? Their geometries can't be repaired..
+        /// </summary>
+        public static string layerSettings_geometry_deleteManyConfirm {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_deleteManyConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} features deleted. Save to keep the changes..
+        /// </summary>
+        public static string layerSettings_geometry_deletedMany {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_deletedMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The layer was edited after this check. Check again to update the list..
+        /// </summary>
+        public static string layerSettings_geometry_stale {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_stale", resourceCulture);
+            }
+        }
     }
 }

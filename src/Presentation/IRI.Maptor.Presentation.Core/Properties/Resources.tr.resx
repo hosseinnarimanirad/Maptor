@@ -5155,4 +5155,40 @@
   <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
     <value>Çokgenlerle tümüyle çevrili boş bir alan. Bir çokgen eksik olabilir ya da alan gerçekten boş olabilir.</value>
   </data>
+  <data name="layerSettings_common_showInTable" xml:space="preserve">
+    <value>Öznitelik tablosunda göster</value>
+  </data>
+  <data name="layerSettings_common_progress" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="layerSettings_common_stopped" xml:space="preserve">
+    <value>{0} / {1} işlendikten sonra durduruldu.</value>
+  </data>
+  <data name="layerSettings_common_saving" xml:space="preserve">
+    <value>Kaydediliyor…</value>
+  </data>
+  <data name="layerSettings_common_filterTip" xml:space="preserve">
+    <value>Bu satırları göster veya gizle</value>
+  </data>
+  <data name="layerSettings_common_filterEmpty" xml:space="preserve">
+    <value>Açık türlerden satır yok.</value>
+  </data>
+  <data name="layerSettings_geometry_checking" xml:space="preserve">
+    <value>Geometriler denetleniyor…</value>
+  </data>
+  <data name="layerSettings_geometry_fixing" xml:space="preserve">
+    <value>Geometriler düzeltiliyor…</value>
+  </data>
+  <data name="layerSettings_geometry_deleting" xml:space="preserve">
+    <value>Öğeler siliniyor…</value>
+  </data>
+  <data name="layerSettings_geometry_deleteManyConfirm" xml:space="preserve">
+    <value>{0} öğe silinsin mi? Geometrileri onarılamaz.</value>
+  </data>
+  <data name="layerSettings_geometry_deletedMany" xml:space="preserve">
+    <value>{0} öğe silindi. Değişiklikleri korumak için kaydedin.</value>
+  </data>
+  <data name="layerSettings_geometry_stale" xml:space="preserve">
+    <value>Katman bu denetimden sonra düzenlendi. Listeyi güncellemek için yeniden denetleyin.</value>
+  </data>
 </root>

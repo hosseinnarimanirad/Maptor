@@ -5155,4 +5155,40 @@
   <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
     <value>ऐसी खाली जगह जो बहुभुजों से पूरी तरह घिरी है। कोई बहुभुज छूट गया हो सकता है, या जगह सचमुच खाली हो सकती है।</value>
   </data>
+  <data name="layerSettings_common_showInTable" xml:space="preserve">
+    <value>विशेषता तालिका में दिखाएँ</value>
+  </data>
+  <data name="layerSettings_common_progress" xml:space="preserve">
+    <value>{1} में से {0}</value>
+  </data>
+  <data name="layerSettings_common_stopped" xml:space="preserve">
+    <value>{1} में से {0} के बाद रोका गया।</value>
+  </data>
+  <data name="layerSettings_common_saving" xml:space="preserve">
+    <value>सहेजा जा रहा है…</value>
+  </data>
+  <data name="layerSettings_common_filterTip" xml:space="preserve">
+    <value>ये पंक्तियाँ दिखाएँ या छिपाएँ</value>
+  </data>
+  <data name="layerSettings_common_filterEmpty" xml:space="preserve">
+    <value>चालू किए गए प्रकारों की कोई पंक्ति नहीं है।</value>
+  </data>
+  <data name="layerSettings_geometry_checking" xml:space="preserve">
+    <value>ज्यामितियाँ जाँची जा रही हैं…</value>
+  </data>
+  <data name="layerSettings_geometry_fixing" xml:space="preserve">
+    <value>ज्यामितियाँ ठीक की जा रही हैं…</value>
+  </data>
+  <data name="layerSettings_geometry_deleting" xml:space="preserve">
+    <value>फ़ीचर हटाए जा रहे हैं…</value>
+  </data>
+  <data name="layerSettings_geometry_deleteManyConfirm" xml:space="preserve">
+    <value>{0} फ़ीचर हटाएँ? इनकी ज्यामिति ठीक नहीं की जा सकती।</value>
+  </data>
+  <data name="layerSettings_geometry_deletedMany" xml:space="preserve">
+    <value>{0} फ़ीचर हटाए गए। बदलाव रखने के लिए सहेजें।</value>
+  </data>
+  <data name="layerSettings_geometry_stale" xml:space="preserve">
+    <value>इस जाँच के बाद लेयर संपादित की गई है। सूची अद्यतन करने के लिए दोबारा जाँचें।</value>
+  </data>
 </root>

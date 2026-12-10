@@ -259,6 +259,8 @@ public static class DefaultActions
             ? new LayerSettings_GeometryViewModel(vectorLayer, viewModel.CanEditGeometry)
             {
                 RequestShowOnMap = viewModel.ShowFeatureOnMapAsync,
+                RequestShowManyOnMap = viewModel.ShowFeaturesOnMapAsync,
+                RequestShowInAttributeTable = features => viewModel.ShowInAttributeTableAsync(vectorLayer, features),
                 RequestClearHighlight = viewModel.ClearFeatureHighlight,
                 RequestRefreshMap = () => viewModel.Refresh(isNewExtent: true),
                 RequestSaveAsync = () => viewModel.SaveLayerChangesAsync(layer),
@@ -271,6 +273,10 @@ public static class DefaultActions
             ? new LayerSettings_TrackChangesViewModel(editableLayer)
             {
                 RequestShowOnMap = viewModel.ShowFeatureOnMapAsync,
+                RequestShowManyOnMap = viewModel.ShowFeaturesOnMapAsync,
+                // the window the attribute table opens for a changed row ("View changes")
+                RequestViewChanges = feature => viewModel.RequestShowFeatureChangesDialog?.Invoke(feature, editableLayer.GetFields()),
+                RequestShowInAttributeTable = features => viewModel.ShowInAttributeTableAsync(editableLayer, features),
                 RequestClearHighlight = viewModel.ClearFeatureHighlight,
                 RequestRefreshMap = () => viewModel.Refresh(isNewExtent: true),
                 RequestSaveAsync = () => viewModel.SaveLayerChangesAsync(layer),
@@ -297,8 +303,12 @@ public static class DefaultActions
         {
             _openLayerSettings.Remove(layer);
 
-            // leave no highlight behind from the Geometry tab (other highlights are not touched)
-            if (geometryViewModel?.SelectedProblem is not null || trackChangesViewModel?.HasHighlight == true)
+            // a job still running (a check, a fix of many features) stops with its window
+            geometryViewModel?.Busy.Cancel();
+            trackChangesViewModel?.Busy.Cancel();
+
+            // leave no highlight behind from the tabs (other highlights are not touched)
+            if (geometryViewModel?.HasHighlight == true || trackChangesViewModel?.HasHighlight == true)
                 viewModel.ClearFeatureHighlight();
         };
 

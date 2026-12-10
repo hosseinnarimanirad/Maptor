@@ -49,8 +49,12 @@ public class PendingChangeRow : Notifier
     /// <summary>"Added", "Updated" or "Deleted".</summary>
     public string KindText { get; private set; } = string.Empty;
 
-    /// <summary>An updated feature: the names of the changed fields and "geometry"; empty for the others.</summary>
-    public string ChangedText { get; private set; } = string.Empty;
+    private string? _changedText;
+    /// <summary>
+    /// An updated feature: the names of the changed fields and "geometry"; empty for the others. Worked out
+    /// when first read (it compares both geometries), which the list does for the rows on screen only.
+    /// </summary>
+    public string ChangedText => _changedText ??= string.Join(", ", GetChangedParts(Feature));
 
     /// <summary>Reads the feature again when it changed since the row was last described.</summary>
     public void Refresh()
@@ -83,7 +87,7 @@ public class PendingChangeRow : Notifier
             _ => string.Empty,
         };
 
-        ChangedText = string.Join(", ", GetChangedParts(Feature));
+        _changedText = null;
     }
 
     /// <summary>
@@ -149,9 +153,17 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
     // the thread the tab was made on; without one (no UI) changes are applied as they come
     private readonly Dispatcher? _dispatcher;
 
+    // more rows than this coming or going at once: the list is replaced, not changed row by row
+    private const int SmallChange = 64;
+
     private bool _reloadPending;
 
     private bool _hasHighlight;
+
+    // every unsaved change, in the source's order; Changes lists those of the kinds shown
+    private List<PendingChangeRow> _all = new();
+
+    private Dictionary<Feature<Point>, PendingChangeRow> _rowOf = new();
 
     public LayerSettings_TrackChangesViewModel(VectorLayer? layer)
     {
@@ -162,6 +174,17 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
         // weak: the source outlives the dialog
         if (_source is not null)
             WeakEventManager<IEditableVectorDataSource, EventArgs>.AddHandler(_source, nameof(IEditableVectorDataSource.ChangesChanged), OnChangesChanged);
+
+        Busy.ActiveChanged += () =>
+        {
+            RaisePropertyChanged(nameof(IsBusy));
+            RaiseCommandsChanged();
+        };
+
+        ViewChangesCommand = new RelayCommand(_ => ViewChanges(), _ => !IsBusy && SelectedRows.Count == 1 && CanViewChanges(SelectedRows[0].Feature));
+
+        ShowInTableCommand = new RelayCommand(async _ => await ShowInTableAsync(),
+                                              _ => !IsBusy && RequestShowInAttributeTable is not null && SelectedRows.Any(r => IsInTable(r.Feature)));
 
         UndoSelectedCommand = new RelayCommand(_ => UndoSelected(), _ => !IsBusy && SelectedRows.Count > 0);
 
@@ -177,6 +200,15 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
     /// <summary>Zoom to the feature and highlight it on the map.</summary>
     public Func<Feature<Point>, Task>? RequestShowOnMap { get; set; }
 
+    /// <summary>Zoom to several features together; without it several selected rows show nothing.</summary>
+    public Func<IReadOnlyList<Feature<Point>>, Task>? RequestShowManyOnMap { get; set; }
+
+    /// <summary>Open the window that shows what changed in one feature (old and new values).</summary>
+    public Action<Feature<Point>>? RequestViewChanges { get; set; }
+
+    /// <summary>Show these features in the layer's attribute table, selected and scrolled to.</summary>
+    public Func<IReadOnlyList<Feature<Point>>, Task>? RequestShowInAttributeTable { get; set; }
+
     public Action? RequestClearHighlight { get; set; }
 
     /// <summary>Repaint the map after an undo.</summary>
@@ -190,7 +222,14 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
 
     #endregion
 
-    public ObservableCollection<PendingChangeRow> Changes { get; } = new();
+    /// <summary>
+    /// The unsaved changes of the kinds shown. The collection itself is replaced when very many rows come or
+    /// go at once (a row-by-row change of 100,000 rows would hold the window).
+    /// </summary>
+    public ObservableCollection<PendingChangeRow> Changes { get; private set; } = new();
+
+    /// <summary>What the tab is doing, for its busy bar.</summary>
+    public LayerSettingsBusyState Busy { get; } = new();
 
     public int AddedCount => _source?.NumberOfAddedFeatures ?? 0;
 
@@ -198,15 +237,43 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
 
     public int DeletedCount => _source?.NumberOfDeletedFeatures ?? 0;
 
-    public bool HasChanges => Changes.Count > 0;
+    public bool HasChanges => _all.Count > 0;
 
-    public bool IsEmpty => Changes.Count == 0;
+    public bool IsEmpty => _all.Count == 0;
+
+    /// <summary>There are unsaved changes, but none of the kinds shown.</summary>
+    public bool IsFilterEmpty => HasChanges && Changes.Count == 0;
+
+    private bool _showAdded = true;
+    /// <summary>List the added features (the count chip is an on/off filter).</summary>
+    public bool ShowAdded
+    {
+        get => _showAdded;
+        set { _showAdded = value; RaisePropertyChanged(); ShowRows(); }
+    }
+
+    private bool _showUpdated = true;
+    public bool ShowUpdated
+    {
+        get => _showUpdated;
+        set { _showUpdated = value; RaisePropertyChanged(); ShowRows(); }
+    }
+
+    private bool _showDeleted = true;
+    public bool ShowDeleted
+    {
+        get => _showDeleted;
+        set { _showDeleted = value; RaisePropertyChanged(); ShowRows(); }
+    }
 
     /// <summary>True while a row of this tab is highlighted on the map.</summary>
     public bool HasHighlight => _hasHighlight;
 
     private IReadOnlyList<PendingChangeRow> _selectedRows = Array.Empty<PendingChangeRow>();
-    /// <summary>The rows selected in the list (set by the view). One selected row is shown on the map.</summary>
+    /// <summary>
+    /// The rows selected in the list (set by the view). One selected row is shown on the map; several are
+    /// shown together when the owner can (<see cref="RequestShowManyOnMap"/>).
+    /// </summary>
     public IReadOnlyList<PendingChangeRow> SelectedRows
     {
         get => _selectedRows;
@@ -214,23 +281,27 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
         {
             var rows = value ?? Array.Empty<PendingChangeRow>();
 
-            var shown = _selectedRows.Count == 1 ? _selectedRows[0] : null;
+            var before = _selectedRows;
 
             _selectedRows = rows;
 
             RaisePropertyChanged();
             RaiseCommandsChanged();
 
-            var toShow = rows.Count == 1 ? rows[0] : null;
-
-            if (ReferenceEquals(shown, toShow))
+            if (before.Count == rows.Count && before.SequenceEqual(rows))
                 return;
 
-            if (toShow is not null)
+            if (rows.Count == 1)
             {
                 _hasHighlight = true;
 
-                _ = RequestShowOnMap?.Invoke(toShow.Feature);
+                _ = RequestShowOnMap?.Invoke(rows[0].Feature);
+            }
+            else if (rows.Count > 1 && RequestShowManyOnMap is not null)
+            {
+                _hasHighlight = true;
+
+                _ = RequestShowManyOnMap.Invoke(rows.Select(r => r.Feature).ToList());
             }
             else if (_hasHighlight)
             {
@@ -241,17 +312,7 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
         }
     }
 
-    private bool _isBusy;
-    public bool IsBusy
-    {
-        get => _isBusy;
-        private set
-        {
-            _isBusy = value;
-            RaisePropertyChanged();
-            RaiseCommandsChanged();
-        }
-    }
+    public bool IsBusy => Busy.IsActive;
 
     private string? _statusMessage;
     /// <summary>The result of the last undo or save.</summary>
@@ -267,6 +328,12 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
         get => _errorMessage;
         private set { _errorMessage = value; RaisePropertyChanged(); }
     }
+
+    /// <summary>Opens the changes window for the one selected row (also the row's double-click).</summary>
+    public RelayCommand ViewChangesCommand { get; }
+
+    /// <summary>Shows the selected rows in the attribute table; deleted features are left out (it does not list them).</summary>
+    public RelayCommand ShowInTableCommand { get; }
 
     public RelayCommand UndoSelectedCommand { get; }
 
@@ -297,43 +364,38 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Makes <see cref="Changes"/> list the source's unsaved changes. A feature already listed keeps its row
-    /// (and so its selection); rows of features with no change left go; new changes are added at the end.
+    /// Reads the source's unsaved changes again. A feature already listed keeps its row (and so its selection);
+    /// rows of features with no change left go. One pass over the changes, whatever their number.
     /// </summary>
     public void Reload()
     {
         var changes = _source?.GetCurrentChanges() ?? new List<Feature<Point>>();
 
-        if (changes.Count == 0)
+        // Feature has no Equals of its own, so this is keyed by object reference
+        var rowOf = new Dictionary<Feature<Point>, PendingChangeRow>(changes.Count);
+
+        var all = new List<PendingChangeRow>(changes.Count);
+
+        foreach (var feature in changes)
         {
-            Changes.Clear();
-        }
-        else
-        {
-            // Feature has no Equals of its own, so these are sets of object references
-            var wanted = new HashSet<Feature<Point>>(changes);
+            if (rowOf.ContainsKey(feature))
+                continue;
 
-            for (int i = Changes.Count - 1; i >= 0; i--)
-            {
-                if (!wanted.Contains(Changes[i].Feature))
-                    Changes.RemoveAt(i);
-            }
-
-            var listed = new HashSet<Feature<Point>>();
-
-            foreach (var row in Changes)
-            {
+            if (_rowOf.TryGetValue(feature, out var row))
                 row.Refresh();
+            else
+                row = new PendingChangeRow(feature);
 
-                listed.Add(row.Feature);
-            }
+            rowOf.Add(feature, row);
 
-            foreach (var feature in changes)
-            {
-                if (!listed.Contains(feature))
-                    Changes.Add(new PendingChangeRow(feature));
-            }
+            all.Add(row);
         }
+
+        _rowOf = rowOf;
+
+        _all = all;
+
+        ShowRows();
 
         RaisePropertyChanged(nameof(AddedCount));
         RaisePropertyChanged(nameof(UpdatedCount));
@@ -344,6 +406,99 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
         RaiseCommandsChanged();
     }
 
+    private bool IsShown(PendingChangeRow row) => row.Status switch
+    {
+        FeatureStatus.New => ShowAdded,
+        FeatureStatus.Updated => ShowUpdated,
+        FeatureStatus.Removed => ShowDeleted,
+        _ => true,
+    };
+
+    // Makes Changes list the rows of the kinds shown. A few rows coming or going are taken out and added (new
+    // ones at the end), which keeps the list's selection and scroll position; a big change replaces the list.
+    private void ShowRows()
+    {
+        var wanted = _all.Where(IsShown).ToList();
+
+        // the usual case, an edit of a feature that is already listed: nothing comes or goes
+        if (wanted.Count == Changes.Count && wanted.SequenceEqual(Changes))
+        {
+            RaisePropertyChanged(nameof(IsFilterEmpty));
+            return;
+        }
+
+        var wantedSet = new HashSet<PendingChangeRow>(wanted);
+
+        var listed = new HashSet<PendingChangeRow>(Changes);
+
+        var leaving = listed.Count(r => !wantedSet.Contains(r));
+
+        var coming = wanted.Where(r => !listed.Contains(r)).ToList();
+
+        if (leaving > 0 || coming.Count > 0)
+        {
+            if (leaving + coming.Count <= SmallChange)
+            {
+                for (int i = Changes.Count - 1; i >= 0; i--)
+                {
+                    if (!wantedSet.Contains(Changes[i]))
+                        Changes.RemoveAt(i);
+                }
+
+                foreach (var row in coming)
+                    Changes.Add(row);
+            }
+            else
+            {
+                Changes = new ObservableCollection<PendingChangeRow>(wanted);
+
+                RaisePropertyChanged(nameof(Changes));
+            }
+
+            // a row that left the list is not selected any more
+            if (leaving > 0 && _selectedRows.Any(r => !wantedSet.Contains(r)))
+                SelectedRows = _selectedRows.Where(wantedSet.Contains).ToList();
+        }
+
+        RaisePropertyChanged(nameof(IsFilterEmpty));
+    }
+
+    /// <summary>The changes window has something to show: an updated feature's old state, or an added or deleted feature's values.</summary>
+    public static bool CanViewChanges(Feature<Point> feature) => feature switch
+    {
+        { Status: FeatureStatus.Updated, OldVersion: not null } => true,
+        { Status: FeatureStatus.New or FeatureStatus.Removed } => true,
+        _ => false,
+    };
+
+    // the attribute table lists the features of the layer as it is now: not the deleted ones
+    private static bool IsInTable(Feature<Point> feature) => feature.Status is FeatureStatus.New or FeatureStatus.Updated;
+
+    public void ViewChanges()
+    {
+        if (SelectedRows.Count == 1 && CanViewChanges(SelectedRows[0].Feature))
+            RequestViewChanges?.Invoke(SelectedRows[0].Feature);
+    }
+
+    public async Task ShowInTableAsync()
+    {
+        var features = SelectedRows.Select(r => r.Feature).Where(IsInTable).ToList();
+
+        if (features.Count == 0 || RequestShowInAttributeTable is null)
+            return;
+
+        try
+        {
+            ErrorMessage = null;
+
+            await RequestShowInAttributeTable(features);
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = ex.Message;
+        }
+    }
+
     /// <summary>Undoes the selected changes: an added feature goes, a deleted one comes back, an updated one gets its old state.</summary>
     public void UndoSelected()
     {
@@ -352,12 +507,12 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
 
         ErrorMessage = null;
 
-        var rows = SelectedRows.ToList();
+        var features = SelectedRows.Select(r => r.Feature).ToList();
 
-        foreach (var row in rows)
-            _source.UndoChanges(row.Feature);
+        // one call: a call per feature searches the whole source each time
+        _source.UndoChanges(features);
 
-        AfterUndo(rows.Count);
+        AfterUndo(features.Count);
     }
 
     /// <summary>Undoes every unsaved change of the layer, after asking.</summary>
@@ -371,7 +526,7 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
 
         ErrorMessage = null;
 
-        var count = Changes.Count;
+        var count = _all.Count;
 
         _source.UndoAllChanges();
 
@@ -397,7 +552,9 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
         {
             ErrorMessage = null;
             StatusMessage = null;
-            IsBusy = true;
+
+            // no Cancel: a save stopped halfway would leave some changes saved and some not
+            Busy.Begin(L("layerSettings_common_saving"), canCancel: false);
 
             if (RequestSaveAsync is not null)
                 await RequestSaveAsync();
@@ -412,23 +569,18 @@ public class LayerSettings_TrackChangesViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            // a known failure (no save address, a versioning rule) has a message in the user's language
-            // (a plain DomainException or an unknown error has a general text only: its own message says more)
-            var reason = ex is IRI.Maptor.Core.Common.Exceptions.DomainException { MessageResourceKey: var key } &&
-                         key is not ("message_error_domainException" or "message_error_unknown")
-                ? L(key)
-                : ex.Message;
-
-            ErrorMessage = $"{L("layerSettings_trackChanges_failed")} {reason}";
+            ErrorMessage = $"{L("layerSettings_trackChanges_failed")} {LayerSettingsSaveTexts.FailureReason(ex)}";
         }
         finally
         {
-            IsBusy = false;
+            Busy.End();
         }
     }
 
     private void RaiseCommandsChanged()
     {
+        ViewChangesCommand?.RaiseCanExecuteChanged();
+        ShowInTableCommand?.RaiseCanExecuteChanged();
         UndoSelectedCommand?.RaiseCanExecuteChanged();
         UndoAllCommand?.RaiseCanExecuteChanged();
         SaveCommand?.RaiseCanExecuteChanged();

@@ -5155,4 +5155,40 @@
   <data name="topology_kindGuide_polygonsNoGap_enclosedGap" xml:space="preserve">
     <value>Դատարկ տարածք, որն ամբողջությամբ շրջապատված է բազմանկյուններով։ Հնարավոր է՝ բազմանկյուն է բաց թողնվել, կամ տարածքն իսկապես դատարկ է։</value>
   </data>
+  <data name="layerSettings_common_showInTable" xml:space="preserve">
+    <value>Ցույց տալ հատկանիշների աղյուսակում</value>
+  </data>
+  <data name="layerSettings_common_progress" xml:space="preserve">
+    <value>{1}-ից {0}</value>
+  </data>
+  <data name="layerSettings_common_stopped" xml:space="preserve">
+    <value>Կանգնեցվեց {1}-ից {0}-ից հետո։</value>
+  </data>
+  <data name="layerSettings_common_saving" xml:space="preserve">
+    <value>Պահպանվում է…</value>
+  </data>
+  <data name="layerSettings_common_filterTip" xml:space="preserve">
+    <value>Ցույց տալ կամ թաքցնել այս տողերը</value>
+  </data>
+  <data name="layerSettings_common_filterEmpty" xml:space="preserve">
+    <value>Միացված տեսակներից տողեր չկան։</value>
+  </data>
+  <data name="layerSettings_geometry_checking" xml:space="preserve">
+    <value>Երկրաչափությունները ստուգվում են…</value>
+  </data>
+  <data name="layerSettings_geometry_fixing" xml:space="preserve">
+    <value>Երկրաչափություններն ուղղվում են…</value>
+  </data>
+  <data name="layerSettings_geometry_deleting" xml:space="preserve">
+    <value>Օբյեկտները ջնջվում են…</value>
+  </data>
+  <data name="layerSettings_geometry_deleteManyConfirm" xml:space="preserve">
+    <value>Ջնջե՞լ {0} օբյեկտ։ Դրանց երկրաչափությունները հնարավոր չէ վերականգնել։</value>
+  </data>
+  <data name="layerSettings_geometry_deletedMany" xml:space="preserve">
+    <value>{0} օբյեկտ ջնջվեց։ Պահպանեք՝ փոփոխությունները պահելու համար։</value>
+  </data>
+  <data name="layerSettings_geometry_stale" xml:space="preserve">
+    <value>Շերտը խմբագրվել է այս ստուգումից հետո։ Ցանկը թարմացնելու համար նորից ստուգեք։</value>
+  </data>
 </root>

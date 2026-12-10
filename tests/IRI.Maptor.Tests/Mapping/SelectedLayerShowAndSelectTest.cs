@@ -89,6 +89,32 @@ public class SelectedLayerShowAndSelectTest
     }
 
     [Fact]
+    public void ManyFeatures_AreMatchedInOnePass()
+    {
+        // 100,000 rows and 20,000 features to show, half of them other objects with a listed id: a walk over
+        // the rows for each feature would be a billion comparisons
+        var listed = Enumerable.Range(1, 100_000).Select(CreateFeature).ToList();
+
+        var table = CreateTable(listed);
+
+        var asked = listed.Skip(80_000).Take(10_000)
+                          .Concat(Enumerable.Range(90_001, 10_000).Select(CreateFeature))
+                          .ToList();
+
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+
+        var rows = table.ShowAndSelect(asked);
+
+        watch.Stop();
+
+        Assert.Equal(20_000, rows.Count);
+        Assert.Equal(100_000, table.Features.Count);
+        Assert.Same(listed[80_000], rows[0]);
+        Assert.Same(listed[90_000], rows[10_000]);
+        Assert.True(watch.Elapsed < TimeSpan.FromSeconds(3), $"matching took {watch.Elapsed}");
+    }
+
+    [Fact]
     public void WithoutBoundView_ScrollIsKeptUntilTheViewAsks()
     {
         var table = CreateTable([CreateFeature(1), CreateFeature(2)]);
