@@ -221,6 +221,10 @@ public sealed class TopologyFixViewModel : Notifier
 
         try
         {
+            // The preview goes first: applying redraws the map, and a preview removed only afterwards was drawn
+            // again by that redraw, so the old and the new geometry stayed on the map over the fixed feature.
+            await _overlay.ShowPreviewAsync(null);
+
             await _session.ApplyAsync(_evaluation);
         }
         catch (Exception ex)
