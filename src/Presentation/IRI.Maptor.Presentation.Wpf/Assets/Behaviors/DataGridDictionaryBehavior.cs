@@ -54,8 +54,10 @@ public static class DataGridDictionaryBehavior
 
     private static void Grid_Loaded(object sender, RoutedEventArgs e)
     {
-        var grid = sender as DataGrid;
-        if (grid?.ItemsSource == null) return;
+        // The columns come from the fields of the tab (the DataContext), not from the rows. ItemsSource is not
+        // looked at: when the DataContext changes, this runs before the ItemsSource binding has its new value,
+        // so the first table opened after every table was closed still had no rows here and got no columns.
+        if (sender is not DataGrid grid) return;
 
         // Clear existing generated columns
         grid.Columns.Clear();
