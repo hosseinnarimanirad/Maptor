@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <RootNamespace>IRI.Maptor.Samples.Versioning</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Core\IRI.Maptor.Core.Versioning\IRI.Maptor.Core.Versioning.csproj" />
+    <ProjectReference Include="..\..\src\Infrastructure\IRI.Maptor.Infrastructure.EfCore.SqlServer\IRI.Maptor.Infrastructure.EfCore.SqlServer.csproj" />
+    <ProjectReference Include="..\..\src\Infrastructure\IRI.Maptor.Infrastructure.Versioning\IRI.Maptor.Infrastructure.Versioning.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -54,6 +54,7 @@
     <ProjectReference Include="..\..\src\Core\IRI.Maptor.Core.Ogc\IRI.Maptor.Core.Ogc.csproj" />
     <ProjectReference Include="..\..\src\Core\IRI.Maptor.Core.ShapefileFormat\IRI.Maptor.Core.ShapefileFormat.csproj" />
     <ProjectReference Include="..\..\src\Core\IRI.Maptor.Core.Versioning\IRI.Maptor.Core.Versioning.csproj" />
+    <ProjectReference Include="..\..\samples\IRI.Maptor.Samples.Versioning\IRI.Maptor.Samples.Versioning.csproj" />
   </ItemGroup>
 
 

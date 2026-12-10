@@ -11,6 +11,7 @@ from an issue, a blog post or a LinkedIn post — and read top to bottom in a fe
 | [IRI.Maptor.Samples.Core](IRI.Maptor.Samples.Core/README.md) | .NET 8 console | A cookbook for the UI-free libraries: one file per sample, a runner that lists and executes them | `dotnet run --project samples/IRI.Maptor.Samples.Core -- <id>` |
 | [IRI.Maptor.Samples.Wpf.HelloMap](IRI.Maptor.Samples.Wpf.HelloMap/README.md) | WPF | The smallest complete map application: a `MapViewer`, a base map, a scale bar, a coordinate panel | `dotnet run --project samples/IRI.Maptor.Samples.Wpf.HelloMap` |
 | [IRI.Maptor.Samples.Wpf.Gallery](IRI.Maptor.Samples.Wpf.Gallery/README.md) | WPF | One window, one page per UI feature: legend, go to, identify, opening and exporting files, drawing, editing, snapping, markers, Delaunay/Voronoi, localization, ... | `dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery` |
+| [IRI.Maptor.Samples.Versioning](IRI.Maptor.Samples.Versioning/README.md) | ASP.NET Core + SQL Server | A database with made-up data and a web API for spatial versioning (edit → review → approve); the versioning scenario tests run against it | `dotnet run --project samples/IRI.Maptor.Samples.Versioning` |
 
 Prerequisites: .NET 8 SDK; Windows for the WPF projects. Tiles come from the selected online
 base-map provider, so the WPF samples need internet access to show a background map.
