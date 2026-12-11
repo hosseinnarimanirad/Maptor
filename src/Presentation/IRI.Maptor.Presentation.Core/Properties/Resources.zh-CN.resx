@@ -5230,4 +5230,19 @@
   <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
     <value>修剪到线段</value>
   </data>
+  <data name="sldEditor_scale_level" xml:space="preserve">
+    <value>级别</value>
+  </data>
+  <data name="sldEditor_scale_mapNow" xml:space="preserve">
+    <value>当前地图：级别 {0}，比例尺 1:{1}（地图中心的地面比例尺约为 1:{2}）</value>
+  </data>
+  <data name="sldEditor_scale_useAsMin" xml:space="preserve">
+    <value>用作放大界限</value>
+  </data>
+  <data name="sldEditor_scale_useAsMax" xml:space="preserve">
+    <value>用作缩小界限</value>
+  </data>
+  <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
+    <value>这里的比例尺是地图的 Web 墨卡托比例尺，在任何纬度都相同。比例尺条显示指针处的地面比例尺，离赤道越远与它相差越大。缩放级别在各处含义相同。</value>
+  </data>
 </root>

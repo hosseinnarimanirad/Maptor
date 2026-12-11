@@ -5230,4 +5230,19 @@
   <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
     <value>بڕین لە لێوار</value>
   </data>
+  <data name="sldEditor_scale_level" xml:space="preserve">
+    <value>ئاست</value>
+  </data>
+  <data name="sldEditor_scale_mapNow" xml:space="preserve">
+    <value>نەخشە ئێستا: ئاستی {0}، پێوەر 1:{1} (نزیکەی 1:{2} لەسەر زەوی لە ناوەندی نەخشە)</value>
+  </data>
+  <data name="sldEditor_scale_useAsMin" xml:space="preserve">
+    <value>وەک سنووری نزیککردنەوە دایبنێ</value>
+  </data>
+  <data name="sldEditor_scale_useAsMax" xml:space="preserve">
+    <value>وەک سنووری دوورخستنەوە دایبنێ</value>
+  </data>
+  <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
+    <value>پێوەر لێرەدا پێوەری وێب مێرکاتۆری نەخشەیە و لە هەموو هێڵەکانی پانیدا وەک یەکە. هێڵی پێوەر پێوەری سەر زەوی لەژێر نیشاندەر پیشان دەدات، کە دوور لە هێڵی یەکسان ژمارەیەکی ترە. ئاستی زووم لە هەموو شوێنێک یەک واتای هەیە.</value>
+  </data>
 </root>

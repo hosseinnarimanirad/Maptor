@@ -5230,4 +5230,19 @@
   <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
     <value>Kənarda kəs</value>
   </data>
+  <data name="sldEditor_scale_level" xml:space="preserve">
+    <value>səviyyə</value>
+  </data>
+  <data name="sldEditor_scale_mapNow" xml:space="preserve">
+    <value>Xəritə indi: səviyyə {0}, miqyas 1:{1} (xəritənin mərkəzində yerdə təxminən 1:{2})</value>
+  </data>
+  <data name="sldEditor_scale_useAsMin" xml:space="preserve">
+    <value>Yaxınlaşdırma həddi kimi götür</value>
+  </data>
+  <data name="sldEditor_scale_useAsMax" xml:space="preserve">
+    <value>Uzaqlaşdırma həddi kimi götür</value>
+  </data>
+  <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
+    <value>Buradakı miqyas xəritənin Web Mercator miqyasıdır və bütün enliklərdə eynidir. Miqyas xətkeşi göstəricinin altındakı yer miqyasını göstərir; ekvatordan uzaqda bu başqa ədəddir. Böyütmə səviyyəsi hər yerdə eyni məna daşıyır.</value>
+  </data>
 </root>

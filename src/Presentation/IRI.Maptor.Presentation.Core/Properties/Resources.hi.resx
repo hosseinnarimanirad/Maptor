@@ -5230,4 +5230,19 @@
   <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
     <value>किनारे पर काटें</value>
   </data>
+  <data name="sldEditor_scale_level" xml:space="preserve">
+    <value>स्तर</value>
+  </data>
+  <data name="sldEditor_scale_mapNow" xml:space="preserve">
+    <value>नक्शा अभी: स्तर {0}, पैमाना 1:{1} (नक्शे के केंद्र पर ज़मीन पर लगभग 1:{2})</value>
+  </data>
+  <data name="sldEditor_scale_useAsMin" xml:space="preserve">
+    <value>ज़ूम-इन सीमा के रूप में लें</value>
+  </data>
+  <data name="sldEditor_scale_useAsMax" xml:space="preserve">
+    <value>ज़ूम-आउट सीमा के रूप में लें</value>
+  </data>
+  <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
+    <value>यहाँ का पैमाना नक्शे का वेब मर्केटर पैमाना है, जो हर अक्षांश पर एक जैसा रहता है। स्केल बार पॉइंटर के नीचे का ज़मीनी पैमाना दिखाता है, जो भूमध्य रेखा से दूर अलग संख्या होती है। ज़ूम स्तर का अर्थ हर जगह एक ही है।</value>
+  </data>
 </root>

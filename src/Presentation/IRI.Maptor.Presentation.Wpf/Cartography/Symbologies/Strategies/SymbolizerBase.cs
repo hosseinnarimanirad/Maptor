@@ -34,9 +34,23 @@ public abstract class SymbolizerBase : Notifier, ISymbolizer
         set => _filter = value;
     }
      
-    public bool IsInScaleRange(double scale)
+    /// <summary>
+    /// Whether the rule draws at this map scale. <paramref name="mapScale"/> is the map's Web Mercator scale as
+    /// a fraction (0.0002 for 1:5,000), which is what the render strategies hold; the limits are denominators
+    /// (5,000). As in SLD, the zoomed-in limit is included and the zoomed-out limit is not. A limit applies
+    /// only when it is present and positive, as in <c>BaseLayer.CanRenderLayer</c> and the PDF legend.
+    /// </summary>
+    public bool IsInScaleRange(double mapScale)
     {
-        return scale >= (MinScaleDenominator ?? 0) &&
-                scale <= (MaxScaleDenominator ?? double.MaxValue);
+        var hasMin = MinScaleDenominator > 0;
+        var hasMax = MaxScaleDenominator > 0;
+
+        if (!hasMin && !hasMax)
+            return true;
+
+        var scaleDenominator = 1.0 / mapScale;
+
+        return (!hasMin || scaleDenominator >= MinScaleDenominator!.Value) &&
+               (!hasMax || scaleDenominator < MaxScaleDenominator!.Value);
     }
 }

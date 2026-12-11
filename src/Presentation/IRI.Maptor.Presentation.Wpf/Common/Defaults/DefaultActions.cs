@@ -4,6 +4,7 @@ using System.Windows;
 using System.Collections.Generic;
 
 using IRI.Maptor.Extensions;
+using IRI.Maptor.Core.SpatialReferenceSystem;
 
 using IRI.Maptor.Presentation.Wpf.ViewModels;
 using IRI.Maptor.Presentation.Wpf.ViewModels.Symbology;
@@ -214,6 +215,22 @@ public static class DefaultActions
 
             viewModel.Refresh(false);
         };
+
+        // the scale range's "Map now" line: follows the map while the window is open
+        void updateMapScale()
+        {
+            var center = MapProjects.WebMercatorToGeodeticWgs84(viewModel.CurrentExtent.Center);
+
+            presenter.MapScale.Update(viewModel.MapScale, center?.Y ?? 0);
+        }
+
+        EventHandler<double> onZoomChanged = (_, _) => updateMapScale();
+
+        viewModel.OnZoomChanged += onZoomChanged;
+        view.Activated += (_, _) => updateMapScale();   // a pan changes the latitude without a zoom
+        view.Closed += (_, _) => viewModel.OnZoomChanged -= onZoomChanged;
+
+        updateMapScale();
 
         view.Show();
     }

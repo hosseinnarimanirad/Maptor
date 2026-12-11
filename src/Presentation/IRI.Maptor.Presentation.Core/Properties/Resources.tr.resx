@@ -5230,4 +5230,19 @@
   <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
     <value>Kenarda kırp</value>
   </data>
+  <data name="sldEditor_scale_level" xml:space="preserve">
+    <value>düzey</value>
+  </data>
+  <data name="sldEditor_scale_mapNow" xml:space="preserve">
+    <value>Harita şimdi: düzey {0}, ölçek 1:{1} (harita merkezinde yerde yaklaşık 1:{2})</value>
+  </data>
+  <data name="sldEditor_scale_useAsMin" xml:space="preserve">
+    <value>Yakınlaştırma sınırı olarak kullan</value>
+  </data>
+  <data name="sldEditor_scale_useAsMax" xml:space="preserve">
+    <value>Uzaklaştırma sınırı olarak kullan</value>
+  </data>
+  <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
+    <value>Buradaki ölçek haritanın Web Mercator ölçeğidir ve her enlemde aynıdır. Ölçek çubuğu imlecin altındaki yer ölçeğini gösterir; ekvatordan uzakta bu farklı bir sayıdır. Yakınlaştırma düzeyi her yerde aynı anlama gelir.</value>
+  </data>
 </root>

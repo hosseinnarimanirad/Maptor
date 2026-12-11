@@ -5230,4 +5230,19 @@
   <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
     <value>Taglia al segmento</value>
   </data>
+  <data name="sldEditor_scale_level" xml:space="preserve">
+    <value>livello</value>
+  </data>
+  <data name="sldEditor_scale_mapNow" xml:space="preserve">
+    <value>Mappa ora: livello {0}, scala 1:{1} (circa 1:{2} sul terreno al centro della mappa)</value>
+  </data>
+  <data name="sldEditor_scale_useAsMin" xml:space="preserve">
+    <value>Usa come limite di ingrandimento</value>
+  </data>
+  <data name="sldEditor_scale_useAsMax" xml:space="preserve">
+    <value>Usa come limite di riduzione</value>
+  </data>
+  <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
+    <value>La scala qui è la scala Web Mercator della mappa, uguale a ogni latitudine. La barra di scala mostra la scala sul terreno sotto il puntatore, un numero diverso lontano dall'equatore. Un livello di zoom ha lo stesso significato ovunque.</value>
+  </data>
 </root>

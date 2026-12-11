@@ -15,7 +15,8 @@ public interface ISymbolizer
      
     Func<Feature<Point>, bool> IsFilterPassed { get; set; }
 
-    bool IsInScaleRange(double scale);
+    /// <param name="mapScale">The map's Web Mercator scale as a fraction (0.0002 for 1:5,000).</param>
+    bool IsInScaleRange(double mapScale);
 
     VisualParameters? Param { get; set; }
 }

@@ -5230,4 +5230,19 @@
   <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
     <value>کنارے پر کاٹیں</value>
   </data>
+  <data name="sldEditor_scale_level" xml:space="preserve">
+    <value>سطح</value>
+  </data>
+  <data name="sldEditor_scale_mapNow" xml:space="preserve">
+    <value>نقشہ اس وقت: سطح {0}، پیمانہ 1:{1} (نقشے کے مرکز پر زمین پر تقریباً 1:{2})</value>
+  </data>
+  <data name="sldEditor_scale_useAsMin" xml:space="preserve">
+    <value>زوم اِن کی حد کے طور پر لیں</value>
+  </data>
+  <data name="sldEditor_scale_useAsMax" xml:space="preserve">
+    <value>زوم آؤٹ کی حد کے طور پر لیں</value>
+  </data>
+  <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
+    <value>یہاں کا پیمانہ نقشے کا ویب مرکیٹر پیمانہ ہے جو ہر عرض بلد پر ایک جیسا رہتا ہے۔ پیمانے کی پٹی پوائنٹر کے نیچے کا زمینی پیمانہ دکھاتی ہے، جو خط استوا سے دور ایک مختلف عدد ہوتا ہے۔ زوم کی سطح کا مطلب ہر جگہ ایک ہی ہے۔</value>
+  </data>
 </root>

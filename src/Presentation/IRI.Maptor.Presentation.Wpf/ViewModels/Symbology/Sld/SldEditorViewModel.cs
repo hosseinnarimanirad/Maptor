@@ -281,8 +281,24 @@ public class SldEditorViewModel : Notifier
     public ICommand CancelCommand { get; }
     public ICommand ResetToDefaultCommand { get; }
 
+    /// <summary>Where the live map stands now; empty when the editor was opened without a map.</summary>
+    public MapScaleReadout MapScale { get; } = new MapScaleReadout();
+
+    /// <summary>Makes the map's current scale the selected rule's zoomed-in limit (the map as it is stays inside).</summary>
+    public ICommand UseMapScaleAsMinCommand { get; }
+
+    /// <summary>Makes the map's current scale the selected rule's zoomed-out limit (the map as it is stays inside).</summary>
+    public ICommand UseMapScaleAsMaxCommand { get; }
+
     public SldEditorViewModel()
     {
+        UseMapScaleAsMinCommand = new RelayCommand(
+            _ => SelectedRule.MinScale = Math.Floor(MapScale.ScaleDenominator.Value),
+            _ => SelectedRule != null && MapScale.HasValue);
+        UseMapScaleAsMaxCommand = new RelayCommand(
+            _ => SelectedRule.MaxScale = Math.Ceiling(MapScale.ScaleDenominator.Value),
+            _ => SelectedRule != null && MapScale.HasValue);
+
         AddRuleCommand = new RelayCommand(_ => AddRule());
         GenerateRulesCommand = new RelayCommand(_ => GenerateRules(), _ => Fields.Any(SldRuleGeneratorViewModel.IsCategorizable) && RequestShowRuleGenerator is not null);
         DuplicateRuleCommand = new RelayCommand(_ => DuplicateRule(), _ => SelectedRule != null);

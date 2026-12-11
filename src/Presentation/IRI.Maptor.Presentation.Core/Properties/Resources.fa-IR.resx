@@ -5289,4 +5289,19 @@
   <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
     <value>برش تا ضلع</value>
   </data>
+  <data name="sldEditor_scale_level" xml:space="preserve">
+    <value>سطح</value>
+  </data>
+  <data name="sldEditor_scale_mapNow" xml:space="preserve">
+    <value>نقشه اکنون: سطح {0}، مقیاس 1:{1} (حدود 1:{2} روی زمین در مرکز نقشه)</value>
+  </data>
+  <data name="sldEditor_scale_useAsMin" xml:space="preserve">
+    <value>تنظیم به‌عنوان حد بزرگ‌نمایی</value>
+  </data>
+  <data name="sldEditor_scale_useAsMax" xml:space="preserve">
+    <value>تنظیم به‌عنوان حد کوچک‌نمایی</value>
+  </data>
+  <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
+    <value>مقیاس در این‌جا مقیاس وب مرکاتور نقشه است و در همهٔ عرض‌های جغرافیایی یکسان است. خط‌کش مقیاس، مقیاس زمینی زیر نشانگر را نشان می‌دهد که دور از استوا عدد دیگری است. سطح بزرگ‌نمایی همه‌جا یک معنا دارد.</value>
+  </data>
 </root>

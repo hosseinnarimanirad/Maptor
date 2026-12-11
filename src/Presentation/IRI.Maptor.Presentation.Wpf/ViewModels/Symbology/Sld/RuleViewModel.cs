@@ -9,6 +9,7 @@ using System.Collections.Specialized;
 
 using IRI.Maptor.Core.Ogc;
 using IRI.Maptor.Core.Ogc.SLD;
+using IRI.Maptor.Core.Spatial.Helpers;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Core.Localization;
 using IRI.Maptor.Presentation.Wpf.Cartography.Legend;
@@ -93,24 +94,82 @@ public class RuleViewModel : Notifier
             static string Format(double value) => value.ToString("#,0", System.Globalization.CultureInfo.InvariantCulture);
 
             if (MinScale.HasValue && MaxScale.HasValue)
-                return string.Format(LocalizationManager.Instance["sldEditor_scale_between"], Format(MinScale.Value), Format(MaxScale.Value));
+                return string.Format(LocalizationManager.Instance["sldEditor_scale_between"], Format(MinScale.Value), Format(MaxScale.Value)) + LevelsText();
 
             if (MaxScale.HasValue)
-                return string.Format(LocalizationManager.Instance["sldEditor_scale_closerThan"], Format(MaxScale.Value));
+                return string.Format(LocalizationManager.Instance["sldEditor_scale_closerThan"], Format(MaxScale.Value)) + LevelsText();
 
             if (MinScale.HasValue)
-                return string.Format(LocalizationManager.Instance["sldEditor_scale_fartherThan"], Format(MinScale.Value));
+                return string.Format(LocalizationManager.Instance["sldEditor_scale_fartherThan"], Format(MinScale.Value)) + LevelsText();
 
             return LocalizationManager.Instance["sldEditor_scale_all"];
         }
     }
 
+    // " (level 10.2 – 16.9)" after the scales: the zoomed-out level first, as the smaller number
+    private string LevelsText()
+    {
+        var levels = new[] { MaxZoomLevel, MinZoomLevel }
+            .Where(level => level.HasValue)
+            .Select(level => level.Value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))
+            .ToList();
+
+        return levels.Count == 0
+            ? string.Empty
+            : $" ({LocalizationManager.Instance["sldEditor_scale_level"]} {string.Join(" – ", levels)})";
+    }
+
     private void RaiseScaleRangeChanged()
     {
+        RaisePropertyChanged(nameof(MinZoomLevel));
+        RaisePropertyChanged(nameof(MaxZoomLevel));
         RaisePropertyChanged(nameof(HasScaleRange));
         RaisePropertyChanged(nameof(HasScaleRangeError));
         RaisePropertyChanged(nameof(ScaleRangeText));
     }
+
+    #region Limits as zoom levels
+
+    // The limits are stored as scales only (SLD has nothing else); a zoom level is the same limit read
+    // through the Web Mercator zoom ladder, to one decimal. Typing a level writes the scale of that level,
+    // widened to a whole number so the level itself is inside the range (ScaleInterval.Create does the same).
+
+    /// <summary>The zoomed-in limit as a zoom level (the larger number of the two levels).</summary>
+    public double? MinZoomLevel
+    {
+        get => ToZoomLevel(MinScale);
+        set
+        {
+            if (value == MinZoomLevel)
+                return;
+
+            MinScale = value.HasValue ? Math.Floor(ToScaleDenominator(value.Value)) : null;
+        }
+    }
+
+    /// <summary>The zoomed-out limit as a zoom level (the smaller number of the two levels).</summary>
+    public double? MaxZoomLevel
+    {
+        get => ToZoomLevel(MaxScale);
+        set
+        {
+            if (value == MaxZoomLevel)
+                return;
+
+            MaxScale = value.HasValue ? Math.Ceiling(ToScaleDenominator(value.Value)) : null;
+        }
+    }
+
+    private static double? ToZoomLevel(double? scaleDenominator)
+    {
+        return scaleDenominator > 0
+            ? Math.Round(WebMercatorUtility.GetFractionalZoomLevel(1.0 / scaleDenominator.Value), 1)
+            : null;
+    }
+
+    private static double ToScaleDenominator(double zoomLevel) => 1.0 / WebMercatorUtility.GetMapScaleAtFractionalLevel(zoomLevel);
+
+    #endregion
 
     // A filter loaded from an existing rule that the simple editor can't represent
     // (spatial/logical/like/…) is retained here so it round-trips unchanged.

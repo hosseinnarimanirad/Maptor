@@ -9923,7 +9923,52 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sldEditor_scale_noLimit", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to level.
+        /// </summary>
+        public static string sldEditor_scale_level {
+            get {
+                return ResourceManager.GetString("sldEditor_scale_level", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Map now: level {0}, scale 1:{1} (about 1:{2} on the ground at the map centre).
+        /// </summary>
+        public static string sldEditor_scale_mapNow {
+            get {
+                return ResourceManager.GetString("sldEditor_scale_mapNow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The scale here is the Web Mercator scale of the map, the same at every latitude. The scale bar shows the ground scale under the pointer, a different number away from the equator. A zoom level means the same everywhere..
+        /// </summary>
+        public static string sldEditor_scale_mercatorNote {
+            get {
+                return ResourceManager.GetString("sldEditor_scale_mercatorNote", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Use as zoomed-out limit.
+        /// </summary>
+        public static string sldEditor_scale_useAsMax {
+            get {
+                return ResourceManager.GetString("sldEditor_scale_useAsMax", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Use as zoomed-in limit.
+        /// </summary>
+        public static string sldEditor_scale_useAsMin {
+            get {
+                return ResourceManager.GetString("sldEditor_scale_useAsMin", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Ends and corners.
         /// </summary>

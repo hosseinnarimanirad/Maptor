@@ -517,6 +517,11 @@
                                                                Text="{Binding [sldEditor_common_scaleRange], Source={StaticResource Localization}}"/>
                                                 </DockPanel>
                                                 <maptor:ScaleRangeEditorView/>
+
+                                                <!--where the live map stands now; the button beside each limit takes it as that limit-->
+                                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}" Margin="0,6,0,0" TextWrapping="Wrap"
+                                                           Text="{Binding DataContext.MapScale.Text, ElementName=root}"
+                                                           Visibility="{Binding DataContext.MapScale.HasValue, ElementName=root, Converter={StaticResource boolToVisibilityConverter}}"/>
                                             </StackPanel>
                                         </Border>
                                         <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
