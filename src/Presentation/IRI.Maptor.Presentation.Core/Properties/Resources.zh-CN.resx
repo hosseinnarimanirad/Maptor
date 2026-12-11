@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>一条规则可以用多个符号绘制每个要素，例如一条宽的深色线，上面叠一条较窄的浅色线，形成带边的道路。只提供此图层几何能够绘制的符号类型。</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>延伸到线段</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>修剪到线段</value>
+  </data>
 </root>

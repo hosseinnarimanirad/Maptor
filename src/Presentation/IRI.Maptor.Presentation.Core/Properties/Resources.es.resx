@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>Una regla puede dibujar cada entidad con varios símbolos, por ejemplo una línea ancha oscura y encima otra más estrecha y clara: una carretera con borde. Solo se ofrecen los tipos que la geometría de esta capa puede dibujar.</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>Extender hasta el segmento</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>Recortar en el segmento</value>
+  </data>
 </root>

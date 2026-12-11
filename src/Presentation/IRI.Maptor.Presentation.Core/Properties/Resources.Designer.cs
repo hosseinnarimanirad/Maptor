@@ -6125,6 +6125,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("mapPanel_currentPoint_continueLine", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Extend to edge.
+        /// </summary>
+        public static string mapPanel_currentPoint_extendToEdge {
+            get {
+                return ResourceManager.GetString("mapPanel_currentPoint_extendToEdge", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Looks up a localized string similar to Delete current point.
@@ -6222,6 +6231,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string mapPanel_edit_finish {
             get {
                 return ResourceManager.GetString("mapPanel_edit_finish", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trim to edge.
+        /// </summary>
+        public static string mapPanel_edit_trimToEdge {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_trimToEdge", resourceCulture);
             }
         }
         

@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>Uma regra pode desenhar cada elemento com vários símbolos, por exemplo uma linha larga e escura com outra mais fina e clara por cima: uma estrada com margem. Só são oferecidos os tipos que a geometria desta camada consegue desenhar.</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>Estender até o segmento</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>Aparar no segmento</value>
+  </data>
 </root>

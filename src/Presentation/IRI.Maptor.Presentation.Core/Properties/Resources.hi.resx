@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>एक नियम हर फ़ीचर को कई प्रतीकों से बना सकता है, जैसे किनारे वाली सड़क के लिए एक चौड़ी गहरी रेखा और उसके ऊपर एक पतली हल्की रेखा। केवल वही प्रकार दिए जाते हैं जिन्हें इस लेयर की ज्यामिति बना सकती है।</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>किनारे तक बढ़ाएँ</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>किनारे पर काटें</value>
+  </data>
 </root>

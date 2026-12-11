@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>Правило может рисовать каждый объект несколькими символами, например широкой тёмной линией и поверх неё более узкой светлой — дорога с обочиной. Предлагаются только те виды, которые может нарисовать геометрия этого слоя.</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>Продлить до сегмента</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>Обрезать по сегменту</value>
+  </data>
 </root>

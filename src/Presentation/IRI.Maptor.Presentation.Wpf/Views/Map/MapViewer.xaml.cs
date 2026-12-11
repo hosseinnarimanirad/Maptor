@@ -649,6 +649,8 @@ public partial class MapViewer : NotifiableUserControl
 
         _continueLineBand = new ContinueLineBand(mapOverlay);
 
+        _changePreview = new ChangePreview(mapOverlay);
+
         _pointerHint = new PointerHint(mapOverlay);
 
         _cursorBox = new CursorBox(mapOverlay);
@@ -2455,6 +2457,11 @@ public partial class MapViewer : NotifiableUserControl
             return;
         }
 
+        // a line being edited can be trimmed or extended to the edges around it: they are loaded before the right
+        // click that asks for them (snapping loads them only while a point is placed or dragged)
+        if (EdgeHandleLayer is { HasArea: false, Options.IsMeasureMode: false })
+            _snapper?.Prepare();
+
         if (EdgeHandleAt(e.GetPosition(this.mapView), e.OriginalSource) is not { } handle)
         {
             // not on an edge: the handle beyond an end of a line, when the pointer is near it
@@ -3732,6 +3739,30 @@ public partial class MapViewer : NotifiableUserControl
         }
 
         ClearLayer(LayerType.RightClickOption, true);
+
+        // what an option would change is shown only while the option is there
+        _changePreview?.Hide();
+    }
+
+    // what "extend to edge" or "trim to edge" would change, while the options that offer it are on the map
+    private ChangePreview? _changePreview;
+
+    /// <summary>
+    /// Shows the piece an offered trim or extension would take away or add (<see cref="ChangePreview"/>). Only with
+    /// right-click options on the map: taking them away is what takes the piece away again.
+    /// </summary>
+    private void ShowChangePreview(IReadOnlyList<sb.Point> points, bool isRemoval)
+    {
+        var hasOptions = this.mapView.Children.OfType<FrameworkElement>().Any(c => c.Tag is LayerTag { LayerType: LayerType.RightClickOption });
+
+        if (!hasOptions || points is null || points.Count < 2 || this.viewTransform is null)
+        {
+            _changePreview?.Hide();
+
+            return;
+        }
+
+        _changePreview?.Show(points.Select(p => MapToScreen(p.AsWpfPoint())), isRemoval);
     }
 
     public void RegisterRightClickOptions()
@@ -4485,6 +4516,9 @@ public partial class MapViewer : NotifiableUserControl
         ClearLayer(LayerType.AnimatingItem, false);
 
         ClearLayer(LayerType.RightClickOption, false);
+
+        // the options go with a pan, and with them what one of them would change
+        _changePreview?.Hide();
 
         this.prevMouseLocation = e.GetPosition(this.mapView);
 
@@ -6222,6 +6256,7 @@ public partial class MapViewer : NotifiableUserControl
         _guideOverlay?.Hide();
         _guideOverlay?.HideReference();
         _cursorBox?.Hide();
+        _changePreview?.Hide();
     }
 
     /// <summary>
@@ -7134,6 +7169,11 @@ public partial class MapViewer : NotifiableUserControl
         CurrentEditingLayer.RequestRemoveRightClickOptions = this.RemoveRightClickOptions;
 
         CurrentEditingLayer.RequestContinueLine = BeginContinueLine;
+
+        // trim and extend go to the edges snapping knows in the view, whether snapping is switched on or not
+        CurrentEditingLayer.RequestTrimExtendTargets = () => _snapper?.EdgesInView();
+
+        CurrentEditingLayer.RequestPreviewChange = ShowChangePreview;
 
         CurrentEditingLayer.RequestRefresh = l =>
         {

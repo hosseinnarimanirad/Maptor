@@ -5375,4 +5375,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>A rule can draw each feature with several symbols, for example a wide dark line with a narrower light line over it: a road with an edge. Only the kinds this layer's geometry can draw are offered.</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>Extend to edge</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>Trim to edge</value>
+  </data>
 </root>

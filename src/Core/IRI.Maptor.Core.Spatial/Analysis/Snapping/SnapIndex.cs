@@ -279,6 +279,17 @@ public sealed class SnapIndex<T> where T : IPoint, new()
             yield return (segment.A, segment.B, _lineGeometry[segment.Line]);
     }
 
+    /// <summary>
+    /// The edges that touch a box, of geometries that <paramref name="accept"/> allows (all when null), each with the
+    /// position of its geometry in the index's list; for trimming or extending a line to the edges around it
+    /// (<see cref="LineTrimExtend"/>).
+    /// </summary>
+    public IEnumerable<(T A, T B, int GeometryIndex)> EdgesIn(double minX, double minY, double maxX, double maxY, Func<int, bool>? accept = null)
+    {
+        foreach (var segment in _edges.SegmentsIn(minX, minY, maxX, maxY, AcceptLine(accept)))
+            yield return (segment.A, segment.B, _lineGeometry[segment.Line]);
+    }
+
     private Func<int, bool>? AcceptLine(Func<int, bool>? accept) => accept is null ? null : line => accept(_lineGeometry[line]);
 
     private static bool IsAtEnd(double fraction) => fraction <= EndFraction || fraction >= 1 - EndFraction;

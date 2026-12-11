@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>Une règle peut dessiner chaque entité avec plusieurs symboles, par exemple une ligne large et foncée surmontée d'une ligne plus fine et claire : une route avec une bordure. Seuls les types que la géométrie de cette couche peut dessiner sont proposés.</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>Prolonger jusqu'au segment</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>Couper au segment</value>
+  </data>
 </root>

@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>ایک اصول ہر فیچر کو کئی علامتوں سے بنا سکتا ہے، مثلاً کنارے والی سڑک کے لیے ایک چوڑی گہری لکیر اور اس کے اوپر ایک پتلی ہلکی لکیر۔ صرف وہی اقسام پیش کی جاتی ہیں جنہیں اس لیئر کی جیومیٹری بنا سکتی ہے۔</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>کنارے تک بڑھائیں</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>کنارے پر کاٹیں</value>
+  </data>
 </root>

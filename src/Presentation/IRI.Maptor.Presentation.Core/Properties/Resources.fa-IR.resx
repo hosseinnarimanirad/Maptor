@@ -5283,4 +5283,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>یک قاعده می‌تواند هر عارضه را با چند نماد رسم کند؛ مثلاً یک خط پهن تیره و رویِ آن یک خط باریک‌تر روشن، برای جاده‌ای با لبه. فقط نمادهایی پیشنهاد می‌شوند که هندسهٔ این لایه می‌تواند رسم کند.</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>امتداد تا ضلع</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>برش تا ضلع</value>
+  </data>
 </root>

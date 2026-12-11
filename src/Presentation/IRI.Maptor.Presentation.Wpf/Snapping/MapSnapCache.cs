@@ -38,6 +38,16 @@ public sealed class MapSnapCache
     private int _version;
     private BoundingBox? _requestedExtent;
 
+    // the extent Index was built for, whole (no layer was still loading); null when there is no such index
+    private BoundingBox? _builtExtent;
+
+    /// <summary>
+    /// True when <see cref="Index"/> holds everything to snap to in <paramref name="extent"/>: it was built for that
+    /// extent and no layer was left out. False while a newer extent is still being built (the index is then the one
+    /// of the extent before), so what must not miss an edge can wait for it.
+    /// </summary>
+    public bool IsReadyFor(BoundingBox extent) => Index is not null && _builtExtent is { } built && built.Equals(extent);
+
     /// <summary>The index to snap with, or null while none is ready.</summary>
     public SnapIndex<Point>? Index { get; private set; }
 
@@ -60,6 +70,7 @@ public sealed class MapSnapCache
     {
         _version++;
         _requestedExtent = null;
+        _builtExtent = null;
         Index = null;
         Geometries = Array.Empty<Geometry<Point>?>();
         Sources = Array.Empty<VectorLayer>();
@@ -198,6 +209,9 @@ public sealed class MapSnapCache
         Geometries = geometries;
         Sources = sources;
         IsOverLimit = isOverLimit;
+
+        // the version is the newest one, so the requested extent is the one this build was for
+        _builtExtent = index is not null && isComplete ? _requestedExtent : null;
 
         if (!isComplete)
             _requestedExtent = null;

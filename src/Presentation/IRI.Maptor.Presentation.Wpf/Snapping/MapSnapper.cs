@@ -156,6 +156,31 @@ public sealed class MapSnapper
         return new ReferenceEdge(edge.Start, edge.End, SourceOf(edge.GeometryIndex));
     }
 
+    /// <summary>
+    /// Starts building the index for the map as it is now, when it is not built yet. Snapping does this by itself on
+    /// every snap; this is for what needs the edges without snapping first (<see cref="EdgesInView"/>).
+    /// </summary>
+    public void Prepare() => CurrentIndex();
+
+    /// <summary>
+    /// The map's extent and the edges in it of the checked layers and drawings, without the stored copy of the
+    /// geometry being edited: what a line can be trimmed or extended to. Whether snapping is switched on does not
+    /// matter. Null while the edges of this extent are not all known (still loading, or over the vertex limit).
+    /// </summary>
+    public (BoundingBox View, IReadOnlyList<(Point A, Point B)> Edges)? EdgesInView()
+    {
+        var index = CurrentIndex();
+
+        var view = _currentExtent();
+
+        if (index is null || !_cache.IsReadyFor(view))
+            return null;
+
+        var edges = index.EdgesIn(view.XMin, view.YMin, view.XMax, view.YMax, Accept(index)).Select(e => (e.A, e.B)).ToList();
+
+        return (view, edges);
+    }
+
     /// <summary>The snap for <paramref name="mapPoint"/>, or null to use the point as it is.</summary>
     /// <param name="perpendicularFrom">
     /// The point the segment being drawn starts from, or null: with it the foot of its perpendicular on an edge is a

@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>Qayda hər obyekti bir neçə simvolla çəkə bilər, məsələn, kənarı olan yol üçün enli tünd xətt və onun üzərində daha nazik açıq xətt. Yalnız bu layın həndəsəsinin çəkə bildiyi növlər təklif olunur.</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>Kənara qədər uzat</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>Kənarda kəs</value>
+  </data>
 </root>

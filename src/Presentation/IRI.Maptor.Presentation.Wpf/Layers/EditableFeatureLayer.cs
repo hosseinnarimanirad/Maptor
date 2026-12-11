@@ -1249,13 +1249,28 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
             RemoveMapOptions();
         };
 
-        // an end of a line has a fourth option, "continue line"; with four the delete moves beside it
-        if (RequestContinueLine is { } continueLine && !Options.IsMeasureMode && LineEndOf(locateable) is not null)
-        {
-            presenter.UpperLeftToolTip = presenter.MiddleToolTip;
-            presenter.UpperLeftSymbol = presenter.MiddleSymbol;
-            presenter.UpperLeftCommandAction = presenter.MiddleCommandAction;
+        // an end of a line has more options: "continue line", and "extend to edge" when the end, carried straight
+        // on, meets an edge. With four or five the delete moves to the upper left; with both, "extend" is in the
+        // middle, so the four keep the places they have without it.
+        var isLineEnd = !Options.IsMeasureMode && LineEndOf(locateable) is not null;
 
+        var continueLine = isLineEnd ? RequestContinueLine : null;
+
+        var extension = isLineEnd ? FindExtension(locateable) : null;
+
+        if (continueLine is null && extension is null)
+        {
+            RequestRightClickOptions?.Invoke(new MapThreeOptions(false), e, presenter);
+
+            return;
+        }
+
+        presenter.UpperLeftToolTip = presenter.MiddleToolTip;
+        presenter.UpperLeftSymbol = presenter.MiddleSymbol;
+        presenter.UpperLeftCommandAction = presenter.MiddleCommandAction;
+
+        if (continueLine is not null)
+        {
             presenter.UpperRightToolTip = IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_currentPoint_continueLine;
             presenter.UpperRightSymbol = MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.VectorPolylinePlus);
             presenter.UpperRightCommandAction = i =>
@@ -1264,19 +1279,50 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
                 continueLine(locateable);
             };
+        }
 
+        if (extension is null)
+        {
             RequestRightClickOptions?.Invoke(new MapFourOptions(), e, presenter);
 
             return;
         }
 
-        RequestRightClickOptions?.Invoke(new MapThreeOptions(false), e, presenter);
+        var extendToolTip = IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_currentPoint_extendToEdge;
+        var extendSymbol = MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.RayStartArrow);
 
+        Action<object> extend = i =>
+        {
+            RemoveMapOptions();
+
+            TryExtendToEdge(locateable, extension);
+        };
+
+        if (continueLine is null)
+        {
+            presenter.UpperRightToolTip = extendToolTip;
+            presenter.UpperRightSymbol = extendSymbol;
+            presenter.UpperRightCommandAction = extend;
+
+            RequestRightClickOptions?.Invoke(new MapFourOptions(), e, presenter);
+        }
+        else
+        {
+            presenter.MiddleToolTip = extendToolTip;
+            presenter.MiddleSymbol = extendSymbol;
+            presenter.MiddleCommandAction = extend;
+
+            RequestRightClickOptions?.Invoke(new MapFiveOptions(), e, presenter);
+        }
+
+        // after the options: showing them takes away what was shown for the ones before
+        RequestPreviewChange?.Invoke(new[] { extension.From, extension.To }, false);
     }
 
     /// <summary>
     /// The right-click options of the edited geometry at <paramref name="mapPoint"/> (Web Mercator): finish and cancel,
-    /// and in the middle, when the point is on an edge (within reach of the edge handle), add a vertex there.
+    /// and in the middle, when the point is on an edge (within reach of the edge handle), add a vertex there. On a
+    /// piece of a line that sticks out beyond an edge there is a fourth one, "trim to edge" (<see cref="FindTrim"/>).
     /// </summary>
     public void ShowEditOptions(MouseButtonEventArgs e, Point mapPoint)
     {
@@ -1315,6 +1361,30 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
                 InsertVertex(edge, edge.Point);
             };
+
+            // with four there is no middle: "add point" goes to the upper left, "trim" to the upper right
+            if (FindTrim(edge) is { } trim)
+            {
+                presenter.UpperLeftToolTip = presenter.MiddleToolTip;
+                presenter.UpperLeftSymbol = presenter.MiddleSymbol;
+                presenter.UpperLeftCommandAction = presenter.MiddleCommandAction;
+
+                presenter.UpperRightToolTip = IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_trimToEdge;
+                presenter.UpperRightSymbol = MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.ContentCut);
+                presenter.UpperRightCommandAction = i =>
+                {
+                    RemoveMapOptions();
+
+                    TryTrimToEdge(edge, trim);
+                };
+
+                RequestRightClickOptions?.Invoke(new MapFourOptions(), e, presenter);
+
+                // after the options: showing them takes away what was shown for the ones before
+                RequestPreviewChange?.Invoke(trim.Removed, true);
+
+                return;
+            }
         }
 
         RequestRightClickOptions?.Invoke(hit is null ? new MapTwoOptions(false) : new MapThreeOptions(false), e, presenter);
@@ -1622,6 +1692,145 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         for (int i = Math.Max(0, from); i < part.Vertices.Count; i++)
         {
             _addresses[part.Vertices[i]] = (part, i);
+        }
+    }
+
+    // ---------------------------------------------------------------- trim and extend to an edge
+    //
+    // A line is made longer at an end until it meets an edge, or cut back to an edge it crosses. The edges are those
+    // of the map (asked through RequestTrimExtendTargets: this layer does not know the map's layers) and the other
+    // lines of the edited geometry itself. LineTrimExtend works the result out; here it is offered in the right-click
+    // options and put into the geometry, each as one step of undo. Lines only: a ring has no end.
+
+    /// <summary>
+    /// Asked for what a line can be trimmed or extended to: the map's extent and the edges in it (Web Mercator), or
+    /// null while they are not known. While it is not set, neither option is offered.
+    /// </summary>
+    public Func<(BoundingBox View, IReadOnlyList<(Point A, Point B)> Edges)?>? RequestTrimExtendTargets;
+
+    /// <summary>
+    /// Asked to show on the map what a trim or an extension would change while its option is offered: the points of
+    /// the piece (Web Mercator) and whether it is taken away (true) or added. The map takes it away with the options.
+    /// </summary>
+    public Action<IReadOnlyList<Point>, bool>? RequestPreviewChange;
+
+    // In map units (metres in Web Mercator): an edge this near an end is where the end already is.
+    private const double TrimExtendTolerance = 1e-6;
+
+    /// <summary>
+    /// Where <paramref name="end"/> (the first or the last vertex of a line) goes when it is carried straight on to
+    /// the first edge it meets inside the map's extent; null when it meets none there, it is not an end of a line,
+    /// or the edges are not known.
+    /// </summary>
+    public LineExtension<Point>? FindExtension(Locateable end)
+    {
+        if (Options.IsMeasureMode || LineEndOf(end) is not { } address)
+            return null;
+
+        if (_parts[address.Part].Geometry.Points is not { Count: >= 2 } points || RequestTrimExtendTargets?.Invoke() is not { } targets)
+            return null;
+
+        var endSegment = address.IsFirst ? 0 : points.Count - 2;
+
+        var edges = targets.Edges.Concat(OwnEdges(address.Part, endSegment));
+
+        // no further than across the whole view
+        var reach = Math.Sqrt(targets.View.Width * targets.View.Width + targets.View.Height * targets.View.Height);
+
+        var extension = LineTrimExtend.Extend(points, address.IsFirst, edges, reach, TrimExtendTolerance);
+
+        // an edge outside the view is not one the user can see the end go to
+        return extension is not null && targets.View.Intersects(extension.To) ? extension : null;
+    }
+
+    /// <summary>Moves <paramref name="end"/> to where <paramref name="extension"/> says (one step of undo) and selects it. False when the end is not where the extension was worked out from any more.</summary>
+    public bool TryExtendToEdge(Locateable end, LineExtension<Point> extension)
+    {
+        if (extension is null || LineEndOf(end) is null || end.X != extension.From.X || end.Y != extension.From.Y)
+            return false;
+
+        RecordUndoPoint();
+
+        // as a typed coordinate moves a vertex: its point, the screen path and the labels follow in place
+        end.MoveTo(extension.To.X, extension.To.Y);
+
+        _primaryVerticesLayer.SelectLocatable(end);
+
+        return true;
+    }
+
+    /// <summary>
+    /// The line of <paramref name="hit"/> without the piece the hit is on, when that piece sticks out beyond an edge
+    /// (it runs from a crossing with an edge to an end of the line); null otherwise, for a ring, or while the edges
+    /// are not known. A crossing of the line with itself is not an edge here; another line of the same geometry is.
+    /// </summary>
+    public LineTrim<Point>? FindTrim(EdgeHit hit)
+    {
+        if (Options.IsMeasureMode || !CanInsertVertices || _webMercatorGeometry.IsRingBase())
+            return null;
+
+        if (hit.Part < 0 || hit.Part >= _parts.Count || _parts[hit.Part].Geometry.Points is not { Count: >= 2 } points || hit.Edge < 0 || hit.Edge > points.Count - 2)
+            return null;
+
+        if (RequestTrimExtendTargets?.Invoke() is not { } targets)
+            return null;
+
+        var dx = hit.End.X - hit.Start.X;
+        var dy = hit.End.Y - hit.Start.Y;
+
+        var lengthSquared = dx * dx + dy * dy;
+
+        var fraction = lengthSquared == 0 ? 0 : ((hit.Point.X - hit.Start.X) * dx + (hit.Point.Y - hit.Start.Y) * dy) / lengthSquared;
+
+        return LineTrimExtend.Trim(points, hit.Edge, fraction, targets.Edges.Concat(OwnEdges(hit.Part, null)), TrimExtendTolerance);
+    }
+
+    /// <summary>Puts the line of <paramref name="hit"/> as <paramref name="trim"/> leaves it (one step of undo) and selects its new end. False when the line is not there any more.</summary>
+    public bool TryTrimToEdge(EdgeHit hit, LineTrim<Point> trim)
+    {
+        if (trim is null || !CanInsertVertices || _webMercatorGeometry.IsRingBase() || hit.Part < 0 || hit.Part >= _parts.Count || trim.Kept.Count < 2)
+            return false;
+
+        var kept = trim.Kept.Select(p => new Point(p.X, p.Y)).ToList();
+
+        var changed = ChangeParts(new List<Geometry> { _parts[hit.Part].Geometry }, points =>
+        {
+            points.Clear();
+            points.AddRange(kept);
+        });
+
+        if (!changed)
+            return false;
+
+        // the parts were built again, in the same order
+        if (hit.Part < _parts.Count && _parts[hit.Part].Vertices is { Count: > 0 } vertices)
+            _primaryVerticesLayer.SelectLocatable(vertices[trim.AtStart ? 0 : vertices.Count - 1]);
+
+        return true;
+    }
+
+    /// <summary>
+    /// The segments of the edited geometry a line of it can meet: every other part whole, and of
+    /// <paramref name="part"/> itself, when <paramref name="endSegment"/> is given, the segments that are not that
+    /// one or next to it (none of its own when it is null).
+    /// </summary>
+    private IEnumerable<(Point A, Point B)> OwnEdges(int part, int? endSegment)
+    {
+        for (int p = 0; p < _parts.Count; p++)
+        {
+            if (_parts[p].Geometry.Points is not { Count: >= 2 } points)
+                continue;
+
+            if (p == part && endSegment is null)
+                continue;
+
+            for (int i = 0; i + 1 < points.Count; i++)
+            {
+                if (p == part && Math.Abs(i - endSegment!.Value) <= 1)
+                    continue;
+
+                yield return (points[i], points[i + 1]);
+            }
         }
     }
 

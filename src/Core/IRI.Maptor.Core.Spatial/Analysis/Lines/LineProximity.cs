@@ -108,6 +108,29 @@ public sealed class LineProximity<T> where T : IPoint, new()
         }
     }
 
+    /// <summary>
+    /// Every segment whose own box touches the given box, of the lines that <paramref name="accept"/> allows (all
+    /// when null), in the index's own order, each once. Coordinates as they are (no metres): for flat coordinates.
+    /// </summary>
+    internal IEnumerable<(int Line, T A, T B)> SegmentsIn(double minX, double minY, double maxX, double maxY, Func<int, bool>? accept = null)
+    {
+        foreach (var reference in _grid.Query(minX, minY, maxX, maxY))
+        {
+            if (accept is not null && !accept(reference.Line))
+                continue;
+
+            var part = _lines[reference.Line].Parts[reference.Part];
+            var a = part.Vertices[reference.Segment];
+            var b = part.Vertices[reference.Segment + 1];
+
+            // the grid answers by cell: a segment of a touched cell can still lie outside the box
+            if (Math.Max(a.X, b.X) < minX || Math.Min(a.X, b.X) > maxX || Math.Max(a.Y, b.Y) < minY || Math.Min(a.Y, b.Y) > maxY)
+                continue;
+
+            yield return (reference.Line, a, b);
+        }
+    }
+
     /// <summary>A segment near a point: which one, its two ends, and the nearest place on it.</summary>
     internal readonly struct NearSegment
     {

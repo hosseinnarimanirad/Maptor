@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>یاسایەک دەتوانێت هەر تەنێک بە چەند هێمایەک بکێشێت، بۆ نموونە هێڵێکی پانی تاریک و لەسەری هێڵێکی باریکتری ڕووناک، بۆ ڕێگایەک بە لێوار. تەنها ئەو جۆرانە پێشنیار دەکرێن کە ئەندازەی ئەم چینە دەتوانێت بیانکێشێت.</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>درێژکردنەوە تا لێوار</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>بڕین لە لێوار</value>
+  </data>
 </root>

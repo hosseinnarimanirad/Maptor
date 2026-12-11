@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>يمكن للقاعدة أن ترسم كل معلم بعدة رموز، مثل خط عريض داكن فوقه خط أضيق فاتح، لطريق ذي حافة. لا تُعرض إلا الأنواع التي تستطيع هندسة هذه الطبقة رسمها.</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>تمديد إلى الحافة</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>قص عند الحافة</value>
+  </data>
 </root>

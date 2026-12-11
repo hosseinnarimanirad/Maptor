@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>Կանոնը կարող է յուրաքանչյուր օբյեկտ նկարել մի քանի նշանով, օրինակ՝ լայն մուգ գիծ և դրա վրա ավելի նեղ բաց գիծ՝ եզրով ճանապարհի համար։ Առաջարկվում են միայն այն տեսակները, որոնք այս շերտի երկրաչափությունը կարող է նկարել։</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>Երկարացնել մինչև կողը</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>Կտրել կողի մոտ</value>
+  </data>
 </root>

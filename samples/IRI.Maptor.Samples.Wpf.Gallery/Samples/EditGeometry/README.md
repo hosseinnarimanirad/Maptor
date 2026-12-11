@@ -20,6 +20,9 @@ ground to draw on), so the page needs no base map, no network and no data file.
   the middle of an edge when midpoint snapping is on); click to add a vertex there, or press and drag to add it and
   move it at once; a right click beside the line offers **Add point**. Click a vertex and press Delete to remove it;
   Ctrl+Z and Ctrl+Y undo and redo. Drag a length label where it reads best.
+  Edit a line near the parcels or the road: a right click on its first or last vertex offers **Extend to edge**
+  when the end, carried straight on, meets an edge in the view; a right click beside a piece that sticks out
+  beyond an edge offers **Trim to edge**. The map shows what would change while the option is offered.
   While a point is placed or dragged, type `L` and a length in metres, `A` and a turn angle, or `B` and a bearing.
 - **Long line** adds a drawing of 2,500 vertices, to see how editing behaves on a big geometry. With all of it
   in view no handles are drawn (more than 2,000 vertices in view) and the map asks to zoom in.

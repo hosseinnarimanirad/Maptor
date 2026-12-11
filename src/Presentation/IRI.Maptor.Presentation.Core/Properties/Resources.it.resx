@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>Una regola può disegnare ogni elemento con più simboli, per esempio una linea larga e scura con sopra una linea più sottile e chiara: una strada con il bordo. Sono proposti solo i tipi che la geometria di questo livello può disegnare.</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>Estendi fino al segmento</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>Taglia al segmento</value>
+  </data>
 </root>

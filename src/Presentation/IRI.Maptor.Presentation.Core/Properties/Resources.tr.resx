@@ -5224,4 +5224,10 @@
   <data name="sldEditor_tip_add_text" xml:space="preserve">
     <value>Bir kural her detayı birkaç sembolle çizebilir; örneğin kenarlı bir yol için geniş koyu bir çizgi ve üzerinde daha ince açık bir çizgi. Yalnızca bu katmanın geometrisinin çizebildiği türler sunulur.</value>
   </data>
+  <data name="mapPanel_currentPoint_extendToEdge" xml:space="preserve">
+    <value>Kenara kadar uzat</value>
+  </data>
+  <data name="mapPanel_edit_trimToEdge" xml:space="preserve">
+    <value>Kenarda kırp</value>
+  </data>
 </root>
