@@ -2656,13 +2656,13 @@
     <value>قاعده فقط بین این دو حد رسم می‌شود. برای نداشتن حد، آن را خالی بگذارید. مقیاس 1:5,000 از 1:50,000 نزدیک‌تر است.</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>حدِ بزرگ‌نمایی باید از حدِ کوچک‌نمایی کوچک‌تر باشد؛ وگرنه قاعده هیچ‌وقت رسم نمی‌شود.</value>
+    <value>حداکثر مقیاس باید از حداقل مقیاس بزرگ‌تر باشد؛ وگرنه قاعده هیچ‌وقت رسم نمی‌شود.</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>حد کوچک‌نمایی</value>
+    <value>حداقل مقیاس</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>حد بزرگ‌نمایی</value>
+    <value>حداکثر مقیاس</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>بدون حد</value>
@@ -5296,12 +5296,48 @@
     <value>نقشه اکنون: سطح {0}، مقیاس 1:{1} (حدود 1:{2} روی زمین در مرکز نقشه)</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>تنظیم به‌عنوان حد بزرگ‌نمایی</value>
+    <value>تنظیم به‌عنوان حداکثر مقیاس</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>تنظیم به‌عنوان حد کوچک‌نمایی</value>
+    <value>تنظیم به‌عنوان حداقل مقیاس</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>مقیاس در این‌جا مقیاس وب مرکاتور نقشه است و در همهٔ عرض‌های جغرافیایی یکسان است. خط‌کش مقیاس، مقیاس زمینی زیر نشانگر را نشان می‌دهد که دور از استوا عدد دیگری است. سطح بزرگ‌نمایی همه‌جا یک معنا دارد.</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>بازهٔ بزرگ‌نمایی قاعده</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>قاعده فقط میان دو حد رسم می‌شود. حد را به شکل مقیاس یا سطح بزرگ‌نمایی بنویسید تا کادر دیگر هم پر شود؛ برای نداشتن حد، آن را خالی بگذارید. مقیاس چند سطح:</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>کشور (سطح ۶)</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>استان (سطح ۱۰)</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>شهر (سطح ۱۴)</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>خیابان‌ها (سطح ۱۷)</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>رسم فقط برخی عارضه‌ها</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>یک فیلد، یک مقایسه و یک مقدار انتخاب کنید تا قاعده فقط عارضه‌هایی را رسم کند که با آن جورند. برای رسم همهٔ عارضه‌ها تیک را نزنید. برای نمونه:</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>فقط خط‌های ۴۰۰ کیلوولت</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>فقط شهرهای بزرگ</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>هر عارضه با همهٔ قاعده‌هایی که با آن جورند رسم می‌شود. برای این‌که هر گروه فقط یک سبک بگیرد، شرط‌ها را طوری بنویسید که هم‌پوشانی نداشته باشند.</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>استفاده از بزرگ‌نمایی فعلی</value>
   </data>
 </root>

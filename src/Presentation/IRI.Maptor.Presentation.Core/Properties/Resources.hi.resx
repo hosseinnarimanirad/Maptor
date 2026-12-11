@@ -2105,13 +2105,13 @@
     <value>नियम केवल दोनों सीमाओं के बीच बनता है। सीमा न चाहिए तो उसे खाली छोड़ें। 1:5,000, 1:50,000 से निकट है।</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>ज़ूम-इन सीमा ज़ूम-आउट सीमा से छोटी होनी चाहिए, वरना नियम कभी नहीं बनेगा।</value>
+    <value>अधिकतम पैमाना न्यूनतम पैमाने से बड़ा होना चाहिए, वरना नियम कभी नहीं बनेगा।</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>ज़ूम-आउट सीमा</value>
+    <value>न्यूनतम पैमाना</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>ज़ूम-इन सीमा</value>
+    <value>अधिकतम पैमाना</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>कोई सीमा नहीं</value>
@@ -5237,12 +5237,48 @@
     <value>नक्शा अभी: स्तर {0}, पैमाना 1:{1} (नक्शे के केंद्र पर ज़मीन पर लगभग 1:{2})</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>ज़ूम-इन सीमा के रूप में लें</value>
+    <value>अधिकतम पैमाने के रूप में लें</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>ज़ूम-आउट सीमा के रूप में लें</value>
+    <value>न्यूनतम पैमाने के रूप में लें</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>यहाँ का पैमाना नक्शे का वेब मर्केटर पैमाना है, जो हर अक्षांश पर एक जैसा रहता है। स्केल बार पॉइंटर के नीचे का ज़मीनी पैमाना दिखाता है, जो भूमध्य रेखा से दूर अलग संख्या होती है। ज़ूम स्तर का अर्थ हर जगह एक ही है।</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>नियम की ज़ूम सीमा</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>नियम केवल दोनों सीमाओं के बीच बनता है। सीमा को पैमाने या ज़ूम स्तर के रूप में लिखें, दूसरा बॉक्स अपने-आप भर जाएगा; कोई सीमा न रखने के लिए उसे खाली छोड़ें। कुछ स्तरों के पैमाने:</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>देश (स्तर 6)</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>प्रांत (स्तर 10)</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>शहर (स्तर 14)</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>सड़कें (स्तर 17)</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>केवल कुछ फ़ीचर बनाएँ</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>एक फ़ील्ड, एक तुलना और एक मान चुनें: तब नियम केवल मेल खाने वाले फ़ीचर बनाएगा। सभी फ़ीचर बनाने के लिए बॉक्स को अचिह्नित छोड़ें। उदाहरण:</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>केवल 400 kV लाइनें</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>केवल बड़े शहर</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>कोई फ़ीचर हर उस नियम से बनता है जिससे वह मेल खाता है। हर समूह को एक ही शैली देने के लिए शर्तों को एक-दूसरे से अलग रखें।</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>मौजूदा ज़ूम लें</value>
   </data>
 </root>

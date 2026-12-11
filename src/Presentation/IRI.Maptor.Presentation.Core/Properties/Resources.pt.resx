@@ -2105,13 +2105,13 @@
     <value>A regra só é desenhada entre os dois limites. Deixe um limite vazio para não tê-lo. 1:5.000 é mais perto que 1:50.000.</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>O limite de aproximação deve ser menor que o de afastamento; caso contrário, a regra nunca é desenhada.</value>
+    <value>A escala máxima deve ser maior que a escala mínima; caso contrário, a regra nunca é desenhada.</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>Limite de afastamento</value>
+    <value>Escala mínima</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>Limite de aproximação</value>
+    <value>Escala máxima</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>Sem limite</value>
@@ -5237,12 +5237,48 @@
     <value>Mapa agora: nível {0}, escala 1:{1} (cerca de 1:{2} no terreno no centro do mapa)</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>Usar como limite de aproximação</value>
+    <value>Usar como escala máxima</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>Usar como limite de afastamento</value>
+    <value>Usar como escala mínima</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>A escala aqui é a escala Web Mercator do mapa, a mesma em todas as latitudes. A barra de escala mostra a escala no terreno sob o ponteiro, um número diferente longe do equador. Um nível de zoom significa o mesmo em todo o lado.</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>Intervalo de zoom de uma regra</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>A regra só é desenhada entre os dois limites. Escreva um limite como escala ou como nível de zoom e a outra caixa é preenchida; deixe-o vazio para não haver limite. Escalas de alguns níveis:</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>País (nível 6)</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>Distrito (nível 10)</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>Cidade (nível 14)</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>Ruas (nível 17)</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>Desenhar só alguns elementos</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>Escolha um campo, uma comparação e um valor: a regra desenha só os elementos que correspondem. Deixe a caixa desmarcada para desenhar todos. Por exemplo:</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>Só as linhas de 400 kV</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>Só as cidades grandes</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>Um elemento é desenhado por todas as regras a que corresponde. Para dar um só estilo a cada grupo, faça com que as condições se excluam.</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>Usar o zoom atual</value>
   </data>
 </root>

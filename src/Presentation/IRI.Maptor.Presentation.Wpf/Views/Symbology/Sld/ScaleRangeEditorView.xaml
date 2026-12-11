@@ -26,7 +26,7 @@
             <Style x:Key="scaleBox" TargetType="mahApp:NumericUpDown" BasedOn="{StaticResource sld.NumberBox}">
                 <!--room for 999,999,999 and the clear button-->
                 <Setter Property="MinWidth" Value="0"/>
-                <Setter Property="Width" Value="116"/>
+                <Setter Property="Width" Value="110"/>
                 <Setter Property="Minimum" Value="0"/>
                 <Setter Property="HideUpDownButtons" Value="True"/>
                 <Setter Property="TextAlignment" Value="Left"/>
@@ -46,7 +46,7 @@
                 written back and change the scale the user typed-->
             <Style x:Key="levelBox" TargetType="mahApp:NumericUpDown" BasedOn="{StaticResource sld.NumberBox}">
                 <Setter Property="MinWidth" Value="0"/>
-                <Setter Property="Width" Value="60"/>
+                <Setter Property="Width" Value="40"/>
                 <Setter Property="HideUpDownButtons" Value="True"/>
                 <Setter Property="TextAlignment" Value="Left"/>
                 <Setter Property="StringFormat" Value="0.#"/>
@@ -68,7 +68,7 @@
                 <Setter Property="Visibility" Value="{Binding DataContext.MapScale.HasValue, RelativeSource={RelativeSource AncestorType={x:Type local:SldEditorView}}, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}"/>
             </Style>
 
-            <!--one limit: label, "1 : scale", "level", level, "use the map's zoom"-->
+            <!--one limit: label, "1 : scale", "level", level, "use the current zoom" (one tooltip for both: the place says which limit; the accessible name says it too)-->
             <Style x:Key="limitGroup" TargetType="StackPanel">
                 <Setter Property="Orientation" Value="Horizontal"/>
                 <Setter Property="Margin" Value="0,4,24,4"/>
@@ -91,9 +91,9 @@
                     <mahApp:NumericUpDown Style="{StaticResource levelBox}" Value="{Binding MinZoomLevel, Mode=TwoWay}"/>
                     <Button Style="{StaticResource useMapButton}"
                             Command="{Binding DataContext.UseMapScaleAsMinCommand, RelativeSource={RelativeSource AncestorType={x:Type local:SldEditorView}}}"
-                            ToolTip="{Binding [sldEditor_scale_useAsMin], Source={StaticResource Localization}}"
+                            ToolTip="{Binding [sldEditor_scale_useCurrentZoom], Source={StaticResource Localization}}"
                             AutomationProperties.Name="{Binding [sldEditor_scale_useAsMin], Source={StaticResource Localization}}">
-                        <iconPacks:PackIconMaterial Kind="CrosshairsGps" Width="12" Height="12"
+                        <iconPacks:PackIconMaterial Kind="MapCheckOutline" Width="12" Height="12"
                                                     Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
                     </Button>
                 </StackPanel>
@@ -109,9 +109,9 @@
                     <mahApp:NumericUpDown Style="{StaticResource levelBox}" Value="{Binding MaxZoomLevel, Mode=TwoWay}"/>
                     <Button Style="{StaticResource useMapButton}"
                             Command="{Binding DataContext.UseMapScaleAsMaxCommand, RelativeSource={RelativeSource AncestorType={x:Type local:SldEditorView}}}"
-                            ToolTip="{Binding [sldEditor_scale_useAsMax], Source={StaticResource Localization}}"
+                            ToolTip="{Binding [sldEditor_scale_useCurrentZoom], Source={StaticResource Localization}}"
                             AutomationProperties.Name="{Binding [sldEditor_scale_useAsMax], Source={StaticResource Localization}}">
-                        <iconPacks:PackIconMaterial Kind="CrosshairsGps" Width="12" Height="12"
+                        <iconPacks:PackIconMaterial Kind="MapCheckOutline" Width="12" Height="12"
                                                     Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
                     </Button>
                 </StackPanel>
@@ -128,9 +128,5 @@
 
         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}" TextWrapping="Wrap" Margin="0,6,0,0"
                    Text="{Binding [sldEditor_scale_hint], Source={StaticResource Localization}}"/>
-
-        <!--which scale this is: the map is in Web Mercator, and the scale bar shows another number-->
-        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}" TextWrapping="Wrap" Margin="0,4,0,0"
-                   Text="{Binding [sldEditor_scale_mercatorNote], Source={StaticResource Localization}}"/>
     </StackPanel>
 </UserControl>

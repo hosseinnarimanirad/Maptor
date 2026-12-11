@@ -2105,13 +2105,13 @@
     <value>تُرسم القاعدة بين الحدّين فقط. اترك الحدّ فارغًا لإلغائه. المقياس 1:5,000 أقرب من 1:50,000.</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>يجب أن يكون حدّ التكبير أصغر من حدّ التصغير، وإلا فلن تُرسم القاعدة أبدًا.</value>
+    <value>يجب أن يكون المقياس الأقصى أكبر من المقياس الأدنى، وإلا فلن تُرسم القاعدة أبدًا.</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>حدّ التصغير</value>
+    <value>المقياس الأدنى</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>حدّ التكبير</value>
+    <value>المقياس الأقصى</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>بلا حدّ</value>
@@ -5237,12 +5237,48 @@
     <value>الخريطة الآن: المستوى {0}، المقياس 1:{1} (نحو 1:{2} على الأرض عند مركز الخريطة)</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>استخدامه كحدّ التكبير</value>
+    <value>استخدامه كمقياس أقصى</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>استخدامه كحدّ التصغير</value>
+    <value>استخدامه كمقياس أدنى</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>المقياس هنا هو مقياس ويب مركاتور للخريطة، وهو نفسه عند كل خطوط العرض. شريط المقياس يعرض المقياس الأرضي تحت المؤشر، وهو رقم مختلف بعيدًا عن خط الاستواء. مستوى التكبير له المعنى نفسه في كل مكان.</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>نطاق التكبير للقاعدة</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>تُرسم القاعدة بين الحدّين فقط. اكتب الحدّ كمقياس أو كمستوى تكبير فيُملأ المربع الآخر؛ اتركه فارغًا لعدم وجود حدّ. مقاييس بعض المستويات:</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>دولة (المستوى 6)</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>محافظة (المستوى 10)</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>مدينة (المستوى 14)</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>شوارع (المستوى 17)</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>رسم بعض المعالم فقط</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>اختر حقلًا ومقارنة وقيمة: عندها ترسم القاعدة المعالم المطابقة فقط. اترك المربع دون تحديد لرسم كل المعالم. على سبيل المثال:</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>خطوط 400 كيلوفولت فقط</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>المدن الكبيرة فقط</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>يُرسم المعلم بكل قاعدة يطابقها. لإعطاء كل مجموعة نمطًا واحدًا، اجعل الشروط لا تتداخل.</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>استخدام التكبير الحالي</value>
   </data>
 </root>

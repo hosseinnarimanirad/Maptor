@@ -2105,13 +2105,13 @@
     <value>Правило рисуется только между двумя границами. Оставьте границу пустой, если она не нужна. Масштаб 1:5 000 крупнее, чем 1:50 000.</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>Граница приближения должна быть меньше границы отдаления, иначе правило никогда не рисуется.</value>
+    <value>Максимальный масштаб должен быть крупнее минимального, иначе правило никогда не рисуется.</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>Граница отдаления</value>
+    <value>Минимальный масштаб</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>Граница приближения</value>
+    <value>Максимальный масштаб</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>Без ограничения</value>
@@ -5237,12 +5237,48 @@
     <value>Карта сейчас: уровень {0}, масштаб 1:{1} (около 1:{2} на местности в центре карты)</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>Взять как границу приближения</value>
+    <value>Взять как максимальный масштаб</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>Взять как границу отдаления</value>
+    <value>Взять как минимальный масштаб</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>Масштаб здесь — это масштаб карты в проекции Web Mercator, одинаковый на всех широтах. Масштабная линейка показывает масштаб на местности под указателем; вдали от экватора это другое число. Уровень масштабирования везде означает одно и то же.</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>Диапазон масштаба правила</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>Правило рисуется только между двумя границами. Введите границу как масштаб или как уровень масштабирования — второе поле заполнится само; оставьте пустым, чтобы не ограничивать. Масштабы некоторых уровней:</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>Страна (уровень 6)</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>Область (уровень 10)</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>Город (уровень 14)</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>Улицы (уровень 17)</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>Рисовать только часть объектов</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>Выберите поле, сравнение и значение: правило будет рисовать только подходящие объекты. Оставьте флажок снятым, чтобы рисовать все. Например:</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>Только линии 400 кВ</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>Только крупные города</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>Объект рисуется каждым правилом, которому он соответствует. Чтобы у каждой группы был один стиль, сделайте условия взаимоисключающими.</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>Взять текущий масштаб</value>
   </data>
 </root>

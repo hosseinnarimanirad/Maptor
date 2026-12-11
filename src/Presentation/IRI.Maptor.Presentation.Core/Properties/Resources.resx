@@ -2690,13 +2690,13 @@
     <value>The rule is drawn only between the two limits. Leave a limit empty for none. 1:5,000 is closer in than 1:50,000.</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>The zoomed-in limit must be smaller than the zoomed-out limit, or the rule is never drawn.</value>
+    <value>The max scale must be larger than the min scale, or the rule is never drawn.</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>Zoomed-out limit</value>
+    <value>Min scale</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>Zoomed-in limit</value>
+    <value>Max scale</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>No limit</value>
@@ -5388,12 +5388,48 @@
     <value>Map now: level {0}, scale 1:{1} (about 1:{2} on the ground at the map centre)</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>Use as zoomed-in limit</value>
+    <value>Use as max scale</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>Use as zoomed-out limit</value>
+    <value>Use as min scale</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>The scale here is the Web Mercator scale of the map, the same at every latitude. The scale bar shows the ground scale under the pointer, a different number away from the equator. A zoom level means the same everywhere.</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>Zoom range of a rule</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>The rule draws only between the two limits. Type a limit as a scale or as a zoom level and the other box follows; leave it empty for no limit. The scales of a few levels:</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>Country (level 6)</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>Province (level 10)</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>City (level 14)</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>Streets (level 17)</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>Draw only some features</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>Pick a field, a comparison and a value: the rule then draws only the features that match. Leave the box unticked to draw every feature. For example:</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>Only the 400 kV lines</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>Large towns only</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>A feature is drawn by every rule it matches. To give each group one style, make the conditions exclude each other.</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>Use the current zoom</value>
   </data>
 </root>

@@ -510,9 +510,22 @@
                                         <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
                                             <StackPanel>
                                                 <DockPanel>
-                                                    <controls:GuideButton DockPanel.Dock="Right" IsLamp="True" Section="FilterScale"
-                                                                          Source="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology"
-                                                                          Title="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
+                                                    <!--the tip: what the limits mean, the scale of a few levels, which scale it is; then the guide-->
+                                                    <controls:InfoTip DockPanel.Dock="Right" VerticalAlignment="Center"
+                                                                      Title="{Binding [sldEditor_tip_scale_title], Source={StaticResource Localization}}"
+                                                                      Text="{Binding [sldEditor_tip_scale_text], Source={StaticResource Localization}}"
+                                                                      Footer="{Binding [sldEditor_scale_mercatorNote], Source={StaticResource Localization}}"
+                                                                      GuideSource="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology" GuideSection="ScaleRange"
+                                                                      GuideTitle="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}">
+                                                        <controls:InfoTip.Examples>
+                                                            <models:InfoTipExampleCollection>
+                                                                <models:InfoTipExample Label="{Binding [sldEditor_tip_scale_country], Source={StaticResource Localization}}" Value="1:9,244,649"/>
+                                                                <models:InfoTipExample Label="{Binding [sldEditor_tip_scale_province], Source={StaticResource Localization}}" Value="1:577,791"/>
+                                                                <models:InfoTipExample Label="{Binding [sldEditor_tip_scale_city], Source={StaticResource Localization}}" Value="1:36,112"/>
+                                                                <models:InfoTipExample Label="{Binding [sldEditor_tip_scale_streets], Source={StaticResource Localization}}" Value="1:4,514"/>
+                                                            </models:InfoTipExampleCollection>
+                                                        </controls:InfoTip.Examples>
+                                                    </controls:InfoTip>
                                                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" VerticalAlignment="Center"
                                                                Text="{Binding [sldEditor_common_scaleRange], Source={StaticResource Localization}}"/>
                                                 </DockPanel>
@@ -527,9 +540,20 @@
                                         <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
                                             <StackPanel>
                                                 <DockPanel>
-                                                    <controls:GuideButton DockPanel.Dock="Right" IsLamp="True" Section="FilterScale"
-                                                                          Source="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology"
-                                                                          Title="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
+                                                    <!--the tip: how a condition is built, two examples, how rules add up; then the guide-->
+                                                    <controls:InfoTip DockPanel.Dock="Right" VerticalAlignment="Center"
+                                                                      Title="{Binding [sldEditor_tip_filter_title], Source={StaticResource Localization}}"
+                                                                      Text="{Binding [sldEditor_tip_filter_text], Source={StaticResource Localization}}"
+                                                                      Footer="{Binding [sldEditor_tip_filter_footer], Source={StaticResource Localization}}"
+                                                                      GuideSource="/IRI.Maptor.Presentation.Wpf;component/Guides/Symbology" GuideSection="Filter"
+                                                                      GuideTitle="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}">
+                                                        <controls:InfoTip.Examples>
+                                                            <models:InfoTipExampleCollection>
+                                                                <models:InfoTipExample Label="{Binding [sldEditor_tip_filter_voltage], Source={StaticResource Localization}}" Value="Voltage = 400"/>
+                                                                <models:InfoTipExample Label="{Binding [sldEditor_tip_filter_towns], Source={StaticResource Localization}}" Value="Population ≥ 100000"/>
+                                                            </models:InfoTipExampleCollection>
+                                                        </controls:InfoTip.Examples>
+                                                    </controls:InfoTip>
                                                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" VerticalAlignment="Center"
                                                                Text="{Binding [sldEditor_common_filter], Source={StaticResource Localization}}"/>
                                                 </DockPanel>

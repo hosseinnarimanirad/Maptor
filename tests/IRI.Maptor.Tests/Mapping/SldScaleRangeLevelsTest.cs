@@ -56,6 +56,18 @@ public class SldScaleRangeLevelsTest
         Assert.Equal(500000d, rule.MaxScale);
     }
 
+    /// <summary>The scale tip in the SLD editor (SldEditorView.xaml) prints these four; they must be what the boxes say.</summary>
+    [Theory]
+    [InlineData(6, 9_244_649)]
+    [InlineData(10, 577_791)]
+    [InlineData(14, 36_112)]
+    [InlineData(17, 4_514)]
+    public void ScalesInTheTip_AreTheScalesOfTheirLevels(int level, double denominator)
+    {
+        Assert.Equal(denominator, System.Math.Round(DenominatorOf(level)));
+        Assert.Equal(level, new RuleViewModel { MinScale = denominator }.MinZoomLevel);
+    }
+
     [Fact]
     public void LevelCleared_ClearsTheScale()
     {

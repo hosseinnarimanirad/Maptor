@@ -2105,13 +2105,13 @@
     <value>اصول صرف ان دو حدوں کے درمیان بنتا ہے۔ حد نہ رکھنی ہو تو خالی چھوڑ دیں۔ 1:5,000 اسکیل 1:50,000 سے قریب ہے۔</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>زوم اِن کی حد زوم آؤٹ کی حد سے چھوٹی ہونی چاہیے، ورنہ اصول کبھی نہیں بنے گا۔</value>
+    <value>زیادہ سے زیادہ پیمانہ کم سے کم پیمانے سے بڑا ہونا چاہیے، ورنہ اصول کبھی نہیں بنے گا۔</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>زوم آؤٹ کی حد</value>
+    <value>کم سے کم پیمانہ</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>زوم اِن کی حد</value>
+    <value>زیادہ سے زیادہ پیمانہ</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>کوئی حد نہیں</value>
@@ -5237,12 +5237,48 @@
     <value>نقشہ اس وقت: سطح {0}، پیمانہ 1:{1} (نقشے کے مرکز پر زمین پر تقریباً 1:{2})</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>زوم اِن کی حد کے طور پر لیں</value>
+    <value>زیادہ سے زیادہ پیمانے کے طور پر لیں</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>زوم آؤٹ کی حد کے طور پر لیں</value>
+    <value>کم سے کم پیمانے کے طور پر لیں</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>یہاں کا پیمانہ نقشے کا ویب مرکیٹر پیمانہ ہے جو ہر عرض بلد پر ایک جیسا رہتا ہے۔ پیمانے کی پٹی پوائنٹر کے نیچے کا زمینی پیمانہ دکھاتی ہے، جو خط استوا سے دور ایک مختلف عدد ہوتا ہے۔ زوم کی سطح کا مطلب ہر جگہ ایک ہی ہے۔</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>قاعدے کی زوم حد</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>قاعدہ صرف دونوں حدوں کے درمیان بنتا ہے۔ حد کو پیمانے یا زوم کی سطح کے طور پر لکھیں، دوسرا خانہ خود بھر جائے گا؛ کوئی حد نہ رکھنے کے لیے اسے خالی چھوڑ دیں۔ چند سطحوں کے پیمانے:</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>ملک (سطح 6)</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>صوبہ (سطح 10)</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>شہر (سطح 14)</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>گلیاں (سطح 17)</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>صرف کچھ فیچر بنائیں</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>ایک فیلڈ، ایک موازنہ اور ایک قدر چنیں: پھر قاعدہ صرف مطابقت رکھنے والے فیچر بنائے گا۔ سب فیچر بنانے کے لیے خانے پر نشان نہ لگائیں۔ مثال کے طور پر:</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>صرف 400 kV لائنیں</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>صرف بڑے شہر</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>ہر فیچر ہر اس قاعدے سے بنتا ہے جس سے وہ مطابقت رکھتا ہے۔ ہر گروہ کو ایک ہی انداز دینے کے لیے شرطیں ایسی لکھیں کہ ایک دوسرے سے نہ ملیں۔</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>موجودہ زوم استعمال کریں</value>
   </data>
 </root>

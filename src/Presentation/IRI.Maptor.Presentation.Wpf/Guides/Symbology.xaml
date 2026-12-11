@@ -227,7 +227,7 @@
     <Paragraph>A <Bold>Raster</Bold> symbol styles an image layer. <Bold>Opacity</Bold> lets what is under the image show through. The <Bold>Color map</Bold> turns cell values into colours: each entry gives a value (<Bold>Quantity</Bold>), its <Bold>Color</Bold>, a <Bold>Label</Bold> and an <Bold>Opacity</Bold>. Add an entry for each value where the colour should change.</Paragraph>
     <Paragraph Name="FilterScale" Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Filter and scale</Paragraph>
     <Paragraph>The <Bold>Filter and scale</Bold> tab says when a rule draws. Both parts are optional; a rule with neither draws every feature at every scale.</Paragraph>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Filter</Paragraph>
+    <Paragraph Name="Filter" Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Filter</Paragraph>
     <Paragraph>Tick <Bold>Draw only features that match a condition</Bold>, then build the condition from three parts: a <Bold>Property</Bold> (a field of the layer), an <Bold>Operator</Bold> (equals, is not, less than, at most, greater than, at least) and a <Bold>Value</Bold>. The condition is read back to you under the boxes.</Paragraph>
     <List>
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}">Voltage equals 400: only the 400 kV lines get this rule's style.</Paragraph></ListItem>
@@ -237,14 +237,14 @@
         <Paragraph>A feature is drawn by every rule it matches. To give each group one style only, make the conditions exclude each other, or let the later rule simply paint over the earlier one.</Paragraph>
     </Section>
     <Paragraph>A style imported from a file may hold a condition too complex for these boxes. It is shown as an advanced filter and kept as it is, unless you choose a field and replace it.</Paragraph>
-    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Scale range</Paragraph>
-    <Paragraph>A rule can be limited to a range of map scales. The <Bold>Zoomed-in limit</Bold> and the <Bold>Zoomed-out limit</Bold> are written as a map scale, 1 to a number; leave a limit empty for none. <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:5,000</Span> is closer in than <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:50,000</Span>, so the zoomed-in limit must be the smaller number.</Paragraph>
+    <Paragraph Name="ScaleRange" Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Scale range</Paragraph>
+    <Paragraph>A rule can be limited to a range of map scales. The <Bold>Max scale</Bold> and the <Bold>Min scale</Bold> are written as a map scale, 1 to a number; leave a limit empty for none. The max scale is the zoomed-in limit and the min scale the zoomed-out one: <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:5,000</Span> is a larger scale than <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:50,000</Span>, so the max scale has the smaller number.</Paragraph>
     <Paragraph>Beside each scale is the same limit as a zoom <Bold>level</Bold>, the levels web maps use (0 is the whole world, 18 is street detail). Type either one and the other is filled in; a level may have one decimal, as the map also stops between levels. Under the boxes, <Bold>Map now</Bold> gives the level and scale the map is at, and the round button at the end of each limit takes that as the limit.</Paragraph>
     <Section Style="{StaticResource IRI.Maptor.Styles.Guide.Note}">
         <Paragraph>The scale of a limit is the Web Mercator scale of the map, which is the same at every latitude, so a rule does not switch on or off as you move the map north or south. The scale bar shows the ground scale under the pointer instead; away from the equator the two numbers differ (at latitude 35° a map at <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:10,000</Span> reads about <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:8,200</Span> on the scale bar). If in doubt, set the limits by level.</Paragraph>
     </Section>
     <List>
-        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}">Labels only when zoomed in: put the Label symbol in a rule of its own and give it a zoomed-out limit of <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:25,000</Span>.</Paragraph></ListItem>
+        <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}">Labels only when zoomed in: put the Label symbol in a rule of its own and give it a min scale of <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:25,000</Span>.</Paragraph></ListItem>
         <ListItem><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.ListParagraph}">A simpler style from far away: two rules for the same features, one up to <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">1:100,000</Span> with thin lines, one beyond it with a single colour.</Paragraph></ListItem>
     </List>
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Details</Paragraph>

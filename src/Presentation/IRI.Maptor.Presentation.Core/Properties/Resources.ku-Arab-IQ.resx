@@ -2105,13 +2105,13 @@
     <value>یاساکە تەنها لە نێوان ئەم دوو سنوورەدا دەکێشرێت. سنوور بەتاڵ بهێڵە بۆ بێ سنوور. 1:5,000 نزیکترە لە 1:50,000.</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>سنووری نزیککردنەوە دەبێت بچووکتر بێت لە سنووری دوورخستنەوە، دەنا یاساکە هەرگیز ناکێشرێت.</value>
+    <value>زۆرترین پێوەر دەبێت گەورەتر بێت لە کەمترین پێوەر، دەنا یاساکە هەرگیز ناکێشرێت.</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>سنووری دوورخستنەوە</value>
+    <value>کەمترین پێوەر</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>سنووری نزیککردنەوە</value>
+    <value>زۆرترین پێوەر</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>بێ سنوور</value>
@@ -5237,12 +5237,48 @@
     <value>نەخشە ئێستا: ئاستی {0}، پێوەر 1:{1} (نزیکەی 1:{2} لەسەر زەوی لە ناوەندی نەخشە)</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>وەک سنووری نزیککردنەوە دایبنێ</value>
+    <value>وەک زۆرترین پێوەر دایبنێ</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>وەک سنووری دوورخستنەوە دایبنێ</value>
+    <value>وەک کەمترین پێوەر دایبنێ</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>پێوەر لێرەدا پێوەری وێب مێرکاتۆری نەخشەیە و لە هەموو هێڵەکانی پانیدا وەک یەکە. هێڵی پێوەر پێوەری سەر زەوی لەژێر نیشاندەر پیشان دەدات، کە دوور لە هێڵی یەکسان ژمارەیەکی ترە. ئاستی زووم لە هەموو شوێنێک یەک واتای هەیە.</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>مەودای زوومی یاسا</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>یاساکە تەنها لە نێوان دوو سنوورەکەدا دەکێشرێت. سنوور وەک پێوەر یان ئاستی زووم بنووسە و خانەکەی تر پڕ دەبێتەوە؛ بۆ بێ سنووری بەتاڵی بهێڵەوە. پێوەری چەند ئاستێک:</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>وڵات (ئاستی 6)</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>پارێزگا (ئاستی 10)</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>شار (ئاستی 14)</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>شەقامەکان (ئاستی 17)</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>تەنها هەندێک لە دیاردەکان بکێشە</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>کێڵگەیەک، بەراوردێک و بەهایەک هەڵبژێرە: یاساکە تەنها ئەو دیاردانە دەکێشێت کە دەگونجێن. بۆ کێشانی هەموویان خانەکە نیشانە مەکە. بۆ نموونە:</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>تەنها هێڵەکانی 400 کیلۆڤۆڵت</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>تەنها شارە گەورەکان</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>هەر دیاردەیەک بە هەموو ئەو یاسایانە دەکێشرێت کە لەگەڵیدا دەگونجێن. بۆ ئەوەی هەر گروپێک یەک شێواز وەربگرێت، مەرجەکان وا بنووسە کە یەکتر نەگرنەوە.</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>زوومی ئێستا بەکاربهێنە</value>
   </data>
 </root>

@@ -2105,13 +2105,13 @@
     <value>La règle n'est dessinée qu'entre les deux limites. Laissez une limite vide pour ne pas en avoir. 1:5 000 est plus proche que 1:50 000.</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>La limite de zoom avant doit être inférieure à la limite de zoom arrière, sinon la règle n'est jamais dessinée.</value>
+    <value>L'échelle maximale doit être plus grande que l'échelle minimale, sinon la règle n'est jamais dessinée.</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>Limite de zoom arrière</value>
+    <value>Échelle minimale</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>Limite de zoom avant</value>
+    <value>Échelle maximale</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>Aucune limite</value>
@@ -5237,12 +5237,48 @@
     <value>Carte actuelle : niveau {0}, échelle 1:{1} (environ 1:{2} sur le terrain au centre de la carte)</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>Utiliser comme limite de zoom avant</value>
+    <value>Utiliser comme échelle maximale</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>Utiliser comme limite de zoom arrière</value>
+    <value>Utiliser comme échelle minimale</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>L'échelle indiquée ici est l'échelle Web Mercator de la carte, la même à toutes les latitudes. La barre d'échelle montre l'échelle sur le terrain sous le pointeur, un nombre différent loin de l'équateur. Un niveau de zoom a le même sens partout.</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>Plage de zoom d'une règle</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>La règle n'est dessinée qu'entre les deux limites. Saisissez une limite comme échelle ou comme niveau de zoom, l'autre case se remplit ; laissez-la vide pour ne pas avoir de limite. Échelles de quelques niveaux :</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>Pays (niveau 6)</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>Province (niveau 10)</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>Ville (niveau 14)</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>Rues (niveau 17)</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>Dessiner seulement certaines entités</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>Choisissez un champ, une comparaison et une valeur : la règle ne dessine alors que les entités qui correspondent. Laissez la case décochée pour tout dessiner. Par exemple :</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>Seulement les lignes 400 kV</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>Seulement les grandes villes</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>Une entité est dessinée par chaque règle qu'elle vérifie. Pour donner un seul style à chaque groupe, faites en sorte que les conditions s'excluent.</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>Utiliser le zoom actuel</value>
   </data>
 </root>

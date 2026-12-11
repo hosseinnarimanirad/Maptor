@@ -2105,13 +2105,13 @@
     <value>Kural yalnızca iki sınır arasında çizilir. Sınır istemiyorsanız boş bırakın. 1:5.000, 1:50.000'den daha yakındır.</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>Yakınlaştırma sınırı uzaklaştırma sınırından küçük olmalıdır; aksi hâlde kural hiç çizilmez.</value>
+    <value>En büyük ölçek en küçük ölçekten büyük olmalıdır; aksi hâlde kural hiç çizilmez.</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>Uzaklaştırma sınırı</value>
+    <value>En küçük ölçek</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>Yakınlaştırma sınırı</value>
+    <value>En büyük ölçek</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>Sınır yok</value>
@@ -5237,12 +5237,48 @@
     <value>Harita şimdi: düzey {0}, ölçek 1:{1} (harita merkezinde yerde yaklaşık 1:{2})</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>Yakınlaştırma sınırı olarak kullan</value>
+    <value>En büyük ölçek olarak kullan</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>Uzaklaştırma sınırı olarak kullan</value>
+    <value>En küçük ölçek olarak kullan</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>Buradaki ölçek haritanın Web Mercator ölçeğidir ve her enlemde aynıdır. Ölçek çubuğu imlecin altındaki yer ölçeğini gösterir; ekvatordan uzakta bu farklı bir sayıdır. Yakınlaştırma düzeyi her yerde aynı anlama gelir.</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>Kuralın yakınlaştırma aralığı</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>Kural yalnızca iki sınır arasında çizilir. Sınırı ölçek ya da yakınlaştırma düzeyi olarak yazın, diğer kutu kendiliğinden dolar; sınır olmaması için boş bırakın. Bazı düzeylerin ölçekleri:</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>Ülke (düzey 6)</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>İl (düzey 10)</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>Şehir (düzey 14)</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>Sokaklar (düzey 17)</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>Yalnızca bazı nesneleri çiz</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>Bir alan, bir karşılaştırma ve bir değer seçin: kural yalnızca eşleşen nesneleri çizer. Tümünü çizmek için kutuyu işaretlemeyin. Örneğin:</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>Yalnızca 400 kV hatlar</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>Yalnızca büyük şehirler</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>Bir nesne, eşleştiği her kuralla çizilir. Her gruba tek bir stil vermek için koşulları birbirini dışlayacak şekilde yazın.</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>Geçerli yakınlaştırmayı kullan</value>
   </data>
 </root>

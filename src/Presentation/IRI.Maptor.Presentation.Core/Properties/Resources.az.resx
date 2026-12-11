@@ -2105,13 +2105,13 @@
     <value>Qayda yalnız iki hədd arasında çəkilir. Hədd istəmirsinizsə, boş saxlayın. 1:5,000 1:50,000-dən yaxındır.</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>Yaxınlaşdırma həddi uzaqlaşdırma həddindən kiçik olmalıdır, əks halda qayda heç vaxt çəkilməz.</value>
+    <value>Maksimal miqyas minimal miqyasdan böyük olmalıdır, əks halda qayda heç vaxt çəkilməz.</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>Uzaqlaşdırma həddi</value>
+    <value>Minimal miqyas</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>Yaxınlaşdırma həddi</value>
+    <value>Maksimal miqyas</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>Hədd yoxdur</value>
@@ -5237,12 +5237,48 @@
     <value>Xəritə indi: səviyyə {0}, miqyas 1:{1} (xəritənin mərkəzində yerdə təxminən 1:{2})</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>Yaxınlaşdırma həddi kimi götür</value>
+    <value>Maksimal miqyas kimi götür</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>Uzaqlaşdırma həddi kimi götür</value>
+    <value>Minimal miqyas kimi götür</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>Buradakı miqyas xəritənin Web Mercator miqyasıdır və bütün enliklərdə eynidir. Miqyas xətkeşi göstəricinin altındakı yer miqyasını göstərir; ekvatordan uzaqda bu başqa ədəddir. Böyütmə səviyyəsi hər yerdə eyni məna daşıyır.</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>Qaydanın böyütmə aralığı</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>Qayda yalnız iki hədd arasında çəkilir. Həddi miqyas və ya böyütmə səviyyəsi kimi yazın, digər xana özü dolur; hədd olmasın deyə boş saxlayın. Bəzi səviyyələrin miqyası:</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>Ölkə (səviyyə 6)</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>Vilayət (səviyyə 10)</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>Şəhər (səviyyə 14)</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>Küçələr (səviyyə 17)</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>Yalnız bəzi obyektləri çək</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>Sahə, müqayisə və dəyər seçin: qayda yalnız uyğun gələn obyektləri çəkəcək. Bütün obyektləri çəkmək üçün xananı işarələməyin. Məsələn:</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>Yalnız 400 kV xətlər</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>Yalnız böyük şəhərlər</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>Obyekt uyğun gəldiyi hər qayda ilə çəkilir. Hər qrupa bir üslub vermək üçün şərtləri bir-birini istisna edən edin.</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>Cari böyütməni götür</value>
   </data>
 </root>

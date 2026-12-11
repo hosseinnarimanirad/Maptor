@@ -2105,13 +2105,13 @@
     <value>规则仅在两个界限之间绘制。留空表示不设界限。1:5,000 比 1:50,000 更近。</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>放大界限必须小于缩小界限，否则规则永远不会绘制。</value>
+    <value>最大比例尺必须大于最小比例尺，否则规则永远不会绘制。</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>缩小界限</value>
+    <value>最小比例尺</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>放大界限</value>
+    <value>最大比例尺</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>无界限</value>
@@ -5237,12 +5237,48 @@
     <value>当前地图：级别 {0}，比例尺 1:{1}（地图中心的地面比例尺约为 1:{2}）</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>用作放大界限</value>
+    <value>用作最大比例尺</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>用作缩小界限</value>
+    <value>用作最小比例尺</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>这里的比例尺是地图的 Web 墨卡托比例尺，在任何纬度都相同。比例尺条显示指针处的地面比例尺，离赤道越远与它相差越大。缩放级别在各处含义相同。</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>规则的缩放范围</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>规则只在两个界限之间绘制。把界限写成比例尺或缩放级别，另一个框会自动填写；留空表示不限制。几个级别的比例尺：</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>国家（级别 6）</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>省（级别 10）</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>城市（级别 14）</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>街道（级别 17）</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>只绘制部分要素</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>选择一个字段、一个比较方式和一个值：规则只绘制符合条件的要素。不勾选该框则绘制全部要素。例如：</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>仅 400 kV 线路</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>仅大城市</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>要素会被它符合的每条规则绘制。要让每组只有一种样式，请让条件互不重叠。</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>使用当前缩放</value>
   </data>
 </root>

@@ -2105,13 +2105,13 @@
     <value>Կանոնը նկարվում է միայն երկու սահմանների միջև։ Սահման չունենալու համար թողեք դատարկ։ 1:5,000-ը ավելի մոտ է, քան 1:50,000-ը։</value>
   </data>
   <data name="sldEditor_scale_inverted" xml:space="preserve">
-    <value>Մոտեցման սահմանը պետք է փոքր լինի հեռացման սահմանից, այլապես կանոնը երբեք չի նկարվի։</value>
+    <value>Առավելագույն մասշտաբը պետք է մեծ լինի նվազագույն մասշտաբից, այլապես կանոնը երբեք չի նկարվի։</value>
   </data>
   <data name="sldEditor_scale_maxLabel" xml:space="preserve">
-    <value>Հեռացման սահման</value>
+    <value>Նվազագույն մասշտաբ</value>
   </data>
   <data name="sldEditor_scale_minLabel" xml:space="preserve">
-    <value>Մոտեցման սահման</value>
+    <value>Առավելագույն մասշտաբ</value>
   </data>
   <data name="sldEditor_scale_noLimit" xml:space="preserve">
     <value>Առանց սահմանի</value>
@@ -5237,12 +5237,48 @@
     <value>Քարտեզն այժմ՝ մակարդակ {0}, մասշտաբ 1:{1} (մոտ 1:{2} գետնի վրա՝ քարտեզի կենտրոնում)</value>
   </data>
   <data name="sldEditor_scale_useAsMin" xml:space="preserve">
-    <value>Օգտագործել որպես մոտեցման սահման</value>
+    <value>Օգտագործել որպես առավելագույն մասշտաբ</value>
   </data>
   <data name="sldEditor_scale_useAsMax" xml:space="preserve">
-    <value>Օգտագործել որպես հեռացման սահման</value>
+    <value>Օգտագործել որպես նվազագույն մասշտաբ</value>
   </data>
   <data name="sldEditor_scale_mercatorNote" xml:space="preserve">
     <value>Այստեղ մասշտաբը քարտեզի Web Mercator մասշտաբն է և նույնն է բոլոր լայնություններում։ Մասշտաբի քանոնը ցույց է տալիս ցուցիչի տակ գտնվող գետնի մասշտաբը, որը հասարակածից հեռու այլ թիվ է։ Խոշորացման մակարդակը ամենուր նույն իմաստն ունի։</value>
+  </data>
+  <data name="sldEditor_tip_scale_title" xml:space="preserve">
+    <value>Կանոնի խոշորացման միջակայքը</value>
+  </data>
+  <data name="sldEditor_tip_scale_text" xml:space="preserve">
+    <value>Կանոնը գծվում է միայն երկու սահմանների միջև։ Սահմանը գրեք որպես մասշտաբ կամ խոշորացման մակարդակ, և մյուս դաշտը կլրացվի․ սահման չունենալու համար թողեք դատարկ։ Մի քանի մակարդակի մասշտաբներ՝</value>
+  </data>
+  <data name="sldEditor_tip_scale_country" xml:space="preserve">
+    <value>Երկիր (մակարդակ 6)</value>
+  </data>
+  <data name="sldEditor_tip_scale_province" xml:space="preserve">
+    <value>Մարզ (մակարդակ 10)</value>
+  </data>
+  <data name="sldEditor_tip_scale_city" xml:space="preserve">
+    <value>Քաղաք (մակարդակ 14)</value>
+  </data>
+  <data name="sldEditor_tip_scale_streets" xml:space="preserve">
+    <value>Փողոցներ (մակարդակ 17)</value>
+  </data>
+  <data name="sldEditor_tip_filter_title" xml:space="preserve">
+    <value>Գծել միայն որոշ օբյեկտներ</value>
+  </data>
+  <data name="sldEditor_tip_filter_text" xml:space="preserve">
+    <value>Ընտրեք դաշտ, համեմատություն և արժեք․ կանոնը կգծի միայն համապատասխանող օբյեկտները։ Բոլորը գծելու համար դաշտը մի նշեք։ Օրինակ՝</value>
+  </data>
+  <data name="sldEditor_tip_filter_voltage" xml:space="preserve">
+    <value>Միայն 400 կՎ գծերը</value>
+  </data>
+  <data name="sldEditor_tip_filter_towns" xml:space="preserve">
+    <value>Միայն մեծ քաղաքները</value>
+  </data>
+  <data name="sldEditor_tip_filter_footer" xml:space="preserve">
+    <value>Օբյեկտը գծվում է յուրաքանչյուր կանոնով, որին համապատասխանում է։ Յուրաքանչյուր խմբին մեկ ոճ տալու համար պայմանները դարձրեք իրար բացառող։</value>
+  </data>
+  <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
+    <value>Օգտագործել ընթացիկ խոշորացումը</value>
   </data>
 </root>

@@ -88,7 +88,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add Lat/Long Text.
+        ///   Looks up a localized string similar to Add lat/long text.
         /// </summary>
         public static string cmd_drawingLegend_addLatLongTxt {
             get {
@@ -115,7 +115,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Open All.
+        ///   Looks up a localized string similar to Open all.
         /// </summary>
         public static string cmd_drawingLegend_openAll {
             get {
@@ -124,7 +124,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Save All.
+        ///   Looks up a localized string similar to Save all.
         /// </summary>
         public static string cmd_drawingLegend_saveAll {
             get {
@@ -142,7 +142,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Break Into Geometries.
+        ///   Looks up a localized string similar to Break into geometries.
         /// </summary>
         public static string cmd_drawingLegendItem_breakIntoGeometries {
             get {
@@ -151,7 +151,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Break Into Points.
+        ///   Looks up a localized string similar to Break into points.
         /// </summary>
         public static string cmd_drawingLegendItem_breakIntoPoints {
             get {
@@ -160,7 +160,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Convex Hull.
+        ///   Looks up a localized string similar to Convex hull.
         /// </summary>
         public static string cmd_drawingLegendItem_convexHull {
             get {
@@ -214,7 +214,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Export as Dxf.
+        ///   Looks up a localized string similar to Export as DXF.
         /// </summary>
         public static string cmd_drawingLegendItem_exportAsDxf {
             get {
@@ -223,7 +223,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Export as GeoJson.
+        ///   Looks up a localized string similar to Export as GeoJSON.
         /// </summary>
         public static string cmd_drawingLegendItem_exportAsGeoJson {
             get {
@@ -277,7 +277,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add Shapefile.
+        ///   Looks up a localized string similar to Add shapefile.
         /// </summary>
         public static string cmd_general_addShapefile {
             get {
@@ -286,7 +286,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add Text.
+        ///   Looks up a localized string similar to Add text.
         /// </summary>
         public static string cmd_general_addTextToMap {
             get {
@@ -295,7 +295,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Draw Point.
+        ///   Looks up a localized string similar to Draw point.
         /// </summary>
         public static string cmd_general_drawPoint {
             get {
@@ -304,7 +304,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Draw Polygon.
+        ///   Looks up a localized string similar to Draw polygon.
         /// </summary>
         public static string cmd_general_drawPolygon {
             get {
@@ -313,7 +313,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Draw Polyline.
+        ///   Looks up a localized string similar to Draw polyline.
         /// </summary>
         public static string cmd_general_drawPolyline {
             get {
@@ -322,7 +322,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Draw Rectangle.
+        ///   Looks up a localized string similar to Draw rectangle.
         /// </summary>
         public static string cmd_general_drawRectangle {
             get {
@@ -340,7 +340,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go To.
+        ///   Looks up a localized string similar to Go to.
         /// </summary>
         public static string cmd_general_goTo {
             get {
@@ -385,7 +385,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Next View.
+        ///   Looks up a localized string similar to Next view.
         /// </summary>
         public static string cmd_general_nextExtent {
             get {
@@ -394,7 +394,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Open Project.
+        ///   Looks up a localized string similar to Open project.
         /// </summary>
         public static string cmd_general_openProject {
             get {
@@ -412,7 +412,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Previous View.
+        ///   Looks up a localized string similar to Previous view.
         /// </summary>
         public static string cmd_general_previousExtent {
             get {
@@ -421,7 +421,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Save Project.
+        ///   Looks up a localized string similar to Save project.
         /// </summary>
         public static string cmd_general_saveProject {
             get {
@@ -430,7 +430,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Save Project As.
+        ///   Looks up a localized string similar to Save project as.
         /// </summary>
         public static string cmd_general_saveProjectAs {
             get {
@@ -448,7 +448,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Zoom In.
+        ///   Looks up a localized string similar to Zoom in.
         /// </summary>
         public static string cmd_general_zoomIn {
             get {
@@ -484,7 +484,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Zoom To Extent.
+        ///   Looks up a localized string similar to Zoom to extent.
         /// </summary>
         public static string cmd_general_zoomToExtent {
             get {
@@ -498,6 +498,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string cmd_legend_addData {
             get {
                 return ResourceManager.GetString("cmd_legend_addData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File geodatabase.
+        /// </summary>
+        public static string cmd_legend_addFileGdb {
+            get {
+                return ResourceManager.GetString("cmd_legend_addFileGdb", resourceCulture);
             }
         }
         
@@ -529,7 +538,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Clear Selected Features.
+        ///   Looks up a localized string similar to Clear selected features.
         /// </summary>
         public static string cmd_legendItem_clearSelected {
             get {
@@ -538,7 +547,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Export as GeoJson.
+        ///   Looks up a localized string similar to Export as GeoJSON.
         /// </summary>
         public static string cmd_legendItem_exportAsGeoJson {
             get {
@@ -592,7 +601,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show Symbology.
+        ///   Looks up a localized string similar to Show symbology.
         /// </summary>
         public static string cmd_legendItem_showSymbology {
             get {
@@ -601,7 +610,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Toggle Layer Label.
+        ///   Looks up a localized string similar to Toggle layer label.
         /// </summary>
         public static string cmd_legendItem_toggleLayerLabel {
             get {
@@ -610,7 +619,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Reset Password.
+        ///   Looks up a localized string similar to Reset password.
         /// </summary>
         public static string cmd_security_resetPassword {
             get {
@@ -745,11 +754,74 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Apply.
+        /// </summary>
+        public static string common_apply {
+            get {
+                return ResourceManager.GetString("common_apply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure?.
+        /// </summary>
+        public static string common_areYouSure {
+            get {
+                return ResourceManager.GetString("common_areYouSure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse....
+        /// </summary>
+        public static string common_browse {
+            get {
+                return ResourceManager.GetString("common_browse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse folder....
+        /// </summary>
+        public static string common_browseFolder {
+            get {
+                return ResourceManager.GetString("common_browseFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        public static string common_cancel {
+            get {
+                return ResourceManager.GetString("common_cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Caps Lock is on.
         /// </summary>
         public static string common_capsLockWarning {
             get {
                 return ResourceManager.GetString("common_capsLockWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change password.
+        /// </summary>
+        public static string common_changePassword {
+            get {
+                return ResourceManager.GetString("common_changePassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close.
+        /// </summary>
+        public static string common_close {
+            get {
+                return ResourceManager.GetString("common_close", resourceCulture);
             }
         }
         
@@ -772,6 +844,24 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Confirmation.
+        /// </summary>
+        public static string common_confirmTitle {
+            get {
+                return ResourceManager.GetString("common_confirmTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to X then Y.
+        /// </summary>
+        public static string common_eastingFirst {
+            get {
+                return ResourceManager.GetString("common_eastingFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Email.
         /// </summary>
         public static string common_email {
@@ -790,6 +880,24 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Export.
+        /// </summary>
+        public static string common_export {
+            get {
+                return ResourceManager.GetString("common_export", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File.
+        /// </summary>
+        public static string common_fileWatermark {
+            get {
+                return ResourceManager.GetString("common_fileWatermark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Forgot password.
         /// </summary>
         public static string common_forgetPassword {
@@ -799,7 +907,16 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Point Feature.
+        ///   Looks up a localized string similar to Format JSON.
+        /// </summary>
+        public static string common_formatJson {
+            get {
+                return ResourceManager.GetString("common_formatJson", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Point feature.
         /// </summary>
         public static string common_geometryType_point {
             get {
@@ -808,7 +925,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Polygon Feature.
+        ///   Looks up a localized string similar to Polygon feature.
         /// </summary>
         public static string common_geometryType_polygon {
             get {
@@ -817,11 +934,65 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Polyline Feature.
+        ///   Looks up a localized string similar to Polyline feature.
         /// </summary>
         public static string common_geometryType_polyline {
             get {
                 return ResourceManager.GetString("common_geometryType_polyline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Attribute table.
+        /// </summary>
+        public static string common_header_attributeTable {
+            get {
+                return ResourceManager.GetString("common_header_attributeTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Base maps.
+        /// </summary>
+        public static string common_header_baseMaps {
+            get {
+                return ResourceManager.GetString("common_header_baseMaps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drawings.
+        /// </summary>
+        public static string common_header_drawingLegend {
+            get {
+                return ResourceManager.GetString("common_header_drawingLegend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Layers.
+        /// </summary>
+        public static string common_header_layerLegend {
+            get {
+                return ResourceManager.GetString("common_header_layerLegend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hide password.
+        /// </summary>
+        public static string common_hidePassword {
+            get {
+                return ResourceManager.GetString("common_hidePassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language.
+        /// </summary>
+        public static string common_language {
+            get {
+                return ResourceManager.GetString("common_language", resourceCulture);
             }
         }
         
@@ -853,6 +1024,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Minified JSON.
+        /// </summary>
+        public static string common_minifiedJson {
+            get {
+                return ResourceManager.GetString("common_minifiedJson", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to New.
         /// </summary>
         public static string common_new {
@@ -867,6 +1047,24 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string common_newPassword {
             get {
                 return ResourceManager.GetString("common_newPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No.
+        /// </summary>
+        public static string common_no {
+            get {
+                return ResourceManager.GetString("common_no", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OK.
+        /// </summary>
+        public static string common_ok {
+            get {
+                return ResourceManager.GetString("common_ok", resourceCulture);
             }
         }
         
@@ -898,6 +1096,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pretty JSON.
+        /// </summary>
+        public static string common_prettyJson {
+            get {
+                return ResourceManager.GetString("common_prettyJson", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Register.
         /// </summary>
         public static string common_register {
@@ -907,205 +1114,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Square Meter.
-        /// </summary>
-        public static string common_squareMeter {
-            get {
-                return ResourceManager.GetString("common_squareMeter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Username.
-        /// </summary>
-        public static string common_username {
-            get {
-                return ResourceManager.GetString("common_username", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enter your current password..
-        /// </summary>
-        public static string dialog_changePassword_currentRequired {
-            get {
-                return ResourceManager.GetString("dialog_changePassword_currentRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enter your desired password..
-        /// </summary>
-        public static string dialog_changePassword_enterPassword {
-            get {
-                return ResourceManager.GetString("dialog_changePassword_enterPassword", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The new password and its confirmation do not match..
-        /// </summary>
-        public static string dialog_changePassword_newPasswordsDiffer {
-            get {
-                return ResourceManager.GetString("dialog_changePassword_newPasswordsDiffer", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Your password was changed..
-        /// </summary>
-        public static string dialog_changePassword_success {
-            get {
-                return ResourceManager.GetString("dialog_changePassword_success", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Change Password.
-        /// </summary>
-        public static string dialog_changePassword_title {
-            get {
-                return ResourceManager.GetString("dialog_changePassword_title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Apply.
-        /// </summary>
-        public static string common_apply {
-            get {
-                return ResourceManager.GetString("common_apply", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Are you sure?.
-        /// </summary>
-        public static string common_areYouSure {
-            get {
-                return ResourceManager.GetString("common_areYouSure", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Browse....
-        /// </summary>
-        public static string common_browse {
-            get {
-                return ResourceManager.GetString("common_browse", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Browse Folder....
-        /// </summary>
-        public static string common_browseFolder {
-            get {
-                return ResourceManager.GetString("common_browseFolder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cancel.
-        /// </summary>
-        public static string common_cancel {
-            get {
-                return ResourceManager.GetString("common_cancel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Close.
-        /// </summary>
-        public static string common_close {
-            get {
-                return ResourceManager.GetString("common_close", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Confirmation.
-        /// </summary>
-        public static string common_confirmTitle {
-            get {
-                return ResourceManager.GetString("common_confirmTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to X then Y.
-        /// </summary>
-        public static string common_eastingFirst {
-            get {
-                return ResourceManager.GetString("common_eastingFirst", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Export.
-        /// </summary>
-        public static string common_export {
-            get {
-                return ResourceManager.GetString("common_export", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to File.
-        /// </summary>
-        public static string common_fileWatermark {
-            get {
-                return ResourceManager.GetString("common_fileWatermark", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Format Json.
-        /// </summary>
-        public static string common_formatJson {
-            get {
-                return ResourceManager.GetString("common_formatJson", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Minified Json.
-        /// </summary>
-        public static string common_minifiedJson {
-            get {
-                return ResourceManager.GetString("common_minifiedJson", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No.
-        /// </summary>
-        public static string common_no {
-            get {
-                return ResourceManager.GetString("common_no", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OK.
-        /// </summary>
-        public static string common_ok {
-            get {
-                return ResourceManager.GetString("common_ok", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Pretty Json.
-        /// </summary>
-        public static string common_prettyJson {
-            get {
-                return ResourceManager.GetString("common_prettyJson", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Remove File.
+        ///   Looks up a localized string similar to Remove file.
         /// </summary>
         public static string common_removeFile {
             get {
@@ -1128,6 +1137,60 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string common_sectionCoordinateSystem {
             get {
                 return ResourceManager.GetString("common_sectionCoordinateSystem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show password.
+        /// </summary>
+        public static string common_showPassword {
+            get {
+                return ResourceManager.GetString("common_showPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sign in.
+        /// </summary>
+        public static string common_signIn {
+            get {
+                return ResourceManager.GetString("common_signIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sign in to account.
+        /// </summary>
+        public static string common_signInTitle {
+            get {
+                return ResourceManager.GetString("common_signInTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sign out.
+        /// </summary>
+        public static string common_signOut {
+            get {
+                return ResourceManager.GetString("common_signOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Square meter.
+        /// </summary>
+        public static string common_squareMeter {
+            get {
+                return ResourceManager.GetString("common_squareMeter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Username.
+        /// </summary>
+        public static string common_username {
+            get {
+                return ResourceManager.GetString("common_username", resourceCulture);
             }
         }
         
@@ -1186,6 +1249,51 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter your current password..
+        /// </summary>
+        public static string dialog_changePassword_currentRequired {
+            get {
+                return ResourceManager.GetString("dialog_changePassword_currentRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter your desired password..
+        /// </summary>
+        public static string dialog_changePassword_enterPassword {
+            get {
+                return ResourceManager.GetString("dialog_changePassword_enterPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The new password and its confirmation do not match..
+        /// </summary>
+        public static string dialog_changePassword_newPasswordsDiffer {
+            get {
+                return ResourceManager.GetString("dialog_changePassword_newPasswordsDiffer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your password was changed..
+        /// </summary>
+        public static string dialog_changePassword_success {
+            get {
+                return ResourceManager.GetString("dialog_changePassword_success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change password.
+        /// </summary>
+        public static string dialog_changePassword_title {
+            get {
+                return ResourceManager.GetString("dialog_changePassword_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to CSV.
         /// </summary>
         public static string dialog_csvTsvOpen_formatCsv {
@@ -1204,7 +1312,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Geometry Type.
+        ///   Looks up a localized string similar to Geometry type.
         /// </summary>
         public static string dialog_csvTsvOpen_geometryType {
             get {
@@ -1272,6 +1380,249 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string dialog_csvTsvOpen_validationTooFewPoints {
             get {
                 return ResourceManager.GetString("dialog_csvTsvOpen_validationTooFewPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add to map.
+        /// </summary>
+        public static string dialog_dataCatalog_addToMap {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_addToMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All categories.
+        /// </summary>
+        public static string dialog_dataCatalog_allCategories {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_allCategories", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Credit line.
+        /// </summary>
+        public static string dialog_dataCatalog_attribution {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_attribution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Base maps.
+        /// </summary>
+        public static string dialog_dataCatalog_category_baseMap {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_category_baseMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Elevation and rasters.
+        /// </summary>
+        public static string dialog_dataCatalog_category_elevation {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_category_elevation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Energy and infrastructure.
+        /// </summary>
+        public static string dialog_dataCatalog_category_energy {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_category_energy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Live feeds.
+        /// </summary>
+        public static string dialog_dataCatalog_category_live {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_category_live", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reference data.
+        /// </summary>
+        public static string dialog_dataCatalog_category_reference {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_category_reference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} sources.
+        /// </summary>
+        public static string dialog_dataCatalog_count {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_count", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the downloaded file.
+        /// </summary>
+        public static string dialog_dataCatalog_deleteDownload {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_deleteDownload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download.
+        /// </summary>
+        public static string dialog_dataCatalog_download {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_download", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downloaded on {0}.
+        /// </summary>
+        public static string dialog_dataCatalog_downloadedOn {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_downloadedOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The download failed: {0}.
+        /// </summary>
+        public static string dialog_dataCatalog_downloadFailed {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_downloadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downloading: {0}.
+        /// </summary>
+        public static string dialog_dataCatalog_downloading {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_downloading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Files to download.
+        /// </summary>
+        public static string dialog_dataCatalog_files {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_files", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Format.
+        /// </summary>
+        public static string dialog_dataCatalog_format {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Licence.
+        /// </summary>
+        public static string dialog_dataCatalog_licence {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_licence", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download.
+        /// </summary>
+        public static string dialog_dataCatalog_mode_download {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_mode_download", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Live feed.
+        /// </summary>
+        public static string dialog_dataCatalog_mode_feed {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_mode_feed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Online service.
+        /// </summary>
+        public static string dialog_dataCatalog_mode_stream {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_mode_stream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This source cannot be added to the map from here yet. Open its web page to get the data..
+        /// </summary>
+        public static string dialog_dataCatalog_notYet {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_notYet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open web page.
+        /// </summary>
+        public static string dialog_dataCatalog_openWebPage {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_openWebPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Publisher.
+        /// </summary>
+        public static string dialog_dataCatalog_publisher {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_publisher", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to refreshed every {0} min.
+        /// </summary>
+        public static string dialog_dataCatalog_refreshEvery {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_refreshEvery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search sources.
+        /// </summary>
+        public static string dialog_dataCatalog_search {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data catalog.
+        /// </summary>
+        public static string dialog_dataCatalog_title {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Web page.
+        /// </summary>
+        public static string dialog_dataCatalog_webPage {
+            get {
+                return ResourceManager.GetString("dialog_dataCatalog_webPage", resourceCulture);
             }
         }
         
@@ -1348,7 +1699,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use Default SRS.
+        ///   Looks up a localized string similar to Use default SRS.
         /// </summary>
         public static string dialog_export_disabledProjection {
             get {
@@ -1429,6 +1780,204 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add.
+        /// </summary>
+        public static string dialog_fileGdbPicker_add {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Multipoint.
+        /// </summary>
+        public static string dialog_fileGdbPicker_multipoint {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_multipoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coordinate system unknown: set it below.
+        /// </summary>
+        public static string dialog_fileGdbPicker_needsSrs {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_needsSrs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compressed: uncompress it in ArcGIS first.
+        /// </summary>
+        public static string dialog_fileGdbPicker_reasonCompressed {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_reasonCompressed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Its table file is missing.
+        /// </summary>
+        public static string dialog_fileGdbPicker_reasonMissing {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_reasonMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 3D multipatch: not supported.
+        /// </summary>
+        public static string dialog_fileGdbPicker_reasonMultipatch {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_reasonMultipatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Table without shapes.
+        /// </summary>
+        public static string dialog_fileGdbPicker_reasonTable {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_reasonTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to More than {0:N0} rows: too large to load.
+        /// </summary>
+        public static string dialog_fileGdbPicker_reasonTooLarge {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_reasonTooLarge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot be read.
+        /// </summary>
+        public static string dialog_fileGdbPicker_reasonUnreadable {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_reasonUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geodatabase root.
+        /// </summary>
+        public static string dialog_fileGdbPicker_rootGroup {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_rootGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0:N0} rows.
+        /// </summary>
+        public static string dialog_fileGdbPicker_rowCount {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_rowCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select all.
+        /// </summary>
+        public static string dialog_fileGdbPicker_selectAll {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_selectAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} selected.
+        /// </summary>
+        public static string dialog_fileGdbPicker_selectedCount {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_selectedCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coordinate system for the ticked layers the geodatabase gives none for:.
+        /// </summary>
+        public static string dialog_fileGdbPicker_srsHint {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_srsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add layers from a file geodatabase.
+        /// </summary>
+        public static string dialog_fileGdbPicker_title {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tick at least one layer..
+        /// </summary>
+        public static string dialog_fileGdbPicker_validationNone {
+            get {
+                return ResourceManager.GetString("dialog_fileGdbPicker_validationNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copied. The clipboard is cleared after 60 seconds..
+        /// </summary>
+        public static string dialog_generatedPassword_copied {
+            get {
+                return ResourceManager.GetString("dialog_generatedPassword_copied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy password.
+        /// </summary>
+        public static string dialog_generatedPassword_copy {
+            get {
+                return ResourceManager.GetString("dialog_generatedPassword_copy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The clipboard is in use by another program. Select the password and copy it by hand..
+        /// </summary>
+        public static string dialog_generatedPassword_copyFailed {
+            get {
+                return ResourceManager.GetString("dialog_generatedPassword_copyFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The password of {0} has been reset. Give this new password to the user:.
+        /// </summary>
+        public static string dialog_generatedPassword_message {
+            get {
+                return ResourceManager.GetString("dialog_generatedPassword_message", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ask the user to change this password after signing in..
+        /// </summary>
+        public static string dialog_generatedPassword_note {
+            get {
+                return ResourceManager.GetString("dialog_generatedPassword_note", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New password.
+        /// </summary>
+        public static string dialog_generatedPassword_title {
+            get {
+                return ResourceManager.GetString("dialog_generatedPassword_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Import GeoJSON.
         /// </summary>
         public static string dialog_geoJsonOpen_title {
@@ -1470,60 +2019,6 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string dialog_geoJsonTopoJsonOpen_samplePoints {
             get {
                 return ResourceManager.GetString("dialog_geoJsonTopoJsonOpen_samplePoints", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to (also: {0}).
-        /// </summary>
-        public static string geometryDetails_alsoZones {
-            get {
-                return ResourceManager.GetString("geometryDetails_alsoZones", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Copy.
-        /// </summary>
-        public static string geometryDetails_copy {
-            get {
-                return ResourceManager.GetString("geometryDetails_copy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Format.
-        /// </summary>
-        public static string geometryDetails_format {
-            get {
-                return ResourceManager.GetString("geometryDetails_format", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Number of Geometries.
-        /// </summary>
-        public static string geometryDetails_numberOfGeometries {
-            get {
-                return ResourceManager.GetString("geometryDetails_numberOfGeometries", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Number of Points.
-        /// </summary>
-        public static string geometryDetails_numberOfPoints {
-            get {
-                return ResourceManager.GetString("geometryDetails_numberOfPoints", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Geometry Details.
-        /// </summary>
-        public static string geometryDetails_title {
-            get {
-                return ResourceManager.GetString("geometryDetails_title", resourceCulture);
             }
         }
         
@@ -1573,7 +2068,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go To ({0}, {1}).
+        ///   Looks up a localized string similar to Go to ({0}, {1}).
         /// </summary>
         public static string dialog_goto_drawingItemName {
             get {
@@ -1814,7 +2309,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("dialog_goto_quickEntryTipFooter", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Map link.
         /// </summary>
@@ -1823,7 +2318,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("dialog_goto_quickEntryTipMapLink", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Type or paste a position in one of these forms. Click an example to try it..
         /// </summary>
@@ -1832,7 +2327,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("dialog_goto_quickEntryTipText", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to What you can type here.
         /// </summary>
@@ -1841,7 +2336,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("dialog_goto_quickEntryTipTitle", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Type or paste coordinates or a map link..
         /// </summary>
@@ -1897,7 +2392,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go To.
+        ///   Looks up a localized string similar to Go to.
         /// </summary>
         public static string dialog_goto_title {
             get {
@@ -2104,7 +2599,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Layer Settings.
+        ///   Looks up a localized string similar to Layer settings.
         /// </summary>
         public static string dialog_layerSettings_title {
             get {
@@ -2194,7 +2689,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Deleting Features.
+        ///   Looks up a localized string similar to Deleting features.
         /// </summary>
         public static string dialog_msg_confirmDeleteFeatures {
             get {
@@ -2212,7 +2707,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select File.
+        ///   Looks up a localized string similar to Select file.
         /// </summary>
         public static string dialog_openfile_title {
             get {
@@ -2446,7 +2941,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Layer Symbology.
+        ///   Looks up a localized string similar to Layer symbology.
         /// </summary>
         public static string dialog_symbology_title {
             get {
@@ -2473,7 +2968,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Appearance Settings.
+        ///   Looks up a localized string similar to Appearance settings.
         /// </summary>
         public static string dialog_themeSelection_windowTitle {
             get {
@@ -2500,7 +2995,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Create User.
+        ///   Looks up a localized string similar to Create user.
         /// </summary>
         public static string dialog_userSignUp_createUser {
             get {
@@ -2725,6 +3220,24 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Attribute information.
+        /// </summary>
+        public static string featureTable_attributeInfo {
+            get {
+                return ResourceManager.GetString("featureTable_attributeInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close all tables.
+        /// </summary>
+        public static string featureTable_closeAll {
+            get {
+                return ResourceManager.GetString("featureTable_closeAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Delete.
         /// </summary>
         public static string featureTable_delete {
@@ -2815,7 +3328,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Clear Filter.
+        ///   Looks up a localized string similar to Clear filter.
         /// </summary>
         public static string featureTable_filter_clear {
             get {
@@ -2824,7 +3337,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Clear All Filters.
+        ///   Looks up a localized string similar to Clear all filters.
         /// </summary>
         public static string featureTable_filter_clearAll {
             get {
@@ -2833,7 +3346,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Clear All.
+        ///   Looks up a localized string similar to Clear all.
         /// </summary>
         public static string featureTable_filter_clearAllValues {
             get {
@@ -2887,7 +3400,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select All.
+        ///   Looks up a localized string similar to Select all.
         /// </summary>
         public static string featureTable_filter_selectAllValues {
             get {
@@ -2914,7 +3427,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go to First Page.
+        ///   Looks up a localized string similar to Go to first page.
         /// </summary>
         public static string featureTable_goToFirstPage {
             get {
@@ -2923,7 +3436,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go to Last Page.
+        ///   Looks up a localized string similar to Go to last page.
         /// </summary>
         public static string featureTable_goToLastPage {
             get {
@@ -3004,7 +3517,16 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Azimuth To Next.
+        ///   Looks up a localized string similar to (also: {0}).
+        /// </summary>
+        public static string geometryDetails_alsoZones {
+            get {
+                return ResourceManager.GetString("geometryDetails_alsoZones", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Azimuth to next.
         /// </summary>
         public static string geometryDetails_coordinateGrid_azimuthToNext {
             get {
@@ -3013,7 +3535,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Azimuth To Previous.
+        ///   Looks up a localized string similar to Azimuth to previous.
         /// </summary>
         public static string geometryDetails_coordinateGrid_azimuthToPrevious {
             get {
@@ -3022,7 +3544,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Distance To Next.
+        ///   Looks up a localized string similar to Distance to next.
         /// </summary>
         public static string geometryDetails_coordinateGrid_distanceToNext {
             get {
@@ -3040,7 +3562,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Vertex Angle.
+        ///   Looks up a localized string similar to Vertex angle.
         /// </summary>
         public static string geometryDetails_coordinateGrid_vertexAngle {
             get {
@@ -3076,6 +3598,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copy.
+        /// </summary>
+        public static string geometryDetails_copy {
+            get {
+                return ResourceManager.GetString("geometryDetails_copy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Copy all rows.
         /// </summary>
         public static string geometryDetails_copyRows {
@@ -3085,7 +3616,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add Point.
+        ///   Looks up a localized string similar to Add point.
         /// </summary>
         public static string geometryDetails_currentPoint_add {
             get {
@@ -3094,7 +3625,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Copy Coordinate.
+        ///   Looks up a localized string similar to Copy coordinate.
         /// </summary>
         public static string geometryDetails_currentPoint_copyCoordinate {
             get {
@@ -3103,7 +3634,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Delete Point.
+        ///   Looks up a localized string similar to Delete point.
         /// </summary>
         public static string geometryDetails_currentPoint_delete {
             get {
@@ -3121,7 +3652,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go to First Point.
+        ///   Looks up a localized string similar to Go to first point.
         /// </summary>
         public static string geometryDetails_currentPoint_goToFirstPoint {
             get {
@@ -3130,7 +3661,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go to Last Point.
+        ///   Looks up a localized string similar to Go to last point.
         /// </summary>
         public static string geometryDetails_currentPoint_goToLastPoint {
             get {
@@ -3139,7 +3670,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go to Next Page.
+        ///   Looks up a localized string similar to Go to next page.
         /// </summary>
         public static string geometryDetails_currentPoint_goToNextPage {
             get {
@@ -3148,7 +3679,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go to Next Point.
+        ///   Looks up a localized string similar to Go to next point.
         /// </summary>
         public static string geometryDetails_currentPoint_goToNextPoint {
             get {
@@ -3157,7 +3688,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go to Previous Page.
+        ///   Looks up a localized string similar to Go to previous page.
         /// </summary>
         public static string geometryDetails_currentPoint_goToPreviousPage {
             get {
@@ -3166,7 +3697,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go to Previous Point.
+        ///   Looks up a localized string similar to Go to previous point.
         /// </summary>
         public static string geometryDetails_currentPoint_goToPreviousPoint {
             get {
@@ -3175,7 +3706,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Insert Point After.
+        ///   Looks up a localized string similar to Insert point after.
         /// </summary>
         public static string geometryDetails_currentPoint_insertAfter {
             get {
@@ -3184,7 +3715,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Insert Point Before.
+        ///   Looks up a localized string similar to Insert point before.
         /// </summary>
         public static string geometryDetails_currentPoint_insertBefore {
             get {
@@ -3193,7 +3724,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pan to Point.
+        ///   Looks up a localized string similar to Pan to point.
         /// </summary>
         public static string geometryDetails_currentPoint_zoom {
             get {
@@ -3202,11 +3733,38 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Zoom to Point.
+        ///   Looks up a localized string similar to Zoom to point.
         /// </summary>
         public static string geometryDetails_currentPoint_zoomToPoint {
             get {
                 return ResourceManager.GetString("geometryDetails_currentPoint_zoomToPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Format.
+        /// </summary>
+        public static string geometryDetails_format {
+            get {
+                return ResourceManager.GetString("geometryDetails_format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number of geometries.
+        /// </summary>
+        public static string geometryDetails_numberOfGeometries {
+            get {
+                return ResourceManager.GetString("geometryDetails_numberOfGeometries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number of points.
+        /// </summary>
+        public static string geometryDetails_numberOfPoints {
+            get {
+                return ResourceManager.GetString("geometryDetails_numberOfPoints", resourceCulture);
             }
         }
         
@@ -3220,7 +3778,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Grid Options.
+        ///   Looks up a localized string similar to Grid options.
         /// </summary>
         public static string geometryDetails_options_gridOptions {
             get {
@@ -3229,7 +3787,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Lat/Long Precision:.
+        ///   Looks up a localized string similar to Lat/long precision:.
         /// </summary>
         public static string geometryDetails_options_latLongPrecision {
             get {
@@ -3238,7 +3796,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show Inner Angle.
+        ///   Looks up a localized string similar to Show inner angle.
         /// </summary>
         public static string geometryDetails_options_showInnerAngle {
             get {
@@ -3256,7 +3814,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SRS Configuration.
+        ///   Looks up a localized string similar to SRS configuration.
         /// </summary>
         public static string geometryDetails_options_srsConfiguration {
             get {
@@ -3274,7 +3832,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use Decimal Degrees for Angles.
+        ///   Looks up a localized string similar to Use decimal degrees for angles.
         /// </summary>
         public static string geometryDetails_options_useDecimalDegreesForAngles {
             get {
@@ -3283,7 +3841,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to X/Y Precision:.
+        ///   Looks up a localized string similar to X/Y precision:.
         /// </summary>
         public static string geometryDetails_options_xyPrecision {
             get {
@@ -3301,7 +3859,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ✗ Invalid Geometry Part.
+        ///   Looks up a localized string similar to ✗ Invalid geometry part.
         /// </summary>
         public static string geometryDetails_parts_invalid {
             get {
@@ -3378,6 +3936,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string geometryDetails_redo {
             get {
                 return ResourceManager.GetString("geometryDetails_redo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geometry details.
+        /// </summary>
+        public static string geometryDetails_title {
+            get {
+                return ResourceManager.GetString("geometryDetails_title", resourceCulture);
             }
         }
         
@@ -3490,393 +4057,6 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Point {0}.
-        /// </summary>
-        public static string geometryDetails_tree_point {
-            get {
-                return ResourceManager.GetString("geometryDetails_tree_point", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Undo.
-        /// </summary>
-        public static string geometryDetails_undo {
-            get {
-                return ResourceManager.GetString("geometryDetails_undo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hole outside its polygon.
-        /// </summary>
-        public static string geometryIssue_kind_holeOutside {
-            get {
-                return ResourceManager.GetString("geometryIssue_kind_holeOutside", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Edges cross.
-        /// </summary>
-        public static string geometryIssue_kind_selfCrossing {
-            get {
-                return ResourceManager.GetString("geometryIssue_kind_selfCrossing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Attribute.
-        /// </summary>
-        public static string identify_attribute {
-            get {
-                return ResourceManager.GetString("identify_attribute", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Copy attributes.
-        /// </summary>
-        public static string identify_copyAttributes {
-            get {
-                return ResourceManager.GetString("identify_copyAttributes", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Show in attribute table.
-        /// </summary>
-        public static string identify_showInTable {
-            get {
-                return ResourceManager.GetString("identify_showInTable", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Unit.
-        /// </summary>
-        public static string identify_geometry_unit {
-            get {
-                return ResourceManager.GetString("identify_geometry_unit", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Auto.
-        /// </summary>
-        public static string identify_geometry_unitAuto {
-            get {
-                return ResourceManager.GetString("identify_geometry_unitAuto", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Area.
-        /// </summary>
-        public static string identify_geometry_area {
-            get {
-                return ResourceManager.GetString("identify_geometry_area", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Length.
-        /// </summary>
-        public static string identify_geometry_length {
-            get {
-                return ResourceManager.GetString("identify_geometry_length", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Perimeter.
-        /// </summary>
-        public static string identify_geometry_perimeter {
-            get {
-                return ResourceManager.GetString("identify_geometry_perimeter", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Points.
-        /// </summary>
-        public static string identify_geometry_points {
-            get {
-                return ResourceManager.GetString("identify_geometry_points", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Parts.
-        /// </summary>
-        public static string identify_geometry_parts {
-            get {
-                return ResourceManager.GetString("identify_geometry_parts", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Holes.
-        /// </summary>
-        public static string identify_geometry_holes {
-            get {
-                return ResourceManager.GetString("identify_geometry_holes", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Show password.
-        /// </summary>
-        public static string common_showPassword {
-            get {
-                return ResourceManager.GetString("common_showPassword", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Hide password.
-        /// </summary>
-        public static string common_hidePassword {
-            get {
-                return ResourceManager.GetString("common_hidePassword", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to New password.
-        /// </summary>
-        public static string dialog_generatedPassword_title {
-            get {
-                return ResourceManager.GetString("dialog_generatedPassword_title", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to This file format is not supported. Supported formats: shapefile, KML, KMZ, GPX, GeoPackage, DXF, GeoJSON, TopoJSON, Esri JSON, CSV and TSV..
-        /// </summary>
-        public static string message_error_unsupportedFileFormat {
-            get {
-                return ResourceManager.GetString("message_error_unsupportedFileFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to More than {0} vertices are in view, so their handles are hidden. Zoom in to edit them..
-        /// </summary>
-        public static string message_editVertices_zoomIn {
-            get {
-                return ResourceManager.GetString("message_editVertices_zoomIn", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to {0} features in &quot;{1}&quot; have geometry problems. See Layer Settings › Geometry..
-        /// </summary>
-        public static string message_geometryIssues_found {
-            get {
-                return ResourceManager.GetString("message_geometryIssues_found", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Ring direction corrected in {0} features of &quot;{1}&quot;..
-        /// </summary>
-        public static string message_geometryIssues_orientationFixed {
-            get {
-                return ResourceManager.GetString("message_geometryIssues_orientationFixed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Geometry.
-        /// </summary>
-        public static string layerSettings_geometry_title {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Checks the layer's feature geometries for problems that break editing, measuring or saving. Select a feature to see it on the map..
-        /// </summary>
-        public static string layerSettings_geometry_intro {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_intro", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Check.
-        /// </summary>
-        public static string layerSettings_geometry_check {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_check", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Live layer: only the features loaded so far are checked. Pan or zoom the map to load more, then check again..
-        /// </summary>
-        public static string layerSettings_geometry_liveNote {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_liveNote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This layer can't be edited, so problems are only reported..
-        /// </summary>
-        public static string layerSettings_geometry_notEditable {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_notEditable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to You don't have permission to edit geometries, so problems are only reported..
-        /// </summary>
-        public static string layerSettings_geometry_noPermission {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_noPermission", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The geometry check failed:.
-        /// </summary>
-        public static string layerSettings_geometry_failed {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_failed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No geometry problems in {0} features..
-        /// </summary>
-        public static string layerSettings_geometry_noProblems {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_noProblems", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} of {1} features have geometry problems..
-        /// </summary>
-        public static string layerSettings_geometry_summary {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_summary", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} features have rings in the wrong direction; Fix all corrects them too..
-        /// </summary>
-        public static string layerSettings_geometry_orientationNote {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_orientationNote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} features fixed. Save to keep the changes..
-        /// </summary>
-        public static string layerSettings_geometry_fixed {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_fixed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete &quot;{0}&quot;? Its geometry can't be repaired..
-        /// </summary>
-        public static string layerSettings_geometry_deleteConfirm {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_deleteConfirm", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &quot;{0}&quot; deleted. Save to keep the change..
-        /// </summary>
-        public static string layerSettings_geometry_deleted {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_deleted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Changes saved..
-        /// </summary>
-        public static string layerSettings_common_saved {
-            get {
-                return ResourceManager.GetString("layerSettings_common_saved", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Feature.
-        /// </summary>
-        public static string layerSettings_common_columnFeature {
-            get {
-                return ResourceManager.GetString("layerSettings_common_columnFeature", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Problem.
-        /// </summary>
-        public static string layerSettings_geometry_columnProblem {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_columnProblem", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Fix.
-        /// </summary>
-        public static string layerSettings_geometry_columnFix {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_columnFix", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Press Check to look for invalid geometries in this layer..
-        /// </summary>
-        public static string layerSettings_geometry_empty {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_empty", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete.
-        /// </summary>
-        public static string layerSettings_geometry_delete {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_delete", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Fix.
-        /// </summary>
-        public static string layerSettings_geometry_fix {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_fix", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Fix all.
-        /// </summary>
-        public static string layerSettings_geometry_fixAll {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_fixAll", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Hole {0}.
         /// </summary>
         public static string geometryDetails_tree_hole {
@@ -3904,6 +4084,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Point {0}.
+        /// </summary>
+        public static string geometryDetails_tree_point {
+            get {
+                return ResourceManager.GetString("geometryDetails_tree_point", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Polygon {0}.
         /// </summary>
         public static string geometryDetails_tree_polygon {
@@ -3913,11 +4102,20 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No geometry.
+        ///   Looks up a localized string similar to Undo.
         /// </summary>
-        public static string geometryIssue_kind_noGeometry {
+        public static string geometryDetails_undo {
             get {
-                return ResourceManager.GetString("geometryIssue_kind_noGeometry", resourceCulture);
+                return ResourceManager.GetString("geometryDetails_undo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Feature {0}.
+        /// </summary>
+        public static string geometryIssue_featureLabel {
+            get {
+                return ResourceManager.GetString("geometryIssue_featureLabel", resourceCulture);
             }
         }
         
@@ -3931,29 +4129,20 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Same point repeated.
+        ///   Looks up a localized string similar to Coordinate out of range.
         /// </summary>
-        public static string geometryIssue_kind_repeatedPoint {
+        public static string geometryIssue_kind_coordinateOutOfRange {
             get {
-                return ResourceManager.GetString("geometryIssue_kind_repeatedPoint", resourceCulture);
+                return ResourceManager.GetString("geometryIssue_kind_coordinateOutOfRange", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Too few points.
+        ///   Looks up a localized string similar to Hole outside its polygon.
         /// </summary>
-        public static string geometryIssue_kind_tooFewPoints {
+        public static string geometryIssue_kind_holeOutside {
             get {
-                return ResourceManager.GetString("geometryIssue_kind_tooFewPoints", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Ring with zero area.
-        /// </summary>
-        public static string geometryIssue_kind_zeroAreaRing {
-            get {
-                return ResourceManager.GetString("geometryIssue_kind_zeroAreaRing", resourceCulture);
+                return ResourceManager.GetString("geometryIssue_kind_holeOutside", resourceCulture);
             }
         }
         
@@ -3967,11 +4156,38 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Coordinate out of range.
+        ///   Looks up a localized string similar to No geometry.
         /// </summary>
-        public static string geometryIssue_kind_coordinateOutOfRange {
+        public static string geometryIssue_kind_noGeometry {
             get {
-                return ResourceManager.GetString("geometryIssue_kind_coordinateOutOfRange", resourceCulture);
+                return ResourceManager.GetString("geometryIssue_kind_noGeometry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Same point repeated.
+        /// </summary>
+        public static string geometryIssue_kind_repeatedPoint {
+            get {
+                return ResourceManager.GetString("geometryIssue_kind_repeatedPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edges cross.
+        /// </summary>
+        public static string geometryIssue_kind_selfCrossing {
+            get {
+                return ResourceManager.GetString("geometryIssue_kind_selfCrossing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Too few points.
+        /// </summary>
+        public static string geometryIssue_kind_tooFewPoints {
+            get {
+                return ResourceManager.GetString("geometryIssue_kind_tooFewPoints", resourceCulture);
             }
         }
         
@@ -3985,29 +4201,11 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Will be repaired.
+        ///   Looks up a localized string similar to Ring with zero area.
         /// </summary>
-        public static string geometryIssue_outcome_repaired {
+        public static string geometryIssue_kind_zeroAreaRing {
             get {
-                return ResourceManager.GetString("geometryIssue_outcome_repaired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Nothing left: delete.
-        /// </summary>
-        public static string geometryIssue_outcome_removed {
-            get {
-                return ResourceManager.GetString("geometryIssue_outcome_removed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Can't be repaired: delete.
-        /// </summary>
-        public static string geometryIssue_outcome_unrepairable {
-            get {
-                return ResourceManager.GetString("geometryIssue_outcome_unrepairable", resourceCulture);
+                return ResourceManager.GetString("geometryIssue_kind_zeroAreaRing", resourceCulture);
             }
         }
         
@@ -4030,77 +4228,95 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Feature {0}.
+        ///   Looks up a localized string similar to Nothing left: delete.
         /// </summary>
-        public static string geometryIssue_featureLabel {
+        public static string geometryIssue_outcome_removed {
             get {
-                return ResourceManager.GetString("geometryIssue_featureLabel", resourceCulture);
+                return ResourceManager.GetString("geometryIssue_outcome_removed", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This geometry has problems: {0}. Fix it and start editing? The fix is applied when you finish editing..
+        ///   Looks up a localized string similar to Will be repaired.
         /// </summary>
-        public static string message_geometryIssues_fixAndEdit {
+        public static string geometryIssue_outcome_repaired {
             get {
-                return ResourceManager.GetString("message_geometryIssues_fixAndEdit", resourceCulture);
+                return ResourceManager.GetString("geometryIssue_outcome_repaired", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This geometry can't be edited because it can't be repaired: {0}..
+        ///   Looks up a localized string similar to Can&apos;t be repaired: delete.
         /// </summary>
-        public static string message_geometryIssues_cannotEdit {
+        public static string geometryIssue_outcome_unrepairable {
             get {
-                return ResourceManager.GetString("message_geometryIssues_cannotEdit", resourceCulture);
+                return ResourceManager.GetString("geometryIssue_outcome_unrepairable", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to The password of {0} has been reset. Give this new password to the user:.
+        ///   Looks up a localized string similar to Contents.
         /// </summary>
-        public static string dialog_generatedPassword_message {
+        public static string guide_contents {
             get {
-                return ResourceManager.GetString("dialog_generatedPassword_message", resourceCulture);
+                return ResourceManager.GetString("guide_contents", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Copy password.
+        ///   Looks up a localized string similar to Drawing, snapping and editing.
         /// </summary>
-        public static string dialog_generatedPassword_copy {
+        public static string guide_drawing_title {
             get {
-                return ResourceManager.GetString("dialog_generatedPassword_copy", resourceCulture);
+                return ResourceManager.GetString("guide_drawing_title", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Copied. The clipboard is cleared after 60 seconds..
+        ///   Looks up a localized string similar to Next section.
         /// </summary>
-        public static string dialog_generatedPassword_copied {
+        public static string guide_next {
             get {
-                return ResourceManager.GetString("dialog_generatedPassword_copied", resourceCulture);
+                return ResourceManager.GetString("guide_next", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to The clipboard is in use by another program. Select the password and copy it by hand..
+        ///   Looks up a localized string similar to Previous section.
         /// </summary>
-        public static string dialog_generatedPassword_copyFailed {
+        public static string guide_previous {
             get {
-                return ResourceManager.GetString("dialog_generatedPassword_copyFailed", resourceCulture);
+                return ResourceManager.GetString("guide_previous", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Ask the user to change this password after signing in..
+        ///   Looks up a localized string similar to Show all on one page.
         /// </summary>
-        public static string dialog_generatedPassword_note {
+        public static string guide_showAll {
             get {
-                return ResourceManager.GetString("dialog_generatedPassword_note", resourceCulture);
+                return ResourceManager.GetString("guide_showAll", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Attribute.
+        /// </summary>
+        public static string identify_attribute {
+            get {
+                return ResourceManager.GetString("identify_attribute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy attributes.
+        /// </summary>
+        public static string identify_copyAttributes {
+            get {
+                return ResourceManager.GetString("identify_copyAttributes", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Features found.
         /// </summary>
@@ -4138,6 +4354,78 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Area.
+        /// </summary>
+        public static string identify_geometry_area {
+            get {
+                return ResourceManager.GetString("identify_geometry_area", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Holes.
+        /// </summary>
+        public static string identify_geometry_holes {
+            get {
+                return ResourceManager.GetString("identify_geometry_holes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Length.
+        /// </summary>
+        public static string identify_geometry_length {
+            get {
+                return ResourceManager.GetString("identify_geometry_length", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parts.
+        /// </summary>
+        public static string identify_geometry_parts {
+            get {
+                return ResourceManager.GetString("identify_geometry_parts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Perimeter.
+        /// </summary>
+        public static string identify_geometry_perimeter {
+            get {
+                return ResourceManager.GetString("identify_geometry_perimeter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Points.
+        /// </summary>
+        public static string identify_geometry_points {
+            get {
+                return ResourceManager.GetString("identify_geometry_points", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unit.
+        /// </summary>
+        public static string identify_geometry_unit {
+            get {
+                return ResourceManager.GetString("identify_geometry_unit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto.
+        /// </summary>
+        public static string identify_geometry_unitAuto {
+            get {
+                return ResourceManager.GetString("identify_geometry_unitAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Location.
         /// </summary>
         public static string identify_location {
@@ -4161,6 +4449,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string identify_noResults {
             get {
                 return ResourceManager.GetString("identify_noResults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show in attribute table.
+        /// </summary>
+        public static string identify_showInTable {
+            get {
+                return ResourceManager.GetString("identify_showInTable", resourceCulture);
             }
         }
         
@@ -4197,6 +4494,51 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string identify_zoomTo {
             get {
                 return ResourceManager.GetString("identify_zoomTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open the guide.
+        /// </summary>
+        public static string infoTip_openGuide {
+            get {
+                return ResourceManager.GetString("infoTip_openGuide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geodesy 1.
+        /// </summary>
+        public static string layer_geodesy1_title {
+            get {
+                return ResourceManager.GetString("layer_geodesy1_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geodesy 2.
+        /// </summary>
+        public static string layer_geodesy2_title {
+            get {
+                return ResourceManager.GetString("layer_geodesy2_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geodynamics.
+        /// </summary>
+        public static string layer_geodynamics_title {
+            get {
+                return ResourceManager.GetString("layer_geodynamics_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gravimetry.
+        /// </summary>
+        public static string layer_gravimetry_title {
+            get {
+                return ResourceManager.GetString("layer_gravimetry_title", resourceCulture);
             }
         }
         
@@ -4246,7 +4588,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Index 2000 Blocks.
+        ///   Looks up a localized string similar to Index 2000 blocks.
         /// </summary>
         public static string layer_index_2kblocks {
             get {
@@ -4287,87 +4629,6 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string layer_index_5k {
             get {
                 return ResourceManager.GetString("layer_index_5k", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Note: Coordinates are in longitude and latitude format.
-        /// </summary>
-        public static string mapPanel_input_coordinateNote {
-            get {
-                return ResourceManager.GetString("mapPanel_input_coordinateNote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Draw feature on map.
-        /// </summary>
-        public static string mapPanel_input_drawFeatureOnMap {
-            get {
-                return ResourceManager.GetString("mapPanel_input_drawFeatureOnMap", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Geodetic.
-        /// </summary>
-        public static string mapPanel_input_geodetic {
-            get {
-                return ResourceManager.GetString("mapPanel_input_geodetic", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to UTM.
-        /// </summary>
-        public static string mapPanel_input_utm {
-            get {
-                return ResourceManager.GetString("mapPanel_input_utm", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Language.
-        /// </summary>
-        public static string common_language {
-            get {
-                return ResourceManager.GetString("common_language", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Geodesy 1.
-        /// </summary>
-        public static string layer_geodesy1_title {
-            get {
-                return ResourceManager.GetString("layer_geodesy1_title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Geodesy 2.
-        /// </summary>
-        public static string layer_geodesy2_title {
-            get {
-                return ResourceManager.GetString("layer_geodesy2_title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Geodynamics.
-        /// </summary>
-        public static string layer_geodynamics_title {
-            get {
-                return ResourceManager.GetString("layer_geodynamics_title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Gravimetry.
-        /// </summary>
-        public static string layer_gravimetry_title {
-            get {
-                return ResourceManager.GetString("layer_gravimetry_title", resourceCulture);
             }
         }
         
@@ -4435,6 +4696,78 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Feature.
+        /// </summary>
+        public static string layerSettings_common_columnFeature {
+            get {
+                return ResourceManager.GetString("layerSettings_common_columnFeature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No rows of the kinds that are switched on..
+        /// </summary>
+        public static string layerSettings_common_filterEmpty {
+            get {
+                return ResourceManager.GetString("layerSettings_common_filterEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show or hide these rows.
+        /// </summary>
+        public static string layerSettings_common_filterTip {
+            get {
+                return ResourceManager.GetString("layerSettings_common_filterTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1}.
+        /// </summary>
+        public static string layerSettings_common_progress {
+            get {
+                return ResourceManager.GetString("layerSettings_common_progress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes saved..
+        /// </summary>
+        public static string layerSettings_common_saved {
+            get {
+                return ResourceManager.GetString("layerSettings_common_saved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saving….
+        /// </summary>
+        public static string layerSettings_common_saving {
+            get {
+                return ResourceManager.GetString("layerSettings_common_saving", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show in attribute table.
+        /// </summary>
+        public static string layerSettings_common_showInTable {
+            get {
+                return ResourceManager.GetString("layerSettings_common_showInTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped after {0} of {1}..
+        /// </summary>
+        public static string layerSettings_common_stopped {
+            get {
+                return ResourceManager.GetString("layerSettings_common_stopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Export.
         /// </summary>
         public static string layerSettings_export_title {
@@ -4498,7 +4831,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Feature Type:.
+        ///   Looks up a localized string similar to Feature type:.
         /// </summary>
         public static string layerSettings_general_featureType {
             get {
@@ -4525,7 +4858,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Layer Name:.
+        ///   Looks up a localized string similar to Layer name:.
         /// </summary>
         public static string layerSettings_general_layerName {
             get {
@@ -4579,7 +4912,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Source Address:.
+        ///   Looks up a localized string similar to Source address:.
         /// </summary>
         public static string layerSettings_general_sourceAddress {
             get {
@@ -4588,7 +4921,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Source Type:.
+        ///   Looks up a localized string similar to Source type:.
         /// </summary>
         public static string layerSettings_general_sourceType {
             get {
@@ -4629,6 +4962,231 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string layerSettings_general_unknown {
             get {
                 return ResourceManager.GetString("layerSettings_general_unknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check.
+        /// </summary>
+        public static string layerSettings_geometry_check {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_check", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking geometries….
+        /// </summary>
+        public static string layerSettings_geometry_checking {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_checking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fix.
+        /// </summary>
+        public static string layerSettings_geometry_columnFix {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_columnFix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Problem.
+        /// </summary>
+        public static string layerSettings_geometry_columnProblem {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_columnProblem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete.
+        /// </summary>
+        public static string layerSettings_geometry_delete {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete &quot;{0}&quot;? Its geometry can&apos;t be repaired..
+        /// </summary>
+        public static string layerSettings_geometry_deleteConfirm {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_deleteConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; deleted. Save to keep the change..
+        /// </summary>
+        public static string layerSettings_geometry_deleted {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_deleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} features deleted. Save to keep the changes..
+        /// </summary>
+        public static string layerSettings_geometry_deletedMany {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_deletedMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete {0} features? Their geometries can&apos;t be repaired..
+        /// </summary>
+        public static string layerSettings_geometry_deleteManyConfirm {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_deleteManyConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deleting features….
+        /// </summary>
+        public static string layerSettings_geometry_deleting {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_deleting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Press Check to look for invalid geometries in this layer..
+        /// </summary>
+        public static string layerSettings_geometry_empty {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The geometry check failed:.
+        /// </summary>
+        public static string layerSettings_geometry_failed {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fix.
+        /// </summary>
+        public static string layerSettings_geometry_fix {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_fix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fix all.
+        /// </summary>
+        public static string layerSettings_geometry_fixAll {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_fixAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} features fixed. Save to keep the changes..
+        /// </summary>
+        public static string layerSettings_geometry_fixed {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_fixed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fixing geometries….
+        /// </summary>
+        public static string layerSettings_geometry_fixing {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_fixing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checks the layer&apos;s feature geometries for problems that break editing, measuring or saving. Select a feature to see it on the map..
+        /// </summary>
+        public static string layerSettings_geometry_intro {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_intro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Live layer: only the features loaded so far are checked. Pan or zoom the map to load more, then check again..
+        /// </summary>
+        public static string layerSettings_geometry_liveNote {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_liveNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You don&apos;t have permission to edit geometries, so problems are only reported..
+        /// </summary>
+        public static string layerSettings_geometry_noPermission {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_noPermission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No geometry problems in {0} features..
+        /// </summary>
+        public static string layerSettings_geometry_noProblems {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_noProblems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This layer can&apos;t be edited, so problems are only reported..
+        /// </summary>
+        public static string layerSettings_geometry_notEditable {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_notEditable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} features have rings in the wrong direction; Fix all corrects them too..
+        /// </summary>
+        public static string layerSettings_geometry_orientationNote {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_orientationNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The layer was edited after this check. Check again to update the list..
+        /// </summary>
+        public static string layerSettings_geometry_stale {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_stale", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} features have geometry problems..
+        /// </summary>
+        public static string layerSettings_geometry_summary {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_summary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geometry.
+        /// </summary>
+        public static string layerSettings_geometry_title {
+            get {
+                return ResourceManager.GetString("layerSettings_geometry_title", resourceCulture);
             }
         }
         
@@ -5137,38 +5695,11 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Updated.
-        /// </summary>
-        public static string layerSettings_trackChanges_updated {
-            get {
-                return ResourceManager.GetString("layerSettings_trackChanges_updated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Deleted.
-        /// </summary>
-        public static string layerSettings_trackChanges_deleted {
-            get {
-                return ResourceManager.GetString("layerSettings_trackChanges_deleted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Change.
         /// </summary>
         public static string layerSettings_trackChanges_columnChange {
             get {
                 return ResourceManager.GetString("layerSettings_trackChanges_columnChange", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to What changed.
-        /// </summary>
-        public static string layerSettings_trackChanges_columnWhat {
-            get {
-                return ResourceManager.GetString("layerSettings_trackChanges_columnWhat", resourceCulture);
             }
         }
         
@@ -5182,11 +5713,20 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to geometry.
+        ///   Looks up a localized string similar to What changed.
         /// </summary>
-        public static string layerSettings_trackChanges_geometry {
+        public static string layerSettings_trackChanges_columnWhat {
             get {
-                return ResourceManager.GetString("layerSettings_trackChanges_geometry", resourceCulture);
+                return ResourceManager.GetString("layerSettings_trackChanges_columnWhat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deleted.
+        /// </summary>
+        public static string layerSettings_trackChanges_deleted {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_deleted", resourceCulture);
             }
         }
         
@@ -5200,11 +5740,29 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Undo selected.
+        ///   Looks up a localized string similar to The changes could not be saved:.
         /// </summary>
-        public static string layerSettings_trackChanges_undoSelected {
+        public static string layerSettings_trackChanges_failed {
             get {
-                return ResourceManager.GetString("layerSettings_trackChanges_undoSelected", resourceCulture);
+                return ResourceManager.GetString("layerSettings_trackChanges_failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to geometry.
+        /// </summary>
+        public static string layerSettings_trackChanges_geometry {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_geometry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Track changes.
+        /// </summary>
+        public static string layerSettings_trackChanges_title {
+            get {
+                return ResourceManager.GetString("layerSettings_trackChanges_title", resourceCulture);
             }
         }
         
@@ -5227,20 +5785,20 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The changes could not be saved:.
+        ///   Looks up a localized string similar to Undo selected.
         /// </summary>
-        public static string layerSettings_trackChanges_failed {
+        public static string layerSettings_trackChanges_undoSelected {
             get {
-                return ResourceManager.GetString("layerSettings_trackChanges_failed", resourceCulture);
+                return ResourceManager.GetString("layerSettings_trackChanges_undoSelected", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Track Changes.
+        ///   Looks up a localized string similar to Updated.
         /// </summary>
-        public static string layerSettings_trackChanges_title {
+        public static string layerSettings_trackChanges_updated {
             get {
-                return ResourceManager.GetString("layerSettings_trackChanges_title", resourceCulture);
+                return ResourceManager.GetString("layerSettings_trackChanges_updated", resourceCulture);
             }
         }
         
@@ -5578,11 +6136,20 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Clear All.
+        ///   Looks up a localized string similar to Clear all.
         /// </summary>
         public static string legend_clearAll {
             get {
                 return ResourceManager.GetString("legend_clearAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drawing features.
+        /// </summary>
+        public static string legend_drawingFeatures {
+            get {
+                return ResourceManager.GetString("legend_drawingFeatures", resourceCulture);
             }
         }
         
@@ -5596,7 +6163,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Clear Filters.
+        ///   Looks up a localized string similar to Clear filters.
         /// </summary>
         public static string legend_filter_clear {
             get {
@@ -5605,7 +6172,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Filter By Layer Type.
+        ///   Looks up a localized string similar to Filter by layer type.
         /// </summary>
         public static string legend_filter_filterByLayerType {
             get {
@@ -5704,20 +6271,11 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Search Layer.
+        ///   Looks up a localized string similar to Search layer.
         /// </summary>
         public static string legend_filter_searchLayerWatermark {
             get {
                 return ResourceManager.GetString("legend_filter_searchLayerWatermark", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select All.
-        /// </summary>
-        public static string legend_selectAll {
-            get {
-                return ResourceManager.GetString("legend_selectAll", resourceCulture);
             }
         }
         
@@ -5727,6 +6285,33 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string legend_item_layerTitle {
             get {
                 return ResourceManager.GetString("legend_item_layerTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reload data.
+        /// </summary>
+        public static string legend_item_reloadData {
+            get {
+                return ResourceManager.GetString("legend_item_reloadData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not all features are shown: this area has more features than can be loaded at once. Zoom in to see all of them.
+        /// </summary>
+        public static string legend_item_zoomInToSeeAllFeatures {
+            get {
+                return ResourceManager.GetString("legend_item_zoomInToSeeAllFeatures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show or hide the legend.
+        /// </summary>
+        public static string legend_panel_showHide {
+            get {
+                return ResourceManager.GetString("legend_panel_showHide", resourceCulture);
             }
         }
         
@@ -5776,29 +6361,56 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Reload Data.
+        ///   Looks up a localized string similar to Select all.
         /// </summary>
-        public static string legend_item_reloadData {
+        public static string legend_selectAll {
             get {
-                return ResourceManager.GetString("legend_item_reloadData", resourceCulture);
+                return ResourceManager.GetString("legend_selectAll", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Not all features are shown: this area has more features than can be loaded at once. Zoom in to see all of them.
+        ///   Looks up a localized string similar to Sign-in cancelled..
         /// </summary>
-        public static string legend_item_zoomInToSeeAllFeatures {
+        public static string login_progress_cancelled {
             get {
-                return ResourceManager.GetString("legend_item_zoomInToSeeAllFeatures", resourceCulture);
+                return ResourceManager.GetString("login_progress_cancelled", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Change password.
+        ///   Looks up a localized string similar to Check server address.
         /// </summary>
-        public static string common_changePassword {
+        public static string login_progress_checkServerAddress {
             get {
-                return ResourceManager.GetString("common_changePassword", resourceCulture);
+                return ResourceManager.GetString("login_progress_checkServerAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Signing in….
+        /// </summary>
+        public static string login_progress_signingIn {
+            get {
+                return ResourceManager.GetString("login_progress_signingIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server is responding slowly….
+        /// </summary>
+        public static string login_progress_slowServer {
+            get {
+                return ResourceManager.GetString("login_progress_slowServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server did not answer within {0} seconds..
+        /// </summary>
+        public static string login_progress_timedOut {
+            get {
+                return ResourceManager.GetString("login_progress_timedOut", resourceCulture);
             }
         }
         
@@ -5821,7 +6433,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add Point.
+        ///   Looks up a localized string similar to Add point.
         /// </summary>
         public static string map_draw_addPoint {
             get {
@@ -5830,7 +6442,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cancel Drawing.
+        ///   Looks up a localized string similar to Cancel drawing.
         /// </summary>
         public static string map_draw_cancelDrawing {
             get {
@@ -5839,11 +6451,20 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Finish Drawing.
+        ///   Looks up a localized string similar to Finish drawing.
         /// </summary>
         public static string map_draw_finishDrawing {
             get {
                 return ResourceManager.GetString("map_draw_finishDrawing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finish drawing part.
+        /// </summary>
+        public static string map_draw_finishDrawingPart {
+            get {
+                return ResourceManager.GetString("map_draw_finishDrawingPart", resourceCulture);
             }
         }
         
@@ -5855,7 +6476,16 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("map_draw_guidesFromEdge", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click on any point to finish drawing..
+        /// </summary>
+        public static string map_draw_newDrawing {
+            get {
+                return ResourceManager.GetString("map_draw_newDrawing", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to At least {0} points are needed to finish..
         /// </summary>
@@ -5864,31 +6494,13 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("map_draw_notEnoughPoints", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Remove the guide line.
         /// </summary>
         public static string map_draw_removeGuideEdge {
             get {
                 return ResourceManager.GetString("map_draw_removeGuideEdge", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Finish Drawing Part.
-        /// </summary>
-        public static string map_draw_finishDrawingPart {
-            get {
-                return ResourceManager.GetString("map_draw_finishDrawingPart", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Click on any point to finish drawing..
-        /// </summary>
-        public static string map_draw_newDrawing {
-            get {
-                return ResourceManager.GetString("map_draw_newDrawing", resourceCulture);
             }
         }
         
@@ -5911,7 +6523,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Extent Manager.
+        ///   Looks up a localized string similar to Extent manager.
         /// </summary>
         public static string mapExtent_common_title {
             get {
@@ -5929,7 +6541,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Map Scale (WebMercator):.
+        ///   Looks up a localized string similar to Map scale (WebMercator):.
         /// </summary>
         public static string mapExtent_currentView_inverseMapScale {
             get {
@@ -5938,7 +6550,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Map Scale (current point):.
+        ///   Looks up a localized string similar to Map scale (current point):.
         /// </summary>
         public static string mapExtent_currentView_inverseMapScaleCurrentPoint {
             get {
@@ -5947,7 +6559,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nearest Google Scale:.
+        ///   Looks up a localized string similar to Nearest Google scale:.
         /// </summary>
         public static string mapExtent_currentView_inverseMapScaleNearestGoogleZoomLevel {
             get {
@@ -5956,7 +6568,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nearest Google Scale (current point):.
+        ///   Looks up a localized string similar to Nearest Google scale (current point):.
         /// </summary>
         public static string mapExtent_currentView_inverseMapScaleNearestGoogleZoomLevelCurrentPoint {
             get {
@@ -5965,7 +6577,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nearest Google Zoom level:.
+        ///   Looks up a localized string similar to Nearest Google zoom level:.
         /// </summary>
         public static string mapExtent_currentView_nearestGoogleZoomLevel {
             get {
@@ -5974,7 +6586,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Current Extent.
+        ///   Looks up a localized string similar to Current extent.
         /// </summary>
         public static string mapExtent_currentView_title {
             get {
@@ -6010,7 +6622,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add New.
+        ///   Looks up a localized string similar to Add new.
         /// </summary>
         public static string mapExtent_new_addNew {
             get {
@@ -6019,7 +6631,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Extent Title.
+        ///   Looks up a localized string similar to Extent title.
         /// </summary>
         public static string mapExtent_new_extentTitle {
             get {
@@ -6028,7 +6640,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to New Extent.
+        ///   Looks up a localized string similar to New extent.
         /// </summary>
         public static string mapExtent_new_title {
             get {
@@ -6109,15 +6721,6 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Copy current point&apos;s coordinate.
-        /// </summary>
-        public static string mapPanel_currentPoint_copyCoordinate {
-            get {
-                return ResourceManager.GetString("mapPanel_currentPoint_copyCoordinate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Continue line.
         /// </summary>
         public static string mapPanel_currentPoint_continueLine {
@@ -6127,14 +6730,14 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Extend to edge.
+        ///   Looks up a localized string similar to Copy current point&apos;s coordinate.
         /// </summary>
-        public static string mapPanel_currentPoint_extendToEdge {
+        public static string mapPanel_currentPoint_copyCoordinate {
             get {
-                return ResourceManager.GetString("mapPanel_currentPoint_extendToEdge", resourceCulture);
+                return ResourceManager.GetString("mapPanel_currentPoint_copyCoordinate", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Delete current point.
         /// </summary>
@@ -6145,11 +6748,20 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Display Coordinates.
+        ///   Looks up a localized string similar to Display coordinates.
         /// </summary>
         public static string mapPanel_currentPoint_displayCoordinate {
             get {
                 return ResourceManager.GetString("mapPanel_currentPoint_displayCoordinate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Extend to edge.
+        /// </summary>
+        public static string mapPanel_currentPoint_extendToEdge {
+            get {
+                return ResourceManager.GetString("mapPanel_currentPoint_extendToEdge", resourceCulture);
             }
         }
         
@@ -6181,7 +6793,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Current Point.
+        ///   Looks up a localized string similar to Current point.
         /// </summary>
         public static string mapPanel_currentPoint_title {
             get {
@@ -6199,7 +6811,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cancel Edit.
+        ///   Looks up a localized string similar to Cancel edit.
         /// </summary>
         public static string mapPanel_edit_cancel {
             get {
@@ -6226,11 +6838,29 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Finish Edit.
+        ///   Looks up a localized string similar to Finish edit.
         /// </summary>
         public static string mapPanel_edit_finish {
             get {
                 return ResourceManager.GetString("mapPanel_edit_finish", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show edge labels.
+        /// </summary>
+        public static string mapPanel_edit_showEdgeLabels {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_showEdgeLabels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show geometry details.
+        /// </summary>
+        public static string mapPanel_edit_showGeometryDetails {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_showGeometryDetails", resourceCulture);
             }
         }
         
@@ -6244,20 +6874,38 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show Edge Labels.
+        ///   Looks up a localized string similar to Note: Coordinates are in longitude and latitude format.
         /// </summary>
-        public static string mapPanel_edit_showEdgeLabels {
+        public static string mapPanel_input_coordinateNote {
             get {
-                return ResourceManager.GetString("mapPanel_edit_showEdgeLabels", resourceCulture);
+                return ResourceManager.GetString("mapPanel_input_coordinateNote", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show Geometry Details.
+        ///   Looks up a localized string similar to Draw feature on map.
         /// </summary>
-        public static string mapPanel_edit_showGeometryDetails {
+        public static string mapPanel_input_drawFeatureOnMap {
             get {
-                return ResourceManager.GetString("mapPanel_edit_showGeometryDetails", resourceCulture);
+                return ResourceManager.GetString("mapPanel_input_drawFeatureOnMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geodetic.
+        /// </summary>
+        public static string mapPanel_input_geodetic {
+            get {
+                return ResourceManager.GetString("mapPanel_input_geodetic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UTM.
+        /// </summary>
+        public static string mapPanel_input_utm {
+            get {
+                return ResourceManager.GetString("mapPanel_input_utm", resourceCulture);
             }
         }
         
@@ -6271,7 +6919,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Authalic Sphere:.
+        ///   Looks up a localized string similar to Authalic sphere:.
         /// </summary>
         public static string mapPanel_measure_authalicSphereArea {
             get {
@@ -6307,7 +6955,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Euclidean (Utm):.
+        ///   Looks up a localized string similar to Euclidean (UTM):.
         /// </summary>
         public static string mapPanel_measure_euclideanLengthUtm {
             get {
@@ -6316,7 +6964,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Euclidean (Utm) Refined:.
+        ///   Looks up a localized string similar to Euclidean (UTM) refined:.
         /// </summary>
         public static string mapPanel_measure_euclideanLengthUtmRefined {
             get {
@@ -6325,7 +6973,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to General Info.
+        ///   Looks up a localized string similar to General info.
         /// </summary>
         public static string mapPanel_measure_generalTitle {
             get {
@@ -6334,7 +6982,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ground Area:.
+        ///   Looks up a localized string similar to Ground area:.
         /// </summary>
         public static string mapPanel_measure_groundArea {
             get {
@@ -6361,7 +7009,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Mean Height:.
+        ///   Looks up a localized string similar to Mean height:.
         /// </summary>
         public static string mapPanel_measure_meanHeight {
             get {
@@ -6370,7 +7018,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Scale Factor:.
+        ///   Looks up a localized string similar to Scale factor:.
         /// </summary>
         public static string mapPanel_measure_scaleFactor {
             get {
@@ -6397,11 +7045,47 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Spatial Reference System.
+        ///   Looks up a localized string similar to Hide overview map.
+        /// </summary>
+        public static string mapPanel_overviewMap_hide {
+            get {
+                return ResourceManager.GetString("mapPanel_overviewMap_hide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show overview map.
+        /// </summary>
+        public static string mapPanel_overviewMap_show {
+            get {
+                return ResourceManager.GetString("mapPanel_overviewMap_show", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spatial reference system.
         /// </summary>
         public static string mapPanel_srs_title {
             get {
                 return ResourceManager.GetString("mapPanel_srs_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These files could not be opened as drawings: {0}.
+        /// </summary>
+        public static string message_drawingFile_openFailed {
+            get {
+                return ResourceManager.GetString("message_drawingFile_openFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to More than {0} vertices are in view, so their handles are hidden. Zoom in to edit them..
+        /// </summary>
+        public static string message_editVertices_zoomIn {
+            get {
+                return ResourceManager.GetString("message_editVertices_zoomIn", resourceCulture);
             }
         }
         
@@ -6415,7 +7099,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Format Exception.
+        ///   Looks up a localized string similar to Format exception.
         /// </summary>
         public static string message_error_formatException {
             get {
@@ -6469,6 +7153,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This file format is not supported. Supported formats: shapefile, KML, KMZ, GPX, GeoPackage, DXF, GeoJSON, TopoJSON, Esri JSON, CSV and TSV..
+        /// </summary>
+        public static string message_error_unsupportedFileFormat {
+            get {
+                return ResourceManager.GetString("message_error_unsupportedFileFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to User email is already verified.
         /// </summary>
         public static string message_error_userEmailAlreadyVerified {
@@ -6483,6 +7176,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string message_error_userNotFound {
             get {
                 return ResourceManager.GetString("message_error_userNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This PMTiles file holds vector tiles. Only PMTiles files of pictures (PNG, JPEG, WebP) can be opened for now..
+        /// </summary>
+        public static string message_error_vectorPmTilesNotSupported {
+            get {
+                return ResourceManager.GetString("message_error_vectorPmTilesNotSupported", resourceCulture);
             }
         }
         
@@ -6712,7 +7414,61 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Operation Done Successfully.
+        ///   Looks up a localized string similar to No layer of this geodatabase could be added..
+        /// </summary>
+        public static string message_fileGdb_nothingAdded {
+            get {
+                return ResourceManager.GetString("message_fileGdb_nothingAdded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These layers were not added:.
+        /// </summary>
+        public static string message_fileGdb_skipped {
+            get {
+                return ResourceManager.GetString("message_fileGdb_skipped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This geometry can&apos;t be edited because it can&apos;t be repaired: {0}..
+        /// </summary>
+        public static string message_geometryIssues_cannotEdit {
+            get {
+                return ResourceManager.GetString("message_geometryIssues_cannotEdit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This geometry has problems: {0}. Fix it and start editing? The fix is applied when you finish editing..
+        /// </summary>
+        public static string message_geometryIssues_fixAndEdit {
+            get {
+                return ResourceManager.GetString("message_geometryIssues_fixAndEdit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} features in &quot;{1}&quot; have geometry problems. See Layer Settings › Geometry..
+        /// </summary>
+        public static string message_geometryIssues_found {
+            get {
+                return ResourceManager.GetString("message_geometryIssues_found", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ring direction corrected in {0} features of &quot;{1}&quot;..
+        /// </summary>
+        public static string message_geometryIssues_orientationFixed {
+            get {
+                return ResourceManager.GetString("message_geometryIssues_orientationFixed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Operation done successfully.
         /// </summary>
         public static string message_info_doneSuccessfully {
             get {
@@ -6726,15 +7482,6 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string message_info_title {
             get {
                 return ResourceManager.GetString("message_info_title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to These files could not be opened as drawings: {0}.
-        /// </summary>
-        public static string message_drawingFile_openFailed {
-            get {
-                return ResourceManager.GetString("message_drawingFile_openFailed", resourceCulture);
             }
         }
         
@@ -6784,11 +7531,56 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Offline Map.
+        ///   Looks up a localized string similar to Invalid email address.
+        /// </summary>
+        public static string message_validation_invalidEmail {
+            get {
+                return ResourceManager.GetString("message_validation_invalidEmail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot be null or empty.
+        /// </summary>
+        public static string message_validation_nullOrEmptyString {
+            get {
+                return ResourceManager.GetString("message_validation_nullOrEmptyString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown exception.
+        /// </summary>
+        public static string message_validation_unknownError {
+            get {
+                return ResourceManager.GetString("message_validation_unknownError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offline map.
         /// </summary>
         public static string ribbon_backgroundMaps_offline {
             get {
                 return ResourceManager.GetString("ribbon_backgroundMaps_offline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PMTiles files.
+        /// </summary>
+        public static string ribbon_backgroundMaps_offlinePmTiles {
+            get {
+                return ResourceManager.GetString("ribbon_backgroundMaps_offlinePmTiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offline map: read one .pmtiles file per base map from the local server instead of a folder of tiles.
+        /// </summary>
+        public static string ribbon_backgroundMaps_offlinePmTilesTooltip {
+            get {
+                return ResourceManager.GetString("ribbon_backgroundMaps_offlinePmTilesTooltip", resourceCulture);
             }
         }
         
@@ -6802,7 +7594,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Online Map.
+        ///   Looks up a localized string similar to Online map.
         /// </summary>
         public static string ribbon_backgroundMaps_online {
             get {
@@ -6820,7 +7612,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Proxy Service.
+        ///   Looks up a localized string similar to Proxy service.
         /// </summary>
         public static string ribbon_backgroundMaps_proxy {
             get {
@@ -6838,7 +7630,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Background Maps.
+        ///   Looks up a localized string similar to Background maps.
         /// </summary>
         public static string ribbon_backgroundMaps_title {
             get {
@@ -6847,7 +7639,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Base Map.
+        ///   Looks up a localized string similar to Base map.
         /// </summary>
         public static string ribbon_baseMap_title {
             get {
@@ -6906,6 +7698,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string ribbon_display_showMgrs {
             get {
                 return ResourceManager.GetString("ribbon_display_showMgrs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show overview map.
+        /// </summary>
+        public static string ribbon_display_showOverviewMap {
+            get {
+                return ResourceManager.GetString("ribbon_display_showOverviewMap", resourceCulture);
             }
         }
         
@@ -7045,7 +7846,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Layer and Drawing.
+        ///   Looks up a localized string similar to Layer and drawing.
         /// </summary>
         public static string ribbon_header_layerDrawing {
             get {
@@ -7072,7 +7873,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Print Current View.
+        ///   Looks up a localized string similar to Print current view.
         /// </summary>
         public static string ribbon_print_currentView {
             get {
@@ -7081,7 +7882,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Print Extent.
+        ///   Looks up a localized string similar to Print extent.
         /// </summary>
         public static string ribbon_print_extent {
             get {
@@ -7090,7 +7891,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Print Map.
+        ///   Looks up a localized string similar to Print map.
         /// </summary>
         public static string ribbon_print_title {
             get {
@@ -7117,7 +7918,16 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Appearance Settings.
+        ///   Looks up a localized string similar to Raster (WGS84).
+        /// </summary>
+        public static string ribbon_raster_wgs84 {
+            get {
+                return ResourceManager.GetString("ribbon_raster_wgs84", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Appearance settings.
         /// </summary>
         public static string ribbon_settings_appearance {
             get {
@@ -7144,7 +7954,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Map Settings.
+        ///   Looks up a localized string similar to Map settings.
         /// </summary>
         public static string ribbon_settings_map {
             get {
@@ -7198,6 +8008,186 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Check.
+        /// </summary>
+        public static string ribbon_topology_check {
+            get {
+                return ResourceManager.GetString("ribbon_topology_check", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check the data against the topology rules.
+        /// </summary>
+        public static string ribbon_topology_checkTooltip {
+            get {
+                return ResourceManager.GetString("ribbon_topology_checkTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export.
+        /// </summary>
+        public static string ribbon_topology_export {
+            get {
+                return ResourceManager.GetString("ribbon_topology_export", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The filtered issue list to Excel.
+        /// </summary>
+        public static string ribbon_topology_exportTooltip {
+            get {
+                return ResourceManager.GetString("ribbon_topology_exportTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check.
+        /// </summary>
+        public static string ribbon_topology_groupCheck {
+            get {
+                return ResourceManager.GetString("ribbon_topology_groupCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Help.
+        /// </summary>
+        public static string ribbon_topology_groupHelp {
+            get {
+                return ResourceManager.GetString("ribbon_topology_groupHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Output.
+        /// </summary>
+        public static string ribbon_topology_groupOutput {
+            get {
+                return ResourceManager.GetString("ribbon_topology_groupOutput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Results.
+        /// </summary>
+        public static string ribbon_topology_groupResults {
+            get {
+                return ResourceManager.GetString("ribbon_topology_groupResults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Settings.
+        /// </summary>
+        public static string ribbon_topology_groupSettings {
+            get {
+                return ResourceManager.GetString("ribbon_topology_groupSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guide.
+        /// </summary>
+        public static string ribbon_topology_guide {
+            get {
+                return ResourceManager.GetString("ribbon_topology_guide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What the Topology tab checks and how to use it.
+        /// </summary>
+        public static string ribbon_topology_guideTooltip {
+            get {
+                return ResourceManager.GetString("ribbon_topology_guideTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Topology.
+        /// </summary>
+        public static string ribbon_topology_header {
+            get {
+                return ResourceManager.GetString("ribbon_topology_header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Issues.
+        /// </summary>
+        public static string ribbon_topology_issues {
+            get {
+                return ResourceManager.GetString("ribbon_topology_issues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The issues of the last check.
+        /// </summary>
+        public static string ribbon_topology_issuesTooltip {
+            get {
+                return ResourceManager.GetString("ribbon_topology_issuesTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rules.
+        /// </summary>
+        public static string ribbon_topology_rules {
+            get {
+                return ResourceManager.GetString("ribbon_topology_rules", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What each rule checks; change distances and kinds for this session.
+        /// </summary>
+        public static string ribbon_topology_rulesTooltip {
+            get {
+                return ResourceManager.GetString("ribbon_topology_rulesTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show on map.
+        /// </summary>
+        public static string ribbon_topology_showOnMap {
+            get {
+                return ResourceManager.GetString("ribbon_topology_showOnMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Draw the issues on the map, also while editing.
+        /// </summary>
+        public static string ribbon_topology_showOnMapTooltip {
+            get {
+                return ResourceManager.GetString("ribbon_topology_showOnMapTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File geodatabase.
+        /// </summary>
+        public static string ribbon_vector_addFileGdb {
+            get {
+                return ResourceManager.GetString("ribbon_vector_addFileGdb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add the layers of an Esri file geodatabase (a .gdb folder)..
+        /// </summary>
+        public static string ribbon_vector_addFileGdbTooltip {
+            get {
+                return ResourceManager.GetString("ribbon_vector_addFileGdbTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add data.
         /// </summary>
         public static string ribbon_vector_addFromFile {
@@ -7212,6 +8202,24 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string ribbon_vector_addFromFileTooltip {
             get {
                 return ResourceManager.GetString("ribbon_vector_addFromFileTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data catalog.
+        /// </summary>
+        public static string ribbon_vector_dataCatalog {
+            get {
+                return ResourceManager.GetString("ribbon_vector_dataCatalog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse open data sources and add them to the map..
+        /// </summary>
+        public static string ribbon_vector_dataCatalogTooltip {
+            get {
+                return ResourceManager.GetString("ribbon_vector_dataCatalogTooltip", resourceCulture);
             }
         }
         
@@ -7232,196 +8240,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("ribbon_vector_pasteTooltip", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to File geodatabase.
-        /// </summary>
-        public static string ribbon_vector_addFileGdb {
-            get {
-                return ResourceManager.GetString("ribbon_vector_addFileGdb", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Add the layers of an Esri file geodatabase (a .gdb folder)..
-        /// </summary>
-        public static string ribbon_vector_addFileGdbTooltip {
-            get {
-                return ResourceManager.GetString("ribbon_vector_addFileGdbTooltip", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to File geodatabase.
-        /// </summary>
-        public static string cmd_legend_addFileGdb {
-            get {
-                return ResourceManager.GetString("cmd_legend_addFileGdb", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to These layers were not added:.
-        /// </summary>
-        public static string message_fileGdb_skipped {
-            get {
-                return ResourceManager.GetString("message_fileGdb_skipped", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to No layer of this geodatabase could be added..
-        /// </summary>
-        public static string message_fileGdb_nothingAdded {
-            get {
-                return ResourceManager.GetString("message_fileGdb_nothingAdded", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Add layers from a file geodatabase.
-        /// </summary>
-        public static string dialog_fileGdbPicker_title {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select all.
-        /// </summary>
-        public static string dialog_fileGdbPicker_selectAll {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_selectAll", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Geodatabase root.
-        /// </summary>
-        public static string dialog_fileGdbPicker_rootGroup {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_rootGroup", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0:N0} rows.
-        /// </summary>
-        public static string dialog_fileGdbPicker_rowCount {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_rowCount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Coordinate system unknown: set it below.
-        /// </summary>
-        public static string dialog_fileGdbPicker_needsSrs {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_needsSrs", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Coordinate system for the ticked layers the geodatabase gives none for:.
-        /// </summary>
-        public static string dialog_fileGdbPicker_srsHint {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_srsHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Tick at least one layer..
-        /// </summary>
-        public static string dialog_fileGdbPicker_validationNone {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_validationNone", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} of {1} selected.
-        /// </summary>
-        public static string dialog_fileGdbPicker_selectedCount {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_selectedCount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add.
-        /// </summary>
-        public static string dialog_fileGdbPicker_add {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_add", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Multipoint.
-        /// </summary>
-        public static string dialog_fileGdbPicker_multipoint {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_multipoint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Table without shapes.
-        /// </summary>
-        public static string dialog_fileGdbPicker_reasonTable {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_reasonTable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Compressed: uncompress it in ArcGIS first.
-        /// </summary>
-        public static string dialog_fileGdbPicker_reasonCompressed {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_reasonCompressed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Its table file is missing.
-        /// </summary>
-        public static string dialog_fileGdbPicker_reasonMissing {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_reasonMissing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 3D multipatch: not supported.
-        /// </summary>
-        public static string dialog_fileGdbPicker_reasonMultipatch {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_reasonMultipatch", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to More than {0:N0} rows: too large to load.
-        /// </summary>
-        public static string dialog_fileGdbPicker_reasonTooLarge {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_reasonTooLarge", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cannot be read.
-        /// </summary>
-        public static string dialog_fileGdbPicker_reasonUnreadable {
-            get {
-                return ResourceManager.GetString("dialog_fileGdbPicker_reasonUnreadable", resourceCulture);
-            }
-        }
-
         /// <summary>
         ///   Looks up a localized string similar to Vector.
         /// </summary>
@@ -8359,167 +9178,194 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Snapping.
+        ///   Looks up a localized string similar to Use Latitude/Longitude order when copying to clipboard.
         /// </summary>
-        public static string sketchBar_snapping_settingsHeader {
+        public static string settings_clipboard_isLatitudeFirst {
             get {
-                return ResourceManager.GetString("sketchBar_snapping_settingsHeader", resourceCulture);
+                return ResourceManager.GetString("settings_clipboard_isLatitudeFirst", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Snap distance (pixels).
+        ///   Looks up a localized string similar to Use Longitude/Latitude order when copying to clipboard.
         /// </summary>
-        public static string sketchBar_snapping_toleranceLabel {
+        public static string settings_clipboard_isLongitudeFirst {
             get {
-                return ResourceManager.GetString("sketchBar_snapping_toleranceLabel", resourceCulture);
+                return ResourceManager.GetString("settings_clipboard_isLongitudeFirst", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Drawing aids.
+        ///   Looks up a localized string similar to Decimal places (lat/long).
         /// </summary>
-        public static string sketchBar_aids_header {
+        public static string settings_clipboard_latLongPrecision {
             get {
-                return ResourceManager.GetString("sketchBar_aids_header", resourceCulture);
+                return ResourceManager.GetString("settings_clipboard_latLongPrecision", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Guides.
+        ///   Looks up a localized string similar to Decimal places (X/Y).
         /// </summary>
-        public static string sketchBar_aids_guides {
+        public static string settings_clipboard_xyPrecision {
             get {
-                return ResourceManager.GetString("sketchBar_aids_guides", resourceCulture);
+                return ResourceManager.GetString("settings_clipboard_xyPrecision", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Extension, perpendicular and parallel guides, 15° steps with Shift, and guides from a line you pick by right click.
+        ///   Looks up a localized string similar to Copy coordinate settings.
         /// </summary>
-        public static string sketchBar_aids_guides_tip {
+        public static string settings_copyCoordinateHeader {
             get {
-                return ResourceManager.GetString("sketchBar_aids_guides_tip", resourceCulture);
+                return ResourceManager.GetString("settings_copyCoordinateHeader", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Drawing, snapping and editing.
+        ///   Looks up a localized string similar to Do not search in invisible layers.
         /// </summary>
-        public static string guide_drawing_title {
+        public static string settings_identify_excludeInvisibleLayers {
             get {
-                return ResourceManager.GetString("guide_drawing_title", resourceCulture);
+                return ResourceManager.GetString("settings_identify_excludeInvisibleLayers", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Snap to.
+        ///   Looks up a localized string similar to Do not search in layers outside scale range.
         /// </summary>
-        public static string sketchBar_snapping_kinds {
+        public static string settings_identify_excludeOutOfScaleLayers {
             get {
-                return ResourceManager.GetString("sketchBar_snapping_kinds", resourceCulture);
+                return ResourceManager.GetString("settings_identify_excludeOutOfScaleLayers", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to How snapping works.
+        ///   Looks up a localized string similar to Search in invisible layers.
         /// </summary>
-        public static string sketchBar_snapping_tipTitle {
+        public static string settings_identify_includeInvisibleLayers {
             get {
-                return ResourceManager.GetString("sketchBar_snapping_tipTitle", resourceCulture);
+                return ResourceManager.GetString("settings_identify_includeInvisibleLayers", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Near an existing feature, a new or moved point jumps onto it, and a marker shows what it found; each kind's marker is beside its name here. When two are close, the one higher in the list wins. Only the layers ticked below are used..
+        ///   Looks up a localized string similar to Search in layers outside scale range.
         /// </summary>
-        public static string sketchBar_snapping_tipText {
+        public static string settings_identify_includeOutOfScaleLayers {
             get {
-                return ResourceManager.GetString("sketchBar_snapping_tipText", resourceCulture);
+                return ResourceManager.GetString("settings_identify_includeOutOfScaleLayers", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Hold to place a point without snapping.
+        ///   Looks up a localized string similar to Identify radius threshold (pixels).
         /// </summary>
-        public static string sketchBar_snapping_tipPause {
+        public static string settings_identify_radiusLabel {
             get {
-                return ResourceManager.GetString("sketchBar_snapping_tipPause", resourceCulture);
+                return ResourceManager.GetString("settings_identify_radiusLabel", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Hold to keep the direction on 15° steps.
+        ///   Looks up a localized string similar to Identify tool settings.
         /// </summary>
-        public static string sketchBar_snapping_tipSteps {
+        public static string settings_identifyHeader {
             get {
-                return ResourceManager.GetString("sketchBar_snapping_tipSteps", resourceCulture);
+                return ResourceManager.GetString("settings_identifyHeader", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Type a length, angle or bearing; next value; clear.
+        ///   Looks up a localized string similar to Write lat/long values inside the map.
         /// </summary>
-        public static string sketchBar_snapping_tipType {
+        public static string settings_mapDisplay_gridInnerValues {
             get {
-                return ResourceManager.GetString("sketchBar_snapping_tipType", resourceCulture);
+                return ResourceManager.GetString("settings_mapDisplay_gridInnerValues", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Finish; take back the last point.
+        ///   Looks up a localized string similar to Number the grid subdivisions.
         /// </summary>
-        public static string sketchBar_snapping_tipFinish {
+        public static string settings_mapDisplay_gridLabelSubdivisions {
             get {
-                return ResourceManager.GetString("sketchBar_snapping_tipFinish", resourceCulture);
+                return ResourceManager.GetString("settings_mapDisplay_gridLabelSubdivisions", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Undo; redo.
+        ///   Looks up a localized string similar to Mark lat/long subdivisions with ticks.
         /// </summary>
-        public static string sketchBar_snapping_tipUndo {
+        public static string settings_mapDisplay_gridTicks {
             get {
-                return ResourceManager.GetString("sketchBar_snapping_tipUndo", resourceCulture);
+                return ResourceManager.GetString("settings_mapDisplay_gridTicks", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Guides: while drawing, right-click a line and choose “Guides from this line” for its extension, perpendicular and parallel..
+        ///   Looks up a localized string similar to Write grid values on the side edges vertically.
         /// </summary>
-        public static string sketchBar_snapping_tipFooter {
+        public static string settings_mapDisplay_gridVerticalSideValues {
             get {
-                return ResourceManager.GetString("sketchBar_snapping_tipFooter", resourceCulture);
+                return ResourceManager.GetString("settings_mapDisplay_gridVerticalSideValues", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Drag to move the bar. Double-click to put it back..
+        ///   Looks up a localized string similar to Show base map tile borders.
         /// </summary>
-        public static string sketchBar_move_tip {
+        public static string settings_mapDisplay_showTileBorder {
             get {
-                return ResourceManager.GetString("sketchBar_move_tip", resourceCulture);
+                return ResourceManager.GetString("settings_mapDisplay_showTileBorder", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Put the bar back in its place.
+        ///   Looks up a localized string similar to Map display.
         /// </summary>
-        public static string sketchBar_move_reset {
+        public static string settings_mapDisplayHeader {
             get {
-                return ResourceManager.GetString("sketchBar_move_reset", resourceCulture);
+                return ResourceManager.GetString("settings_mapDisplayHeader", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Details: Current Point, Multi part, Spatial Reference System, Measurement.
+        ///   Looks up a localized string similar to Server connection settings.
         /// </summary>
-        public static string sketchBar_details {
+        public static string settings_serverConnection {
             get {
-                return ResourceManager.GetString("sketchBar_details", resourceCulture);
+                return ResourceManager.GetString("settings_serverConnection", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zoom steps per level:.
+        /// </summary>
+        public static string settings_zoom_stepsPerLevel {
+            get {
+                return ResourceManager.GetString("settings_zoom_stepsPerLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 = snap to standard map levels (crispest); higher values give smoother zooming..
+        /// </summary>
+        public static string settings_zoom_stepsPerLevelHint {
+            get {
+                return ResourceManager.GetString("settings_zoom_stepsPerLevelHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zoom.
+        /// </summary>
+        public static string settings_zoomHeader {
+            get {
+                return ResourceManager.GetString("settings_zoomHeader", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Length and angle box.
         /// </summary>
@@ -8528,7 +9374,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_aids_cursorBox", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Shows the length, angle and bearing beside the point. Press L, A or B and type a value; Enter places the point.
         /// </summary>
@@ -8537,7 +9383,43 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_aids_cursorBox_tip", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guides.
+        /// </summary>
+        public static string sketchBar_aids_guides {
+            get {
+                return ResourceManager.GetString("sketchBar_aids_guides", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Extension, perpendicular and parallel guides, 15° steps with Shift, and guides from a line you pick by right click.
+        /// </summary>
+        public static string sketchBar_aids_guides_tip {
+            get {
+                return ResourceManager.GetString("sketchBar_aids_guides_tip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drawing aids.
+        /// </summary>
+        public static string sketchBar_aids_header {
+            get {
+                return ResourceManager.GetString("sketchBar_aids_header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Details: Current Point, Multi part, Spatial Reference System, Measurement.
+        /// </summary>
+        public static string sketchBar_details {
+            get {
+                return ResourceManager.GetString("sketchBar_details", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Extension.
         /// </summary>
@@ -8546,7 +9428,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_guide_extension", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Parallel.
         /// </summary>
@@ -8555,7 +9437,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_guide_parallel", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Perpendicular.
         /// </summary>
@@ -8564,7 +9446,25 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_guide_perpendicular", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Put the bar back in its place.
+        /// </summary>
+        public static string sketchBar_move_reset {
+            get {
+                return ResourceManager.GetString("sketchBar_move_reset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drag to move the bar. Double-click to put it back..
+        /// </summary>
+        public static string sketchBar_move_tip {
+            get {
+                return ResourceManager.GetString("sketchBar_move_tip", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Edge.
         /// </summary>
@@ -8573,7 +9473,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_snapping_kind_edge", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Line end.
         /// </summary>
@@ -8582,7 +9482,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_snapping_kind_end", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Intersection.
         /// </summary>
@@ -8591,7 +9491,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_snapping_kind_intersection", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Midpoint.
         /// </summary>
@@ -8600,7 +9500,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_snapping_kind_midpoint", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Perpendicular.
         /// </summary>
@@ -8609,7 +9509,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_snapping_kind_perpendicular", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Vertex.
         /// </summary>
@@ -8618,7 +9518,16 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_snapping_kind_vertex", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Snap to.
+        /// </summary>
+        public static string sketchBar_snapping_kinds {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_kinds", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Layers to snap to.
         /// </summary>
@@ -8627,7 +9536,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_snapping_layers", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to No visible vector layer to snap to.
         /// </summary>
@@ -8636,7 +9545,88 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_snapping_noLayers", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Snapping.
+        /// </summary>
+        public static string sketchBar_snapping_settingsHeader {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_settingsHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finish; take back the last point.
+        /// </summary>
+        public static string sketchBar_snapping_tipFinish {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_tipFinish", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guides: while drawing, right-click a line and choose “Guides from this line” for its extension, perpendicular and parallel..
+        /// </summary>
+        public static string sketchBar_snapping_tipFooter {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_tipFooter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hold to place a point without snapping.
+        /// </summary>
+        public static string sketchBar_snapping_tipPause {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_tipPause", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hold to keep the direction on 15° steps.
+        /// </summary>
+        public static string sketchBar_snapping_tipSteps {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_tipSteps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Near an existing feature, a new or moved point jumps onto it, and a marker shows what it found; each kind&apos;s marker is beside its name here. When two are close, the one higher in the list wins. Only the layers ticked below are used..
+        /// </summary>
+        public static string sketchBar_snapping_tipText {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_tipText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How snapping works.
+        /// </summary>
+        public static string sketchBar_snapping_tipTitle {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_tipTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type a length, angle or bearing; next value; clear.
+        /// </summary>
+        public static string sketchBar_snapping_tipType {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_tipType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo; redo.
+        /// </summary>
+        public static string sketchBar_snapping_tipUndo {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_tipUndo", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Snap to edges.
         /// </summary>
@@ -8645,7 +9635,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_snapping_toEdges", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Snap to line ends.
         /// </summary>
@@ -8654,43 +9644,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_snapping_toEnds", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Snap to intersections.
-        /// </summary>
-        public static string sketchBar_snapping_toIntersections {
-            get {
-                return ResourceManager.GetString("sketchBar_snapping_toIntersections", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Snap to midpoints.
-        /// </summary>
-        public static string sketchBar_snapping_toMidpoints {
-            get {
-                return ResourceManager.GetString("sketchBar_snapping_toMidpoints", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Snap to perpendicular points.
-        /// </summary>
-        public static string sketchBar_snapping_toPerpendiculars {
-            get {
-                return ResourceManager.GetString("sketchBar_snapping_toPerpendiculars", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Snap to vertices.
-        /// </summary>
-        public static string sketchBar_snapping_toVertices {
-            get {
-                return ResourceManager.GetString("sketchBar_snapping_toVertices", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Snap to features (hold Ctrl to place a point freely).
         /// </summary>
@@ -8699,7 +9653,34 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_snapping_toggle", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Snap to intersections.
+        /// </summary>
+        public static string sketchBar_snapping_toIntersections {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_toIntersections", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Snap distance (pixels).
+        /// </summary>
+        public static string sketchBar_snapping_toleranceLabel {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_toleranceLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Snap to midpoints.
+        /// </summary>
+        public static string sketchBar_snapping_toMidpoints {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_toMidpoints", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Too many features in view to snap to. Zoom in..
         /// </summary>
@@ -8708,9 +9689,27 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sketchBar_snapping_tooMany", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Draw Point.
+        ///   Looks up a localized string similar to Snap to perpendicular points.
+        /// </summary>
+        public static string sketchBar_snapping_toPerpendiculars {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_toPerpendiculars", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Snap to vertices.
+        /// </summary>
+        public static string sketchBar_snapping_toVertices {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_toVertices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Draw point.
         /// </summary>
         public static string sketchBar_title_drawPoint {
             get {
@@ -8719,7 +9718,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Draw Polygon.
+        ///   Looks up a localized string similar to Draw polygon.
         /// </summary>
         public static string sketchBar_title_drawPolygon {
             get {
@@ -8728,7 +9727,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Draw Line.
+        ///   Looks up a localized string similar to Draw line.
         /// </summary>
         public static string sketchBar_title_drawPolyline {
             get {
@@ -8737,7 +9736,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Draw Rectangle.
+        ///   Looks up a localized string similar to Draw rectangle.
         /// </summary>
         public static string sketchBar_title_drawRectangle {
             get {
@@ -8755,7 +9754,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Measuring Area.
+        ///   Looks up a localized string similar to Measuring area.
         /// </summary>
         public static string sketchBar_title_measureArea {
             get {
@@ -8764,11 +9763,92 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Measuring Length.
+        ///   Looks up a localized string similar to Measuring length.
         /// </summary>
         public static string sketchBar_title_measureLength {
             get {
                 return ResourceManager.GetString("sketchBar_title_measureLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Above.
+        /// </summary>
+        public static string sldEditor_anchor_above {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_above", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Above left.
+        /// </summary>
+        public static string sldEditor_anchor_aboveLeft {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_aboveLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Above right.
+        /// </summary>
+        public static string sldEditor_anchor_aboveRight {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_aboveRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Below.
+        /// </summary>
+        public static string sldEditor_anchor_below {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_below", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Below left.
+        /// </summary>
+        public static string sldEditor_anchor_belowLeft {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_belowLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Below right.
+        /// </summary>
+        public static string sldEditor_anchor_belowRight {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_belowRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On the point.
+        /// </summary>
+        public static string sldEditor_anchor_centre {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_centre", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Left.
+        /// </summary>
+        public static string sldEditor_anchor_left {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_left", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Right.
+        /// </summary>
+        public static string sldEditor_anchor_right {
+            get {
+                return ResourceManager.GetString("sldEditor_anchor_right", resourceCulture);
             }
         }
         
@@ -8827,7 +9907,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add Rule.
+        ///   Looks up a localized string similar to Add rule.
         /// </summary>
         public static string sldEditor_common_addRule {
             get {
@@ -8836,7 +9916,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SLD Style Editor.
+        ///   Looks up a localized string similar to SLD style editor.
         /// </summary>
         public static string sldEditor_common_editorTitle {
             get {
@@ -8854,7 +9934,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Export SLD to File.
+        ///   Looks up a localized string similar to Export SLD to file.
         /// </summary>
         public static string sldEditor_common_exportTooltip {
             get {
@@ -8872,7 +9952,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Geometry Property:.
+        ///   Looks up a localized string similar to Geometry property:.
         /// </summary>
         public static string sldEditor_common_geometryProperty {
             get {
@@ -8890,7 +9970,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Import SLD from File.
+        ///   Looks up a localized string similar to Import SLD from file.
         /// </summary>
         public static string sldEditor_common_importTooltip {
             get {
@@ -8899,7 +9979,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Layer Name:.
+        ///   Looks up a localized string similar to Layer name:.
         /// </summary>
         public static string sldEditor_common_layerName {
             get {
@@ -8935,7 +10015,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Scale Range.
+        ///   Looks up a localized string similar to Scale range.
         /// </summary>
         public static string sldEditor_common_scaleRange {
             get {
@@ -8944,7 +10024,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Style Name:.
+        ///   Looks up a localized string similar to Style name:.
         /// </summary>
         public static string sldEditor_common_styleName {
             get {
@@ -8953,7 +10033,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Style Title:.
+        ///   Looks up a localized string similar to Style title:.
         /// </summary>
         public static string sldEditor_common_styleTitle {
             get {
@@ -8971,7 +10051,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to XML Preview.
+        ///   Looks up a localized string similar to XML preview.
         /// </summary>
         public static string sldEditor_common_xmlPreview {
             get {
@@ -9025,6 +10105,42 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add a field.
+        /// </summary>
+        public static string sldEditor_field_addField {
+            get {
+                return ResourceManager.GetString("sldEditor_field_addField", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Always show (may overlap other labels).
+        /// </summary>
+        public static string sldEditor_field_allowOverlap {
+            get {
+                return ResourceManager.GetString("sldEditor_field_allowOverlap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Position.
+        /// </summary>
+        public static string sldEditor_field_anchor {
+            get {
+                return ResourceManager.GetString("sldEditor_field_anchor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose the position automatically.
+        /// </summary>
+        public static string sldEditor_field_autoPosition {
+            get {
+                return ResourceManager.GetString("sldEditor_field_autoPosition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Bold.
         /// </summary>
         public static string sldEditor_field_bold {
@@ -9070,6 +10186,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Turn labels along lines.
+        /// </summary>
+        public static string sldEditor_field_followLine {
+            get {
+                return ResourceManager.GetString("sldEditor_field_followLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Font.
         /// </summary>
         public static string sldEditor_field_font {
@@ -9084,213 +10209,6 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string sldEditor_field_geometryDefault {
             get {
                 return ResourceManager.GetString("sldEditor_field_geometryDefault", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Placement.
-        /// </summary>
-        public static string sldEditor_section_placement {
-            get {
-                return ResourceManager.GetString("sldEditor_section_placement", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Choose the position automatically.
-        /// </summary>
-        public static string sldEditor_field_autoPosition {
-            get {
-                return ResourceManager.GetString("sldEditor_field_autoPosition", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Position.
-        /// </summary>
-        public static string sldEditor_field_anchor {
-            get {
-                return ResourceManager.GetString("sldEditor_field_anchor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Above left.
-        /// </summary>
-        public static string sldEditor_anchor_aboveLeft {
-            get {
-                return ResourceManager.GetString("sldEditor_anchor_aboveLeft", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Above.
-        /// </summary>
-        public static string sldEditor_anchor_above {
-            get {
-                return ResourceManager.GetString("sldEditor_anchor_above", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Above right.
-        /// </summary>
-        public static string sldEditor_anchor_aboveRight {
-            get {
-                return ResourceManager.GetString("sldEditor_anchor_aboveRight", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Left.
-        /// </summary>
-        public static string sldEditor_anchor_left {
-            get {
-                return ResourceManager.GetString("sldEditor_anchor_left", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to On the point.
-        /// </summary>
-        public static string sldEditor_anchor_centre {
-            get {
-                return ResourceManager.GetString("sldEditor_anchor_centre", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Right.
-        /// </summary>
-        public static string sldEditor_anchor_right {
-            get {
-                return ResourceManager.GetString("sldEditor_anchor_right", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Below left.
-        /// </summary>
-        public static string sldEditor_anchor_belowLeft {
-            get {
-                return ResourceManager.GetString("sldEditor_anchor_belowLeft", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Below.
-        /// </summary>
-        public static string sldEditor_anchor_below {
-            get {
-                return ResourceManager.GetString("sldEditor_anchor_below", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Below right.
-        /// </summary>
-        public static string sldEditor_anchor_belowRight {
-            get {
-                return ResourceManager.GetString("sldEditor_anchor_belowRight", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Offset.
-        /// </summary>
-        public static string sldEditor_field_offset {
-            get {
-                return ResourceManager.GetString("sldEditor_field_offset", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to If taken, try the other sides.
-        /// </summary>
-        public static string sldEditor_field_tryOtherSides {
-            get {
-                return ResourceManager.GetString("sldEditor_field_tryOtherSides", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Turn labels along lines.
-        /// </summary>
-        public static string sldEditor_field_followLine {
-            get {
-                return ResourceManager.GetString("sldEditor_field_followLine", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Space around.
-        /// </summary>
-        public static string sldEditor_field_spaceAround {
-            get {
-                return ResourceManager.GetString("sldEditor_field_spaceAround", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Priority field.
-        /// </summary>
-        public static string sldEditor_field_priorityField {
-            get {
-                return ResourceManager.GetString("sldEditor_field_priorityField", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Larger features first.
-        /// </summary>
-        public static string sldEditor_field_priorityWatermark {
-            get {
-                return ResourceManager.GetString("sldEditor_field_priorityWatermark", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Same text no closer than.
-        /// </summary>
-        public static string sldEditor_field_repeatDistance {
-            get {
-                return ResourceManager.GetString("sldEditor_field_repeatDistance", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Always show (may overlap other labels).
-        /// </summary>
-        public static string sldEditor_field_allowOverlap {
-            get {
-                return ResourceManager.GetString("sldEditor_field_allowOverlap", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add a field.
-        /// </summary>
-        public static string sldEditor_field_addField {
-            get {
-                return ResourceManager.GetString("sldEditor_field_addField", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to For more than one field, write each in braces: {number} / {line}. Write \n for a new line.
-        /// </summary>
-        public static string sldEditor_field_labelTextHint {
-            get {
-                return ResourceManager.GetString("sldEditor_field_labelTextHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Wrap at.
-        /// </summary>
-        public static string sldEditor_field_wrapWidth {
-            get {
-                return ResourceManager.GetString("sldEditor_field_wrapWidth", resourceCulture);
             }
         }
         
@@ -9340,11 +10258,56 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to For more than one field, write each in braces: {number} / {line}. Write \n for a new line.
+        /// </summary>
+        public static string sldEditor_field_labelTextHint {
+            get {
+                return ResourceManager.GetString("sldEditor_field_labelTextHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offset.
+        /// </summary>
+        public static string sldEditor_field_offset {
+            get {
+                return ResourceManager.GetString("sldEditor_field_offset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Opacity.
         /// </summary>
         public static string sldEditor_field_opacity {
             get {
                 return ResourceManager.GetString("sldEditor_field_opacity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Priority field.
+        /// </summary>
+        public static string sldEditor_field_priorityField {
+            get {
+                return ResourceManager.GetString("sldEditor_field_priorityField", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Larger features first.
+        /// </summary>
+        public static string sldEditor_field_priorityWatermark {
+            get {
+                return ResourceManager.GetString("sldEditor_field_priorityWatermark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Same text no closer than.
+        /// </summary>
+        public static string sldEditor_field_repeatDistance {
+            get {
+                return ResourceManager.GetString("sldEditor_field_repeatDistance", resourceCulture);
             }
         }
         
@@ -9376,11 +10339,38 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Space around.
+        /// </summary>
+        public static string sldEditor_field_spaceAround {
+            get {
+                return ResourceManager.GetString("sldEditor_field_spaceAround", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If taken, try the other sides.
+        /// </summary>
+        public static string sldEditor_field_tryOtherSides {
+            get {
+                return ResourceManager.GetString("sldEditor_field_tryOtherSides", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Width.
         /// </summary>
         public static string sldEditor_field_width {
             get {
                 return ResourceManager.GetString("sldEditor_field_width", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wrap at.
+        /// </summary>
+        public static string sldEditor_field_wrapWidth {
+            get {
+                return ResourceManager.GetString("sldEditor_field_wrapWidth", resourceCulture);
             }
         }
         
@@ -9444,6 +10434,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string sldEditor_filter_value {
             get {
                 return ResourceManager.GetString("sldEditor_filter_value", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saved in the style for other programs, such as GeoServer. Maptor always draws the layer&apos;s own geometry..
+        /// </summary>
+        public static string sldEditor_geometry_hint {
+            get {
+                return ResourceManager.GetString("sldEditor_geometry_hint", resourceCulture);
             }
         }
         
@@ -9646,7 +10645,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add Entry.
+        ///   Looks up a localized string similar to Add entry.
         /// </summary>
         public static string sldEditor_raster_addEntry {
             get {
@@ -9664,7 +10663,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Color Map.
+        ///   Looks up a localized string similar to Color map.
         /// </summary>
         public static string sldEditor_raster_colorMap {
             get {
@@ -9709,7 +10708,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Remove Entry.
+        ///   Looks up a localized string similar to Remove entry.
         /// </summary>
         public static string sldEditor_raster_removeEntry {
             get {
@@ -9889,7 +10888,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The zoomed-in limit must be smaller than the zoomed-out limit, or the rule is never drawn..
+        ///   Looks up a localized string similar to The max scale must be larger than the min scale, or the rule is never drawn..
         /// </summary>
         public static string sldEditor_scale_inverted {
             get {
@@ -9898,7 +10897,25 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Zoomed-out limit.
+        ///   Looks up a localized string similar to level.
+        /// </summary>
+        public static string sldEditor_scale_level {
+            get {
+                return ResourceManager.GetString("sldEditor_scale_level", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Map now: level {0}, scale 1:{1} (about 1:{2} on the ground at the map centre).
+        /// </summary>
+        public static string sldEditor_scale_mapNow {
+            get {
+                return ResourceManager.GetString("sldEditor_scale_mapNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Min scale.
         /// </summary>
         public static string sldEditor_scale_maxLabel {
             get {
@@ -9907,7 +10924,16 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Zoomed-in limit.
+        ///   Looks up a localized string similar to The scale here is the Web Mercator scale of the map, the same at every latitude. The scale bar shows the ground scale under the pointer, a different number away from the equator. A zoom level means the same everywhere..
+        /// </summary>
+        public static string sldEditor_scale_mercatorNote {
+            get {
+                return ResourceManager.GetString("sldEditor_scale_mercatorNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Max scale.
         /// </summary>
         public static string sldEditor_scale_minLabel {
             get {
@@ -9923,52 +10949,43 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("sldEditor_scale_noLimit", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to level.
-        /// </summary>
-        public static string sldEditor_scale_level {
-            get {
-                return ResourceManager.GetString("sldEditor_scale_level", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Map now: level {0}, scale 1:{1} (about 1:{2} on the ground at the map centre).
-        /// </summary>
-        public static string sldEditor_scale_mapNow {
-            get {
-                return ResourceManager.GetString("sldEditor_scale_mapNow", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The scale here is the Web Mercator scale of the map, the same at every latitude. The scale bar shows the ground scale under the pointer, a different number away from the equator. A zoom level means the same everywhere..
-        /// </summary>
-        public static string sldEditor_scale_mercatorNote {
-            get {
-                return ResourceManager.GetString("sldEditor_scale_mercatorNote", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Use as zoomed-out limit.
+        ///   Looks up a localized string similar to Use as min scale.
         /// </summary>
         public static string sldEditor_scale_useAsMax {
             get {
                 return ResourceManager.GetString("sldEditor_scale_useAsMax", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Use as zoomed-in limit.
+        ///   Looks up a localized string similar to Use as max scale.
         /// </summary>
         public static string sldEditor_scale_useAsMin {
             get {
                 return ResourceManager.GetString("sldEditor_scale_useAsMin", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use the current zoom.
+        /// </summary>
+        public static string sldEditor_scale_useCurrentZoom {
+            get {
+                return ResourceManager.GetString("sldEditor_scale_useCurrentZoom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Advanced.
+        /// </summary>
+        public static string sldEditor_section_advanced {
+            get {
+                return ResourceManager.GetString("sldEditor_section_advanced", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Ends and corners.
         /// </summary>
@@ -10020,6 +11037,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string sldEditor_section_pattern {
             get {
                 return ResourceManager.GetString("sldEditor_section_pattern", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Placement.
+        /// </summary>
+        public static string sldEditor_section_placement {
+            get {
+                return ResourceManager.GetString("sldEditor_section_placement", resourceCulture);
             }
         }
         
@@ -10155,6 +11181,177 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string sldEditor_tab_symbology {
             get {
                 return ResourceManager.GetString("sldEditor_tab_symbology", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A rule can draw each feature with several symbols, for example a wide dark line with a narrower light line over it: a road with an edge. Only the kinds this layer&apos;s geometry can draw are offered..
+        /// </summary>
+        public static string sldEditor_tip_add_text {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_add_text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Symbols in a rule.
+        /// </summary>
+        public static string sldEditor_tip_add_title {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_add_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Both show on wide lines; on a line of 1 or 2 px they make no visible difference..
+        /// </summary>
+        public static string sldEditor_tip_ends_footer {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_ends_footer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line ends shape the two ends of each dash: Flat cuts them straight, Round rounds them. Corners set how the line turns at a bend: Sharp, Round or Bevelled..
+        /// </summary>
+        public static string sldEditor_tip_ends_text {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_ends_text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A feature is drawn by every rule it matches. To give each group one style, make the conditions exclude each other..
+        /// </summary>
+        public static string sldEditor_tip_filter_footer {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_filter_footer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pick a field, a comparison and a value: the rule then draws only the features that match. Leave the box unticked to draw every feature. For example:.
+        /// </summary>
+        public static string sldEditor_tip_filter_text {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_filter_text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Draw only some features.
+        /// </summary>
+        public static string sldEditor_tip_filter_title {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_filter_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Large towns only.
+        /// </summary>
+        public static string sldEditor_tip_filter_towns {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_filter_towns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only the 400 kV lines.
+        /// </summary>
+        public static string sldEditor_tip_filter_voltage {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_filter_voltage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lengths count in line widths: on a line 3 px wide, a dash of 8 is 24 px long..
+        /// </summary>
+        public static string sldEditor_tip_pattern_footer {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_pattern_footer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type numbers in pairs: the length of a dash, then the gap after it. With four or more numbers the dashes can differ. An empty box draws a solid line. Click an example to use it..
+        /// </summary>
+        public static string sldEditor_tip_pattern_text {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_pattern_text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Writing a dash pattern.
+        /// </summary>
+        public static string sldEditor_tip_pattern_title {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_pattern_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Long and short.
+        /// </summary>
+        public static string sldEditor_tip_pattern_twoDashes {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_pattern_twoDashes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to City (level 14).
+        /// </summary>
+        public static string sldEditor_tip_scale_city {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_scale_city", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Country (level 6).
+        /// </summary>
+        public static string sldEditor_tip_scale_country {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_scale_country", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Province (level 10).
+        /// </summary>
+        public static string sldEditor_tip_scale_province {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_scale_province", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Streets (level 17).
+        /// </summary>
+        public static string sldEditor_tip_scale_streets {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_scale_streets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The rule draws only between the two limits. Type a limit as a scale or as a zoom level and the other box follows; leave it empty for no limit. The scales of a few levels:.
+        /// </summary>
+        public static string sldEditor_tip_scale_text {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_scale_text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zoom range of a rule.
+        /// </summary>
+        public static string sldEditor_tip_scale_title {
+            get {
+                return ResourceManager.GetString("sldEditor_tip_scale_title", resourceCulture);
             }
         }
         
@@ -10492,7 +11689,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Northern Hemisphere.
+        ///   Looks up a localized string similar to Northern hemisphere.
         /// </summary>
         public static string srs_northernHemisphere {
             get {
@@ -10501,7 +11698,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Southern Hemisphere.
+        ///   Looks up a localized string similar to Southern hemisphere.
         /// </summary>
         public static string srs_southernHemisphere {
             get {
@@ -10555,7 +11752,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to UTM Zone.
+        ///   Looks up a localized string similar to UTM zone.
         /// </summary>
         public static string srs_utmZone_full {
             get {
@@ -10663,7 +11860,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Lime Green.
+        ///   Looks up a localized string similar to Lime green.
         /// </summary>
         public static string textMarker_color_limeGreen {
             get {
@@ -11455,65 +12652,2171 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Attribute Table.
+        ///   Looks up a localized string similar to Cancel.
         /// </summary>
-        public static string common_header_attributeTable {
+        public static string topology_check_cancel {
             get {
-                return ResourceManager.GetString("common_header_attributeTable", resourceCulture);
+                return ResourceManager.GetString("topology_check_cancel", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Base Maps.
+        ///   Looks up a localized string similar to Cancelled: the previous results are kept..
         /// </summary>
-        public static string common_header_baseMaps {
+        public static string topology_check_cancelled {
             get {
-                return ResourceManager.GetString("common_header_baseMaps", resourceCulture);
+                return ResourceManager.GetString("topology_check_cancelled", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Drawings.
+        ///   Looks up a localized string similar to Data.
         /// </summary>
-        public static string common_header_drawingLegend {
+        public static string topology_check_dataLabel {
             get {
-                return ResourceManager.GetString("common_header_drawingLegend", resourceCulture);
+                return ResourceManager.GetString("topology_check_dataLabel", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Layers.
+        ///   Looks up a localized string similar to {0} issues in {1} features.
         /// </summary>
-        public static string common_header_layerLegend {
+        public static string topology_check_done {
             get {
-                return ResourceManager.GetString("common_header_layerLegend", resourceCulture);
+                return ResourceManager.GetString("topology_check_done", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Invalid Email Address.
+        ///   Looks up a localized string similar to This check reads {0} features and may take a while; the map extent is quicker..
         /// </summary>
-        public static string message_validation_invalidEmail {
+        public static string topology_check_largeScope {
             get {
-                return ResourceManager.GetString("message_validation_invalidEmail", resourceCulture);
+                return ResourceManager.GetString("topology_check_largeScope", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cannot be null or empty.
+        ///   Looks up a localized string similar to Layer.
         /// </summary>
-        public static string message_validation_nullOrEmptyString {
+        public static string topology_check_layerLabel {
             get {
-                return ResourceManager.GetString("message_validation_nullOrEmptyString", resourceCulture);
+                return ResourceManager.GetString("topology_check_layerLabel", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unknown Exception.
+        ///   Looks up a localized string similar to Live: map extent or selection only.
         /// </summary>
-        public static string message_validation_unknownError {
+        public static string topology_check_layerLive {
             get {
-                return ResourceManager.GetString("message_validation_unknownError", resourceCulture);
+                return ResourceManager.GetString("topology_check_layerLive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to loaded.
+        /// </summary>
+        public static string topology_check_layerLoaded {
+            get {
+                return ResourceManager.GetString("topology_check_layerLoaded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to not loaded: its rules are skipped.
+        /// </summary>
+        public static string topology_check_layerNotLoaded {
+            get {
+                return ResourceManager.GetString("topology_check_layerNotLoaded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Layers the rules need.
+        /// </summary>
+        public static string topology_check_layersTitle {
+            get {
+                return ResourceManager.GetString("topology_check_layersTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A Live layer holds only what is in view: check the map extent or a selection, or switch the layer to Cache..
+        /// </summary>
+        public static string topology_check_liveNeedsPartialScope {
+            get {
+                return ResourceManager.GetString("topology_check_liveNeedsPartialScope", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No rule is on: in Topology rules, turn on the rules to check..
+        /// </summary>
+        public static string topology_check_noRules {
+            get {
+                return ResourceManager.GetString("topology_check_noRules", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select features of this layer on the map first..
+        /// </summary>
+        public static string topology_check_noSelection {
+            get {
+                return ResourceManager.GetString("topology_check_noSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking: {2} … {0} of {1} rules.
+        /// </summary>
+        public static string topology_check_progress {
+            get {
+                return ResourceManager.GetString("topology_check_progress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading the layers….
+        /// </summary>
+        public static string topology_check_reading {
+            get {
+                return ResourceManager.GetString("topology_check_reading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Read the layers again.
+        /// </summary>
+        public static string topology_check_refresh {
+            get {
+                return ResourceManager.GetString("topology_check_refresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} rules of «{1}».
+        /// </summary>
+        public static string topology_check_rules {
+            get {
+                return ResourceManager.GetString("topology_check_rules", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rules.
+        /// </summary>
+        public static string topology_check_rulesLabel {
+            get {
+                return ResourceManager.GetString("topology_check_rulesLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check.
+        /// </summary>
+        public static string topology_check_run {
+            get {
+                return ResourceManager.GetString("topology_check_run", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Map extent.
+        /// </summary>
+        public static string topology_check_scopeExtent {
+            get {
+                return ResourceManager.GetString("topology_check_scopeExtent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selected features.
+        /// </summary>
+        public static string topology_check_scopeFeatures {
+            get {
+                return ResourceManager.GetString("topology_check_scopeFeatures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One layer.
+        /// </summary>
+        public static string topology_check_scopeLayer {
+            get {
+                return ResourceManager.GetString("topology_check_scopeLayer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Whole data.
+        /// </summary>
+        public static string topology_check_scopeWholeData {
+            get {
+                return ResourceManager.GetString("topology_check_scopeWholeData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A setting in the Rules panel cannot be used; correct it or reset all..
+        /// </summary>
+        public static string topology_check_settingsInvalid {
+            get {
+                return ResourceManager.GetString("topology_check_settingsInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Layers that are not loaded are skipped, with their rules..
+        /// </summary>
+        public static string topology_check_someNotLoaded {
+            get {
+                return ResourceManager.GetString("topology_check_someNotLoaded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What to check.
+        /// </summary>
+        public static string topology_check_whatTitle {
+            get {
+                return ResourceManager.GetString("topology_check_whatTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Features.
+        /// </summary>
+        public static string topology_export_features {
+            get {
+                return ResourceManager.GetString("topology_export_features", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kind.
+        /// </summary>
+        public static string topology_export_kind {
+            get {
+                return ResourceManager.GetString("topology_export_kind", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Location (longitude, latitude).
+        /// </summary>
+        public static string topology_export_location {
+            get {
+                return ResourceManager.GetString("topology_export_location", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rule.
+        /// </summary>
+        public static string topology_export_rule {
+            get {
+                return ResourceManager.GetString("topology_export_rule", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Issue.
+        /// </summary>
+        public static string topology_export_sentence {
+            get {
+                return ResourceManager.GetString("topology_export_sentence", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Severity.
+        /// </summary>
+        public static string topology_export_severity {
+            get {
+                return ResourceManager.GetString("topology_export_severity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Value.
+        /// </summary>
+        public static string topology_export_value {
+            get {
+                return ResourceManager.GetString("topology_export_value", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apply.
+        /// </summary>
+        public static string topology_fix_apply {
+            get {
+                return ResourceManager.GetString("topology_fix_apply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        public static string topology_fix_cancel {
+            get {
+                return ResourceManager.GetString("topology_fix_cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose which one stays:.
+        /// </summary>
+        public static string topology_fix_choose {
+            get {
+                return ResourceManager.GetString("topology_fix_choose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cut the shared area out of {0}; {1} stays as it is..
+        /// </summary>
+        public static string topology_fix_cutOverlap_cutFrom {
+            get {
+                return ResourceManager.GetString("topology_fix_cutOverlap_cutFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep {0}; delete {1}..
+        /// </summary>
+        public static string topology_fix_deleteDuplicateLines_keep {
+            get {
+                return ResourceManager.GetString("topology_fix_deleteDuplicateLines_keep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep {0}; delete {1}..
+        /// </summary>
+        public static string topology_fix_deleteDuplicatePoints_keep {
+            get {
+                return ResourceManager.GetString("topology_fix_deleteDuplicatePoints_keep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep {0}; delete {1}..
+        /// </summary>
+        public static string topology_fix_deleteDuplicatePolygons_keep {
+            get {
+                return ResourceManager.GetString("topology_fix_deleteDuplicatePolygons_keep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking the fix….
+        /// </summary>
+        public static string topology_fix_evaluating {
+            get {
+                return ResourceManager.GetString("topology_fix_evaluating", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is extended {1} straight on, until it reaches {2}..
+        /// </summary>
+        public static string topology_fix_extendUndershoot_extendAlong {
+            get {
+                return ResourceManager.GetString("topology_fix_extendUndershoot_extendAlong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} gets a new {1} end segment to the nearest point of {2}..
+        /// </summary>
+        public static string topology_fix_extendUndershoot_joinNearest {
+            get {
+                return ResourceManager.GetString("topology_fix_extendUndershoot_joinNearest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The fix could not be applied: {0}.
+        /// </summary>
+        public static string topology_fix_failed {
+            get {
+                return ResourceManager.GetString("topology_fix_failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add the empty space to {0}..
+        /// </summary>
+        public static string topology_fix_giveGap_takeGap {
+            get {
+                return ResourceManager.GetString("topology_fix_giveGap_takeGap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Widen {0} to meet {1}, filling the sliver..
+        /// </summary>
+        public static string topology_fix_giveGap_takeSliver {
+            get {
+                return ResourceManager.GetString("topology_fix_giveGap_takeSliver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to fix pending.
+        /// </summary>
+        public static string topology_fix_pending {
+            get {
+                return ResourceManager.GetString("topology_fix_pending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fixes applied: {0}. Save the layers to keep them, then check again..
+        /// </summary>
+        public static string topology_fix_pendingFooter {
+            get {
+                return ResourceManager.GetString("topology_fix_pendingFooter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A fix was applied. Save the layer, then check again..
+        /// </summary>
+        public static string topology_fix_pendingNote {
+            get {
+                return ResourceManager.GetString("topology_fix_pendingNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {2} gets a new vertex at {0}, {1} from where it runs now..
+        /// </summary>
+        public static string topology_fix_pointOntoLine_insertLineVertex {
+            get {
+                return ResourceManager.GetString("topology_fix_pointOntoLine_insertLineVertex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A vertex of {2} moves {1} onto {0}..
+        /// </summary>
+        public static string topology_fix_pointOntoLine_moveLineVertex {
+            get {
+                return ResourceManager.GetString("topology_fix_pointOntoLine_moveLineVertex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} moves {1} onto {2}..
+        /// </summary>
+        public static string topology_fix_pointOntoLine_movePoint {
+            get {
+                return ResourceManager.GetString("topology_fix_pointOntoLine_movePoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preview.
+        /// </summary>
+        public static string topology_fix_preview {
+            get {
+                return ResourceManager.GetString("topology_fix_preview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No fix: the move would be {0}, more than the fix distance ({1}). Edit it by hand..
+        /// </summary>
+        public static string topology_fix_reason_beyondFixDistance {
+            get {
+                return ResourceManager.GetString("topology_fix_reason_beyondFixDistance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This fix deletes a feature, and features cannot be deleted here. Edit it by hand..
+        /// </summary>
+        public static string topology_fix_reason_cannotRemove {
+            get {
+                return ResourceManager.GetString("topology_fix_reason_cannotRemove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refused: the fix would cause “{0}” ({1})..
+        /// </summary>
+        public static string topology_fix_reason_createsIssue {
+            get {
+                return ResourceManager.GetString("topology_fix_reason_createsIssue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refused: the issue would still be there after the fix..
+        /// </summary>
+        public static string topology_fix_reason_doesNotResolve {
+            get {
+                return ResourceManager.GetString("topology_fix_reason_doesNotResolve", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No fix: a feature of this issue is no longer on the map..
+        /// </summary>
+        public static string topology_fix_reason_featureMissing {
+            get {
+                return ResourceManager.GetString("topology_fix_reason_featureMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You may not edit geometries..
+        /// </summary>
+        public static string topology_fix_reason_noPermission {
+            get {
+                return ResourceManager.GetString("topology_fix_reason_noPermission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Layer {0} cannot be edited here..
+        /// </summary>
+        public static string topology_fix_reason_notEditable {
+            get {
+                return ResourceManager.GetString("topology_fix_reason_notEditable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No fix: the place to fix is no longer where the check found it. Check again..
+        /// </summary>
+        public static string topology_fix_reason_notFound {
+            get {
+                return ResourceManager.GetString("topology_fix_reason_notFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No fix: nothing of {0} would be left..
+        /// </summary>
+        public static string topology_fix_reason_nothingLeft {
+            get {
+                return ResourceManager.GetString("topology_fix_reason_nothingLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The ends of {0} meet at one point (the longest move is {1})..
+        /// </summary>
+        public static string topology_fix_snapLineEnds_snap {
+            get {
+                return ResourceManager.GetString("topology_fix_snapLineEnds_snap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fix.
+        /// </summary>
+        public static string topology_fix_title {
+            get {
+                return ResourceManager.GetString("topology_fix_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is cut back by {1} so that it ends on {2}..
+        /// </summary>
+        public static string topology_fix_trimOvershoot_trim {
+            get {
+                return ResourceManager.GetString("topology_fix_trimOvershoot_trim", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Correct data.
+        /// </summary>
+        public static string topology_guide_correct {
+            get {
+                return ResourceManager.GetString("topology_guide_correct", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Topology.
+        /// </summary>
+        public static string topology_guide_title {
+            get {
+                return ResourceManager.GetString("topology_guide_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to allowed {0} m.
+        /// </summary>
+        public static string topology_issues_allowed {
+            get {
+                return ResourceManager.GetString("topology_issues_allowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All rules.
+        /// </summary>
+        public static string topology_issues_allRules {
+            get {
+                return ResourceManager.GetString("topology_issues_allRules", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All changes.
+        /// </summary>
+        public static string topology_issues_changeAll {
+            get {
+                return ResourceManager.GetString("topology_issues_changeAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gone since the last check.
+        /// </summary>
+        public static string topology_issues_changeGone {
+            get {
+                return ResourceManager.GetString("topology_issues_changeGone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New since the last check.
+        /// </summary>
+        public static string topology_issues_changeNew {
+            get {
+                return ResourceManager.GetString("topology_issues_changeNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Still there.
+        /// </summary>
+        public static string topology_issues_changeStillThere {
+            get {
+                return ResourceManager.GetString("topology_issues_changeStillThere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compares with the previous check of the same data.
+        /// </summary>
+        public static string topology_issues_changeTooltip {
+            get {
+                return ResourceManager.GetString("topology_issues_changeTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} errors.
+        /// </summary>
+        public static string topology_issues_errors {
+            get {
+                return ResourceManager.GetString("topology_issues_errors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export the list to Excel.
+        /// </summary>
+        public static string topology_issues_export {
+            get {
+                return ResourceManager.GetString("topology_issues_export", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checked {0} · {1} · {2} features.
+        /// </summary>
+        public static string topology_issues_header {
+            get {
+                return ResourceManager.GetString("topology_issues_header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} notices.
+        /// </summary>
+        public static string topology_issues_infos {
+            get {
+                return ResourceManager.GetString("topology_issues_infos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to new.
+        /// </summary>
+        public static string topology_issues_new {
+            get {
+                return ResourceManager.GetString("topology_issues_new", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run a check first..
+        /// </summary>
+        public static string topology_issues_noCheck {
+            get {
+                return ResourceManager.GetString("topology_issues_noCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No problems found in {0} features.
+        /// </summary>
+        public static string topology_issues_none {
+            get {
+                return ResourceManager.GetString("topology_issues_none", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to More than {0} issues: the map shows errors only.
+        /// </summary>
+        public static string topology_issues_overlayLimited {
+            get {
+                return ResourceManager.GetString("topology_issues_overlayLimited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search ids and sentences.
+        /// </summary>
+        public static string topology_issues_searchTooltip {
+            get {
+                return ResourceManager.GetString("topology_issues_searchTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Settings changed for this session.
+        /// </summary>
+        public static string topology_issues_settingsChanged {
+            get {
+                return ResourceManager.GetString("topology_issues_settingsChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show in attribute table.
+        /// </summary>
+        public static string topology_issues_showInTable {
+            get {
+                return ResourceManager.GetString("topology_issues_showInTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not checked (layer not loaded): {0}.
+        /// </summary>
+        public static string topology_issues_skipped {
+            get {
+                return ResourceManager.GetString("topology_issues_skipped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} warnings.
+        /// </summary>
+        public static string topology_issues_warnings {
+            get {
+                return ResourceManager.GetString("topology_issues_warnings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lines share {0}.
+        /// </summary>
+        public static string topology_kind_distinctLines_sharedStretch {
+            get {
+                return ResourceManager.GetString("topology_kind_distinctLines_sharedStretch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duplicate line.
+        /// </summary>
+        public static string topology_kind_distinctLines_wholeLine {
+            get {
+                return ResourceManager.GetString("topology_kind_distinctLines_wholeLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Points linked through each other, {0} across.
+        /// </summary>
+        public static string topology_kind_distinctPoints_chain {
+            get {
+                return ResourceManager.GetString("topology_kind_distinctPoints_chain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Points {0} apart.
+        /// </summary>
+        public static string topology_kind_distinctPoints_close {
+            get {
+                return ResourceManager.GetString("topology_kind_distinctPoints_close", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Points at the same place.
+        /// </summary>
+        public static string topology_kind_distinctPoints_samePlace {
+            get {
+                return ResourceManager.GetString("topology_kind_distinctPoints_samePlace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A ring repeats its first point.
+        /// </summary>
+        public static string topology_kind_geometryValid_ClosedRing {
+            get {
+                return ResourceManager.GetString("topology_kind_geometryValid_ClosedRing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A longitude or latitude out of range.
+        /// </summary>
+        public static string topology_kind_geometryValid_CoordinateOutOfRange {
+            get {
+                return ResourceManager.GetString("topology_kind_geometryValid_CoordinateOutOfRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A coordinate is not a number.
+        /// </summary>
+        public static string topology_kind_geometryValid_InvalidCoordinate {
+            get {
+                return ResourceManager.GetString("topology_kind_geometryValid_InvalidCoordinate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The feature has no geometry.
+        /// </summary>
+        public static string topology_kind_geometryValid_NoGeometry {
+            get {
+                return ResourceManager.GetString("topology_kind_geometryValid_NoGeometry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The same point twice in a row.
+        /// </summary>
+        public static string topology_kind_geometryValid_RepeatedPoint {
+            get {
+                return ResourceManager.GetString("topology_kind_geometryValid_RepeatedPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A ring crosses itself or another ring.
+        /// </summary>
+        public static string topology_kind_geometryValid_RingSelfIntersection {
+            get {
+                return ResourceManager.GetString("topology_kind_geometryValid_RingSelfIntersection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Too few points.
+        /// </summary>
+        public static string topology_kind_geometryValid_TooFewPoints {
+            get {
+                return ResourceManager.GetString("topology_kind_geometryValid_TooFewPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A ring wound the wrong way (fixed automatically).
+        /// </summary>
+        public static string topology_kind_geometryValid_WrongRingOrientation {
+            get {
+                return ResourceManager.GetString("topology_kind_geometryValid_WrongRingOrientation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A ring with no area.
+        /// </summary>
+        public static string topology_kind_geometryValid_ZeroAreaRing {
+            get {
+                return ResourceManager.GetString("topology_kind_geometryValid_ZeroAreaRing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only {0} points on the line.
+        /// </summary>
+        public static string topology_kind_lineCarriesPoints_tooFewPoints {
+            get {
+                return ResourceManager.GetString("topology_kind_lineCarriesPoints_tooFewPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No point at the line&apos;s end.
+        /// </summary>
+        public static string topology_kind_lineEndCovered_end {
+            get {
+                return ResourceManager.GetString("topology_kind_lineEndCovered_end", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No point at the line&apos;s start.
+        /// </summary>
+        public static string topology_kind_lineEndCovered_start {
+            get {
+                return ResourceManager.GetString("topology_kind_lineEndCovered_start", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line ends linked through each other, {0} across.
+        /// </summary>
+        public static string topology_kind_lineEndsConnect_chain {
+            get {
+                return ResourceManager.GetString("topology_kind_lineEndsConnect_chain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line end connected to nothing.
+        /// </summary>
+        public static string topology_kind_lineEndsConnect_freeEnd {
+            get {
+                return ResourceManager.GetString("topology_kind_lineEndsConnect_freeEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line ends {0} past a crossing.
+        /// </summary>
+        public static string topology_kind_lineEndsConnect_overshoot {
+            get {
+                return ResourceManager.GetString("topology_kind_lineEndsConnect_overshoot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line ends {0} short of another line.
+        /// </summary>
+        public static string topology_kind_lineEndsConnect_undershoot {
+            get {
+                return ResourceManager.GetString("topology_kind_lineEndsConnect_undershoot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line ends {0} apart, not joined.
+        /// </summary>
+        public static string topology_kind_lineEndsConnect_unsnappedEnd {
+            get {
+                return ResourceManager.GetString("topology_kind_lineEndsConnect_unsnappedEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The line crosses itself.
+        /// </summary>
+        public static string topology_kind_lineNoSelfIntersect_crosses {
+            get {
+                return ResourceManager.GetString("topology_kind_lineNoSelfIntersect_crosses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The line runs back over itself.
+        /// </summary>
+        public static string topology_kind_lineNoSelfIntersect_overlaps {
+            get {
+                return ResourceManager.GetString("topology_kind_lineNoSelfIntersect_overlaps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} part ends meet at one place.
+        /// </summary>
+        public static string topology_kind_partsJoin_branch {
+            get {
+                return ResourceManager.GetString("topology_kind_partsJoin_branch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A part {0} away from the others.
+        /// </summary>
+        public static string topology_kind_partsJoin_detachedPart {
+            get {
+                return ResourceManager.GetString("topology_kind_partsJoin_detachedPart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gap of {0} between parts.
+        /// </summary>
+        public static string topology_kind_partsJoin_gap {
+            get {
+                return ResourceManager.GetString("topology_kind_partsJoin_gap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parts stored out of order.
+        /// </summary>
+        public static string topology_kind_partsJoin_outOfOrder {
+            get {
+                return ResourceManager.GetString("topology_kind_partsJoin_outOfOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A part drawn against the others.
+        /// </summary>
+        public static string topology_kind_partsJoin_reversedPart {
+            get {
+                return ResourceManager.GetString("topology_kind_partsJoin_reversedPart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Point far from every line.
+        /// </summary>
+        public static string topology_kind_pointOnLine_farFromLines {
+            get {
+                return ResourceManager.GetString("topology_kind_pointOnLine_farFromLines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Point {0} from the nearest line.
+        /// </summary>
+        public static string topology_kind_pointOnLine_nearLine {
+            get {
+                return ResourceManager.GetString("topology_kind_pointOnLine_nearLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Point on {0} lines.
+        /// </summary>
+        public static string topology_kind_pointOnOneLine_onSeveralLines {
+            get {
+                return ResourceManager.GetString("topology_kind_pointOnOneLine_onSeveralLines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Empty space of {0} enclosed by polygons.
+        /// </summary>
+        public static string topology_kind_polygonsNoGap_enclosedGap {
+            get {
+                return ResourceManager.GetString("topology_kind_polygonsNoGap_enclosedGap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sliver {0} long between neighbours.
+        /// </summary>
+        public static string topology_kind_polygonsNoGap_sliver {
+            get {
+                return ResourceManager.GetString("topology_kind_polygonsNoGap_sliver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duplicate polygon.
+        /// </summary>
+        public static string topology_kind_polygonsNoOverlap_duplicate {
+            get {
+                return ResourceManager.GetString("topology_kind_polygonsNoOverlap_duplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A polygon inside another, {0}.
+        /// </summary>
+        public static string topology_kind_polygonsNoOverlap_inside {
+            get {
+                return ResourceManager.GetString("topology_kind_polygonsNoOverlap_inside", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Polygons overlap by {0}.
+        /// </summary>
+        public static string topology_kind_polygonsNoOverlap_overlap {
+            get {
+                return ResourceManager.GetString("topology_kind_polygonsNoOverlap_overlap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Thin overlap of {0}.
+        /// </summary>
+        public static string topology_kind_polygonsNoOverlap_thinOverlap {
+            get {
+                return ResourceManager.GetString("topology_kind_polygonsNoOverlap_thinOverlap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The numbers rise in neither direction.
+        /// </summary>
+        public static string topology_kind_sequenceAlongLine_directionUndecided {
+            get {
+                return ResourceManager.GetString("topology_kind_sequenceAlongLine_directionUndecided", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number {0} used twice.
+        /// </summary>
+        public static string topology_kind_sequenceAlongLine_duplicate {
+            get {
+                return ResourceManager.GetString("topology_kind_sequenceAlongLine_duplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} numbers missing.
+        /// </summary>
+        public static string topology_kind_sequenceAlongLine_gap {
+            get {
+                return ResourceManager.GetString("topology_kind_sequenceAlongLine_gap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Point without a number.
+        /// </summary>
+        public static string topology_kind_sequenceAlongLine_missing {
+            get {
+                return ResourceManager.GetString("topology_kind_sequenceAlongLine_missing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number {0} out of order.
+        /// </summary>
+        public static string topology_kind_sequenceAlongLine_outOfOrder {
+            get {
+                return ResourceManager.GetString("topology_kind_sequenceAlongLine_outOfOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lines cross twice within {0}.
+        /// </summary>
+        public static string topology_kind_touchAndReturn_touchAndReturn {
+            get {
+                return ResourceManager.GetString("topology_kind_touchAndReturn_touchAndReturn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two lines run on each other over part of their length. The issue gives the shared length..
+        /// </summary>
+        public static string topology_kindGuide_distinctLines_sharedStretch {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_distinctLines_sharedStretch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two lines with the same vertices, in the same or the opposite order: one line entered twice..
+        /// </summary>
+        public static string topology_kindGuide_distinctLines_wholeLine {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_distinctLines_wholeLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Several points, each close to the next, while the first and the last are far apart. It is not clear which of them belong together; a person must decide..
+        /// </summary>
+        public static string topology_kindGuide_distinctPoints_chain {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_distinctPoints_chain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Points that are not on each other but closer together than the rule&apos;s distance..
+        /// </summary>
+        public static string topology_kindGuide_distinctPoints_close {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_distinctPoints_close", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two or more points exactly on each other. Usually one feature entered twice..
+        /// </summary>
+        public static string topology_kindGuide_distinctPoints_samePlace {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_distinctPoints_samePlace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The ring&apos;s last point is its first point again. Rings are stored without the closing point, so this ring has one point too many..
+        /// </summary>
+        public static string topology_kindGuide_geometryValid_ClosedRing {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_geometryValid_ClosedRing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A longitude beyond 180° or a latitude beyond 90°. Often x and y were swapped, or projected coordinates were stored as degrees..
+        /// </summary>
+        public static string topology_kindGuide_geometryValid_CoordinateOutOfRange {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_geometryValid_CoordinateOutOfRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An x or y that is not a number (empty or infinite). The point has no place on the map..
+        /// </summary>
+        public static string topology_kindGuide_geometryValid_InvalidCoordinate {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_geometryValid_InvalidCoordinate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The row has attributes but no shape, so it can be neither drawn nor measured..
+        /// </summary>
+        public static string topology_kindGuide_geometryValid_NoGeometry {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_geometryValid_NoGeometry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two points in a row at exactly the same place. The second adds nothing and makes a segment of zero length..
+        /// </summary>
+        public static string topology_kindGuide_geometryValid_RepeatedPoint {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_geometryValid_RepeatedPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The polygon&apos;s boundary crosses itself, or one of its rings crosses another. Its area is then not defined..
+        /// </summary>
+        public static string topology_kindGuide_geometryValid_RingSelfIntersection {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_geometryValid_RingSelfIntersection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A line with fewer than two points, or a ring with fewer than three. It has no shape..
+        /// </summary>
+        public static string topology_kindGuide_geometryValid_TooFewPoints {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_geometryValid_TooFewPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A ring is drawn in the wrong direction. It is turned round automatically; this is for information only..
+        /// </summary>
+        public static string topology_kindGuide_geometryValid_WrongRingOrientation {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_geometryValid_WrongRingOrientation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All points of the ring lie on one line, so the ring encloses no area..
+        /// </summary>
+        public static string topology_kindGuide_geometryValid_ZeroAreaRing {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_geometryValid_ZeroAreaRing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The line carries fewer points than the rule asks for. The issue gives the count..
+        /// </summary>
+        public static string topology_kindGuide_lineCarriesPoints_tooFewPoints {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_lineCarriesPoints_tooFewPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No point within the rule&apos;s distance of the line&apos;s last vertex..
+        /// </summary>
+        public static string topology_kindGuide_lineEndCovered_end {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_lineEndCovered_end", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No point within the rule&apos;s distance of the line&apos;s first vertex..
+        /// </summary>
+        public static string topology_kindGuide_lineEndCovered_start {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_lineEndCovered_start", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Several ends, each close to the next, but too far apart in all. It is not clear which ends belong together; a person must decide..
+        /// </summary>
+        public static string topology_kindGuide_lineEndsConnect_chain {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_lineEndsConnect_chain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing is near this end. It may be the true end of the network..
+        /// </summary>
+        public static string topology_kindGuide_lineEndsConnect_freeEnd {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_lineEndsConnect_freeEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The line crosses another line and runs on a little past the crossing..
+        /// </summary>
+        public static string topology_kindGuide_lineEndsConnect_overshoot {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_lineEndsConnect_overshoot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The line stops a little short of another line and does not reach it..
+        /// </summary>
+        public static string topology_kindGuide_lineEndsConnect_undershoot {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_lineEndsConnect_undershoot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two line ends are very close but not on each other. They look joined on the map, but they are separate lines..
+        /// </summary>
+        public static string topology_kindGuide_lineEndsConnect_unsnappedEnd {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_lineEndsConnect_unsnappedEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two stretches of the line that do not follow each other meet: a loop or a figure of eight..
+        /// </summary>
+        public static string topology_kindGuide_lineNoSelfIntersect_crosses {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_lineNoSelfIntersect_crosses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The line turns round and follows its own path back, so a stretch is drawn twice..
+        /// </summary>
+        public static string topology_kindGuide_lineNoSelfIntersect_overlaps {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_lineNoSelfIntersect_overlaps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Three or more part ends meet at one place, so the feature is not a single path..
+        /// </summary>
+        public static string topology_kindGuide_partsJoin_branch {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_partsJoin_branch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One part lies far from all the others. It probably belongs to another feature..
+        /// </summary>
+        public static string topology_kindGuide_partsJoin_detachedPart {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_partsJoin_detachedPart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two parts of one feature do not touch. The issue gives the length of the gap..
+        /// </summary>
+        public static string topology_kindGuide_partsJoin_gap {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_partsJoin_gap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The parts make one continuous path, but they are not stored in that order..
+        /// </summary>
+        public static string topology_kindGuide_partsJoin_outOfOrder {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_partsJoin_outOfOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One part is drawn against the direction of the others..
+        /// </summary>
+        public static string topology_kindGuide_partsJoin_reversedPart {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_partsJoin_reversedPart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No line within the rule&apos;s search distance. Either the line was not drawn, or the point is in the wrong place..
+        /// </summary>
+        public static string topology_kindGuide_pointOnLine_farFromLines {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_pointOnLine_farFromLines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The point is farther from the line than the tolerance, but a line is near. The issue names that line and gives the distance..
+        /// </summary>
+        public static string topology_kindGuide_pointOnLine_nearLine {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_pointOnLine_nearLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The point lies on two or more lines. Usually a junction and correct data..
+        /// </summary>
+        public static string topology_kindGuide_pointOnOneLine_onSeveralLines {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_pointOnOneLine_onSeveralLines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An empty space completely surrounded by polygons. A polygon may be missing, or the space may really be empty..
+        /// </summary>
+        public static string topology_kindGuide_polygonsNoGap_enclosedGap {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_polygonsNoGap_enclosedGap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The boundaries of two neighbours run side by side with a narrow space between them, instead of on each other..
+        /// </summary>
+        public static string topology_kindGuide_polygonsNoGap_sliver {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_polygonsNoGap_sliver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two polygons cover each other completely: one polygon entered twice..
+        /// </summary>
+        public static string topology_kindGuide_polygonsNoOverlap_duplicate {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_polygonsNoOverlap_duplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One polygon lies wholly inside another. The issue gives its area..
+        /// </summary>
+        public static string topology_kindGuide_polygonsNoOverlap_inside {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_polygonsNoOverlap_inside", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two polygons share ground. The issue gives the shared area..
+        /// </summary>
+        public static string topology_kindGuide_polygonsNoOverlap_overlap {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_polygonsNoOverlap_overlap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The shared ground is a narrow strip along the common boundary: the two boundaries were not drawn on each other..
+        /// </summary>
+        public static string topology_kindGuide_polygonsNoOverlap_thinOverlap {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_polygonsNoOverlap_thinOverlap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The numbers rise in neither direction along the line, so their order cannot be checked..
+        /// </summary>
+        public static string topology_kindGuide_sequenceAlongLine_directionUndecided {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_sequenceAlongLine_directionUndecided", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two points of one line carry the same number..
+        /// </summary>
+        public static string topology_kindGuide_sequenceAlongLine_duplicate {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_sequenceAlongLine_duplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The numbers rise, but one or more are missing between two points. A point may be missing, or the numbering may really be so..
+        /// </summary>
+        public static string topology_kindGuide_sequenceAlongLine_gap {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_sequenceAlongLine_gap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The point&apos;s number column is empty or not a number..
+        /// </summary>
+        public static string topology_kindGuide_sequenceAlongLine_missing {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_sequenceAlongLine_missing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A point&apos;s number does not match its place: along the line the numbers fall once..
+        /// </summary>
+        public static string topology_kindGuide_sequenceAlongLine_outOfOrder {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_sequenceAlongLine_outOfOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two lines cross twice within the rule&apos;s distance. Usually drawing noise..
+        /// </summary>
+        public static string topology_kindGuide_touchAndReturn_touchAndReturn {
+            get {
+                return ResourceManager.GetString("topology_kindGuide_touchAndReturn_touchAndReturn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Topology check.
+        /// </summary>
+        public static string topology_panel_checkTitle {
+            get {
+                return ResourceManager.GetString("topology_panel_checkTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Topology issues.
+        /// </summary>
+        public static string topology_panel_issuesTitle {
+            get {
+                return ResourceManager.GetString("topology_panel_issuesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Topology rules.
+        /// </summary>
+        public static string topology_panel_rulesTitle {
+            get {
+                return ResourceManager.GetString("topology_panel_rulesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Distance (m).
+        /// </summary>
+        public static string topology_parameter_distance {
+            get {
+                return ResourceManager.GetString("topology_parameter_distance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Report enclosed gaps (1 = yes).
+        /// </summary>
+        public static string topology_parameter_enclosedGaps {
+            get {
+                return ResourceManager.GetString("topology_parameter_enclosedGaps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fix distance (m).
+        /// </summary>
+        public static string topology_parameter_fixDistance {
+            get {
+                return ResourceManager.GetString("topology_parameter_fixDistance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check ends where parts meet (1 = yes).
+        /// </summary>
+        public static string topology_parameter_interiorPartEnds {
+            get {
+                return ResourceManager.GetString("topology_parameter_interiorPartEnds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Largest gap (m).
+        /// </summary>
+        public static string topology_parameter_maxGap {
+            get {
+                return ResourceManager.GetString("topology_parameter_maxGap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Largest gap area (m²).
+        /// </summary>
+        public static string topology_parameter_maximumGapArea {
+            get {
+                return ResourceManager.GetString("topology_parameter_maximumGapArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Largest overshoot (m).
+        /// </summary>
+        public static string topology_parameter_maxOvershoot {
+            get {
+                return ResourceManager.GetString("topology_parameter_maxOvershoot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Smallest area (m²).
+        /// </summary>
+        public static string topology_parameter_minimumArea {
+            get {
+                return ResourceManager.GetString("topology_parameter_minimumArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shortest length (m).
+        /// </summary>
+        public static string topology_parameter_minimumLength {
+            get {
+                return ResourceManager.GetString("topology_parameter_minimumLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fewest points.
+        /// </summary>
+        public static string topology_parameter_minimumPoints {
+            get {
+                return ResourceManager.GetString("topology_parameter_minimumPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Smallest width (m).
+        /// </summary>
+        public static string topology_parameter_minimumWidth {
+            get {
+                return ResourceManager.GetString("topology_parameter_minimumWidth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Near distance (m).
+        /// </summary>
+        public static string topology_parameter_nearDistance {
+            get {
+                return ResourceManager.GetString("topology_parameter_nearDistance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search distance (m).
+        /// </summary>
+        public static string topology_parameter_searchDistance {
+            get {
+                return ResourceManager.GetString("topology_parameter_searchDistance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Report shared stretches (1 = yes).
+        /// </summary>
+        public static string topology_parameter_sharedStretch {
+            get {
+                return ResourceManager.GetString("topology_parameter_sharedStretch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sliver width (m).
+        /// </summary>
+        public static string topology_parameter_sliverWidth {
+            get {
+                return ResourceManager.GetString("topology_parameter_sliverWidth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lines must not duplicate.
+        /// </summary>
+        public static string topology_rule_distinctLines {
+            get {
+                return ResourceManager.GetString("topology_rule_distinctLines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Points must not coincide.
+        /// </summary>
+        public static string topology_rule_distinctPoints {
+            get {
+                return ResourceManager.GetString("topology_rule_distinctPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geometry must be valid.
+        /// </summary>
+        public static string topology_rule_geometryValid {
+            get {
+                return ResourceManager.GetString("topology_rule_geometryValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line must carry points.
+        /// </summary>
+        public static string topology_rule_lineCarriesPoints {
+            get {
+                return ResourceManager.GetString("topology_rule_lineCarriesPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line ends must have points.
+        /// </summary>
+        public static string topology_rule_lineEndCovered {
+            get {
+                return ResourceManager.GetString("topology_rule_lineEndCovered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line ends must connect.
+        /// </summary>
+        public static string topology_rule_lineEndsConnect {
+            get {
+                return ResourceManager.GetString("topology_rule_lineEndsConnect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line must not intersect itself.
+        /// </summary>
+        public static string topology_rule_lineNoSelfIntersect {
+            get {
+                return ResourceManager.GetString("topology_rule_lineNoSelfIntersect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parts of a line must join.
+        /// </summary>
+        public static string topology_rule_partsJoin {
+            get {
+                return ResourceManager.GetString("topology_rule_partsJoin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Point must be on line.
+        /// </summary>
+        public static string topology_rule_pointOnLine {
+            get {
+                return ResourceManager.GetString("topology_rule_pointOnLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Point on more than one line.
+        /// </summary>
+        public static string topology_rule_pointOnOneLine {
+            get {
+                return ResourceManager.GetString("topology_rule_pointOnOneLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Polygons must not leave gaps.
+        /// </summary>
+        public static string topology_rule_polygonsNoGap {
+            get {
+                return ResourceManager.GetString("topology_rule_polygonsNoGap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Polygons must not overlap.
+        /// </summary>
+        public static string topology_rule_polygonsNoOverlap {
+            get {
+                return ResourceManager.GetString("topology_rule_polygonsNoOverlap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Numbers must rise along the line.
+        /// </summary>
+        public static string topology_rule_sequenceAlongLine {
+            get {
+                return ResourceManager.GetString("topology_rule_sequenceAlongLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lines must not touch and return.
+        /// </summary>
+        public static string topology_rule_touchAndReturn {
+            get {
+                return ResourceManager.GetString("topology_rule_touchAndReturn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finds lines of one layer that are drawn twice, wholly or over a stretch..
+        /// </summary>
+        public static string topology_ruleGuide_distinctLines {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_distinctLines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finds points of one layer that lie on each other, or closer together than the rule&apos;s distance..
+        /// </summary>
+        public static string topology_ruleGuide_distinctPoints {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_distinctPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checks each feature&apos;s own shape, before anything else. A feature whose shape cannot be used is reported here and left out of the other rules..
+        /// </summary>
+        public static string topology_ruleGuide_geometryValid {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_geometryValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Every line should carry at least the number of points the rule asks for..
+        /// </summary>
+        public static string topology_ruleGuide_lineCarriesPoints {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_lineCarriesPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Every line should have a point of the point layer at its start and at its end..
+        /// </summary>
+        public static string topology_ruleGuide_lineEndCovered {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_lineEndCovered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The end of a line should lie exactly on another line or on its end, not just near it..
+        /// </summary>
+        public static string topology_ruleGuide_lineEndsConnect {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_lineEndsConnect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A line should neither cross itself nor run back over its own path..
+        /// </summary>
+        public static string topology_ruleGuide_lineNoSelfIntersect {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_lineNoSelfIntersect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A feature made of several parts should be one continuous path..
+        /// </summary>
+        public static string topology_ruleGuide_partsJoin {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_partsJoin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Every point of the first layer should lie on a line of the second layer, within the rule&apos;s tolerance..
+        /// </summary>
+        public static string topology_ruleGuide_pointOnLine {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_pointOnLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reports points that lie on more than one line. This is usually a junction, so it is for information..
+        /// </summary>
+        public static string topology_ruleGuide_pointOnOneLine {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_pointOnOneLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Neighbouring polygons should share their boundary, with no narrow space left between them..
+        /// </summary>
+        public static string topology_ruleGuide_polygonsNoGap {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_polygonsNoGap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Polygons of one layer should not cover the same ground..
+        /// </summary>
+        public static string topology_ruleGuide_polygonsNoOverlap {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_polygonsNoOverlap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The points on a line carry numbers. Along the line the numbers should rise, with none repeated..
+        /// </summary>
+        public static string topology_ruleGuide_sequenceAlongLine {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_sequenceAlongLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finds two lines that cross each other twice within a short distance: one pokes over the other and comes straight back..
+        /// </summary>
+        public static string topology_ruleGuide_touchAndReturn {
+            get {
+                return ResourceManager.GetString("topology_ruleGuide_touchAndReturn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By layer.
+        /// </summary>
+        public static string topology_rules_byLayer {
+            get {
+                return ResourceManager.GetString("topology_rules_byLayer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By rule.
+        /// </summary>
+        public static string topology_rules_byRule {
+            get {
+                return ResourceManager.GetString("topology_rules_byRule", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changed in this session.
+        /// </summary>
+        public static string topology_rules_changed {
+            get {
+                return ResourceManager.GetString("topology_rules_changed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} rules on.
+        /// </summary>
+        public static string topology_rules_enabledCount {
+            get {
+                return ResourceManager.GetString("topology_rules_enabledCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1}.
+        /// </summary>
+        public static string topology_rules_groupCount {
+            get {
+                return ResourceManager.GetString("topology_rules_groupCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What this rule checks.
+        /// </summary>
+        public static string topology_rules_guide {
+            get {
+                return ResourceManager.GetString("topology_rules_guide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} rules · version {1}.
+        /// </summary>
+        public static string topology_rules_header {
+            get {
+                return ResourceManager.GetString("topology_rules_header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hidden.
+        /// </summary>
+        public static string topology_rules_hidden {
+            get {
+                return ResourceManager.GetString("topology_rules_hidden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No rule matches the search..
+        /// </summary>
+        public static string topology_rules_noMatch {
+            get {
+                return ResourceManager.GetString("topology_rules_noMatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only on.
+        /// </summary>
+        public static string topology_rules_onlyEnabled {
+            get {
+                return ResourceManager.GetString("topology_rules_onlyEnabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset all.
+        /// </summary>
+        public static string topology_rules_resetAll {
+            get {
+                return ResourceManager.GetString("topology_rules_resetAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search layers or rules.
+        /// </summary>
+        public static string topology_rules_search {
+            get {
+                return ResourceManager.GetString("topology_rules_search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes here last until the application closes; nothing is stored..
+        /// </summary>
+        public static string topology_rules_sessionOnly {
+            get {
+                return ResourceManager.GetString("topology_rules_sessionOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} rules.
+        /// </summary>
+        public static string topology_rules_shown {
+            get {
+                return ResourceManager.GetString("topology_rules_shown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show or hide the rule&apos;s settings.
+        /// </summary>
+        public static string topology_rules_showSettings {
+            get {
+                return ResourceManager.GetString("topology_rules_showSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error.
+        /// </summary>
+        public static string topology_severity_error {
+            get {
+                return ResourceManager.GetString("topology_severity_error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notice.
+        /// </summary>
+        public static string topology_severity_info {
+            get {
+                return ResourceManager.GetString("topology_severity_info", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warning.
+        /// </summary>
+        public static string topology_severity_warning {
+            get {
+                return ResourceManager.GetString("topology_severity_warning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to m.
+        /// </summary>
+        public static string topology_unit_metres {
+            get {
+                return ResourceManager.GetString("topology_unit_metres", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to m².
+        /// </summary>
+        public static string topology_unit_squareMetres {
+            get {
+                return ResourceManager.GetString("topology_unit_squareMetres", resourceCulture);
             }
         }
         
@@ -12423,726 +15726,6 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string versioning_timeline_load {
             get {
                 return ResourceManager.GetString("versioning_timeline_load", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Use Latitude/Longitude order when copying to clipboard.
-        /// </summary>
-        public static string settings_clipboard_isLatitudeFirst {
-            get {
-                return ResourceManager.GetString("settings_clipboard_isLatitudeFirst", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Use Longitude/Latitude order when copying to clipboard.
-        /// </summary>
-        public static string settings_clipboard_isLongitudeFirst {
-            get {
-                return ResourceManager.GetString("settings_clipboard_isLongitudeFirst", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Decimal places (lat/long).
-        /// </summary>
-        public static string settings_clipboard_latLongPrecision {
-            get {
-                return ResourceManager.GetString("settings_clipboard_latLongPrecision", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Decimal places (X/Y).
-        /// </summary>
-        public static string settings_clipboard_xyPrecision {
-            get {
-                return ResourceManager.GetString("settings_clipboard_xyPrecision", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Copy coordinate settings.
-        /// </summary>
-        public static string settings_copyCoordinateHeader {
-            get {
-                return ResourceManager.GetString("settings_copyCoordinateHeader", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Identify tool settings.
-        /// </summary>
-        public static string settings_identifyHeader {
-            get {
-                return ResourceManager.GetString("settings_identifyHeader", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Server connection settings.
-        /// </summary>
-        public static string settings_serverConnection {
-            get {
-                return ResourceManager.GetString("settings_serverConnection", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Do not search in invisible layers.
-        /// </summary>
-        public static string settings_identify_excludeInvisibleLayers {
-            get {
-                return ResourceManager.GetString("settings_identify_excludeInvisibleLayers", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Do not search in layers outside scale range.
-        /// </summary>
-        public static string settings_identify_excludeOutOfScaleLayers {
-            get {
-                return ResourceManager.GetString("settings_identify_excludeOutOfScaleLayers", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Search in invisible layers.
-        /// </summary>
-        public static string settings_identify_includeInvisibleLayers {
-            get {
-                return ResourceManager.GetString("settings_identify_includeInvisibleLayers", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Search in layers outside scale range.
-        /// </summary>
-        public static string settings_identify_includeOutOfScaleLayers {
-            get {
-                return ResourceManager.GetString("settings_identify_includeOutOfScaleLayers", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Identify radius threshold (pixels).
-        /// </summary>
-        public static string settings_identify_radiusLabel {
-            get {
-                return ResourceManager.GetString("settings_identify_radiusLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zoom.
-        /// </summary>
-        public static string settings_zoomHeader {
-            get {
-                return ResourceManager.GetString("settings_zoomHeader", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zoom steps per level:.
-        /// </summary>
-        public static string settings_zoom_stepsPerLevel {
-            get {
-                return ResourceManager.GetString("settings_zoom_stepsPerLevel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 1 = snap to standard map levels (crispest); higher values give smoother zooming..
-        /// </summary>
-        public static string settings_zoom_stepsPerLevelHint {
-            get {
-                return ResourceManager.GetString("settings_zoom_stepsPerLevelHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Drawing features.
-        /// </summary>
-        public static string legend_drawingFeatures {
-            get {
-                return ResourceManager.GetString("legend_drawingFeatures", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sign in.
-        /// </summary>
-        public static string common_signIn {
-            get {
-                return ResourceManager.GetString("common_signIn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sign in to account.
-        /// </summary>
-        public static string common_signInTitle {
-            get {
-                return ResourceManager.GetString("common_signInTitle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Signing in….
-        /// </summary>
-        public static string login_progress_signingIn {
-            get {
-                return ResourceManager.GetString("login_progress_signingIn", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Sign-in cancelled..
-        /// </summary>
-        public static string login_progress_cancelled {
-            get {
-                return ResourceManager.GetString("login_progress_cancelled", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The server is responding slowly….
-        /// </summary>
-        public static string login_progress_slowServer {
-            get {
-                return ResourceManager.GetString("login_progress_slowServer", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Check server address.
-        /// </summary>
-        public static string login_progress_checkServerAddress {
-            get {
-                return ResourceManager.GetString("login_progress_checkServerAddress", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The server did not answer within {0} seconds..
-        /// </summary>
-        public static string login_progress_timedOut {
-            get {
-                return ResourceManager.GetString("login_progress_timedOut", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sign out.
-        /// </summary>
-        public static string common_signOut {
-            get {
-                return ResourceManager.GetString("common_signOut", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Attribute information.
-        /// </summary>
-        public static string featureTable_attributeInfo {
-            get {
-                return ResourceManager.GetString("featureTable_attributeInfo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Close all tables.
-        /// </summary>
-        public static string featureTable_closeAll {
-            get {
-                return ResourceManager.GetString("featureTable_closeAll", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Raster (WGS84).
-        /// </summary>
-        public static string ribbon_raster_wgs84 {
-            get {
-                return ResourceManager.GetString("ribbon_raster_wgs84", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Map display.
-        /// </summary>
-        public static string settings_mapDisplayHeader {
-            get {
-                return ResourceManager.GetString("settings_mapDisplayHeader", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show base map tile borders.
-        /// </summary>
-        public static string settings_mapDisplay_showTileBorder {
-            get {
-                return ResourceManager.GetString("settings_mapDisplay_showTileBorder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Write lat/long values inside the map.
-        /// </summary>
-        public static string settings_mapDisplay_gridInnerValues {
-            get {
-                return ResourceManager.GetString("settings_mapDisplay_gridInnerValues", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Mark lat/long subdivisions with ticks.
-        /// </summary>
-        public static string settings_mapDisplay_gridTicks {
-            get {
-                return ResourceManager.GetString("settings_mapDisplay_gridTicks", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Number the grid subdivisions.
-        /// </summary>
-        public static string settings_mapDisplay_gridLabelSubdivisions {
-            get {
-                return ResourceManager.GetString("settings_mapDisplay_gridLabelSubdivisions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Write grid values on the side edges vertically.
-        /// </summary>
-        public static string settings_mapDisplay_gridVerticalSideValues {
-            get {
-                return ResourceManager.GetString("settings_mapDisplay_gridVerticalSideValues", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show overview map.
-        /// </summary>
-        public static string ribbon_display_showOverviewMap {
-            get {
-                return ResourceManager.GetString("ribbon_display_showOverviewMap", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show overview map.
-        /// </summary>
-        public static string mapPanel_overviewMap_show {
-            get {
-                return ResourceManager.GetString("mapPanel_overviewMap_show", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hide overview map.
-        /// </summary>
-        public static string mapPanel_overviewMap_hide {
-            get {
-                return ResourceManager.GetString("mapPanel_overviewMap_hide", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Data catalog.
-        /// </summary>
-        public static string dialog_dataCatalog_title {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Search sources.
-        /// </summary>
-        public static string dialog_dataCatalog_search {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_search", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to All categories.
-        /// </summary>
-        public static string dialog_dataCatalog_allCategories {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_allCategories", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Base maps.
-        /// </summary>
-        public static string dialog_dataCatalog_category_baseMap {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_category_baseMap", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reference data.
-        /// </summary>
-        public static string dialog_dataCatalog_category_reference {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_category_reference", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Elevation and rasters.
-        /// </summary>
-        public static string dialog_dataCatalog_category_elevation {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_category_elevation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Live feeds.
-        /// </summary>
-        public static string dialog_dataCatalog_category_live {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_category_live", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Energy and infrastructure.
-        /// </summary>
-        public static string dialog_dataCatalog_category_energy {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_category_energy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Online service.
-        /// </summary>
-        public static string dialog_dataCatalog_mode_stream {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_mode_stream", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Live feed.
-        /// </summary>
-        public static string dialog_dataCatalog_mode_feed {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_mode_feed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Download.
-        /// </summary>
-        public static string dialog_dataCatalog_mode_download {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_mode_download", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Publisher.
-        /// </summary>
-        public static string dialog_dataCatalog_publisher {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_publisher", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Format.
-        /// </summary>
-        public static string dialog_dataCatalog_format {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_format", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Licence.
-        /// </summary>
-        public static string dialog_dataCatalog_licence {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_licence", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Credit line.
-        /// </summary>
-        public static string dialog_dataCatalog_attribution {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_attribution", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Web page.
-        /// </summary>
-        public static string dialog_dataCatalog_webPage {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_webPage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add to map.
-        /// </summary>
-        public static string dialog_dataCatalog_addToMap {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_addToMap", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Open web page.
-        /// </summary>
-        public static string dialog_dataCatalog_openWebPage {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_openWebPage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This source cannot be added to the map from here yet. Open its web page to get the data..
-        /// </summary>
-        public static string dialog_dataCatalog_notYet {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_notYet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} of {1} sources.
-        /// </summary>
-        public static string dialog_dataCatalog_count {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_count", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Data catalog.
-        /// </summary>
-        public static string ribbon_vector_dataCatalog {
-            get {
-                return ResourceManager.GetString("ribbon_vector_dataCatalog", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Browse open data sources and add them to the map..
-        /// </summary>
-        public static string ribbon_vector_dataCatalogTooltip {
-            get {
-                return ResourceManager.GetString("ribbon_vector_dataCatalogTooltip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Files to download.
-        /// </summary>
-        public static string dialog_dataCatalog_files {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_files", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Download.
-        /// </summary>
-        public static string dialog_dataCatalog_download {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_download", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Downloading: {0}.
-        /// </summary>
-        public static string dialog_dataCatalog_downloading {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_downloading", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Downloaded on {0}.
-        /// </summary>
-        public static string dialog_dataCatalog_downloadedOn {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_downloadedOn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The download failed: {0}.
-        /// </summary>
-        public static string dialog_dataCatalog_downloadFailed {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_downloadFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete the downloaded file.
-        /// </summary>
-        public static string dialog_dataCatalog_deleteDownload {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_deleteDownload", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to refreshed every {0} min.
-        /// </summary>
-        public static string dialog_dataCatalog_refreshEvery {
-            get {
-                return ResourceManager.GetString("dialog_dataCatalog_refreshEvery", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to PMTiles files.
-        /// </summary>
-        public static string ribbon_backgroundMaps_offlinePmTiles {
-            get {
-                return ResourceManager.GetString("ribbon_backgroundMaps_offlinePmTiles", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Offline map: read one .pmtiles file per base map from the local server instead of a folder of tiles.
-        /// </summary>
-        public static string ribbon_backgroundMaps_offlinePmTilesTooltip {
-            get {
-                return ResourceManager.GetString("ribbon_backgroundMaps_offlinePmTilesTooltip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This PMTiles file holds vector tiles. Only PMTiles files of pictures (PNG, JPEG, WebP) can be opened for now..
-        /// </summary>
-        public static string message_error_vectorPmTilesNotSupported {
-            get {
-                return ResourceManager.GetString("message_error_vectorPmTilesNotSupported", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show in attribute table.
-        /// </summary>
-        public static string layerSettings_common_showInTable {
-            get {
-                return ResourceManager.GetString("layerSettings_common_showInTable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} of {1}.
-        /// </summary>
-        public static string layerSettings_common_progress {
-            get {
-                return ResourceManager.GetString("layerSettings_common_progress", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Stopped after {0} of {1}..
-        /// </summary>
-        public static string layerSettings_common_stopped {
-            get {
-                return ResourceManager.GetString("layerSettings_common_stopped", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Saving….
-        /// </summary>
-        public static string layerSettings_common_saving {
-            get {
-                return ResourceManager.GetString("layerSettings_common_saving", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show or hide these rows.
-        /// </summary>
-        public static string layerSettings_common_filterTip {
-            get {
-                return ResourceManager.GetString("layerSettings_common_filterTip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No rows of the kinds that are switched on..
-        /// </summary>
-        public static string layerSettings_common_filterEmpty {
-            get {
-                return ResourceManager.GetString("layerSettings_common_filterEmpty", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Checking geometries….
-        /// </summary>
-        public static string layerSettings_geometry_checking {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_checking", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Fixing geometries….
-        /// </summary>
-        public static string layerSettings_geometry_fixing {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_fixing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Deleting features….
-        /// </summary>
-        public static string layerSettings_geometry_deleting {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_deleting", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete {0} features? Their geometries can't be repaired..
-        /// </summary>
-        public static string layerSettings_geometry_deleteManyConfirm {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_deleteManyConfirm", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} features deleted. Save to keep the changes..
-        /// </summary>
-        public static string layerSettings_geometry_deletedMany {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_deletedMany", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The layer was edited after this check. Check again to update the list..
-        /// </summary>
-        public static string layerSettings_geometry_stale {
-            get {
-                return ResourceManager.GetString("layerSettings_geometry_stale", resourceCulture);
             }
         }
     }
