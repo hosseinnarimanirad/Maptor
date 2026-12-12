@@ -2306,7 +2306,7 @@ public abstract class MapViewModelBase : ViewModelBase
                 // a line that came back in several parts, with "separate features" chosen on the bar: the longest
                 // piece stays this feature, the others become new features with its attributes. Anything else is
                 // the feature's new geometry.
-                var changed = SplitPieces.Of(oldFeature.TheGeometry, editResult.Result, MapSettings.EditingOptions.SeparatePieces) is { } pieces
+                var changed = SplitPieces.Of(oldFeature.TheGeometry, editResult.Result, MapSettings.EditingOptions) is { } pieces
                     ? selectedLayer.SplitFeature(oldFeature, pieces)
                     : selectedLayer.UpdateGeometry(oldFeature, editResult.Result);
 

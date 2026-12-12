@@ -18,16 +18,61 @@ public static class SplitPieces
     /// <summary>
     /// The pieces of the line the edit gave back, when the user chose separate features
     /// (<see cref="EditableFeatureLayerOptions.SeparatePieces"/>) and <paramref name="after"/> is a line of
-    /// several parts: each part as a line of its own, the longest first (the piece that stays what the feature
-    /// was; of equal ones, the first along the line). One piece when all the others were deleted in the edit. Null
-    /// when the result is one feature: the user chose that, the geometry was not a line, or it is a single line.
+    /// several parts: each part as a line of its own. The first is the piece that stays what the feature was: the
+    /// part at <paramref name="keeper"/> (<see cref="EditableFeatureLayerOptions.KeeperPartIndex"/>, the piece
+    /// whose tag the user chose) when given, else the longest; the others follow, the longest first (of equal
+    /// ones, the first along the line). One piece when all the others were deleted in the edit. Null when the
+    /// result is one feature: the user chose that, the geometry was not a line, or it is a single line.
     /// </summary>
-    public static IReadOnlyList<Geometry<Point>>? Of(Geometry<Point>? before, Geometry<Point>? after, bool separate)
+    public static IReadOnlyList<Geometry<Point>>? Of(Geometry<Point>? before, Geometry<Point>? after, bool separate, int? keeper = null)
     {
         if (!separate || before?.Type is not (GeometryType.LineString or GeometryType.MultiLineString))
             return null;
 
-        return after?.Type == GeometryType.MultiLineString ? OfParts(after) : null;
+        if (after?.Type != GeometryType.MultiLineString || OfParts(after) is not { } pieces)
+            return null;
+
+        // the chosen piece first: found by its points, as empty parts were left out of the pieces
+        if (keeper is { } index && after.Geometries is { } parts && index >= 0 && index < parts.Count &&
+            parts[index]?.Points is { Count: >= 2 } chosen)
+        {
+            var first = pieces.FirstOrDefault(p => p.Points!.Count == chosen.Count &&
+                                                   p.Points.Zip(chosen, (a, b) => a.X == b.X && a.Y == b.Y).All(same => same));
+
+            if (first is not null)
+                return pieces.Where(p => !ReferenceEquals(p, first)).Prepend(first).ToList();
+        }
+
+        return pieces;
+    }
+
+    /// <summary>
+    /// The pieces as the edit's options left them: as the overload above when the pieces become separate
+    /// features; when they stay one feature but single parts were taken out
+    /// (<see cref="EditableFeatureLayerOptions.DetachedPartIndexes"/>), the parts that stay as one geometry first,
+    /// then each part taken out as a line of its own. Null when the result is one feature.
+    /// </summary>
+    public static IReadOnlyList<Geometry<Point>>? Of(Geometry<Point>? before, Geometry<Point>? after, EditableFeatureLayerOptions options)
+    {
+        if (options.SeparatePieces)
+            return Of(before, after, separate: true, options.KeeperPartIndex);
+
+        if (before?.Type is not (GeometryType.LineString or GeometryType.MultiLineString) ||
+            after is not { Type: GeometryType.MultiLineString, Geometries: { } parts })
+            return null;
+
+        var detached = options.DetachedPartIndexes.Where(i => i >= 0 && i < parts.Count && parts[i]?.Points is { Count: >= 2 }).Distinct().ToList();
+
+        var staying = Enumerable.Range(0, parts.Count).Except(detached).Where(i => parts[i]?.Points is { Count: >= 2 }).ToList();
+
+        if (detached.Count == 0 || staying.Count == 0)
+            return null;
+
+        var kept = staying.Count == 1
+            ? parts[staying[0]].Clone()
+            : Geometry<Point>.Create(staying.Select(i => parts[i].Clone()).ToList(), GeometryType.MultiLineString, after.Srid);
+
+        return detached.Select(i => parts[i].Clone()).OrderByDescending(p => p.GetEuclideanLength()).Prepend(kept).ToList();
     }
 
     /// <summary>

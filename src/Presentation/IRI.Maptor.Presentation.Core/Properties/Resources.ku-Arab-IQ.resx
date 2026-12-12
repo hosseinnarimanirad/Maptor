@@ -5332,4 +5332,34 @@
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>جیاکردنەوەی بەشەکان</value>
   </data>
+  <data name="mapPanel_edit_pieceKeepsId" xml:space="preserve">
+    <value>ناسنامەی {0} دەمێنێتەوە</value>
+  </data>
+  <data name="mapPanel_edit_pieceKept" xml:space="preserve">
+    <value>دەمێنێتەوە</value>
+  </data>
+  <data name="mapPanel_edit_pieceNew" xml:space="preserve">
+    <value>نوێ</value>
+  </data>
+  <data name="mapPanel_edit_pieceParts" xml:space="preserve">
+    <value>{0} بەش</value>
+  </data>
+  <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
+    <value>1 دەمێنێتەوە، {0} نوێ</value>
+  </data>
+  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
+    <value>یەک تایبەتمەندی، {0} بەش</value>
+  </data>
+  <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
+    <value>ناسنامە لێرە بمێنێتەوە</value>
+  </data>
+  <data name="geometryDetails_pieces_keepThis" xml:space="preserve">
+    <value>ئەمە بمێنێتەوە</value>
+  </data>
+  <data name="geometryDetails_pieces_makeFeature" xml:space="preserve">
+    <value>بیکە بە تایبەتمەندی</value>
+  </data>
+  <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
+    <value>بیگەڕێنەوە بۆ تایبەتمەندی</value>
+  </data>
 </root>

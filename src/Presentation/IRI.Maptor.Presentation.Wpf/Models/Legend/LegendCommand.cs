@@ -443,7 +443,7 @@ public class LegendCommand : LegendCommandBase
             {
                 // a line that came back in several parts, with "separate features" chosen on the bar: the longest
                 // piece stays this drawing
-                var pieces = SplitPieces.Of(before, editResult.Result, map.MapSettings.EditingOptions.SeparatePieces);
+                var pieces = SplitPieces.Of(before, editResult.Result, map.MapSettings.EditingOptions);
 
                 layer.Feature = new Feature<Point>(pieces is null ? editResult.Result : pieces[0], layer.LayerName);
 

@@ -5332,4 +5332,34 @@
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>Parçaları ayır</value>
   </data>
+  <data name="mapPanel_edit_pieceKeepsId" xml:space="preserve">
+    <value>ID {0} kalır</value>
+  </data>
+  <data name="mapPanel_edit_pieceKept" xml:space="preserve">
+    <value>kalır</value>
+  </data>
+  <data name="mapPanel_edit_pieceNew" xml:space="preserve">
+    <value>yeni</value>
+  </data>
+  <data name="mapPanel_edit_pieceParts" xml:space="preserve">
+    <value>{0} parça</value>
+  </data>
+  <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
+    <value>1 kalır, {0} yeni</value>
+  </data>
+  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
+    <value>Tek öğe, {0} parça</value>
+  </data>
+  <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
+    <value>ID burada kalsın</value>
+  </data>
+  <data name="geometryDetails_pieces_keepThis" xml:space="preserve">
+    <value>Bunu tut</value>
+  </data>
+  <data name="geometryDetails_pieces_makeFeature" xml:space="preserve">
+    <value>Öğe yap</value>
+  </data>
+  <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
+    <value>Öğeye geri al</value>
+  </data>
 </root>

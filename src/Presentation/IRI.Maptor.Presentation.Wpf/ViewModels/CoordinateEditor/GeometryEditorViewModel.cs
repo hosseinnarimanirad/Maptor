@@ -31,6 +31,7 @@ public class GeometryEditorViewModel : Notifier
             {
                 _featureLayer.LocateablesReconstructed -= FeatureLayer_LocateablesReconstructed;
                 _featureLayer.OnGeometryChanged -= RefreshPartNodes;
+                _featureLayer.PiecesChanged -= ApplyPieces;
             }
 
             _featureLayer = value;
@@ -43,6 +44,9 @@ public class GeometryEditorViewModel : Notifier
                 // a point added to or taken from a part changes its line of the list (LocateablesReconstructed is
                 // not raised for a point added at the end)
                 _featureLayer.OnGeometryChanged += RefreshPartNodes;
+
+                // what the pieces of a cut line become: shown on their lines of the list
+                _featureLayer.PiecesChanged += ApplyPieces;
             }
 
             // Initialize SRS components if not already initialized
@@ -359,6 +363,8 @@ public class GeometryEditorViewModel : Notifier
     /// </summary>
     private void HighlightSelectedPartNode()
     {
+        RaisePieceActionChanged();
+
         if (FeatureLayer is null)
             return;
 
@@ -407,6 +413,8 @@ public class GeometryEditorViewModel : Notifier
         }
 
         SyncSelectedPartNode();
+
+        ApplyPieces();
     }
 
     /// <summary>
@@ -437,6 +445,95 @@ public class GeometryEditorViewModel : Notifier
     }
 
     private bool SelectedNodeIsPolygon => _selectedPartNode?.Kind == GeometryPartKind.Polygon;
+
+    #region Pieces of a cut line
+
+    // puts on each line of the list what its piece becomes (colour and text), or clears it while there are no pieces
+    private void ApplyPieces()
+    {
+        var pieces = FeatureLayer?.Pieces ?? [];
+
+        foreach (var node in PartNodes)
+        {
+            var piece = node.Kind == GeometryPartKind.Part && node.PartIndex is { } index ? pieces.FirstOrDefault(p => p.Part == index) : null;
+
+            node.PieceBrushKey = piece?.BrushKey ?? string.Empty;
+            node.PieceText = piece?.Text ?? string.Empty;
+            node.IsPieceKept = piece?.IsKept ?? false;
+        }
+
+        RaisePieceActionChanged();
+    }
+
+    private void RaisePieceActionChanged()
+    {
+        RaisePropertyChanged(nameof(PieceActionText));
+        RaisePropertyChanged(nameof(HasPieceAction));
+
+        System.Windows.Input.CommandManager.InvalidateRequerySuggested();
+    }
+
+    private enum PieceAction { None, KeepIdHere, MakeFeature, Rejoin }
+
+    // what can be done with the piece selected in the list
+    private PieceAction SelectedPieceAction
+    {
+        get
+        {
+            if (FeatureLayer is not { } layer || layer.Pieces.Count == 0 ||
+                _selectedPartNode is not { Kind: GeometryPartKind.Part, PartIndex: { } index } ||
+                layer.Pieces.FirstOrDefault(p => p.Part == index) is not { } piece)
+                return PieceAction.None;
+
+            if (layer.Options.SeparatePieces)
+                return piece.IsKept ? PieceAction.None : PieceAction.KeepIdHere;
+
+            if (!piece.IsKept)
+                return PieceAction.Rejoin;
+
+            // the last part that stays cannot be taken out
+            return layer.Pieces.Count(p => p.IsKept) > 1 ? PieceAction.MakeFeature : PieceAction.None;
+        }
+    }
+
+    public bool HasPieceAction => SelectedPieceAction != PieceAction.None;
+
+    /// <summary>The caption of the piece button for the selected part: "Keep ID here", "Make a feature" or "Back into the feature".</summary>
+    public string PieceActionText
+    {
+        get
+        {
+            var localization = IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance;
+
+            return SelectedPieceAction switch
+            {
+                PieceAction.KeepIdHere => localization[string.IsNullOrWhiteSpace(FeatureLayer?.PieceOwnerId) ? "geometryDetails_pieces_keepThis" : "geometryDetails_pieces_keepIdHere"],
+                PieceAction.MakeFeature => localization["geometryDetails_pieces_makeFeature"],
+                PieceAction.Rejoin => localization["geometryDetails_pieces_rejoin"],
+                _ => string.Empty
+            };
+        }
+    }
+
+    private RelayCommand? _pieceActionCommand;
+
+    /// <summary>Does what <see cref="PieceActionText"/> says with the part selected in the list.</summary>
+    public RelayCommand PieceActionCommand =>
+        _pieceActionCommand ??= new RelayCommand(param =>
+        {
+            if (_selectedPartNode?.PartIndex is not { } index || FeatureLayer is not { } layer)
+                return;
+
+            switch (SelectedPieceAction)
+            {
+                case PieceAction.KeepIdHere: layer.TrySetKeeper(index); break;
+                case PieceAction.MakeFeature: layer.TryMakeFeature(index); break;
+                case PieceAction.Rejoin: layer.TryRejoin(index); break;
+            }
+        },
+        param => HasPieceAction);
+
+    #endregion
 
     private RelayCommand? _deleteSelectedPartNodeCommand;
 

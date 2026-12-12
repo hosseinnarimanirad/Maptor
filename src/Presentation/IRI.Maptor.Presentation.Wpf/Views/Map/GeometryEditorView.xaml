@@ -23,6 +23,7 @@
 
             <converters:DistanceAzimuthConverter x:Key="distanceAzimuthConverter"/>
             <converters:LocalizedFormatConverter x:Key="localizedFormatConverter"/>
+            <converters:ResourceKeyToBrushConverter x:Key="resourceKeyToBrushConverter"/>
             <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
 
             <!-- One Persian-font style; there used to be three byte-identical copies
@@ -180,6 +181,17 @@
                                                             Foreground="{DynamicResource IRI.Maptor.Brushes.Invalid}"
                                                             ToolTip="{Binding [geometryDetails_parts_invalid], Source={StaticResource Localization}}"
                                                             Visibility="Collapsed"/>
+                                <!--a piece of a cut line: what it becomes when the edit is accepted, and its colour on the map-->
+                                <TextBlock x:Name="pieceText" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="6,0,0,0"
+                                           FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"
+                                           Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                                           Text="{Binding PieceText}" TextTrimming="CharacterEllipsis" MaxWidth="84"
+                                           ToolTip="{Binding PieceText}"
+                                           Visibility="{Binding IsPiece, Converter={StaticResource boolToVisibilityConverter}}"/>
+                                <Border x:Name="pieceSwatch" DockPanel.Dock="Left" Width="14" Height="4" CornerRadius="2"
+                                        VerticalAlignment="Center" Margin="0,0,6,0"
+                                        Background="{Binding PieceBrushKey, Converter={StaticResource resourceKeyToBrushConverter}}"
+                                        Visibility="{Binding IsPiece, Converter={StaticResource boolToVisibilityConverter}}"/>
                                 <iconPacks:PackIconMaterial x:Name="kindIcon" Kind="VectorPolyline"
                                                             Width="12" Height="12" VerticalAlignment="Center" Margin="0,0,6,0"
                                                             Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
@@ -224,6 +236,13 @@
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding IsValid}" Value="False">
                                     <Setter TargetName="invalidMark" Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                                <!--the colour says it is a line: no icon beside it; the piece that stays reads stronger-->
+                                <DataTrigger Binding="{Binding IsPiece}" Value="True">
+                                    <Setter TargetName="kindIcon" Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsPieceKept}" Value="True">
+                                    <Setter TargetName="pieceText" Property="FontWeight" Value="SemiBold"/>
                                 </DataTrigger>
                             </DataTemplate.Triggers>
                         </DataTemplate>
@@ -511,6 +530,12 @@
                 </Button.Style>
                 <iconPacks:PackIconMaterial Kind="TrashCanOutline"/>
             </Button>
+            <!--the selected piece of a cut line: keep the ID here | make it a feature of its own | put it back-->
+            <Button x:Name="pieceAction" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+                    VerticalAlignment="Center" Margin="6,0,0,0"
+                    Content="{Binding PieceActionText}"
+                    Command="{Binding PieceActionCommand}"
+                    Visibility="{Binding HasPieceAction, Converter={StaticResource boolToVisibilityConverter}}"/>
             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
             <ToggleButton x:Name="toolsToggle" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat.Compact}"
                           ToolTip="{Binding [geometryDetails_tools], Source={StaticResource Localization}}"

@@ -5332,4 +5332,34 @@
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>فصل الأجزاء</value>
   </data>
+  <data name="mapPanel_edit_pieceKeepsId" xml:space="preserve">
+    <value>يحتفظ بالمعرّف {0}</value>
+  </data>
+  <data name="mapPanel_edit_pieceKept" xml:space="preserve">
+    <value>باقٍ</value>
+  </data>
+  <data name="mapPanel_edit_pieceNew" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+  <data name="mapPanel_edit_pieceParts" xml:space="preserve">
+    <value>{0} أجزاء</value>
+  </data>
+  <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
+    <value>1 باقٍ، {0} جديد</value>
+  </data>
+  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
+    <value>معلم واحد، {0} أجزاء</value>
+  </data>
+  <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
+    <value>احتفظ بالمعرّف هنا</value>
+  </data>
+  <data name="geometryDetails_pieces_keepThis" xml:space="preserve">
+    <value>احتفظ بهذا</value>
+  </data>
+  <data name="geometryDetails_pieces_makeFeature" xml:space="preserve">
+    <value>اجعله معلمًا</value>
+  </data>
+  <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
+    <value>أعده إلى المعلم</value>
+  </data>
 </root>

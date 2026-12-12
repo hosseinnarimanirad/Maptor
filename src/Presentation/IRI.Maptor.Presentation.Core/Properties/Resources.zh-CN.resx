@@ -5332,4 +5332,34 @@
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>分离部件</value>
   </data>
+  <data name="mapPanel_edit_pieceKeepsId" xml:space="preserve">
+    <value>保留 ID {0}</value>
+  </data>
+  <data name="mapPanel_edit_pieceKept" xml:space="preserve">
+    <value>保留</value>
+  </data>
+  <data name="mapPanel_edit_pieceNew" xml:space="preserve">
+    <value>新建</value>
+  </data>
+  <data name="mapPanel_edit_pieceParts" xml:space="preserve">
+    <value>{0} 个部件</value>
+  </data>
+  <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
+    <value>保留 1 个，新建 {0} 个</value>
+  </data>
+  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
+    <value>一个要素，{0} 个部件</value>
+  </data>
+  <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
+    <value>在此保留 ID</value>
+  </data>
+  <data name="geometryDetails_pieces_keepThis" xml:space="preserve">
+    <value>保留此项</value>
+  </data>
+  <data name="geometryDetails_pieces_makeFeature" xml:space="preserve">
+    <value>设为要素</value>
+  </data>
+  <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
+    <value>放回要素</value>
+  </data>
 </root>

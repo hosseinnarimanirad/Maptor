@@ -102,6 +102,19 @@ public class EditableFeatureLayerOptions : Notifier
         }
     }
 
+    /// <summary>
+    /// The part of the edited line that stays the feature when the pieces become separate features: the longest,
+    /// or the one whose tag the user clicked. Null while there are no pieces. Set by the edit, read with
+    /// <see cref="SeparatePieces"/> by whoever started it.
+    /// </summary>
+    public int? KeeperPartIndex { get; set; }
+
+    /// <summary>
+    /// The parts taken out of a line whose pieces stay one feature: each becomes a feature of its own. Empty when
+    /// none. Set by the edit, read by whoever started it.
+    /// </summary>
+    public System.Collections.Generic.IReadOnlyList<int> DetachedPartIndexes { get; set; } = [];
+
     /// <summary>The other side of <see cref="SeparatePieces"/>, for the second half of the choice on the bar.</summary>
     public bool KeepPiecesTogether
     {

@@ -79,6 +79,60 @@ public class GeometryPartNode : Notifier
         }
     }
 
+    private string _pieceBrushKey = string.Empty;
+
+    /// <summary>
+    /// While the parts of an edited line are shown as pieces: the resource key of the piece's colour on the map;
+    /// empty otherwise.
+    /// </summary>
+    public string PieceBrushKey
+    {
+        get => _pieceBrushKey;
+        set
+        {
+            if (_pieceBrushKey == value)
+                return;
+
+            _pieceBrushKey = value;
+            RaisePropertyChanged();
+            RaisePropertyChanged(nameof(IsPiece));
+        }
+    }
+
+    private string _pieceText = string.Empty;
+
+    /// <summary>What the piece becomes when the edit is accepted ("keeps ID 57", "new"); empty when it is no piece.</summary>
+    public string PieceText
+    {
+        get => _pieceText;
+        set
+        {
+            if (_pieceText == value)
+                return;
+
+            _pieceText = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    private bool _isPieceKept;
+
+    /// <summary>The piece stays (part of) the feature that was edited.</summary>
+    public bool IsPieceKept
+    {
+        get => _isPieceKept;
+        set
+        {
+            if (_isPieceKept == value)
+                return;
+
+            _isPieceKept = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    public bool IsPiece => _pieceBrushKey.Length > 0;
+
     /// <summary>The same place in a geometry of the same shape (the counts aside).</summary>
     public bool IsSamePlaceAs(GeometryPartNode other)
         => Kind == other.Kind && PolygonIndex == other.PolygonIndex && PartIndex == other.PartIndex;

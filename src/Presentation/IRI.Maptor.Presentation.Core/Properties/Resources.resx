@@ -5483,4 +5483,34 @@
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>Separate parts</value>
   </data>
+  <data name="mapPanel_edit_pieceKeepsId" xml:space="preserve">
+    <value>keeps ID {0}</value>
+  </data>
+  <data name="mapPanel_edit_pieceKept" xml:space="preserve">
+    <value>kept</value>
+  </data>
+  <data name="mapPanel_edit_pieceNew" xml:space="preserve">
+    <value>new</value>
+  </data>
+  <data name="mapPanel_edit_pieceParts" xml:space="preserve">
+    <value>{0} parts</value>
+  </data>
+  <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
+    <value>1 kept, {0} new</value>
+  </data>
+  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
+    <value>One feature, {0} parts</value>
+  </data>
+  <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
+    <value>Keep ID here</value>
+  </data>
+  <data name="geometryDetails_pieces_keepThis" xml:space="preserve">
+    <value>Keep this one</value>
+  </data>
+  <data name="geometryDetails_pieces_makeFeature" xml:space="preserve">
+    <value>Make a feature</value>
+  </data>
+  <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
+    <value>Back into the feature</value>
+  </data>
 </root>

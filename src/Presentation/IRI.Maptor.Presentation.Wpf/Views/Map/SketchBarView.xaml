@@ -668,6 +668,9 @@
                                                  IsChecked="{Binding Options.KeepPiecesTogether, Mode=TwoWay}"/>
                                 </StackPanel>
                             </Border>
+                            <!--what accepting will give: "1 kept, 2 new"-->
+                            <TextBlock x:Name="piecesOutcome" Text="{Binding PiecesOutcome}" VerticalAlignment="Center" Margin="8,0,0,0"
+                                       Foreground="{DynamicResource IRI.Maptor.Brushes.Muted}"/>
                         </StackPanel>
                         </StackPanel>
                     </TabItem>

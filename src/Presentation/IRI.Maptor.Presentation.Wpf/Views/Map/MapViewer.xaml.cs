@@ -2049,6 +2049,19 @@ public partial class MapViewer : NotifiableUserControl
 
         Canvas.SetZIndex(path, layer.ZIndex);
 
+        // each piece of a cut line in its own colour, over the edit's path (none unless the pieces are to become
+        // separate features); they are made again each time, and go with the layer's other elements
+        foreach (var piece in layer.GetPiecePaths())
+        {
+            piece.RenderTransform = this.panTransformForPoints;
+
+            piece.Tag = new LayerTag(0) { Layer = layer, IsTiled = false, LayerType = LayerType.EditableItem };
+
+            this.mapView.Children.Add(piece);
+
+            Canvas.SetZIndex(piece, layer.ZIndex);
+        }
+
         // the band of the part picked in the geometry details window: under the lines (empty when none is picked)
         var highlight = layer.GetHighlightPath();
 
@@ -2082,6 +2095,9 @@ public partial class MapViewer : NotifiableUserControl
         //}
 
         AddComplexLayer(layer.GetPrimaryVerticesLabels(), true);
+
+        // what each piece of a cut line becomes
+        AddComplexLayer(layer.GetPieceTags(), false);
     }
 
 
@@ -3707,6 +3723,8 @@ public partial class MapViewer : NotifiableUserControl
             ClearLayer((ILayer)layer.GetEdgeLengths(), remove: true, forceRemove: false);
 
             ClearLayer(layer.GetPrimaryVerticesLabels(), remove: true, forceRemove: false);
+
+            ClearLayer(layer.GetPieceTags(), remove: true, forceRemove: false);
         }
     }
 
@@ -7393,7 +7411,10 @@ public partial class MapViewer : NotifiableUserControl
 
         CurrentEditingLayer.RequestPreviewChange = ShowChangePreview;
 
-        // a line is cut in two only in an edit whose caller takes the pieces
+        // a line is cut in two only in an edit whose caller takes the pieces; the tag of the piece that stays the
+        // feature names its ID
+        CurrentEditingLayer.PieceOwnerId = _presenter.CurrentEditSubject?.FeatureId;
+
         CurrentEditingLayer.CanSplit = _presenter.CurrentEditSubject?.CanSplit == true;
 
         CurrentEditingLayer.RequestPositionOnLine = ShowPositionBox;

@@ -35,7 +35,7 @@ using IRI.Maptor.Presentation.Core.Data;
 
 namespace IRI.Maptor.Presentation.Wpf.Layers;
 
-public class EditableFeatureLayer : SymbolizableLayer, IDisposable
+public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
 {
     Transform _toScreen;
 
@@ -809,7 +809,7 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         // Structural change (points/parts added or removed) funnels through here.
         HasChanges = true;
 
-        UpdatePiecesChoice();
+        UpdatePieces();
 
         OnGeometryChanged?.Invoke();
 
@@ -1142,6 +1142,8 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
             if (_addresses.TryGetValue(locateable, out var address))
             {
                 UpdatePathPoint(address.Part, address.Index, locateable);
+
+                MovePieceTags();
 
                 UpdateLabelsAfterMove(address.Part, address.Index, displacement);
             }
@@ -1963,17 +1965,11 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
             if (value)
                 Options.SeparatePieces = _webMercatorGeometry?.Type == GeometryType.LineString;
 
-            UpdatePiecesChoice();
+            UpdatePieces();
         }
     }
 
     private bool _canSplit;
-
-    // the choice is on the bar while there are pieces to choose for: a line of two or more parts, in an edit
-    // whose caller takes the pieces
-    private void UpdatePiecesChoice()
-        => Options.HasPiecesChoice = _canSplit && !Options.IsMeasureMode &&
-                                     _webMercatorGeometry is { Type: GeometryType.MultiLineString, Geometries.Count: >= 2 };
 
     /// <summary>The symbol of "split here" in the right-click options and on the position box.</summary>
     public const MahApps.Metro.IconPacks.PackIconMaterialKind SplitIcon = MahApps.Metro.IconPacks.PackIconMaterialKind.ArrowSplitVertical;
@@ -3669,8 +3665,7 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
                 this.OnGeometryChanged = null;
 
-                // the choice belongs to this edit; what was chosen stays for whoever started it
-                Options.HasPiecesChoice = false;
+                StopWatchingPieces();
             }
 
             // Dispose unmanaged resources here if any

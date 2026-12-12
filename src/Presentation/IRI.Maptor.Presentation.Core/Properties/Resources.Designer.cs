@@ -7027,6 +7027,96 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to keeps ID {0}.
+        /// </summary>
+        public static string mapPanel_edit_pieceKeepsId {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_pieceKeepsId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to kept.
+        /// </summary>
+        public static string mapPanel_edit_pieceKept {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_pieceKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to new.
+        /// </summary>
+        public static string mapPanel_edit_pieceNew {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_pieceNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} parts.
+        /// </summary>
+        public static string mapPanel_edit_pieceParts {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_pieceParts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 kept, {0} new.
+        /// </summary>
+        public static string mapPanel_edit_piecesOutcomeSeparate {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_piecesOutcomeSeparate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One feature, {0} parts.
+        /// </summary>
+        public static string mapPanel_edit_piecesOutcomeOne {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_piecesOutcomeOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep ID here.
+        /// </summary>
+        public static string geometryDetails_pieces_keepIdHere {
+            get {
+                return ResourceManager.GetString("geometryDetails_pieces_keepIdHere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep this one.
+        /// </summary>
+        public static string geometryDetails_pieces_keepThis {
+            get {
+                return ResourceManager.GetString("geometryDetails_pieces_keepThis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Make a feature.
+        /// </summary>
+        public static string geometryDetails_pieces_makeFeature {
+            get {
+                return ResourceManager.GetString("geometryDetails_pieces_makeFeature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back into the feature.
+        /// </summary>
+        public static string geometryDetails_pieces_rejoin {
+            get {
+                return ResourceManager.GetString("geometryDetails_pieces_rejoin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Note: Coordinates are in longitude and latitude format.
         /// </summary>
         public static string mapPanel_input_coordinateNote {
