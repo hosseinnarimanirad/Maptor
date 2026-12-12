@@ -649,29 +649,9 @@
                             </Button>
                         </StackPanel>
 
-                        <!--what the parts of a line become when the edit is accepted: there only while the line has
-                            parts and the edit's caller takes them. Kept here, off the row of the coordinates, so
-                            that it is changed on purpose.-->
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,2"
-                                    Visibility="{Binding Options.HasPiecesChoice, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}">
-                            <TextBlock Text="{Binding [mapPanel_edit_pieces], Source={StaticResource Localization}}"
-                                       VerticalAlignment="Center" Margin="0,0,6,0"/>
-                            <Border Style="{StaticResource IRI.Maptor.Styles.Border.SegmentTrack}" VerticalAlignment="Center">
-                                <StackPanel Orientation="Horizontal">
-                                    <RadioButton x:Name="piecesSeparate" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Segment}"
-                                                 Content="{Binding [mapPanel_edit_piecesSeparate], Source={StaticResource Localization}}"
-                                                 ToolTip="{Binding [mapPanel_edit_piecesSeparateTip], Source={StaticResource Localization}}"
-                                                 IsChecked="{Binding Options.SeparatePieces, Mode=TwoWay}"/>
-                                    <RadioButton x:Name="piecesTogether" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Segment}"
-                                                 Content="{Binding [mapPanel_edit_piecesTogether], Source={StaticResource Localization}}"
-                                                 ToolTip="{Binding [mapPanel_edit_piecesTogetherTip], Source={StaticResource Localization}}"
-                                                 IsChecked="{Binding Options.KeepPiecesTogether, Mode=TwoWay}"/>
-                                </StackPanel>
-                            </Border>
-                            <!--what accepting will give: "1 kept, 2 new"-->
-                            <TextBlock x:Name="piecesOutcome" Text="{Binding PiecesOutcome}" VerticalAlignment="Center" Margin="8,0,0,0"
-                                       Foreground="{DynamicResource IRI.Maptor.Brushes.Muted}"/>
-                        </StackPanel>
+                        <!--what accepting will give ("1 kept, 2 new"), once the line was cut into features; empty otherwise-->
+                        <TextBlock x:Name="piecesOutcome" Text="{Binding PiecesOutcome}" HorizontalAlignment="Center" Margin="0,4,0,2"
+                                   Foreground="{DynamicResource IRI.Maptor.Brushes.Muted}"/>
                         </StackPanel>
                     </TabItem>
 

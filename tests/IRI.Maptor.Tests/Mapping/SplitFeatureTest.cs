@@ -52,53 +52,54 @@ public class SplitFeatureTest
     }
 
     [Fact]
-    public void Of_PutsTheLongestPieceFirst()
+    public void Of_PutsTheFeatureThatStaysFirst_ThenTheOthersLongestFirst()
     {
-        var pieces = SplitPieces.Of(Line((0, 0), (100, 0)), MultiLine(Line((0, 0), (30, 0)), Line((30, 0), (100, 0))), separate: true);
+        // parts of 20, 50 and 30; the last one stays what the feature was
+        var after = MultiLine(Line((0, 0), (20, 0)), Line((20, 0), (70, 0)), Line((70, 0), (100, 0)));
+
+        var pieces = SplitPieces.Of(Line((0, 0), (100, 0)), after, new[] { 1, 2, 0 });
 
         Assert.NotNull(pieces);
-        Assert.Equal(2, pieces!.Count);
+        Assert.Equal(3, pieces!.Count);
         Assert.All(pieces, p => Assert.Equal(GeometryType.LineString, p.Type));
         Assert.All(pieces, p => Assert.Equal(Srid, p.Srid));
 
-        Assert.Equal(30, pieces[0].Points![0].X);
-        Assert.Equal(0, pieces[1].Points![0].X);
+        Assert.Equal(new[] { 70d, 20d, 0d }, pieces.Select(p => p.Points![0].X));
     }
 
     [Fact]
-    public void Of_EqualPieces_KeepTheOrderOfTheLine()
+    public void Of_AFeatureOfSeveralParts_IsOneGeometry()
     {
-        var pieces = SplitPieces.Of(Line((0, 0), (100, 0)), MultiLine(Line((0, 0), (50, 0)), Line((50, 0), (100, 0))), separate: true);
+        var after = MultiLine(Line((0, 0), (30, 0)), Line((40, 0), (100, 0)), Line((0, 10), (10, 10)));
 
-        Assert.Equal(0, pieces![0].Points![0].X);
+        var pieces = SplitPieces.Of(after, after, new[] { 0, 0, 1 });
+
+        Assert.Equal(2, pieces!.Count);
+        Assert.Equal(GeometryType.MultiLineString, pieces[0].Type);
+        Assert.Equal(2, pieces[0].Geometries!.Count);
+        Assert.Equal(GeometryType.LineString, pieces[1].Type);
+        Assert.Equal(10, pieces[1].Points![1].X);
     }
 
     [Fact]
-    public void Of_IsNull_WhenTheEditWasNotASplit()
+    public void Of_IsNull_WhenTheLineStaysOneFeature()
     {
         var line = Line((0, 0), (100, 0));
         var parts = MultiLine(Line((0, 0), (30, 0)), Line((30, 0), (100, 0)));
 
         // still one line
-        Assert.Null(SplitPieces.Of(line, Line((0, 0), (80, 10)), separate: true));
+        Assert.Null(SplitPieces.Of(line, Line((0, 0), (80, 10)), new[] { 0 }));
 
-        // the user chose one feature: the parts stay together, whatever the line was
-        Assert.Null(SplitPieces.Of(line, parts, separate: false));
-        Assert.Null(SplitPieces.Of(parts, parts, separate: false));
+        // cut into parts only, whatever the line was
+        Assert.Null(SplitPieces.Of(line, parts, System.Array.Empty<int>()));
+        Assert.Null(SplitPieces.Of(parts, parts, new[] { 0, 0 }));
+        Assert.Null(SplitPieces.Of(line, parts, null));
 
-        Assert.Null(SplitPieces.Of(null, parts, separate: true));
-        Assert.Null(SplitPieces.Of(line, null, separate: true));
-    }
+        // numbers that are not those of its parts
+        Assert.Null(SplitPieces.Of(line, parts, new[] { 0, 1, 2 }));
 
-    [Fact]
-    public void Of_ALineThatAlreadyHadParts_GivesItsParts_WhenSeparateIsChosen()
-    {
-        var parts = MultiLine(Line((0, 0), (30, 0)), Line((40, 0), (100, 0)), Line((0, 10), (10, 10)));
-
-        var pieces = SplitPieces.Of(parts, parts, separate: true);
-
-        Assert.Equal(3, pieces!.Count);
-        Assert.Equal(40, pieces[0].Points![0].X);
+        Assert.Null(SplitPieces.Of(null, parts, new[] { 0, 1 }));
+        Assert.Null(SplitPieces.Of(line, null, new[] { 0, 1 }));
     }
 
     [Fact]
@@ -160,7 +161,7 @@ public class SplitFeatureTest
         {
             var (table, source, feature) = CreateTable();
 
-            var pieces = SplitPieces.Of(feature.TheGeometry, MultiLine(Line((0, 0), (20, 0)), Line((20, 0), (70, 0)), Line((70, 0), (100, 0))), separate: true)!;
+            var pieces = SplitPieces.Of(feature.TheGeometry, MultiLine(Line((0, 0), (20, 0)), Line((20, 0), (70, 0)), Line((70, 0), (100, 0))), new[] { 1, 0, 2 })!;
 
             Assert.True(table.SplitFeature(feature, pieces));
 

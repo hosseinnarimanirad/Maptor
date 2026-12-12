@@ -40,7 +40,7 @@ public class MapUiPiecesTest
     }
 
     [Fact]
-    public void ACutLine_ShowsATagOnEachPiece_AClickOnANewTagMovesTheId_AndOneFeatureLeavesOneTag()
+    public void ALineCutIntoFeatures_ShowsATagOnEach_AClickOnANewTagMovesTheId_AndOneFeatureShowsNone()
     {
         if (!MapUiHost.IsEnabled)
             return;
@@ -64,8 +64,17 @@ public class MapUiPiecesTest
             // one line: no tags
             Assert.Empty(TagsOnMap(host));
 
+            // cut into parts: one feature still, no tags
             Assert.True(layer.TrySplitAt(layer.GetVertices().Items[1]));
-            Assert.True(layer.TrySplitAt(layer.GetVertices().Items[3]));
+            host.Pump(400);
+
+            Assert.Empty(TagsOnMap(host));
+
+            Assert.True(layer.TryUndo());
+
+            // cut into features, twice
+            Assert.True(layer.TrySplitAt(layer.GetVertices().Items[1], intoFeatures: true));
+            Assert.True(layer.TrySplitAt(layer.GetVertices().Items[3], intoFeatures: true));
             host.Pump(400);
 
             var tags = TagsOnMap(host);
@@ -101,21 +110,19 @@ public class MapUiPiecesTest
 
             host.Snapshot("pieces-keeper");
 
-            // one feature: one tag for the whole line
-            host.ViewModel.MapSettings.EditingOptions.SeparatePieces = false;
-            host.Pump(400);
-
-            Assert.Single(TagsOnMap(host));
-
-            host.Snapshot("pieces-one");
-
-            // a part taken out has its own tag again
-            Assert.True(layer.TryMakeFeature(2));
+            // the last piece put back into the feature that keeps the ID: two features, two tags
+            Assert.True(layer.TryRejoin(2));
             host.Pump(400);
 
             Assert.Equal(2, TagsOnMap(host).Count);
 
-            host.Snapshot("pieces-part-out");
+            host.Snapshot("pieces-part-back");
+
+            // the middle one too: one feature of three parts, nothing shown
+            Assert.True(layer.TryRejoin(1));
+            host.Pump(400);
+
+            Assert.Empty(TagsOnMap(host));
 
             layer.CancelEditingCommand.Execute(null);
 

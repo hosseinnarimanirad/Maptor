@@ -5299,9 +5299,6 @@
   <data name="mapPanel_position_wholeLine" xml:space="preserve">
     <value>Ligne entière</value>
   </data>
-  <data name="mapPanel_position_split" xml:space="preserve">
-    <value>Diviser</value>
-  </data>
   <data name="mapPanel_position_fromStart" xml:space="preserve">
     <value>depuis le début</value>
   </data>
@@ -5313,21 +5310,6 @@
   </data>
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Entrée valide · Échap ferme · Tab champ suivant</value>
-  </data>
-  <data name="mapPanel_edit_pieces" xml:space="preserve">
-    <value>Morceaux</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
-    <value>Séparés</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
-    <value>Une entité</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
-    <value>Chaque morceau devient une entité à part</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
-    <value>Les morceaux restent une entité à plusieurs parties</value>
   </data>
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>Séparer les parties</value>
@@ -5347,9 +5329,6 @@
   <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
     <value>1 gardé, {0} nouveaux</value>
   </data>
-  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
-    <value>Une entité, {0} parties</value>
-  </data>
   <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
     <value>Garder l'ID ici</value>
   </data>
@@ -5361,5 +5340,11 @@
   </data>
   <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
     <value>Remettre dans l'entité</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoParts" xml:space="preserve">
+    <value>Diviser en parties</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
+    <value>Diviser en entités</value>
   </data>
 </root>

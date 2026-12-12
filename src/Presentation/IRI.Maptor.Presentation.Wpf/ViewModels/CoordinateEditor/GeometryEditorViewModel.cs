@@ -467,71 +467,60 @@ public class GeometryEditorViewModel : Notifier
 
     private void RaisePieceActionChanged()
     {
-        RaisePropertyChanged(nameof(PieceActionText));
-        RaisePropertyChanged(nameof(HasPieceAction));
+        RaisePropertyChanged(nameof(IsSelectedPieceNew));
+        RaisePropertyChanged(nameof(CanMakeFeature));
+        RaisePropertyChanged(nameof(KeepHereText));
 
         System.Windows.Input.CommandManager.InvalidateRequerySuggested();
     }
 
-    private enum PieceAction { None, KeepIdHere, MakeFeature, Rejoin }
+    // the part selected in the list, when it is a line of the edited geometry
+    private int? SelectedPiecePart
+        => FeatureLayer is not null && _selectedPartNode is { Kind: GeometryPartKind.Part, PartIndex: { } index } && TotalPartCount > 1 ? index : null;
 
-    // what can be done with the piece selected in the list
-    private PieceAction SelectedPieceAction
+    private EditableFeatureLayer.PieceInfo? SelectedPiece
+        => SelectedPiecePart is { } index ? FeatureLayer.Pieces.FirstOrDefault(p => p.Part == index) : null;
+
+    /// <summary>The selected part is (in) a new feature: it can keep the ID instead, or go back into the feature that keeps it.</summary>
+    public bool IsSelectedPieceNew => SelectedPiece is { IsKept: false };
+
+    /// <summary>
+    /// The selected part can be taken out as a feature of its own: it is one of several parts of the feature that
+    /// keeps the ID (or of a line that is one feature so far), in an edit that may give more than one feature.
+    /// </summary>
+    public bool CanMakeFeature
     {
         get
         {
-            if (FeatureLayer is not { } layer || layer.Pieces.Count == 0 ||
-                _selectedPartNode is not { Kind: GeometryPartKind.Part, PartIndex: { } index } ||
-                layer.Pieces.FirstOrDefault(p => p.Part == index) is not { } piece)
-                return PieceAction.None;
+            if (SelectedPiecePart is null || FeatureLayer is not { CanSplit: true } layer)
+                return false;
 
-            if (layer.Options.SeparatePieces)
-                return piece.IsKept ? PieceAction.None : PieceAction.KeepIdHere;
-
-            if (!piece.IsKept)
-                return PieceAction.Rejoin;
-
-            // the last part that stays cannot be taken out
-            return layer.Pieces.Count(p => p.IsKept) > 1 ? PieceAction.MakeFeature : PieceAction.None;
+            return layer.Pieces.Count == 0 || (SelectedPiece is { IsKept: true } && layer.Pieces.Count(p => p.IsKept) > 1);
         }
     }
 
-    public bool HasPieceAction => SelectedPieceAction != PieceAction.None;
+    /// <summary>The caption of "keep the ID here": a drawing has no ID, so it reads "Keep this one".</summary>
+    public string KeepHereText
+        => IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance[
+            string.IsNullOrWhiteSpace(FeatureLayer?.PieceOwnerId) ? "geometryDetails_pieces_keepThis" : "geometryDetails_pieces_keepIdHere"];
 
-    /// <summary>The caption of the piece button for the selected part: "Keep ID here", "Make a feature" or "Back into the feature".</summary>
-    public string PieceActionText
-    {
-        get
-        {
-            var localization = IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance;
+    private RelayCommand? _keepPieceCommand;
 
-            return SelectedPieceAction switch
-            {
-                PieceAction.KeepIdHere => localization[string.IsNullOrWhiteSpace(FeatureLayer?.PieceOwnerId) ? "geometryDetails_pieces_keepThis" : "geometryDetails_pieces_keepIdHere"],
-                PieceAction.MakeFeature => localization["geometryDetails_pieces_makeFeature"],
-                PieceAction.Rejoin => localization["geometryDetails_pieces_rejoin"],
-                _ => string.Empty
-            };
-        }
-    }
+    /// <summary>The feature of the selected part keeps the ID.</summary>
+    public RelayCommand KeepPieceCommand =>
+        _keepPieceCommand ??= new RelayCommand(param => FeatureLayer.TrySetKeeper(SelectedPiecePart ?? -1), param => IsSelectedPieceNew);
 
-    private RelayCommand? _pieceActionCommand;
+    private RelayCommand? _rejoinPieceCommand;
 
-    /// <summary>Does what <see cref="PieceActionText"/> says with the part selected in the list.</summary>
-    public RelayCommand PieceActionCommand =>
-        _pieceActionCommand ??= new RelayCommand(param =>
-        {
-            if (_selectedPartNode?.PartIndex is not { } index || FeatureLayer is not { } layer)
-                return;
+    /// <summary>The selected part goes back into the feature that keeps the ID.</summary>
+    public RelayCommand RejoinPieceCommand =>
+        _rejoinPieceCommand ??= new RelayCommand(param => FeatureLayer.TryRejoin(SelectedPiecePart ?? -1), param => IsSelectedPieceNew);
 
-            switch (SelectedPieceAction)
-            {
-                case PieceAction.KeepIdHere: layer.TrySetKeeper(index); break;
-                case PieceAction.MakeFeature: layer.TryMakeFeature(index); break;
-                case PieceAction.Rejoin: layer.TryRejoin(index); break;
-            }
-        },
-        param => HasPieceAction);
+    private RelayCommand? _makeFeatureCommand;
+
+    /// <summary>The selected part becomes a feature of its own.</summary>
+    public RelayCommand MakeFeatureCommand =>
+        _makeFeatureCommand ??= new RelayCommand(param => FeatureLayer.TryMakeFeature(SelectedPiecePart ?? -1), param => CanMakeFeature);
 
     #endregion
 

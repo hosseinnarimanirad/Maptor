@@ -5299,9 +5299,6 @@
   <data name="mapPanel_position_wholeLine" xml:space="preserve">
     <value>پوری لکیر</value>
   </data>
-  <data name="mapPanel_position_split" xml:space="preserve">
-    <value>تقسیم کریں</value>
-  </data>
   <data name="mapPanel_position_fromStart" xml:space="preserve">
     <value>شروع سے</value>
   </data>
@@ -5313,21 +5310,6 @@
   </data>
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter محفوظ · Esc بند · Tab اگلا خانہ</value>
-  </data>
-  <data name="mapPanel_edit_pieces" xml:space="preserve">
-    <value>ٹکڑے</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
-    <value>الگ</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
-    <value>ایک فیچر</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
-    <value>ہر ٹکڑا الگ فیچر بن جاتا ہے</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
-    <value>ٹکڑے کئی حصوں والا ایک فیچر رہتے ہیں</value>
   </data>
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>حصے الگ کریں</value>
@@ -5347,9 +5329,6 @@
   <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
     <value>1 برقرار، {0} نئے</value>
   </data>
-  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
-    <value>ایک فیچر، {0} حصے</value>
-  </data>
   <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
     <value>ID یہاں رکھیں</value>
   </data>
@@ -5361,5 +5340,11 @@
   </data>
   <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
     <value>فیچر میں واپس</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoParts" xml:space="preserve">
+    <value>حصوں میں تقسیم</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
+    <value>فیچرز میں تقسیم</value>
   </data>
 </root>

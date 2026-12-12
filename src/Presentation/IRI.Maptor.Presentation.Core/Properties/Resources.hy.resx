@@ -5299,9 +5299,6 @@
   <data name="mapPanel_position_wholeLine" xml:space="preserve">
     <value>Ամբողջ գիծը</value>
   </data>
-  <data name="mapPanel_position_split" xml:space="preserve">
-    <value>Բաժանել</value>
-  </data>
   <data name="mapPanel_position_fromStart" xml:space="preserve">
     <value>սկզբից</value>
   </data>
@@ -5313,21 +5310,6 @@
   </data>
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter՝ պահել · Esc՝ փակել · Tab՝ հաջորդ դաշտ</value>
-  </data>
-  <data name="mapPanel_edit_pieces" xml:space="preserve">
-    <value>Կտորներ</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
-    <value>Առանձին</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
-    <value>Մեկ օբյեկտ</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
-    <value>Յուրաքանչյուր կտոր դառնում է առանձին օբյեկտ</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
-    <value>Կտորները մնում են բազմամաս մեկ օբյեկտ</value>
   </data>
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>Առանձնացնել մասերը</value>
@@ -5347,9 +5329,6 @@
   <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
     <value>1 մնում է, {0} նոր</value>
   </data>
-  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
-    <value>Մեկ օբյեկտ, {0} մաս</value>
-  </data>
   <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
     <value>Պահել ID-ն այստեղ</value>
   </data>
@@ -5361,5 +5340,11 @@
   </data>
   <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
     <value>Վերադարձնել օբյեկտին</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoParts" xml:space="preserve">
+    <value>Բաժանել մասերի</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
+    <value>Բաժանել օբյեկտների</value>
   </data>
 </root>

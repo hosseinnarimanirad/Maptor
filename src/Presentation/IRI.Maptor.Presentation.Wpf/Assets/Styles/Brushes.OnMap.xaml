@@ -38,13 +38,14 @@
     <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Measure.Edge" Color="#FF78350F" po:Freeze="True"/>
 
     <!--the pieces of a line cut in an edit, each in a colour of its own (used in turn); strong enough for a
-        3 px line and for white text on a tag filled with it-->
-    <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Piece1" Color="#FF0E7490" po:Freeze="True"/>
+        3 px line and for white text on a tag filled with it. Neighbours in the order of use (2, 3, 4, 5, 6, 1) are far
+        apart in hue: blue, orange, green, magenta, teal, purple-->
+    <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Piece1" Color="#FF7C3AED" po:Freeze="True"/>
     <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Piece2" Color="#FF1D4ED8" po:Freeze="True"/>
-    <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Piece3" Color="#FF7C3AED" po:Freeze="True"/>
-    <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Piece4" Color="#FFBE185D" po:Freeze="True"/>
-    <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Piece5" Color="#FF15803D" po:Freeze="True"/>
-    <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Piece6" Color="#FFC2410C" po:Freeze="True"/>
+    <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Piece3" Color="#FFC2410C" po:Freeze="True"/>
+    <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Piece4" Color="#FF15803D" po:Freeze="True"/>
+    <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Piece5" Color="#FFBE185D" po:Freeze="True"/>
+    <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Piece6" Color="#FF0E7490" po:Freeze="True"/>
 
     <!--fill of a draggable handle on the map (extent corners, vertex grips)-->
     <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.HandleFill" Color="#FFFFFFFF" po:Freeze="True"/>

@@ -25,12 +25,12 @@ ground to draw on), so the page needs no base map, no network and no data file.
   beyond an edge offers **Trim to edge**. The map shows what would change while the option is offered.
   **Add point** opens a small box beside the new point: type its distance in metres or a percentage, along the
   edge or the whole line, from either end, and press Enter. Edit a line from the drawings list: a right click on
-  an inner vertex or beside an edge offers **Split here**, and the box has a **Split** button; the longest piece
-  stays that drawing and each other piece becomes a drawing of its own, unless **One feature** is chosen in the
-  **Multi part** tab of the edit bar (the choice shows once the line has parts; the tab also counts the parts).
-  On the map each piece has its own colour and a tag ("kept" or "new"); a click on a "new" tag makes that piece
-  the one that keeps the name. In the geometry details, the parts list shows the same and its button keeps the
-  name on the selected piece, or, with **One feature**, takes one part out as a drawing of its own. The box can be dragged by its background, and the wheel over a field changes its number.
+  an inner vertex or beside an edge offers **Split here**, which then asks **Split into parts** or
+  **Split into features**; the box has a button for each. Into parts, the drawing stays one drawing with one more
+  part. Into features, each side gets its own colour and a tag ("kept" or "new"), a click on a "new" tag makes
+  that side the one that keeps the name, and on accept each "new" side becomes a drawing of its own. In the
+  geometry details, the parts list shows the same, and can make one part a drawing of its own or put it back.
+  The **Multi part** tab of the edit bar counts the parts. The box can be dragged by its background, and the wheel over a field changes its number.
   While a point is placed or dragged, type `L` and a length in metres, `A` and a turn angle, or `B` and a bearing.
 - **Long line** adds a drawing of 2,500 vertices, to see how editing behaves on a big geometry. With all of it
   in view no handles are drawn (more than 2,000 vertices in view) and the map asks to zoom in.

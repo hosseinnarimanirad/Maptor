@@ -5299,9 +5299,6 @@
   <data name="mapPanel_position_wholeLine" xml:space="preserve">
     <value>هەموو هێڵەکە</value>
   </data>
-  <data name="mapPanel_position_split" xml:space="preserve">
-    <value>دابەشکردن</value>
-  </data>
   <data name="mapPanel_position_fromStart" xml:space="preserve">
     <value>لە سەرەتاوە</value>
   </data>
@@ -5313,21 +5310,6 @@
   </data>
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter پاشەکەوت · Esc داخستن · Tab خانەی داهاتوو</value>
-  </data>
-  <data name="mapPanel_edit_pieces" xml:space="preserve">
-    <value>پارچەکان</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
-    <value>جیا</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
-    <value>یەک تایبەتمەندی</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
-    <value>هەر پارچەیەک دەبێتە تایبەتمەندییەکی سەربەخۆ</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
-    <value>پارچەکان وەک یەک تایبەتمەندیی فرەبەش دەمێننەوە</value>
   </data>
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>جیاکردنەوەی بەشەکان</value>
@@ -5347,9 +5329,6 @@
   <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
     <value>1 دەمێنێتەوە، {0} نوێ</value>
   </data>
-  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
-    <value>یەک تایبەتمەندی، {0} بەش</value>
-  </data>
   <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
     <value>ناسنامە لێرە بمێنێتەوە</value>
   </data>
@@ -5361,5 +5340,11 @@
   </data>
   <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
     <value>بیگەڕێنەوە بۆ تایبەتمەندی</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoParts" xml:space="preserve">
+    <value>دابەشکردن بۆ بەش</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
+    <value>دابەشکردن بۆ تایبەتمەندی</value>
   </data>
 </root>

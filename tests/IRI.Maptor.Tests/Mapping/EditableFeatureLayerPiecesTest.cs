@@ -14,8 +14,8 @@ using IRI.Maptor.Tests.Common;
 namespace IRI.Maptor.Tests.Mapping;
 
 /// <summary>
-/// What the pieces of a cut line become, shown before the edit is accepted: the tags and colours, the piece that
-/// keeps the ID, a part taken out of a line that stays one feature, and what the edit's caller gets from it.
+/// A line cut into features in an edit: which feature each part is in, shown before the edit is accepted (colours
+/// and tags), the feature that keeps the ID, a part taken out or put back, undo, and what the edit's caller gets.
 /// Synthetic Web Mercator geometries, no mouse.
 /// </summary>
 [Collection(WpfCollection.Name)]
@@ -28,202 +28,280 @@ public class EditableFeatureLayerPiecesTest
 
     private static string Text(string key) => LocalizationManager.Instance[key];
 
-    /// <summary>A line cut twice: pieces of 100, 200 and 50, in the order of the line.</summary>
-    private static (EditableFeatureLayer Layer, Geometry<Point> Before) CutTwice(string? id = "57", bool canSplit = true)
-    {
-        var before = Line((0, 0), (100, 0), (300, 0), (300, 50));
+    private static readonly Geometry<Point> Whole = Line((0, 0), (100, 0), (300, 0), (300, 50));
 
-        var layer = new EditableFeatureLayer("edit", before.Clone(), Transform.Identity, d => d, (_, _) => { }, EditableFeatureLayerOptions.CreateDefaultForEditing(true, true))
+    private static EditableFeatureLayer Edit(Geometry<Point> geometry, string? id = "57", bool canSplit = true)
+    {
+        var layer = new EditableFeatureLayer("edit", geometry.Clone(), Transform.Identity, d => d, (_, _) => { }, EditableFeatureLayerOptions.CreateDefaultForEditing(true, true))
         {
             PieceOwnerId = id,
             CanSplit = canSplit,
         };
 
-        if (canSplit)
-        {
-            Assert.True(layer.TrySplitAt(layer.GetVertices().Items[1]));
-
-            // the vertices are now 0,1 | 2,3,4: the fourth is (300, 0)
-            Assert.True(layer.TrySplitAt(layer.GetVertices().Items[3]));
-
-            Assert.Equal(3, layer.PartCount);
-        }
-
         // the screen path, as the map asks for it
         layer.GetPath(Transform.Identity);
 
-        return (layer, before);
+        return layer;
+    }
+
+    /// <summary>
+    /// The line cut at its two inner vertices, into pieces of 100, 200 and 50 in the order of the line: the first
+    /// cut into features, the second as <paramref name="secondIntoFeatures"/> says.
+    /// </summary>
+    private static EditableFeatureLayer CutTwice(bool secondIntoFeatures, string? id = "57")
+    {
+        var layer = Edit(Whole, id);
+
+        Assert.True(layer.TrySplitAt(layer.GetVertices().Items[1], intoFeatures: true));
+
+        // the vertices are now 0,1 | 2,3,4: the fourth is (300, 0)
+        Assert.True(layer.TrySplitAt(layer.GetVertices().Items[3], secondIntoFeatures));
+
+        Assert.Equal(3, layer.PartCount);
+
+        layer.GetPath(Transform.Identity);
+
+        return layer;
     }
 
     [Fact]
-    public void SeparatePieces_HaveATagEach_TheLongestKeepsTheId() => Run(() =>
+    public void CutIntoFeatures_TheLongerSideKeepsTheId_AndEachFeatureHasATagAndAColour() => Run(() =>
     {
-        var (layer, _) = CutTwice();
+        var layer = Edit(Whole);
 
-        Assert.True(layer.Options.SeparatePieces);
+        Assert.True(layer.TrySplitAt(layer.GetVertices().Items[1], intoFeatures: true));
+
+        layer.GetPath(Transform.Identity);
+
+        // 100 | 250: the second keeps the ID
+        Assert.Equal(new[] { 1, 0 }, layer.Options.PartFeatures);
+        Assert.Equal(new[] { false, true }, layer.Pieces.Select(p => p.IsKept));
         Assert.Equal(1, layer.KeeperPartIndex);
-        Assert.Equal(1, layer.Options.KeeperPartIndex);
 
         var tags = layer.PieceTagTexts;
 
-        Assert.Equal(new[] { 0, 1, 2 }, tags.Select(t => t.Part));
-        Assert.Equal(new[] { false, true, false }, tags.Select(t => t.IsKeeper));
-        Assert.Equal(string.Format(Text("mapPanel_edit_pieceKeepsId"), "57"), tags[1].Text);
+        Assert.Equal(2, tags.Count);
         Assert.Equal(Text("mapPanel_edit_pieceNew"), tags[0].Text);
+        Assert.Equal(string.Format(Text("mapPanel_edit_pieceKeepsId"), "57"), tags[1].Text);
+        Assert.True(tags[1].IsKeeper);
 
-        // a colour for each piece
-        Assert.Equal(3, layer.GetPiecePaths().Count);
-        Assert.Equal(3, layer.Pieces.Select(p => p.BrushKey).Distinct().Count());
-
-        Assert.Equal(string.Format(Text("mapPanel_edit_piecesOutcomeSeparate"), 2), layer.PiecesOutcome);
+        Assert.Equal(2, layer.GetPiecePaths().Count);
+        Assert.Equal(2, layer.Pieces.Select(p => p.BrushKey).Distinct().Count());
+        Assert.Equal(string.Format(Text("mapPanel_edit_piecesOutcomeSeparate"), 1), layer.PiecesOutcome);
     });
 
     [Fact]
     public void AGeometryWithNoId_IsTaggedKept() => Run(() =>
     {
-        var (layer, _) = CutTwice(id: null);
+        var layer = CutTwice(secondIntoFeatures: true, id: null);
 
         Assert.Equal(Text("mapPanel_edit_pieceKept"), layer.PieceTagTexts.Single(t => t.IsKeeper).Text);
     });
 
     [Fact]
-    public void AnEditThatMayNotSplit_ShowsNoPieces() => Run(() =>
+    public void ACutIntoParts_AfterACutIntoFeatures_KeepsBothHalvesInTheirFeature() => Run(() =>
     {
-        var (layer, _) = CutTwice(canSplit: false);
+        // 100 (new) | 200 + 50 (keep the ID, two parts)
+        var layer = CutTwice(secondIntoFeatures: false);
 
-        Assert.Empty(layer.Pieces);
-        Assert.Empty(layer.PieceTagTexts);
-        Assert.Empty(layer.GetPiecePaths());
-        Assert.Equal(string.Empty, layer.PiecesOutcome);
-        Assert.False(layer.TrySetKeeper(0));
+        Assert.Equal(new[] { 1, 0, 0 }, layer.Options.PartFeatures);
+
+        // two features: two tags, the one of the feature of two parts says so and stands on its longer part
+        var tags = layer.PieceTagTexts;
+
+        Assert.Equal(2, tags.Count);
+        Assert.Equal(1, tags[1].Part);
+        Assert.Contains(string.Format(Text("mapPanel_edit_pieceParts"), 2), tags[1].Text);
+
+        // a colour for each feature, not for each part
+        Assert.Equal(3, layer.GetPiecePaths().Count);
+        Assert.Equal(2, layer.Pieces.Select(p => p.BrushKey).Distinct().Count());
+
+        var features = SplitPieces.Of(Whole, layer.GetLastGeometry(), layer.Options.PartFeatures);
+
+        Assert.Equal(2, features!.Count);
+        Assert.Equal(GeometryType.MultiLineString, features[0].Type);
+        Assert.Equal(2, features[0].Geometries.Count);
+        Assert.Equal(GeometryType.LineString, features[1].Type);
+        Assert.Equal(100, features[1].GetEuclideanLength(), 6);
     });
 
     [Fact]
-    public void AChosenPiece_KeepsTheId_AlsoAfterAnotherCut_AndComesFirstForTheCaller() => Run(() =>
+    public void AClickedFeature_KeepsTheId_AndComesFirstForTheCaller() => Run(() =>
     {
-        var (layer, before) = CutTwice();
+        // 100 | 200 | 50, three features; the one of 200 keeps the ID
+        var layer = CutTwice(secondIntoFeatures: true);
+
+        Assert.Equal(new[] { 1, 0, 2 }, layer.Options.PartFeatures);
+
+        var colours = layer.Pieces.Select(p => p.BrushKey).ToList();
 
         var refreshes = 0;
 
         layer.RequestRefresh = _ => refreshes++;
 
         Assert.True(layer.TrySetKeeper(0));
+        Assert.False(layer.TrySetKeeper(0));
 
         Assert.Equal(0, layer.KeeperPartIndex);
-        Assert.Equal(0, layer.Options.KeeperPartIndex);
-        Assert.True(layer.PieceTagTexts[0].IsKeeper);
-        Assert.False(layer.PieceTagTexts[1].IsKeeper);
+        Assert.Equal(new[] { 0, 1, 2 }, layer.Options.PartFeatures);
         Assert.True(refreshes > 0);
 
-        var pieces = SplitPieces.Of(before, layer.GetLastGeometry(), layer.Options);
+        // a feature keeps its colour when another keeps the ID
+        Assert.Equal(colours, layer.Pieces.Select(p => p.BrushKey));
 
-        Assert.NotNull(pieces);
-        Assert.Equal(3, pieces!.Count);
-        Assert.Equal(new[] { (0d, 0d), (100d, 0d) }, pieces[0].Points.Select(p => (p.X, p.Y)));
+        var features = SplitPieces.Of(Whole, layer.GetLastGeometry(), layer.Options.PartFeatures);
 
-        // the others follow, the longest first
-        Assert.Equal(200, pieces[1].GetEuclideanLength(), 6);
+        Assert.Equal(3, features!.Count);
+        Assert.Equal(new[] { (0d, 0d), (100d, 0d) }, features[0].Points.Select(p => (p.X, p.Y)));
+        Assert.Equal(200, features[1].GetEuclideanLength(), 6);
 
-        // a part beyond the pieces is none of them
+        // a part beyond the parts is none of them
         Assert.False(layer.TrySetKeeper(3));
     });
 
     [Fact]
-    public void OneFeature_HasOneColourAndOneTag_AndAPartCanBeTakenOutAndPutBack() => Run(() =>
+    public void UntouchedParts_GoWithTheFeatureThatKeepsTheId() => Run(() =>
     {
-        var (layer, before) = CutTwice();
+        // a line of two parts: the first is cut into features (30 | 70), the second is not touched
+        var parts = new[] { Line((0, 0), (30, 0), (100, 0)), Line((0, 50), (40, 50)) }.ToList();
 
-        layer.Options.SeparatePieces = false;
+        var before = Geometry<Point>.Create(parts, GeometryType.MultiLineString, SridHelper.WebMercator);
 
-        Assert.Single(layer.PieceTagTexts);
-        Assert.Contains(string.Format(Text("mapPanel_edit_pieceParts"), 3), layer.PieceTagTexts[0].Text);
-        Assert.Single(layer.Pieces.Select(p => p.BrushKey).Distinct());
-        Assert.All(layer.Pieces, p => Assert.True(p.IsKept));
-        Assert.Null(SplitPieces.Of(before, layer.GetLastGeometry(), layer.Options));
+        var layer = Edit(before);
 
-        // the choice of a piece is for separate features
-        Assert.False(layer.TrySetKeeper(0));
+        Assert.Empty(layer.Pieces);
 
-        // the short piece becomes a feature of its own; the other two stay together
-        Assert.True(layer.TryMakeFeature(2));
-        Assert.False(layer.TryMakeFeature(2));
+        Assert.True(layer.TrySplitAt(layer.GetVertices().Items[1], intoFeatures: true));
 
-        Assert.Equal(new[] { 2 }, layer.Options.DetachedPartIndexes);
-        Assert.Equal(new[] { true, true, false }, layer.Pieces.Select(p => p.IsKept));
-        Assert.Equal(2, layer.PieceTagTexts.Count);
-        Assert.Equal(2, layer.Pieces.Select(p => p.BrushKey).Distinct().Count());
+        // 30 (new) | 70 (keeps the ID) | the untouched part, with the ID
+        Assert.Equal(new[] { 1, 0, 0 }, layer.Options.PartFeatures);
 
-        var pieces = SplitPieces.Of(before, layer.GetLastGeometry(), layer.Options);
+        // the ID goes to the short side: the untouched part follows it
+        Assert.True(layer.TrySetKeeper(0));
 
-        Assert.NotNull(pieces);
-        Assert.Equal(2, pieces!.Count);
-        Assert.Equal(GeometryType.MultiLineString, pieces[0].Type);
-        Assert.Equal(2, pieces[0].Geometries.Count);
-        Assert.Equal(GeometryType.LineString, pieces[1].Type);
-        Assert.Equal(50, pieces[1].GetEuclideanLength(), 6);
+        Assert.Equal(new[] { 0, 1, 0 }, layer.Options.PartFeatures);
 
-        // one more can go, the last cannot
-        Assert.True(layer.TryMakeFeature(0));
-        Assert.False(layer.TryMakeFeature(1));
+        var features = SplitPieces.Of(before, layer.GetLastGeometry(), layer.Options.PartFeatures);
 
-        var single = SplitPieces.Of(before, layer.GetLastGeometry(), layer.Options);
-
-        Assert.Equal(3, single!.Count);
-        Assert.Equal(GeometryType.LineString, single[0].Type);
-        Assert.Equal(200, single[0].GetEuclideanLength(), 6);
-
-        // back in
-        Assert.True(layer.TryRejoin(0));
-        Assert.True(layer.TryRejoin(2));
-        Assert.False(layer.TryRejoin(2));
-
-        Assert.Empty(layer.Options.DetachedPartIndexes);
-        Assert.Null(SplitPieces.Of(before, layer.GetLastGeometry(), layer.Options));
+        Assert.Equal(2, features!.Count);
+        Assert.Equal(GeometryType.MultiLineString, features[0].Type);
+        Assert.Equal(GeometryType.LineString, features[1].Type);
+        Assert.Equal(70, features[1].GetEuclideanLength(), 6);
     });
 
     [Fact]
-    public void TheListOfParts_ShowsWhatEachBecomes_AndItsButtonActsOnTheSelectedOne() => Run(() =>
+    public void UndoAndRedo_TakeTheFeaturesWithTheGeometry() => Run(() =>
     {
-        var (layer, _) = CutTwice();
+        var layer = CutTwice(secondIntoFeatures: true);
+
+        Assert.True(layer.TryUndo());
+
+        // the first cut only: 100 | 250
+        Assert.Equal(new[] { 1, 0 }, layer.Options.PartFeatures);
+
+        Assert.True(layer.TryUndo());
+
+        Assert.Equal(1, layer.PartCount);
+        Assert.Empty(layer.Pieces);
+        Assert.Empty(layer.PieceTagTexts);
+
+        Assert.True(layer.TryRedo());
+        Assert.True(layer.TryRedo());
+
+        Assert.Equal(new[] { 1, 0, 2 }, layer.Options.PartFeatures);
+    });
+
+    [Fact]
+    public void APartCanBeTakenOutOfALineOfParts_AndPutBack() => Run(() =>
+    {
+        // one feature of three parts
+        var layer = Edit(Whole);
+
+        Assert.True(layer.TrySplitAt(layer.GetVertices().Items[1]));
+        Assert.True(layer.TrySplitAt(layer.GetVertices().Items[3]));
+
+        Assert.Empty(layer.Pieces);
+        Assert.False(layer.TrySetKeeper(0));
+        Assert.False(layer.TryRejoin(0));
+
+        // the short part becomes a feature of its own; the other two stay together and keep the ID
+        Assert.True(layer.TryMakeFeature(2));
+
+        Assert.Equal(new[] { 0, 0, 1 }, layer.Options.PartFeatures);
+        Assert.Equal(2, layer.PieceTagTexts.Count);
+
+        // it is the only part of its feature now
+        Assert.False(layer.TryMakeFeature(2));
+
+        // the ID goes to it: the other two are the new feature (they do not follow, or nothing would be left)
+        Assert.True(layer.TrySetKeeper(2));
+
+        Assert.Equal(new[] { 1, 1, 0 }, layer.Options.PartFeatures);
+
+        // back together: one feature, nothing shown
+        Assert.True(layer.TryRejoin(0));
+        Assert.True(layer.TryRejoin(1));
+
+        Assert.Empty(layer.Pieces);
+        Assert.Empty(layer.Options.PartFeatures);
+        Assert.Null(SplitPieces.Of(Whole, layer.GetLastGeometry(), layer.Options.PartFeatures));
+    });
+
+    [Fact]
+    public void AnEditThatMayNotSplit_HasNoFeatures() => Run(() =>
+    {
+        var parts = new[] { Line((0, 0), (100, 0)), Line((0, 50), (40, 50)) }.ToList();
+
+        var layer = Edit(Geometry<Point>.Create(parts, GeometryType.MultiLineString, SridHelper.WebMercator), canSplit: false);
+
+        Assert.False(layer.TryMakeFeature(1));
+        Assert.Empty(layer.Pieces);
+        Assert.Empty(layer.GetPiecePaths());
+    });
+
+    [Fact]
+    public void TheListOfParts_ShowsWhatEachBecomes_AndItsButtonsActOnTheSelectedOne() => Run(() =>
+    {
+        var layer = Edit(Whole);
 
         var editor = new GeometryEditorViewModel(layer);
 
-        // after the next change of the geometry the list is in step; a choice also brings it up to date
-        Assert.True(layer.TrySetKeeper(1));
+        // one feature of three parts: nothing is marked, and a part can be made a feature
+        Assert.True(layer.TrySplitAt(layer.GetVertices().Items[1]));
+        Assert.True(layer.TrySplitAt(layer.GetVertices().Items[3]));
 
         Assert.Equal(3, editor.PartNodes.Count);
-        Assert.All(editor.PartNodes, n => Assert.True(n.IsPiece));
-        Assert.Equal(new[] { false, true, false }, editor.PartNodes.Select(n => n.IsPieceKept));
-        Assert.Equal(Text("mapPanel_edit_pieceNew"), editor.PartNodes[2].PieceText);
-
-        // the piece that keeps the ID has nothing to offer; another has "Keep ID here"
-        editor.SelectedPartNode = editor.PartNodes[1];
-        Assert.False(editor.HasPieceAction);
+        Assert.All(editor.PartNodes, n => Assert.False(n.IsPiece));
 
         editor.SelectedPartNode = editor.PartNodes[2];
-        Assert.True(editor.HasPieceAction);
-        Assert.Equal(Text("geometryDetails_pieces_keepIdHere"), editor.PieceActionText);
 
-        editor.PieceActionCommand.Execute(null);
+        Assert.True(editor.CanMakeFeature);
+        Assert.False(editor.IsSelectedPieceNew);
 
-        Assert.Equal(2, layer.KeeperPartIndex);
+        editor.MakeFeatureCommand.Execute(null);
+
+        Assert.Equal(new[] { 0, 0, 1 }, layer.Options.PartFeatures);
+        Assert.All(editor.PartNodes, n => Assert.True(n.IsPiece));
+        Assert.Equal(new[] { true, true, false }, editor.PartNodes.Select(n => n.IsPieceKept));
+        Assert.Equal(Text("mapPanel_edit_pieceNew"), editor.PartNodes[2].PieceText);
+
+        // the new feature: keep the ID here, or back into the feature
+        Assert.True(editor.IsSelectedPieceNew);
+        Assert.False(editor.CanMakeFeature);
+        Assert.Equal(Text("geometryDetails_pieces_keepIdHere"), editor.KeepHereText);
+
+        editor.KeepPieceCommand.Execute(null);
+
         Assert.True(editor.PartNodes[2].IsPieceKept);
-        Assert.False(editor.HasPieceAction);
-
-        // one feature: the same button takes the part out, then puts it back
-        layer.Options.SeparatePieces = false;
+        Assert.False(editor.IsSelectedPieceNew);
 
         editor.SelectedPartNode = editor.PartNodes[0];
-        Assert.Equal(Text("geometryDetails_pieces_makeFeature"), editor.PieceActionText);
 
-        editor.PieceActionCommand.Execute(null);
+        Assert.True(editor.IsSelectedPieceNew);
 
-        Assert.Equal(new[] { 0 }, layer.Options.DetachedPartIndexes);
-        Assert.False(editor.PartNodes[0].IsPieceKept);
-        Assert.Equal(Text("geometryDetails_pieces_rejoin"), editor.PieceActionText);
+        editor.RejoinPieceCommand.Execute(null);
 
-        editor.PieceActionCommand.Execute(null);
-
-        Assert.Empty(layer.Options.DetachedPartIndexes);
+        Assert.Equal(new[] { 0, 1, 0 }, layer.Options.PartFeatures);
     });
 }

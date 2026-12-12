@@ -5299,9 +5299,6 @@
   <data name="mapPanel_position_wholeLine" xml:space="preserve">
     <value>Bütün xətt</value>
   </data>
-  <data name="mapPanel_position_split" xml:space="preserve">
-    <value>Böl</value>
-  </data>
   <data name="mapPanel_position_fromStart" xml:space="preserve">
     <value>başlanğıcdan</value>
   </data>
@@ -5313,21 +5310,6 @@
   </data>
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter saxlayır · Esc bağlayır · Tab növbəti sahə</value>
-  </data>
-  <data name="mapPanel_edit_pieces" xml:space="preserve">
-    <value>Hissələr</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
-    <value>Ayrı</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
-    <value>Bir obyekt</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
-    <value>Hər hissə ayrıca obyekt olur</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
-    <value>Hissələr çoxhissəli bir obyekt kimi qalır</value>
   </data>
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>Hissələri ayır</value>
@@ -5347,9 +5329,6 @@
   <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
     <value>1 qalır, {0} yeni</value>
   </data>
-  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
-    <value>Bir obyekt, {0} hissə</value>
-  </data>
   <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
     <value>ID burada qalsın</value>
   </data>
@@ -5361,5 +5340,11 @@
   </data>
   <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
     <value>Obyektə qaytar</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoParts" xml:space="preserve">
+    <value>Hissələrə böl</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
+    <value>Obyektlərə böl</value>
   </data>
 </root>

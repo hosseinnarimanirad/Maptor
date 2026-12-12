@@ -5358,9 +5358,6 @@
   <data name="mapPanel_position_wholeLine" xml:space="preserve">
     <value>کل خط</value>
   </data>
-  <data name="mapPanel_position_split" xml:space="preserve">
-    <value>تقسیم</value>
-  </data>
   <data name="mapPanel_position_fromStart" xml:space="preserve">
     <value>از ابتدا</value>
   </data>
@@ -5372,21 +5369,6 @@
   </data>
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter ثبت · Esc بستن · Tab خانهٔ بعد</value>
-  </data>
-  <data name="mapPanel_edit_pieces" xml:space="preserve">
-    <value>قطعه‌ها</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
-    <value>جدا</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
-    <value>یک عارضه</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
-    <value>هر قطعه یک عارضهٔ مستقل می‌شود</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
-    <value>قطعه‌ها یک عارضهٔ چندبخشی می‌مانند</value>
   </data>
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>جداسازی بخش‌ها</value>
@@ -5406,9 +5388,6 @@
   <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
     <value>۱ می‌ماند، {0} جدید</value>
   </data>
-  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
-    <value>یک عارضه، {0} بخش</value>
-  </data>
   <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
     <value>شناسه اینجا بماند</value>
   </data>
@@ -5420,5 +5399,11 @@
   </data>
   <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
     <value>بازگشت به عارضه</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoParts" xml:space="preserve">
+    <value>تقسیم به بخش‌ها</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
+    <value>تقسیم به عارضه‌ها</value>
   </data>
 </root>

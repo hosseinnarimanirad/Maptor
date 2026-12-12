@@ -5450,9 +5450,6 @@
   <data name="mapPanel_position_wholeLine" xml:space="preserve">
     <value>Whole line</value>
   </data>
-  <data name="mapPanel_position_split" xml:space="preserve">
-    <value>Split</value>
-  </data>
   <data name="mapPanel_position_fromStart" xml:space="preserve">
     <value>from start</value>
   </data>
@@ -5464,21 +5461,6 @@
   </data>
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter keeps it · Esc closes · Tab next field</value>
-  </data>
-  <data name="mapPanel_edit_pieces" xml:space="preserve">
-    <value>Pieces</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
-    <value>Separate</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
-    <value>One feature</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
-    <value>Each piece becomes a feature of its own</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
-    <value>The pieces stay one feature with several parts</value>
   </data>
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>Separate parts</value>
@@ -5498,9 +5480,6 @@
   <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
     <value>1 kept, {0} new</value>
   </data>
-  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
-    <value>One feature, {0} parts</value>
-  </data>
   <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
     <value>Keep ID here</value>
   </data>
@@ -5512,5 +5491,11 @@
   </data>
   <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
     <value>Back into the feature</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoParts" xml:space="preserve">
+    <value>Split into parts</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
+    <value>Split into features</value>
   </data>
 </root>

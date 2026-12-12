@@ -6928,15 +6928,6 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Split.
-        /// </summary>
-        public static string mapPanel_position_split {
-            get {
-                return ResourceManager.GetString("mapPanel_position_split", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to from start.
         /// </summary>
         public static string mapPanel_position_fromStart {
@@ -6969,51 +6960,6 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string mapPanel_position_hint {
             get {
                 return ResourceManager.GetString("mapPanel_position_hint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Pieces.
-        /// </summary>
-        public static string mapPanel_edit_pieces {
-            get {
-                return ResourceManager.GetString("mapPanel_edit_pieces", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Separate.
-        /// </summary>
-        public static string mapPanel_edit_piecesSeparate {
-            get {
-                return ResourceManager.GetString("mapPanel_edit_piecesSeparate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to One feature.
-        /// </summary>
-        public static string mapPanel_edit_piecesTogether {
-            get {
-                return ResourceManager.GetString("mapPanel_edit_piecesTogether", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Each piece becomes a feature of its own.
-        /// </summary>
-        public static string mapPanel_edit_piecesSeparateTip {
-            get {
-                return ResourceManager.GetString("mapPanel_edit_piecesSeparateTip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The pieces stay one feature with several parts.
-        /// </summary>
-        public static string mapPanel_edit_piecesTogetherTip {
-            get {
-                return ResourceManager.GetString("mapPanel_edit_piecesTogetherTip", resourceCulture);
             }
         }
         
@@ -7072,15 +7018,6 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to One feature, {0} parts.
-        /// </summary>
-        public static string mapPanel_edit_piecesOutcomeOne {
-            get {
-                return ResourceManager.GetString("mapPanel_edit_piecesOutcomeOne", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Keep ID here.
         /// </summary>
         public static string geometryDetails_pieces_keepIdHere {
@@ -7113,6 +7050,24 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string geometryDetails_pieces_rejoin {
             get {
                 return ResourceManager.GetString("geometryDetails_pieces_rejoin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Split into parts.
+        /// </summary>
+        public static string mapPanel_edit_splitIntoParts {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_splitIntoParts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Split into features.
+        /// </summary>
+        public static string mapPanel_edit_splitIntoFeatures {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_splitIntoFeatures", resourceCulture);
             }
         }
         

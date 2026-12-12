@@ -1320,7 +1320,7 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
                 {
                     RemoveMapOptions();
 
-                    TrySplitAt(locateable);
+                    ShowSplitKinds(e, intoFeatures => TrySplitAt(locateable, intoFeatures));
                 };
 
                 if (position is not null)
@@ -1456,7 +1456,7 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
                 {
                     RemoveMapOptions();
 
-                    TrySplitAt(edge);
+                    ShowSplitKinds(e, intoFeatures => TrySplitAt(edge, intoFeatures));
                 };
 
                 if (trim is not null)
@@ -1960,11 +1960,6 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
         {
             _canSplit = value;
 
-            // a single line that is cut gives separate features unless the user says otherwise; a line that came
-            // with several parts stays one feature unless the user says otherwise
-            if (value)
-                Options.SeparatePieces = _webMercatorGeometry?.Type == GeometryType.LineString;
-
             UpdatePieces();
         }
     }
@@ -1985,13 +1980,17 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
         return address.Index > 0 && address.Index < (address.Part.Geometry.Points?.Count ?? 0) - 1;
     }
 
-    /// <summary>Cuts the line of <paramref name="vertex"/> in two at that vertex (one step of undo) and selects the start of the second piece.</summary>
-    public bool TrySplitAt(Locateable vertex)
+    /// <summary>
+    /// Cuts the line of <paramref name="vertex"/> in two at that vertex (one step of undo) and selects the start
+    /// of the second piece. The two sides stay parts of one feature, or, with <paramref name="intoFeatures"/>,
+    /// become two features (EditableFeatureLayer.Pieces.cs).
+    /// </summary>
+    public bool TrySplitAt(Locateable vertex, bool intoFeatures = false)
     {
         if (!CanSplitAt(vertex) || !_addresses.TryGetValue(vertex, out var address))
             return false;
 
-        return SplitPart(_parts.IndexOf(address.Part), LineSplit.AtVertex(address.Part.Geometry.Points, address.Index));
+        return SplitPart(_parts.IndexOf(address.Part), LineSplit.AtVertex(address.Part.Geometry.Points, address.Index), intoFeatures);
     }
 
     /// <summary>True when the line of <paramref name="hit"/> can be cut in two on that edge, in an edit that may split.</summary>
@@ -2000,14 +1999,15 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
     /// <summary>
     /// Cuts the line of <paramref name="hit"/> in two at the hit's point on its edge (one step of undo: the new
-    /// point and the cut together) and selects the start of the second piece.
+    /// point and the cut together) and selects the start of the second piece. Into parts of one feature, or,
+    /// with <paramref name="intoFeatures"/>, into two features.
     /// </summary>
-    public bool TrySplitAt(EdgeHit hit)
+    public bool TrySplitAt(EdgeHit hit, bool intoFeatures = false)
     {
         if (!CanSplitLines || hit.Part < 0 || hit.Part >= _parts.Count)
             return false;
 
-        return SplitPart(hit.Part, SplitOf(hit));
+        return SplitPart(hit.Part, SplitOf(hit), intoFeatures);
     }
 
     private LineSplitResult<Point>? SplitOf(EdgeHit hit)
@@ -2015,7 +2015,7 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
             ? LineSplit.AtPoint(points, hit.Edge, hit.Point, TrimExtendTolerance)
             : null;
 
-    private bool SplitPart(int partIndex, LineSplitResult<Point>? split)
+    private bool SplitPart(int partIndex, LineSplitResult<Point>? split, bool intoFeatures)
     {
         if (split is null || partIndex < 0 || partIndex >= _parts.Count)
             return false;
@@ -2046,6 +2046,9 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
             return false;
         }
+
+        // before the parts are built again: the two halves take the place of the part in the features
+        FeaturesAfterCut(partIndex, intoFeatures, firstIsLonger: LengthOf(first.Points) >= LengthOf(second.Points));
 
         MakePathGeometry();
 
@@ -2226,7 +2229,12 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
         if (_webMercatorGeometry is null)
             return;
 
-        _undo.Add(_webMercatorGeometry.Clone());
+        var snapshot = _webMercatorGeometry.Clone();
+
+        _undo.Add(snapshot);
+
+        // which feature each part is in goes back with the geometry
+        RememberPieces(snapshot);
 
         if (_undo.Count > MaxUndoSteps)
             _undo.RemoveAt(0);
@@ -2251,11 +2259,17 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
         var selected = _primaryVerticesLayer.FindSelectedLocatableIndex();
 
-        to.Add(_webMercatorGeometry.Clone());
+        var current = _webMercatorGeometry.Clone();
+
+        to.Add(current);
+
+        RememberPieces(current);
 
         _webMercatorGeometry = from[from.Count - 1];
 
         from.RemoveAt(from.Count - 1);
+
+        RecallPieces(_webMercatorGeometry);
 
         // built again from the geometry put back; the map follows through the collection changes
         MakePathGeometry();
@@ -3665,7 +3679,6 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
                 this.OnGeometryChanged = null;
 
-                StopWatchingPieces();
             }
 
             // Dispose unmanaged resources here if any

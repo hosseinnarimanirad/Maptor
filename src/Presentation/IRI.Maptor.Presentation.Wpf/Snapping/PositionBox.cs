@@ -53,7 +53,7 @@ public sealed class PositionBox : Border
     private readonly TextBlock _otherEndText;
     private readonly Border _edgeChoice;
     private readonly Border _lineChoice;
-    private readonly Button? _split;
+    private readonly StackPanel? _split;
 
     private readonly string _fromStartText;
     private readonly string _fromEndText;
@@ -133,22 +133,32 @@ public sealed class PositionBox : Border
 
         if (canSplit)
         {
-            var content = new StackPanel { Orientation = Orientation.Horizontal };
-
-            content.Children.Add(new PackIconMaterial { Kind = EditableFeatureLayer.SplitIcon, Width = 13, Height = 13, VerticalAlignment = VerticalAlignment.Center });
-            content.Children.Add(new TextBlock { Text = localization["mapPanel_position_split"], Margin = new Thickness(5, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
-
-            _split = new Button
+            // the two ways to cut: the line stays one feature and gains a part, or its two sides become two features
+            Button SplitButton(PackIconMaterialKind icon, string text, bool intoFeatures)
             {
-                Content = content,
-                Height = RowHeight,
-                Padding = new Thickness(8, 0, 8, 0),
-                Margin = new Thickness(0, 4, 0, 0),
-                HorizontalAlignment = HorizontalAlignment.Right,
-                Cursor = Cursors.Arrow,
-            };
+                var content = new StackPanel { Orientation = Orientation.Horizontal };
 
-            _split.Click += (s, e) => SplitNow();
+                content.Children.Add(new PackIconMaterial { Kind = icon, Width = 13, Height = 13, VerticalAlignment = VerticalAlignment.Center });
+                content.Children.Add(new TextBlock { Text = text, Margin = new Thickness(5, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
+
+                var button = new Button
+                {
+                    Content = content,
+                    Height = RowHeight,
+                    Padding = new Thickness(8, 0, 8, 0),
+                    Margin = new Thickness(6, 4, 0, 0),
+                    Cursor = Cursors.Arrow,
+                };
+
+                button.Click += (s, e) => SplitNow(intoFeatures);
+
+                return button;
+            }
+
+            _split = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+
+            _split.Children.Add(SplitButton(EditableFeatureLayer.SplitIntoPartsIcon, localization["mapPanel_edit_splitIntoParts"], intoFeatures: false));
+            _split.Children.Add(SplitButton(EditableFeatureLayer.SplitIntoFeaturesIcon, localization["mapPanel_edit_splitIntoFeatures"], intoFeatures: true));
 
             rows.Children.Add(_split);
         }
@@ -205,8 +215,11 @@ public sealed class PositionBox : Border
     /// <summary>Enter: put the vertex where the box says. Returns false when it could not be put there.</summary>
     public Func<PositionRequest, bool>? Commit;
 
-    /// <summary>The Split button: put the vertex where the box says and split the line there. Returns false when it could not.</summary>
-    public Func<PositionRequest, bool>? Split;
+    /// <summary>
+    /// A Split button: put the vertex where the box says and split the line there, into parts (false) or into
+    /// features (true). Returns false when it could not.
+    /// </summary>
+    public Func<PositionRequest, bool, bool>? Split;
 
     /// <summary>The box is done with: Esc, or after a commit or a split.</summary>
     public Action? Closed;
@@ -323,10 +336,10 @@ public sealed class PositionBox : Border
         return true;
     }
 
-    /// <summary>What the Split button does. False when the value is not valid or it could not be done.</summary>
-    public bool SplitNow()
+    /// <summary>What a Split button does: into parts, or into features. False when the value is not valid or it could not be done.</summary>
+    public bool SplitNow(bool intoFeatures = false)
     {
-        if (_split is null || Request is not { } request || Split?.Invoke(request) != true)
+        if (_split is null || Request is not { } request || Split?.Invoke(request, intoFeatures) != true)
             return false;
 
         Closed?.Invoke();

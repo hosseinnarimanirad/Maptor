@@ -5299,9 +5299,6 @@
   <data name="mapPanel_position_wholeLine" xml:space="preserve">
     <value>Linha inteira</value>
   </data>
-  <data name="mapPanel_position_split" xml:space="preserve">
-    <value>Dividir</value>
-  </data>
   <data name="mapPanel_position_fromStart" xml:space="preserve">
     <value>do início</value>
   </data>
@@ -5313,21 +5310,6 @@
   </data>
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter mantém · Esc fecha · Tab campo seguinte</value>
-  </data>
-  <data name="mapPanel_edit_pieces" xml:space="preserve">
-    <value>Peças</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
-    <value>Separadas</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
-    <value>Uma entidade</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
-    <value>Cada peça torna-se uma entidade própria</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
-    <value>As peças continuam a ser uma entidade com várias partes</value>
   </data>
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>Separar partes</value>
@@ -5347,9 +5329,6 @@
   <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
     <value>1 mantida, {0} novas</value>
   </data>
-  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
-    <value>Uma entidade, {0} partes</value>
-  </data>
   <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
     <value>Manter o ID aqui</value>
   </data>
@@ -5361,5 +5340,11 @@
   </data>
   <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
     <value>Devolver à entidade</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoParts" xml:space="preserve">
+    <value>Dividir em partes</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
+    <value>Dividir em entidades</value>
   </data>
 </root>

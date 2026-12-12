@@ -71,6 +71,24 @@ public class MapUiSplitTest
         return editing;
     }
 
+    /// <summary>The middle of the button of an option, on the map.</summary>
+    private static WpfPoint CentreOf(MapUiHost host, ICommand command)
+    {
+        System.Windows.Controls.Primitives.ButtonBase? button = null;
+
+        host.CountInMap<System.Windows.Controls.Primitives.ButtonBase>(b =>
+        {
+            if (ReferenceEquals(b.Command, command) && b.IsVisible)
+                button = b;
+
+            return false;
+        });
+
+        Assert.NotNull(button);
+
+        return button!.TranslatePoint(new WpfPoint(button.ActualWidth / 2, button.ActualHeight / 2), host.Map);
+    }
+
     private static void CancelEdit(MapUiHost host, Task<Response<Geometry<Point>>> editing)
     {
         host.Map.CurrentEditingLayer?.CancelEditingCommand.Execute(null);
@@ -126,9 +144,32 @@ public class MapUiSplitTest
 
             host.Snapshot("split-options");
 
-            menu.UpperRightCommand.Execute(null);
+            // "split here" asks which way, in the place of the options: into parts or into features. Chosen with the
+            // real mouse: the click on "split here" must not take the second options away.
+            host.Click(CentreOf(host, menu.UpperRightCommand));
+            host.Pump(500);
 
-            host.Pump(400);
+            Assert.Null(host.FindInMap<MapFourOptions>());
+
+            var kinds = host.FindInMap<MapTwoOptions>();
+
+            Assert.NotNull(kinds);
+
+            var kind = (MapOptionsViewModel)kinds!.DataContext;
+
+            Assert.Equal(Resources.mapPanel_edit_splitIntoParts, kind.LeftToolTip);
+            Assert.Equal(Resources.mapPanel_edit_splitIntoFeatures, kind.RightToolTip);
+
+            host.Snapshot("split-kinds");
+
+            host.Click(CentreOf(host, kind.RightCommand));
+            host.Pump(500);
+
+            Assert.Null(host.FindInMap<MapTwoOptions>());
+
+            // into features: the two sides are told apart on the map
+            Assert.Equal(2, host.Map.CurrentEditingLayer!.Pieces.Select(p => p.Feature).Distinct().Count());
+            Assert.Equal(2, host.CountInMap<PieceTag>(_ => true));
 
             var parts = Parts(host);
 
@@ -201,7 +242,7 @@ public class MapUiSplitTest
 
             host.Snapshot("position-box");
 
-            Assert.True(box.SplitNow());
+            Assert.True(box.SplitNow(intoFeatures: true));
 
             host.Pump(400);
 

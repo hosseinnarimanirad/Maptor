@@ -530,12 +530,23 @@
                 </Button.Style>
                 <iconPacks:PackIconMaterial Kind="TrashCanOutline"/>
             </Button>
-            <!--the selected piece of a cut line: keep the ID here | make it a feature of its own | put it back-->
-            <Button x:Name="pieceAction" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+            <!--the selected part of a line: make it a feature of its own; or, when it is a new feature already,
+                keep the ID here | put it back into the feature that keeps the ID-->
+            <Button x:Name="makeFeature" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
                     VerticalAlignment="Center" Margin="6,0,0,0"
-                    Content="{Binding PieceActionText}"
-                    Command="{Binding PieceActionCommand}"
-                    Visibility="{Binding HasPieceAction, Converter={StaticResource boolToVisibilityConverter}}"/>
+                    Content="{Binding [geometryDetails_pieces_makeFeature], Source={StaticResource Localization}}"
+                    Command="{Binding MakeFeatureCommand}"
+                    Visibility="{Binding CanMakeFeature, Converter={StaticResource boolToVisibilityConverter}}"/>
+            <Button x:Name="keepPiece" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+                    VerticalAlignment="Center" Margin="6,0,0,0"
+                    Content="{Binding KeepHereText}"
+                    Command="{Binding KeepPieceCommand}"
+                    Visibility="{Binding IsSelectedPieceNew, Converter={StaticResource boolToVisibilityConverter}}"/>
+            <Button x:Name="rejoinPiece" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+                    VerticalAlignment="Center" Margin="6,0,0,0"
+                    Content="{Binding [geometryDetails_pieces_rejoin], Source={StaticResource Localization}}"
+                    Command="{Binding RejoinPieceCommand}"
+                    Visibility="{Binding IsSelectedPieceNew, Converter={StaticResource boolToVisibilityConverter}}"/>
             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
             <ToggleButton x:Name="toolsToggle" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat.Compact}"
                           ToolTip="{Binding [geometryDetails_tools], Source={StaticResource Localization}}"

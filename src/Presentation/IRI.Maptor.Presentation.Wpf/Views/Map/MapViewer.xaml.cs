@@ -3879,11 +3879,11 @@ public partial class MapViewer : NotifiableUserControl
 
         box.Commit = request => Place(request) is not null;
 
-        box.Split = request =>
+        box.Split = (request, intoFeatures) =>
         {
             var at = box.HasTyped ? Place(request) : vertex;
 
-            return at is not null && ReferenceEquals(CurrentEditingLayer, layer) && layer.TrySplitAt(at);
+            return at is not null && ReferenceEquals(CurrentEditingLayer, layer) && layer.TrySplitAt(at, intoFeatures);
         };
 
         box.Closed = () =>

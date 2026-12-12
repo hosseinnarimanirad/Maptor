@@ -5299,9 +5299,6 @@
   <data name="mapPanel_position_wholeLine" xml:space="preserve">
     <value>पूरी रेखा</value>
   </data>
-  <data name="mapPanel_position_split" xml:space="preserve">
-    <value>विभाजित करें</value>
-  </data>
   <data name="mapPanel_position_fromStart" xml:space="preserve">
     <value>आरंभ से</value>
   </data>
@@ -5313,21 +5310,6 @@
   </data>
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter रखता है · Esc बंद करता है · Tab अगला फ़ील्ड</value>
-  </data>
-  <data name="mapPanel_edit_pieces" xml:space="preserve">
-    <value>टुकड़े</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
-    <value>अलग</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
-    <value>एक फ़ीचर</value>
-  </data>
-  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
-    <value>हर टुकड़ा अलग फ़ीचर बनता है</value>
-  </data>
-  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
-    <value>टुकड़े कई भागों वाला एक फ़ीचर रहते हैं</value>
   </data>
   <data name="featureTable_separateParts" xml:space="preserve">
     <value>भाग अलग करें</value>
@@ -5347,9 +5329,6 @@
   <data name="mapPanel_edit_piecesOutcomeSeparate" xml:space="preserve">
     <value>1 रहता है, {0} नए</value>
   </data>
-  <data name="mapPanel_edit_piecesOutcomeOne" xml:space="preserve">
-    <value>एक फ़ीचर, {0} भाग</value>
-  </data>
   <data name="geometryDetails_pieces_keepIdHere" xml:space="preserve">
     <value>ID यहाँ रखें</value>
   </data>
@@ -5361,5 +5340,11 @@
   </data>
   <data name="geometryDetails_pieces_rejoin" xml:space="preserve">
     <value>फ़ीचर में वापस</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoParts" xml:space="preserve">
+    <value>भागों में बाँटें</value>
+  </data>
+  <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
+    <value>फ़ीचरों में बाँटें</value>
   </data>
 </root>
