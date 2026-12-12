@@ -9,7 +9,7 @@ namespace IRI.Maptor.Presentation.Wpf.Snapping;
 
 /// <summary>
 /// Shows what the position box measures: the piece of the line from the end the distance is taken from to the place
-/// asked for, as a solid band with an arrow towards that place, its length beside it and a square mark on the place.
+/// asked for, as a solid band with its length beside it and a square mark on the place.
 /// It lives on the overlay canvas above the map, takes no mouse input and draws in screen coordinates where it is
 /// told; it does not measure.
 /// </summary>
@@ -25,8 +25,8 @@ public sealed class MeasuredPiece
 
     private const double MarkSize = 11;
 
-    // a segment shorter than this on screen has no arrow, and one shorter than twice this no length beside it
-    private const double MinArrowSegment = 28;
+    // a segment shorter than this on screen has no length beside it
+    private const double MinLabelSegment = 56;
 
     // numbers are Latin in every language (as in the cursor box)
     private static readonly FontFamily LatinFont = new("Segoe UI");
@@ -34,7 +34,6 @@ public sealed class MeasuredPiece
     // a light underlay, so the piece shows on dark and on light maps
     private readonly Polyline _halo;
     private readonly Polyline _line;
-    private readonly Polygon _arrow;
     private readonly Rectangle _mark;
     private readonly Border _label;
     private readonly TextBlock _labelText;
@@ -47,10 +46,6 @@ public sealed class MeasuredPiece
         _line = new Polyline { StrokeThickness = Thickness, StrokeLineJoin = PenLineJoin.Round, StrokeStartLineCap = PenLineCap.Round };
         _line.SetResourceReference(Shape.StrokeProperty, PieceBrush);
 
-        _arrow = new Polygon { StrokeThickness = 1 };
-        _arrow.SetResourceReference(Shape.FillProperty, PieceBrush);
-        _arrow.SetResourceReference(Shape.StrokeProperty, LightBrush);
-
         _mark = new Rectangle { Width = MarkSize, Height = MarkSize, StrokeThickness = 2 };
         _mark.SetResourceReference(Shape.FillProperty, PieceBrush);
         _mark.SetResourceReference(Shape.StrokeProperty, TextBrush);
@@ -61,7 +56,7 @@ public sealed class MeasuredPiece
         _label = new Border { Child = _labelText, Padding = new Thickness(3, 0, 3, 1), CornerRadius = new CornerRadius(2), Opacity = .92 };
         _label.SetResourceReference(Border.BackgroundProperty, SurfaceBrush);
 
-        foreach (var element in new FrameworkElement[] { _halo, _line, _arrow, _label, _mark })
+        foreach (var element in new FrameworkElement[] { _halo, _line, _label, _mark })
         {
             element.IsHitTestVisible = false;
             element.Visibility = Visibility.Collapsed;
@@ -97,15 +92,14 @@ public sealed class MeasuredPiece
 
         _mark.Visibility = Visibility.Visible;
 
-        // the arrow and the length go with the last segment: the one that ends on the place
+        // the length goes with the last segment: the one that ends on the place
         var dx = place.X - before.X;
         var dy = place.Y - before.Y;
 
         var segment = Math.Sqrt(dx * dx + dy * dy);
 
-        if (segment < MinArrowSegment)
+        if (string.IsNullOrEmpty(length) || segment < MinLabelSegment)
         {
-            _arrow.Visibility = Visibility.Collapsed;
             _label.Visibility = Visibility.Collapsed;
 
             return;
@@ -120,33 +114,13 @@ public sealed class MeasuredPiece
         if (ny > 0 || (ny == 0 && nx < 0))
             (nx, ny) = (-nx, -ny);
 
-        // the arrow: beside the segment, two thirds of the way along, pointing to the place
-        var ax = before.X + dx * 0.66 + nx * 9;
-        var ay = before.Y + dy * 0.66 + ny * 9;
-
-        _arrow.Points = new PointCollection
-        {
-            new Point(ax + ux * 6, ay + uy * 6),
-            new Point(ax - ux * 5 + nx * 4.5, ay - uy * 5 + ny * 4.5),
-            new Point(ax - ux * 5 - nx * 4.5, ay - uy * 5 - ny * 4.5),
-        };
-
-        _arrow.Visibility = Visibility.Visible;
-
-        if (string.IsNullOrEmpty(length) || segment < 2 * MinArrowSegment)
-        {
-            _label.Visibility = Visibility.Collapsed;
-
-            return;
-        }
-
         _labelText.Text = length;
 
         _label.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
 
         var size = _label.DesiredSize;
 
-        // along the segment, a third of the way, on the same side as the arrow; turned so that it reads upright
+        // beside the middle of the segment, on its upper side; turned so that it reads upright
         var angle = Math.Atan2(uy, ux) * 180.0 / Math.PI;
 
         if (angle > 90)
@@ -154,8 +128,8 @@ public sealed class MeasuredPiece
         else if (angle < -90)
             angle += 180;
 
-        var cx = before.X + dx * 0.3 + nx * (9 + size.Height / 2);
-        var cy = before.Y + dy * 0.3 + ny * (9 + size.Height / 2);
+        var cx = before.X + dx * 0.5 + nx * (9 + size.Height / 2);
+        var cy = before.Y + dy * 0.5 + ny * (9 + size.Height / 2);
 
         Canvas.SetLeft(_label, cx - size.Width / 2);
         Canvas.SetTop(_label, cy - size.Height / 2);
@@ -167,7 +141,7 @@ public sealed class MeasuredPiece
 
     public void Hide()
     {
-        foreach (var element in new FrameworkElement[] { _halo, _line, _arrow, _label, _mark })
+        foreach (var element in new FrameworkElement[] { _halo, _line, _label, _mark })
             element.Visibility = Visibility.Collapsed;
     }
 

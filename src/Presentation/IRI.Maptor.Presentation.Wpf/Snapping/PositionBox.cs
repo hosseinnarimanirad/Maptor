@@ -36,6 +36,9 @@ public sealed class PositionBox : Border
     private const string TextBrush = "IRI.Maptor.Brushes.OnMap.Text";
 
     private const string MutedBrush = "IRI.Maptor.Brushes.Muted";
+
+    // the opaque white of things on the map
+    private const string SolidSurfaceBrush = "IRI.Maptor.Brushes.OnMap.HandleFill";
     private const string FieldBorderBrush = "IRI.Maptor.Brushes.Surface.Border";
     private const string AccentBrush = "MahApps.Brushes.Highlight";
     // the fill of the choice that is on, and the ink the design system gives for text on that fill
@@ -103,6 +106,7 @@ public sealed class PositionBox : Border
             Height = RowHeight,
             Padding = new Thickness(7, 0, 7, 0),
             Margin = new Thickness(6, 0, 0, 0),
+            Cursor = Cursors.Arrow,
         };
 
         // the edge between the two neighbours, or the whole line: one of the two is on
@@ -119,8 +123,8 @@ public sealed class PositionBox : Border
         scope.Children.Add(_edgeChoice);
         scope.Children.Add(_lineChoice);
 
-        _edgeChoice.MouseLeftButtonUp += (s, e) => WholeLine = false;
-        _lineChoice.MouseLeftButtonUp += (s, e) => WholeLine = true;
+        _edgeChoice.MouseLeftButtonDown += (s, e) => { e.Handled = true; WholeLine = false; };
+        _lineChoice.MouseLeftButtonDown += (s, e) => { e.Handled = true; WholeLine = true; };
 
         var rows = new StackPanel();
 
@@ -141,6 +145,7 @@ public sealed class PositionBox : Border
                 Padding = new Thickness(8, 0, 8, 0),
                 Margin = new Thickness(0, 4, 0, 0),
                 HorizontalAlignment = HorizontalAlignment.Right,
+                Cursor = Cursors.Arrow,
             };
 
             _split.Click += (s, e) => SplitNow();
@@ -158,8 +163,9 @@ public sealed class PositionBox : Border
         CornerRadius = new CornerRadius(5);
         BorderThickness = new Thickness(1);
 
-        SetResourceReference(BackgroundProperty, "IRI.Maptor.Brushes.OnMap.Surface");
-        SetResourceReference(BorderBrushProperty, "IRI.Maptor.Brushes.OnMap.Border");
+        // a panel that is typed in: fully opaque, so the map does not show through and dim it
+        SetResourceReference(BackgroundProperty, SolidSurfaceBrush);
+        SetResourceReference(BorderBrushProperty, FieldBorderBrush);
 
         Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 10, ShadowDepth = 2, Opacity = .22, Direction = 270 };
 
@@ -176,9 +182,14 @@ public sealed class PositionBox : Border
 
         PreviewKeyDown += OnPreviewKeyDown;
 
-        // a click in the box is the box's: it must not pan the map or take the box away
-        MouseDown += (s, e) => e.Handled = true;
-        MouseUp += (s, e) => e.Handled = true;
+        // a press in the box is the box's: it must not pan the map or take the box away. On its background (not
+        // on a field or a button, which take their own presses) it drags the box.
+        Cursor = Cursors.SizeAll;
+
+        MouseDown += OnMouseDown;
+        MouseMove += OnMouseMove;
+        MouseUp += OnMouseUp;
+        LostMouseCapture += (s, e) => _dragFrom = null;
 
         ShowScope();
 
@@ -315,6 +326,58 @@ public sealed class PositionBox : Border
         Closed?.Invoke();
 
         return true;
+    }
+
+    /// <summary>
+    /// How far the box was dragged from where it was put. Whoever puts the box on the map adds this to the box's
+    /// transform; the box only changes it.
+    /// </summary>
+    public TranslateTransform DragOffset { get; } = new();
+
+    // where the pointer was, in the parent's coordinates, at the last step of a drag; null while none is on
+    private Point? _dragFrom;
+
+    private void OnMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        e.Handled = true;
+
+        if (e.ChangedButton != MouseButton.Left || VisualParent is not IInputElement parent || !CaptureMouse())
+            return;
+
+        _dragFrom = e.GetPosition(parent);
+    }
+
+    private void OnMouseMove(object sender, MouseEventArgs e)
+    {
+        if (_dragFrom is not { } from || VisualParent is not IInputElement parent)
+            return;
+
+        e.Handled = true;
+
+        var now = e.GetPosition(parent);
+
+        MoveBy(now - from);
+
+        _dragFrom = now;
+    }
+
+    private void OnMouseUp(object sender, MouseButtonEventArgs e)
+    {
+        e.Handled = true;
+
+        if (_dragFrom is null)
+            return;
+
+        _dragFrom = null;
+
+        ReleaseMouseCapture();
+    }
+
+    /// <summary>Moves the box by <paramref name="offset"/> pixels, as a drag does.</summary>
+    public void MoveBy(Vector offset)
+    {
+        DragOffset.X += offset.X;
+        DragOffset.Y += offset.Y;
     }
 
     private void OnPreviewKeyDown(object sender, KeyEventArgs e)
@@ -491,10 +554,10 @@ public sealed class PositionBox : Border
                 Cursor = Cursors.IBeam,
             };
 
-            Frame.SetResourceReference(BackgroundProperty, "IRI.Maptor.Brushes.Surface.Canvas");
+            Frame.SetResourceReference(BackgroundProperty, SolidSurfaceBrush);
 
             // a click anywhere in the frame goes to the text
-            Frame.MouseLeftButtonDown += (s, e) => Box.Focus();
+            Frame.MouseLeftButtonDown += (s, e) => { e.Handled = true; Box.Focus(); };
 
             Box.GotKeyboardFocus += (s, e) => ShowFrame(_isInvalid);
             Box.LostKeyboardFocus += (s, e) => ShowFrame(_isInvalid);

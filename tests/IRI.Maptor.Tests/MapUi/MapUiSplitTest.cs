@@ -348,6 +348,25 @@ public class MapUiSplitTest
 
             AssertNear(host, new WpfPoint(400, 300), Parts(host).Single()[1], 0.2);
 
+            // dragged by its background (the corner beside the hint) the box moves with the pointer and stays open
+            var corner = box.TranslatePoint(new WpfPoint(box.ActualWidth - 5, box.ActualHeight - 4), host.Map);
+
+            host.Drag(corner, new WpfPoint(corner.X + 60, corner.Y + 40));
+            host.Pump(200);
+
+            Assert.NotNull(host.Map.PositionBoxOnMap);
+            Assert.InRange(box.DragOffset.X, 58, 62);
+            Assert.InRange(box.DragOffset.Y, 38, 42);
+
+            var moved = box.TranslatePoint(new WpfPoint(box.ActualWidth - 5, box.ActualHeight - 4), host.Map);
+
+            Assert.InRange(moved.X - corner.X, 58, 62);
+
+            // the map did not pan under the drag
+            AssertNear(host, new WpfPoint(400, 300), Parts(host).Single()[1], 0.2);
+
+            host.Snapshot("position-box-moved");
+
             // a click on the map takes the box away
             host.Click(new WpfPoint(150, 450));
             host.Pump(300);

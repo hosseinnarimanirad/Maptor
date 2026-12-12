@@ -3890,6 +3890,9 @@ public partial class MapViewer : NotifiableUserControl
         transform.Children.Add(this.panTransformForPoints);
         transform.Children.Add(new TranslateTransform(left, top));
 
+        // where the user drags the box to
+        transform.Children.Add(box.DragOffset);
+
         box.RenderTransform = transform;
 
         Canvas.SetZIndex(box, int.MaxValue);

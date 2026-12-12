@@ -428,8 +428,10 @@ public class LegendCommand : LegendCommandBase
                 return;
             }
 
-            // a drawing is a layer of its own: its name, no feature ID. It holds any geometry, so a line may be split
-            // (it then comes back, and stays, as one multi-line drawing)
+            // a drawing is a layer of its own: its name, no feature ID. A line may be split: its pieces then become
+            // drawings of their own (below)
+            var before = layer.Geometry;
+
             var editResult = await map.EditAsync(geometryToEdit, map.MapSettings.EditingOptions, new GeometryEditSubject(layer.LayerName, null) { CanSplit = true });
 
             if (!(editResult.IsCanceled == true))
@@ -439,13 +441,20 @@ public class LegendCommand : LegendCommandBase
 
             if (editResult.HasNotNullResult())
             {
-                layer.Feature = new Feature<Point>(editResult.Result, layer.LayerName);
+                // a single line that came back as several was split: the longest piece stays this drawing
+                var pieces = SplitPieces.Of(before, editResult.Result);
+
+                layer.Feature = new Feature<Point>(pieces is null ? editResult.Result : pieces[0], layer.LayerName);
 
                 //shapeItem.AssociatedLayer = new VectorLayer(shapeItem.Title, new List<SqlGeometry>() { editResult.Result.AsSqlGeometry() }, VisualParameters.GetRandomVisualParameters(), LayerType.Drawing, RenderingApproach.Default, RasterizationApproach.DrawingVisual);
 
                 map.ClearLayer(layer);
                 map.AddLayer(layer);
                 //map.SetLayer(layer);
+
+                // the other pieces: drawings of their own, named after this one
+                for (int i = 1; pieces is not null && i < pieces.Count; i++)
+                    map.AddDrawingItem(pieces[i], $"{layer.LayerName} ({i + 1})");
 
                 // 1400.03.08- remove highlighted geometry
                 layer.IsSelectedInToc = false;

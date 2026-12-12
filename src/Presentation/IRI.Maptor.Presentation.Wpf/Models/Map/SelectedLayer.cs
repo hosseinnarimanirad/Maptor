@@ -1122,20 +1122,7 @@ public class SelectedLayer : Notifier
                     attributes[field.Name] = field.GetDefaultValue();
             }
 
-            var newId = dataSource.GetNewId();// (Features?.Select(f => f.Id).DefaultIfEmpty(0).Max() ?? 0) + 1;
-
-            var newFeature = new Feature<Point>(geometry, attributes)
-            {
-                Id = newId
-            };
-
-            newFeature.MarkAsNew();
-
-            dataSource.Add(newFeature);
-
-            Features ??= new ObservableCollection<Feature<Point>>();
-
-            Features.Add(newFeature);
+            AddNewFeature(dataSource, geometry, attributes);
 
             // server-paged: the new row is on no server page yet; it is in the unsaved changes
             if (IsServerPaged)
@@ -1179,6 +1166,75 @@ public class SelectedLayer : Notifier
                 this.AssociatedLayer.IsBusy = false;
         }
         // IsBusy = false makes the buttons re-read their state (OnLayerIsBusyChanged)
+    }
+
+    /// <summary>A new feature of the layer with the next ID, tracked by the source as added and put in the table's rows.</summary>
+    private Feature<Point> AddNewFeature(IEditableVectorDataSource dataSource, Geometry<Point> geometry, Dictionary<string, object> attributes)
+    {
+        var newFeature = new Feature<Point>(geometry, attributes)
+        {
+            Id = dataSource.GetNewId()
+        };
+
+        newFeature.MarkAsNew();
+
+        dataSource.Add(newFeature);
+
+        Features ??= new ObservableCollection<Feature<Point>>();
+
+        Features.Add(newFeature);
+
+        return newFeature;
+    }
+
+    /// <summary>
+    /// Puts the pieces of a line that was split in an edit (<see cref="SplitPieces"/>) in place of
+    /// <paramref name="feature"/>: the first piece becomes the feature's geometry, so the feature keeps its ID and
+    /// its row; every other piece becomes a new feature with a new ID and a copy of the feature's attributes (a
+    /// field that cannot be written gets its default, as in a newly added feature). They are tracked as one
+    /// updated and so many added features, like an edit and an Add done by hand. False, with nothing changed, when
+    /// the layer cannot be edited or the first piece is what the feature already has.
+    /// </summary>
+    public bool SplitFeature(Feature<Point> feature, IReadOnlyList<Geometry<Point>> pieces)
+    {
+        var dataSource = AssociatedLayer?.DataSource as IEditableVectorDataSource;
+
+        if (dataSource is null || Features is null || feature is null || pieces is null || pieces.Count == 0)
+            return false;
+
+        if (!UpdateGeometry(feature, pieces[0]))
+            return false;
+
+        if (pieces.Count == 1)
+            return true;
+
+        foreach (var piece in pieces.Skip(1))
+        {
+            var attributes = feature.Attributes is null
+                ? new Dictionary<string, object>()
+                : new Dictionary<string, object>(feature.Attributes);
+
+            if (Fields != null)
+            {
+                foreach (var field in Fields.Where(f => !f.CanWrite))
+                    attributes[field.Name] = field.GetDefaultValue();
+            }
+
+            AddNewFeature(dataSource, piece, attributes);
+        }
+
+        // server-paged: the new rows are on no server page yet; they are in the unsaved changes
+        if (IsServerPaged)
+            SetShowUnsavedChangesOnly(true, refresh: false);
+
+        // the pages must see the added rows
+        _viewFeatures = null;
+
+        RefreshPagingView();
+
+        NotifyAll();
+
+        return true;
     }
 
     private async Task DeleteAsync()

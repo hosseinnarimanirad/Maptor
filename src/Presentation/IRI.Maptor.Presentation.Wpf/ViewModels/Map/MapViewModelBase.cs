@@ -2285,8 +2285,9 @@ public abstract class MapViewModelBase : ViewModelBase
                     return;
                 }
 
+                // a line may be split: its pieces then become features of the layer (below)
                 var editResult = await EditAsync(geometryToEdit, MapSettings.EditingOptions,
-                    new GeometryEditSubject(selectedLayer.AssociatedLayer?.LayerName, oldFeature.Id.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+                    new GeometryEditSubject(selectedLayer.AssociatedLayer?.LayerName, oldFeature.Id.ToString(System.Globalization.CultureInfo.InvariantCulture)) { CanSplit = true });
 
                 if (!editResult.HasNotNullResult())
                 {
@@ -2302,7 +2303,13 @@ public abstract class MapViewModelBase : ViewModelBase
                     return;
                 }
 
-                if (!selectedLayer.UpdateGeometry(oldFeature, editResult.Result))
+                // a single line that came back as several was split: the longest piece stays this feature, the
+                // others become new features with its attributes. Anything else is the feature's new geometry.
+                var changed = SplitPieces.Of(oldFeature.TheGeometry, editResult.Result) is { } pieces
+                    ? selectedLayer.SplitFeature(oldFeature, pieces)
+                    : selectedLayer.UpdateGeometry(oldFeature, editResult.Result);
+
+                if (!changed)
                 {
                     selectedLayer.AssociatedLayer.IsBusy = false;
 
