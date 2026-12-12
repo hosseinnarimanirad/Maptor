@@ -18,7 +18,15 @@ public sealed class ChangePreview
     private const string AddBrush = "MahApps.Brushes.Highlight";
     private const string RemoveBrush = "IRI.Maptor.Brushes.Invalid";
 
-    private static readonly DoubleCollection Dashes = new(new[] { 4.0, 3.0 });
+    // frozen: shared by every map, on whatever thread it lives
+    private static readonly DoubleCollection Dashes = Frozen(new DoubleCollection(new[] { 4.0, 3.0 }));
+
+    private static DoubleCollection Frozen(DoubleCollection dashes)
+    {
+        dashes.Freeze();
+
+        return dashes;
+    }
 
     // a light underlay, so the piece shows on dark and on light maps
     private readonly Polyline _halo;

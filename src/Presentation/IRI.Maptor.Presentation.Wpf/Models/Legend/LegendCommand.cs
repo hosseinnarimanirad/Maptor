@@ -428,8 +428,9 @@ public class LegendCommand : LegendCommandBase
                 return;
             }
 
-            // a drawing is a layer of its own: its name, no feature ID
-            var editResult = await map.EditAsync(geometryToEdit, map.MapSettings.EditingOptions, new GeometryEditSubject(layer.LayerName, null));
+            // a drawing is a layer of its own: its name, no feature ID. It holds any geometry, so a line may be split
+            // (it then comes back, and stays, as one multi-line drawing)
+            var editResult = await map.EditAsync(geometryToEdit, map.MapSettings.EditingOptions, new GeometryEditSubject(layer.LayerName, null) { CanSplit = true });
 
             if (!(editResult.IsCanceled == true))
             {

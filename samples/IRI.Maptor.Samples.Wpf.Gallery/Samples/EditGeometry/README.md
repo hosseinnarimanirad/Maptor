@@ -23,6 +23,10 @@ ground to draw on), so the page needs no base map, no network and no data file.
   Edit a line near the parcels or the road: a right click on its first or last vertex offers **Extend to edge**
   when the end, carried straight on, meets an edge in the view; a right click beside a piece that sticks out
   beyond an edge offers **Trim to edge**. The map shows what would change while the option is offered.
+  **Add point** opens a small box beside the new point: type its distance in metres or a percentage, along the
+  edge or the whole line, from either end, and press Enter. Edit a line from the drawings list: a right click on
+  an inner vertex or beside an edge offers **Split here**, and the box has a **Split** button; the drawing then
+  holds the two pieces as one multi-line.
   While a point is placed or dragged, type `L` and a length in metres, `A` and a turn angle, or `B` and a bearing.
 - **Long line** adds a drawing of 2,500 vertices, to see how editing behaves on a big geometry. With all of it
   in view no handles are drawn (more than 2,000 vertices in view) and the map asks to zoom in.

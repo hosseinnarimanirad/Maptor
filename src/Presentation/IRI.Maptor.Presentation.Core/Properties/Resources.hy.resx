@@ -5281,4 +5281,25 @@
   <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
     <value>Օգտագործել ընթացիկ խոշորացումը</value>
   </data>
+  <data name="mapPanel_edit_split" xml:space="preserve">
+    <value>Բաժանել այստեղ</value>
+  </data>
+  <data name="mapPanel_currentPoint_positionOnLine" xml:space="preserve">
+    <value>Դիրքը գծի վրա</value>
+  </data>
+  <data name="mapPanel_position_distance" xml:space="preserve">
+    <value>Հեռավորություն</value>
+  </data>
+  <data name="mapPanel_position_percent" xml:space="preserve">
+    <value>Տոկոս</value>
+  </data>
+  <data name="mapPanel_position_otherEnd" xml:space="preserve">
+    <value>Չափել մյուս ծայրից</value>
+  </data>
+  <data name="mapPanel_position_wholeLine" xml:space="preserve">
+    <value>Ամբողջ գիծը</value>
+  </data>
+  <data name="mapPanel_position_split" xml:space="preserve">
+    <value>Բաժանել</value>
+  </data>
 </root>

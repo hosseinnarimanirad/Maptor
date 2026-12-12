@@ -5281,4 +5281,25 @@
   <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
     <value>استخدام التكبير الحالي</value>
   </data>
+  <data name="mapPanel_edit_split" xml:space="preserve">
+    <value>تقسيم هنا</value>
+  </data>
+  <data name="mapPanel_currentPoint_positionOnLine" xml:space="preserve">
+    <value>الموضع على الخط</value>
+  </data>
+  <data name="mapPanel_position_distance" xml:space="preserve">
+    <value>المسافة</value>
+  </data>
+  <data name="mapPanel_position_percent" xml:space="preserve">
+    <value>النسبة المئوية</value>
+  </data>
+  <data name="mapPanel_position_otherEnd" xml:space="preserve">
+    <value>القياس من الطرف الآخر</value>
+  </data>
+  <data name="mapPanel_position_wholeLine" xml:space="preserve">
+    <value>الخط كاملاً</value>
+  </data>
+  <data name="mapPanel_position_split" xml:space="preserve">
+    <value>تقسيم</value>
+  </data>
 </root>

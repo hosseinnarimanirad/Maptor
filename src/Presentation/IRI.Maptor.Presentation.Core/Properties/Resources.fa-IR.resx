@@ -5340,4 +5340,25 @@
   <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
     <value>استفاده از بزرگ‌نمایی فعلی</value>
   </data>
+  <data name="mapPanel_edit_split" xml:space="preserve">
+    <value>تقسیم در این نقطه</value>
+  </data>
+  <data name="mapPanel_currentPoint_positionOnLine" xml:space="preserve">
+    <value>موقعیت روی خط</value>
+  </data>
+  <data name="mapPanel_position_distance" xml:space="preserve">
+    <value>فاصله</value>
+  </data>
+  <data name="mapPanel_position_percent" xml:space="preserve">
+    <value>درصد</value>
+  </data>
+  <data name="mapPanel_position_otherEnd" xml:space="preserve">
+    <value>اندازه‌گیری از سر دیگر</value>
+  </data>
+  <data name="mapPanel_position_wholeLine" xml:space="preserve">
+    <value>کل خط</value>
+  </data>
+  <data name="mapPanel_position_split" xml:space="preserve">
+    <value>تقسیم</value>
+  </data>
 </root>

@@ -6874,6 +6874,69 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Split here.
+        /// </summary>
+        public static string mapPanel_edit_split {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_split", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Position on line.
+        /// </summary>
+        public static string mapPanel_currentPoint_positionOnLine {
+            get {
+                return ResourceManager.GetString("mapPanel_currentPoint_positionOnLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Distance.
+        /// </summary>
+        public static string mapPanel_position_distance {
+            get {
+                return ResourceManager.GetString("mapPanel_position_distance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Percent.
+        /// </summary>
+        public static string mapPanel_position_percent {
+            get {
+                return ResourceManager.GetString("mapPanel_position_percent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Measure from the other end.
+        /// </summary>
+        public static string mapPanel_position_otherEnd {
+            get {
+                return ResourceManager.GetString("mapPanel_position_otherEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Whole line.
+        /// </summary>
+        public static string mapPanel_position_wholeLine {
+            get {
+                return ResourceManager.GetString("mapPanel_position_wholeLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Split.
+        /// </summary>
+        public static string mapPanel_position_split {
+            get {
+                return ResourceManager.GetString("mapPanel_position_split", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Note: Coordinates are in longitude and latitude format.
         /// </summary>
         public static string mapPanel_input_coordinateNote {

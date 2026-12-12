@@ -5281,4 +5281,25 @@
   <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
     <value>زوومی ئێستا بەکاربهێنە</value>
   </data>
+  <data name="mapPanel_edit_split" xml:space="preserve">
+    <value>لێرە دابەشی بکە</value>
+  </data>
+  <data name="mapPanel_currentPoint_positionOnLine" xml:space="preserve">
+    <value>شوێن لەسەر هێڵ</value>
+  </data>
+  <data name="mapPanel_position_distance" xml:space="preserve">
+    <value>دووری</value>
+  </data>
+  <data name="mapPanel_position_percent" xml:space="preserve">
+    <value>لەسەد</value>
+  </data>
+  <data name="mapPanel_position_otherEnd" xml:space="preserve">
+    <value>پێوانە لە سەرەکەی ترەوە</value>
+  </data>
+  <data name="mapPanel_position_wholeLine" xml:space="preserve">
+    <value>هەموو هێڵەکە</value>
+  </data>
+  <data name="mapPanel_position_split" xml:space="preserve">
+    <value>دابەشکردن</value>
+  </data>
 </root>

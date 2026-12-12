@@ -1258,7 +1258,13 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
         var extension = isLineEnd ? FindExtension(locateable) : null;
 
-        if (continueLine is null && extension is null)
+        // a vertex between two others has its own: "split here" (a line, in an edit that may split) and "position
+        // on line" (a vertex on the straight line between its neighbours). They are never an end's options.
+        var canSplit = !isLineEnd && CanSplitAt(locateable);
+
+        var position = !isLineEnd && IsOnStraightLine(locateable) ? RequestPositionOnLine : null;
+
+        if (continueLine is null && extension is null && !canSplit && position is null)
         {
             RequestRightClickOptions?.Invoke(new MapThreeOptions(false), e, presenter);
 
@@ -1268,6 +1274,49 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         presenter.UpperLeftToolTip = presenter.MiddleToolTip;
         presenter.UpperLeftSymbol = presenter.MiddleSymbol;
         presenter.UpperLeftCommandAction = presenter.MiddleCommandAction;
+
+        if (canSplit || position is not null)
+        {
+            var positionToolTip = IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_currentPoint_positionOnLine;
+            var positionSymbol = MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.Ruler);
+
+            Action<object> place = i =>
+            {
+                RemoveMapOptions();
+
+                position?.Invoke(locateable);
+            };
+
+            // "split" at the upper right; "position" there when it is alone, in the middle when both are offered
+            if (canSplit)
+            {
+                presenter.UpperRightToolTip = IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_split;
+                presenter.UpperRightSymbol = MapOptionsIcon.FromMaterial(SplitIcon);
+                presenter.UpperRightCommandAction = i =>
+                {
+                    RemoveMapOptions();
+
+                    TrySplitAt(locateable);
+                };
+
+                if (position is not null)
+                {
+                    presenter.MiddleToolTip = positionToolTip;
+                    presenter.MiddleSymbol = positionSymbol;
+                    presenter.MiddleCommandAction = place;
+                }
+            }
+            else
+            {
+                presenter.UpperRightToolTip = positionToolTip;
+                presenter.UpperRightSymbol = positionSymbol;
+                presenter.UpperRightCommandAction = place;
+            }
+
+            RequestRightClickOptions?.Invoke(canSplit && position is not null ? new MapFiveOptions() : new MapFourOptions(), e, presenter);
+
+            return;
+        }
 
         if (continueLine is not null)
         {
@@ -1359,29 +1408,63 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
             {
                 RemoveMapOptions();
 
-                InsertVertex(edge, edge.Point);
+                // the new point can be placed by a distance along the line straight away
+                if (InsertVertex(edge, edge.Point) is { } added)
+                    RequestPositionOnLine?.Invoke(added);
             };
 
-            // with four there is no middle: "add point" goes to the upper left, "trim" to the upper right
-            if (FindTrim(edge) is { } trim)
+            var trim = FindTrim(edge);
+
+            var canSplit = CanSplitAt(edge);
+
+            // with four or five there is "add point" at the upper left. "Trim" is at the upper right; "split" too
+            // when it is alone, and in the middle when both are offered, so "trim" keeps its place.
+            if (trim is not null || canSplit)
             {
                 presenter.UpperLeftToolTip = presenter.MiddleToolTip;
                 presenter.UpperLeftSymbol = presenter.MiddleSymbol;
                 presenter.UpperLeftCommandAction = presenter.MiddleCommandAction;
 
-                presenter.UpperRightToolTip = IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_trimToEdge;
-                presenter.UpperRightSymbol = MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.ContentCut);
-                presenter.UpperRightCommandAction = i =>
+                var splitToolTip = IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_split;
+                var splitSymbol = MapOptionsIcon.FromMaterial(SplitIcon);
+
+                Action<object> split = i =>
                 {
                     RemoveMapOptions();
 
-                    TryTrimToEdge(edge, trim);
+                    TrySplitAt(edge);
                 };
 
-                RequestRightClickOptions?.Invoke(new MapFourOptions(), e, presenter);
+                if (trim is not null)
+                {
+                    presenter.UpperRightToolTip = IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_trimToEdge;
+                    presenter.UpperRightSymbol = MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.ContentCut);
+                    presenter.UpperRightCommandAction = i =>
+                    {
+                        RemoveMapOptions();
+
+                        TryTrimToEdge(edge, trim);
+                    };
+
+                    if (canSplit)
+                    {
+                        presenter.MiddleToolTip = splitToolTip;
+                        presenter.MiddleSymbol = splitSymbol;
+                        presenter.MiddleCommandAction = split;
+                    }
+                }
+                else
+                {
+                    presenter.UpperRightToolTip = splitToolTip;
+                    presenter.UpperRightSymbol = splitSymbol;
+                    presenter.UpperRightCommandAction = split;
+                }
+
+                RequestRightClickOptions?.Invoke(trim is not null && canSplit ? new MapFiveOptions() : new MapFourOptions(), e, presenter);
 
                 // after the options: showing them takes away what was shown for the ones before
-                RequestPreviewChange?.Invoke(trim.Removed, true);
+                if (trim is not null)
+                    RequestPreviewChange?.Invoke(trim.Removed, true);
 
                 return;
             }
@@ -1832,6 +1915,252 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
                 yield return (points[i], points[i + 1]);
             }
         }
+    }
+
+    // ---------------------------------------------------------------- split a line
+    //
+    // A line is cut in two at one of its inner vertices, or at a place on an edge. The two pieces stay in the edited
+    // geometry as two lines (a single line becomes a multi-line), each with the place of the cut as an end, and are
+    // edited on like any other part. What the pieces become when the edit is finished is the caller's business, so
+    // it is offered only in an edit whose caller asked for it (CanSplit). LineSplit works the pieces out; here the
+    // split is offered in the right-click options and put into the geometry, as one step of undo.
+
+    /// <summary>
+    /// True when the edit may cut a line in two: the caller then gets a geometry with more lines than it gave. Set
+    /// by the map from what started the edit; false by default.
+    /// </summary>
+    public bool CanSplit { get; set; }
+
+    /// <summary>The symbol of "split here" in the right-click options and on the position box.</summary>
+    public const MahApps.Metro.IconPacks.PackIconMaterialKind SplitIcon = MahApps.Metro.IconPacks.PackIconMaterialKind.ArrowSplitVertical;
+
+    private bool CanSplitLines =>CanSplit && !Options.IsMeasureMode && CanInsertVertices && !_webMercatorGeometry.IsRingBase();
+
+    /// <summary>True when the line of <paramref name="vertex"/> can be cut in two there: an inner vertex of a line, in an edit that may split.</summary>
+    public bool CanSplitAt(Locateable vertex)
+    {
+        if (!CanSplitLines || vertex is null || !_addresses.TryGetValue(vertex, out var address))
+            return false;
+
+        return address.Index > 0 && address.Index < (address.Part.Geometry.Points?.Count ?? 0) - 1;
+    }
+
+    /// <summary>Cuts the line of <paramref name="vertex"/> in two at that vertex (one step of undo) and selects the start of the second piece.</summary>
+    public bool TrySplitAt(Locateable vertex)
+    {
+        if (!CanSplitAt(vertex) || !_addresses.TryGetValue(vertex, out var address))
+            return false;
+
+        return SplitPart(_parts.IndexOf(address.Part), LineSplit.AtVertex(address.Part.Geometry.Points, address.Index));
+    }
+
+    /// <summary>True when the line of <paramref name="hit"/> can be cut in two on that edge, in an edit that may split.</summary>
+    public bool CanSplitAt(EdgeHit hit)
+        => CanSplitLines && hit.Part >= 0 && hit.Part < _parts.Count && SplitOf(hit) is not null;
+
+    /// <summary>
+    /// Cuts the line of <paramref name="hit"/> in two at the hit's point on its edge (one step of undo: the new
+    /// point and the cut together) and selects the start of the second piece.
+    /// </summary>
+    public bool TrySplitAt(EdgeHit hit)
+    {
+        if (!CanSplitLines || hit.Part < 0 || hit.Part >= _parts.Count)
+            return false;
+
+        return SplitPart(hit.Part, SplitOf(hit));
+    }
+
+    private LineSplitResult<Point>? SplitOf(EdgeHit hit)
+        => _parts[hit.Part].Geometry.Points is { } points
+            ? LineSplit.AtPoint(points, hit.Edge, hit.Point, TrimExtendTolerance)
+            : null;
+
+    private bool SplitPart(int partIndex, LineSplitResult<Point>? split)
+    {
+        if (split is null || partIndex < 0 || partIndex >= _parts.Count)
+            return false;
+
+        var srid = _webMercatorGeometry.Srid;
+
+        var first = Geometry.Create(split.First.ToList(), GeometryType.LineString, srid);
+        var second = Geometry.Create(split.Second.ToList(), GeometryType.LineString, srid);
+
+        var whole = _parts[partIndex].Geometry;
+
+        RecordUndoPoint();
+
+        if (ReferenceEquals(whole, _webMercatorGeometry))
+        {
+            // a single line: the two pieces are the lines of a multi-line
+            _webMercatorGeometry = Geometry.Create(new List<Geometry> { first, second }, GeometryType.MultiLineString, srid);
+        }
+        else if (_webMercatorGeometry.Geometries is { } lines && lines.IndexOf(whole) is var at && at >= 0)
+        {
+            lines[at] = first;
+            lines.Insert(at + 1, second);
+        }
+        else
+        {
+            // nothing was changed: the step kept for undo is not one
+            _undo.RemoveAt(_undo.Count - 1);
+
+            return false;
+        }
+
+        MakePathGeometry();
+
+        ReconstructLocateables();
+
+        RequestRefresh?.Invoke(this);
+
+        // the parts were built again, in the order of the lines: the second piece follows the first
+        if (partIndex + 1 < _parts.Count && _parts[partIndex + 1].Vertices is { Count: > 0 } vertices)
+            _primaryVerticesLayer.SelectLocatable(vertices[0]);
+
+        return true;
+    }
+
+    // ---------------------------------------------------------------- a vertex placed along its line
+    //
+    // A vertex that lies on the straight line between its two neighbours (one just added to an edge, for example)
+    // can be put at a distance along that edge, or along the whole line, without changing the line's shape. This
+    // layer says where the vertex is and moves it; the distance is typed and worked out elsewhere (it asks for that
+    // through RequestPositionOnLine: it does not know the map's controls).
+
+    /// <summary>
+    /// Asked to let the user place <paramref name="vertex"/> by a distance along its line: after "Add point" in the
+    /// right-click options of an edge, and by "Position on line" in the options of a vertex. While it is not set,
+    /// neither happens.
+    /// </summary>
+    public Action<Locateable>? RequestPositionOnLine;
+
+    // In map units: a vertex this near the straight line between its neighbours is on it.
+    private const double StraightLineTolerance = 1e-3;
+
+    /// <summary>
+    /// The vertices before and after <paramref name="vertex"/> in its line or ring, as copies; null when it has not
+    /// both (an end of a line, a part of fewer than three points) or the edit cannot have vertices placed.
+    /// </summary>
+    public (Point Previous, Point Next)? GetNeighbours(Locateable vertex)
+    {
+        if (Options.IsMeasureMode || !CanInsertVertices || vertex is null || !_addresses.TryGetValue(vertex, out var address))
+            return null;
+
+        if (address.Part.Geometry.Points is not { Count: >= 3 } points)
+            return null;
+
+        var isRing = _webMercatorGeometry.IsRingBase();
+
+        if (!isRing && (address.Index == 0 || address.Index == points.Count - 1))
+            return null;
+
+        var previous = points[(address.Index - 1 + points.Count) % points.Count];
+        var next = points[(address.Index + 1) % points.Count];
+
+        return (new Point(previous.X, previous.Y), new Point(next.X, next.Y));
+    }
+
+    /// <summary>True when <paramref name="vertex"/> has two neighbours that are apart and lies on the straight line between them.</summary>
+    public bool IsOnStraightLine(Locateable vertex)
+    {
+        if (GetNeighbours(vertex) is not { } around)
+            return false;
+
+        if (Distance(around.Previous, around.Next) <= StraightLineTolerance)
+            return false;
+
+        var at = new Point(vertex.X, vertex.Y);
+
+        var nearest = NearestOnSegment(around.Previous, around.Next, at);
+
+        return Distance(nearest, at) <= StraightLineTolerance &&
+               Distance(nearest, around.Previous) > 0 && Distance(nearest, around.Next) > 0;
+    }
+
+    /// <summary>
+    /// The line of <paramref name="vertex"/> without that vertex, as copies, and the segment of it the vertex is on
+    /// (from point <c>Segment</c> to the next one); null when the vertex is not an inner vertex of a line (a ring has
+    /// no first point to measure from).
+    /// </summary>
+    public (IReadOnlyList<Point> Line, int Segment)? GetLineWithout(Locateable vertex)
+    {
+        if (_webMercatorGeometry.IsRingBase() || GetNeighbours(vertex) is null || !_addresses.TryGetValue(vertex, out var address))
+            return null;
+
+        var points = address.Part.Geometry.Points;
+
+        var line = new List<Point>(points.Count - 1);
+
+        for (int i = 0; i < points.Count; i++)
+        {
+            if (i != address.Index)
+                line.Add(new Point(points[i].X, points[i].Y));
+        }
+
+        return (line, address.Index - 1);
+    }
+
+    /// <summary>
+    /// Moves <paramref name="vertex"/> to <paramref name="at"/> (Web Mercator), a place between its two neighbours
+    /// (one step of undo), and selects it. False when it has not two neighbours, or the place is one of them.
+    /// </summary>
+    public bool TryPlaceBetweenNeighbours(Locateable vertex, Point at)
+    {
+        if (at is null || at.IsNaN() || GetNeighbours(vertex) is not { } around)
+            return false;
+
+        if (Distance(at, around.Previous) <= TrimExtendTolerance || Distance(at, around.Next) <= TrimExtendTolerance)
+            return false;
+
+        RecordUndoPoint();
+
+        // as a typed coordinate moves a vertex: its point, the screen path and the labels follow in place
+        vertex.MoveTo(at.X, at.Y);
+
+        _primaryVerticesLayer.SelectLocatable(vertex);
+
+        return true;
+    }
+
+    /// <summary>
+    /// Takes <paramref name="vertex"/> out of its line and puts it at <paramref name="at"/> (Web Mercator) on
+    /// segment <paramref name="segment"/> of the line without it (<see cref="GetLineWithout"/>), as one step of
+    /// undo. Returns the vertex at the new place, selected (the same one when it stays on its segment), or null when
+    /// it cannot be placed there.
+    /// </summary>
+    public Locateable? TryPlaceOnLine(Locateable vertex, int segment, Point at)
+    {
+        if (at is null || at.IsNaN() || GetLineWithout(vertex) is not { } without || segment < 0 || segment > without.Line.Count - 2)
+            return null;
+
+        if (segment == without.Segment)
+            return TryPlaceBetweenNeighbours(vertex, at) ? vertex : null;
+
+        if (Distance(at, without.Line[segment]) <= TrimExtendTolerance || Distance(at, without.Line[segment + 1]) <= TrimExtendTolerance)
+            return null;
+
+        if (!_addresses.TryGetValue(vertex, out var address))
+            return null;
+
+        var part = _parts.IndexOf(address.Part);
+
+        var index = address.Index;
+
+        var changed = ChangeParts(new List<Geometry> { address.Part.Geometry }, points =>
+        {
+            points.RemoveAt(index);
+            points.Insert(segment + 1, new Point(at.X, at.Y));
+        });
+
+        // the parts were built again, in the same order
+        if (!changed || part < 0 || part >= _parts.Count || segment + 1 >= _parts[part].Vertices.Count)
+            return null;
+
+        var placed = _parts[part].Vertices[segment + 1];
+
+        _primaryVerticesLayer.SelectLocatable(placed);
+
+        return placed;
     }
 
     // ---------------------------------------------------------------- undo and redo (step 8, decided 2026-11-28)
@@ -3235,6 +3564,7 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
                 this.RequestRightClickOptions = null;
 
                 this.RequestContinueLine = null;
+                this.RequestPositionOnLine = null;
                 this.RequestSaveChanges = null;
                 this.RequestSelectedLocatableChanged = null;
                 this.RequestShowGeometryDetails = null;

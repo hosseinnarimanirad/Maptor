@@ -5281,4 +5281,25 @@
   <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
     <value>موجودہ زوم استعمال کریں</value>
   </data>
+  <data name="mapPanel_edit_split" xml:space="preserve">
+    <value>یہاں تقسیم کریں</value>
+  </data>
+  <data name="mapPanel_currentPoint_positionOnLine" xml:space="preserve">
+    <value>لکیر پر مقام</value>
+  </data>
+  <data name="mapPanel_position_distance" xml:space="preserve">
+    <value>فاصلہ</value>
+  </data>
+  <data name="mapPanel_position_percent" xml:space="preserve">
+    <value>فیصد</value>
+  </data>
+  <data name="mapPanel_position_otherEnd" xml:space="preserve">
+    <value>دوسرے سرے سے ناپیں</value>
+  </data>
+  <data name="mapPanel_position_wholeLine" xml:space="preserve">
+    <value>پوری لکیر</value>
+  </data>
+  <data name="mapPanel_position_split" xml:space="preserve">
+    <value>تقسیم کریں</value>
+  </data>
 </root>

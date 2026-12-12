@@ -12,4 +12,11 @@ public sealed record GeometryEditSubject(string? LayerName, string? FeatureId)
     public bool HasLayerName => !string.IsNullOrWhiteSpace(LayerName);
 
     public bool HasFeatureId => !string.IsNullOrWhiteSpace(FeatureId);
+
+    /// <summary>
+    /// True when the edit may cut a line in two ("Split here"): whoever starts the edit then gets a geometry with
+    /// more lines than it gave (a single line comes back as a multi-line) and decides what the pieces become.
+    /// False by default, so an edit whose caller expects one line back never offers it.
+    /// </summary>
+    public bool CanSplit { get; init; }
 }

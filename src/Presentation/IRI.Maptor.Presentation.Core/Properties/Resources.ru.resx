@@ -5281,4 +5281,25 @@
   <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
     <value>Взять текущий масштаб</value>
   </data>
+  <data name="mapPanel_edit_split" xml:space="preserve">
+    <value>Разделить здесь</value>
+  </data>
+  <data name="mapPanel_currentPoint_positionOnLine" xml:space="preserve">
+    <value>Положение на линии</value>
+  </data>
+  <data name="mapPanel_position_distance" xml:space="preserve">
+    <value>Расстояние</value>
+  </data>
+  <data name="mapPanel_position_percent" xml:space="preserve">
+    <value>Процент</value>
+  </data>
+  <data name="mapPanel_position_otherEnd" xml:space="preserve">
+    <value>Измерять от другого конца</value>
+  </data>
+  <data name="mapPanel_position_wholeLine" xml:space="preserve">
+    <value>Вся линия</value>
+  </data>
+  <data name="mapPanel_position_split" xml:space="preserve">
+    <value>Разделить</value>
+  </data>
 </root>

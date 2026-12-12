@@ -5281,4 +5281,25 @@
   <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
     <value>使用当前缩放</value>
   </data>
+  <data name="mapPanel_edit_split" xml:space="preserve">
+    <value>在此处分割</value>
+  </data>
+  <data name="mapPanel_currentPoint_positionOnLine" xml:space="preserve">
+    <value>线上位置</value>
+  </data>
+  <data name="mapPanel_position_distance" xml:space="preserve">
+    <value>距离</value>
+  </data>
+  <data name="mapPanel_position_percent" xml:space="preserve">
+    <value>百分比</value>
+  </data>
+  <data name="mapPanel_position_otherEnd" xml:space="preserve">
+    <value>从另一端测量</value>
+  </data>
+  <data name="mapPanel_position_wholeLine" xml:space="preserve">
+    <value>整条线</value>
+  </data>
+  <data name="mapPanel_position_split" xml:space="preserve">
+    <value>分割</value>
+  </data>
 </root>

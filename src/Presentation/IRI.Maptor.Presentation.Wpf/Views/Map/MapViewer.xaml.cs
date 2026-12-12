@@ -3765,6 +3765,141 @@ public partial class MapViewer : NotifiableUserControl
         _changePreview?.Show(points.Select(p => MapToScreen(p.AsWpfPoint())), isRemoval);
     }
 
+    // ---------------------------------------------------------------- the position box of a vertex on its line
+
+    private PositionBox? _positionBox;
+
+    /// <summary>The position box, while it is on the map (it goes with the right-click options: a click or a pan on the map takes it away).</summary>
+    public PositionBox? PositionBoxOnMap
+        => _positionBox is { } box && this.mapView.Children.Contains(box) ? box : null;
+
+    /// <summary>
+    /// Puts the position box beside <paramref name="vertex"/> of the edited geometry, a vertex between two others:
+    /// its distance along the edge between them, or along the whole line, can be typed, and the line split there.
+    /// The box only holds the values; here they are turned into a place on the line
+    /// (<see cref="WebMercatorLinePosition"/>), shown before they are used, and given to the layer.
+    /// </summary>
+    private void ShowPositionBox(Locateable vertex)
+    {
+        RemoveRightClickOptions();
+
+        if (CurrentEditingLayer is not { } layer || this.viewTransform is null || layer.GetNeighbours(vertex) is not { } around)
+            return;
+
+        IReadOnlyList<sb.Point> edge = new[] { around.Previous, around.Next };
+
+        // null for a ring: it has no first point to measure a whole length from
+        var whole = layer.GetLineWithout(vertex);
+
+        IReadOnlyList<sb.Point> LineOf(bool wholeLine) => wholeLine && whole is { } all ? all.Line : edge;
+
+        double Total(bool wholeLine) => WebMercatorLinePosition.Length(LineOf(wholeLine));
+
+        double Current(bool wholeLine, bool fromEnd)
+        {
+            var at = new sb.Point(vertex.X, vertex.Y);
+
+            var fromStart = wholeLine && whole is { } all
+                ? WebMercatorLinePosition.LengthTo(all.Line, all.Segment) + WebMercatorGround.Length(all.Line[all.Segment], at)
+                : WebMercatorGround.Length(around.Previous, at);
+
+            return fromEnd ? Total(wholeLine) - fromStart : fromStart;
+        }
+
+        LinePlace<sb.Point>? PlaceOf(PositionRequest request)
+        {
+            var total = Total(request.WholeLine);
+
+            var fromStart = request.FromEnd ? total - request.Metres : request.Metres;
+
+            return fromStart > 0 && fromStart < total ? WebMercatorLinePosition.At(LineOf(request.WholeLine), fromStart) : null;
+        }
+
+        var box = new PositionBox(layer.CanSplitAt(vertex), canUseWholeLine: whole is not null, Total, Current);
+
+        // the piece that is measured: from the end the distance is taken from, along the line, to the place
+        box.Changed = request =>
+        {
+            if (!ReferenceEquals(PositionBoxOnMap, box) || request is not { } asked || PlaceOf(asked) is not { } place)
+            {
+                _changePreview?.Hide();
+
+                return;
+            }
+
+            var line = LineOf(asked.WholeLine);
+
+            var piece = asked.FromEnd
+                ? line.Skip(place.Segment + 1).Reverse().Append(place.Point)
+                : line.Take(place.Segment + 1).Append(place.Point);
+
+            ShowChangePreview(piece.ToList(), isRemoval: false);
+        };
+
+        // null when the vertex could not be put there (the edit changed under the box)
+        Locateable? Place(PositionRequest request)
+        {
+            if (PlaceOf(request) is not { } place || !ReferenceEquals(CurrentEditingLayer, layer))
+                return null;
+
+            if (request.WholeLine && whole is not null)
+                return layer.TryPlaceOnLine(vertex, place.Segment, place.Point);
+
+            return layer.TryPlaceBetweenNeighbours(vertex, place.Point) ? vertex : null;
+        }
+
+        box.Commit = request => Place(request) is not null;
+
+        box.Split = request =>
+        {
+            var at = box.HasTyped ? Place(request) : vertex;
+
+            return at is not null && ReferenceEquals(CurrentEditingLayer, layer) && layer.TrySplitAt(at);
+        };
+
+        box.Closed = () =>
+        {
+            if (ReferenceEquals(PositionBoxOnMap, box))
+                RemoveRightClickOptions();
+        };
+
+        // beside the vertex, to its lower right; on the other side where it would leave the map. It moves with a
+        // pan like the right-click options, and goes away with them.
+        var screen = MapToScreen(new Point(vertex.X, vertex.Y));
+
+        box.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+
+        const double offset = 14;
+
+        var left = screen.X + offset;
+        var top = screen.Y + offset;
+
+        if (this.mapView.ActualWidth > 0 && left + box.DesiredSize.Width > this.mapView.ActualWidth)
+            left = Math.Max(0, screen.X - offset - box.DesiredSize.Width);
+
+        if (this.mapView.ActualHeight > 0 && top + box.DesiredSize.Height > this.mapView.ActualHeight)
+            top = Math.Max(0, screen.Y - offset - box.DesiredSize.Height);
+
+        // the map is always left to right; the box reads in the language's direction from its own corner
+        var transform = new TransformGroup();
+
+        transform.Children.Add(this.panTransformForPoints);
+        transform.Children.Add(new TranslateTransform(left, top));
+
+        box.RenderTransform = transform;
+
+        Canvas.SetZIndex(box, int.MaxValue);
+
+        box.Tag = new LayerTag(this.MapScale) { IsTiled = false, LayerType = LayerType.RightClickOption };
+
+        _positionBox = box;
+
+        this.mapView.Children.Add(box);
+
+        // what is measured shows from the start, before anything is typed
+        box.Changed(box.Request);
+    }
+
     public void RegisterRightClickOptions()
     {
         this.MouseUp -= mapView_MouseUpForRightClickOptions;
@@ -6161,6 +6296,18 @@ public partial class MapViewer : NotifiableUserControl
             return;
         }
 
+        // a digit while the position box is open and the focus is still on the map: typing starts in the box
+        if (PositionBoxOnMap is { } positionBox && SegmentInputCharacter(e.Key) is { } digit && digit != '-')
+        {
+            e.Handled = true;
+
+            positionBox.Refresh();
+
+            positionBox.BeginTyping(digit);
+
+            return;
+        }
+
         if (this.Status != MapStatus.Drawing && CurrentEditingLayer is { } editing && drawingLayer is null)
         {
             switch (e.Key)
@@ -7174,6 +7321,11 @@ public partial class MapViewer : NotifiableUserControl
         CurrentEditingLayer.RequestTrimExtendTargets = () => _snapper?.EdgesInView();
 
         CurrentEditingLayer.RequestPreviewChange = ShowChangePreview;
+
+        // a line is cut in two only in an edit whose caller takes the pieces
+        CurrentEditingLayer.CanSplit = _presenter.CurrentEditSubject?.CanSplit == true;
+
+        CurrentEditingLayer.RequestPositionOnLine = ShowPositionBox;
 
         CurrentEditingLayer.RequestRefresh = l =>
         {

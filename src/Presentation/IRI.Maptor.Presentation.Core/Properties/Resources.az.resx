@@ -5281,4 +5281,25 @@
   <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
     <value>Cari böyütməni götür</value>
   </data>
+  <data name="mapPanel_edit_split" xml:space="preserve">
+    <value>Burada böl</value>
+  </data>
+  <data name="mapPanel_currentPoint_positionOnLine" xml:space="preserve">
+    <value>Xətt üzərində mövqe</value>
+  </data>
+  <data name="mapPanel_position_distance" xml:space="preserve">
+    <value>Məsafə</value>
+  </data>
+  <data name="mapPanel_position_percent" xml:space="preserve">
+    <value>Faiz</value>
+  </data>
+  <data name="mapPanel_position_otherEnd" xml:space="preserve">
+    <value>Digər ucdan ölç</value>
+  </data>
+  <data name="mapPanel_position_wholeLine" xml:space="preserve">
+    <value>Bütün xətt</value>
+  </data>
+  <data name="mapPanel_position_split" xml:space="preserve">
+    <value>Böl</value>
+  </data>
 </root>

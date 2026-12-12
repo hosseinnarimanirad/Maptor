@@ -5281,4 +5281,25 @@
   <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
     <value>मौजूदा ज़ूम लें</value>
   </data>
+  <data name="mapPanel_edit_split" xml:space="preserve">
+    <value>यहाँ विभाजित करें</value>
+  </data>
+  <data name="mapPanel_currentPoint_positionOnLine" xml:space="preserve">
+    <value>रेखा पर स्थिति</value>
+  </data>
+  <data name="mapPanel_position_distance" xml:space="preserve">
+    <value>दूरी</value>
+  </data>
+  <data name="mapPanel_position_percent" xml:space="preserve">
+    <value>प्रतिशत</value>
+  </data>
+  <data name="mapPanel_position_otherEnd" xml:space="preserve">
+    <value>दूसरे सिरे से मापें</value>
+  </data>
+  <data name="mapPanel_position_wholeLine" xml:space="preserve">
+    <value>पूरी रेखा</value>
+  </data>
+  <data name="mapPanel_position_split" xml:space="preserve">
+    <value>विभाजित करें</value>
+  </data>
 </root>

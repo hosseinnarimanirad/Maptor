@@ -5281,4 +5281,25 @@
   <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
     <value>Geçerli yakınlaştırmayı kullan</value>
   </data>
+  <data name="mapPanel_edit_split" xml:space="preserve">
+    <value>Burada böl</value>
+  </data>
+  <data name="mapPanel_currentPoint_positionOnLine" xml:space="preserve">
+    <value>Çizgi üzerinde konum</value>
+  </data>
+  <data name="mapPanel_position_distance" xml:space="preserve">
+    <value>Mesafe</value>
+  </data>
+  <data name="mapPanel_position_percent" xml:space="preserve">
+    <value>Yüzde</value>
+  </data>
+  <data name="mapPanel_position_otherEnd" xml:space="preserve">
+    <value>Diğer uçtan ölç</value>
+  </data>
+  <data name="mapPanel_position_wholeLine" xml:space="preserve">
+    <value>Tüm çizgi</value>
+  </data>
+  <data name="mapPanel_position_split" xml:space="preserve">
+    <value>Böl</value>
+  </data>
 </root>

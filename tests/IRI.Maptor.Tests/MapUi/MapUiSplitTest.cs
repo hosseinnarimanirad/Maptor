@@ -1,0 +1,356 @@
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Shapes;
+
+using IRI.Maptor.Core.Common.Enums;
+using IRI.Maptor.Core.Common.Services;
+using IRI.Maptor.Core.Spatial.Primitives;
+using IRI.Maptor.Core.SpatialReferenceSystem;
+using IRI.Maptor.Presentation.Core.Data;
+using IRI.Maptor.Presentation.Wpf;
+using IRI.Maptor.Presentation.Wpf.Models;
+using IRI.Maptor.Presentation.Wpf.Controls.MapOptions;
+using IRI.Maptor.Presentation.Wpf.Snapping;
+using IRI.Maptor.Presentation.Wpf.ViewModels;
+using IRI.Maptor.Tests.Common;
+
+using WpfPoint = System.Windows.Point;
+using Point = IRI.Maptor.Core.Common.Primitives.Point;
+using Resources = IRI.Maptor.Presentation.Core.Properties.Resources;
+
+namespace IRI.Maptor.Tests.MapUi;
+
+/// <summary>
+/// "Split here" in the right-click options of an edited line and the position box of a vertex on its line, on a
+/// real map with the real mouse (see <see cref="MapUiHost"/>): they run only when <c>MAPTOR_UI_TEST</c> is 1.
+/// </summary>
+[Collection(WpfCollection.Name)]
+public class MapUiSplitTest
+{
+    private static void Plain(MapSettings settings)
+    {
+        settings.Snapping_ShowGuides = false;
+        settings.Snapping_ShowCursorBox = false;
+    }
+
+    private static Geometry<Point> Line(MapUiHost host, params WpfPoint[] onMap)
+        => Geometry<Point>.Create(onMap.Select(host.ToMap).ToList(), GeometryType.LineString, SridHelper.WebMercator);
+
+    private static void AssertNear(MapUiHost host, WpfPoint expectedOnMap, Point actual, double pixels)
+    {
+        var expected = host.ToMap(expectedOnMap);
+        var tolerance = host.MapLength(pixels);
+
+        Assert.True(
+            Math.Abs(expected.X - actual.X) <= tolerance && Math.Abs(expected.Y - actual.Y) <= tolerance,
+            $"expected ({expected.X:0.00} {expected.Y:0.00}), was ({actual.X:0.00} {actual.Y:0.00}), tolerance {tolerance:0.00}");
+    }
+
+    private static Point[][] Parts(MapUiHost host)
+    {
+        var geometry = host.Map.CurrentEditingLayer!.GetLastGeometry();
+
+        var parts = geometry.Points is not null ? new[] { geometry } : geometry.Geometries.ToArray();
+
+        return parts.Select(g => g.Points.Select(p => new Point(p.X, p.Y)).ToArray()).ToArray();
+    }
+
+    private static Task<Response<Geometry<Point>>> StartEdit(MapUiHost host, bool canSplit, params WpfPoint[] line)
+    {
+        host.ViewModel.SketchBar.Snapping.IsEnabled = false;
+
+        var editing = host.ViewModel.EditAsync(Line(host, line), null, canSplit ? new GeometryEditSubject("lines", null) { CanSplit = true } : null);
+
+        host.WaitFor(() => host.Map.CurrentEditingLayer is not null, "the edit did not start");
+
+        host.Pump(300);
+
+        return editing;
+    }
+
+    private static void CancelEdit(MapUiHost host, Task<Response<Geometry<Point>>> editing)
+    {
+        host.Map.CurrentEditingLayer?.CancelEditingCommand.Execute(null);
+
+        host.Await(editing, "the edit was not cancelled");
+    }
+
+    private static void AssertPercent(double expected, PositionBox box)
+        => Assert.Equal(expected, double.Parse(box.PercentText, System.Globalization.CultureInfo.InvariantCulture), 1);
+
+    // the preview's line on the overlay: 3 px wide, shown
+    private static int PreviewLines(MapUiHost host)
+        => host.CountInMap<Polyline>(p => p.Visibility == Visibility.Visible && p.StrokeThickness == 3);
+
+    [Fact]
+    public void ARightClickBesideAnEdge_OffersSplit_OnlyInAnEditThatMaySplit_AndCtrlZTakesItBack()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            // an edit that may not split: the three options as before
+            var editing = StartEdit(host, canSplit: false, new WpfPoint(200, 300), new WpfPoint(600, 300));
+
+            host.MoveTo(new WpfPoint(440, 304));
+            host.RightClick();
+
+            Assert.NotNull(host.FindInMap<MapThreeOptions>());
+            Assert.Null(host.FindInMap<MapFourOptions>());
+
+            host.Click(new WpfPoint(150, 450));
+
+            CancelEdit(host, editing);
+
+            host.Pump(300);
+
+            // one that may: a fourth option, at the upper right
+            editing = StartEdit(host, canSplit: true, new WpfPoint(200, 300), new WpfPoint(600, 300));
+
+            host.MoveTo(new WpfPoint(440, 304));
+            host.RightClick();
+
+            var options = host.FindInMap<MapFourOptions>();
+
+            Assert.NotNull(options);
+
+            var menu = (MapOptionsViewModel)options!.DataContext;
+
+            Assert.Equal(Resources.mapPanel_edit_split, menu.UpperRightToolTip);
+            Assert.Equal(Resources.map_draw_addPoint, menu.UpperLeftToolTip);
+            Assert.Equal(Resources.mapPanel_edit_finish, menu.RightToolTip);
+            Assert.Equal(Resources.mapPanel_edit_cancel, menu.LeftToolTip);
+
+            host.Snapshot("split-options");
+
+            menu.UpperRightCommand.Execute(null);
+
+            host.Pump(400);
+
+            var parts = Parts(host);
+
+            Assert.Equal(2, parts.Length);
+            AssertNear(host, new WpfPoint(200, 300), parts[0][0], 0.2);
+            AssertNear(host, new WpfPoint(440, 300), parts[0][1], 0.2);
+            AssertNear(host, new WpfPoint(440, 300), parts[1][0], 0.2);
+            AssertNear(host, new WpfPoint(600, 300), parts[1][1], 0.2);
+
+            Assert.Null(host.FindInMap<MapFourOptions>());
+
+            host.Snapshot("split-done");
+
+            // one step of undo: the point and the cut together
+            host.PressReal(Key.Z, control: true);
+            host.Pump(400);
+
+            parts = Parts(host);
+
+            Assert.Single(parts);
+            Assert.Equal(2, parts[0].Length);
+
+            CancelEdit(host, editing);
+        }, Plain);
+    }
+
+    [Fact]
+    public void AddPoint_OpensThePositionBox_ATypedPercentMovesThePointAlongItsEdge_AndSplitCutsThere()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            var editing = StartEdit(host, canSplit: true, new WpfPoint(200, 300), new WpfPoint(600, 300));
+
+            host.MoveTo(new WpfPoint(300, 304));
+            host.RightClick();
+
+            var menu = (MapOptionsViewModel)host.FindInMap<MapFourOptions>()!.DataContext;
+
+            // "add point": the point goes in where the menu was opened, and the box opens beside it
+            menu.UpperLeftCommand.Execute(null);
+
+            host.Pump(400);
+
+            var box = host.Map.PositionBoxOnMap;
+
+            Assert.NotNull(box);
+            Assert.NotNull(host.FindInMap<PositionBox>());
+
+            // a quarter of the way along the edge, and what is measured is drawn
+            AssertPercent(25, box!);
+            Assert.False(box.HasTyped);
+            Assert.Equal(1, PreviewLines(host));
+
+            // the keyboard is still the map's: nothing was typed, so the focus was not taken
+            Assert.False(Keyboard.FocusedElement is System.Windows.Controls.TextBox);
+
+            box.PercentText = "60";
+
+            host.Pump(200);
+
+            Assert.True(box.IsValid);
+            Assert.True(box.HasTyped);
+
+            // typing shows where the point would go; the line is not changed yet
+            AssertNear(host, new WpfPoint(300, 300), Parts(host)[0][1], 0.2);
+
+            host.Snapshot("position-box");
+
+            Assert.True(box.SplitNow());
+
+            host.Pump(400);
+
+            Assert.Null(host.Map.PositionBoxOnMap);
+            Assert.Equal(0, PreviewLines(host));
+
+            var parts = Parts(host);
+
+            Assert.Equal(2, parts.Length);
+            AssertNear(host, new WpfPoint(440, 300), parts[0][1], 0.5);
+            AssertNear(host, new WpfPoint(440, 300), parts[1][0], 0.5);
+            AssertNear(host, new WpfPoint(600, 300), parts[1][1], 0.2);
+
+            host.Snapshot("position-split");
+
+            // three steps back: the cut, the move, the added point
+            foreach (var expectedParts in new[] { 1, 1, 1 })
+            {
+                host.PressReal(Key.Z, control: true);
+                host.Pump(300);
+
+                Assert.Equal(expectedParts, Parts(host).Length);
+            }
+
+            Assert.Equal(2, Parts(host)[0].Length);
+
+            CancelEdit(host, editing);
+        }, Plain);
+    }
+
+    [Fact]
+    public void ThePositionBox_MeasuresFromTheOtherEnd_AndAlongTheWholeLine_AndEnterKeepsThePlace()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            // an edit that may not split: the box still places the point; it has no Split button
+            var editing = StartEdit(host, canSplit: false, new WpfPoint(200, 300), new WpfPoint(600, 300), new WpfPoint(600, 100));
+
+            host.MoveTo(new WpfPoint(300, 304));
+            host.RightClick();
+
+            var menu = (MapOptionsViewModel)host.FindInMap<MapThreeOptions>()!.DataContext;
+
+            menu.MiddleCommand.Execute(null);
+
+            host.Pump(400);
+
+            var box = host.Map.PositionBoxOnMap;
+
+            Assert.NotNull(box);
+            Assert.False(box!.SplitNow());
+
+            // from the other end of the edge the same place is three quarters away
+            box.FromEnd = true;
+
+            AssertPercent(75, box);
+            Assert.False(box.HasTyped);
+
+            // along the whole line (600 px), from its end: 25% is 150 px back from the last point, on the second edge
+            box.WholeLine = true;
+            box.PercentText = "25";
+
+            host.Pump(200);
+
+            Assert.True(box.CommitNow());
+
+            host.Pump(400);
+
+            Assert.Null(host.Map.PositionBoxOnMap);
+
+            var points = Parts(host).Single();
+
+            Assert.Equal(4, points.Length);
+            AssertNear(host, new WpfPoint(600, 300), points[1], 0.2);
+            AssertNear(host, new WpfPoint(600, 250), points[2], 0.5);
+
+            // one step back: the point is on the first edge again
+            host.PressReal(Key.Z, control: true);
+            host.Pump(300);
+
+            points = Parts(host).Single();
+
+            AssertNear(host, new WpfPoint(300, 300), points[1], 0.2);
+
+            CancelEdit(host, editing);
+        }, Plain);
+    }
+
+    [Fact]
+    public void ADigitTypedWhileTheBoxIsOpen_GoesIntoTheBox_AndAnInvalidValueIsNotUsed()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            var editing = StartEdit(host, canSplit: true, new WpfPoint(200, 300), new WpfPoint(400, 300), new WpfPoint(600, 300));
+
+            // the vertex in the middle lies on the straight line between its neighbours: five options, with
+            // "position on line" in the middle and "split here" at the upper right
+            host.MoveTo(new WpfPoint(400, 300));
+            host.RightClick();
+
+            var options = host.FindInMap<MapFiveOptions>();
+
+            Assert.NotNull(options);
+
+            var menu = (MapOptionsViewModel)options!.DataContext;
+
+            Assert.Equal(Resources.mapPanel_currentPoint_positionOnLine, menu.MiddleToolTip);
+            Assert.Equal(Resources.mapPanel_edit_split, menu.UpperRightToolTip);
+            Assert.Equal(Resources.mapPanel_currentPoint_delete, menu.UpperLeftToolTip);
+
+            menu.MiddleCommand.Execute(null);
+
+            host.Pump(400);
+
+            var box = host.Map.PositionBoxOnMap;
+
+            Assert.NotNull(box);
+            AssertPercent(50, box!);
+
+            // a digit on the map's keyboard starts the distance
+            host.Press(Key.D7);
+            host.Pump(200);
+
+            Assert.Equal("7", box.DistanceText);
+            Assert.True(Keyboard.FocusedElement is System.Windows.Controls.TextBox);
+
+            // beyond the edge: not a place on it, nothing is done with it
+            box.PercentText = "140";
+
+            Assert.False(box.IsValid);
+            Assert.False(box.CommitNow());
+            Assert.False(box.SplitNow());
+            Assert.NotNull(host.Map.PositionBoxOnMap);
+
+            AssertNear(host, new WpfPoint(400, 300), Parts(host).Single()[1], 0.2);
+
+            // a click on the map takes the box away
+            host.Click(new WpfPoint(150, 450));
+            host.Pump(300);
+
+            Assert.Null(host.Map.PositionBoxOnMap);
+
+            CancelEdit(host, editing);
+        }, Plain);
+    }
+}

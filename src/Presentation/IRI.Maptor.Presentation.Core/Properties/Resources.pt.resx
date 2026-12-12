@@ -5281,4 +5281,25 @@
   <data name="sldEditor_scale_useCurrentZoom" xml:space="preserve">
     <value>Usar o zoom atual</value>
   </data>
+  <data name="mapPanel_edit_split" xml:space="preserve">
+    <value>Dividir aqui</value>
+  </data>
+  <data name="mapPanel_currentPoint_positionOnLine" xml:space="preserve">
+    <value>Posição na linha</value>
+  </data>
+  <data name="mapPanel_position_distance" xml:space="preserve">
+    <value>Distância</value>
+  </data>
+  <data name="mapPanel_position_percent" xml:space="preserve">
+    <value>Percentagem</value>
+  </data>
+  <data name="mapPanel_position_otherEnd" xml:space="preserve">
+    <value>Medir a partir da outra extremidade</value>
+  </data>
+  <data name="mapPanel_position_wholeLine" xml:space="preserve">
+    <value>Linha inteira</value>
+  </data>
+  <data name="mapPanel_position_split" xml:space="preserve">
+    <value>Dividir</value>
+  </data>
 </root>
