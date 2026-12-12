@@ -182,6 +182,9 @@ public sealed class PositionBox : Border
 
         PreviewKeyDown += OnPreviewKeyDown;
 
+        // the wheel over a field changes its number; anywhere on the box it is the box's, so the map does not zoom
+        PreviewMouseWheel += OnPreviewMouseWheel;
+
         // a press in the box is the box's: it must not pan the map or take the box away. On its background (not
         // on a field or a button, which take their own presses) it drags the box.
         Cursor = Cursors.SizeAll;
@@ -265,6 +268,9 @@ public sealed class PositionBox : Border
         get => _distance.Box.Text;
         set => _distance.Box.Text = value;
     }
+
+    /// <summary>The frame of the percent field, to point the mouse at; for tests.</summary>
+    public FrameworkElement PercentField => _percent.Frame;
 
     public string PercentText
     {
@@ -378,6 +384,61 @@ public sealed class PositionBox : Border
     {
         DragOffset.X += offset.X;
         DragOffset.Y += offset.Y;
+    }
+
+    private void OnPreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        e.Handled = true;
+
+        var isPercent = _percent.Frame.IsMouseOver;
+
+        if (!isPercent && !_distance.Frame.IsMouseOver)
+            return;
+
+        var modifiers = Keyboard.Modifiers;
+
+        var step = modifiers.HasFlag(ModifierKeys.Control) ? 10.0 : modifiers.HasFlag(ModifierKeys.Shift) ? 0.1 : 1.0;
+
+        StepBy(isPercent, e.Delta > 0 ? 1 : -1, step);
+    }
+
+    /// <summary>
+    /// Changes the distance (metres) or the percent by <paramref name="steps"/> times <paramref name="step"/>, as
+    /// the mouse wheel over that field does: one notch is 1, with Ctrl 10, with Shift 0.1. The number goes to the
+    /// next multiple of the step (60.37 goes to 61, then 62), and stays as it is where the next one would be at
+    /// or beyond an end of the line. Like a typed value, it is shown on the map and kept by Enter or Split.
+    /// </summary>
+    public void StepBy(bool isPercent, int steps, double step = 1.0)
+    {
+        if (steps == 0 || !(step > 0))
+            return;
+
+        var total = _totalLength(WholeLine);
+
+        if (!(total > 0))
+            return;
+
+        var field = (isPercent ? _percent : _distance).Box;
+
+        var current = Parse(field.Text);
+
+        // nothing usable in the field: start from where the vertex is
+        if (double.IsNaN(current))
+            current = isPercent ? _metres / total * 100.0 : _metres;
+
+        // a tolerance, so that a number already on a multiple moves a whole step
+        var position = current / step;
+
+        var next = (steps > 0 ? Math.Floor(position + 1e-6) + steps : Math.Ceiling(position - 1e-6) + steps) * step;
+
+        var metres = isPercent ? next / 100.0 * total : next;
+
+        if (!(metres > 0 && metres < total))
+            return;
+
+        field.Text = isPercent ? FormatPercent(next) : FormatMetres(next);
+
+        field.CaretIndex = field.Text.Length;
     }
 
     private void OnPreviewKeyDown(object sender, KeyEventArgs e)

@@ -61,9 +61,8 @@ public partial class EditGeometrySample : UserControl
             new MapSettings { InitialExtent = EditGeometryScene.Extent },
             GeneralSettings.Default);
 
-        // an edit shows the length of each edge, and its bar has the button that opens the geometry details
-        presenter.MapSettings.EditingOptions.IsMeasureVisible = true;
-        presenter.MapSettings.EditingOptions.IsEdgeLabelVisible = true;
+        // an edit starts without measure values (the ruler button of its bar turns them on); its bar has the
+        // button that opens the geometry details
         presenter.MapSettings.EditingOptions.IsGeometryDetailsAvailable = true;
 
         // Connects the MapViewer to the view model and wires the default dialogs to the owner window.

@@ -32,6 +32,11 @@
         with no backing plate-->
     <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Halo" Color="#FFFFFFFF" po:Freeze="True"/>
 
+    <!--a length being measured on the map (the piece the position box measures): a clear amber that
+        stands apart from the blue of an edit and the red of a removal, with a dark edge for its mark-->
+    <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Measure" Color="#FFF59E0B" po:Freeze="True"/>
+    <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.Measure.Edge" Color="#FF78350F" po:Freeze="True"/>
+
     <!--fill of a draggable handle on the map (extent corners, vertex grips)-->
     <SolidColorBrush x:Key="IRI.Maptor.Brushes.OnMap.HandleFill" Color="#FFFFFFFF" po:Freeze="True"/>
 

@@ -331,6 +331,46 @@ public class MapUiSplitTest
             Assert.NotNull(box);
             AssertPercent(50, box!);
 
+            // the wheel over the percent field changes it by one a notch, to whole numbers, and the map does not zoom
+            var zoom = host.Map.MapScale;
+
+            var percentBox = box.PercentField;
+
+            host.MoveTo(percentBox.TranslatePoint(new WpfPoint(percentBox.ActualWidth / 2, percentBox.ActualHeight / 2), host.Map));
+            host.Pump(200);
+
+            host.TurnWheel(away: true);
+
+            AssertPercent(51, box);
+
+            host.TurnWheel(away: false);
+            host.TurnWheel(away: false);
+
+            AssertPercent(49, box);
+
+            Assert.Equal(zoom, host.Map.MapScale);
+
+            // only shown, like a typed value: the vertex has not moved
+            AssertNear(host, new WpfPoint(400, 300), Parts(host).Single()[1], 0.2);
+
+            // by code: ten at a time, and never onto or past an end of the edge
+            box.StepBy(isPercent: true, steps: 1, step: 10);
+
+            AssertPercent(50, box);
+
+            box.StepBy(isPercent: true, steps: 5, step: 10);
+
+            AssertPercent(50, box);
+
+            // the distance goes to the next whole metre
+            var before = double.Parse(box.DistanceText, System.Globalization.CultureInfo.InvariantCulture);
+
+            box.StepBy(isPercent: false, steps: 1);
+
+            Assert.Equal(Math.Floor(before + 1e-6) + 1, double.Parse(box.DistanceText, System.Globalization.CultureInfo.InvariantCulture), 6);
+
+            box.Refresh();
+
             // a digit on the map's keyboard starts the distance
             host.Press(Key.D7);
             host.Pump(200);

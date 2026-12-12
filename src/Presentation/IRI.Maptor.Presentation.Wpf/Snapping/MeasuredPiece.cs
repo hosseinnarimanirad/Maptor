@@ -16,7 +16,8 @@ namespace IRI.Maptor.Presentation.Wpf.Snapping;
 public sealed class MeasuredPiece
 {
     private const string LightBrush = "IRI.Maptor.Brushes.OnMap.HandleFill";
-    private const string PieceBrush = "IRI.Maptor.Brushes.Warning";
+    private const string PieceBrush = "IRI.Maptor.Brushes.OnMap.Measure";
+    private const string EdgeBrush = "IRI.Maptor.Brushes.OnMap.Measure.Edge";
     private const string TextBrush = "IRI.Maptor.Brushes.OnMap.Text";
     private const string SurfaceBrush = "IRI.Maptor.Brushes.OnMap.Surface";
 
@@ -48,7 +49,7 @@ public sealed class MeasuredPiece
 
         _mark = new Rectangle { Width = MarkSize, Height = MarkSize, StrokeThickness = 2 };
         _mark.SetResourceReference(Shape.FillProperty, PieceBrush);
-        _mark.SetResourceReference(Shape.StrokeProperty, TextBrush);
+        _mark.SetResourceReference(Shape.StrokeProperty, EdgeBrush);
 
         _labelText = new TextBlock { FontSize = 11.5, FontFamily = LatinFont };
         _labelText.SetResourceReference(TextBlock.ForegroundProperty, TextBrush);

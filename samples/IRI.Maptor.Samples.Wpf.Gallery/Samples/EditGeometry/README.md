@@ -26,7 +26,7 @@ ground to draw on), so the page needs no base map, no network and no data file.
   **Add point** opens a small box beside the new point: type its distance in metres or a percentage, along the
   edge or the whole line, from either end, and press Enter. Edit a line from the drawings list: a right click on
   an inner vertex or beside an edge offers **Split here**, and the box has a **Split** button; the longest piece
-  stays that drawing and each other piece becomes a drawing of its own. The box can be dragged by its background.
+  stays that drawing and each other piece becomes a drawing of its own. The box can be dragged by its background, and the wheel over a field changes its number.
   While a point is placed or dragged, type `L` and a length in metres, `A` and a turn angle, or `B` and a bearing.
 - **Long line** adds a drawing of 2,500 vertices, to see how editing behaves on a big geometry. With all of it
   in view no handles are drawn (more than 2,000 vertices in view) and the map asks to zoom in.
