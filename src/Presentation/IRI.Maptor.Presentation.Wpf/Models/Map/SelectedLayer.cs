@@ -1440,6 +1440,50 @@ public class SelectedLayer : Notifier
     }
 
 
+    private RelayCommand? _separatePartsCommand;
+
+    /// <summary>Makes every part of the chosen multi-part feature a feature of its own (see <see cref="SeparateParts"/>).</summary>
+    public RelayCommand SeparatePartsCommand
+        => _separatePartsCommand ??= new RelayCommand(async param => await SeparatePartsAsync(), param => CanExecuteSeparateParts());
+
+    // one row chosen, of a layer that can be edited, with a geometry of two or more parts
+    private bool CanExecuteSeparateParts()
+        => CanExecuteEditFeature() && SplitPieces.OfParts(HighlightedFeatures!.First().TheGeometry) is { Count: >= 2 };
+
+    private async Task SeparatePartsAsync()
+    {
+        RequestCommitEdit?.Invoke();
+
+        if (!CanExecuteSeparateParts())
+            return;
+
+        try
+        {
+            if (!SeparateParts(HighlightedFeatures!.First()))
+                return;
+
+            RequestRefreshLayer?.Invoke(AssociatedLayer);
+
+            await RefreshSelectedFeaturesOnMap(GetSelectedFeatures(), AssociatedLayer?.DefaultSymbology?.StrokeThickness);
+        }
+        catch (DomainException ex)
+        {
+            await _dialogService.ShowErrorMessage(ex);
+        }
+        catch (Exception ex)
+        {
+            await _dialogService.ShowErrorMessage(new MaptorUnknownException(ex.Message));
+        }
+    }
+
+    /// <summary>
+    /// Takes a multi-part feature apart: its biggest part stays the feature (same ID, same row), every other part
+    /// becomes a new feature with a copy of its attributes (<see cref="SplitFeature"/>). False, with nothing
+    /// changed, when the feature has fewer than two parts or the layer cannot be edited.
+    /// </summary>
+    public bool SeparateParts(Feature<Point> feature)
+        => SplitPieces.OfParts(feature?.TheGeometry) is { Count: >= 2 } parts && SplitFeature(feature!, parts);
+
     private RelayCommand? _undoChangesCommand;
     public RelayCommand UndoChangesCommand
     {

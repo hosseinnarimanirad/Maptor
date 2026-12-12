@@ -5314,4 +5314,22 @@
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter محفوظ · Esc بند · Tab اگلا خانہ</value>
   </data>
+  <data name="mapPanel_edit_pieces" xml:space="preserve">
+    <value>ٹکڑے</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
+    <value>الگ</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
+    <value>ایک فیچر</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
+    <value>ہر ٹکڑا الگ فیچر بن جاتا ہے</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
+    <value>ٹکڑے کئی حصوں والا ایک فیچر رہتے ہیں</value>
+  </data>
+  <data name="featureTable_separateParts" xml:space="preserve">
+    <value>حصے الگ کریں</value>
+  </data>
 </root>

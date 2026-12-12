@@ -2303,9 +2303,10 @@ public abstract class MapViewModelBase : ViewModelBase
                     return;
                 }
 
-                // a single line that came back as several was split: the longest piece stays this feature, the
-                // others become new features with its attributes. Anything else is the feature's new geometry.
-                var changed = SplitPieces.Of(oldFeature.TheGeometry, editResult.Result) is { } pieces
+                // a line that came back in several parts, with "separate features" chosen on the bar: the longest
+                // piece stays this feature, the others become new features with its attributes. Anything else is
+                // the feature's new geometry.
+                var changed = SplitPieces.Of(oldFeature.TheGeometry, editResult.Result, MapSettings.EditingOptions.SeparatePieces) is { } pieces
                     ? selectedLayer.SplitFeature(oldFeature, pieces)
                     : selectedLayer.UpdateGeometry(oldFeature, editResult.Result);
 

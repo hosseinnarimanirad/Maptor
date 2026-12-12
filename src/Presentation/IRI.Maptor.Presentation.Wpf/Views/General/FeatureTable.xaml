@@ -366,6 +366,14 @@
                 <!--VectorSquareEdit is the edit-geometry symbol (also the drawing legend item Edit)-->
                 <iconPacks:PackIconMaterial Kind="VectorSquareEdit" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
             </Button>
+            <Button Command="{Binding SeparatePartsCommand}"
+                    Style="{StaticResource FeatureTable.Button}"
+                    ToolTip="{Binding [featureTable_separateParts], Source={StaticResource Localization}}"
+                    Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}"
+                    Padding="0">
+                <!--the parts of one multi-part feature become features of their own-->
+                <iconPacks:PackIconMaterial Kind="Ungroup" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+            </Button>
             <Button Command="{Binding UndoChangesCommand}"
                     Style="{StaticResource FeatureTable.Button}"
                     ToolTip="{Binding [featureTable_undo], Source={StaticResource Localization}}"

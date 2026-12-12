@@ -5314,4 +5314,22 @@
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter پاشەکەوت · Esc داخستن · Tab خانەی داهاتوو</value>
   </data>
+  <data name="mapPanel_edit_pieces" xml:space="preserve">
+    <value>پارچەکان</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
+    <value>جیا</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
+    <value>یەک تایبەتمەندی</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
+    <value>هەر پارچەیەک دەبێتە تایبەتمەندییەکی سەربەخۆ</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
+    <value>پارچەکان وەک یەک تایبەتمەندیی فرەبەش دەمێننەوە</value>
+  </data>
+  <data name="featureTable_separateParts" xml:space="preserve">
+    <value>جیاکردنەوەی بەشەکان</value>
+  </data>
 </root>

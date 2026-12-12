@@ -168,6 +168,23 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         }
     }
 
+    /// <summary>How many parts the edited geometry has (the rings of a polygon count as its parts).</summary>
+    public int PartCount => GetPartsLocateables().Count;
+
+    /// <summary>
+    /// Where the current part is among the parts, for the pager of the multi-part tab: "2 / 4"; "– / 4" while no
+    /// vertex is chosen. Numbers only, so it reads the same in every language.
+    /// </summary>
+    public string PartPosition
+    {
+        get
+        {
+            var current = FindCurrentPartIndex();
+
+            return $"{(current >= 0 ? (current + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) : "\u2013")} / {PartCount.ToString(System.Globalization.CultureInfo.InvariantCulture)}";
+        }
+    }
+
 
     #region Actions
 
@@ -311,6 +328,7 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
             RaisePropertyChanged(nameof(IsPreviousPartAvailable));
             RaisePropertyChanged(nameof(IsNextPartAvailable));
+            RaisePropertyChanged(nameof(PartPosition));
         };
 
         // the labels can be dragged, so the user can lay them out around the line or polygon (user decision 2026-11-28)
@@ -791,10 +809,14 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
         // Structural change (points/parts added or removed) funnels through here.
         HasChanges = true;
 
+        UpdatePiecesChoice();
+
         OnGeometryChanged?.Invoke();
 
         RaisePropertyChanged(nameof(IsPreviousPartAvailable));
         RaisePropertyChanged(nameof(IsNextPartAvailable));
+        RaisePropertyChanged(nameof(PartCount));
+        RaisePropertyChanged(nameof(PartPosition));
     }
 
 
@@ -1929,7 +1951,29 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
     /// True when the edit may cut a line in two: the caller then gets a geometry with more lines than it gave. Set
     /// by the map from what started the edit; false by default.
     /// </summary>
-    public bool CanSplit { get; set; }
+    public bool CanSplit
+    {
+        get => _canSplit;
+        set
+        {
+            _canSplit = value;
+
+            // a single line that is cut gives separate features unless the user says otherwise; a line that came
+            // with several parts stays one feature unless the user says otherwise
+            if (value)
+                Options.SeparatePieces = _webMercatorGeometry?.Type == GeometryType.LineString;
+
+            UpdatePiecesChoice();
+        }
+    }
+
+    private bool _canSplit;
+
+    // the choice is on the bar while there are pieces to choose for: a line of two or more parts, in an edit
+    // whose caller takes the pieces
+    private void UpdatePiecesChoice()
+        => Options.HasPiecesChoice = _canSplit && !Options.IsMeasureMode &&
+                                     _webMercatorGeometry is { Type: GeometryType.MultiLineString, Geometries.Count: >= 2 };
 
     /// <summary>The symbol of "split here" in the right-click options and on the position box.</summary>
     public const MahApps.Metro.IconPacks.PackIconMaterialKind SplitIcon = MahApps.Metro.IconPacks.PackIconMaterialKind.ArrowSplitVertical;
@@ -3624,6 +3668,9 @@ public class EditableFeatureLayer : SymbolizableLayer, IDisposable
                 this.LocateablesReconstructed = null;
 
                 this.OnGeometryChanged = null;
+
+                // the choice belongs to this edit; what was chosen stays for whoever started it
+                Options.HasPiecesChoice = false;
             }
 
             // Dispose unmanaged resources here if any

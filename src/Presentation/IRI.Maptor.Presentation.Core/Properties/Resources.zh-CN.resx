@@ -5314,4 +5314,22 @@
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter 确认 · Esc 关闭 · Tab 下一栏</value>
   </data>
+  <data name="mapPanel_edit_pieces" xml:space="preserve">
+    <value>片段</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
+    <value>分开</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
+    <value>一个要素</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
+    <value>每个片段成为独立要素</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
+    <value>各片段仍为一个多部件要素</value>
+  </data>
+  <data name="featureTable_separateParts" xml:space="preserve">
+    <value>分离部件</value>
+  </data>
 </root>

@@ -5373,4 +5373,22 @@
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter ثبت · Esc بستن · Tab خانهٔ بعد</value>
   </data>
+  <data name="mapPanel_edit_pieces" xml:space="preserve">
+    <value>قطعه‌ها</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
+    <value>جدا</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
+    <value>یک عارضه</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
+    <value>هر قطعه یک عارضهٔ مستقل می‌شود</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
+    <value>قطعه‌ها یک عارضهٔ چندبخشی می‌مانند</value>
+  </data>
+  <data name="featureTable_separateParts" xml:space="preserve">
+    <value>جداسازی بخش‌ها</value>
+  </data>
 </root>

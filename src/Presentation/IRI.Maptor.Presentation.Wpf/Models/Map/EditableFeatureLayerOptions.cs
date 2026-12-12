@@ -59,6 +59,57 @@ public class EditableFeatureLayerOptions : Notifier
     }
 
 
+    // ****************************** Pieces of a split ******************************
+
+    private bool _hasPiecesChoice;
+
+    /// <summary>
+    /// True while the edit has a line of several parts and its caller takes the pieces: the bar then shows the
+    /// choice between separate features and one feature. Set by the edit.
+    /// </summary>
+    public bool HasPiecesChoice
+    {
+        get { return _hasPiecesChoice; }
+        set
+        {
+            if (_hasPiecesChoice == value)
+                return;
+
+            _hasPiecesChoice = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    private bool _separatePieces = true;
+
+    /// <summary>
+    /// What the parts of the edited line become when the edit is accepted: true, each a feature of its own; false,
+    /// they stay one feature of several parts. An edit sets it when it starts (true for a single line, false for a
+    /// line that already had parts), the user may change it on the bar, and whoever started the edit reads it
+    /// when the edit ends.
+    /// </summary>
+    public bool SeparatePieces
+    {
+        get { return _separatePieces; }
+        set
+        {
+            if (_separatePieces == value)
+                return;
+
+            _separatePieces = value;
+            RaisePropertyChanged();
+            RaisePropertyChanged(nameof(KeepPiecesTogether));
+        }
+    }
+
+    /// <summary>The other side of <see cref="SeparatePieces"/>, for the second half of the choice on the bar.</summary>
+    public bool KeepPiecesTogether
+    {
+        get { return !_separatePieces; }
+        set { SeparatePieces = !value; }
+    }
+
+
     // ****************************** Measure ******************************
 
     private bool _isEdgeLabelVisible = false;

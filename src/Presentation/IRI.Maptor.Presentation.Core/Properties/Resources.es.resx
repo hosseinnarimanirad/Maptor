@@ -5314,4 +5314,22 @@
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter lo conserva · Esc cierra · Tab campo siguiente</value>
   </data>
+  <data name="mapPanel_edit_pieces" xml:space="preserve">
+    <value>Piezas</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
+    <value>Separadas</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
+    <value>Una entidad</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
+    <value>Cada pieza pasa a ser una entidad propia</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
+    <value>Las piezas siguen siendo una entidad de varias partes</value>
+  </data>
+  <data name="featureTable_separateParts" xml:space="preserve">
+    <value>Separar partes</value>
+  </data>
 </root>

@@ -6973,6 +6973,60 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pieces.
+        /// </summary>
+        public static string mapPanel_edit_pieces {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_pieces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Separate.
+        /// </summary>
+        public static string mapPanel_edit_piecesSeparate {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_piecesSeparate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One feature.
+        /// </summary>
+        public static string mapPanel_edit_piecesTogether {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_piecesTogether", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Each piece becomes a feature of its own.
+        /// </summary>
+        public static string mapPanel_edit_piecesSeparateTip {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_piecesSeparateTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The pieces stay one feature with several parts.
+        /// </summary>
+        public static string mapPanel_edit_piecesTogetherTip {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_piecesTogetherTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Separate parts.
+        /// </summary>
+        public static string featureTable_separateParts {
+            get {
+                return ResourceManager.GetString("featureTable_separateParts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Note: Coordinates are in longitude and latitude format.
         /// </summary>
         public static string mapPanel_input_coordinateNote {

@@ -5314,4 +5314,22 @@
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter रखता है · Esc बंद करता है · Tab अगला फ़ील्ड</value>
   </data>
+  <data name="mapPanel_edit_pieces" xml:space="preserve">
+    <value>टुकड़े</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
+    <value>अलग</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
+    <value>एक फ़ीचर</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
+    <value>हर टुकड़ा अलग फ़ीचर बनता है</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
+    <value>टुकड़े कई भागों वाला एक फ़ीचर रहते हैं</value>
+  </data>
+  <data name="featureTable_separateParts" xml:space="preserve">
+    <value>भाग अलग करें</value>
+  </data>
 </root>

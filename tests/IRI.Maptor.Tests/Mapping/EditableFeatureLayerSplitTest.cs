@@ -38,6 +38,48 @@ public class EditableFeatureLayerSplitTest
 
     private static void Run(System.Action body) => EditableFeatureLayerEditTest.RunWithOwnStyles(body);
 
+    // ---- the choice of what the pieces become ----
+
+    [Fact]
+    public void TheChoiceOfPieces_IsThereWhileTheLineHasParts_AndStartsOnSeparateForASingleLine() => Run(() =>
+    {
+        var layer = Edit(Line((0, 0), (100, 0), (100, 100), (200, 100)));
+
+        // one line: nothing to choose yet, and a cut will give separate features
+        Assert.Equal(1, layer.PartCount);
+        Assert.False(layer.Options.HasPiecesChoice);
+        Assert.True(layer.Options.SeparatePieces);
+
+        Assert.True(layer.TrySplitAt(layer.GetVertices().Items[2]));
+
+        Assert.True(layer.Options.HasPiecesChoice);
+
+        // the pager of the multi-part tab: the cut chose the first vertex of the second piece
+        Assert.Equal(2, layer.PartCount);
+        Assert.Equal("2 / 2", layer.PartPosition);
+
+        // the two halves of the choice are one value
+        layer.Options.KeepPiecesTogether = true;
+
+        Assert.False(layer.Options.SeparatePieces);
+
+        // the cut taken back: one line again, no choice
+        Assert.True(layer.TryUndo());
+
+        Assert.False(layer.Options.HasPiecesChoice);
+    });
+
+    [Fact]
+    public void ALineThatCameWithParts_StartsOnOneFeature_WithTheChoiceAtOnce() => Run(() =>
+    {
+        var parts = new[] { Line((0, 0), (100, 0)), Line((0, 50), (100, 50)) }.ToList();
+
+        var layer = Edit(Geometry<Point>.Create(parts, GeometryType.MultiLineString, SridHelper.WebMercator));
+
+        Assert.True(layer.Options.HasPiecesChoice);
+        Assert.False(layer.Options.SeparatePieces);
+    });
+
     // ---- split at a vertex ----
 
     [Fact]

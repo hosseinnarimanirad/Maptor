@@ -601,16 +601,20 @@
                                 <Binding Path="IsEditMode"/>
                             </MultiBinding>
                         </TabItem.Visibility>
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                        <StackPanel HorizontalAlignment="Center"
                                     DataContext="{Binding CurrentEditingLayer}"
                                     Visibility="{Binding DataContext.IsEditMode, RelativeSource={RelativeSource AncestorType=TabControl}, Converter={StaticResource boolToVisibilityConverter}}">
-                            <!--navigation | view, add | delete-->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <!--navigation (previous, "2 / 4", next) | view, add | delete-->
                             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight}"
                                     ToolTip="{Binding [mapPanel_currentPart_goToPreviousPart], Source={StaticResource Localization}}"
                                     Command="{Binding GoToPreviousPartCommand}"
                                     IsEnabled="{Binding IsPreviousPartAvailable}">
                                 <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronPrevious}"/>
                             </Button>
+                            <!--which part is the current one, and how many there are; numbers read left to right-->
+                            <TextBlock x:Name="partPosition" Text="{Binding PartPosition}" FlowDirection="LeftToRight"
+                                       VerticalAlignment="Center" MinWidth="44" TextAlignment="Center" Margin="2,0"/>
                             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight}"
                                     ToolTip="{Binding [mapPanel_currentPart_goToNextPart], Source={StaticResource Localization}}"
                                     Command="{Binding GoToNextPartCommand}"
@@ -643,6 +647,28 @@
                                     Command="{Binding DeleteCurrentPartCommand}" >
                                 <iconPacks:Material Kind="TrashCanOutline"/>
                             </Button>
+                        </StackPanel>
+
+                        <!--what the parts of a line become when the edit is accepted: there only while the line has
+                            parts and the edit's caller takes them. Kept here, off the row of the coordinates, so
+                            that it is changed on purpose.-->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,2"
+                                    Visibility="{Binding Options.HasPiecesChoice, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}">
+                            <TextBlock Text="{Binding [mapPanel_edit_pieces], Source={StaticResource Localization}}"
+                                       VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <Border Style="{StaticResource IRI.Maptor.Styles.Border.SegmentTrack}" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="piecesSeparate" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Segment}"
+                                                 Content="{Binding [mapPanel_edit_piecesSeparate], Source={StaticResource Localization}}"
+                                                 ToolTip="{Binding [mapPanel_edit_piecesSeparateTip], Source={StaticResource Localization}}"
+                                                 IsChecked="{Binding Options.SeparatePieces, Mode=TwoWay}"/>
+                                    <RadioButton x:Name="piecesTogether" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Segment}"
+                                                 Content="{Binding [mapPanel_edit_piecesTogether], Source={StaticResource Localization}}"
+                                                 ToolTip="{Binding [mapPanel_edit_piecesTogetherTip], Source={StaticResource Localization}}"
+                                                 IsChecked="{Binding Options.KeepPiecesTogether, Mode=TwoWay}"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
                         </StackPanel>
                     </TabItem>
 

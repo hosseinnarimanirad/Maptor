@@ -5314,4 +5314,22 @@
   <data name="mapPanel_position_hint" xml:space="preserve">
     <value>Enter للتثبيت · Esc للإغلاق · Tab للحقل التالي</value>
   </data>
+  <data name="mapPanel_edit_pieces" xml:space="preserve">
+    <value>القطع</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparate" xml:space="preserve">
+    <value>منفصلة</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogether" xml:space="preserve">
+    <value>معلم واحد</value>
+  </data>
+  <data name="mapPanel_edit_piecesSeparateTip" xml:space="preserve">
+    <value>تصبح كل قطعة معلمًا مستقلًا</value>
+  </data>
+  <data name="mapPanel_edit_piecesTogetherTip" xml:space="preserve">
+    <value>تبقى القطع معلمًا واحدًا متعدد الأجزاء</value>
+  </data>
+  <data name="featureTable_separateParts" xml:space="preserve">
+    <value>فصل الأجزاء</value>
+  </data>
 </root>

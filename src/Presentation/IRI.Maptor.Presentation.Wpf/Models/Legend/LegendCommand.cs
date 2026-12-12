@@ -441,8 +441,9 @@ public class LegendCommand : LegendCommandBase
 
             if (editResult.HasNotNullResult())
             {
-                // a single line that came back as several was split: the longest piece stays this drawing
-                var pieces = SplitPieces.Of(before, editResult.Result);
+                // a line that came back in several parts, with "separate features" chosen on the bar: the longest
+                // piece stays this drawing
+                var pieces = SplitPieces.Of(before, editResult.Result, map.MapSettings.EditingOptions.SeparatePieces);
 
                 layer.Feature = new Feature<Point>(pieces is null ? editResult.Result : pieces[0], layer.LayerName);
 
@@ -452,9 +453,9 @@ public class LegendCommand : LegendCommandBase
                 map.AddLayer(layer);
                 //map.SetLayer(layer);
 
-                // the other pieces: drawings of their own, named after this one
+                // the other pieces: drawings of their own, named after this one and with its look
                 for (int i = 1; pieces is not null && i < pieces.Count; i++)
-                    map.AddDrawingItem(pieces[i], $"{layer.LayerName} ({i + 1})");
+                    map.AddDrawingItem(pieces[i], $"{layer.LayerName} ({i + 1})", layer.GetMainOrDefaultSymbology().Clone());
 
                 // 1400.03.08- remove highlighted geometry
                 layer.IsSelectedInToc = false;
