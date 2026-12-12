@@ -165,6 +165,65 @@ public class MapUiSplitTest
     }
 
     [Fact]
+    public void SplitHere_OpensItsTwoWaysUnderThePointer_AndTheyStayOnASlantAcrossTheLineBelow()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            // a corner, so the menu of the vertex has "split here" with "delete" under it
+            var editing = StartEdit(host, canSplit: true, new WpfPoint(200, 300), new WpfPoint(400, 250), new WpfPoint(600, 300));
+
+            host.MoveTo(new WpfPoint(400, 250));
+            host.RightClick();
+
+            // no click: the pointer goes onto "split here" and rests there
+            var onSplit = EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_split);
+
+            host.MoveTo(onSplit);
+            host.Pump(1500);
+
+            var menu = EditMenuCheck.Menu(host);
+
+            Assert.Equal(Resources.mapPanel_edit_split, menu.OpenItem?.Text);
+
+            var onDelete = EditMenuCheck.CentreOf(host, Resources.mapPanel_currentPoint_delete);
+
+            // resting on another line closes them
+            host.MoveTo(onDelete);
+            host.Pump(900);
+
+            Assert.Null(menu.OpenItem);
+
+            host.MoveTo(onSplit);
+            host.Pump(300);
+
+            Assert.Equal(Resources.mapPanel_edit_split, menu.OpenItem?.Text);
+
+            // across to the choice on a slant, over the line below on the way: its lines stay open
+            var onFeatures = EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_splitIntoFeatures);
+
+            host.MoveTo(new WpfPoint(onSplit.X + 30, onDelete.Y));
+            host.Pump(80);
+            host.MoveTo(new WpfPoint(onSplit.X + 60, onDelete.Y));
+            host.Pump(80);
+            host.MoveTo(onFeatures);
+            host.Pump(800);
+
+            Assert.Equal(Resources.mapPanel_edit_split, menu.OpenItem?.Text);
+
+            host.Click(onFeatures);
+            host.Pump(400);
+
+            Assert.Null(host.Map.EditMenuOnMap);
+            Assert.Equal(2, host.Map.CurrentEditingLayer!.PartCount);
+
+            CancelEdit(host, editing);
+        }, Plain);
+    }
+
+    [Fact]
     public void AddPoint_OpensThePositionBox_ATypedPercentMovesThePointAlongItsEdge_AndSplitCutsThere()
     {
         if (!MapUiHost.IsEnabled)

@@ -234,12 +234,7 @@ public sealed class EditMenuView : StackPanel
 
             // on a line of the menu itself: its lines open, and the lines of another close
             if (!isSub)
-            {
-                if (item.HasChildren)
-                    Open(item);
-                else
-                    CloseSub();
-            }
+                Settle(item, row);
         };
 
         row.MouseLeave += (s, e) =>
@@ -258,6 +253,52 @@ public sealed class EditMenuView : StackPanel
         _rows[item] = row;
 
         return row;
+    }
+
+    // How long the pointer may be on another line before the open lines close: the way from a line to the lines it
+    // opened is often a slant across the line below.
+    private static readonly TimeSpan CrossingTime = TimeSpan.FromMilliseconds(350);
+
+    private System.Windows.Threading.DispatcherTimer? _settle;
+
+    // The pointer came onto a line of the menu itself. With nothing open it takes effect at once; with the lines of
+    // another line open, only if the pointer is still on this line a moment later.
+    private void Settle(EditMenuItem item, Border row)
+    {
+        _settle?.Stop();
+        _settle = null;
+
+        if (_open is null || ReferenceEquals(_open, item))
+        {
+            if (item.HasChildren)
+                Open(item);
+
+            return;
+        }
+
+        var timer = new System.Windows.Threading.DispatcherTimer { Interval = CrossingTime };
+
+        timer.Tick += (s, e) =>
+        {
+            timer.Stop();
+
+            if (!ReferenceEquals(_settle, timer))
+                return;
+
+            _settle = null;
+
+            if (!row.IsMouseOver)
+                return;
+
+            if (item.HasChildren)
+                Open(item);
+            else
+                CloseSub();
+        };
+
+        _settle = timer;
+
+        timer.Start();
     }
 
     private void Open(EditMenuItem item)

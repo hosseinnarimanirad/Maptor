@@ -41,14 +41,18 @@ internal static class EditMenuCheck
     }
 
     /// <summary>Clicks the line with the real mouse.</summary>
-    public static void Click(MapUiHost host, string text)
+    public static void Click(MapUiHost host, string text) => host.Click(CentreOf(host, text));
+
+    /// <summary>The middle of the line, on the map; the line must be shown and in the window.</summary>
+    public static WpfPoint CentreOf(MapUiHost host, string text)
     {
         var menu = Menu(host);
 
         var row = menu.RowOf(Item(menu, text));
 
         Assert.True(row is not null, $"the line \"{text}\" is not shown");
+        Assert.True(System.Windows.PresentationSource.FromVisual(row!) is not null, $"the line \"{text}\" is not in the window");
 
-        host.Click(row!.TranslatePoint(new WpfPoint(row.ActualWidth / 2, row.ActualHeight / 2), host.Map));
+        return row!.TranslatePoint(new WpfPoint(row.ActualWidth / 2, row.ActualHeight / 2), host.Map);
     }
 }
