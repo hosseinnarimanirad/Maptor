@@ -81,9 +81,8 @@ public class MapUiSplitTest
     private static void AssertPercent(double expected, PositionBox box)
         => Assert.Equal(expected, double.Parse(box.PercentText, System.Globalization.CultureInfo.InvariantCulture), 1);
 
-    // the preview's line on the overlay: 3 px wide, shown
-    private static int PreviewLines(MapUiHost host)
-        => host.CountInMap<Polyline>(p => p.Visibility == Visibility.Visible && p.StrokeThickness == 3);
+    // the piece the position box measures, drawn on the overlay
+    private static bool IsMeasuredPieceShown(MapUiHost host) => host.Map.MeasuredPieceOnMap?.IsShown == true;
 
     [Fact]
     public void ARightClickBesideAnEdge_OffersSplit_OnlyInAnEditThatMaySplit_AndCtrlZTakesItBack()
@@ -184,7 +183,8 @@ public class MapUiSplitTest
             // a quarter of the way along the edge, and what is measured is drawn
             AssertPercent(25, box!);
             Assert.False(box.HasTyped);
-            Assert.Equal(1, PreviewLines(host));
+            Assert.True(IsMeasuredPieceShown(host));
+            Assert.EndsWith(" m", host.Map.MeasuredPieceOnMap!.VisibleLength);
 
             // the keyboard is still the map's: nothing was typed, so the focus was not taken
             Assert.False(Keyboard.FocusedElement is System.Windows.Controls.TextBox);
@@ -206,7 +206,7 @@ public class MapUiSplitTest
             host.Pump(400);
 
             Assert.Null(host.Map.PositionBoxOnMap);
-            Assert.Equal(0, PreviewLines(host));
+            Assert.False(IsMeasuredPieceShown(host));
 
             var parts = Parts(host);
 
@@ -258,7 +258,11 @@ public class MapUiSplitTest
             Assert.False(box!.SplitNow());
 
             // from the other end of the edge the same place is three quarters away
+            var fromStart = box.FromText;
+
             box.FromEnd = true;
+
+            Assert.NotEqual(fromStart, box.FromText);
 
             AssertPercent(75, box);
             Assert.False(box.HasTyped);

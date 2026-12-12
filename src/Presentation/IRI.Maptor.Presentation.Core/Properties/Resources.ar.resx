@@ -5302,4 +5302,16 @@
   <data name="mapPanel_position_split" xml:space="preserve">
     <value>تقسيم</value>
   </data>
+  <data name="mapPanel_position_fromStart" xml:space="preserve">
+    <value>من البداية</value>
+  </data>
+  <data name="mapPanel_position_fromEnd" xml:space="preserve">
+    <value>من النهاية</value>
+  </data>
+  <data name="mapPanel_position_segment" xml:space="preserve">
+    <value>القطعة</value>
+  </data>
+  <data name="mapPanel_position_hint" xml:space="preserve">
+    <value>Enter للتثبيت · Esc للإغلاق · Tab للحقل التالي</value>
+  </data>
 </root>

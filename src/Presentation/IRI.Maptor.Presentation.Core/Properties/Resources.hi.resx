@@ -5302,4 +5302,16 @@
   <data name="mapPanel_position_split" xml:space="preserve">
     <value>विभाजित करें</value>
   </data>
+  <data name="mapPanel_position_fromStart" xml:space="preserve">
+    <value>आरंभ से</value>
+  </data>
+  <data name="mapPanel_position_fromEnd" xml:space="preserve">
+    <value>अंत से</value>
+  </data>
+  <data name="mapPanel_position_segment" xml:space="preserve">
+    <value>खंड</value>
+  </data>
+  <data name="mapPanel_position_hint" xml:space="preserve">
+    <value>Enter रखता है · Esc बंद करता है · Tab अगला फ़ील्ड</value>
+  </data>
 </root>

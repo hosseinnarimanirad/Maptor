@@ -5361,4 +5361,16 @@
   <data name="mapPanel_position_split" xml:space="preserve">
     <value>تقسیم</value>
   </data>
+  <data name="mapPanel_position_fromStart" xml:space="preserve">
+    <value>از ابتدا</value>
+  </data>
+  <data name="mapPanel_position_fromEnd" xml:space="preserve">
+    <value>از انتها</value>
+  </data>
+  <data name="mapPanel_position_segment" xml:space="preserve">
+    <value>قطعه</value>
+  </data>
+  <data name="mapPanel_position_hint" xml:space="preserve">
+    <value>Enter ثبت · Esc بستن · Tab خانهٔ بعد</value>
+  </data>
 </root>

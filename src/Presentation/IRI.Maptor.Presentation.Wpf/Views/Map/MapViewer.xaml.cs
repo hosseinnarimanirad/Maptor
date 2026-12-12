@@ -651,6 +651,8 @@ public partial class MapViewer : NotifiableUserControl
 
         _changePreview = new ChangePreview(mapOverlay);
 
+        _measuredPiece = new MeasuredPiece(mapOverlay);
+
         _pointerHint = new PointerHint(mapOverlay);
 
         _cursorBox = new CursorBox(mapOverlay);
@@ -3742,6 +3744,7 @@ public partial class MapViewer : NotifiableUserControl
 
         // what an option would change is shown only while the option is there
         _changePreview?.Hide();
+        _measuredPiece?.Hide();
     }
 
     // what "extend to edge" or "trim to edge" would change, while the options that offer it are on the map
@@ -3768,6 +3771,12 @@ public partial class MapViewer : NotifiableUserControl
     // ---------------------------------------------------------------- the position box of a vertex on its line
 
     private PositionBox? _positionBox;
+
+    // what the position box measures, while the box is on the map
+    private MeasuredPiece? _measuredPiece;
+
+    /// <summary>The piece the position box measures, as drawn on the map; for tests.</summary>
+    public MeasuredPiece? MeasuredPieceOnMap => _measuredPiece;
 
     /// <summary>The position box, while it is on the map (it goes with the right-click options: a click or a pan on the map takes it away).</summary>
     public PositionBox? PositionBoxOnMap
@@ -3822,7 +3831,7 @@ public partial class MapViewer : NotifiableUserControl
         {
             if (!ReferenceEquals(PositionBoxOnMap, box) || request is not { } asked || PlaceOf(asked) is not { } place)
             {
-                _changePreview?.Hide();
+                _measuredPiece?.Hide();
 
                 return;
             }
@@ -3833,7 +3842,9 @@ public partial class MapViewer : NotifiableUserControl
                 ? line.Skip(place.Segment + 1).Reverse().Append(place.Point)
                 : line.Take(place.Segment + 1).Append(place.Point);
 
-            ShowChangePreview(piece.ToList(), isRemoval: false);
+            _measuredPiece?.Show(
+                piece.Select(p => MapToScreen(p.AsWpfPoint())).ToList(),
+                string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:0.00} m", asked.Metres));
         };
 
         // null when the vertex could not be put there (the edit changed under the box)
@@ -3863,22 +3874,15 @@ public partial class MapViewer : NotifiableUserControl
                 RemoveRightClickOptions();
         };
 
-        // beside the vertex, to its lower right; on the other side where it would leave the map. It moves with a
-        // pan like the right-click options, and goes away with them.
+        // beside the vertex, on the first of its four corners where the box is inside the map and off the edge
+        // the vertex is on (the lower right when none is). It moves with a pan like the right-click options, and
+        // goes away with them.
         var screen = MapToScreen(new Point(vertex.X, vertex.Y));
 
         box.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
 
-        const double offset = 14;
-
-        var left = screen.X + offset;
-        var top = screen.Y + offset;
-
-        if (this.mapView.ActualWidth > 0 && left + box.DesiredSize.Width > this.mapView.ActualWidth)
-            left = Math.Max(0, screen.X - offset - box.DesiredSize.Width);
-
-        if (this.mapView.ActualHeight > 0 && top + box.DesiredSize.Height > this.mapView.ActualHeight)
-            top = Math.Max(0, screen.Y - offset - box.DesiredSize.Height);
+        var (left, top) = PlaceBeside(screen, box.DesiredSize,
+            MapToScreen(around.Previous.AsWpfPoint()), MapToScreen(around.Next.AsWpfPoint()));
 
         // the map is always left to right; the box reads in the language's direction from its own corner
         var transform = new TransformGroup();
@@ -3898,6 +3902,68 @@ public partial class MapViewer : NotifiableUserControl
 
         // what is measured shows from the start, before anything is typed
         box.Changed(box.Request);
+    }
+
+    /// <summary>
+    /// The top-left corner for a box of <paramref name="size"/> beside <paramref name="anchor"/> on the map view:
+    /// below it to the right, to the left, above it to the right, to the left, the first where the box is inside
+    /// the view and clear of the two segments from the anchor to <paramref name="previous"/> and
+    /// <paramref name="next"/>; without one, the first that is inside the view; else below to the right.
+    /// </summary>
+    private (double Left, double Top) PlaceBeside(Point anchor, Size size, Point previous, Point next)
+    {
+        const double offset = 16;
+
+        // how near the box may come to the line
+        const double clearance = 8;
+
+        var corners = new[]
+        {
+            (Left: anchor.X + offset, Top: anchor.Y + offset),
+            (Left: anchor.X - offset - size.Width, Top: anchor.Y + offset),
+            (Left: anchor.X + offset, Top: anchor.Y - offset - size.Height),
+            (Left: anchor.X - offset - size.Width, Top: anchor.Y - offset - size.Height),
+        };
+
+        bool IsInside((double Left, double Top) corner)
+            => corner.Left >= 0 && corner.Top >= 0 &&
+               (this.mapView.ActualWidth <= 0 || corner.Left + size.Width <= this.mapView.ActualWidth) &&
+               (this.mapView.ActualHeight <= 0 || corner.Top + size.Height <= this.mapView.ActualHeight);
+
+        bool IsClear((double Left, double Top) corner)
+        {
+            var area = new Rect(corner.Left - clearance, corner.Top - clearance, size.Width + 2 * clearance, size.Height + 2 * clearance);
+
+            // points along the two segments, a few pixels apart, as far as the box could reach
+            foreach (var end in new[] { previous, next })
+            {
+                var length = (end - anchor).Length;
+
+                var reach = Math.Min(length, size.Width + size.Height + 4 * offset);
+
+                for (double along = 0; along <= reach; along += 4)
+                {
+                    if (length > 0 && area.Contains(anchor + (end - anchor) * (along / length)))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        foreach (var corner in corners)
+        {
+            if (IsInside(corner) && IsClear(corner))
+                return corner;
+        }
+
+        foreach (var corner in corners)
+        {
+            if (IsInside(corner))
+                return corner;
+        }
+
+        return corners[0];
     }
 
     public void RegisterRightClickOptions()
@@ -4654,6 +4720,7 @@ public partial class MapViewer : NotifiableUserControl
 
         // the options go with a pan, and with them what one of them would change
         _changePreview?.Hide();
+        _measuredPiece?.Hide();
 
         this.prevMouseLocation = e.GetPosition(this.mapView);
 
@@ -6404,6 +6471,7 @@ public partial class MapViewer : NotifiableUserControl
         _guideOverlay?.HideReference();
         _cursorBox?.Hide();
         _changePreview?.Hide();
+        _measuredPiece?.Hide();
     }
 
     /// <summary>

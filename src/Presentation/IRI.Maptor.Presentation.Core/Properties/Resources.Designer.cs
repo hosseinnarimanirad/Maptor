@@ -6937,6 +6937,42 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to from start.
+        /// </summary>
+        public static string mapPanel_position_fromStart {
+            get {
+                return ResourceManager.GetString("mapPanel_position_fromStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to from end.
+        /// </summary>
+        public static string mapPanel_position_fromEnd {
+            get {
+                return ResourceManager.GetString("mapPanel_position_fromEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Segment.
+        /// </summary>
+        public static string mapPanel_position_segment {
+            get {
+                return ResourceManager.GetString("mapPanel_position_segment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter keeps it · Esc closes · Tab next field.
+        /// </summary>
+        public static string mapPanel_position_hint {
+            get {
+                return ResourceManager.GetString("mapPanel_position_hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Note: Coordinates are in longitude and latitude format.
         /// </summary>
         public static string mapPanel_input_coordinateNote {

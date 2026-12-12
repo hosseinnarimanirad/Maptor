@@ -5302,4 +5302,16 @@
   <data name="mapPanel_position_split" xml:space="preserve">
     <value>分割</value>
   </data>
+  <data name="mapPanel_position_fromStart" xml:space="preserve">
+    <value>从起点</value>
+  </data>
+  <data name="mapPanel_position_fromEnd" xml:space="preserve">
+    <value>从终点</value>
+  </data>
+  <data name="mapPanel_position_segment" xml:space="preserve">
+    <value>线段</value>
+  </data>
+  <data name="mapPanel_position_hint" xml:space="preserve">
+    <value>Enter 确认 · Esc 关闭 · Tab 下一栏</value>
+  </data>
 </root>

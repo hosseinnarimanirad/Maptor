@@ -5302,4 +5302,16 @@
   <data name="mapPanel_position_split" xml:space="preserve">
     <value>Böl</value>
   </data>
+  <data name="mapPanel_position_fromStart" xml:space="preserve">
+    <value>başlanğıcdan</value>
+  </data>
+  <data name="mapPanel_position_fromEnd" xml:space="preserve">
+    <value>sondan</value>
+  </data>
+  <data name="mapPanel_position_segment" xml:space="preserve">
+    <value>Seqment</value>
+  </data>
+  <data name="mapPanel_position_hint" xml:space="preserve">
+    <value>Enter saxlayır · Esc bağlayır · Tab növbəti sahə</value>
+  </data>
 </root>

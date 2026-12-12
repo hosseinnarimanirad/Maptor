@@ -35,21 +35,33 @@ public sealed class PositionBox : Border
     private const string InvalidBrush = "IRI.Maptor.Brushes.Invalid";
     private const string TextBrush = "IRI.Maptor.Brushes.OnMap.Text";
 
+    private const string MutedBrush = "IRI.Maptor.Brushes.Muted";
+    private const string FieldBorderBrush = "IRI.Maptor.Brushes.Surface.Border";
+    private const string AccentBrush = "MahApps.Brushes.Highlight";
+    // the fill of the choice that is on, and the ink the design system gives for text on that fill
+    private const string ChoiceFillBrush = "MahApps.Brushes.Accent";
+    private const string OnAccentBrush = "IRI.Maptor.Brushes.OnAccent.Text";
+
     private readonly Func<bool, double> _totalLength;
     private readonly Func<bool, bool, double> _currentDistance;
 
-    private readonly TextBox _distance;
-    private readonly TextBox _percent;
-    private readonly Button _otherEnd;
-    private readonly CheckBox _wholeLine;
+    private readonly Field _distance;
+    private readonly Field _percent;
+    private readonly TextBlock _otherEndText;
+    private readonly Border _edgeChoice;
+    private readonly Border _lineChoice;
     private readonly Button? _split;
 
-    private readonly Brush? _fieldBorder;
+    private readonly string _fromStartText;
+    private readonly string _fromEndText;
 
     // the distance in force: what is typed when it is valid, else where the vertex is
     private double _metres;
 
     private bool _isValid = true;
+
+    // the field whose typed value is not a place on the line, if any
+    private Field? _invalidField;
 
     // true while a field is filled in by the box itself, not typed
     private bool _isWriting;
@@ -70,33 +82,50 @@ public sealed class PositionBox : Border
 
         FlowDirection = localization.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 
-        _distance = Field();
-        _percent = Field();
+        _fromStartText = localization["mapPanel_position_fromStart"];
+        _fromEndText = localization["mapPanel_position_fromEnd"];
 
-        _fieldBorder = _distance.BorderBrush;
+        _distance = new Field("m");
+        _percent = new Field("%");
 
-        _otherEnd = new Button
+        // which end the distance is taken from, and the way to the other one
+        _otherEndText = new TextBlock { Text = _fromStartText, Margin = new Thickness(5, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+
+        var otherEndContent = new StackPanel { Orientation = Orientation.Horizontal };
+
+        otherEndContent.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.SwapHorizontal, Width = 13, Height = 13, VerticalAlignment = VerticalAlignment.Center });
+        otherEndContent.Children.Add(_otherEndText);
+
+        var otherEnd = new Button
         {
-            Content = new PackIconMaterial { Kind = PackIconMaterialKind.SwapHorizontal, Width = 14, Height = 14 },
+            Content = otherEndContent,
             ToolTip = localization["mapPanel_position_otherEnd"],
-            Width = 28,
-            Height = 26,
-            Padding = new Thickness(0),
+            Height = RowHeight,
+            Padding = new Thickness(7, 0, 7, 0),
             Margin = new Thickness(6, 0, 0, 0),
         };
 
-        _wholeLine = new CheckBox
+        // the edge between the two neighbours, or the whole line: one of the two is on
+        _edgeChoice = Choice(localization["mapPanel_position_segment"], isFirst: true);
+        _lineChoice = Choice(localization["mapPanel_position_wholeLine"], isFirst: false);
+
+        var scope = new StackPanel
         {
-            Content = localization["mapPanel_position_wholeLine"],
-            VerticalAlignment = VerticalAlignment.Center,
+            Orientation = Orientation.Horizontal,
             Margin = new Thickness(6, 0, 0, 0),
             Visibility = canUseWholeLine ? Visibility.Visible : Visibility.Collapsed,
         };
 
+        scope.Children.Add(_edgeChoice);
+        scope.Children.Add(_lineChoice);
+
+        _edgeChoice.MouseLeftButtonUp += (s, e) => WholeLine = false;
+        _lineChoice.MouseLeftButtonUp += (s, e) => WholeLine = true;
+
         var rows = new StackPanel();
 
-        rows.Children.Add(Row(localization["mapPanel_position_distance"], _distance, "m", _otherEnd));
-        rows.Children.Add(Row(localization["mapPanel_position_percent"], _percent, "%", _wholeLine));
+        rows.Children.Add(Row(localization["mapPanel_position_distance"], _distance, otherEnd));
+        rows.Children.Add(Row(localization["mapPanel_position_percent"], _percent, scope));
 
         if (canSplit)
         {
@@ -108,9 +137,9 @@ public sealed class PositionBox : Border
             _split = new Button
             {
                 Content = content,
-                Height = 26,
+                Height = RowHeight,
                 Padding = new Thickness(8, 0, 8, 0),
-                Margin = new Thickness(0, 6, 0, 0),
+                Margin = new Thickness(0, 4, 0, 0),
                 HorizontalAlignment = HorizontalAlignment.Right,
             };
 
@@ -119,33 +148,39 @@ public sealed class PositionBox : Border
             rows.Children.Add(_split);
         }
 
+        var hint = new TextBlock { Text = localization["mapPanel_position_hint"], FontSize = 11, Margin = new Thickness(0, 5, 0, 0), TextWrapping = TextWrapping.Wrap, MaxWidth = 300 };
+        hint.SetResourceReference(TextBlock.ForegroundProperty, MutedBrush);
+
+        rows.Children.Add(hint);
+
         Child = rows;
-        Padding = new Thickness(8, 6, 8, 8);
-        CornerRadius = new CornerRadius(4);
+        Padding = new Thickness(8, 6, 8, 7);
+        CornerRadius = new CornerRadius(5);
         BorderThickness = new Thickness(1);
 
         SetResourceReference(BackgroundProperty, "IRI.Maptor.Brushes.OnMap.Surface");
         SetResourceReference(BorderBrushProperty, "IRI.Maptor.Brushes.OnMap.Border");
 
+        Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 10, ShadowDepth = 2, Opacity = .22, Direction = 270 };
+
         // Enter, Delete and the like belong to the box while the focus is in it, not to the edit on the map
         MapKeyScope.SetIsOwnScope(this, true);
 
-        _distance.TextChanged += (s, e) => Typed(isPercent: false);
-        _percent.TextChanged += (s, e) => Typed(isPercent: true);
+        _distance.Box.TextChanged += (s, e) => Typed(isPercent: false);
+        _percent.Box.TextChanged += (s, e) => Typed(isPercent: true);
 
-        _distance.GotKeyboardFocus += (s, e) => _typePercent = false;
-        _percent.GotKeyboardFocus += (s, e) => _typePercent = true;
+        _distance.Box.GotKeyboardFocus += (s, e) => _typePercent = false;
+        _percent.Box.GotKeyboardFocus += (s, e) => _typePercent = true;
 
-        _otherEnd.Click += (s, e) => FromEnd = !FromEnd;
-
-        _wholeLine.Checked += (s, e) => ScopeChanged();
-        _wholeLine.Unchecked += (s, e) => ScopeChanged();
+        otherEnd.Click += (s, e) => FromEnd = !FromEnd;
 
         PreviewKeyDown += OnPreviewKeyDown;
 
         // a click in the box is the box's: it must not pan the map or take the box away
         MouseDown += (s, e) => e.Handled = true;
         MouseUp += (s, e) => e.Handled = true;
+
+        ShowScope();
 
         Refresh();
     }
@@ -178,6 +213,8 @@ public sealed class PositionBox : Border
 
             _fromEnd = value;
 
+            _otherEndText.Text = value ? _fromEndText : _fromStartText;
+
             // the same place, measured from the other side
             if (_isValid)
                 _metres = _totalLength(WholeLine) - _metres;
@@ -188,23 +225,40 @@ public sealed class PositionBox : Border
         }
     }
 
+    private bool _wholeLine;
+
     /// <summary>True when the distance is measured along the whole line. Changing it starts again from where the vertex is.</summary>
     public bool WholeLine
     {
-        get => _wholeLine.IsChecked == true;
-        set => _wholeLine.IsChecked = value;
+        get => _wholeLine;
+        set
+        {
+            if (_wholeLine == value || _lineChoice.Visibility != Visibility.Visible && value)
+                return;
+
+            _wholeLine = value;
+
+            ShowScope();
+
+            Refresh();
+
+            RaiseChanged();
+        }
     }
+
+    /// <summary>The text of the button that changes the end the distance is taken from: which end it is now.</summary>
+    public string FromText => _otherEndText.Text;
 
     public string DistanceText
     {
-        get => _distance.Text;
-        set => _distance.Text = value;
+        get => _distance.Box.Text;
+        set => _distance.Box.Text = value;
     }
 
     public string PercentText
     {
-        get => _percent.Text;
-        set => _percent.Text = value;
+        get => _percent.Box.Text;
+        set => _percent.Box.Text = value;
     }
 
     /// <summary>True when what the box shows is a place on the line.</summary>
@@ -229,7 +283,7 @@ public sealed class PositionBox : Border
     /// </summary>
     public void BeginTyping(char character)
     {
-        var field = _typePercent ? _percent : _distance;
+        var field = (_typePercent ? _percent : _distance).Box;
 
         field.Focus();
 
@@ -279,11 +333,24 @@ public sealed class PositionBox : Border
         }
     }
 
-    private void ScopeChanged()
+    // the choice that is on is filled with the accent colour
+    private void ShowScope()
     {
-        Refresh();
+        foreach (var (choice, isOn) in new[] { (_edgeChoice, !_wholeLine), (_lineChoice, _wholeLine) })
+        {
+            var text = (TextBlock)choice.Child;
 
-        RaiseChanged();
+            if (isOn)
+            {
+                choice.SetResourceReference(BackgroundProperty, ChoiceFillBrush);
+                text.SetResourceReference(TextBlock.ForegroundProperty, OnAccentBrush);
+            }
+            else
+            {
+                choice.Background = Brushes.Transparent;
+                text.SetResourceReference(TextBlock.ForegroundProperty, TextBrush);
+            }
+        }
     }
 
     private void Typed(bool isPercent)
@@ -295,7 +362,7 @@ public sealed class PositionBox : Border
 
         var total = _totalLength(WholeLine);
 
-        var value = Parse(isPercent ? _percent.Text : _distance.Text);
+        var value = Parse((isPercent ? _percent : _distance).Box.Text);
 
         var metres = isPercent ? value / 100.0 * total : value;
 
@@ -308,9 +375,9 @@ public sealed class PositionBox : Border
         _isWriting = true;
 
         if (isPercent)
-            _distance.Text = _isValid ? FormatMetres(_metres) : string.Empty;
+            _distance.Box.Text = _isValid ? FormatMetres(_metres) : string.Empty;
         else
-            _percent.Text = _isValid ? FormatPercent(_metres / total * 100.0) : string.Empty;
+            _percent.Box.Text = _isValid ? FormatPercent(_metres / total * 100.0) : string.Empty;
 
         _isWriting = false;
 
@@ -327,23 +394,20 @@ public sealed class PositionBox : Border
 
         _isWriting = true;
 
-        _distance.Text = _isValid ? FormatMetres(_metres) : string.Empty;
-        _percent.Text = _isValid ? FormatPercent(_metres / total * 100.0) : string.Empty;
+        _distance.Box.Text = _isValid ? FormatMetres(_metres) : string.Empty;
+        _percent.Box.Text = _isValid ? FormatPercent(_metres / total * 100.0) : string.Empty;
 
         _isWriting = false;
 
         ShowValidity(null);
     }
 
-    private void ShowValidity(TextBox? typed)
+    private void ShowValidity(Field? typed)
     {
+        _invalidField = _isValid ? null : typed;
+
         foreach (var field in new[] { _distance, _percent })
-        {
-            if (!_isValid && ReferenceEquals(field, typed))
-                field.SetResourceReference(BorderBrushProperty, InvalidBrush);
-            else
-                field.BorderBrush = _fieldBorder;
-        }
+            field.ShowFrame(isInvalid: ReferenceEquals(field, _invalidField));
 
         if (_split is not null)
             _split.IsEnabled = _isValid;
@@ -351,32 +415,117 @@ public sealed class PositionBox : Border
 
     private void RaiseChanged() => Changed?.Invoke(Request);
 
-    private static TextBox Field() => new()
-    {
-        Width = 78,
-        Height = 26,
-        Padding = new Thickness(4, 0, 4, 0),
-        VerticalContentAlignment = VerticalAlignment.Center,
-        // numbers read left to right in every language
-        FlowDirection = FlowDirection.LeftToRight,
-    };
+    private const double RowHeight = 26;
 
-    private static FrameworkElement Row(string label, TextBox field, string unit, FrameworkElement last)
+    private static FrameworkElement Row(string label, Field field, FrameworkElement last)
     {
         var name = new TextBlock { Text = label, MinWidth = 58, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) };
         name.SetResourceReference(TextBlock.ForegroundProperty, TextBrush);
 
-        var unitText = new TextBlock { Text = unit, Width = 14, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 0, 0), FlowDirection = FlowDirection.LeftToRight };
-        unitText.SetResourceReference(TextBlock.ForegroundProperty, TextBrush);
-
         var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 2) };
 
         row.Children.Add(name);
-        row.Children.Add(field);
-        row.Children.Add(unitText);
+        row.Children.Add(field.Frame);
         row.Children.Add(last);
 
         return row;
+    }
+
+    private static Border Choice(string text, bool isFirst)
+    {
+        var choice = new Border
+        {
+            Child = new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center },
+            Height = RowHeight,
+            Padding = new Thickness(8, 0, 8, 0),
+            BorderThickness = isFirst ? new Thickness(1) : new Thickness(0, 1, 1, 1),
+            CornerRadius = isFirst ? new CornerRadius(3, 0, 0, 3) : new CornerRadius(0, 3, 3, 0),
+            Cursor = Cursors.Hand,
+        };
+
+        choice.SetResourceReference(BorderBrushProperty, FieldBorderBrush);
+
+        return choice;
+    }
+
+    /// <summary>
+    /// A number field with its unit inside its frame. The frame is drawn here, and the text box inside has none of
+    /// its own, so the field looks the same under any theme; the frame turns to the accent colour with the focus
+    /// and to the invalid colour for a value that cannot be used.
+    /// </summary>
+    private sealed class Field
+    {
+        public Field(string unit)
+        {
+            Box = new TextBox
+            {
+                Width = 66,
+                BorderThickness = new Thickness(0),
+                Background = Brushes.Transparent,
+                Padding = new Thickness(0),
+                VerticalAlignment = VerticalAlignment.Center,
+                VerticalContentAlignment = VerticalAlignment.Center,
+                Template = PlainTemplate(),
+            };
+
+            Box.SetResourceReference(TextBox.ForegroundProperty, TextBrush);
+            Box.SetResourceReference(TextBox.CaretBrushProperty, TextBrush);
+
+            var unitText = new TextBlock { Text = unit, FontSize = 11, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 0, 0) };
+            unitText.SetResourceReference(TextBlock.ForegroundProperty, MutedBrush);
+
+            var content = new StackPanel { Orientation = Orientation.Horizontal };
+
+            content.Children.Add(Box);
+            content.Children.Add(unitText);
+
+            Frame = new Border
+            {
+                Child = content,
+                Height = RowHeight,
+                Padding = new Thickness(7, 0, 7, 0),
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(3),
+                // numbers read left to right in every language
+                FlowDirection = FlowDirection.LeftToRight,
+                Cursor = Cursors.IBeam,
+            };
+
+            Frame.SetResourceReference(BackgroundProperty, "IRI.Maptor.Brushes.Surface.Canvas");
+
+            // a click anywhere in the frame goes to the text
+            Frame.MouseLeftButtonDown += (s, e) => Box.Focus();
+
+            Box.GotKeyboardFocus += (s, e) => ShowFrame(_isInvalid);
+            Box.LostKeyboardFocus += (s, e) => ShowFrame(_isInvalid);
+
+            ShowFrame(false);
+        }
+
+        public TextBox Box { get; }
+
+        public Border Frame { get; }
+
+        private bool _isInvalid;
+
+        public void ShowFrame(bool isInvalid)
+        {
+            _isInvalid = isInvalid;
+
+            Frame.SetResourceReference(BorderBrushProperty, isInvalid ? InvalidBrush : Box.IsKeyboardFocused ? AccentBrush : FieldBorderBrush);
+        }
+
+        // only the text: no frame, underline or watermark of a theme
+        private static ControlTemplate PlainTemplate()
+        {
+            var host = new FrameworkElementFactory(typeof(ScrollViewer)) { Name = "PART_ContentHost" };
+
+            host.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty, ScrollBarVisibility.Hidden);
+            host.SetValue(ScrollViewer.VerticalScrollBarVisibilityProperty, ScrollBarVisibility.Hidden);
+            host.SetValue(FocusableProperty, false);
+
+            return new ControlTemplate(typeof(TextBox)) { VisualTree = host };
+        }
     }
 
     private static string FormatMetres(double value) => value.ToString("0.00", CultureInfo.InvariantCulture);

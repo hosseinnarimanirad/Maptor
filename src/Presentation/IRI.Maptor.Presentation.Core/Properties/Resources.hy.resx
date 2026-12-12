@@ -5302,4 +5302,16 @@
   <data name="mapPanel_position_split" xml:space="preserve">
     <value>Բաժանել</value>
   </data>
+  <data name="mapPanel_position_fromStart" xml:space="preserve">
+    <value>սկզբից</value>
+  </data>
+  <data name="mapPanel_position_fromEnd" xml:space="preserve">
+    <value>վերջից</value>
+  </data>
+  <data name="mapPanel_position_segment" xml:space="preserve">
+    <value>Հատված</value>
+  </data>
+  <data name="mapPanel_position_hint" xml:space="preserve">
+    <value>Enter՝ պահել · Esc՝ փակել · Tab՝ հաջորդ դաշտ</value>
+  </data>
 </root>

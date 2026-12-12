@@ -5302,4 +5302,16 @@
   <data name="mapPanel_position_split" xml:space="preserve">
     <value>Dividir</value>
   </data>
+  <data name="mapPanel_position_fromStart" xml:space="preserve">
+    <value>desde el inicio</value>
+  </data>
+  <data name="mapPanel_position_fromEnd" xml:space="preserve">
+    <value>desde el final</value>
+  </data>
+  <data name="mapPanel_position_segment" xml:space="preserve">
+    <value>Segmento</value>
+  </data>
+  <data name="mapPanel_position_hint" xml:space="preserve">
+    <value>Enter lo conserva · Esc cierra · Tab campo siguiente</value>
+  </data>
 </root>

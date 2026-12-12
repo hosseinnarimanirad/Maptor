@@ -5302,4 +5302,16 @@
   <data name="mapPanel_position_split" xml:space="preserve">
     <value>Разделить</value>
   </data>
+  <data name="mapPanel_position_fromStart" xml:space="preserve">
+    <value>от начала</value>
+  </data>
+  <data name="mapPanel_position_fromEnd" xml:space="preserve">
+    <value>от конца</value>
+  </data>
+  <data name="mapPanel_position_segment" xml:space="preserve">
+    <value>Сегмент</value>
+  </data>
+  <data name="mapPanel_position_hint" xml:space="preserve">
+    <value>Enter — принять · Esc — закрыть · Tab — следующее поле</value>
+  </data>
 </root>

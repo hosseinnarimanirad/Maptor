@@ -5453,4 +5453,16 @@
   <data name="mapPanel_position_split" xml:space="preserve">
     <value>Split</value>
   </data>
+  <data name="mapPanel_position_fromStart" xml:space="preserve">
+    <value>from start</value>
+  </data>
+  <data name="mapPanel_position_fromEnd" xml:space="preserve">
+    <value>from end</value>
+  </data>
+  <data name="mapPanel_position_segment" xml:space="preserve">
+    <value>Segment</value>
+  </data>
+  <data name="mapPanel_position_hint" xml:space="preserve">
+    <value>Enter keeps it · Esc closes · Tab next field</value>
+  </data>
 </root>

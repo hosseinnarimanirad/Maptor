@@ -5302,4 +5302,16 @@
   <data name="mapPanel_position_split" xml:space="preserve">
     <value>دابەشکردن</value>
   </data>
+  <data name="mapPanel_position_fromStart" xml:space="preserve">
+    <value>لە سەرەتاوە</value>
+  </data>
+  <data name="mapPanel_position_fromEnd" xml:space="preserve">
+    <value>لە کۆتاییەوە</value>
+  </data>
+  <data name="mapPanel_position_segment" xml:space="preserve">
+    <value>پارچە</value>
+  </data>
+  <data name="mapPanel_position_hint" xml:space="preserve">
+    <value>Enter پاشەکەوت · Esc داخستن · Tab خانەی داهاتوو</value>
+  </data>
 </root>
