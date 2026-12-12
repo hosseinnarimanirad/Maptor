@@ -106,29 +106,25 @@ public class MapUiTrimExtendTest
             host.MoveTo(new WpfPoint(200, 300));
             host.RightClick();
 
-            Assert.NotNull(host.FindInMap<MapFourOptions>());
-            Assert.Null(host.FindInMap<MapFiveOptions>());
+            Assert.Contains(Resources.mapPanel_currentPoint_continueLine, EditMenuCheck.Texts(host));
+            Assert.DoesNotContain(Resources.mapPanel_currentPoint_extendToEdge, EditMenuCheck.Texts(host));
             Assert.Equal(0, PreviewLines(host));
 
             // the end: straight on is the road
             host.MoveTo(new WpfPoint(500, 300));
             host.RightClick();
 
-            var options = host.FindInMap<MapFiveOptions>();
+            var texts = EditMenuCheck.Texts(host);
 
-            Assert.NotNull(options);
-
-            var menu = (MapOptionsViewModel)options!.DataContext;
-
-            Assert.Equal(Resources.mapPanel_currentPoint_extendToEdge, menu.MiddleToolTip);
-            Assert.Equal(Resources.mapPanel_currentPoint_continueLine, menu.UpperRightToolTip);
-            Assert.Equal(Resources.mapPanel_currentPoint_delete, menu.UpperLeftToolTip);
+            Assert.Contains(Resources.mapPanel_currentPoint_extendToEdge, texts);
+            Assert.Contains(Resources.mapPanel_currentPoint_continueLine, texts);
+            Assert.Contains(Resources.mapPanel_currentPoint_delete, texts);
 
             Assert.Equal(1, PreviewLines(host));
 
             host.Snapshot("extend-preview");
 
-            menu.MiddleCommand.Execute(null);
+            EditMenuCheck.Run(host, Resources.mapPanel_currentPoint_extendToEdge);
 
             host.Pump(300);
 
@@ -138,7 +134,7 @@ public class MapUiTrimExtendTest
             AssertNear(host, new WpfPoint(200, 300), points[0], 0.2);
             AssertNear(host, new WpfPoint(700, 300), points[1], 0.2);
 
-            Assert.Null(host.FindInMap<MapFiveOptions>());
+            Assert.Null(host.Map.EditMenuOnMap);
             Assert.Equal(0, PreviewLines(host));
 
             host.Snapshot("extend-done");
@@ -173,22 +169,18 @@ public class MapUiTrimExtendTest
             host.MoveTo(new WpfPoint(560, 304));
             host.RightClick();
 
-            var options = host.FindInMap<MapFourOptions>();
+            var menu = EditMenuCheck.Menu(host);
 
-            Assert.NotNull(options);
-
-            var menu = (MapOptionsViewModel)options!.DataContext;
-
-            Assert.Equal(Resources.mapPanel_edit_trimToEdge, menu.UpperRightToolTip);
-            Assert.Equal(Resources.map_draw_addPoint, menu.UpperLeftToolTip);
-            Assert.Equal(Resources.mapPanel_edit_finish, menu.RightToolTip);
-            Assert.Equal(Resources.mapPanel_edit_cancel, menu.LeftToolTip);
+            Assert.NotNull(menu.FinishButton);
+            Assert.NotNull(menu.CancelButton);
+            Assert.Contains(Resources.map_draw_addPoint, EditMenuCheck.Texts(host));
+            Assert.Contains(Resources.mapPanel_edit_trimToEdge, EditMenuCheck.Texts(host));
 
             Assert.Equal(1, PreviewLines(host));
 
             host.Snapshot("trim-preview");
 
-            menu.UpperRightCommand.Execute(null);
+            EditMenuCheck.Run(host, Resources.mapPanel_edit_trimToEdge);
 
             host.Pump(400);
 
@@ -207,12 +199,8 @@ public class MapUiTrimExtendTest
             host.MoveTo(new WpfPoint(450, 304));
             host.RightClick();
 
-            Assert.Null(host.FindInMap<MapFourOptions>());
-
-            var plain = host.FindInMap<MapThreeOptions>();
-
-            Assert.NotNull(plain);
-            Assert.Equal(Resources.map_draw_addPoint, ((MapOptionsViewModel)plain!.DataContext).MiddleToolTip);
+            Assert.Contains(Resources.map_draw_addPoint, EditMenuCheck.Texts(host));
+            Assert.DoesNotContain(Resources.mapPanel_edit_trimToEdge, EditMenuCheck.Texts(host));
 
             // away with the options, then one step of undo
             host.Click(new WpfPoint(150, 450));

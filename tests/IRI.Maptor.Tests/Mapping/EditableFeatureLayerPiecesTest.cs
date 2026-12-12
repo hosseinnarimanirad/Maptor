@@ -249,6 +249,48 @@ public class EditableFeatureLayerPiecesTest
     });
 
     [Fact]
+    public void EveryPartCanBecomeAFeatureAtOnce_AndTheLineOneFeatureAgain() => Run(() =>
+    {
+        // one feature of three parts: 100, 200 and 50
+        var layer = Edit(Whole);
+
+        Assert.False(layer.CanSeparateAllParts);
+
+        Assert.True(layer.TrySplitAt(layer.GetVertices().Items[1]));
+        Assert.True(layer.TrySplitAt(layer.GetVertices().Items[3]));
+
+        Assert.True(layer.CanSeparateAllParts);
+        Assert.False(layer.HasPieces);
+        Assert.False(layer.TryJoinAllParts());
+
+        Assert.True(layer.TrySeparateAllParts());
+
+        // the longest keeps the ID
+        Assert.Equal(new[] { 1, 0, 2 }, layer.Options.PartFeatures);
+        Assert.Equal(3, layer.PieceTagTexts.Count);
+        Assert.False(layer.CanSeparateAllParts);
+        Assert.False(layer.TrySeparateAllParts());
+
+        // a colour for each part is left for the caller, and each feature knows its first part
+        Assert.Equal(3, layer.Options.PartColors.Count);
+
+        var features = SplitPieces.WithFirstParts(Whole, layer.GetLastGeometry(), layer.Options.PartFeatures);
+
+        Assert.Equal(new[] { 1, 0, 2 }, features!.Select(feature => feature.FirstPart));
+
+        // two parts together again: "each part a feature" has something to do once more
+        Assert.True(layer.TryRejoin(0));
+        Assert.True(layer.CanSeparateAllParts);
+
+        Assert.True(layer.TryJoinAllParts());
+
+        Assert.Equal(3, layer.PartCount);
+        Assert.Empty(layer.Pieces);
+        Assert.Empty(layer.Options.PartFeatures);
+        Assert.Empty(layer.Options.PartColors);
+    });
+
+    [Fact]
     public void AnEditThatMayNotSplit_HasNoFeatures() => Run(() =>
     {
         var parts = new[] { Line((0, 0), (100, 0)), Line((0, 50), (40, 50)) }.ToList();

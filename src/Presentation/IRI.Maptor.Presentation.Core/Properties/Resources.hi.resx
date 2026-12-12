@@ -5347,4 +5347,10 @@
   <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
     <value>फ़ीचरों में बाँटें</value>
   </data>
+  <data name="mapPanel_currentPart_eachPartFeature" xml:space="preserve">
+    <value>हर भाग एक फ़ीचर</value>
+  </data>
+  <data name="mapPanel_currentPart_oneFeature" xml:space="preserve">
+    <value>एक फ़ीचर</value>
+  </data>
 </root>

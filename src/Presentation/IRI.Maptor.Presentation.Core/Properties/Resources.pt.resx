@@ -5347,4 +5347,10 @@
   <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
     <value>Dividir em entidades</value>
   </data>
+  <data name="mapPanel_currentPart_eachPartFeature" xml:space="preserve">
+    <value>Cada parte uma entidade</value>
+  </data>
+  <data name="mapPanel_currentPart_oneFeature" xml:space="preserve">
+    <value>Uma entidade</value>
+  </data>
 </root>

@@ -3793,6 +3793,64 @@ public partial class MapViewer : NotifiableUserControl
     // what the position box measures, while the box is on the map
     private MeasuredPiece? _measuredPiece;
 
+    private EditMenuView? _editMenu;
+
+    /// <summary>The right-click menu of the edit, while it is on the map (a click or a pan on the map takes it away).</summary>
+    public EditMenuView? EditMenuOnMap
+        => _editMenu is { } menu && this.mapView.Children.Contains(menu) ? menu : null;
+
+    /// <summary>
+    /// Puts the menu of an edit beside the pointer: below it to the right, or on the other side where it would
+    /// leave the map. It goes away like the other right-click options.
+    /// </summary>
+    private void ShowEditMenu(EditMenu menu, MouseButtonEventArgs e)
+    {
+        RemoveRightClickOptions();
+
+        if (e.ChangedButton != MouseButton.Right || itemIsMoving)
+            return;
+
+        var at = e.GetPosition(this.mapView);
+
+        var view = new EditMenuView(menu);
+
+        view.Closed = () =>
+        {
+            if (ReferenceEquals(EditMenuOnMap, view))
+                RemoveRightClickOptions();
+        };
+
+        view.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+
+        const double offset = 10;
+
+        var left = at.X + offset;
+        var top = at.Y + offset;
+
+        if (this.mapView.ActualWidth > 0 && left + view.DesiredSize.Width > this.mapView.ActualWidth)
+            left = Math.Max(0, at.X - offset - view.DesiredSize.Width);
+
+        if (this.mapView.ActualHeight > 0 && top + view.DesiredSize.Height > this.mapView.ActualHeight)
+            top = Math.Max(0, at.Y - offset - view.DesiredSize.Height);
+
+        var transform = new TransformGroup();
+
+        transform.Children.Add(this.panTransformForPoints);
+        transform.Children.Add(new TranslateTransform(left, top));
+
+        view.RenderTransform = transform;
+
+        Canvas.SetZIndex(view, int.MaxValue);
+
+        view.Tag = new LayerTag(this.MapScale) { IsTiled = false, LayerType = LayerType.RightClickOption };
+
+        _editMenu = view;
+
+        this.mapView.Children.Add(view);
+
+        e.Handled = true;
+    }
+
     /// <summary>The piece the position box measures, as drawn on the map; for tests.</summary>
     public MeasuredPiece? MeasuredPieceOnMap => _measuredPiece;
 
@@ -7403,6 +7461,8 @@ public partial class MapViewer : NotifiableUserControl
         CurrentEditingLayer.RequestRightClickOptions = this.AddRightClickOptions;
 
         CurrentEditingLayer.RequestRemoveRightClickOptions = this.RemoveRightClickOptions;
+
+        CurrentEditingLayer.RequestEditMenu = this.ShowEditMenu;
 
         CurrentEditingLayer.RequestContinueLine = BeginContinueLine;
 

@@ -5406,4 +5406,10 @@
   <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
     <value>تقسیم به عارضه‌ها</value>
   </data>
+  <data name="mapPanel_currentPart_eachPartFeature" xml:space="preserve">
+    <value>هر بخش یک عارضه</value>
+  </data>
+  <data name="mapPanel_currentPart_oneFeature" xml:space="preserve">
+    <value>یک عارضه</value>
+  </data>
 </root>

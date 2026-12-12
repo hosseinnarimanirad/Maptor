@@ -5498,4 +5498,10 @@
   <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
     <value>Split into features</value>
   </data>
+  <data name="mapPanel_currentPart_eachPartFeature" xml:space="preserve">
+    <value>Each part a feature</value>
+  </data>
+  <data name="mapPanel_currentPart_oneFeature" xml:space="preserve">
+    <value>One feature</value>
+  </data>
 </root>

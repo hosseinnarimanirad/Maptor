@@ -12,6 +12,8 @@ using IRI.Maptor.Presentation.Core.Localization;
 using IRI.Maptor.Presentation.Wpf.Helpers;
 using IRI.Maptor.Presentation.Wpf.Layers;
 
+using IRI.Maptor.Presentation.Wpf.Models;
+
 namespace IRI.Maptor.Presentation.Wpf.Snapping;
 
 /// <summary>Where a vertex is asked to be on its line: a ground distance from one end of the edge it is on, or of the whole line.</summary>
@@ -134,11 +136,23 @@ public sealed class PositionBox : Border
         if (canSplit)
         {
             // the two ways to cut: the line stays one feature and gains a part, or its two sides become two features
-            Button SplitButton(PackIconMaterialKind icon, string text, bool intoFeatures)
+            Button SplitButton(string icon, string text, bool intoFeatures)
             {
                 var content = new StackPanel { Orientation = Orientation.Horizontal };
 
-                content.Children.Add(new PackIconMaterial { Kind = icon, Width = 13, Height = 13, VerticalAlignment = VerticalAlignment.Center });
+                var symbol = new System.Windows.Shapes.Path
+                {
+                    Data = System.Windows.Media.Geometry.Parse(icon),
+                    Width = 14,
+                    Height = 14,
+                    Stretch = System.Windows.Media.Stretch.Uniform,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    FlowDirection = FlowDirection.LeftToRight,
+                };
+
+                symbol.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, TextBrush);
+
+                content.Children.Add(symbol);
                 content.Children.Add(new TextBlock { Text = text, Margin = new Thickness(5, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
 
                 var button = new Button
@@ -157,8 +171,8 @@ public sealed class PositionBox : Border
 
             _split = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
 
-            _split.Children.Add(SplitButton(EditableFeatureLayer.SplitIntoPartsIcon, localization["mapPanel_edit_splitIntoParts"], intoFeatures: false));
-            _split.Children.Add(SplitButton(EditableFeatureLayer.SplitIntoFeaturesIcon, localization["mapPanel_edit_splitIntoFeatures"], intoFeatures: true));
+            _split.Children.Add(SplitButton(EditIcons.SplitIntoParts, localization["mapPanel_edit_splitIntoParts"], intoFeatures: false));
+            _split.Children.Add(SplitButton(EditIcons.SplitIntoFeatures, localization["mapPanel_edit_splitIntoFeatures"], intoFeatures: true));
 
             rows.Children.Add(_split);
         }

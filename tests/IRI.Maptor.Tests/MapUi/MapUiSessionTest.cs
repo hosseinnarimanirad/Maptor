@@ -401,15 +401,9 @@ public class MapUiSessionTest
             host.MoveTo(new WpfPoint(260, 304));
             host.RightClick();
 
-            var options = host.FindInMap<IRI.Maptor.Presentation.Wpf.Controls.MapOptions.MapThreeOptions>();
+            Assert.Contains(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_addPoint, EditMenuCheck.Texts(host));
 
-            Assert.NotNull(options);
-
-            var menu = (IRI.Maptor.Presentation.Wpf.ViewModels.MapOptionsViewModel)options!.DataContext;
-
-            Assert.Equal(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_addPoint, menu.MiddleToolTip);
-
-            menu.MiddleCommand.Execute(null);
+            EditMenuCheck.Run(host, IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_addPoint);
 
             host.Pump(300);
 

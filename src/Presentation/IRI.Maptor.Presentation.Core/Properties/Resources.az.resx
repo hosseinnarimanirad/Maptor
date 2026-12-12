@@ -5347,4 +5347,10 @@
   <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
     <value>Obyektlərə böl</value>
   </data>
+  <data name="mapPanel_currentPart_eachPartFeature" xml:space="preserve">
+    <value>Hər hissə bir obyekt</value>
+  </data>
+  <data name="mapPanel_currentPart_oneFeature" xml:space="preserve">
+    <value>Bir obyekt</value>
+  </data>
 </root>

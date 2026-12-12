@@ -24,6 +24,13 @@ public static class SplitPieces
     /// was not cut into features, the geometry was not a line, or the numbers are not those of its parts.
     /// </summary>
     public static IReadOnlyList<Geometry<Point>>? Of(Geometry<Point>? before, Geometry<Point>? after, IReadOnlyList<int>? partFeatures)
+        => WithFirstParts(before, after, partFeatures)?.Select(feature => feature.Geometry).ToList();
+
+    /// <summary>
+    /// As <see cref="Of"/>, each feature with the index of its first part in <paramref name="after"/>: what was
+    /// kept for each part (<see cref="EditableFeatureLayerOptions.PartColors"/>) can be read with it.
+    /// </summary>
+    public static IReadOnlyList<(Geometry<Point> Geometry, int FirstPart)>? WithFirstParts(Geometry<Point>? before, Geometry<Point>? after, IReadOnlyList<int>? partFeatures)
     {
         if (before?.Type is not (GeometryType.LineString or GeometryType.MultiLineString) ||
             after is not { Type: GeometryType.MultiLineString, Geometries: { } parts } ||
@@ -51,7 +58,7 @@ public static class SplitPieces
         return features
             .OrderBy(feature => feature.Key == 0 ? 0 : 1)
             .ThenByDescending(feature => feature.Sum(i => parts[i].GetEuclideanLength()))
-            .Select(feature => Make(feature))
+            .Select(feature => (Make(feature), feature.First()))
             .ToList();
     }
 

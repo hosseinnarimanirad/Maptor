@@ -5347,4 +5347,10 @@
   <data name="mapPanel_edit_splitIntoFeatures" xml:space="preserve">
     <value>فیچرز میں تقسیم</value>
   </data>
+  <data name="mapPanel_currentPart_eachPartFeature" xml:space="preserve">
+    <value>ہر حصہ ایک فیچر</value>
+  </data>
+  <data name="mapPanel_currentPart_oneFeature" xml:space="preserve">
+    <value>ایک فیچر</value>
+  </data>
 </root>

@@ -650,8 +650,21 @@
                         </StackPanel>
 
                         <!--what accepting will give ("1 kept, 2 new"), once the line was cut into features; empty otherwise-->
-                        <TextBlock x:Name="piecesOutcome" Text="{Binding PiecesOutcome}" HorizontalAlignment="Center" Margin="0,4,0,2"
-                                   Foreground="{DynamicResource IRI.Maptor.Brushes.Muted}"/>
+                        <!--the whole line at once, with no cut: every part a feature of its own, or back to one feature.
+                            Each shows only while it has something to do, so nothing is here for an ordinary edit
+                            of a single line.-->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,2">
+                            <Button x:Name="separateAllParts" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+                                    Content="{Binding [mapPanel_currentPart_eachPartFeature], Source={StaticResource Localization}}"
+                                    Command="{Binding SeparateAllPartsCommand}"
+                                    Visibility="{Binding CanSeparateAllParts, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}"/>
+                            <Button x:Name="joinAllParts" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="6,0,0,0"
+                                    Content="{Binding [mapPanel_currentPart_oneFeature], Source={StaticResource Localization}}"
+                                    Command="{Binding JoinAllPartsCommand}"
+                                    Visibility="{Binding HasPieces, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}"/>
+                            <TextBlock x:Name="piecesOutcome" Text="{Binding PiecesOutcome}" VerticalAlignment="Center" Margin="8,0,0,0"
+                                       Foreground="{DynamicResource IRI.Maptor.Brushes.Muted}"/>
+                        </StackPanel>
                         </StackPanel>
                     </TabItem>
 

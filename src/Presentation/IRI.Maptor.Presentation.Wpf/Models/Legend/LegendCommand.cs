@@ -443,9 +443,11 @@ public class LegendCommand : LegendCommandBase
             {
                 // a line that came back in several parts, with "separate features" chosen on the bar: the longest
                 // piece stays this drawing
-                var pieces = SplitPieces.Of(before, editResult.Result, map.MapSettings.EditingOptions.PartFeatures);
+                var options = map.MapSettings.EditingOptions;
 
-                layer.Feature = new Feature<Point>(pieces is null ? editResult.Result : pieces[0], layer.LayerName);
+                var pieces = SplitPieces.WithFirstParts(before, editResult.Result, options.PartFeatures);
+
+                layer.Feature = new Feature<Point>(pieces is null ? editResult.Result : pieces[0].Geometry, layer.LayerName);
 
                 //shapeItem.AssociatedLayer = new VectorLayer(shapeItem.Title, new List<SqlGeometry>() { editResult.Result.AsSqlGeometry() }, VisualParameters.GetRandomVisualParameters(), LayerType.Drawing, RenderingApproach.Default, RasterizationApproach.DrawingVisual);
 
@@ -453,9 +455,17 @@ public class LegendCommand : LegendCommandBase
                 map.AddLayer(layer);
                 //map.SetLayer(layer);
 
-                // the other pieces: drawings of their own, named after this one and with its look
+                // the other pieces: drawings of their own, named after this one, with its look but in the colour
+                // they had on the map during the edit, so they can be told from it
                 for (int i = 1; pieces is not null && i < pieces.Count; i++)
-                    map.AddDrawingItem(pieces[i], $"{layer.LayerName} ({i + 1})", layer.GetMainOrDefaultSymbology().Clone());
+                {
+                    var look = layer.GetMainOrDefaultSymbology().Clone();
+
+                    if (pieces[i].FirstPart < options.PartColors.Count && options.PartColors[pieces[i].FirstPart] is { } colour)
+                        look.Stroke = new System.Windows.Media.SolidColorBrush(colour);
+
+                    map.AddDrawingItem(pieces[i].Geometry, $"{layer.LayerName} ({i + 1})", look);
+                }
 
                 // 1400.03.08- remove highlighted geometry
                 layer.IsSelectedInToc = false;

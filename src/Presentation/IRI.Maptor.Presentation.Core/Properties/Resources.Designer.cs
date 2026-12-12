@@ -7072,6 +7072,24 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Each part a feature.
+        /// </summary>
+        public static string mapPanel_currentPart_eachPartFeature {
+            get {
+                return ResourceManager.GetString("mapPanel_currentPart_eachPartFeature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One feature.
+        /// </summary>
+        public static string mapPanel_currentPart_oneFeature {
+            get {
+                return ResourceManager.GetString("mapPanel_currentPart_oneFeature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Note: Coordinates are in longitude and latitude format.
         /// </summary>
         public static string mapPanel_input_coordinateNote {

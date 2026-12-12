@@ -71,24 +71,6 @@ public class MapUiSplitTest
         return editing;
     }
 
-    /// <summary>The middle of the button of an option, on the map.</summary>
-    private static WpfPoint CentreOf(MapUiHost host, ICommand command)
-    {
-        System.Windows.Controls.Primitives.ButtonBase? button = null;
-
-        host.CountInMap<System.Windows.Controls.Primitives.ButtonBase>(b =>
-        {
-            if (ReferenceEquals(b.Command, command) && b.IsVisible)
-                button = b;
-
-            return false;
-        });
-
-        Assert.NotNull(button);
-
-        return button!.TranslatePoint(new WpfPoint(button.ActualWidth / 2, button.ActualHeight / 2), host.Map);
-    }
-
     private static void CancelEdit(MapUiHost host, Task<Response<Geometry<Point>>> editing)
     {
         host.Map.CurrentEditingLayer?.CancelEditingCommand.Execute(null);
@@ -116,8 +98,7 @@ public class MapUiSplitTest
             host.MoveTo(new WpfPoint(440, 304));
             host.RightClick();
 
-            Assert.NotNull(host.FindInMap<MapThreeOptions>());
-            Assert.Null(host.FindInMap<MapFourOptions>());
+            Assert.Equal(new[] { Resources.map_draw_addPoint }, EditMenuCheck.Texts(host));
 
             host.Click(new WpfPoint(150, 450));
 
@@ -131,41 +112,28 @@ public class MapUiSplitTest
             host.MoveTo(new WpfPoint(440, 304));
             host.RightClick();
 
-            var options = host.FindInMap<MapFourOptions>();
+            // the menu: Finish and Cancel on top, then "add point" and "split here"
+            var menu = EditMenuCheck.Menu(host);
 
-            Assert.NotNull(options);
-
-            var menu = (MapOptionsViewModel)options!.DataContext;
-
-            Assert.Equal(Resources.mapPanel_edit_split, menu.UpperRightToolTip);
-            Assert.Equal(Resources.map_draw_addPoint, menu.UpperLeftToolTip);
-            Assert.Equal(Resources.mapPanel_edit_finish, menu.RightToolTip);
-            Assert.Equal(Resources.mapPanel_edit_cancel, menu.LeftToolTip);
+            Assert.NotNull(menu.FinishButton);
+            Assert.NotNull(menu.CancelButton);
+            Assert.Equal(new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_split }, EditMenuCheck.Texts(host));
 
             host.Snapshot("split-options");
 
-            // "split here" asks which way, in the place of the options: into parts or into features. Chosen with the
-            // real mouse: the click on "split here" must not take the second options away.
-            host.Click(CentreOf(host, menu.UpperRightCommand));
-            host.Pump(500);
+            // "split here" opens its two ways beside it: into parts or into features. Chosen with the real mouse.
+            EditMenuCheck.Click(host, Resources.mapPanel_edit_split);
+            host.Pump(300);
 
-            Assert.Null(host.FindInMap<MapFourOptions>());
-
-            var kinds = host.FindInMap<MapTwoOptions>();
-
-            Assert.NotNull(kinds);
-
-            var kind = (MapOptionsViewModel)kinds!.DataContext;
-
-            Assert.Equal(Resources.mapPanel_edit_splitIntoParts, kind.LeftToolTip);
-            Assert.Equal(Resources.mapPanel_edit_splitIntoFeatures, kind.RightToolTip);
+            Assert.Equal(Resources.mapPanel_edit_split, menu.OpenItem?.Text);
+            Assert.Equal(new[] { Resources.mapPanel_edit_splitIntoParts, Resources.mapPanel_edit_splitIntoFeatures }, menu.OpenItem!.Children.Select(c => c.Text));
 
             host.Snapshot("split-kinds");
 
-            host.Click(CentreOf(host, kind.RightCommand));
+            EditMenuCheck.Click(host, Resources.mapPanel_edit_splitIntoFeatures);
             host.Pump(500);
 
-            Assert.Null(host.FindInMap<MapTwoOptions>());
+            Assert.Null(host.Map.EditMenuOnMap);
 
             // into features: the two sides are told apart on the map
             Assert.Equal(2, host.Map.CurrentEditingLayer!.Pieces.Select(p => p.Feature).Distinct().Count());
@@ -179,7 +147,7 @@ public class MapUiSplitTest
             AssertNear(host, new WpfPoint(440, 300), parts[1][0], 0.2);
             AssertNear(host, new WpfPoint(600, 300), parts[1][1], 0.2);
 
-            Assert.Null(host.FindInMap<MapFourOptions>());
+            Assert.Null(host.Map.EditMenuOnMap);
 
             host.Snapshot("split-done");
 
@@ -209,10 +177,8 @@ public class MapUiSplitTest
             host.MoveTo(new WpfPoint(300, 304));
             host.RightClick();
 
-            var menu = (MapOptionsViewModel)host.FindInMap<MapFourOptions>()!.DataContext;
-
             // "add point": the point goes in where the menu was opened, and the box opens beside it
-            menu.UpperLeftCommand.Execute(null);
+            EditMenuCheck.Run(host, Resources.map_draw_addPoint);
 
             host.Pump(400);
 
@@ -287,9 +253,7 @@ public class MapUiSplitTest
             host.MoveTo(new WpfPoint(300, 304));
             host.RightClick();
 
-            var menu = (MapOptionsViewModel)host.FindInMap<MapThreeOptions>()!.DataContext;
-
-            menu.MiddleCommand.Execute(null);
+            EditMenuCheck.Run(host, Resources.map_draw_addPoint);
 
             host.Pump(400);
 
@@ -353,17 +317,13 @@ public class MapUiSplitTest
             host.MoveTo(new WpfPoint(400, 300));
             host.RightClick();
 
-            var options = host.FindInMap<MapFiveOptions>();
+            var texts = EditMenuCheck.Texts(host);
 
-            Assert.NotNull(options);
+            Assert.Contains(Resources.mapPanel_currentPoint_positionOnLine, texts);
+            Assert.Contains(Resources.mapPanel_edit_split, texts);
+            Assert.Contains(Resources.mapPanel_currentPoint_delete, texts);
 
-            var menu = (MapOptionsViewModel)options!.DataContext;
-
-            Assert.Equal(Resources.mapPanel_currentPoint_positionOnLine, menu.MiddleToolTip);
-            Assert.Equal(Resources.mapPanel_edit_split, menu.UpperRightToolTip);
-            Assert.Equal(Resources.mapPanel_currentPoint_delete, menu.UpperLeftToolTip);
-
-            menu.MiddleCommand.Execute(null);
+            EditMenuCheck.Run(host, Resources.mapPanel_currentPoint_positionOnLine);
 
             host.Pump(400);
 

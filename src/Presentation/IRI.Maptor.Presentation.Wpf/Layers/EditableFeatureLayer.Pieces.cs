@@ -177,52 +177,70 @@ public partial class EditableFeatureLayer
         return true;
     }
 
+    /// <summary>True when the parts of the line are not each a feature of its own yet, in an edit that may give several features back.</summary>
+    public bool CanSeparateAllParts
+        => CanHavePieces && _parts.Count >= 2 && Pieces.Select(p => p.Feature).Distinct().Count() < _parts.Count;
+
+    /// <summary>
+    /// Makes every part of the line a feature of its own, with no cut: the longest keeps the ID (or the part that
+    /// carries the ID's tag now).
+    /// </summary>
+    public bool TrySeparateAllParts()
+    {
+        if (!CanSeparateAllParts)
+            return false;
+
+        SyncFeatures();
+
+        var keeper = KeeperPartIndex >= 0
+            ? KeeperPartIndex
+            : Enumerable.Range(0, _parts.Count).OrderByDescending(i => LengthOf(_parts[i].Geometry.Points)).First();
+
+        for (int i = 0; i < _partFeatures.Count; i++)
+            _partFeatures[i] = _nextFeature++;
+
+        _keeperFeature = _partFeatures[keeper];
+
+        ShowPieces();
+
+        return true;
+    }
+
+    /// <summary>Takes back every feature made in the edit: the line is one feature of its parts again. The cuts stay.</summary>
+    public bool TryJoinAllParts()
+    {
+        if (Pieces.Count == 0)
+            return false;
+
+        for (int i = 0; i < _partFeatures.Count; i++)
+            _partFeatures[i] = 0;
+
+        _keeperFeature = 0;
+
+        ShowPieces();
+
+        return true;
+    }
+
+    private RelayCommand? _separateAllPartsCommand;
+
+    public RelayCommand SeparateAllPartsCommand
+        => _separateAllPartsCommand ??= new RelayCommand(param => TrySeparateAllParts(), param => CanSeparateAllParts);
+
+    private RelayCommand? _joinAllPartsCommand;
+
+    public RelayCommand JoinAllPartsCommand
+        => _joinAllPartsCommand ??= new RelayCommand(param => TryJoinAllParts(), param => Pieces.Count > 0);
+
+    /// <summary>True while the line is to become more than one feature.</summary>
+    public bool HasPieces => Pieces.Count > 0;
+
     private void ShowPieces()
     {
         UpdatePieces();
 
         RequestRefresh?.Invoke(this);
     }
-
-    /// <summary>
-    /// The two ways to cut, offered in place of the options "split here" was chosen from: into parts (left) or
-    /// into features (right).
-    /// </summary>
-    private void ShowSplitKinds(MouseButtonEventArgs e, Action<bool> split)
-    {
-        var presenter = new MapOptionsViewModel(
-            leftToolTip: IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_splitIntoParts,
-            rightToolTip: IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_splitIntoFeatures,
-            middleToolTip: string.Empty,
-
-            leftSymbol: MapOptionsIcon.FromMaterial(SplitIntoPartsIcon),
-            rightSymbol: MapOptionsIcon.FromMaterial(SplitIntoFeaturesIcon),
-            middleSymbol: string.Empty);
-
-        presenter.LeftCommandAction = i =>
-        {
-            RemoveMapOptions();
-
-            split(false);
-        };
-
-        presenter.RightCommandAction = i =>
-        {
-            RemoveMapOptions();
-
-            split(true);
-        };
-
-        // after the click that chose "split here" is done with: the map takes the options away on that click
-        Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.Background,
-            new Action(() => RequestRightClickOptions?.Invoke(new MapTwoOptions(false), e, presenter)));
-    }
-
-    /// <summary>The symbol of "split into parts": the line stays one feature.</summary>
-    public const MahApps.Metro.IconPacks.PackIconMaterialKind SplitIntoPartsIcon = MahApps.Metro.IconPacks.PackIconMaterialKind.VectorPolyline;
-
-    /// <summary>The symbol of "split into features": the two sides become two features.</summary>
-    public const MahApps.Metro.IconPacks.PackIconMaterialKind SplitIntoFeaturesIcon = MahApps.Metro.IconPacks.PackIconMaterialKind.ArrowSplitVertical;
 
     // ---------------------------------------------------------------- kept in step with the geometry
 
@@ -340,9 +358,18 @@ public partial class EditableFeatureLayer
 
         Options.PartFeatures = Pieces.Select(p => p.Feature).ToList();
 
+        // the colour each part has on the map, for a caller that gives the new features that colour
+        Options.PartColors = Pieces
+            .Select(p => (System.Windows.Application.Current?.TryFindResource(p.BrushKey) as SolidColorBrush)?.Color)
+            .ToList();
+
         RebuildPieceTags();
 
         RaisePropertyChanged(nameof(PiecesOutcome));
+        RaisePropertyChanged(nameof(CanSeparateAllParts));
+        RaisePropertyChanged(nameof(HasPieces));
+
+        CommandManager.InvalidateRequerySuggested();
 
         PiecesChanged?.Invoke();
     }

@@ -68,6 +68,12 @@ public class EditableFeatureLayerOptions : Notifier
     /// </summary>
     public System.Collections.Generic.IReadOnlyList<int> PartFeatures { get; set; } = [];
 
+    /// <summary>
+    /// The colour each part had on the map while <see cref="PartFeatures"/> was shown, in the order of the parts;
+    /// null for a colour that could not be read. Empty while the line stays one feature. Set by the edit.
+    /// </summary>
+    public System.Collections.Generic.IReadOnlyList<System.Windows.Media.Color?> PartColors { get; set; } = [];
+
 
     // ****************************** Measure ******************************
 
