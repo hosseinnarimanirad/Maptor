@@ -4065,7 +4065,8 @@ public partial class MapViewer : NotifiableUserControl
         var transform = new TransformGroup();
 
         transform.Children.Add(this.panTransformForPoints);
-        transform.Children.Add(new TranslateTransform(left, top));
+        // on whole pixels: the text of the box stays sharp
+        transform.Children.Add(new TranslateTransform(Math.Round(left), Math.Round(top)));
 
         // where the user drags the box to
         transform.Children.Add(box.DragOffset);

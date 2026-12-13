@@ -101,15 +101,18 @@ public sealed class PositionBox : Border
         otherEndContent.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.SwapHorizontal, Width = 13, Height = 13, VerticalAlignment = VerticalAlignment.Center });
         otherEndContent.Children.Add(_otherEndText);
 
+        // the buttons of Maptor (a grey outline, flat), at the height of the rows
+        Resources.MergedDictionaries.Add(new IRI.Maptor.Presentation.Wpf.Helpers.SharedResourceDictionary { Source = ButtonStyles });
+
         var otherEnd = new Button
         {
             Content = otherEndContent,
             ToolTip = localization["mapPanel_position_otherEnd"],
-            Height = RowHeight,
             Padding = new Thickness(7, 0, 7, 0),
             Margin = new Thickness(6, 0, 0, 0),
-            Cursor = Cursors.Arrow,
         };
+
+        Styled(otherEnd);
 
         // the edge between the two neighbours, or the whole line: one of the two is on
         _edgeChoice = Choice(localization["mapPanel_position_segment"], isFirst: true);
@@ -158,11 +161,11 @@ public sealed class PositionBox : Border
                 var button = new Button
                 {
                     Content = content,
-                    Height = RowHeight,
                     Padding = new Thickness(8, 0, 8, 0),
                     Margin = new Thickness(6, 4, 0, 0),
-                    Cursor = Cursors.Arrow,
                 };
+
+                Styled(button);
 
                 button.Click += (s, e) => SplitNow(intoFeatures);
 
@@ -191,7 +194,9 @@ public sealed class PositionBox : Border
         SetResourceReference(BackgroundProperty, SolidSurfaceBrush);
         SetResourceReference(BorderBrushProperty, FieldBorderBrush);
 
-        Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 10, ShadowDepth = 2, Opacity = .22, Direction = 270 };
+        // flat, with no shadow: an effect draws the box through a bitmap, which blurs its text; whole pixels keep it sharp
+        UseLayoutRounding = true;
+        SnapsToDevicePixels = true;
 
         // Enter, Delete and the like belong to the box while the focus is in it, not to the edit on the map
         MapKeyScope.SetIsOwnScope(this, true);
@@ -567,6 +572,21 @@ public sealed class PositionBox : Border
     private void RaiseChanged() => Changed?.Invoke(Request);
 
     private const double RowHeight = 26;
+
+    private static readonly Uri ButtonStyles = new("pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.Button.xaml");
+
+    private const string ButtonStyleKey = "IRI.Maptor.Styles.Button.Secondary";
+
+    // a Maptor button at the height of the rows
+    private static void Styled(Button button)
+    {
+        button.SetResourceReference(StyleProperty, ButtonStyleKey);
+
+        button.Height = RowHeight;
+        button.MinHeight = RowHeight;
+        button.MinWidth = 0;
+        button.Focusable = false;
+    }
 
     private static FrameworkElement Row(string label, Field field, FrameworkElement last)
     {

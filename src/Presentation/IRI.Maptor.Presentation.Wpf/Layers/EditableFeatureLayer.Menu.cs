@@ -51,6 +51,7 @@ public partial class EditableFeatureLayer
     private const int DeletePriority = 100;
     private const int ActionPriority = 50;
     private const int CoordinatesPriority = 10;
+    private const int MorePriority = 5;
 
     private bool IsRingMenu => Options.EditMenuKind == EditMenuKind.Ring;
 
@@ -58,8 +59,8 @@ public partial class EditableFeatureLayer
     /// The menu of a vertex: what an end of a line has ("continue line", "extend to edge" when the end, carried
     /// straight on, meets an edge), what a vertex between two others has ("position on line" when it lies on the
     /// straight line between them, "split here" in an edit that may split), then delete and the coordinates. On the
-    /// ring the coordinates are one group (show / copy) and Finish and Cancel are not offered: the sketch bar and the
-    /// keys end the edit.
+    /// ring show and copy coordinates have a button each, the splits are under "More" (a group that opens on a click,
+    /// for what is used less), and Finish and Cancel are not offered: the sketch bar and the keys end the edit.
     /// </summary>
     private void RegisterMapOptionsForVertices(MouseButtonEventArgs e, IPoint point, Locateable locateable)
     {
@@ -78,7 +79,9 @@ public partial class EditableFeatureLayer
         if (!isLineEnd && IsOnStraightLine(locateable) && RequestPositionOnLine is { } position)
             items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_positionOnLine, Icon(PackIconMaterialKind.Ruler), () => position(locateable)) { Priority = ActionPriority });
 
-        if (!isLineEnd && CanSplitAt(locateable))
+        var canSplit = !isLineEnd && CanSplitAt(locateable);
+
+        if (canSplit && !IsRingMenu)
             items.Add(SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(locateable, intoFeatures))));
 
         items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_delete, Icon(PackIconMaterialKind.TrashCanOutline), () => TryDeleteVertex(locateable))
@@ -94,12 +97,20 @@ public partial class EditableFeatureLayer
 
         if (IsRingMenu)
         {
-            items.Add(new EditMenuItem(Texts.mapPanel_edit_coordinates, Icon(PackIconMaterialKind.AxisArrowInfo), new[] { display, copy })
+            items.Add(new EditMenuItem(display.Text, display.Icon, display.Run!) { Id = display.Id, Priority = CoordinatesPriority });
+            items.Add(new EditMenuItem(copy.Text, copy.Icon, copy.Run!) { Id = copy.Id, Priority = CoordinatesPriority });
+
+            // what is used less: the splits (a move may join them later)
+            if (canSplit)
             {
-                Id = "edit.coordinates",
-                Priority = CoordinatesPriority,
-                Slot = RingSlot.Right,
-            });
+                items.Add(new EditMenuItem(Texts.mapPanel_edit_more, Icon(PackIconMaterialKind.DotsHorizontal), SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(locateable, intoFeatures))).Children)
+                {
+                    Id = "edit.vertex.more",
+                    OpensOnClick = true,
+                    Priority = MorePriority,
+                    Slot = RingSlot.Right,
+                });
+            }
         }
         else
         {

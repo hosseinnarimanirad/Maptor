@@ -211,21 +211,21 @@ public class MapUiSplitTest
     }
 
     [Fact]
-    public void ARingAtAVertex_LeavesTheVertexInView_AGroupOpensOnARest_AndClosesWhenThePointerLeavesTheRing()
+    public void ARingAtAVertex_LeavesTheVertexInView_MoreOpensOnARestOrAClick_AndClosesWhenThePointerLeavesTheRing()
     {
         if (!MapUiHost.IsEnabled)
             return;
 
         MapUiHost.Run(host =>
         {
-            // a corner, so the menu of the vertex has "split here"
+            // a corner, so the menu of the vertex has the splits (under "More")
             var editing = StartEdit(host, canSplit: true, new WpfPoint(200, 300), new WpfPoint(400, 250), new WpfPoint(600, 300));
 
             host.MoveTo(new WpfPoint(402, 252));
             host.RightClick();
 
             // around the vertex itself, not where the pointer was, and with no circle: the vertex shows the place.
-            // No Finish and Cancel; the buttons side by side over the vertex, delete at the left end.
+            // No Finish and Cancel; the buttons side by side over the vertex, delete at the left end, More at the right.
             var ring = EditMenuCheck.Ring(host);
 
             var centre = EditMenuCheck.Centre(host);
@@ -236,29 +236,35 @@ public class MapUiSplitTest
 
             var texts = EditMenuCheck.Texts(host);
 
-            Assert.Contains(Resources.mapPanel_edit_split, texts);
             Assert.Contains(Resources.mapPanel_currentPoint_delete, texts);
-            Assert.Contains(Resources.mapPanel_edit_coordinates, texts);
+            Assert.Contains(Resources.mapPanel_currentPoint_displayCoordinate, texts);
+            Assert.Contains(Resources.mapPanel_currentPoint_copyCoordinate, texts);
+            Assert.Contains(Resources.mapPanel_edit_more, texts);
+            Assert.DoesNotContain(Resources.mapPanel_edit_split, texts);
             Assert.DoesNotContain(Resources.mapPanel_edit_finish, texts);
 
-            var onDelete = EditMenuCheck.CentreOf(host, Resources.mapPanel_currentPoint_delete);
+            var xs = texts.Select(t => EditMenuCheck.CentreOf(host, t).X).ToList();
 
-            Assert.True(onDelete.X < centre.X - 20 && EditMenuCheck.Texts(host).All(t => EditMenuCheck.CentreOf(host, t).X >= onDelete.X - 0.5), "delete is not at the left end");
-            Assert.True(EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_split).Y < centre.Y - 40, "split here is not over the vertex");
+            Assert.InRange(EditMenuCheck.CentreOf(host, Resources.mapPanel_currentPoint_delete).X, xs.Min() - 0.5, xs.Min() + 0.5);
+            Assert.InRange(EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_more).X, xs.Max() - 0.5, xs.Max() + 0.5);
 
             host.Snapshot("ring-vertex");
 
-            // passing over "split here" does not open it; resting on it does
-            var onSplit = EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_split);
+            // passing over "More" does not open it; resting on it does
+            var onMore = EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_more);
 
-            host.MoveTo(onSplit);
+            host.MoveTo(onMore);
             host.Pump(100);
 
             Assert.Null(ring.OpenGroup);
 
             host.Pump(700);
 
-            Assert.Equal(Resources.mapPanel_edit_split, ring.OpenGroup?.Text);
+            Assert.Equal(Resources.mapPanel_edit_more, ring.OpenGroup?.Text);
+            Assert.NotNull(ring.ButtonOf(EditMenuCheck.Item(host, Resources.mapPanel_edit_splitIntoParts)));
+            Assert.NotNull(ring.ButtonOf(EditMenuCheck.Item(host, Resources.mapPanel_edit_splitIntoFeatures)));
+
+            host.Snapshot("ring-vertex-more");
 
             // the pointer leaves the ring: the group closes, the ring stays
             host.MoveTo(new WpfPoint(centre.X + 160, centre.Y + 160));
@@ -267,40 +273,18 @@ public class MapUiSplitTest
             Assert.Null(ring.OpenGroup);
             Assert.NotNull(host.Map.RingMenuOnMap);
 
-            // open again, then over to "into features" and a click
-            host.MoveTo(onSplit);
-            host.Pump(800);
-
-            Assert.Equal(Resources.mapPanel_edit_split, ring.OpenGroup?.Text);
-
-            var onFeatures = EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_splitIntoFeatures);
-
-            host.MoveTo(onFeatures);
-            host.Pump(400);
-
-            Assert.Equal(Resources.mapPanel_edit_split, ring.OpenGroup?.Text);
-
-            host.Click(onFeatures);
-            host.Pump(400);
-
-            Assert.Null(host.Map.RingMenuOnMap);
-            Assert.Equal(2, host.Map.CurrentEditingLayer!.PartCount);
-
             // Esc on an open group closes the group, a second Esc the ring, and the edit goes on
-            host.MoveTo(new WpfPoint(200, 300));
-            host.RightClick();
-
-            host.MoveTo(EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_coordinates));
+            host.MoveTo(onMore);
             host.Pump(800);
 
-            Assert.NotNull(EditMenuCheck.Ring(host).OpenGroup);
+            Assert.NotNull(ring.OpenGroup);
 
             host.Press(Key.Escape);
 
             // longer than a rest: the pointer is still on the group, which must not open again by itself
             host.Pump(700);
 
-            Assert.True(EditMenuCheck.Ring(host).OpenGroup is null,
+            Assert.True(ring.OpenGroup is null,
                 $"Esc did not close the group; focus on {Keyboard.FocusedElement?.GetType().Name ?? "nothing"}, editing: {host.Map.CurrentEditingLayer is not null}");
 
             host.Press(Key.Escape);
@@ -308,6 +292,24 @@ public class MapUiSplitTest
 
             Assert.Null(host.Map.RingMenuOnMap);
             Assert.NotNull(host.Map.CurrentEditingLayer);
+
+            // a click on "More" opens it at once and runs nothing; then "into features" with a click
+            host.MoveTo(new WpfPoint(402, 252));
+            host.RightClick();
+
+            ring = EditMenuCheck.Ring(host);
+
+            EditMenuCheck.Click(host, Resources.mapPanel_edit_more);
+            host.Pump(300);
+
+            Assert.Equal(Resources.mapPanel_edit_more, ring.OpenGroup?.Text);
+            Assert.Equal(1, host.Map.CurrentEditingLayer!.PartCount);
+
+            EditMenuCheck.Click(host, Resources.mapPanel_edit_splitIntoFeatures);
+            host.Pump(400);
+
+            Assert.Null(host.Map.RingMenuOnMap);
+            Assert.Equal(2, host.Map.CurrentEditingLayer!.PartCount);
 
             CancelEdit(host, editing);
         }, Plain);
@@ -491,14 +493,14 @@ public class MapUiSplitTest
             var editing = StartEdit(host, canSplit: true, new WpfPoint(200, 300), new WpfPoint(400, 300), new WpfPoint(600, 300));
 
             // the vertex in the middle lies on the straight line between its neighbours: five options, with
-            // "position on line" in the middle and "split here" at the upper right
+            // "position on line" among them and the splits under "More"
             host.MoveTo(new WpfPoint(400, 300));
             host.RightClick();
 
             var texts = EditMenuCheck.Texts(host);
 
             Assert.Contains(Resources.mapPanel_currentPoint_positionOnLine, texts);
-            Assert.Contains(Resources.mapPanel_edit_split, texts);
+            Assert.Contains(Resources.mapPanel_edit_more, texts);
             Assert.Contains(Resources.mapPanel_currentPoint_delete, texts);
 
             EditMenuCheck.Run(host, Resources.mapPanel_currentPoint_positionOnLine);

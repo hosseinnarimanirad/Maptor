@@ -62,6 +62,11 @@ public sealed class EditMenuItem
 
     /// <summary>The place of the action on the ring wherever it is offered, so the hand learns it; null for the next free one.</summary>
     public RingSlot? Slot { get; init; }
+
+    /// <summary>
+    /// A group that only opens (as "More"): a click shows its actions instead of running one, so it has no default.
+    /// </summary>
+    public bool OpensOnClick { get; init; }
 }
 
 /// <summary>
