@@ -20,7 +20,7 @@ ground to draw on), so the page needs no base map, no network and no data file.
   the middle of an edge when midpoint snapping is on); click to add a vertex there, or press and drag to add it and
   move it at once; a right click beside the line offers **Add point**. The right-click menu of a vertex or an edge
   is a ring of round buttons around it, with the map seen between them; the name of the button under the pointer
-  shows under the ring, a button with a corner mark holds more (rest on it), and Esc or a click on the map closes
+  shows under the ring, a button with a chevron disc on its rim holds more (rest on it), and Esc or a click on the map closes
   it. Finish and Cancel are on the sketch bar. Click a vertex and press Delete to remove it;
   Ctrl+Z and Ctrl+Y undo and redo. Drag a length label where it reads best.
   Edit a line near the parcels or the road: a right click on its first or last vertex offers **Extend to edge**

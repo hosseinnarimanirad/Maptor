@@ -19,7 +19,7 @@ status palette, pills and banners all have to move; the over-map chrome delibera
   deliberately *not* theme-swapped, so they stay put when you flip the switch. That is correct:
   they sit on satellite tiles, not on a themed surface.
 - **Ring menu** — `RingMenuView`, the right-click menu of an edit, with eight made-up actions on a map-coloured
-  stage: right-click the stage. A button with a corner mark runs its default (the one used last) on a click and
+  stage: right-click the stage. A button with a chevron disc on its rim runs its default (the one used last) on a click and
   shows the rest when the pointer rests on it; what does not fit in six buttons is under **More**. Near an edge
   of the stage the ring opens out as a fan.
 
