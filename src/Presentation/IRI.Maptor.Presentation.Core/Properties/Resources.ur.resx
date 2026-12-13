@@ -5371,4 +5371,10 @@
   <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
     <value>{0} حصے ← {1}</value>
   </data>
+  <data name="featureTable_mergeFeatures" xml:space="preserve">
+    <value>فیچر ضم کریں</value>
+  </data>
+  <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
+    <value>{0} فیچرز کو فیچر {1} میں ضم کریں؟ اس کی ID اور خصوصیات باقی رہتی ہیں؛ باقی حذف ہو جاتے ہیں۔</value>
+  </data>
 </root>

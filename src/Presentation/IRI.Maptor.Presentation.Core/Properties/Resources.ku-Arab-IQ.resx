@@ -5371,4 +5371,10 @@
   <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
     <value>{0} بەش ← {1}</value>
   </data>
+  <data name="featureTable_mergeFeatures" xml:space="preserve">
+    <value>تێکەڵکردنی تایبەتمەندییەکان</value>
+  </data>
+  <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
+    <value>{0} تایبەتمەندی لە تایبەتمەندیی {1} تێکەڵ بکرێن؟ ناسنامە و تایبەتییەکانی دەمێنێت؛ ئەوانی تر دەسڕدرێنەوە.</value>
+  </data>
 </root>

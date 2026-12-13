@@ -5371,4 +5371,10 @@
   <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
     <value>{0} частей → {1}</value>
   </data>
+  <data name="featureTable_mergeFeatures" xml:space="preserve">
+    <value>Объединить объекты</value>
+  </data>
+  <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
+    <value>Объединить {0} объектов в объект {1}? Он сохраняет свой ID и атрибуты; остальные удаляются.</value>
+  </data>
 </root>

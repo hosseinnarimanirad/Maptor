@@ -1484,6 +1484,114 @@ public class SelectedLayer : Notifier
     public bool SeparateParts(Feature<Point> feature)
         => SplitPieces.OfParts(feature?.TheGeometry) is { Count: >= 2 } parts && SplitFeature(feature!, parts);
 
+    private RelayCommand? _mergeCommand;
+
+    /// <summary>Merges the chosen line features into the first one chosen (see <see cref="MergeFeatures"/>), after the user agrees.</summary>
+    public RelayCommand MergeCommand
+        => _mergeCommand ??= new RelayCommand(async param => await MergeAsync(), param => CanExecuteMerge());
+
+    // two rows or more chosen, of a layer that can be edited, all lines and none deleted
+    private bool CanExecuteMerge()
+        => AssociatedLayer is { IsBusy: false, DataSource: IEditableVectorDataSource }
+           && HighlightedFeatures is { Count: >= 2 } chosen
+           && chosen.All(f => f.Status is not (FeatureStatus.Removed or FeatureStatus.CanceledNew) && IsLine(f.TheGeometry));
+
+    private static bool IsLine(Geometry<Point>? geometry)
+        => geometry?.Type is GeometryType.LineString or GeometryType.MultiLineString;
+
+    private async Task MergeAsync()
+    {
+        RequestCommitEdit?.Invoke();
+
+        if (!CanExecuteMerge())
+            return;
+
+        var chosen = HighlightedFeatures!.ToList();
+
+        try
+        {
+            var message = string.Format(System.Globalization.CultureInfo.CurrentCulture,
+                IRI.Maptor.Presentation.Core.Properties.Resources.dialog_msg_confirmMergeFeatures, chosen.Count, chosen[0].Id);
+
+            if (await _dialogService.ShowYesNoDialogAsync(message) == false)
+                return;
+
+            if (!MergeFeatures(chosen))
+                return;
+
+            RequestRefreshLayer?.Invoke(AssociatedLayer);
+
+            await RefreshSelectedFeaturesOnMap(GetSelectedFeatures(), AssociatedLayer?.DefaultSymbology?.StrokeThickness);
+        }
+        catch (DomainException ex)
+        {
+            await _dialogService.ShowErrorMessage(ex);
+        }
+        catch (Exception ex)
+        {
+            await _dialogService.ShowErrorMessage(new MaptorUnknownException(ex.Message));
+        }
+    }
+
+    /// <summary>
+    /// Merges line features into the first of <paramref name="features"/> (the row chosen first): it keeps its ID,
+    /// its row and its attributes and gets the lines of all of them, joined where two ends are at exactly the same
+    /// place (<see cref="IRI.Maptor.Core.Spatial.Analysis.LineMerge"/>); lines that do not touch become parts of a
+    /// multi-line. The others are deleted with their attributes. Tracked as one updated and so many deleted
+    /// features, as an edit and a Delete done by hand. False, with nothing changed, for fewer than two features, one
+    /// that is not a line, or a layer that cannot be edited.
+    /// </summary>
+    public bool MergeFeatures(IReadOnlyList<Feature<Point>> features)
+    {
+        var dataSource = AssociatedLayer?.DataSource as IEditableVectorDataSource;
+
+        if (dataSource is null || Features is null || features is null || features.Count < 2 || features.Any(f => f is null || !IsLine(f.TheGeometry)))
+            return false;
+
+        var first = features[0];
+
+        var lines = features
+            .SelectMany(f => f.TheGeometry.Type == GeometryType.LineString ? new[] { f.TheGeometry } : f.TheGeometry.Geometries.ToArray())
+            .Select(g => (IReadOnlyList<Point>)g.Points)
+            .ToList();
+
+        var joined = IRI.Maptor.Core.Spatial.Analysis.LineMerge.Join<Point>(lines);
+
+        if (joined is null)
+            return false;
+
+        var srid = first.TheGeometry.Srid;
+
+        var parts = joined.Lines.Select(l => Geometry<Point>.Create(l.ToList(), GeometryType.LineString, srid)).ToList();
+
+        // one line stays a line where the feature was one; a multi-line feature stays a multi-line
+        var merged = parts.Count == 1 && first.TheGeometry.Type == GeometryType.LineString
+            ? parts[0]
+            : Geometry<Point>.Create(parts, GeometryType.MultiLineString, srid);
+
+        if (!UpdateGeometry(first, merged))
+            return false;
+
+        foreach (var other in features.Skip(1))
+        {
+            dataSource.Remove(other);
+
+            // a feature not saved yet is cancelled entirely: its row goes too
+            if (other.Status == FeatureStatus.CanceledNew)
+                Features.Remove(other);
+
+            HighlightedFeatures?.Remove(other);
+        }
+
+        _viewFeatures = null;
+
+        RefreshPagingView();
+
+        NotifyAll();
+
+        return true;
+    }
+
     private RelayCommand? _undoChangesCommand;
     public RelayCommand UndoChangesCommand
     {

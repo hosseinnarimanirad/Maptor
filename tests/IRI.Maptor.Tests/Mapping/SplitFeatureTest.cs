@@ -154,6 +154,114 @@ public class SplitFeatureTest
         });
     }
 
+    private static (SelectedLayer Table, MemoryDataSource Source, Feature<Point>[] Features) CreateTableOf(params Geometry<Point>[] geometries)
+    {
+        var features = geometries
+            .Select((g, i) => new Feature<Point>(g, new Dictionary<string, object> { ["name"] = "f" + i }) { Id = 10 + i })
+            .ToArray();
+
+        var source = new MemoryDataSource(features, resetIds: false);
+
+        var layer = new VectorLayer("table", source, VisualParameters.CreateNew(1),
+                                    LayerType.VectorLayer, RenderMode.Default, RasterizationMethod.GdiPlus,
+                                    IRI.Maptor.Presentation.Core.Models.ScaleInterval.All);
+
+        var table = new SelectedLayer(null!, layer, Field.FromDictionary(features[0].Attributes))
+        {
+            Features = new ObservableCollection<Feature<Point>>(features),
+        };
+
+        return (table, source, features);
+    }
+
+    [Fact]
+    public void MergeFeatures_TheFirstChosenKeepsItsIdAndAttributes_AndGetsTheJoinedLine()
+    {
+        WpfTestHost.Run(() =>
+        {
+            // the pieces of a split: the second chosen first
+            var (table, source, features) = CreateTableOf(Line((0, 0), (100, 0)), Line((100, 0), (300, 0)));
+
+            table.HighlightedFeatures = new ObservableCollection<Feature<Point>> { features[1], features[0] };
+
+            Assert.True(table.MergeCommand.CanExecute(null));
+            Assert.True(table.MergeFeatures(table.HighlightedFeatures.ToList()));
+
+            var kept = features[1];
+
+            Assert.Equal(11, kept.Id);
+            Assert.Equal("f1", kept.Attributes["name"]);
+            Assert.Equal(GeometryType.LineString, kept.TheGeometry.Type);
+
+            // in the direction of the one that keeps the ID
+            Assert.Equal(new[] { 0.0, 100.0, 300.0 }, kept.TheGeometry.Points!.Select(p => p.X));
+
+            Assert.Equal(1, source.NumberOfUpdatedFeatures);
+            Assert.Equal(1, source.NumberOfDeletedFeatures);
+            Assert.Equal(FeatureStatus.Removed, features[0].Status);
+
+            Assert.False(table.MergeCommand.CanExecute(null));
+        });
+    }
+
+    [Fact]
+    public void MergeFeatures_LinesThatDoNotTouch_BecomePartsOfOneMultiLine()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var (table, source, features) = CreateTableOf(Line((0, 0), (100, 0)), Line((100.001, 0), (200, 0)), MultiLine(Line((500, 0), (600, 0)), Line((700, 0), (800, 0))));
+
+            Assert.True(table.MergeFeatures(features));
+
+            Assert.Equal(GeometryType.MultiLineString, features[0].TheGeometry.Type);
+            Assert.Equal(4, features[0].TheGeometry.Geometries!.Count);
+
+            Assert.Equal(2, source.NumberOfDeletedFeatures);
+        });
+    }
+
+    [Fact]
+    public void Merge_IsOfferedOnlyForTwoLinesOrMore_NotForAPolygonOrADeletedRow()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var polygon = Geometry<Point>.CreatePolygon(new List<Point> { new(0, 0), new(10, 0), new(10, 10) }, Srid);
+
+            var (table, _, features) = CreateTableOf(Line((0, 0), (100, 0)), Line((100, 0), (200, 0)), polygon);
+
+            table.HighlightedFeatures = new ObservableCollection<Feature<Point>> { features[0] };
+            Assert.False(table.MergeCommand.CanExecute(null));
+
+            table.HighlightedFeatures = new ObservableCollection<Feature<Point>> { features[0], features[2] };
+            Assert.False(table.MergeCommand.CanExecute(null));
+            Assert.False(table.MergeFeatures(new[] { features[0], features[2] }));
+
+            table.HighlightedFeatures = new ObservableCollection<Feature<Point>> { features[0], features[1] };
+            Assert.True(table.MergeCommand.CanExecute(null));
+
+            ((IRI.Maptor.Core.Persistence.Abstractions.IEditableVectorDataSource)table.AssociatedLayer!.DataSource).Remove(features[1]);
+            Assert.False(table.MergeCommand.CanExecute(null));
+        });
+    }
+
+    [Fact]
+    public void ASplitAndAMergeOfItsPieces_GiveTheLineBack()
+    {
+        WpfTestHost.Run(() =>
+        {
+            var (table, _, feature) = CreateTable();
+
+            var pieces = SplitPieces.Of(feature.TheGeometry, MultiLine(Line((0, 0), (60, 0)), Line((60, 0), (100, 0))), new[] { 0, 1 })!;
+
+            Assert.True(table.SplitFeature(feature, pieces));
+
+            Assert.True(table.MergeFeatures(table.Features!.ToList()));
+
+            Assert.Equal(new[] { 0.0, 60.0, 100.0 }, feature.TheGeometry.Points!.Select(p => p.X));
+            Assert.Equal(7, feature.Id);
+        });
+    }
+
     [Fact]
     public void SplitFeature_KeepsTheFeature_AndAddsTheOtherPieces()
     {

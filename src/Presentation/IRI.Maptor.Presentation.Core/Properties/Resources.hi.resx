@@ -5371,4 +5371,10 @@
   <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
     <value>{0} भाग → {1}</value>
   </data>
+  <data name="featureTable_mergeFeatures" xml:space="preserve">
+    <value>फ़ीचर मिलाएँ</value>
+  </data>
+  <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
+    <value>{0} फ़ीचर को फ़ीचर {1} में मिलाएँ? उसकी ID और विशेषताएँ बनी रहती हैं; बाकी हटा दिए जाते हैं।</value>
+  </data>
 </root>

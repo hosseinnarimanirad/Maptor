@@ -5371,4 +5371,10 @@
   <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
     <value>{0} أجزاء ← {1}</value>
   </data>
+  <data name="featureTable_mergeFeatures" xml:space="preserve">
+    <value>دمج المعالم</value>
+  </data>
+  <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
+    <value>دمج {0} معالم في المعلم {1}؟ يحتفظ بمعرّفه وسماته، وتُحذف المعالم الأخرى.</value>
+  </data>
 </root>

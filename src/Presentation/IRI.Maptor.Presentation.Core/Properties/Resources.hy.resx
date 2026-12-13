@@ -5371,4 +5371,10 @@
   <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
     <value>{0} մաս → {1}</value>
   </data>
+  <data name="featureTable_mergeFeatures" xml:space="preserve">
+    <value>Միավորել օբյեկտները</value>
+  </data>
+  <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
+    <value>Միավորե՞լ {0} օբյեկտ {1} օբյեկտի մեջ։ Այն պահում է իր ID-ն և ատրիբուտները, մնացածը ջնջվում են։</value>
+  </data>
 </root>

@@ -374,6 +374,14 @@
                 <!--the parts of one multi-part feature become features of their own-->
                 <iconPacks:PackIconMaterial Kind="Ungroup" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
             </Button>
+            <Button Command="{Binding MergeCommand}"
+                    Style="{StaticResource FeatureTable.Button}"
+                    ToolTip="{Binding [featureTable_mergeFeatures], Source={StaticResource Localization}}"
+                    Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}"
+                    Padding="0">
+                <!--the chosen line features become one: the first chosen keeps its ID and attributes, the others are deleted-->
+                <iconPacks:PackIconMaterial Kind="Group" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+            </Button>
             <Button Command="{Binding UndoChangesCommand}"
                     Style="{StaticResource FeatureTable.Button}"
                     ToolTip="{Binding [featureTable_undo], Source={StaticResource Localization}}"

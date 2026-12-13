@@ -5430,4 +5430,10 @@
   <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
     <value>{0} بخش ← {1}</value>
   </data>
+  <data name="featureTable_mergeFeatures" xml:space="preserve">
+    <value>ادغام عوارض</value>
+  </data>
+  <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
+    <value>{0} عارضه در عارضهٔ {1} ادغام شوند؟ شناسه و توصیفات آن می‌ماند و بقیه حذف می‌شوند.</value>
+  </data>
 </root>

@@ -5371,4 +5371,10 @@
   <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
     <value>{0} parties → {1}</value>
   </data>
+  <data name="featureTable_mergeFeatures" xml:space="preserve">
+    <value>Fusionner les entités</value>
+  </data>
+  <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
+    <value>Fusionner {0} entités dans l’entité {1} ? Elle garde son ID et ses attributs ; les autres sont supprimées.</value>
+  </data>
 </root>

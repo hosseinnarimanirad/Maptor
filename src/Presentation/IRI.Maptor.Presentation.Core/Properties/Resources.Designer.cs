@@ -7144,6 +7144,24 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Merge features.
+        /// </summary>
+        public static string featureTable_mergeFeatures {
+            get {
+                return ResourceManager.GetString("featureTable_mergeFeatures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Merge {0} features into feature {1}? It keeps its ID and attributes; the others are deleted..
+        /// </summary>
+        public static string dialog_msg_confirmMergeFeatures {
+            get {
+                return ResourceManager.GetString("dialog_msg_confirmMergeFeatures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Note: Coordinates are in longitude and latitude format.
         /// </summary>
         public static string mapPanel_input_coordinateNote {
