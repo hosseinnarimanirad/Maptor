@@ -5359,4 +5359,7 @@
   <data name="mapPanel_edit_more" xml:space="preserve">
     <value>Ավելին</value>
   </data>
+  <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
+    <value>Իսկապե՞ս ուզում եք գիծն այստեղ բաժանել:</value>
+  </data>
 </root>

@@ -6883,6 +6883,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to split the line here?.
+        /// </summary>
+        public static string mapPanel_edit_confirmSplit {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_confirmSplit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to More.
         /// </summary>
         public static string mapPanel_edit_more {

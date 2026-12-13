@@ -5359,4 +5359,7 @@
   <data name="mapPanel_edit_more" xml:space="preserve">
     <value>और</value>
   </data>
+  <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
+    <value>क्या आप वाकई रेखा को यहाँ विभाजित करना चाहते हैं?</value>
+  </data>
 </root>

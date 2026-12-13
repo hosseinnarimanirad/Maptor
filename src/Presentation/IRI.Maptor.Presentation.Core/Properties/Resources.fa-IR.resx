@@ -5418,4 +5418,7 @@
   <data name="mapPanel_edit_more" xml:space="preserve">
     <value>بیشتر</value>
   </data>
+  <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
+    <value>آیا مطمئن هستید که می‌خواهید خط را در اینجا تقسیم کنید؟</value>
+  </data>
 </root>

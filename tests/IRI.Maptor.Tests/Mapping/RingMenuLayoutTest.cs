@@ -34,14 +34,39 @@ public class RingMenuLayoutTest
     }
 
     [Fact]
-    public void AnActionWithASlot_StandsThere_AndTheOthersTakeTheFreePlaces()
+    public void AnActionAskingForTheLeft_StandsAtTheLeftEnd_AndTheOthersTakeTheFreePlaces()
     {
         var delete = Action("delete", slot: RingSlot.Left, danger: true);
 
         var ring = RingMenuLayout.Arrange(new[] { Action("a"), delete, Action("b") });
 
-        Assert.Equal(RingSlot.Left, ring.SlotOf(delete));
-        Assert.Equal(new[] { RingSlot.Top, RingSlot.Left, RingSlot.UpperRight }, ring.Places.Select(p => p.Slot));
+        // three buttons side by side over the place
+        Assert.Equal(RingSlot.UpperLeft, ring.SlotOf(delete));
+        Assert.Equal(new[] { RingSlot.Top, RingSlot.UpperLeft, RingSlot.UpperRight }, ring.Places.Select(p => p.Slot));
+    }
+
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    [InlineData(5)]
+    public void TheButtons_StandSideBySide_WithNoEmptyPlaceBetween_LeftAndRightAtTheEnds(int count)
+    {
+        var delete = Action("delete", slot: RingSlot.Left, danger: true);
+        var coordinates = Action("coordinates", slot: RingSlot.Right);
+
+        var items = new[] { delete, coordinates }.Concat(Enumerable.Range(0, count - 2).Select(i => Action($"a{i}"))).ToArray();
+
+        var ring = RingMenuLayout.Arrange(items);
+
+        var arc = new[] { RingSlot.Left, RingSlot.UpperLeft, RingSlot.Top, RingSlot.UpperRight, RingSlot.Right };
+
+        var used = ring.Places.Select(p => Array.IndexOf(arc, p.Slot)).OrderBy(i => i).ToList();
+
+        Assert.DoesNotContain(-1, used);
+        Assert.Equal(used.Count - 1, used[^1] - used[0]);
+        Assert.Equal(used[0], Array.IndexOf(arc, ring.SlotOf(delete)!.Value));
+        Assert.Equal(used[^1], Array.IndexOf(arc, ring.SlotOf(coordinates)!.Value));
     }
 
     [Fact]
@@ -52,8 +77,9 @@ public class RingMenuLayoutTest
 
         var ring = RingMenuLayout.Arrange(new[] { first, second });
 
-        Assert.Equal(RingSlot.Left, ring.SlotOf(first));
-        Assert.Equal(RingSlot.Top, ring.SlotOf(second));
+        // two buttons: the left end is the top place
+        Assert.Equal(RingSlot.Top, ring.SlotOf(first));
+        Assert.Equal(RingSlot.UpperRight, ring.SlotOf(second));
     }
 
     [Fact]

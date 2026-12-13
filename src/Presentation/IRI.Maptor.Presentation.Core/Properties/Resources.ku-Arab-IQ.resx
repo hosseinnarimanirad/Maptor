@@ -5359,4 +5359,7 @@
   <data name="mapPanel_edit_more" xml:space="preserve">
     <value>زیاتر</value>
   </data>
+  <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
+    <value>دڵنیایت دەتەوێت هێڵەکە لێرەدا دابەش بکەیت؟</value>
+  </data>
 </root>

@@ -8,14 +8,14 @@ namespace IRI.Maptor.Presentation.Wpf.Snapping;
 
 /// <summary>
 /// Shows what an offered change of the edited line would do before it is chosen: a piece that would be added
-/// (an end extended to an edge) as a dashed line, a piece that would be taken away (a trim) as a red band over it.
+/// (an end extended to an edge) as a green dashed line, a piece that would be taken away (a trim) as a red band over it.
 /// It lives on the overlay canvas above the map, takes no mouse input and draws in screen coordinates where it is
 /// told; it does not work out the change.
 /// </summary>
 public sealed class ChangePreview
 {
     private const string LightBrush = "IRI.Maptor.Brushes.OnMap.HandleFill";
-    private const string AddBrush = "MahApps.Brushes.Highlight";
+    private const string AddBrush = "IRI.Maptor.Brushes.Valid";
     private const string RemoveBrush = "IRI.Maptor.Brushes.Invalid";
 
     // frozen: shared by every map, on whatever thread it lives

@@ -5359,4 +5359,7 @@
   <data name="mapPanel_edit_more" xml:space="preserve">
     <value>Ещё</value>
   </data>
+  <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
+    <value>Вы уверены, что хотите разделить линию здесь?</value>
+  </data>
 </root>

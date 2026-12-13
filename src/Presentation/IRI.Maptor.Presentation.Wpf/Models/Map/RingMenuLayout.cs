@@ -76,6 +76,18 @@ public static class RingMenuLayout
     private static readonly RingSlot[] FillOrder =
         [RingSlot.Top, RingSlot.UpperRight, RingSlot.UpperLeft, RingSlot.Right, RingSlot.Left, RingSlot.Bottom];
 
+    // The places used for so many buttons, from left to right: side by side on an arc over the clicked place, never
+    // with an empty place between two buttons; the place under it only for a sixth.
+    private static RingSlot[] WindowFor(int count) => count switch
+    {
+        <= 1 => [RingSlot.Top],
+        2 => [RingSlot.Top, RingSlot.UpperRight],
+        3 => [RingSlot.UpperLeft, RingSlot.Top, RingSlot.UpperRight],
+        4 => [RingSlot.UpperLeft, RingSlot.Top, RingSlot.UpperRight, RingSlot.Right],
+        5 => [RingSlot.Left, RingSlot.UpperLeft, RingSlot.Top, RingSlot.UpperRight, RingSlot.Right],
+        _ => [RingSlot.Left, RingSlot.UpperLeft, RingSlot.Top, RingSlot.UpperRight, RingSlot.Right, RingSlot.Bottom],
+    };
+
     /// <summary>The way from the clicked place to a place, in degrees clockwise from the right (the screen's y is down), left to right.</summary>
     public static double AngleOf(RingSlot slot) => slot switch
     {
@@ -90,8 +102,10 @@ public static class RingMenuLayout
 
     /// <summary>
     /// The buttons of the menu itself: all actions when they fit in six; else the five that come first by
-    /// <see cref="EditMenuItem.Priority"/> and "More" for the rest. An action with a <see cref="EditMenuItem.Slot"/>
-    /// stands there (the first one when two ask for the same); the others take the free places.
+    /// <see cref="EditMenuItem.Priority"/> and "More" for the rest. The buttons stand side by side over the clicked
+    /// place (<see cref="WindowFor"/>). An action with a <see cref="EditMenuItem.Slot"/> of Left stands at the left
+    /// end of them, Right at the right end, another slot where it says when that place is used (the first one when
+    /// two ask for the same); the others take the free places.
     /// </summary>
     public static RingArrangement Arrange(IReadOnlyList<EditMenuItem> items)
     {
@@ -99,14 +113,23 @@ public static class RingMenuLayout
 
         var (shown, overflow) = Split(ranked, SlotCount);
 
-        var free = FillOrder.ToList();
+        var window = WindowFor(shown.Count + (overflow.Count > 0 ? 1 : 0));
+
+        var free = FillOrder.Where(window.Contains).ToList();
 
         var slots = new Dictionary<EditMenuItem, RingSlot>();
 
         foreach (var item in shown)
         {
-            if (item.Slot is { } wanted && free.Remove(wanted))
-                slots[item] = wanted;
+            var wanted = item.Slot switch
+            {
+                RingSlot.Left => window[0],
+                RingSlot.Right => window[^1],
+                var other => other,
+            };
+
+            if (wanted is { } slot && free.Remove(slot))
+                slots[item] = slot;
         }
 
         foreach (var item in shown)

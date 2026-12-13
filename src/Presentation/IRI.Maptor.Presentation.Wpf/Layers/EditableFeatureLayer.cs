@@ -3340,6 +3340,7 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
                 this.RequestRightClickOptions = null;
 
                 this.RequestContinueLine = null;
+                this.RequestConfirmSplit = null;
                 this.RequestPositionOnLine = null;
                 this.RequestSaveChanges = null;
                 this.RequestSelectedLocatableChanged = null;

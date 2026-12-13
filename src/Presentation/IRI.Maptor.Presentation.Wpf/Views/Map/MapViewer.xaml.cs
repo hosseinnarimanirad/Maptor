@@ -3760,9 +3760,27 @@ public partial class MapViewer : NotifiableUserControl
 
         ClearLayer(LayerType.RightClickOption, true);
 
+        // the menus of an edit, above the marks
+        foreach (var menu in this.menuOverlay.Children.OfType<FrameworkElement>().Where(c => c.Tag is LayerTag { LayerType: LayerType.RightClickOption }).ToList())
+            this.menuOverlay.Children.Remove(menu);
+
         // what an option would change is shown only while the option is there
         _changePreview?.Hide();
         _measuredPiece?.Hide();
+    }
+
+    /// <summary>
+    /// A split is not an everyday change: the user is asked first, where the map has a dialog service (a bare map, as
+    /// in the gallery and the checks, has none and splits without asking).
+    /// </summary>
+    private async Task<bool> ConfirmSplitAsync()
+    {
+        if (_presenter?.DialogService is not { } dialogs)
+            return true;
+
+        var message = IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance["mapPanel_edit_confirmSplit"];
+
+        return await dialogs.ShowYesNoDialogAsync(message, Window.GetWindow(this)) == true;
     }
 
     // what "extend to edge" or "trim to edge" would change, while the options that offer it are on the map
@@ -3774,7 +3792,8 @@ public partial class MapViewer : NotifiableUserControl
     /// </summary>
     private void ShowChangePreview(IReadOnlyList<sb.Point> points, bool isRemoval)
     {
-        var hasOptions = this.mapView.Children.OfType<FrameworkElement>().Any(c => c.Tag is LayerTag { LayerType: LayerType.RightClickOption });
+        var hasOptions = this.mapView.Children.OfType<FrameworkElement>().Concat(this.menuOverlay.Children.OfType<FrameworkElement>())
+                                              .Any(c => c.Tag is LayerTag { LayerType: LayerType.RightClickOption });
 
         if (!hasOptions || points is null || points.Count < 2 || this.viewTransform is null)
         {
@@ -3797,7 +3816,7 @@ public partial class MapViewer : NotifiableUserControl
 
     /// <summary>The right-click menu of the edit, while it is on the map (a click or a pan on the map takes it away).</summary>
     public EditMenuView? EditMenuOnMap
-        => _editMenu is { } menu && this.mapView.Children.Contains(menu) ? menu : null;
+        => _editMenu is { } menu && this.menuOverlay.Children.Contains(menu) ? menu : null;
 
     /// <summary>
     /// Puts the menu of an edit beside the pointer: below it to the right, or on the other side where it would
@@ -3853,7 +3872,8 @@ public partial class MapViewer : NotifiableUserControl
 
         _editMenu = view;
 
-        this.mapView.Children.Add(view);
+        // above the marks of the overlay (a trim preview, the edge marker), which are above the map
+        this.menuOverlay.Children.Add(view);
 
         e.Handled = true;
     }
@@ -3862,7 +3882,7 @@ public partial class MapViewer : NotifiableUserControl
 
     /// <summary>The ring menu of the edit, while it is on the map (a click or a pan on the map takes it away).</summary>
     public RingMenuView? RingMenuOnMap
-        => _ringMenu is { } ring && this.mapView.Children.Contains(ring) ? ring : null;
+        => _ringMenu is { } ring && this.menuOverlay.Children.Contains(ring) ? ring : null;
 
     /// <summary>
     /// Puts the ring menu of an edit around the place it is for (the vertex, or the point on the edge), so the place
@@ -3897,7 +3917,8 @@ public partial class MapViewer : NotifiableUserControl
 
         _ringMenu = view;
 
-        this.mapView.Children.Add(view);
+        // above the marks of the overlay (a trim preview, the edge marker), which are above the map
+        this.menuOverlay.Children.Add(view);
 
         e.Handled = true;
     }
@@ -4003,9 +4024,25 @@ public partial class MapViewer : NotifiableUserControl
 
         box.Split = (request, intoFeatures) =>
         {
-            var at = box.HasTyped ? Place(request) : vertex;
+            bool SplitNow()
+            {
+                var at = box.HasTyped ? Place(request) : vertex;
+                return at is not null && ReferenceEquals(CurrentEditingLayer, layer) && layer.TrySplitAt(at, intoFeatures);
+            }
 
-            return at is not null && ReferenceEquals(CurrentEditingLayer, layer) && layer.TrySplitAt(at, intoFeatures);
+            if (layer.RequestConfirmSplit is not { } ask)
+                return SplitNow();
+
+            // asked first, as from the right-click menu: the box stays until the answer, and goes with the split
+            _ = SplitWhenSureAsync();
+
+            return false;
+
+            async Task SplitWhenSureAsync()
+            {
+                if (await ask() && SplitNow() && ReferenceEquals(PositionBoxOnMap, box))
+                    RemoveRightClickOptions();
+            }
         };
 
         box.Closed = () =>
@@ -7534,6 +7571,8 @@ public partial class MapViewer : NotifiableUserControl
         CurrentEditingLayer.RequestRemoveRightClickOptions = this.RemoveRightClickOptions;
 
         CurrentEditingLayer.RequestEditMenu = this.ShowEditMenu;
+
+        CurrentEditingLayer.RequestConfirmSplit = this.ConfirmSplitAsync;
 
         CurrentEditingLayer.RequestContinueLine = BeginContinueLine;
 

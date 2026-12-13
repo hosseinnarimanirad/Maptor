@@ -5510,4 +5510,7 @@
   <data name="mapPanel_edit_more" xml:space="preserve">
     <value>More</value>
   </data>
+  <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
+    <value>Are you sure you want to split the line here?</value>
+  </data>
 </root>

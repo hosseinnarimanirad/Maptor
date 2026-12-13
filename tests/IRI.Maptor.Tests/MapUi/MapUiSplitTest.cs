@@ -69,6 +69,9 @@ public class MapUiSplitTest
 
         host.WaitFor(() => host.Map.CurrentEditingLayer is not null, "the edit did not start");
 
+        // a split is asked about with a dialog first: the checks split without it (one answers the question itself)
+        host.Map.CurrentEditingLayer!.RequestConfirmSplit = null;
+
         host.Pump(300);
 
         return editing;
@@ -168,7 +171,25 @@ public class MapUiSplitTest
             Assert.Single(parts);
             Assert.Equal(2, parts[0].Length);
 
-            // "into features" was used last: now one click on "split here" cuts into features
+            // a split is asked about first (the application asks with a dialog): "no" leaves the line as it was
+            var asked = 0;
+            var answer = false;
+
+            host.Map.CurrentEditingLayer!.RequestConfirmSplit = () => { asked++; return Task.FromResult(answer); };
+
+            host.MoveTo(new WpfPoint(300, 304));
+            host.RightClick();
+
+            EditMenuCheck.Click(host, Resources.mapPanel_edit_split);
+            host.Pump(500);
+
+            Assert.Equal(1, asked);
+            Assert.Null(host.Map.RingMenuOnMap);
+            Assert.Single(Parts(host));
+
+            answer = true;
+
+            // "into features" was used last: now one click on "split here" cuts into features (asked again: yes)
             host.MoveTo(new WpfPoint(300, 304));
             host.RightClick();
 
@@ -182,6 +203,7 @@ public class MapUiSplitTest
             host.Pump(500);
 
             Assert.Null(host.Map.RingMenuOnMap);
+            Assert.Equal(2, asked);
             Assert.Equal(2, host.Map.CurrentEditingLayer!.Pieces.Select(p => p.Feature).Distinct().Count());
 
             CancelEdit(host, editing);
@@ -203,7 +225,7 @@ public class MapUiSplitTest
             host.RightClick();
 
             // around the vertex itself, not where the pointer was, and with no circle: the vertex shows the place.
-            // No Finish and Cancel; delete on the left, the actions over the vertex.
+            // No Finish and Cancel; the buttons side by side over the vertex, delete at the left end.
             var ring = EditMenuCheck.Ring(host);
 
             var centre = EditMenuCheck.Centre(host);
@@ -221,7 +243,7 @@ public class MapUiSplitTest
 
             var onDelete = EditMenuCheck.CentreOf(host, Resources.mapPanel_currentPoint_delete);
 
-            Assert.True(onDelete.X < centre.X - 40 && Math.Abs(onDelete.Y - centre.Y) < 3, "delete is not on the left");
+            Assert.True(onDelete.X < centre.X - 20 && EditMenuCheck.Texts(host).All(t => EditMenuCheck.CentreOf(host, t).X >= onDelete.X - 0.5), "delete is not at the left end");
             Assert.True(EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_split).Y < centre.Y - 40, "split here is not over the vertex");
 
             host.Snapshot("ring-vertex");

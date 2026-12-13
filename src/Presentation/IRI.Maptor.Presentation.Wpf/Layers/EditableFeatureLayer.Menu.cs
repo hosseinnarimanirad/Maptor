@@ -79,7 +79,7 @@ public partial class EditableFeatureLayer
             items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_positionOnLine, Icon(PackIconMaterialKind.Ruler), () => position(locateable)) { Priority = ActionPriority });
 
         if (!isLineEnd && CanSplitAt(locateable))
-            items.Add(SplitItem(intoFeatures => TrySplitAt(locateable, intoFeatures)));
+            items.Add(SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(locateable, intoFeatures))));
 
         items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_delete, Icon(PackIconMaterialKind.TrashCanOutline), () => TryDeleteVertex(locateable))
         {
@@ -138,14 +138,14 @@ public partial class EditableFeatureLayer
         {
             // on the edge at the place the menu was opened for; the new point can be placed by a distance along
             // the line straight away
-            items.Add(new EditMenuItem(Texts.map_draw_addPoint, Icon(PackIconMaterialKind.VectorPolylinePlus), () =>
+            items.Add(new EditMenuItem(Texts.map_draw_addPoint, Icon(PackIconMaterialKind.VectorPointPlus), () =>
             {
                 if (InsertVertex(edge, edge.Point) is { } added)
                     RequestPositionOnLine?.Invoke(added);
             }) { Priority = ActionPriority });
 
             if (CanSplitAt(edge))
-                items.Add(SplitItem(intoFeatures => TrySplitAt(edge, intoFeatures)));
+                items.Add(SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(edge, intoFeatures))));
 
             if (trim is not null)
                 items.Add(new EditMenuItem(Texts.mapPanel_edit_trimToEdge, Icon(PackIconMaterialKind.ContentCut), () => TryTrimToEdge(edge, trim)) { Priority = ActionPriority });
@@ -163,6 +163,27 @@ public partial class EditableFeatureLayer
             RequestPreviewChange?.Invoke(trim.Removed, true);
 
         return true;
+    }
+
+    /// <summary>
+    /// Asked before a split from the right-click menu runs, as a split is not an everyday change: true to go on.
+    /// None (a bare map): the split runs without asking.
+    /// </summary>
+    public Func<Task<bool>>? RequestConfirmSplit;
+
+    private async void SplitWhenSure(Func<bool> split)
+    {
+        try
+        {
+            if (RequestConfirmSplit is { } ask && !await ask())
+                return;
+
+            split();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.Print($"EditableFeatureLayer; split failed: {ex}");
+        }
     }
 
     // "split here" groups the two ways to cut: the line stays one feature and gains a part, or its two sides become

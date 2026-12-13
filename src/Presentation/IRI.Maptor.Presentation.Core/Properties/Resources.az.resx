@@ -5359,4 +5359,7 @@
   <data name="mapPanel_edit_more" xml:space="preserve">
     <value>Daha çox</value>
   </data>
+  <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
+    <value>Xətti burada bölmək istədiyinizə əminsiniz?</value>
+  </data>
 </root>
