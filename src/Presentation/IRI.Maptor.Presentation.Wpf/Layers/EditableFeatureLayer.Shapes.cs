@@ -426,6 +426,13 @@ public partial class EditableFeatureLayer
         return true;
     }
 
+    /// <summary>
+    /// Set by the map: hands over the line being drawn in the edit, if there is one. Null when no line is drawn,
+    /// true when it made a change, false when it made none (the map says why). <see cref="FinishEditing"/> asks it
+    /// first, so Finish in the sketch bar completes the line instead of ending the edit without it.
+    /// </summary>
+    public Func<bool?>? RequestFinishEditSketch;
+
     private bool _handlesIgnoreClicks;
 
     /// <summary>

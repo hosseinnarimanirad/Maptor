@@ -8116,6 +8116,8 @@ public partial class MapViewer : NotifiableUserControl
 
         CurrentEditingLayer.RequestEditSketch = BeginEditSketch;
 
+        CurrentEditingLayer.RequestFinishEditSketch = () => IsEditSketching ? FinishEditSketch() : null;
+
         // trim and extend go to the edges snapping knows in the view, whether snapping is switched on or not
         CurrentEditingLayer.RequestTrimExtendTargets = () => _snapper?.EdgesInView();
 

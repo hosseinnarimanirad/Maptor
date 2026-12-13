@@ -2613,6 +2613,11 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
     public void FinishEditing()
     {
+        // a line still being drawn in the edit (cut, reshape, hole, part) is handed over first, and the edit goes on:
+        // Finish would otherwise end the edit without it
+        if (RequestFinishEditSketch?.Invoke() is not null)
+            return;
+
         RemoveMapOptions();
 
         _webMercatorGeometry.ClearEmptyGeometries();
@@ -3346,6 +3351,7 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
                 this.RequestContinueLine = null;
                 this.RequestEditSketch = null;
+                this.RequestFinishEditSketch = null;
                 this.RequestConfirmSplit = null;
                 this.RequestPositionOnLine = null;
                 this.RequestSaveChanges = null;

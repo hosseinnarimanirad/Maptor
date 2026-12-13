@@ -57,6 +57,23 @@ public class MapUiShapesTest
         return editing;
     }
 
+    private static Task<Response<Geometry<Point>>> StartLineEdit(MapUiHost host, params WpfPoint[] line)
+    {
+        host.ViewModel.SketchBar.Snapping.IsEnabled = false;
+
+        EditMenuDefaults.Session.Clear();
+
+        var geometry = Geometry<Point>.Create(line.Select(host.ToMap).ToList(), GeometryType.LineString, SridHelper.WebMercator);
+
+        var editing = host.ViewModel.EditAsync(geometry, null, new GeometryEditSubject("lines", null) { CanSplit = true });
+
+        host.WaitFor(() => host.Map.CurrentEditingLayer is not null, "the edit did not start");
+
+        host.Pump(300);
+
+        return editing;
+    }
+
     private static void CancelEdit(MapUiHost host, Task<Response<Geometry<Point>>> editing)
     {
         host.Map.CurrentEditingLayer?.CancelEditingCommand.Execute(null);
@@ -192,6 +209,52 @@ public class MapUiShapesTest
             Assert.Equal(2, Layer(host).PartCount);
 
             CancelEdit(host, editing);
+        }, Plain);
+    }
+
+    [Fact]
+    public void APolylineReshaped_ThenFinishInTheSketchBar_TakesTheNewWay_AndTheEditGoesOn()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            var editing = StartLineEdit(host, new WpfPoint(200, 300), new WpfPoint(400, 300), new WpfPoint(600, 300));
+
+            host.MoveTo(new WpfPoint(300, 303));
+            host.RightClick();
+
+            EditMenuCheck.Click(host, Resources.mapPanel_edit_reshape);
+            host.Pump(400);
+
+            Assert.Equal(EditSketchKind.Reshape, host.Map.EditSketchOnMap);
+
+            host.Click(new WpfPoint(350, 200));
+            host.Click(new WpfPoint(500, 200));
+
+            host.Snapshot("line-reshape-drawn");
+
+            // Finish of the sketch bar, as the user pressed it
+            Layer(host).FinishEditingCommand.Execute(null);
+            host.Pump(400);
+
+            Assert.Null(host.Map.EditSketchOnMap);
+            Assert.NotNull(host.Map.CurrentEditingLayer);
+            Assert.False(editing.IsCompleted);
+
+            var points = Layer(host).GetLastGeometry().Points.Select(host.OnMap).ToList();
+
+            Assert.Contains(points, p => System.Math.Abs(p.X - 500) < 2 && System.Math.Abs(p.Y - 200) < 2);
+
+            host.Snapshot("line-reshape-done");
+
+            // a second Finish ends the edit, with the new way
+            Layer(host).FinishEditingCommand.Execute(null);
+
+            var result = host.Await(editing, "the edit did not finish");
+
+            Assert.Contains(result.Result!.Points.Select(host.OnMap), p => System.Math.Abs(p.X - 500) < 2 && System.Math.Abs(p.Y - 200) < 2);
         }, Plain);
     }
 
