@@ -259,6 +259,57 @@ public class MapUiShapesTest
     }
 
     [Fact]
+    public void AnInnerVertexOfAPolyline_OffersReshapeInOneClick_AndTheNewWayEndsBackOnTheLine()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            var editing = StartLineEdit(host, new WpfPoint(200, 300), new WpfPoint(400, 300), new WpfPoint(600, 300));
+
+            // an end of the line: no reshape there (continue line draws on)
+            host.MoveTo(new WpfPoint(200, 300));
+            host.RightClick();
+
+            Assert.DoesNotContain(Resources.mapPanel_edit_reshape, EditMenuCheck.Texts(host));
+
+            host.Press(Key.Escape);
+            host.Pump(200);
+
+            host.MoveTo(new WpfPoint(400, 300));
+            host.RightClick();
+
+            Assert.Contains(Resources.mapPanel_edit_reshape, EditMenuCheck.Texts(host));
+
+            host.Snapshot("line-vertex-ring");
+
+            EditMenuCheck.Click(host, Resources.mapPanel_edit_reshape);
+            host.Pump(400);
+
+            Assert.Equal(EditSketchKind.Reshape, host.Map.EditSketchOnMap);
+
+            host.Click(new WpfPoint(450, 220));
+
+            // back on the line: done
+            host.Click(new WpfPoint(520, 302));
+            host.Pump(400);
+
+            Assert.Null(host.Map.EditSketchOnMap);
+
+            var points = Layer(host).GetLastGeometry().Points.Select(host.OnMap).ToList();
+
+            Assert.Contains(points, p => System.Math.Abs(p.X - 450) < 2 && System.Math.Abs(p.Y - 220) < 2);
+            Assert.Equal(200, points[0].X, 1);
+            Assert.Equal(600, points[^1].X, 1);
+
+            host.Snapshot("line-vertex-reshape");
+
+            CancelEdit(host, editing);
+        }, Plain);
+    }
+
+    [Fact]
     public void AReshape_AddsTheNewWay_ShowingWhatItAddsWhileDrawn_AndCtrlZTakesItBack()
     {
         if (!MapUiHost.IsEnabled)

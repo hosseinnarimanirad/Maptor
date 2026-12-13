@@ -106,18 +106,15 @@ public partial class EditableFeatureLayer
             Slot = RingSlot.Left,
         });
 
-        // a polygon's corner: a cut or a new stretch of its outline can start here, as from an edge (lines keep their
-        // vertex ring as it is: it has no room left)
-        if (HasArea)
-        {
-            var corner = new Point(locateable.X, locateable.Y);
+        // a polygon's corner: a cut or a new stretch of its outline can start here, as from an edge; a line's inner
+        // vertex: a new stretch (an end of a line has "continue line" for drawing on, and no room left)
+        var here = new Point(locateable.X, locateable.Y);
 
-            if (CanCutPolygons)
-                items.Add(CutItem(corner));
+        if (HasArea && CanCutPolygons)
+            items.Add(CutItem(here));
 
-            if (CanReshape)
-                items.Add(ReshapeItem(corner));
-        }
+        if (CanReshape && (HasArea || !isLineEnd))
+            items.Add(ReshapeItem(here));
 
         var display = new EditMenuItem(Texts.mapPanel_currentPoint_displayCoordinate, Icon(PackIconMaterialKind.AxisArrowInfo), () => ToggleCoordinateLabel(point, locateable)) { Id = "edit.coordinates.display" };
 
