@@ -5386,4 +5386,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0} : cliquer pour fusionner</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>Découper le polygone</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>Découper en parties</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>Découper en entités</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>Remodeler</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>Supprimer le trou</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>Ajouter un trou</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>Ajouter une partie</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>Cliquez à travers le polygone · un clic sur son bord termine · Échap annule</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>Cliquez un nouveau tracé · un clic sur le contour ou Entrée termine · Échap annule</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>Cliquez les coins du trou · un clic sur le premier point termine · Échap annule</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>Cliquez les points de la nouvelle partie · Entrée termine · Échap annule</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>Cette ligne ne découpe rien : elle doit traverser le polygone</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>Pas de nouvelle forme : commencez et finissez sur le contour, sans le croiser</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>Un trou doit se trouver dans un polygone sans croiser ses bords</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>Une nouvelle partie doit se trouver hors des polygones sans en croiser aucun</value>
+  </data>
 </root>

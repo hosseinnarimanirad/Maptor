@@ -167,6 +167,12 @@
         <Paragraph>Ends are joined only where they are at exactly the same point; lines that do not touch become parts of one multi-line. To repair a line split by mistake, merge its pieces: the line comes back whole. Polygons cannot be merged yet.</Paragraph>
     </Section>
 
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Cutting and reshaping polygons, holes and parts</Paragraph>
+    <Paragraph><Bold>Cut polygon.</Bold> Right-click an edge of the polygon where the cut should start and choose <Bold>Cut polygon</Bold>, then <Bold>Cut into parts</Bold> or <Bold>Cut into features</Bold>. Click across the polygon; a click on its edge again ends the cut. While you draw, the pieces it would make are tinted. Cut into features, the biggest piece keeps the ID and each new piece shows a tag; click a tag to give the ID to that piece.</Paragraph>
+    <Paragraph><Bold>Reshape.</Bold> Right-click an edge of a polygon or a line and choose <Bold>Reshape</Bold>, then click the new way and end it with a click on the outline. The new way takes the place of the stretch between where it starts and ends. On a polygon, what it adds is shown in green and what it takes off in red; the bigger of the two shapes it could make is kept.</Paragraph>
+    <Paragraph><Bold>Holes and parts.</Bold> <Bold>Add hole</Bold> and <Bold>Add part</Bold> on the <Bold>Multi part</Bold> tab let you draw a hole inside a polygon, or a new part beside the shape; a click on the first point closes the ring. Right-click the edge of a hole and choose <Bold>Delete hole</Bold> to fill it.</Paragraph>
+    <Paragraph>While you draw any of these lines, points snap and the guides work as in a drawing; <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Backspace</Span> takes back the last point, <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Enter</Span> ends, and <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Esc</Span> or a right click leaves it with no change. If a line makes nothing (a cut that does not get across, a hole outside the polygon), a note says why and you can go on drawing.</Paragraph>
+
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Keys</Paragraph>
     <Table>
         <Table.Columns>

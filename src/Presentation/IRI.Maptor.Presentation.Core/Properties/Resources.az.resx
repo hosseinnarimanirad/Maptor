@@ -5386,4 +5386,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}: birləşdirmək üçün klikləyin</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>Poliqonu kəs</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>Hissələrə kəs</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>Obyektlərə kəs</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>Formanı dəyiş</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>Boşluğu sil</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>Boşluq əlavə et</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>Hissə əlavə et</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>Poliqonun üzərindən klikləyin · kənarına klik bitirir · Esc ləğv edir</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>Yeni yolu klikləyin · sərhədə klik və ya Enter bitirir · Esc ləğv edir</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>Boşluğun künclərini klikləyin · ilk nöqtəyə klik bitirir · Esc ləğv edir</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>Yeni hissənin nöqtələrini klikləyin · Enter bitirir · Esc ləğv edir</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>Bu xətt heç nəyi kəsmir: poliqonu keçməlidir</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>Yeni forma yoxdur: sərhəddə başlayıb bitirin, onu kəsmədən</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>Boşluq poliqonun içində olmalı və heç bir kənarını kəsməməlidir</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>Yeni hissə poliqonlardan kənarda olmalı və heç birini kəsməməlidir</value>
+  </data>
 </root>

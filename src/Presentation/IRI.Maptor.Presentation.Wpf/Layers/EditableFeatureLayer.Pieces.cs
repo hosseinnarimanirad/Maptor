@@ -31,6 +31,9 @@ namespace IRI.Maptor.Presentation.Wpf.Layers;
 //
 // The parts no cut into features has touched belong to the feature that keeps the ID, whichever it is. What is
 // decided here is left in the options (EditableFeatureLayerOptions.PartFeatures) for whoever started the edit.
+//
+// A polygon is cut the same way (EditableFeatureLayer.Shapes.cs). Its parts are its rings, so all the rings of one
+// polygon are always in one feature: whatever is done to a part here is done to every ring of its polygon.
 public partial class EditableFeatureLayer
 {
     private static readonly string[] PieceBrushKeys =
@@ -101,7 +104,21 @@ public partial class EditableFeatureLayer
         => _pieceTagLayer ??= new SpecialPointLayer("#piece tags", new List<Locateable>(), 1, ScaleInterval.All, _edgeLabelLayer.Type) { AlwaysTop = true, IsMovable = false };
 
     // true in an edit that may give more than one feature back
-    private bool CanHavePieces => _canSplit && !Options.IsMeasureMode && _webMercatorGeometry is { Type: GeometryType.MultiLineString };
+    private bool CanHavePieces => _canSplit && !Options.IsMeasureMode && _webMercatorGeometry is { Type: GeometryType.MultiLineString or GeometryType.MultiPolygon };
+
+    // the parts that go together: every ring of the polygon of a part, or the part alone (a line)
+    private IReadOnlyList<int> PartsWith(int part)
+    {
+        if (_webMercatorGeometry is not { Type: GeometryType.MultiPolygon or GeometryType.Polygon })
+            return new[] { part };
+
+        var (polygon, _) = RingOf(part);
+
+        return Enumerable.Range(0, _parts.Count).Where(p => RingOf(p).Polygon == polygon).ToList();
+    }
+
+    // how many things can be a feature: polygons, or the parts of a line
+    private int UnitCount => _webMercatorGeometry is { Type: GeometryType.MultiPolygon, Geometries: { } polygons } ? polygons.Count : _parts.Count;
 
     // the feature a part belongs to: an untouched part goes with the one that keeps the ID
     private int FeatureOf(int part) => _partFeatures[part] == 0 ? _keeperFeature : _partFeatures[part];
@@ -154,10 +171,15 @@ public partial class EditableFeatureLayer
 
         var feature = FeatureOf(partIndex);
 
-        if (Enumerable.Range(0, _parts.Count).Count(i => FeatureOf(i) == feature) < 2)
+        var together = PartsWith(partIndex);
+
+        if (Enumerable.Range(0, _parts.Count).Count(i => FeatureOf(i) == feature) <= together.Count)
             return false;
 
-        _partFeatures[partIndex] = _nextFeature++;
+        var fresh = _nextFeature++;
+
+        foreach (var part in together)
+            _partFeatures[part] = fresh;
 
         ShowPieces();
 
@@ -170,7 +192,8 @@ public partial class EditableFeatureLayer
         if (Pieces.Count == 0 || partIndex < 0 || partIndex >= _parts.Count || FeatureOf(partIndex) == _keeperFeature)
             return false;
 
-        _partFeatures[partIndex] = 0;
+        foreach (var part in PartsWith(partIndex))
+            _partFeatures[part] = 0;
 
         ShowPieces();
 
@@ -179,7 +202,7 @@ public partial class EditableFeatureLayer
 
     /// <summary>True when the parts of the line are not each a feature of its own yet, in an edit that may give several features back.</summary>
     public bool CanSeparateAllParts
-        => CanHavePieces && _parts.Count >= 2 && Pieces.Select(p => p.Feature).Distinct().Count() < _parts.Count;
+        => CanHavePieces && UnitCount >= 2 && Pieces.Select(p => p.Feature).Distinct().Count() < UnitCount;
 
     /// <summary>
     /// Makes every part of the line a feature of its own, with no cut: the longest keeps the ID (or the part that
@@ -196,8 +219,17 @@ public partial class EditableFeatureLayer
             ? KeeperPartIndex
             : Enumerable.Range(0, _parts.Count).OrderByDescending(i => LengthOf(_parts[i].Geometry.Points)).First();
 
+        var featureOfUnit = new Dictionary<int, int>();
+
         for (int i = 0; i < _partFeatures.Count; i++)
-            _partFeatures[i] = _nextFeature++;
+        {
+            var unit = PartsWith(i)[0];
+
+            if (!featureOfUnit.TryGetValue(unit, out var feature))
+                featureOfUnit[unit] = feature = _nextFeature++;
+
+            _partFeatures[i] = feature;
+        }
 
         _keeperFeature = _partFeatures[keeper];
 
@@ -356,11 +388,15 @@ public partial class EditableFeatureLayer
             Pieces = MakePieces(features);
         }
 
-        Options.PartFeatures = Pieces.Select(p => p.Feature).ToList();
+        // in the order of the parts of the geometry the edit gives back (for a polygon, its rings as GetLastGeometry
+        // puts them: the polygons by size)
+        var order = Pieces.Count == 0 ? [] : PartsInResultOrder();
+
+        Options.PartFeatures = order.Select(i => Pieces[i].Feature).ToList();
 
         // the colour each part has on the map, for a caller that gives the new features that colour
-        Options.PartColors = Pieces
-            .Select(p => (System.Windows.Application.Current?.TryFindResource(p.BrushKey) as SolidColorBrush)?.Color)
+        Options.PartColors = order
+            .Select(i => (System.Windows.Application.Current?.TryFindResource(Pieces[i].BrushKey) as SolidColorBrush)?.Color)
             .ToList();
 
         RebuildPieceTags();
@@ -425,6 +461,27 @@ public partial class EditableFeatureLayer
 
         var paths = new List<Path>(Pieces.Count);
 
+        // a polygon is tinted inside too: all its rings in one figure set, so a hole stays clear
+        if (HasArea)
+        {
+            foreach (var polygon in Pieces.GroupBy(p => RingOf(p.Part).Polygon))
+            {
+                var figures = polygon
+                    .Where(p => p.Part < _parts.Count && _parts[p.Part].Figure is var figure && figure >= 0 && figure < _pathGeometry.Figures.Count)
+                    .Select(p => _pathGeometry.Figures[_parts[p.Part].Figure])
+                    .ToList();
+
+                if (figures.Count == 0)
+                    continue;
+
+                var fill = new Path { Data = new PathGeometry(figures) { FillRule = FillRule.EvenOdd }, Opacity = .18, IsHitTestVisible = false };
+
+                fill.SetResourceReference(Shape.FillProperty, polygon.First().BrushKey);
+
+                paths.Add(fill);
+            }
+        }
+
         foreach (var piece in Pieces)
         {
             if (piece.Part >= _parts.Count)
@@ -464,10 +521,11 @@ public partial class EditableFeatureLayer
         {
             var piece = feature.OrderByDescending(p => LengthOf(_parts[p.Part].Geometry.Points)).First();
 
-            if (MiddleOf(_parts[piece.Part].Geometry.Points) is not { } middle)
+            if (TagPlaceOf(piece.Part) is not { } middle)
                 continue;
 
-            var count = feature.Count();
+            // the parts of a line; the polygons (not their rings) of a polygon
+            var count = HasArea ? feature.Select(p => RingOf(p.Part).Polygon).Distinct().Count() : feature.Count();
 
             var text = count > 1
                 ? $"{piece.Text} · {string.Format(CultureInfo.InvariantCulture, LocalizationManager.Instance["mapPanel_edit_pieceParts"], count)}"
@@ -492,7 +550,7 @@ public partial class EditableFeatureLayer
 
         foreach (var item in _pieceTagLayer.Items.OfType<PieceTagItem>())
         {
-            if (item.Part < _parts.Count && MiddleOf(_parts[item.Part].Geometry.Points) is { } middle)
+            if (item.Part < _parts.Count && TagPlaceOf(item.Part) is { } middle)
             {
                 item.X = middle.X;
                 item.Y = middle.Y;
@@ -508,7 +566,70 @@ public partial class EditableFeatureLayer
 
     #endregion
 
+    // the parts in the order of the geometry the edit gives back: the same for lines; for a multipolygon, its rings
+    // as GetLastGeometry groups them again (the same ring objects, the polygons by size)
+    private List<int> PartsInResultOrder()
+    {
+        var identity = Enumerable.Range(0, _parts.Count).ToList();
+
+        if (_webMercatorGeometry?.Type != GeometryType.MultiPolygon || GetLastGeometry() is not { Geometries: { } polygons })
+            return identity;
+
+        var rings = polygons.SelectMany(p => p.Geometries ?? new List<Geometry>()).ToList();
+
+        var order = rings.Select(ring => _parts.FindIndex(part => ReferenceEquals(part.Geometry, ring))).ToList();
+
+        // anything not matched: as the parts are
+        return order.Count == _parts.Count && order.All(i => i >= 0) && order.Distinct().Count() == order.Count ? order : identity;
+    }
+
     // ---------------------------------------------------------------- the maths of a part
+
+    // where the tag of a part goes: half way along a line; inside a ring, at its centre when that is inside
+    private Point? TagPlaceOf(int part)
+    {
+        var points = _parts[part].Geometry.Points;
+
+        if (!HasArea || points is not { Count: >= 3 })
+            return MiddleOf(points);
+
+        double area = 0, x = 0, y = 0;
+
+        for (int i = 0; i < points.Count; i++)
+        {
+            var p = points[i];
+            var q = points[(i + 1) % points.Count];
+
+            var cross = p.X * q.Y - q.X * p.Y;
+
+            area += cross;
+            x += (p.X + q.X) * cross;
+            y += (p.Y + q.Y) * cross;
+        }
+
+        if (area == 0)
+            return MiddleOf(points);
+
+        var centre = new Point(x / (3 * area), y / (3 * area));
+
+        return IsInsideRing(points, centre) ? centre : MiddleOf(points);
+    }
+
+    private static bool IsInsideRing(IReadOnlyList<Point> ring, Point point)
+    {
+        var inside = false;
+
+        for (int i = 0, j = ring.Count - 1; i < ring.Count; j = i++)
+        {
+            if ((ring[i].Y > point.Y) != (ring[j].Y > point.Y) &&
+                point.X < (ring[j].X - ring[i].X) * (point.Y - ring[i].Y) / (ring[j].Y - ring[i].Y) + ring[i].X)
+            {
+                inside = !inside;
+            }
+        }
+
+        return inside;
+    }
 
     private static double LengthOf(IReadOnlyList<Point>? points)
     {

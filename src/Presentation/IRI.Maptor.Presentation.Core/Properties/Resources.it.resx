@@ -5386,4 +5386,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}: clic per unire</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>Taglia poligono</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>Taglia in parti</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>Taglia in elementi</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>Rimodella</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>Elimina buco</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>Aggiungi buco</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>Aggiungi parte</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>Fai clic attraverso il poligono · un clic sul bordo termina · Esc annulla</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>Fai clic su un nuovo tracciato · un clic sul contorno o Invio termina · Esc annulla</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>Fai clic sugli angoli del buco · un clic sul primo punto termina · Esc annulla</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>Fai clic sui punti della nuova parte · Invio termina · Esc annulla</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>Questa linea non taglia nulla: deve attraversare il poligono</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>Nessuna nuova forma: inizia e finisci sul contorno, senza attraversarlo</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>Un buco deve stare dentro un poligono senza attraversarne i bordi</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>Una nuova parte deve stare fuori dai poligoni senza attraversarne nessuno</value>
+  </data>
 </root>

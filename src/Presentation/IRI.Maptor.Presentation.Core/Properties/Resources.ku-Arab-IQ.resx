@@ -5386,4 +5386,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}: کلیک بکە بۆ تێکەڵکردن</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>بڕینی فرەگۆشە</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>بڕین بۆ بەشەکان</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>بڕین بۆ تایبەتمەندییەکان</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>گۆڕینی شێوە</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>سڕینەوەی کون</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>زیادکردنی کون</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>زیادکردنی بەش</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>بە ناو فرەگۆشەکەدا کلیک بکە · کلیک لەسەر لێوارەکەی کۆتایی پێدەهێنێت · Esc هەڵوەشاندنەوە</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>ڕێگایەکی نوێ کلیک بکە · کلیک لەسەر سنوور یان Enter کۆتایی پێدەهێنێت · Esc هەڵوەشاندنەوە</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>گۆشەکانی کونەکە کلیک بکە · کلیک لەسەر خاڵی یەکەم کۆتایی پێدەهێنێت · Esc هەڵوەشاندنەوە</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>خاڵەکانی بەشی نوێ کلیک بکە · Enter کۆتایی پێدەهێنێت · Esc هەڵوەشاندنەوە</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>ئەم هێڵە هیچ نابڕێت: دەبێت بە ناو فرەگۆشەکەدا تێپەڕێت</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>شێوەی نوێ نییە: لەسەر سنوور دەست پێبکە و کۆتایی پێبهێنە، بێ ئەوەی بیبڕیت</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>کون دەبێت لە ناو فرەگۆشەیەکدا بێت و هیچ لێوارێکی نەبڕێت</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>بەشی نوێ دەبێت لە دەرەوەی فرەگۆشەکان بێت و هیچیان نەبڕێت</value>
+  </data>
 </root>

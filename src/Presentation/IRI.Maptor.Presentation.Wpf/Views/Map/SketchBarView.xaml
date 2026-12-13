@@ -653,6 +653,19 @@
                         <!--the whole line at once, with no cut: every part a feature of its own, or back to one feature.
                             Each shows only while it has something to do, so nothing is here for an ordinary edit
                             of a single line.-->
+                        <!--a hole drawn into a polygon, a part drawn beside the shape: the map lets the user draw it
+                            (EditableFeatureLayer.Shapes.cs); a hole only in a polygon-->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,0"
+                                    Visibility="{Binding CanInsertVertices, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}">
+                            <Button x:Name="addHole" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+                                    Content="{Binding [mapPanel_currentPart_addHole], Source={StaticResource Localization}}"
+                                    Command="{Binding AddHoleCommand}"
+                                    Visibility="{Binding HasArea, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}"/>
+                            <Button x:Name="addPart" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="6,0,0,0"
+                                    Content="{Binding [mapPanel_currentPart_addPart], Source={StaticResource Localization}}"
+                                    Command="{Binding AddPartCommand}"/>
+                        </StackPanel>
+
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,2">
                             <Button x:Name="separateAllParts" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
                                     Content="{Binding [mapPanel_currentPart_eachPartFeature], Source={StaticResource Localization}}"

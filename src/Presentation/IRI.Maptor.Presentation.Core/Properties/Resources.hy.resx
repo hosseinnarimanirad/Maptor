@@ -5386,4 +5386,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}՝ սեղմեք միավորելու համար</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>Կտրել բազմանկյունը</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>Կտրել մասերի</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>Կտրել օբյեկտների</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>Վերաձևել</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>Ջնջել անցքը</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>Ավելացնել անցք</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>Ավելացնել մաս</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>Սեղմեք բազմանկյան միջով · սեղմումը եզրին ավարտում է · Esc՝ չեղարկել</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>Սեղմեք նոր ուղի · սեղմումը եզրագծին կամ Enter-ը ավարտում է · Esc՝ չեղարկել</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>Սեղմեք անցքի անկյունները · սեղմումը առաջին կետին ավարտում է · Esc՝ չեղարկել</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>Սեղմեք նոր մասի կետերը · Enter-ը ավարտում է · Esc՝ չեղարկել</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>Այս գիծը ոչինչ չի կտրում. այն պետք է անցնի բազմանկյան միջով</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>Նոր ձև չկա. սկսեք և ավարտեք եզրագծի վրա՝ առանց այն հատելու</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>Անցքը պետք է լինի բազմանկյան ներսում և չհատի նրա եզրերը</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>Նոր մասը պետք է լինի բազմանկյուններից դուրս և չհատի դրանցից ոչ մեկը</value>
+  </data>
 </root>

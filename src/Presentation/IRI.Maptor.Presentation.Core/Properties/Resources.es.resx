@@ -5386,4 +5386,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}: clic para combinar</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>Cortar polígono</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>Cortar en partes</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>Cortar en entidades</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>Remodelar</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>Eliminar hueco</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>Añadir hueco</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>Añadir parte</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>Haga clic a través del polígono · un clic en su borde termina · Esc cancela</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>Haga clic en un nuevo trazado · un clic en el contorno o Enter termina · Esc cancela</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>Haga clic en las esquinas del hueco · un clic en el primer punto termina · Esc cancela</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>Haga clic en los puntos de la nueva parte · Enter termina · Esc cancela</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>Esta línea no corta nada: debe atravesar el polígono</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>Sin forma nueva: empiece y termine en el contorno, sin cruzarlo</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>Un hueco debe quedar dentro de un polígono sin cruzar ninguno de sus bordes</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>Una parte nueva debe quedar fuera de los polígonos sin cruzar ninguno</value>
+  </data>
 </root>

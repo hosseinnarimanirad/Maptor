@@ -21,8 +21,7 @@ public sealed class DrawingPickMarks
 
     private readonly Canvas _overlay;
 
-    private readonly Border _note;
-    private readonly TextBlock _noteText;
+    private readonly MapNote _note;
 
     private readonly Border _pill;
     private readonly TextBlock _pillText;
@@ -34,18 +33,7 @@ public sealed class DrawingPickMarks
     {
         _overlay = overlay;
 
-        _noteText = new TextBlock { FontSize = 12, Foreground = Brushes.White };
-        _noteText.SetResourceReference(TextBlock.FontFamilyProperty, "iranSans");
-
-        _note = new Border
-        {
-            Child = _noteText,
-            Padding = new Thickness(12, 4, 12, 5),
-            CornerRadius = new CornerRadius(13),
-            Background = new SolidColorBrush(Color.FromArgb(0xE0, 0x1F, 0x29, 0x37)),
-            IsHitTestVisible = false,
-            Visibility = Visibility.Collapsed,
-        };
+        _note = new MapNote(overlay);
 
         _pillText = new TextBlock { FontSize = 11.5 };
         _pillText.SetResourceReference(TextBlock.FontFamilyProperty, "iranSans");
@@ -62,23 +50,11 @@ public sealed class DrawingPickMarks
 
         _pill.SetResourceReference(Border.BackgroundProperty, LightBrush);
 
-        overlay.Children.Add(_note);
         overlay.Children.Add(_pill);
     }
 
     /// <summary>Shows the note at the top middle of the overlay.</summary>
-    public void ShowNote(string text, FlowDirection direction)
-    {
-        _noteText.Text = text;
-        _noteText.FlowDirection = direction;
-
-        _note.Visibility = Visibility.Visible;
-
-        _note.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-
-        Canvas.SetLeft(_note, System.Math.Max(4, (_overlay.ActualWidth - _note.DesiredSize.Width) / 2));
-        Canvas.SetTop(_note, 10);
-    }
+    public void ShowNote(string text, FlowDirection direction) => _note.Show(text, direction);
 
     /// <summary>Lights the drawing whose parts are <paramref name="parts"/> (on the overlay) and puts its pill beside <paramref name="pointer"/>.</summary>
     public void ShowLit(IReadOnlyList<IReadOnlyList<Point>> parts, Color colour, string label, Point pointer, FlowDirection direction)
@@ -136,12 +112,12 @@ public sealed class DrawingPickMarks
     {
         HideLit();
 
-        _note.Visibility = Visibility.Collapsed;
+        _note.Hide();
     }
 
     /// <summary>The pill's text while a drawing is lit, else null; for tests.</summary>
     public string? LitLabel { get; private set; }
 
     /// <summary>True while the note is shown; for tests.</summary>
-    public bool IsNoteShown => _note.Visibility == Visibility.Visible;
+    public bool IsNoteShown => _note.IsShown;
 }

@@ -5386,4 +5386,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}：单击以合并</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>切割多边形</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>切割为部分</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>切割为要素</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>重塑</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>删除孔洞</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>添加孔洞</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>添加部分</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>在多边形上点击穿过 · 点击其边结束 · Esc 取消</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>点击新的路径 · 点击轮廓或按 Enter 结束 · Esc 取消</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>点击孔洞的角点 · 点击第一个点结束 · Esc 取消</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>点击新部分的点 · 按 Enter 结束 · Esc 取消</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>这条线没有切割任何东西：它必须穿过多边形</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>没有新形状：请在轮廓上开始和结束，且不要穿过它</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>孔洞必须位于多边形内部，且不与其任何边相交</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>新部分必须位于多边形之外，且不与任何多边形相交</value>
+  </data>
 </root>

@@ -5386,4 +5386,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}: मिलाने के लिए क्लिक करें</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>बहुभुज काटें</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>भागों में काटें</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>फ़ीचरों में काटें</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>आकार बदलें</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>छेद हटाएँ</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>छेद जोड़ें</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>भाग जोड़ें</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>बहुभुज के आर-पार क्लिक करें · उसके किनारे पर क्लिक से समाप्त · Esc से रद्द</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>नया रास्ता क्लिक करें · रूपरेखा पर क्लिक या Enter से समाप्त · Esc से रद्द</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>छेद के कोने क्लिक करें · पहले बिंदु पर क्लिक से समाप्त · Esc से रद्द</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>नए भाग के बिंदु क्लिक करें · Enter से समाप्त · Esc से रद्द</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>यह रेखा कुछ नहीं काटती: इसे बहुभुज के पार जाना होगा</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>कोई नया आकार नहीं: रूपरेखा पर शुरू और खत्म करें, उसे काटे बिना</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>छेद किसी बहुभुज के भीतर होना चाहिए और उसका कोई किनारा न काटे</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>नया भाग बहुभुजों के बाहर होना चाहिए और किसी को न काटे</value>
+  </data>
 </root>

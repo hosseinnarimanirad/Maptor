@@ -148,7 +148,8 @@ public class MapUiSplitTest
             host.MoveTo(new WpfPoint(440, 304));
             host.RightClick();
 
-            Assert.Equal(new[] { Resources.map_draw_addPoint }, EditMenuCheck.Texts(host));
+            // an edit that may not split: add point and reshape (a new stretch of the line)
+            Assert.Equal(new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_reshape }, EditMenuCheck.Texts(host));
 
             host.Click(new WpfPoint(150, 450));
 
@@ -165,7 +166,7 @@ public class MapUiSplitTest
             // the ring: no Finish and Cancel; it stands on the point of the edge, which it marks
             var ring = EditMenuCheck.Ring(host);
 
-            Assert.Equal(new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_split }, EditMenuCheck.Texts(host));
+            Assert.Equal(new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_split, Resources.mapPanel_edit_reshape }, EditMenuCheck.Texts(host));
             Assert.True(ring.ShowsMarker);
             Assert.False(ring.Geometry.IsFan);
 

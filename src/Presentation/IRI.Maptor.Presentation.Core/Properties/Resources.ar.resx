@@ -5386,4 +5386,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}: انقر للدمج</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>قص المضلع</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>قص إلى أجزاء</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>قص إلى معالم</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>إعادة تشكيل</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>حذف الثقب</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>إضافة ثقب</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>إضافة جزء</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>انقر عبر المضلع · النقر على حافته ينهي · Esc للإلغاء</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>انقر مسارًا جديدًا · النقر على الحد أو Enter ينهي · Esc للإلغاء</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>انقر زوايا الثقب · النقر على النقطة الأولى ينهي · Esc للإلغاء</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>انقر نقاط الجزء الجديد · Enter ينهي · Esc للإلغاء</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>هذا الخط لا يقص شيئًا: يجب أن يعبر المضلع</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>لا شكل جديد: ابدأ وانتهِ على الحد دون أن تقطعه</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>يجب أن يقع الثقب داخل مضلع ولا يقطع أيًا من حوافه</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>يجب أن يقع الجزء الجديد خارج المضلعات ولا يقطع أيًا منها</value>
+  </data>
 </root>

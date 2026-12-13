@@ -38,6 +38,11 @@ ground to draw on), so the page needs no base map, no network and no data file.
   parts. Where two parts meet end to end, a right click on that point offers **Join here** (above the point),
   and the tab has **Join touching parts** ("5 parts → 2"). After a split into features, **Merge with…** on a
   line drawing, then a click on each other piece, makes them one drawing again (Esc ends). A new drawing made by a split keeps the colour its side had on the map. The box can be dragged by its background, and the wheel over a field changes its number.
+  Edit the playground (a polygon drawing): a right click on an edge offers **Cut polygon** (into parts or into
+  features; click across it and end on the other side, the pieces are tinted while you draw) and **Reshape**
+  (click a new way from that edge and end on the outline: green is added, red taken off). A line gets
+  **Reshape** too. The **Multi part** tab has **Add hole** and **Add part**; a right click on the edge of a hole
+  offers **Delete hole**. Backspace takes the last point back, Esc leaves with no change.
   While a point is placed or dragged, type `L` and a length in metres, `A` and a turn angle, or `B` and a bearing.
 - **Long line** adds a drawing of 2,500 vertices, to see how editing behaves on a big geometry. With all of it
   in view no handles are drawn (more than 2,000 vertices in view) and the map asks to zoom in.

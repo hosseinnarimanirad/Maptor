@@ -169,7 +169,35 @@ public class SldStyleReaderTest
 
         var labels = VectorProjector.Project([layer], viewport).Single(command => command.Labels is not null).Labels!;
 
-        Assert.Equal(new[] { "T-1", "T-3" }, labels.Items.Select(item => item.Text));
+        // a point label that does not fit takes another place around its point (VectorLabelProjector, since the
+        // labels step 6-7): T-2 is written beside T-1, not on it
+        Assert.Equal(new[] { "T-1", "T-2", "T-3" }, labels.Items.Select(item => item.Text));
+
+        var height = labels.Size * 1.3;
+
+        for (var i = 0; i < labels.Items.Count; i++)
+        {
+            for (var j = 0; j < labels.Items.Count; j++)
+            {
+                if (i == j)
+                    continue;
+
+                var (a, b) = (labels.Items[i], labels.Items[j]);
+
+                var width = VectorLabelProjector.EstimateWidth(a.Text, labels.Size);
+
+                Assert.False(
+                    System.Math.Abs(a.X - b.X) < width && System.Math.Abs(a.Y - b.Y) < height,
+                    $"{a.Text} at ({a.X}, {a.Y}) is written over {b.Text} at ({b.X}, {b.Y})");
+            }
+        }
+
+        // with no place left around a crowded spot, the rest are left out
+        layer.Features = FeatureSet<Point>.Create("towers", Enumerable.Range(1, 30).Select(i => PointWith($"T-{i}", here)).ToList());
+
+        var crowded = VectorProjector.Project([layer], viewport).Single(command => command.Labels is not null).Labels!;
+
+        Assert.InRange(crowded.Items.Count, 1, 29);
 
         layer.IsLabelVisible = false;
 

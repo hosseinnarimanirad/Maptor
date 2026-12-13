@@ -169,6 +169,31 @@ public partial class EditableFeatureLayer
 
             if (trim is not null)
                 items.Add(new EditMenuItem(Texts.mapPanel_edit_trimToEdge, Icon(PackIconMaterialKind.ContentCut), () => TryTrimToEdge(edge, trim)) { Priority = ActionPriority });
+
+            // a polygon is cut with a line drawn from here (EditableFeatureLayer.Shapes.cs), into parts or features
+            if (CanCutPolygons)
+                items.Add(CutItem(edge.Point));
+
+            // a new stretch of the line or the outline, drawn from here
+            if (CanReshape)
+                items.Add(new EditMenuItem(Texts.mapPanel_edit_reshape, EditIcons.Reshape, () => BeginEditSketch(EditSketchKind.Reshape, edge.Point))
+                {
+                    Id = "edit.reshape",
+                    Priority = ActionPriority,
+                    Slot = RingSlot.UpperRight,
+                });
+
+            // on the edge of a hole: take it away (the polygon is filled there)
+            if (CanDrawInEdit && IsHole(edge.Part))
+            {
+                items.Add(new EditMenuItem(Texts.mapPanel_edit_deleteHole, Icon(PackIconMaterialKind.VectorSquareRemove), () => TryDeleteHole(edge.Part))
+                {
+                    Id = "edit.hole.delete",
+                    IsDanger = true,
+                    Priority = DeletePriority,
+                    Slot = RingSlot.Left,
+                });
+            }
         }
 
         if (IsRingMenu && items.Count == 0)
@@ -217,6 +242,19 @@ public partial class EditableFeatureLayer
         {
             Id = "edit.split",
             Priority = ActionPriority,
+        };
+
+    // "cut polygon" groups its two ways, as "split here" does: the pieces stay parts of one feature, or become features
+    private EditMenuItem CutItem(Point start)
+        => new(Texts.mapPanel_edit_cutPolygon, EditIcons.CutPolygon, new[]
+        {
+            new EditMenuItem(Texts.mapPanel_edit_cutIntoParts, EditIcons.SplitIntoParts, () => BeginEditSketch(EditSketchKind.Cut, start)) { Id = "edit.cut.parts" },
+            new EditMenuItem(Texts.mapPanel_edit_cutIntoFeatures, EditIcons.SplitIntoFeatures, () => BeginEditSketch(EditSketchKind.CutIntoFeatures, start)) { Id = "edit.cut.features" },
+        })
+        {
+            Id = "edit.cut",
+            Priority = ActionPriority + 1,
+            Slot = RingSlot.Top,
         };
 
     private void ShowMenu(List<EditMenuItem> items, MouseButtonEventArgs e, bool withFinish, System.Windows.Point? anchor, bool marksPlace)

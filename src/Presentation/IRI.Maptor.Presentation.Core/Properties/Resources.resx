@@ -5537,4 +5537,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}: click to merge</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>Cut polygon</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>Cut into parts</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>Cut into features</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>Reshape</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>Delete hole</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>Add hole</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>Add part</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>Click across the polygon · a click on its edge ends · Esc cancels</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>Click a new way · a click on the outline or Enter ends · Esc cancels</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>Click the corners of the hole · a click on the first point ends · Esc cancels</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>Click the points of the new part · Enter ends · Esc cancels</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>This line cuts nothing: it must get across the polygon</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>No new shape: start and end on the outline, without crossing it</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>A hole must lie inside a polygon and cross none of its edges</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>A new part must lie outside the polygons and cross none of them</value>
+  </data>
 </root>

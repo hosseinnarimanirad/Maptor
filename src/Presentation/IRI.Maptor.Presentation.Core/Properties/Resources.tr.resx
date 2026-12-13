@@ -5386,4 +5386,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}: birleştirmek için tıklayın</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>Poligonu kes</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>Parçalara kes</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>Nesnelere kes</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>Yeniden şekillendir</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>Boşluğu sil</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>Boşluk ekle</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>Parça ekle</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>Poligonun karşısına tıklayın · kenarına tıklamak bitirir · Esc iptal eder</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>Yeni bir yol tıklayın · sınıra tıklamak veya Enter bitirir · Esc iptal eder</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>Boşluğun köşelerini tıklayın · ilk noktaya tıklamak bitirir · Esc iptal eder</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>Yeni parçanın noktalarını tıklayın · Enter bitirir · Esc iptal eder</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>Bu çizgi hiçbir şeyi kesmiyor: poligonu boydan boya geçmeli</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>Yeni şekil yok: sınırda başlayıp bitirin, onu kesmeden</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>Boşluk bir poligonun içinde olmalı ve kenarlarını kesmemeli</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>Yeni parça poligonların dışında olmalı ve hiçbirini kesmemeli</value>
+  </data>
 </root>

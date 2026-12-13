@@ -5386,4 +5386,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}: щёлкните, чтобы объединить</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>Разрезать полигон</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>Разрезать на части</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>Разрезать на объекты</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>Изменить форму</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>Удалить дыру</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>Добавить дыру</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>Добавить часть</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>Щёлкайте поперёк полигона · щелчок по его краю завершает · Esc — отмена</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>Щёлкайте новый путь · щелчок по контуру или Enter завершает · Esc — отмена</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>Щёлкайте углы дыры · щелчок по первой точке завершает · Esc — отмена</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>Щёлкайте точки новой части · Enter завершает · Esc — отмена</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>Эта линия ничего не режет: она должна пересечь полигон</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>Новой формы нет: начните и закончите на контуре, не пересекая его</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>Дыра должна лежать внутри полигона и не пересекать его края</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>Новая часть должна лежать вне полигонов и не пересекать ни один</value>
+  </data>
 </root>

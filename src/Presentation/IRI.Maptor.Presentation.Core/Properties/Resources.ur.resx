@@ -5386,4 +5386,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}: ضم کرنے کے لیے کلک کریں</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>کثیر الاضلاع کاٹیں</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>حصوں میں کاٹیں</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>فیچرز میں کاٹیں</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>شکل بدلیں</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>سوراخ حذف کریں</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>سوراخ شامل کریں</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>حصہ شامل کریں</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>کثیر الاضلاع کے آر پار کلک کریں · اس کے کنارے پر کلک ختم کرتا ہے · Esc منسوخ</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>نیا راستہ کلک کریں · خاکے پر کلک یا Enter ختم کرتا ہے · Esc منسوخ</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>سوراخ کے کونے کلک کریں · پہلے نقطے پر کلک ختم کرتا ہے · Esc منسوخ</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>نئے حصے کے نقاط کلک کریں · Enter ختم کرتا ہے · Esc منسوخ</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>یہ لکیر کچھ نہیں کاٹتی: اسے کثیر الاضلاع کے پار جانا ہوگا</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>کوئی نئی شکل نہیں: خاکے پر شروع اور ختم کریں، اسے کاٹے بغیر</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>سوراخ کو کثیر الاضلاع کے اندر ہونا چاہیے اور اس کا کوئی کنارہ نہ کاٹے</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>نیا حصہ کثیر الاضلاع سے باہر ہونا چاہیے اور کسی کو نہ کاٹے</value>
+  </data>
 </root>

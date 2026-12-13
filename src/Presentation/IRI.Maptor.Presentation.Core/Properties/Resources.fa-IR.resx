@@ -5445,4 +5445,49 @@
   <data name="map_merge_clickToMerge" xml:space="preserve">
     <value>{0}: برای ادغام کلیک کنید</value>
   </data>
+  <data name="mapPanel_edit_cutPolygon" xml:space="preserve">
+    <value>برش چندضلعی</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoParts" xml:space="preserve">
+    <value>برش به بخش‌ها</value>
+  </data>
+  <data name="mapPanel_edit_cutIntoFeatures" xml:space="preserve">
+    <value>برش به عارضه‌ها</value>
+  </data>
+  <data name="mapPanel_edit_reshape" xml:space="preserve">
+    <value>تغییر شکل</value>
+  </data>
+  <data name="mapPanel_edit_deleteHole" xml:space="preserve">
+    <value>حذف حفره</value>
+  </data>
+  <data name="mapPanel_currentPart_addHole" xml:space="preserve">
+    <value>افزودن حفره</value>
+  </data>
+  <data name="mapPanel_currentPart_addPart" xml:space="preserve">
+    <value>افزودن بخش</value>
+  </data>
+  <data name="map_sketch_cutNote" xml:space="preserve">
+    <value>در عرض چندضلعی کلیک کنید · کلیک روی ضلع آن پایان می‌دهد · Esc لغو</value>
+  </data>
+  <data name="map_sketch_reshapeNote" xml:space="preserve">
+    <value>مسیر تازه را کلیک کنید · کلیک روی مرز یا Enter پایان می‌دهد · Esc لغو</value>
+  </data>
+  <data name="map_sketch_holeNote" xml:space="preserve">
+    <value>گوشه‌های حفره را کلیک کنید · کلیک روی نقطهٔ نخست پایان می‌دهد · Esc لغو</value>
+  </data>
+  <data name="map_sketch_partNote" xml:space="preserve">
+    <value>نقاط بخش تازه را کلیک کنید · Enter پایان می‌دهد · Esc لغو</value>
+  </data>
+  <data name="map_sketch_cutNothing" xml:space="preserve">
+    <value>این خط چیزی را نمی‌بُرد: باید از چندضلعی عبور کند</value>
+  </data>
+  <data name="map_sketch_reshapeNothing" xml:space="preserve">
+    <value>شکل تازه‌ای ساخته نشد: روی مرز شروع و تمام کنید، بی آنکه آن را قطع کنید</value>
+  </data>
+  <data name="map_sketch_holeNotInside" xml:space="preserve">
+    <value>حفره باید درون یک چندضلعی باشد و هیچ ضلعی از آن را قطع نکند</value>
+  </data>
+  <data name="map_sketch_partNotOutside" xml:space="preserve">
+    <value>بخش تازه باید بیرون چندضلعی‌ها باشد و هیچ‌کدام را قطع نکند</value>
+  </data>
 </root>

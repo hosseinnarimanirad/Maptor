@@ -659,6 +659,10 @@ public partial class MapViewer : NotifiableUserControl
 
         _drawingPickMarks = new DrawingPickMarks(mapOverlay);
 
+        _editSketchMarks = new EditSketchMarks(mapOverlay);
+
+        _editSketchNote = new MapNote(mapOverlay);
+
         presenter.RequestPickDrawingsToMerge = PickDrawingsToMerge;
 
         // a new or dropped reference shows at once, without waiting for a mouse move
@@ -2409,7 +2413,7 @@ public partial class MapViewer : NotifiableUserControl
     // the edited layer while editing a line or a polygon, and only then
     private EditableFeatureLayer? EdgeHandleLayer
         => CurrentEditingLayer is { CanInsertVertices: true } layer && this.Status != MapStatus.Drawing && !itemIsMoving &&
-           !IsContinuingLine &&
+           !IsContinuingLine && !IsEditSketching &&
            !_layersOverHandleLimit.Contains(layer.GetVertices())
             ? layer
             : null;
@@ -2680,6 +2684,279 @@ public partial class MapViewer : NotifiableUserControl
 
         UpdateMapCursor();
     }
+
+    #endregion
+
+    #region A line drawn in an edit
+
+    // Cut polygon, Reshape, Add hole and Add part let the user draw a line (or a ring) in the edit; the edit does the
+    // rest with it (EditableFeatureLayer.Shapes.cs). It is a draw phase, as "continue line" is, so a click is snapped
+    // (also onto the edited shape itself), guides and typed values work from the last point, and a drag pans. A cut
+    // or a new stretch ends by itself with a click on the outline; a ring with a click on its first point; any of
+    // them with Enter or a double click. When the line makes nothing, a note says why and the drawing goes on.
+    // Backspace (and Ctrl+Z) takes the last point away; Esc or a right click ends it with no change. While it is
+    // drawn, what it would make is tinted under it.
+
+    private EditSketchKind? _editSketchKind;
+
+    private readonly List<sb.Point> _editSketchPoints = new();
+
+    private EditSketchMarks? _editSketchMarks;
+
+    private MapNote? _editSketchNote;
+
+    // in pixels: a click this near the outline ends a cut or a new stretch there; this near the first point, a ring
+    private const double OutlineReachPixels = 6;
+    private const double CloseRingPixels = 8;
+
+    private bool IsEditSketching => _editSketchKind is not null;
+
+    /// <summary>What a line is being drawn for in the edit, or null; for tests.</summary>
+    public EditSketchKind? EditSketchOnMap => _editSketchKind;
+
+    /// <summary>The points of the line drawn in the edit so far (Web Mercator); for tests.</summary>
+    public IReadOnlyList<sb.Point> EditSketchPoints => _editSketchPoints;
+
+    /// <summary>The marks of the line drawn in the edit; for tests.</summary>
+    public EditSketchMarks? EditSketchMarksOnMap => _editSketchMarks;
+
+    /// <summary>The note at the top while a line is drawn in the edit; for tests.</summary>
+    public MapNote? EditSketchNoteOnMap => _editSketchNote;
+
+    private bool EditSketchClosesRing
+        => _editSketchKind == EditSketchKind.AddHole || (_editSketchKind == EditSketchKind.AddPart && CurrentEditingLayer?.HasArea == true);
+
+    private void BeginEditSketch(EditSketchKind kind, sb.Point? start)
+    {
+        if (CurrentEditingLayer is null || this.Status == MapStatus.Drawing)
+            return;
+
+        EndContinueLine();
+
+        RemoveRightClickOptions();
+
+        HideEdgeHandle();
+
+        // the pan of the edit off: the draw phase pans by itself
+        ResetMapViewEvents();
+
+        SetCursor(this.CursorSettings[MapAction.DrawPolyline]);
+
+        BeginDrawPhase(
+            onConfirmedClick: AddEditSketchPoint,
+            onMove: ShowEditSketch,
+            onAfterPan: ShowEditSketch,
+            onDoubleClick: () => FinishEditSketch());
+
+        // after BeginDrawPhase: it ends the phase before it, and with it a line drawn before
+        _editSketchKind = kind;
+
+        _editSketchPoints.Clear();
+
+        if (start is { } from)
+            _editSketchPoints.Add(new sb.Point(from.X, from.Y));
+
+        var localization = IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance;
+
+        var note = kind switch
+        {
+            EditSketchKind.Cut or EditSketchKind.CutIntoFeatures => "map_sketch_cutNote",
+            EditSketchKind.Reshape => "map_sketch_reshapeNote",
+            EditSketchKind.AddHole => "map_sketch_holeNote",
+            _ => "map_sketch_partNote",
+        };
+
+        _editSketchNote?.Show(localization[note], localization.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight);
+
+        ShowEditSketch(sb.Point.NaN);
+    }
+
+    private void AddEditSketchPoint(sb.Point point)
+    {
+        if (CurrentEditingLayer is not { } layer || _editSketchKind is not { } kind)
+        {
+            EndEditSketch();
+
+            return;
+        }
+
+        if (point.IsNaN())
+            return;
+
+        if (kind is EditSketchKind.AddHole or EditSketchKind.AddPart)
+        {
+            // a click on the first point closes the ring
+            if (EditSketchClosesRing && _editSketchPoints.Count >= 3 &&
+                (MapToScreen(_editSketchPoints[0].AsWpfPoint()) - MapToScreen(point.AsWpfPoint())).Length <= CloseRingPixels)
+            {
+                FinishEditSketch();
+
+                return;
+            }
+
+            _editSketchPoints.Add(point);
+
+            ShowEditSketch(point);
+
+            return;
+        }
+
+        var reach = ScreenToMap(OutlineReachPixels);
+
+        var onOutline = layer.NearestOnOutline(point, reach);
+
+        // the first point of a new stretch or a cut started from the sketch bar: on the outline when near it
+        if (_editSketchPoints.Count == 0)
+        {
+            _editSketchPoints.Add(onOutline ?? point);
+
+            ShowEditSketch(point);
+
+            return;
+        }
+
+        // back on the outline (not where the line just was): the cut or the stretch ends here
+        if (onOutline is { } end && Distance(end, _editSketchPoints[_editSketchPoints.Count - 1]) > reach)
+        {
+            _editSketchPoints.Add(end);
+
+            if (FinishEditSketch())
+                return;
+
+            // it made nothing: the point goes, the drawing goes on (the note says why)
+            _editSketchPoints.RemoveAt(_editSketchPoints.Count - 1);
+
+            ShowEditSketch(point);
+
+            return;
+        }
+
+        _editSketchPoints.Add(point);
+
+        ShowEditSketch(point);
+    }
+
+    private static double Distance(sb.Point p, sb.Point q) => Math.Sqrt((p.X - q.X) * (p.X - q.X) + (p.Y - q.Y) * (p.Y - q.Y));
+
+    /// <summary>Hands the line to the edit; true when it made a change (the drawing is then over), false with a note why not.</summary>
+    private bool FinishEditSketch()
+    {
+        if (CurrentEditingLayer is not { } layer || _editSketchKind is not { } kind)
+            return false;
+
+        var points = _editSketchPoints.Select(p => new sb.Point(p.X, p.Y)).ToList();
+
+        var done = kind switch
+        {
+            EditSketchKind.Cut => layer.TryCut(points, intoFeatures: false),
+            EditSketchKind.CutIntoFeatures => layer.TryCut(points, intoFeatures: true),
+            EditSketchKind.Reshape => layer.TryReshape(points),
+            EditSketchKind.AddHole => layer.TryAddHole(points),
+            _ => layer.TryAddPart(points),
+        };
+
+        if (done)
+        {
+            EndEditSketch();
+
+            return true;
+        }
+
+        var localization = IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance;
+
+        var why = kind switch
+        {
+            EditSketchKind.Cut or EditSketchKind.CutIntoFeatures => "map_sketch_cutNothing",
+            EditSketchKind.Reshape => "map_sketch_reshapeNothing",
+            EditSketchKind.AddHole => "map_sketch_holeNotInside",
+            _ => layer.HasArea ? "map_sketch_partNotOutside" : null,
+        };
+
+        var text = why is null
+            ? string.Format(localization["map_draw_notEnoughPoints"], IRI.Maptor.Presentation.Core.Localization.LocalizationManager.GetLocalizedNumberString(2))
+            : localization[why];
+
+        _pointerHint?.Show(Mouse.GetPosition(this.mapOverlay), text, localization.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight);
+
+        return false;
+    }
+
+    /// <summary>Back from the line drawn in the edit to the plain edit, with its pan; nothing is changed.</summary>
+    private void EndEditSketch()
+    {
+        if (!IsEditSketching)
+            return;
+
+        // ends the draw phase and, in it, the line being drawn
+        ActivatePanMode();
+
+        UpdateMapCursor();
+    }
+
+    // Backspace and Ctrl+Z: the last point goes; with none left to take, the drawing ends
+    private void TakeBackEditSketchPoint()
+    {
+        if (_editSketchPoints.Count <= 1)
+        {
+            EndEditSketch();
+
+            return;
+        }
+
+        _editSketchPoints.RemoveAt(_editSketchPoints.Count - 1);
+
+        _drawPhaseGesture?.RaiseHover();
+    }
+
+    private void ShowEditSketch(sb.Point pointer)
+    {
+        if (_editSketchKind is not { } kind || CurrentEditingLayer is not { } layer || _editSketchMarks is null)
+            return;
+
+        var hasPointer = !pointer.IsNaN();
+
+        var placed = _editSketchPoints.Select(p => MapToScreen(p.AsWpfPoint())).ToList();
+
+        _editSketchMarks.ShowLine(placed, hasPointer ? MapToScreen(pointer.AsWpfPoint()) : null, EditSketchClosesRing);
+
+        var areas = new List<(IReadOnlyList<IReadOnlyList<Point>> Rings, Color Colour, bool Outlined)>();
+
+        // what the line would make if it ended at the pointer (on the outline when near it)
+        var line = _editSketchPoints.ToList();
+
+        if (hasPointer)
+            line.Add(layer.NearestOnOutline(pointer, ScreenToMap(OutlineReachPixels)) ?? pointer);
+
+        if (kind is EditSketchKind.Cut or EditSketchKind.CutIntoFeatures && layer.CutPreview(line) is { } pieces)
+        {
+            for (int i = 0; i < pieces.Count; i++)
+            {
+                var colour = (System.Windows.Application.Current?.TryFindResource(EditableFeatureLayer.PieceBrushKey(i + 1)) as SolidColorBrush)?.Color ?? Colors.SteelBlue;
+
+                areas.Add((ScreenRings(pieces[i]), colour, false));
+            }
+        }
+        else if (kind == EditSketchKind.Reshape && layer.HasArea && layer.ReshapePreview(line) is { } shape)
+        {
+            var old = layer.GetLastGeometry();
+
+            // green what is added, red what is taken off
+            if (PolygonBoolean.Difference(shape, old, false, 1e-6) is { } added)
+                areas.Add((ScreenRings(added), Color.FromRgb(0x16, 0xA3, 0x4A), true));
+
+            if (PolygonBoolean.Difference(old, shape, false, 1e-6) is { } removed)
+                areas.Add((ScreenRings(removed), Color.FromRgb(0xDC, 0x26, 0x26), true));
+        }
+
+        _editSketchMarks.ShowAreas(areas);
+    }
+
+    // every ring of a polygon or a multipolygon, on the screen
+    private IReadOnlyList<IReadOnlyList<Point>> ScreenRings(Geometry<sb.Point> geometry)
+        => PolygonMeasure.PolygonsOf(geometry)
+            .SelectMany(polygon => PolygonMeasure.RingsOf(polygon))
+            .Select(ring => (IReadOnlyList<Point>)ring.Select(p => MapToScreen(new Point(p.X, p.Y))).ToList())
+            .ToList();
 
     #endregion
 
@@ -4402,10 +4679,17 @@ public partial class MapViewer : NotifiableUserControl
         if (_inMiddleOfDrawingRectangle)
             return;
 
-        // a right click on the map ends "continue line"
+        // a right click on the map ends "continue line", and a line drawn in the edit
         if (IsContinuingLine)
         {
             EndContinueLine();
+
+            return;
+        }
+
+        if (IsEditSketching)
+        {
+            EndEditSketch();
 
             return;
         }
@@ -6337,7 +6621,10 @@ public partial class MapViewer : NotifiableUserControl
 
                 // the band of a line being continued is on the overlay, which a pan does not move
                 if (panning)
+                {
                     _continueLineBand?.Hide();
+                    _editSketchMarks?.Hide();
+                }
 
                 var point = panning ? HideSnapMarker(mapPt) : SnapForDrawing(mapPt, withGuides);
 
@@ -6367,6 +6654,12 @@ public partial class MapViewer : NotifiableUserControl
         _continuedLineEnd = null;
         _continuedPointCount = 0;
         _continueLineBand?.Hide();
+
+        // so is a line drawn in an edit
+        _editSketchKind = null;
+        _editSketchPoints.Clear();
+        _editSketchMarks?.Hide();
+        _editSketchNote?.Hide();
     }
 
     // true while the draw phase places a vertex of the sketch (not while it waits for the first point of a drawing
@@ -6674,6 +6967,17 @@ public partial class MapViewer : NotifiableUserControl
             if (target is null)
                 return;
 
+            // a line drawn in the edit: Ctrl+Z takes its last point away; the edit is not changed yet
+            if (IsEditSketching)
+            {
+                e.Handled = true;
+
+                if (e.Key == Key.Z && (Keyboard.Modifiers & ModifierKeys.Shift) == 0)
+                    TakeBackEditSketchPoint();
+
+                return;
+            }
+
             var redo = e.Key == Key.Y || (Keyboard.Modifiers & ModifierKeys.Shift) != 0;
 
             e.Handled = true;
@@ -6738,6 +7042,19 @@ public partial class MapViewer : NotifiableUserControl
 
                 _drawPhaseGesture?.RaiseHover();
             }
+
+            return;
+        }
+
+        // a line drawn in the edit: Enter hands it over, Backspace takes the last point away
+        if (IsEditSketching && e.Key is Key.Enter or Key.Back)
+        {
+            e.Handled = true;
+
+            if (e.Key == Key.Enter)
+                FinishEditSketch();
+            else
+                TakeBackEditSketchPoint();
 
             return;
         }
@@ -6865,6 +7182,19 @@ public partial class MapViewer : NotifiableUserControl
         if (_continuedLineEnd is { } end && CurrentEditingLayer is { } edited)
             return OwnSnapTargets.Of(edited.GetPartsPoints(), end.Part, end.IsFirst);
 
+        // a line drawn in the edit snaps to the edited shape, rings all round, and to its own points
+        if (IsEditSketching && CurrentEditingLayer is { } shaped)
+        {
+            var outlines = shaped.GetPartsPoints()
+                .Select(part => (IReadOnlyList<sb.Point>)(shaped.HasArea && part.Count >= 3 ? part.Concat(new[] { part[0] }).ToList() : part.ToList()))
+                .ToList();
+
+            if (_editSketchPoints.Count >= 2)
+                outlines.Add(_editSketchPoints.Take(_editSketchPoints.Count - 1).ToList());
+
+            return OwnSnapTargets.Of(outlines, -1, growsAtStart: false);
+        }
+
         if (this.Status == MapStatus.Drawing && drawingLayer?.GetLayer() is { } sketch)
         {
             var parts = sketch.GetPartsPoints();
@@ -6879,6 +7209,14 @@ public partial class MapViewer : NotifiableUserControl
     /// <summary>The placed vertex the segment being drawn starts from, and the one before it (null when there is none).</summary>
     private (sb.Point? Previous, sb.Point? Last) SketchEnds()
     {
+        // a line drawn in an edit: its own last points
+        if (IsEditSketching)
+        {
+            var count = _editSketchPoints.Count;
+
+            return count == 0 ? (null, null) : (count > 1 ? _editSketchPoints[count - 2] : null, _editSketchPoints[count - 1]);
+        }
+
         var points = drawingLayer?.GetLayer().GetCurrentPartPoints();
 
         if (points is null || points.Count == 0)
@@ -7592,8 +7930,10 @@ public partial class MapViewer : NotifiableUserControl
 
             if (value is null)
             {
-                // the edit is over (finished, cancelled, replaced) while its line was being continued
+                // the edit is over (finished, cancelled, replaced) while its line was being continued or drawn in
                 EndContinueLine();
+
+                EndEditSketch();
 
                 HideEdgeHandle();
 
@@ -7767,6 +8107,8 @@ public partial class MapViewer : NotifiableUserControl
         CurrentEditingLayer.RequestConfirmSplit = this.ConfirmSplitAsync;
 
         CurrentEditingLayer.RequestContinueLine = BeginContinueLine;
+
+        CurrentEditingLayer.RequestEditSketch = BeginEditSketch;
 
         // trim and extend go to the edges snapping knows in the view, whether snapping is switched on or not
         CurrentEditingLayer.RequestTrimExtendTargets = () => _snapper?.EdgesInView();
@@ -7970,6 +8312,16 @@ public partial class MapViewer : NotifiableUserControl
             e.Handled = true;
 
             EndContinueLine();
+
+            return;
+        }
+
+        // so does a line drawn in the edit, with no change
+        if (IsEditSketching)
+        {
+            e.Handled = true;
+
+            EndEditSketch();
 
             return;
         }

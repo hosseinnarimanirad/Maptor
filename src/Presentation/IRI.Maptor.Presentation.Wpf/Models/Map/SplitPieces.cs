@@ -16,9 +16,10 @@ namespace IRI.Maptor.Presentation.Wpf.Models;
 public static class SplitPieces
 {
     /// <summary>
-    /// The features the line the edit gave back is to become, when it was cut into features:
+    /// The features the line or polygon the edit gave back is to become, when it was cut into features:
     /// <paramref name="partFeatures"/> (<see cref="EditableFeatureLayerOptions.PartFeatures"/>) says for each part
-    /// of <paramref name="after"/> which feature it is in. Each feature is a line, or a line of several parts.
+    /// of <paramref name="after"/> which feature it is in (for a polygon the parts are its rings, and the rings of
+    /// one polygon are in one feature). Each feature is a line or a polygon, or a multi-part one of several.
     /// The first is the one that stays what the feature was (number 0; the longest when all its parts were
     /// deleted in the edit); the others follow, the longest first. Null when the result is one feature: the line
     /// was not cut into features, the geometry was not a line, or the numbers are not those of its parts.
@@ -32,6 +33,9 @@ public static class SplitPieces
     /// </summary>
     public static IReadOnlyList<(Geometry<Point> Geometry, int FirstPart)>? WithFirstParts(Geometry<Point>? before, Geometry<Point>? after, IReadOnlyList<int>? partFeatures)
     {
+        if (before?.Type is GeometryType.Polygon or GeometryType.MultiPolygon)
+            return PolygonsWithFirstParts(after, partFeatures);
+
         if (before?.Type is not (GeometryType.LineString or GeometryType.MultiLineString) ||
             after is not { Type: GeometryType.MultiLineString, Geometries: { } parts } ||
             partFeatures is null || partFeatures.Count != parts.Count)
@@ -59,6 +63,50 @@ public static class SplitPieces
             .OrderBy(feature => feature.Key == 0 ? 0 : 1)
             .ThenByDescending(feature => feature.Sum(i => parts[i].GetEuclideanLength()))
             .Select(feature => (Make(feature), feature.First()))
+            .ToList();
+    }
+
+    // a polygon cut into features: the parts are the rings, in order, polygon by polygon, and all the rings of a
+    // polygon are in its feature; each feature is a polygon, or a multipolygon of several
+    private static IReadOnlyList<(Geometry<Point> Geometry, int FirstPart)>? PolygonsWithFirstParts(Geometry<Point>? after, IReadOnlyList<int>? partFeatures)
+    {
+        if (after is not { Type: GeometryType.MultiPolygon, Geometries: { } polygons } || partFeatures is null)
+            return null;
+
+        // the index of the first ring of each polygon among the parts
+        var firstRings = new List<int>(polygons.Count);
+
+        var rings = 0;
+
+        foreach (var polygon in polygons)
+        {
+            firstRings.Add(rings);
+
+            rings += polygon?.Geometries?.Count ?? 0;
+        }
+
+        if (rings != partFeatures.Count)
+            return null;
+
+        var features = Enumerable.Range(0, polygons.Count)
+            .Where(i => polygons[i]?.Geometries is { Count: > 0 })
+            .GroupBy(i => partFeatures[firstRings[i]])
+            .ToList();
+
+        if (features.Count < 2)
+            return null;
+
+        Geometry<Point> Make(IEnumerable<int> indexes)
+        {
+            var parts = indexes.Select(i => polygons[i].Clone()).ToList();
+
+            return parts.Count == 1 ? parts[0] : Geometry<Point>.Create(parts, GeometryType.MultiPolygon, after.Srid);
+        }
+
+        return features
+            .OrderBy(feature => feature.Key == 0 ? 0 : 1)
+            .ThenByDescending(feature => feature.Sum(i => polygons[i].EuclideanArea))
+            .Select(feature => (Make(feature), firstRings[feature.First()]))
             .ToList();
     }
 

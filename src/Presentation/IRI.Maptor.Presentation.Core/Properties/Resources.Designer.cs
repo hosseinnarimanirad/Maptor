@@ -7162,6 +7162,141 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cut polygon.
+        /// </summary>
+        public static string mapPanel_edit_cutPolygon {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_cutPolygon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cut into parts.
+        /// </summary>
+        public static string mapPanel_edit_cutIntoParts {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_cutIntoParts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cut into features.
+        /// </summary>
+        public static string mapPanel_edit_cutIntoFeatures {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_cutIntoFeatures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reshape.
+        /// </summary>
+        public static string mapPanel_edit_reshape {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_reshape", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete hole.
+        /// </summary>
+        public static string mapPanel_edit_deleteHole {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_deleteHole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add hole.
+        /// </summary>
+        public static string mapPanel_currentPart_addHole {
+            get {
+                return ResourceManager.GetString("mapPanel_currentPart_addHole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add part.
+        /// </summary>
+        public static string mapPanel_currentPart_addPart {
+            get {
+                return ResourceManager.GetString("mapPanel_currentPart_addPart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click across the polygon · a click on its edge ends · Esc cancels.
+        /// </summary>
+        public static string map_sketch_cutNote {
+            get {
+                return ResourceManager.GetString("map_sketch_cutNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click a new way · a click on the outline or Enter ends · Esc cancels.
+        /// </summary>
+        public static string map_sketch_reshapeNote {
+            get {
+                return ResourceManager.GetString("map_sketch_reshapeNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click the corners of the hole · a click on the first point ends · Esc cancels.
+        /// </summary>
+        public static string map_sketch_holeNote {
+            get {
+                return ResourceManager.GetString("map_sketch_holeNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click the points of the new part · Enter ends · Esc cancels.
+        /// </summary>
+        public static string map_sketch_partNote {
+            get {
+                return ResourceManager.GetString("map_sketch_partNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This line cuts nothing: it must get across the polygon.
+        /// </summary>
+        public static string map_sketch_cutNothing {
+            get {
+                return ResourceManager.GetString("map_sketch_cutNothing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No new shape: start and end on the outline, without crossing it.
+        /// </summary>
+        public static string map_sketch_reshapeNothing {
+            get {
+                return ResourceManager.GetString("map_sketch_reshapeNothing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A hole must lie inside a polygon and cross none of its edges.
+        /// </summary>
+        public static string map_sketch_holeNotInside {
+            get {
+                return ResourceManager.GetString("map_sketch_holeNotInside", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A new part must lie outside the polygons and cross none of them.
+        /// </summary>
+        public static string map_sketch_partNotOutside {
+            get {
+                return ResourceManager.GetString("map_sketch_partNotOutside", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Merge with….
         /// </summary>
         public static string cmd_drawingLegendItem_mergeWith {

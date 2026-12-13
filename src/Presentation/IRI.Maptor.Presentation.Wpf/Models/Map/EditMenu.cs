@@ -152,6 +152,16 @@ public static class EditIcons
     public const string SplitIntoParts =
         "F0 M1,3.5 H15 V12.5 H1 Z M2.2,4.7 V11.3 H13.8 V4.7 Z M3.5,7 H6.8 V9 H3.5 Z M9.2,7 H12.5 V9 H9.2 Z";
 
+    /// <summary>A shape in two halves and the dashed cut between them: a polygon cut with a line.</summary>
+    public const string CutPolygon =
+        "F0 M1,2 H6.6 V14 H1 Z M2.2,3.2 V12.8 H5.4 V3.2 Z M9.4,2 H15 V14 H9.4 Z M10.6,3.2 V12.8 H13.8 V3.2 Z " +
+        "M7.4,0.5 H8.6 V3.5 H7.4 Z M7.4,6.5 H8.6 V9.5 H7.4 Z M7.4,12.5 H8.6 V15.5 H7.4 Z";
+
+    /// <summary>A dashed stretch and the new way over it: a line or an outline reshaped.</summary>
+    public const string Reshape =
+        "F0 M2,12.4 C2,4 14,4 14,12.4 H12.6 C12.6,5.8 3.4,5.8 3.4,12.4 Z " +
+        "M0.5,12.6 H2.5 V13.8 H0.5 Z M5,12.6 H7 V13.8 H5 Z M9,12.6 H11 V13.8 H9 Z M13.5,12.6 H15.5 V13.8 H13.5 Z";
+
     /// <summary>Each piece in a frame of its own: two features.</summary>
     public const string SplitIntoFeatures =
         "F0 M0.8,3.5 H7 V12.5 H0.8 Z M2,4.7 V11.3 H5.8 V4.7 Z M2.8,7 H5 V9 H2.8 Z " +
