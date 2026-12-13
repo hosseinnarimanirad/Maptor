@@ -152,13 +152,13 @@ public partial class ThemeAndControlsSample : UserControl
             }) { Id = "demo.split", Priority = 50 },
 
             Action("Continue line", Icon(PackIconMaterialKind.VectorPolylinePlus), priority: 40),
-            Action("Delete point", Icon(PackIconMaterialKind.TrashCanOutline), priority: 100, danger: true, slot: RingSlot.LowerLeft),
+            Action("Delete point", Icon(PackIconMaterialKind.TrashCanOutline), priority: 100, danger: true, slot: RingSlot.Left),
 
             new("Coordinates", Icon(PackIconMaterialKind.AxisArrowInfo), new[]
             {
                 Action("Display coordinates", Icon(PackIconMaterialKind.AxisArrowInfo)),
                 Action("Copy coordinates", Icon(PackIconMaterialKind.ContentCopy)),
-            }) { Id = "demo.coordinates", Priority = 30, Slot = RingSlot.LowerRight },
+            }) { Id = "demo.coordinates", Priority = 30, Slot = RingSlot.Right },
 
             Action("Make right angle", Icon(PackIconMaterialKind.AngleRight)),
             Action("Fillet corner", Icon(PackIconMaterialKind.VectorCurve)),

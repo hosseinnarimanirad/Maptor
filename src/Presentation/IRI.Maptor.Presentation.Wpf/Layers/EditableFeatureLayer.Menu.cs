@@ -85,7 +85,7 @@ public partial class EditableFeatureLayer
         {
             IsDanger = true,
             Priority = DeletePriority,
-            Slot = RingSlot.LowerLeft,
+            Slot = RingSlot.Left,
         });
 
         var display = new EditMenuItem(Texts.mapPanel_currentPoint_displayCoordinate, Icon(PackIconMaterialKind.AxisArrowInfo), () => ToggleCoordinateLabel(point, locateable)) { Id = "edit.coordinates.display" };
@@ -98,7 +98,7 @@ public partial class EditableFeatureLayer
             {
                 Id = "edit.coordinates",
                 Priority = CoordinatesPriority,
-                Slot = RingSlot.LowerRight,
+                Slot = RingSlot.Right,
             });
         }
         else

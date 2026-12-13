@@ -575,7 +575,7 @@ public sealed class RingMenuView : Canvas
 
     // ---------------------------------------------------------------- the timers: rest to open, leave to close
 
-    private void StartOpenTimer(EditMenuItem group, Border button)
+    private void StartOpenTimer(EditMenuItem group, FrameworkElement button)
     {
         StopOpenTimer();
 

@@ -22,13 +22,13 @@ public class RingMenuLayoutTest
     // ---------------------------------------------------------------- which button where
 
     [Fact]
-    public void UpToSix_AllGetAButton_ALevelPairFirst_AndNoMore()
+    public void UpToSix_AllGetAButton_OverThePlaceFirst_AndNoMore()
     {
         var items = new[] { Action("a"), Action("b"), Action("c") };
 
         var ring = RingMenuLayout.Arrange(items);
 
-        Assert.Equal(new[] { RingSlot.Right, RingSlot.Left, RingSlot.UpperRight }, ring.Places.Select(p => p.Slot));
+        Assert.Equal(new[] { RingSlot.Top, RingSlot.UpperRight, RingSlot.UpperLeft }, ring.Places.Select(p => p.Slot));
         Assert.Empty(ring.Overflow);
         Assert.Null(ring.MoreSlot);
     }
@@ -36,12 +36,12 @@ public class RingMenuLayoutTest
     [Fact]
     public void AnActionWithASlot_StandsThere_AndTheOthersTakeTheFreePlaces()
     {
-        var delete = Action("delete", slot: RingSlot.LowerLeft, danger: true);
+        var delete = Action("delete", slot: RingSlot.Left, danger: true);
 
         var ring = RingMenuLayout.Arrange(new[] { Action("a"), delete, Action("b") });
 
-        Assert.Equal(RingSlot.LowerLeft, ring.SlotOf(delete));
-        Assert.Equal(new[] { RingSlot.Right, RingSlot.LowerLeft, RingSlot.Left }, ring.Places.Select(p => p.Slot));
+        Assert.Equal(RingSlot.Left, ring.SlotOf(delete));
+        Assert.Equal(new[] { RingSlot.Top, RingSlot.Left, RingSlot.UpperRight }, ring.Places.Select(p => p.Slot));
     }
 
     [Fact]
@@ -53,7 +53,7 @@ public class RingMenuLayoutTest
         var ring = RingMenuLayout.Arrange(new[] { first, second });
 
         Assert.Equal(RingSlot.Left, ring.SlotOf(first));
-        Assert.Equal(RingSlot.Right, ring.SlotOf(second));
+        Assert.Equal(RingSlot.Top, ring.SlotOf(second));
     }
 
     [Fact]
@@ -83,13 +83,14 @@ public class RingMenuLayoutTest
     // ---------------------------------------------------------------- an open group
 
     [Fact]
-    public void AnOpenGroup_KeepsItsPlace_AndItsActionsTakeTheNearestPlaces_ClockwiseFirst()
+    public void AnOpenGroup_KeepsItsPlace_AndItsActionsTakeTheNearestPlaces_TheUpperFirst()
     {
         var group = Group("split", Action("parts"), Action("features"), Action("x"));
 
         var ring = RingMenuLayout.ArrangeChildren(group, RingSlot.Right);
 
-        Assert.Equal(new[] { RingSlot.LowerRight, RingSlot.UpperRight, RingSlot.LowerLeft }, ring.Places.Select(p => p.Slot));
+        // 45° away, then 90° (over before under), then 135°
+        Assert.Equal(new[] { RingSlot.UpperRight, RingSlot.Top, RingSlot.UpperLeft }, ring.Places.Select(p => p.Slot));
         Assert.DoesNotContain(RingSlot.Right, ring.Places.Select(p => p.Slot));
         Assert.Null(ring.MoreSlot);
     }
@@ -143,7 +144,9 @@ public class RingMenuLayoutTest
             Assert.Equal(RingMenuLayout.Radius, geometry.OffsetOf(slot).Length, 6);
 
         Assert.Equal(RingMenuLayout.Radius, geometry.OffsetOf(RingSlot.Right).X, 6);
-        Assert.True(geometry.OffsetOf(RingSlot.LowerLeft).Y > 0 && geometry.OffsetOf(RingSlot.LowerLeft).X < 0);
+        Assert.Equal(-RingMenuLayout.Radius, geometry.OffsetOf(RingSlot.Top).Y, 6);
+        Assert.True(geometry.OffsetOf(RingSlot.UpperLeft).Y < 0 && geometry.OffsetOf(RingSlot.UpperLeft).X < 0);
+        Assert.True(geometry.OffsetOf(RingSlot.Bottom).Y > 0);
 
         AssertApart(geometry);
     }
@@ -154,7 +157,7 @@ public class RingMenuLayoutTest
         var geometry = RingMenuLayout.Place(new Point(400, 300), Map, isRightToLeft: true);
 
         Assert.Equal(-RingMenuLayout.Radius, geometry.OffsetOf(RingSlot.Right).X, 6);
-        Assert.True(geometry.OffsetOf(RingSlot.LowerLeft).X > 0);
+        Assert.True(geometry.OffsetOf(RingSlot.UpperLeft).X > 0 && geometry.OffsetOf(RingSlot.UpperLeft).Y < 0);
     }
 
     [Theory]
@@ -187,7 +190,7 @@ public class RingMenuLayoutTest
 
         var downTheArc = Enum.GetValues<RingSlot>().OrderBy(s => geometry.OffsetOf(s).Y).ToArray();
 
-        Assert.Equal(new[] { RingSlot.Left, RingSlot.UpperLeft, RingSlot.UpperRight, RingSlot.Right, RingSlot.LowerRight, RingSlot.LowerLeft }, downTheArc);
+        Assert.Equal(new[] { RingSlot.Left, RingSlot.UpperLeft, RingSlot.Top, RingSlot.UpperRight, RingSlot.Right, RingSlot.Bottom }, downTheArc);
     }
 
     // ---------------------------------------------------------------- the default of a group

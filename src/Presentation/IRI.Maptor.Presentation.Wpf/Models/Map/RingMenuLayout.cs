@@ -126,7 +126,7 @@ public static class RingMenuLayout
 
     /// <summary>
     /// The buttons of an open group: the group keeps its place, its actions take the others, the nearest first
-    /// (clockwise before counter-clockwise at the same distance); more than five leave four and "More".
+    /// (the upper one at the same distance); more than five leave four and "More".
     /// </summary>
     public static RingArrangement ArrangeChildren(EditMenuItem group, RingSlot groupSlot)
     {
@@ -137,7 +137,7 @@ public static class RingMenuLayout
         var free = Enum.GetValues<RingSlot>()
             .Where(s => s != groupSlot)
             .OrderBy(s => Math.Min(Normalize(AngleOf(s) - from), Normalize(from - AngleOf(s))))
-            .ThenBy(s => Normalize(AngleOf(s) - from))
+            .ThenBy(s => Math.Sin(AngleOf(s) * Math.PI / 180))
             .ToList();
 
         var places = shown.Select((item, i) => new RingPlace(item, free[i])).ToList();

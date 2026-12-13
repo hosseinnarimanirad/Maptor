@@ -43,7 +43,12 @@ internal static class EditMenuCheck
     /// <summary>The middle of the button, on the map; the button must be shown and in the window.</summary>
     public static WpfPoint CentreOf(MapUiHost host, string text)
     {
-        var button = Ring(host).ButtonOf(Item(host, text));
+        var ring = Ring(host);
+
+        // the buttons fly out to their places when the ring or a group opens
+        host.WaitFor(() => !ring.IsAnimating, "the buttons of the ring did not settle");
+
+        var button = ring.ButtonOf(Item(host, text));
 
         Assert.True(button is not null, $"the button \"{text}\" is not shown");
         Assert.True(System.Windows.PresentationSource.FromVisual(button!) is not null, $"the button \"{text}\" is not in the window");

@@ -203,7 +203,7 @@ public class MapUiSplitTest
             host.RightClick();
 
             // around the vertex itself, not where the pointer was, and with no circle: the vertex shows the place.
-            // No Finish and Cancel; delete at the lower left.
+            // No Finish and Cancel; delete on the left, the actions over the vertex.
             var ring = EditMenuCheck.Ring(host);
 
             var centre = EditMenuCheck.Centre(host);
@@ -221,7 +221,8 @@ public class MapUiSplitTest
 
             var onDelete = EditMenuCheck.CentreOf(host, Resources.mapPanel_currentPoint_delete);
 
-            Assert.True(onDelete.X < centre.X && onDelete.Y > centre.Y, "delete is not at the lower left");
+            Assert.True(onDelete.X < centre.X - 40 && Math.Abs(onDelete.Y - centre.Y) < 3, "delete is not on the left");
+            Assert.True(EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_split).Y < centre.Y - 40, "split here is not over the vertex");
 
             host.Snapshot("ring-vertex");
 
