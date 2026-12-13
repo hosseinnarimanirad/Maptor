@@ -91,7 +91,7 @@ public class MapUiSplitTest
     private static bool IsMeasuredPieceShown(MapUiHost host) => host.Map.MeasuredPieceOnMap?.IsShown == true;
 
     [Fact]
-    public void ARightClickWhereTwoPartsMeet_OffersJoinHereAboveThePoint_AndAClickJoinsThem()
+    public void ARightClickWhereTwoPartsMeet_OffersJoinHereUnderMore_AndAClickJoinsThem()
     {
         if (!MapUiHost.IsEnabled)
             return;
@@ -111,14 +111,12 @@ public class MapUiSplitTest
             host.MoveTo(new WpfPoint(400, 250));
             host.RightClick();
 
-            Assert.Contains(Resources.mapPanel_edit_joinHere, EditMenuCheck.Texts(host));
+            // it changes the parts of the line: two clicks, under "More"
+            Assert.DoesNotContain(Resources.mapPanel_edit_joinHere, EditMenuCheck.Texts(host));
+            Assert.Contains(Resources.mapPanel_edit_more, EditMenuCheck.Texts(host));
 
-            // above the point, as drawn in the mock-up
-            var join = EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_joinHere);
-            var centre = EditMenuCheck.Centre(host);
-
-            Assert.True(join.Y < centre.Y - 30, $"Join here is at {join}, the ring at {centre}");
-            Assert.True(System.Math.Abs(join.X - centre.X) < 4, $"Join here is at {join}, the ring at {centre}");
+            EditMenuCheck.Click(host, Resources.mapPanel_edit_more);
+            host.Pump(300);
 
             host.Snapshot("join-ring");
 
@@ -544,8 +542,10 @@ public class MapUiSplitTest
 
             var texts = EditMenuCheck.Texts(host);
 
-            Assert.Contains(Resources.mapPanel_currentPoint_positionOnLine, texts);
+            // under "More", with the splits
+            Assert.DoesNotContain(Resources.mapPanel_currentPoint_positionOnLine, texts);
             Assert.Contains(Resources.mapPanel_edit_more, texts);
+            Assert.NotNull(EditMenuCheck.Item(host, Resources.mapPanel_currentPoint_positionOnLine));
             Assert.Contains(Resources.mapPanel_currentPoint_delete, texts);
 
             EditMenuCheck.Run(host, Resources.mapPanel_currentPoint_positionOnLine);

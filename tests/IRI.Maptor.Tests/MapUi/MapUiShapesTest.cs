@@ -158,6 +158,44 @@ public class MapUiShapesTest
     }
 
     [Fact]
+    public void ACornerOfThePolygon_OffersCutAndReshape_AndACutFromCornerToCornerMakesTwoTriangles()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            var editing = StartEdit(host);
+
+            host.MoveTo(new WpfPoint(200, 150));
+            host.RightClick();
+
+            Assert.Contains(Resources.mapPanel_edit_cutPolygon, EditMenuCheck.Texts(host));
+            Assert.Contains(Resources.mapPanel_edit_reshape, EditMenuCheck.Texts(host));
+
+            host.Snapshot("corner-ring");
+
+            EditMenuCheck.Run(host, Resources.mapPanel_edit_cutIntoParts);
+            host.Pump(300);
+
+            Assert.Equal(EditSketchKind.Cut, host.Map.EditSketchOnMap);
+            Assert.Single(host.Map.EditSketchPoints);
+
+            // straight to the opposite corner
+            host.Click(new WpfPoint(598, 398));
+            host.Pump(400);
+
+            host.Snapshot("corner-cut");
+
+            Assert.True(host.Map.EditSketchOnMap is null, $"still drawing, {host.Map.EditSketchPoints.Count} points: " +
+                string.Join(" ", host.Map.EditSketchPoints.Select(p => host.OnMap(p).ToString())));
+            Assert.Equal(2, Layer(host).PartCount);
+
+            CancelEdit(host, editing);
+        }, Plain);
+    }
+
+    [Fact]
     public void AReshape_AddsTheNewWay_ShowingWhatItAddsWhileDrawn_AndCtrlZTakesItBack()
     {
         if (!MapUiHost.IsEnabled)

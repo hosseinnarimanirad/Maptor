@@ -2751,6 +2751,9 @@ public partial class MapViewer : NotifiableUserControl
         // after BeginDrawPhase: it ends the phase before it, and with it a line drawn before
         _editSketchKind = kind;
 
+        // a click on a corner is a point of the line, not a press on the vertex
+        CurrentEditingLayer.HandlesIgnoreClicks = true;
+
         _editSketchPoints.Clear();
 
         if (start is { } from)
@@ -6656,6 +6659,9 @@ public partial class MapViewer : NotifiableUserControl
         _continueLineBand?.Hide();
 
         // so is a line drawn in an edit
+        if (_editSketchKind is not null && CurrentEditingLayer is { } sketched)
+            sketched.HandlesIgnoreClicks = false;
+
         _editSketchKind = null;
         _editSketchPoints.Clear();
         _editSketchMarks?.Hide();

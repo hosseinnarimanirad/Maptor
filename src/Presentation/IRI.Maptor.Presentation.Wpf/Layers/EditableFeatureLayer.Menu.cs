@@ -58,9 +58,12 @@ public partial class EditableFeatureLayer
     /// <summary>
     /// The menu of a vertex: what an end of a line has ("continue line", "extend to edge" when the end, carried
     /// straight on, meets an edge), what a vertex between two others has ("position on line" when it lies on the
-    /// straight line between them, "split here" in an edit that may split), then delete and the coordinates. On the
-    /// ring show and copy coordinates have a button each, the splits are under "More" (a group that opens on a click,
-    /// for what is used less), and Finish and Cancel are not offered: the sketch bar and the keys end the edit.
+    /// straight line between them, "split here" in an edit that may split), "join here" where two parts meet, then
+    /// delete and the coordinates. On the ring what is safe or undone by Ctrl+Z is one click (continue line, extend to
+    /// edge, delete, show and copy coordinates, and on a polygon's corner cut and reshape, which change nothing until
+    /// their line is finished); what changes the parts of a line and is used less is under "More", a group that
+    /// opens on a click: the splits, join here and position on line. Finish and Cancel are not offered: the sketch bar
+    /// and the keys end the edit.
     /// </summary>
     private void RegisterMapOptionsForVertices(MouseButtonEventArgs e, IPoint point, Locateable locateable)
     {
@@ -73,20 +76,23 @@ public partial class EditableFeatureLayer
         if (isLineEnd && RequestContinueLine is { } continueLine)
             items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_continueLine, Icon(PackIconMaterialKind.VectorPolylinePlus), () => continueLine(locateable)) { Priority = ActionPriority });
 
-        // where two parts meet end to end: join them, above the point (the first thing to do there)
-        if (CanJoinAt(locateable))
-            items.Add(new EditMenuItem(Texts.mapPanel_edit_joinHere, EditIcons.JoinHere, () => TryJoinAt(locateable))
-            {
-                Id = "edit.join.here",
-                Priority = ActionPriority + 1,
-                Slot = RingSlot.Top,
-            });
+        // where two parts meet end to end: join them (on the ring, under "More")
+        var join = CanJoinAt(locateable)
+            ? new EditMenuItem(Texts.mapPanel_edit_joinHere, EditIcons.JoinHere, () => TryJoinAt(locateable)) { Id = "edit.join.here", Priority = ActionPriority + 1 }
+            : null;
+
+        if (join is not null && !IsRingMenu)
+            items.Add(join);
 
         if (extension is not null)
             items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_extendToEdge, Icon(PackIconMaterialKind.RayStartArrow), () => TryExtendToEdge(locateable, extension)) { Priority = ActionPriority });
 
-        if (!isLineEnd && IsOnStraightLine(locateable) && RequestPositionOnLine is { } position)
-            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_positionOnLine, Icon(PackIconMaterialKind.Ruler), () => position(locateable)) { Priority = ActionPriority });
+        var positionOnLine = !isLineEnd && IsOnStraightLine(locateable) && RequestPositionOnLine is { } position
+            ? new EditMenuItem(Texts.mapPanel_currentPoint_positionOnLine, Icon(PackIconMaterialKind.Ruler), () => position(locateable)) { Id = "edit.position.line", Priority = ActionPriority }
+            : null;
+
+        if (positionOnLine is not null && !IsRingMenu)
+            items.Add(positionOnLine);
 
         var canSplit = !isLineEnd && CanSplitAt(locateable);
 
@@ -100,6 +106,19 @@ public partial class EditableFeatureLayer
             Slot = RingSlot.Left,
         });
 
+        // a polygon's corner: a cut or a new stretch of its outline can start here, as from an edge (lines keep their
+        // vertex ring as it is: it has no room left)
+        if (HasArea)
+        {
+            var corner = new Point(locateable.X, locateable.Y);
+
+            if (CanCutPolygons)
+                items.Add(CutItem(corner));
+
+            if (CanReshape)
+                items.Add(ReshapeItem(corner));
+        }
+
         var display = new EditMenuItem(Texts.mapPanel_currentPoint_displayCoordinate, Icon(PackIconMaterialKind.AxisArrowInfo), () => ToggleCoordinateLabel(point, locateable)) { Id = "edit.coordinates.display" };
 
         var copy = new EditMenuItem(Texts.mapPanel_currentPoint_copyCoordinate, Icon(PackIconMaterialKind.ContentCopy), () => CopyCoordinate(point)) { Id = "edit.coordinates.copy" };
@@ -109,10 +128,21 @@ public partial class EditableFeatureLayer
             items.Add(new EditMenuItem(display.Text, display.Icon, display.Run!) { Id = display.Id, Priority = CoordinatesPriority });
             items.Add(new EditMenuItem(copy.Text, copy.Icon, copy.Run!) { Id = copy.Id, Priority = CoordinatesPriority });
 
-            // what is used less: the splits (a move may join them later)
+            // two clicks for what changes the parts of the line and is used less: the splits, join, position on line
+            var more = new List<EditMenuItem>();
+
             if (canSplit)
+                more.AddRange(SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(locateable, intoFeatures))).Children);
+
+            if (join is not null)
+                more.Add(join);
+
+            if (positionOnLine is not null)
+                more.Add(positionOnLine);
+
+            if (more.Count > 0)
             {
-                items.Add(new EditMenuItem(Texts.mapPanel_edit_more, Icon(PackIconMaterialKind.DotsHorizontal), SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(locateable, intoFeatures))).Children)
+                items.Add(new EditMenuItem(Texts.mapPanel_edit_more, Icon(PackIconMaterialKind.DotsHorizontal), more)
                 {
                     Id = "edit.vertex.more",
                     OpensOnClick = true,
@@ -176,12 +206,7 @@ public partial class EditableFeatureLayer
 
             // a new stretch of the line or the outline, drawn from here
             if (CanReshape)
-                items.Add(new EditMenuItem(Texts.mapPanel_edit_reshape, EditIcons.Reshape, () => BeginEditSketch(EditSketchKind.Reshape, edge.Point))
-                {
-                    Id = "edit.reshape",
-                    Priority = ActionPriority,
-                    Slot = RingSlot.UpperRight,
-                });
+                items.Add(ReshapeItem(edge.Point));
 
             // on the edge of a hole: take it away (the polygon is filled there)
             if (CanDrawInEdit && IsHole(edge.Part))
@@ -255,6 +280,15 @@ public partial class EditableFeatureLayer
             Id = "edit.cut",
             Priority = ActionPriority + 1,
             Slot = RingSlot.Top,
+        };
+
+    // a new stretch of the line or the outline, drawn from here
+    private EditMenuItem ReshapeItem(Point start)
+        => new(Texts.mapPanel_edit_reshape, EditIcons.Reshape, () => BeginEditSketch(EditSketchKind.Reshape, start))
+        {
+            Id = "edit.reshape",
+            Priority = ActionPriority,
+            Slot = RingSlot.UpperRight,
         };
 
     private void ShowMenu(List<EditMenuItem> items, MouseButtonEventArgs e, bool withFinish, System.Windows.Point? anchor, bool marksPlace)

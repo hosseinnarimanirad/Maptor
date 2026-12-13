@@ -86,6 +86,19 @@ public class PolygonCutReshapeTest
         Assert.Equal(10000, pieces.Sum(Area), 6);
     }
 
+    [Theory]
+    [InlineData(0, 100, 100, 0, 5000)]       // corner to corner
+    [InlineData(0, 100, 99.5, 0, 4975)]      // corner to an edge near the next corner
+    [InlineData(0, 100, 50, 0, 5000 - 2500)] // corner to the middle of an edge: 2500 and 7500
+    public void ALineFromACorner_CutsToo(double x0, double y0, double x1, double y1, double smaller)
+    {
+        var pieces = PolygonCut.Cut(Square(0, 0, 100), Points(x0, y0, x1, y1), Tolerance);
+
+        Assert.NotNull(pieces);
+        Assert.Equal(2, pieces!.Count);
+        Assert.Equal(smaller, Math.Min(Area(pieces[0]), Area(pieces[1])), 6);
+    }
+
     [Fact]
     public void ALineThatDoesNotGetAcross_CutsNothing()
     {

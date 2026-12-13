@@ -35,10 +35,10 @@ ground to draw on), so the page needs no base map, no network and no data file.
   that side the one that keeps the name, and on accept each "new" side becomes a drawing of its own. In the
   geometry details, the parts list shows the same, and can make one part a drawing of its own or put it back.
   The **Multi part** tab of the edit bar counts the parts and has **Each part a feature** for a line of several
-  parts. Where two parts meet end to end, a right click on that point offers **Join here** (above the point),
+  parts. Where two parts meet end to end, a right click on that point offers **Join here** under **More**,
   and the tab has **Join touching parts** ("5 parts → 2"). After a split into features, **Merge with…** on a
   line drawing, then a click on each other piece, makes them one drawing again (Esc ends). A new drawing made by a split keeps the colour its side had on the map. The box can be dragged by its background, and the wheel over a field changes its number.
-  Edit the playground (a polygon drawing): a right click on an edge offers **Cut polygon** (into parts or into
+  Edit the playground (a polygon drawing): a right click on an edge or a corner offers **Cut polygon** (into parts or into
   features; click across it and end on the other side, the pieces are tinted while you draw) and **Reshape**
   (click a new way from that edge and end on the outline: green is added, red taken off). A line gets
   **Reshape** too. The **Multi part** tab has **Add hole** and **Add part**; a right click on the edge of a hole

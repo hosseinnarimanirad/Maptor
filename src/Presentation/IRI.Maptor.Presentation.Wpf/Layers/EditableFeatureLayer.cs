@@ -1209,6 +1209,9 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
             };
         }
 
+        // while a line is drawn in the edit a click on a vertex is a point of that line (HandlesIgnoreClicks)
+        element.IsHitTestVisible = !_handlesIgnoreClicks;
+
         return element;
     }
 

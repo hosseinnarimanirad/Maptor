@@ -426,6 +426,27 @@ public partial class EditableFeatureLayer
         return true;
     }
 
+    private bool _handlesIgnoreClicks;
+
+    /// <summary>
+    /// True while the map draws a line in this edit: the vertex handles let clicks through to the map, so a cut or a
+    /// new stretch can end on a corner (a handle would otherwise take the click and select its vertex).
+    /// </summary>
+    public bool HandlesIgnoreClicks
+    {
+        get => _handlesIgnoreClicks;
+        set
+        {
+            _handlesIgnoreClicks = value;
+
+            foreach (var vertex in GetVertices().Items)
+            {
+                if (vertex.CreatedElement is { } element)
+                    element.IsHitTestVisible = !value;
+            }
+        }
+    }
+
     // ---------------------------------------------------------------- putting it in
 
     // the polygons of the edit, each a polygon geometry (copies of the list, not of the rings)
