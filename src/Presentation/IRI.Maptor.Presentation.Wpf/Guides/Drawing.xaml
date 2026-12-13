@@ -157,6 +157,16 @@
     </Table>
     <Paragraph><Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Enter</Span> finishes the edit and <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Esc</Span> cancels it; <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Ctrl&#x2060;+&#x2060;Z</Span> and <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Ctrl&#x2060;+&#x2060;Y</Span> undo and redo each change. With more than 2,000 vertices in view the handles are hidden: zoom in to edit them.</Paragraph>
 
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Cutting, joining and merging lines</Paragraph>
+    <Paragraph><Bold>Split.</Bold> Right-click a vertex or an edge of a line and choose <Bold>Split here</Bold> (on a vertex it is under <Bold>More</Bold>), then <Bold>Split into parts</Bold> (one feature, several parts) or <Bold>Split into features</Bold>. Each new feature shows a tag on the map; the piece whose tag you click keeps the ID and the attributes. A drawing split into features becomes several drawings named after it.</Paragraph>
+    <Paragraph><Bold>Trim and extend.</Bold> Right-click the end of a line and choose <Bold>Extend to edge</Bold>: the line goes straight on to the first edge it meets. Right-click a piece of a line that sticks out past an edge and choose <Bold>Trim to edge</Bold>: that piece is cut off at the edge.</Paragraph>
+    <Paragraph><Bold>Join.</Bold> Where the ends of two parts are at exactly the same point, right-click that point and choose <Bold>Join here</Bold>. <Bold>Join touching parts</Bold> on the <Bold>Multi part</Bold> tab joins all of them at once and shows how many parts remain, e.g. 5 parts → 2.</Paragraph>
+    <Paragraph><Bold>Merge features.</Bold> In the attribute table, select two or more line features and choose <Bold>Merge features</Bold>. The feature you selected first keeps its ID and attributes and gets all the lines; the others are deleted, after a yes/no question.</Paragraph>
+    <Paragraph><Bold>Merge drawings.</Bold> In the options of a line drawing choose <Bold>Merge with…</Bold>, then click, one after another, the line drawings to merge into it. The one under the pointer lights up with its name. <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Esc</Span> or a right click ends.</Paragraph>
+    <Section Style="{StaticResource IRI.Maptor.Styles.Guide.Note}">
+        <Paragraph>Ends are joined only where they are at exactly the same point; lines that do not touch become parts of one multi-line. To repair a line split by mistake, merge its pieces: the line comes back whole. Polygons cannot be merged yet.</Paragraph>
+    </Section>
+
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Keys</Paragraph>
     <Table>
         <Table.Columns>

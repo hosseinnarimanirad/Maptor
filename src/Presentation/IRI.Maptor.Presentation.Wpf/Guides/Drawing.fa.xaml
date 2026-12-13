@@ -157,6 +157,16 @@
     </Table>
     <Paragraph><Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Enter</Span> ویرایش را پایان می‌دهد و <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Esc</Span> آن را لغو می‌کند؛ <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Ctrl&#x2060;+&#x2060;Z</Span> و <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Ctrl&#x2060;+&#x2060;Y</Span> هر تغییر را واگرد و ازنو می‌کنند. وقتی بیش از ۲٬۰۰۰ رأس در دید باشد دستگیره‌ها پنهان می‌شوند: برای ویرایش آن‌ها بزرگ‌نمایی کنید.</Paragraph>
 
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">برش، اتصال و ادغام خط‌ها</Paragraph>
+    <Paragraph><Bold>تقسیم.</Bold> روی یک رأس یا یک ضلع از خط راست‌کلیک کنید و <Bold>تقسیم در این نقطه</Bold> را بزنید (روی رأس، زیر <Bold>بیشتر</Bold> است)، سپس <Bold>تقسیم به بخش‌ها</Bold> (یک عارضه با چند بخش) یا <Bold>تقسیم به عارضه‌ها</Bold>. هر عارضهٔ تازه برچسبی روی نقشه دارد؛ تکه‌ای که برچسبش را کلیک کنید شناسه و توصیفات را نگه می‌دارد. عارضهٔ ترسیمی‌ای که به عارضه‌ها تقسیم شود چند عارضهٔ ترسیمی به نام خودش می‌شود.</Paragraph>
+    <Paragraph><Bold>کوتاه و بلند کردن.</Bold> روی سر یک خط راست‌کلیک کنید و <Bold>امتداد تا ضلع</Bold> را بزنید: خط در همان راستا تا نخستین ضلعی که به آن می‌رسد ادامه می‌یابد. روی تکه‌ای از خط که از یک ضلع بیرون زده راست‌کلیک کنید و <Bold>برش تا ضلع</Bold> را بزنید: آن تکه در محل ضلع بریده می‌شود.</Paragraph>
+    <Paragraph><Bold>اتصال.</Bold> جایی که سرهای دو بخش دقیقاً روی یک نقطه‌اند، روی آن نقطه راست‌کلیک کنید و <Bold>اتصال در این نقطه</Bold> را بزنید. <Bold>اتصال بخش‌های به‌هم‌رسیده</Bold> در زبانهٔ <Bold>عوارض چندتکه‌ای</Bold> همه را یک‌جا وصل می‌کند و نشان می‌دهد چند بخش می‌ماند، مثلاً ۵ بخش ← ۲.</Paragraph>
+    <Paragraph><Bold>ادغام عوارض.</Bold> در جدول توصیفی دو یا چند عارضهٔ خطی را انتخاب کنید و <Bold>ادغام عوارض</Bold> را بزنید. عارضه‌ای که اول انتخاب کرده‌اید شناسه و توصیفاتش را نگه می‌دارد و همهٔ خط‌ها را می‌گیرد؛ بقیه پس از پرسش بله/خیر حذف می‌شوند.</Paragraph>
+    <Paragraph><Bold>ادغام عوارض ترسیمی.</Bold> در گزینه‌های یک خط ترسیمی <Bold>ادغام با…</Bold> را بزنید، سپس خط‌های ترسیمی‌ای را که باید در آن ادغام شوند یکی‌یکی کلیک کنید. خطی که زیر نشانگر است با نامش روشن می‌شود. <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Esc</Span> یا راست‌کلیک کار را پایان می‌دهد.</Paragraph>
+    <Section Style="{StaticResource IRI.Maptor.Styles.Guide.Note}">
+        <Paragraph>سرها فقط جایی به هم وصل می‌شوند که دقیقاً روی یک نقطه باشند؛ خط‌هایی که به هم نمی‌رسند بخش‌های یک چندخطی می‌شوند. برای درست کردن خطی که به اشتباه تقسیم شده، تکه‌هایش را ادغام کنید: خط دوباره یکپارچه می‌شود. ادغام چندضلعی‌ها هنوز ممکن نیست.</Paragraph>
+    </Section>
+
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">کلیدها</Paragraph>
     <Table>
         <Table.Columns>
