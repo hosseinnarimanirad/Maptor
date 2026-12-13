@@ -5362,4 +5362,13 @@
   <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
     <value>دڵنیایت دەتەوێت هێڵەکە لێرەدا دابەش بکەیت؟</value>
   </data>
+  <data name="mapPanel_edit_joinHere" xml:space="preserve">
+    <value>لێرە بیبەستەوە</value>
+  </data>
+  <data name="mapPanel_currentPart_joinTouchingParts" xml:space="preserve">
+    <value>بەشە بەیەکگەیشتووەکان ببەستەوە</value>
+  </data>
+  <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
+    <value>{0} بەش ← {1}</value>
+  </data>
 </root>

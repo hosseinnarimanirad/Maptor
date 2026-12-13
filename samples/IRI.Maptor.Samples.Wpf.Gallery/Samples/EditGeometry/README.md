@@ -35,7 +35,8 @@ ground to draw on), so the page needs no base map, no network and no data file.
   that side the one that keeps the name, and on accept each "new" side becomes a drawing of its own. In the
   geometry details, the parts list shows the same, and can make one part a drawing of its own or put it back.
   The **Multi part** tab of the edit bar counts the parts and has **Each part a feature** for a line of several
-  parts. A new drawing made by a split keeps the colour its side had on the map. The box can be dragged by its background, and the wheel over a field changes its number.
+  parts. Where two parts meet end to end, a right click on that point offers **Join here** (above the point),
+  and the tab has **Join touching parts** ("5 parts → 2"). A new drawing made by a split keeps the colour its side had on the map. The box can be dragged by its background, and the wheel over a field changes its number.
   While a point is placed or dragged, type `L` and a length in metres, `A` and a turn angle, or `B` and a bearing.
 - **Long line** adds a drawing of 2,500 vertices, to see how editing behaves on a big geometry. With all of it
   in view no handles are drawn (more than 2,000 vertices in view) and the map asks to zoom in.

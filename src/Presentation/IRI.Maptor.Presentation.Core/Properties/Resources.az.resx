@@ -5362,4 +5362,13 @@
   <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
     <value>Xətti burada bölmək istədiyinizə əminsiniz?</value>
   </data>
+  <data name="mapPanel_edit_joinHere" xml:space="preserve">
+    <value>Burada birləşdir</value>
+  </data>
+  <data name="mapPanel_currentPart_joinTouchingParts" xml:space="preserve">
+    <value>Toxunan hissələri birləşdir</value>
+  </data>
+  <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
+    <value>{0} hissə → {1}</value>
+  </data>
 </root>

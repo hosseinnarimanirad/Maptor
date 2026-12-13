@@ -5362,4 +5362,13 @@
   <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
     <value>هل تريد بالتأكيد تقسيم الخط هنا؟</value>
   </data>
+  <data name="mapPanel_edit_joinHere" xml:space="preserve">
+    <value>وصل هنا</value>
+  </data>
+  <data name="mapPanel_currentPart_joinTouchingParts" xml:space="preserve">
+    <value>وصل الأجزاء المتلامسة</value>
+  </data>
+  <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
+    <value>{0} أجزاء ← {1}</value>
+  </data>
 </root>

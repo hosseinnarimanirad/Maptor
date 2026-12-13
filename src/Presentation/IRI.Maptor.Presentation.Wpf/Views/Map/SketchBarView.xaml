@@ -662,6 +662,15 @@
                                     Content="{Binding [mapPanel_currentPart_oneFeature], Source={StaticResource Localization}}"
                                     Command="{Binding JoinAllPartsCommand}"
                                     Visibility="{Binding HasPieces, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}"/>
+                            <!--parts whose ends meet joined into lines (changes the geometry; not "One feature")-->
+                            <Button x:Name="joinTouchingParts" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="6,0,0,0"
+                                    Content="{Binding [mapPanel_currentPart_joinTouchingParts], Source={StaticResource Localization}}"
+                                    ToolTip="{Binding JoinOutcome}"
+                                    Command="{Binding JoinTouchingPartsCommand}"
+                                    Visibility="{Binding CanJoinTouchingParts, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}"/>
+                            <TextBlock x:Name="joinOutcome" Text="{Binding JoinOutcome}" VerticalAlignment="Center" Margin="6,0,0,0" FlowDirection="LeftToRight"
+                                       Foreground="{DynamicResource IRI.Maptor.Brushes.Muted}"
+                                       Visibility="{Binding CanJoinTouchingParts, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}"/>
                             <TextBlock x:Name="piecesOutcome" Text="{Binding PiecesOutcome}" VerticalAlignment="Center" Margin="8,0,0,0"
                                        Foreground="{DynamicResource IRI.Maptor.Brushes.Muted}"/>
                         </StackPanel>

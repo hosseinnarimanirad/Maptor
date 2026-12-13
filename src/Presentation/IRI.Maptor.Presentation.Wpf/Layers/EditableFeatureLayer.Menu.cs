@@ -73,6 +73,15 @@ public partial class EditableFeatureLayer
         if (isLineEnd && RequestContinueLine is { } continueLine)
             items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_continueLine, Icon(PackIconMaterialKind.VectorPolylinePlus), () => continueLine(locateable)) { Priority = ActionPriority });
 
+        // where two parts meet end to end: join them, above the point (the first thing to do there)
+        if (CanJoinAt(locateable))
+            items.Add(new EditMenuItem(Texts.mapPanel_edit_joinHere, EditIcons.JoinHere, () => TryJoinAt(locateable))
+            {
+                Id = "edit.join.here",
+                Priority = ActionPriority + 1,
+                Slot = RingSlot.Top,
+            });
+
         if (extension is not null)
             items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_extendToEdge, Icon(PackIconMaterialKind.RayStartArrow), () => TryExtendToEdge(locateable, extension)) { Priority = ActionPriority });
 

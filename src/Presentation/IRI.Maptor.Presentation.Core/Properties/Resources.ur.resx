@@ -5362,4 +5362,13 @@
   <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
     <value>کیا آپ واقعی لائن کو یہاں تقسیم کرنا چاہتے ہیں؟</value>
   </data>
+  <data name="mapPanel_edit_joinHere" xml:space="preserve">
+    <value>یہاں جوڑیں</value>
+  </data>
+  <data name="mapPanel_currentPart_joinTouchingParts" xml:space="preserve">
+    <value>ملے ہوئے حصے جوڑیں</value>
+  </data>
+  <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
+    <value>{0} حصے ← {1}</value>
+  </data>
 </root>

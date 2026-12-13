@@ -5362,4 +5362,13 @@
   <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
     <value>Voulez-vous vraiment diviser la ligne ici ?</value>
   </data>
+  <data name="mapPanel_edit_joinHere" xml:space="preserve">
+    <value>Joindre ici</value>
+  </data>
+  <data name="mapPanel_currentPart_joinTouchingParts" xml:space="preserve">
+    <value>Joindre les parties qui se touchent</value>
+  </data>
+  <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
+    <value>{0} parties → {1}</value>
+  </data>
 </root>

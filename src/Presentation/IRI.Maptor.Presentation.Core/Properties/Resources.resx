@@ -5513,4 +5513,13 @@
   <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
     <value>Are you sure you want to split the line here?</value>
   </data>
+  <data name="mapPanel_edit_joinHere" xml:space="preserve">
+    <value>Join here</value>
+  </data>
+  <data name="mapPanel_currentPart_joinTouchingParts" xml:space="preserve">
+    <value>Join touching parts</value>
+  </data>
+  <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
+    <value>{0} parts → {1}</value>
+  </data>
 </root>

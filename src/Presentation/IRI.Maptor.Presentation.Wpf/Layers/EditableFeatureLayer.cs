@@ -281,6 +281,8 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
         _webMercatorGeometry = webMercatorGeometry;
 
+        _startedAsOneLine = webMercatorGeometry?.Type == GeometryType.LineString;
+
         LayerId = Guid.NewGuid();
 
         _toScreen = toScreen;

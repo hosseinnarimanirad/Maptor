@@ -91,6 +91,50 @@ public class MapUiSplitTest
     private static bool IsMeasuredPieceShown(MapUiHost host) => host.Map.MeasuredPieceOnMap?.IsShown == true;
 
     [Fact]
+    public void ARightClickWhereTwoPartsMeet_OffersJoinHereAboveThePoint_AndAClickJoinsThem()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            var editing = StartEdit(host, canSplit: true, new WpfPoint(200, 300), new WpfPoint(400, 250), new WpfPoint(600, 300));
+
+            var layer = host.Map.CurrentEditingLayer!;
+
+            // cut at the corner, into parts
+            Assert.True(layer.TrySplitAt(layer.GetVertices().Items[1]));
+            host.Pump(300);
+
+            Assert.Equal(2, layer.PartCount);
+
+            host.MoveTo(new WpfPoint(400, 250));
+            host.RightClick();
+
+            Assert.Contains(Resources.mapPanel_edit_joinHere, EditMenuCheck.Texts(host));
+
+            // above the point, as drawn in the mock-up
+            var join = EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_joinHere);
+            var centre = EditMenuCheck.Centre(host);
+
+            Assert.True(join.Y < centre.Y - 30, $"Join here is at {join}, the ring at {centre}");
+            Assert.True(System.Math.Abs(join.X - centre.X) < 4, $"Join here is at {join}, the ring at {centre}");
+
+            host.Snapshot("join-ring");
+
+            EditMenuCheck.Click(host, Resources.mapPanel_edit_joinHere);
+            host.Pump(400);
+
+            Assert.Equal(1, layer.PartCount);
+            Assert.Equal(3, Parts(host)[0].Length);
+
+            host.Snapshot("join-done");
+
+            CancelEdit(host, editing);
+        }, Plain);
+    }
+
+    [Fact]
     public void ARightClickBesideAnEdge_OffersSplit_OnlyInAnEditThatMaySplit_AndCtrlZTakesItBack()
     {
         if (!MapUiHost.IsEnabled)

@@ -7117,6 +7117,33 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Join here.
+        /// </summary>
+        public static string mapPanel_edit_joinHere {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_joinHere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Join touching parts.
+        /// </summary>
+        public static string mapPanel_currentPart_joinTouchingParts {
+            get {
+                return ResourceManager.GetString("mapPanel_currentPart_joinTouchingParts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} parts → {1}.
+        /// </summary>
+        public static string mapPanel_currentPart_joinOutcome {
+            get {
+                return ResourceManager.GetString("mapPanel_currentPart_joinOutcome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Note: Coordinates are in longitude and latitude format.
         /// </summary>
         public static string mapPanel_input_coordinateNote {

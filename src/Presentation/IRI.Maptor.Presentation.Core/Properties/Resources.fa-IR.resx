@@ -5421,4 +5421,13 @@
   <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
     <value>آیا مطمئن هستید که می‌خواهید خط را در اینجا تقسیم کنید؟</value>
   </data>
+  <data name="mapPanel_edit_joinHere" xml:space="preserve">
+    <value>اتصال در این نقطه</value>
+  </data>
+  <data name="mapPanel_currentPart_joinTouchingParts" xml:space="preserve">
+    <value>اتصال بخش‌های به‌هم‌رسیده</value>
+  </data>
+  <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
+    <value>{0} بخش ← {1}</value>
+  </data>
 </root>

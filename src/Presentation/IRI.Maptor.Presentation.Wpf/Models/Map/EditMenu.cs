@@ -140,6 +140,10 @@ public sealed class EditMenu
 /// </summary>
 public static class EditIcons
 {
+    /// <summary>Two pieces pointing at each other: parts joined into one.</summary>
+    public const string JoinHere =
+        "F0 M0,7 H5 V9 H0 Z M4.5,4.5 L7.6,8 L4.5,11.5 Z M11,7 H16 V9 H11 Z M11.5,4.5 L8.4,8 L11.5,11.5 Z";
+
     /// <summary>A line and the cut through it.</summary>
     public const string SplitHere =
         "F0 M1.5,7 H6.3 V9 H1.5 Z M9.7,7 H14.5 V9 H9.7 Z M7.4,2.5 H8.6 V4.5 H7.4 Z M7.4,7 H8.6 V9 H7.4 Z M7.4,11.5 H8.6 V13.5 H7.4 Z";

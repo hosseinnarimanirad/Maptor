@@ -5362,4 +5362,13 @@
   <data name="mapPanel_edit_confirmSplit" xml:space="preserve">
     <value>确定要在此处拆分该线吗？</value>
   </data>
+  <data name="mapPanel_edit_joinHere" xml:space="preserve">
+    <value>在此处连接</value>
+  </data>
+  <data name="mapPanel_currentPart_joinTouchingParts" xml:space="preserve">
+    <value>连接相接的部件</value>
+  </data>
+  <data name="mapPanel_currentPart_joinOutcome" xml:space="preserve">
+    <value>{0} 个部件 → {1}</value>
+  </data>
 </root>

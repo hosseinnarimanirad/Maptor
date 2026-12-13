@@ -369,6 +369,8 @@ public partial class EditableFeatureLayer
         RaisePropertyChanged(nameof(CanSeparateAllParts));
         RaisePropertyChanged(nameof(HasPieces));
 
+        RaiseJoinChanged();
+
         CommandManager.InvalidateRequerySuggested();
 
         PiecesChanged?.Invoke();
