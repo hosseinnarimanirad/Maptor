@@ -15,7 +15,7 @@ dotnet add package IRI.Maptor.Core.Graph
 
 - Adjacency-list representation (`AdjacencyList<TNode, TWeight>`) with directed and undirected weighted edges, plus a `DirectedAcyclicGraph` type; matrix-based algorithm variants accept a `Matrix` adjacency input
 - Traversal: breadth-first search (`BreadthFirstSearch`) and depth-first search (`DepthFirstSearch`, `FastDepthFirstSearch`) with topological sort and cycle detection
-- Shortest paths: Dijkstra (`DijkstraProblem`, adjacency-matrix input), Bellman-Ford (`BellmanFordProblem`, `BellmanFordMatrixProblem`; handles negative weights and detects negative cycles), Floyd-Warshall all-pairs (`FloydWarshallProblem`)
+- Shortest paths: Dijkstra (`DijkstraProblem`, adjacency-matrix input; `SparseDijkstra.FindPath`, neighbours by a function and a binary heap, for large sparse graphs, with steps that can be blocked), Bellman-Ford (`BellmanFordProblem`, `BellmanFordMatrixProblem`; handles negative weights and detects negative cycles), Floyd-Warshall all-pairs (`FloydWarshallProblem`)
 - Minimum spanning tree: Kruskal (`MinimumSpanningTree.CalculateByKruskal`) and Prim (`PrimAlgorithm`)
 - Strongly connected components (`GraphHelper.GetStronglyConnectedComponents`)
 - Minimum cut (`MinimumCut.GetMinCut`) and greedy clustering (`GreedyClustering`)

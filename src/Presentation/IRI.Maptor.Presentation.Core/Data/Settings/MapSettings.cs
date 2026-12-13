@@ -71,6 +71,8 @@ public class MapSettings : IMapSettings
 
     public bool Snapping_ShowGuides { get; set; } = true;
 
+    public bool Snapping_Trace { get; set; }
+
     public bool Snapping_ShowCursorBox { get; set; } = true;
 
 

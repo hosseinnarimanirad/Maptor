@@ -661,6 +661,8 @@ public partial class MapViewer : NotifiableUserControl
 
         _editSketchMarks = new EditSketchMarks(mapOverlay);
 
+        _traceMarks = new TraceMarks(mapOverlay);
+
         _editSketchNote = new MapNote(mapOverlay);
 
         presenter.RequestPickDrawingsToMerge = PickDrawingsToMerge;
@@ -2896,9 +2898,16 @@ public partial class MapViewer : NotifiableUserControl
         UpdateMapCursor();
     }
 
-    // Backspace and Ctrl+Z: the last point goes; with none left to take, the drawing ends
+    // Backspace and Ctrl+Z: the last point goes (a traced stretch whole); with none left to take, the drawing ends
     private void TakeBackEditSketchPoint()
     {
+        if (TryTakeBackTracedEditSketch())
+        {
+            _drawPhaseGesture?.RaiseHover();
+
+            return;
+        }
+
         if (_editSketchPoints.Count <= 1)
         {
             EndEditSketch();
@@ -2918,14 +2927,17 @@ public partial class MapViewer : NotifiableUserControl
 
         var hasPointer = !pointer.IsNaN();
 
-        var placed = _editSketchPoints.Select(p => MapToScreen(p.AsWpfPoint())).ToList();
+        // the points a click would trace go with the placed ones, so the line and what it would make follow them
+        var traced = hasPointer && _traceWay is { Count: > 2 } way ? way.Skip(1).Take(way.Count - 2).ToList() : new List<sb.Point>();
+
+        var placed = _editSketchPoints.Concat(traced).Select(p => MapToScreen(p.AsWpfPoint())).ToList();
 
         _editSketchMarks.ShowLine(placed, hasPointer ? MapToScreen(pointer.AsWpfPoint()) : null, EditSketchClosesRing);
 
         var areas = new List<(IReadOnlyList<IReadOnlyList<Point>> Rings, Color Colour, bool Outlined)>();
 
         // what the line would make if it ended at the pointer (on the outline when near it)
-        var line = _editSketchPoints.ToList();
+        var line = _editSketchPoints.Concat(traced).ToList();
 
         if (hasPointer)
             line.Add(layer.NearestOnOutline(pointer, ScreenToMap(OutlineReachPixels)) ?? pointer);
@@ -6601,7 +6613,12 @@ public partial class MapViewer : NotifiableUserControl
             this,
             onClick: pt =>
             {
-                onConfirmedClick(SnapForDrawing(pt, withGuides));
+                var point = SnapForDrawing(pt, withGuides);
+
+                // with Trace on, a click on an edge places the points along the edges from the last one
+                // (MapViewer.Trace.cs); otherwise the one point
+                if (!withGuides || !TryPlaceTrace(pt, onConfirmedClick))
+                    onConfirmedClick(point);
 
                 // typed values are for one segment
                 _segmentInput.Clear();
@@ -6613,7 +6630,7 @@ public partial class MapViewer : NotifiableUserControl
                 resolvedFrom = null;
                 resolved = null;
 
-                onMove(point);
+                onMove(ShowTrace(pt, point));
             },
             onAfterPan: onAfterPan is null ? null : pt => onAfterPan(SnapForDrawing(pt, withGuides)),
             onDoubleClick: onDoubleClick is not null ? _ => onDoubleClick() : withGuides ? _ => TryFinishDrawingFromUser() : null,
@@ -6627,6 +6644,7 @@ public partial class MapViewer : NotifiableUserControl
                 {
                     _continueLineBand?.Hide();
                     _editSketchMarks?.Hide();
+                    HideTrace();
                 }
 
                 var point = panning ? HideSnapMarker(mapPt) : SnapForDrawing(mapPt, withGuides);
@@ -6652,6 +6670,11 @@ public partial class MapViewer : NotifiableUserControl
         _segmentInput.Clear();
 
         HideDrawingAids();
+
+        // the traced stretches belong to the points of this phase
+        HideTrace();
+        _tracedStretches.Clear();
+        _tracer.OtherWay = false;
 
         // a line being continued is a draw phase: over with it
         _continuedLineEnd = null;
@@ -6992,6 +7015,10 @@ public partial class MapViewer : NotifiableUserControl
             {
                 HideEdgeHandle();
 
+                // a traced stretch undone whole: Backspace must not take back a run that is gone
+                if (this.Status == MapStatus.Drawing && drawingLayer is not null)
+                    _tracedStretches.Forget(drawingLayer.GetLayer().GetCurrentPartPoints().Count);
+
                 // of a line being continued: one point fewer, or one more, for Backspace to take away
                 if (IsContinuingLine)
                     _continuedPointCount = Math.Max(0, _continuedPointCount + (redo ? 1 : -1));
@@ -7008,6 +7035,14 @@ public partial class MapViewer : NotifiableUserControl
             (Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Windows)) != 0)
             return;
 
+        // T: Trace on or off; Tab: the other way round (MapViewer.Trace.cs)
+        if (HandleTraceKey(e.Key))
+        {
+            e.Handled = true;
+
+            return;
+        }
+
         if (this.Status == MapStatus.Drawing && drawingLayer is not null && _drawPhaseGesture is not null)
         {
             switch (e.Key)
@@ -7015,7 +7050,8 @@ public partial class MapViewer : NotifiableUserControl
                 case Key.Back:
                     e.Handled = true;
 
-                    if (drawingLayer.GetLayer().TryRemoveLastPlacedVertex())
+                    // a traced stretch goes whole
+                    if (TryTakeBackTracedDrawing() || drawingLayer.GetLayer().TryRemoveLastPlacedVertex())
                         _drawPhaseGesture?.RaiseHover();
                     else if (drawingLayer.GetLayer().GetVertices().Items.Count == 1)
                         CancelDrawing();

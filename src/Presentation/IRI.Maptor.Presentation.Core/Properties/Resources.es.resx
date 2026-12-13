@@ -5431,4 +5431,16 @@
   <data name="map_sketch_partNotOutside" xml:space="preserve">
     <value>Una parte nueva debe quedar fuera de los polígonos sin cruzar ninguno</value>
   </data>
+  <data name="sketchBar_trace_toggle" xml:space="preserve">
+    <value>Trazar a lo largo de los bordes (T)</value>
+  </data>
+  <data name="sketchBar_snapping_tipTrace" xml:space="preserve">
+    <value>Trazar bordes, otro camino, recto</value>
+  </data>
+  <data name="map_trace_pill" xml:space="preserve">
+    <value>Trazado · {0} puntos</value>
+  </data>
+  <data name="map_trace_pillTab" xml:space="preserve">
+    <value>Tab: el otro camino</value>
+  </data>
 </root>

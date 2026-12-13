@@ -281,17 +281,15 @@ public static class PolygonCut
     /// </summary>
     private sealed class Graph
     {
-        private readonly double _tolerance;
-
-        private readonly Dictionary<(long, long), List<int>> _cells = new();
+        private readonly MergedPoints _nodes;
 
         private readonly List<List<int>> _outgoing = new();
 
         private readonly HashSet<int> _onBoundary = new();
 
-        public Graph(double tolerance) => _tolerance = tolerance;
+        public Graph(double tolerance) => _nodes = new MergedPoints(tolerance);
 
-        public List<(double X, double Y)> Points { get; } = new();
+        public List<(double X, double Y)> Points => _nodes.Points;
 
         public List<(int From, int To)> Edges { get; } = new();
 
@@ -299,35 +297,12 @@ public static class PolygonCut
 
         public int Node((double X, double Y) point)
         {
-            var cx = (long)Math.Floor(point.X / _tolerance);
-            var cy = (long)Math.Floor(point.Y / _tolerance);
+            var node = _nodes.Node(point);
 
-            for (long x = cx - 1; x <= cx + 1; x++)
-            {
-                for (long y = cy - 1; y <= cy + 1; y++)
-                {
-                    if (!_cells.TryGetValue((x, y), out var nodes))
-                        continue;
+            while (_outgoing.Count < Points.Count)
+                _outgoing.Add(new List<int>());
 
-                    foreach (var node in nodes)
-                    {
-                        var p = Points[node];
-
-                        if ((p.X - point.X) * (p.X - point.X) + (p.Y - point.Y) * (p.Y - point.Y) <= _tolerance * _tolerance)
-                            return node;
-                    }
-                }
-            }
-
-            Points.Add(point);
-            _outgoing.Add(new List<int>());
-
-            if (!_cells.TryGetValue((cx, cy), out var cell))
-                _cells[(cx, cy)] = cell = new List<int>();
-
-            cell.Add(Points.Count - 1);
-
-            return Points.Count - 1;
+            return node;
         }
 
         public void AddEdge(int from, int to, bool isCut)

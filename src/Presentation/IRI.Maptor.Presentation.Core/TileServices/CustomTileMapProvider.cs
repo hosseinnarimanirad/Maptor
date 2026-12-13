@@ -17,14 +17,11 @@ public abstract class CustomTileMapProvider : TileMapProvider
     /// <param name="providerName">Who publishes the map, as shown to the user ("NASA").</param>
     /// <param name="mapTypeName">The map's own name, as shown to the user ("Blue Marble").</param>
     protected CustomTileMapProvider(string providerName, string mapTypeName)
-        : base(BaseMapType.Custom, providerName, mapTypeName, null, null)
+        // checked before the base runs: it listens for language changes, and a provider left half made by a throw
+        // here would still be called on the next switch, with no names
+        : base(BaseMapType.Custom, NotEmpty(providerName, "The provider name is empty.", nameof(providerName)),
+               NotEmpty(mapTypeName, "The map name is empty.", nameof(mapTypeName)), null, null)
     {
-        if (string.IsNullOrWhiteSpace(providerName))
-            throw new ArgumentException("The provider name is empty.", nameof(providerName));
-
-        if (string.IsNullOrWhiteSpace(mapTypeName))
-            throw new ArgumentException("The map name is empty.", nameof(mapTypeName));
-
         _providerName = providerName.Trim();
         _mapTypeName = mapTypeName.Trim();
     }
@@ -37,6 +34,9 @@ public abstract class CustomTileMapProvider : TileMapProvider
     public override string ProviderEn => ToFolderName(_providerName);
 
     public override string MapTypeEn => ToFolderName(_mapTypeName);
+
+    private static string NotEmpty(string name, string message, string parameter)
+        => string.IsNullOrWhiteSpace(name) ? throw new ArgumentException(message, parameter) : name;
 
     private static string ToFolderName(string name)
     {

@@ -5490,4 +5490,16 @@
   <data name="map_sketch_partNotOutside" xml:space="preserve">
     <value>بخش تازه باید بیرون چندضلعی‌ها باشد و هیچ‌کدام را قطع نکند</value>
   </data>
+  <data name="sketchBar_trace_toggle" xml:space="preserve">
+    <value>ردیابی در امتداد لبه‌ها (T)</value>
+  </data>
+  <data name="sketchBar_snapping_tipTrace" xml:space="preserve">
+    <value>ردیابی لبه‌ها، مسیر دیگر، خط مستقیم</value>
+  </data>
+  <data name="map_trace_pill" xml:space="preserve">
+    <value>ردیابی · {0} نقطه</value>
+  </data>
+  <data name="map_trace_pillTab" xml:space="preserve">
+    <value>Tab: مسیر دیگر</value>
+  </data>
 </root>

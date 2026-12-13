@@ -15,6 +15,11 @@ public class MinBinaryHeap<T> : IBinaryHeap<T> where T : IComparable<T>
         get { return this.pointer; }
     }
 
+    /// <summary>An empty heap, to be filled with <see cref="Insert"/>.</summary>
+    public MinBinaryHeap() : this(Array.Empty<T>())
+    {
+    }
+
     public MinBinaryHeap(T[] array)
     {
         values = new T[array.Length];
@@ -45,6 +50,29 @@ public class MinBinaryHeap<T> : IBinaryHeap<T> where T : IComparable<T>
         SiftDown(0);
 
         return result;
+    }
+
+    /// <summary>Adds a value; the array grows as needed.</summary>
+    public void Insert(T value)
+    {
+        if (pointer == values.Length)
+            Array.Resize(ref values, Math.Max(4, values.Length * 2));
+
+        values[pointer] = value;
+
+        var index = pointer++;
+
+        while (index > 0)
+        {
+            var parent = (index - 1) / 2;
+
+            if (values[parent].CompareTo(values[index]) <= 0)
+                return;
+
+            (values[parent], values[index]) = (values[index], values[parent]);
+
+            index = parent;
+        }
     }
 
     private void SiftDown(int index)

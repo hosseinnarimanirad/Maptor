@@ -5431,4 +5431,16 @@
   <data name="map_sketch_partNotOutside" xml:space="preserve">
     <value>नया भाग बहुभुजों के बाहर होना चाहिए और किसी को न काटे</value>
   </data>
+  <data name="sketchBar_trace_toggle" xml:space="preserve">
+    <value>किनारों के साथ ट्रेस करें (T)</value>
+  </data>
+  <data name="sketchBar_snapping_tipTrace" xml:space="preserve">
+    <value>किनारे ट्रेस करें, दूसरा रास्ता, सीधी रेखा</value>
+  </data>
+  <data name="map_trace_pill" xml:space="preserve">
+    <value>ट्रेस · {0} बिंदु</value>
+  </data>
+  <data name="map_trace_pillTab" xml:space="preserve">
+    <value>Tab: दूसरा रास्ता</value>
+  </data>
 </root>

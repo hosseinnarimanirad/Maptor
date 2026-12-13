@@ -5431,4 +5431,16 @@
   <data name="map_sketch_partNotOutside" xml:space="preserve">
     <value>يجب أن يقع الجزء الجديد خارج المضلعات ولا يقطع أيًا منها</value>
   </data>
+  <data name="sketchBar_trace_toggle" xml:space="preserve">
+    <value>التتبع على امتداد الحواف (T)</value>
+  </data>
+  <data name="sketchBar_snapping_tipTrace" xml:space="preserve">
+    <value>تتبع الحواف، الاتجاه الآخر، خط مستقيم</value>
+  </data>
+  <data name="map_trace_pill" xml:space="preserve">
+    <value>تتبع · {0} نقطة</value>
+  </data>
+  <data name="map_trace_pillTab" xml:space="preserve">
+    <value>Tab: الاتجاه الآخر</value>
+  </data>
 </root>

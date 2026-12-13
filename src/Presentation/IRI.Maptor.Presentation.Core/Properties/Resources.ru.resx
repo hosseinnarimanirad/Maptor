@@ -5431,4 +5431,16 @@
   <data name="map_sketch_partNotOutside" xml:space="preserve">
     <value>Новая часть должна лежать вне полигонов и не пересекать ни один</value>
   </data>
+  <data name="sketchBar_trace_toggle" xml:space="preserve">
+    <value>Трассировка по краям (T)</value>
+  </data>
+  <data name="sketchBar_snapping_tipTrace" xml:space="preserve">
+    <value>Трассировка по краям, другой путь, прямо</value>
+  </data>
+  <data name="map_trace_pill" xml:space="preserve">
+    <value>Трассировка · {0} точек</value>
+  </data>
+  <data name="map_trace_pillTab" xml:space="preserve">
+    <value>Tab: другой путь</value>
+  </data>
 </root>

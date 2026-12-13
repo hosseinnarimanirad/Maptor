@@ -1950,11 +1950,42 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
     public bool CanRedo => _redo.Count > 0;
 
+    // inside AsOneUndoStep: how deep, and whether its one step is kept yet
+    private int _undoGroupDepth;
+    private bool _undoGroupRecorded;
+
+    /// <summary>
+    /// Makes the changes <paramref name="change"/> does one step of undo (the points of a traced stretch): only the
+    /// geometry before the first of them is kept.
+    /// </summary>
+    public void AsOneUndoStep(Action change)
+    {
+        if (_undoGroupDepth++ == 0)
+            _undoGroupRecorded = false;
+
+        try
+        {
+            change();
+        }
+        finally
+        {
+            _undoGroupDepth--;
+        }
+    }
+
     /// <summary>Keeps the geometry as it is now, before a change: one step of undo. Whatever could be redone is dropped.</summary>
     public void RecordUndoPoint()
     {
         if (_webMercatorGeometry is null)
             return;
+
+        if (_undoGroupDepth > 0)
+        {
+            if (_undoGroupRecorded)
+                return;
+
+            _undoGroupRecorded = true;
+        }
 
         var snapshot = _webMercatorGeometry.Clone();
 

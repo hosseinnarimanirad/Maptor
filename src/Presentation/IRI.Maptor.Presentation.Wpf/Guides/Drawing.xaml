@@ -70,6 +70,10 @@
         <Paragraph>The lightbulb <InlineUIContainer BaselineAlignment="Center"><iconPacks:PackIconMaterial Kind="LightbulbOnOutline" Width="13" Height="13" Foreground="{DynamicResource MahApps.Brushes.Accent}"/></InlineUIContainer> at the top of the snapping menu repeats the keys of this page in a few lines.</Paragraph>
     </Section>
 
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Trace along edges</Paragraph>
+    <Paragraph>With <Bold>Trace</Bold> <InlineUIContainer BaselineAlignment="Center"><iconPacks:PackIconMaterial Kind="VectorPolyline" Width="13" Height="13" Foreground="{DynamicResource MahApps.Brushes.Accent}"/></InlineUIContainer> on (beside the magnet, or the key <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">T</Span>), a click on an edge after a point on an edge places all the points along the edges between the two, instead of one straight segment: a parcel's side is followed corner by corner. While the pointer is on an edge the way is drawn broad, with the number of points it would add.</Paragraph>
+    <Paragraph>The shorter way is taken; <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Tab</Span> takes the other way round. Hold <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Ctrl</Span> for one straight segment. <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Backspace</Span> (or <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Ctrl+Z</Span>) takes a traced stretch back whole. Trace follows the layers and drawings ticked under <Bold>Layers to snap to</Bold>, even with snapping off, and the finished parts of the shape itself; it works while drawing, while continuing a line and in a line drawn in an edit (cut, reshape, hole, part). With guides or a typed value in force, before the view's features are loaded, or for a way of more than 2,000 points, the click draws straight as usual.</Paragraph>
+
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Guide lines</Paragraph>
     <Paragraph>From the second segment on, a dashed guide appears when the pointer comes near a useful direction, and the point is held on it. Where a guide crosses an existing edge is a place to snap to as well. <Bold>Guides</Bold> in the snapping menu turns them on and off.</Paragraph>
     <Table>
@@ -192,7 +196,7 @@
             </TableRow>
             <TableRow>
                 <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Backspace</Span></Paragraph></TableCell>
-                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}">Takes back the last point of a drawing</Paragraph></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}">Takes back the last point of a drawing (a traced stretch whole)</Paragraph></TableCell>
             </TableRow>
             <TableRow>
                 <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Esc</Span></Paragraph></TableCell>
@@ -212,7 +216,11 @@
             </TableRow>
             <TableRow>
                 <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Tab</Span></Paragraph></TableCell>
-                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}">Goes to the next value while typing</Paragraph></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}">Goes to the next value while typing; while tracing, takes the other way round</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">T</Span></Paragraph></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}">Turns Trace on or off while drawing</Paragraph></TableCell>
             </TableRow>
             <TableRow>
                 <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Delete</Span></Paragraph></TableCell>

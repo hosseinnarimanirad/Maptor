@@ -369,6 +369,16 @@ public class MapSettingsModel : Notifier, IMapSettings
         }
     }
 
+    public bool Snapping_Trace
+    {
+        get => _settings.Snapping_Trace;
+        set
+        {
+            _settings.Snapping_Trace = value;
+            RaisePropertyChanged();
+        }
+    }
+
     public bool Snapping_ShowCursorBox
     {
         get => _settings.Snapping_ShowCursorBox;

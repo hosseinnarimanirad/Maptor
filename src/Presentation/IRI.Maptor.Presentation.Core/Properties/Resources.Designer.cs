@@ -9835,6 +9835,42 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Trace along edges (T).
+        /// </summary>
+        public static string sketchBar_trace_toggle {
+            get {
+                return ResourceManager.GetString("sketchBar_trace_toggle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trace along edges, other way, straight.
+        /// </summary>
+        public static string sketchBar_snapping_tipTrace {
+            get {
+                return ResourceManager.GetString("sketchBar_snapping_tipTrace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trace · {0} points.
+        /// </summary>
+        public static string map_trace_pill {
+            get {
+                return ResourceManager.GetString("map_trace_pill", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tab: other way.
+        /// </summary>
+        public static string map_trace_pillTab {
+            get {
+                return ResourceManager.GetString("map_trace_pillTab", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Guides.
         /// </summary>
         public static string sketchBar_aids_guides {

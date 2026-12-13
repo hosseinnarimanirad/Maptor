@@ -70,6 +70,10 @@
         <Paragraph>لامپ <InlineUIContainer BaselineAlignment="Center"><iconPacks:PackIconMaterial Kind="LightbulbOnOutline" Width="13" Height="13" Foreground="{DynamicResource MahApps.Brushes.Accent}"/></InlineUIContainer> بالای منوی چسبیدن، کلیدهای این صفحه را در چند سطر یادآوری می‌کند.</Paragraph>
     </Section>
 
+    <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">ردیابی در امتداد لبه‌ها</Paragraph>
+    <Paragraph>وقتی <Bold>ردیابی</Bold> <InlineUIContainer BaselineAlignment="Center"><iconPacks:PackIconMaterial Kind="VectorPolyline" Width="13" Height="13" Foreground="{DynamicResource MahApps.Brushes.Accent}"/></InlineUIContainer> روشن است (کنار آهنربا، یا کلید <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">T</Span>)، کلیک روی یک لبه پس از نقطه‌ای روی یک لبه، همهٔ نقاط میان آن دو را در امتداد لبه‌ها می‌گذارد، نه یک پاره‌خط مستقیم: ضلع یک قطعه، گوشه به گوشه دنبال می‌شود. وقتی نشانگر روی یک لبه است، مسیر پهن کشیده می‌شود و شمار نقاطی که می‌افزاید نوشته می‌شود.</Paragraph>
+    <Paragraph>مسیر کوتاه‌تر برگزیده می‌شود؛ <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Tab</Span> مسیر دیگر را برمی‌گزیند. برای یک پاره‌خط مستقیم <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Ctrl</Span> را نگه دارید. <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Backspace</Span> (یا <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Ctrl+Z</Span>) یک تکهٔ ردیابی‌شده را یکجا برمی‌دارد. ردیابی لایه‌ها و ترسیم‌هایی را که زیر <Bold>لایه‌ها برای چسبیدن</Bold> تیک خورده‌اند دنبال می‌کند، حتی وقتی چسبیدن خاموش است، و نیز بخش‌های تمام‌شدهٔ خود شکل را؛ هنگام ترسیم، ادامهٔ خط و در خطی که در ویرایش کشیده می‌شود (برش، تغییر شکل، حفره، بخش) کار می‌کند. وقتی خط راهنما یا مقدار تایپ‌شده در کار است، پیش از بارگیری عارضه‌های داخل دید، یا برای مسیری با بیش از ۲٬۰۰۰ نقطه، کلیک مانند همیشه مستقیم می‌کشد.</Paragraph>
+
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">خطوط راهنما</Paragraph>
     <Paragraph>از پاره‌خط دوم به بعد، وقتی نشانگر به یک جهت سودمند نزدیک شود یک خط راهنمای خط‌چین پیدا می‌شود و نقطه روی آن نگه داشته می‌شود. جایی که خط راهنما یک ضلع موجود را قطع می‌کند هم جای چسبیدن است. <Bold>خطوط راهنما</Bold> در منوی چسبیدن آن‌ها را روشن و خاموش می‌کند.</Paragraph>
     <Table>
@@ -192,7 +196,7 @@
             </TableRow>
             <TableRow>
                 <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Backspace</Span></Paragraph></TableCell>
-                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}">آخرین نقطهٔ ترسیم را برمی‌دارد</Paragraph></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}">آخرین نقطهٔ ترسیم را برمی‌دارد (تکهٔ ردیابی‌شده را یکجا)</Paragraph></TableCell>
             </TableRow>
             <TableRow>
                 <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Esc</Span></Paragraph></TableCell>
@@ -212,7 +216,11 @@
             </TableRow>
             <TableRow>
                 <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Tab</Span></Paragraph></TableCell>
-                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}">هنگام تایپ به مقدار بعدی می‌رود</Paragraph></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}">هنگام تایپ به مقدار بعدی می‌رود؛ هنگام ردیابی، مسیر دیگر را برمی‌گزیند</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">T</Span></Paragraph></TableCell>
+                <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}">هنگام ترسیم، ردیابی را روشن یا خاموش می‌کند</Paragraph></TableCell>
             </TableRow>
             <TableRow>
                 <TableCell><Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Cell}"><Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Delete</Span></Paragraph></TableCell>

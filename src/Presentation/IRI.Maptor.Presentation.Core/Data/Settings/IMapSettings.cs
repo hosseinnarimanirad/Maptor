@@ -77,6 +77,12 @@ public interface IMapSettings
     bool Snapping_ShowGuides { get; set; }
 
     /// <summary>
+    /// While drawing: a click on an edge, after a point on an edge, places the points along the edges between the
+    /// two (trace), instead of one straight segment. Ctrl held draws straight; Tab takes the other way round.
+    /// </summary>
+    bool Snapping_Trace { get; set; }
+
+    /// <summary>
     /// While drawing or moving a vertex: the box beside the point with the segment's length, angle and bearing, and
     /// typing those values.
     /// </summary>

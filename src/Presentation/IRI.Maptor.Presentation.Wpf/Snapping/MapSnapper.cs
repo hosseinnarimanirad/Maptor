@@ -105,6 +105,7 @@ public sealed class MapSnapper
         _edited = edited;
         _excludedFor = null;
         _excluded = null;
+        _edgesInView = null;
 
         _choice.Update(_snappableLayers());
         _cache.Invalidate();
@@ -166,6 +167,8 @@ public sealed class MapSnapper
     /// The map's extent and the edges in it of the checked layers and drawings, without the stored copy of the
     /// geometry being edited: what a line can be trimmed or extended to. Whether snapping is switched on does not
     /// matter. Null while the edges of this extent are not all known (still loading, or over the vertex limit).
+    /// The same list comes back while the index and the extent stay the same, so a caller can keep what it built
+    /// from it (trace) by the list itself.
     /// </summary>
     public (BoundingBox View, IReadOnlyList<(Point A, Point B)> Edges)? EdgesInView()
     {
@@ -176,10 +179,18 @@ public sealed class MapSnapper
         if (index is null || !_cache.IsReadyFor(view))
             return null;
 
+        if (_edgesInView is { } kept && ReferenceEquals(kept.Index, index) && kept.View.Equals(view))
+            return (kept.View, kept.Edges);
+
         var edges = index.EdgesIn(view.XMin, view.YMin, view.XMax, view.YMax, Accept(index)).Select(e => (e.A, e.B)).ToList();
+
+        _edgesInView = (index, view, edges);
 
         return (view, edges);
     }
+
+    // the last answer of EdgesInView, for the index and extent it was for
+    private (SnapIndex<Point> Index, BoundingBox View, IReadOnlyList<(Point A, Point B)> Edges)? _edgesInView;
 
     /// <summary>The snap for <paramref name="mapPoint"/>, or null to use the point as it is.</summary>
     /// <param name="perpendicularFrom">

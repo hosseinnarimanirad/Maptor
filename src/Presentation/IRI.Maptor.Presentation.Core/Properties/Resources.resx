@@ -5582,4 +5582,16 @@
   <data name="map_sketch_partNotOutside" xml:space="preserve">
     <value>A new part must lie outside the polygons and cross none of them</value>
   </data>
+  <data name="sketchBar_trace_toggle" xml:space="preserve">
+    <value>Trace along edges (T)</value>
+  </data>
+  <data name="sketchBar_snapping_tipTrace" xml:space="preserve">
+    <value>Trace along edges, other way, straight</value>
+  </data>
+  <data name="map_trace_pill" xml:space="preserve">
+    <value>Trace · {0} points</value>
+  </data>
+  <data name="map_trace_pillTab" xml:space="preserve">
+    <value>Tab: other way</value>
+  </data>
 </root>

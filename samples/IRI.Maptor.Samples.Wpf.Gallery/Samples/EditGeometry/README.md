@@ -26,6 +26,9 @@ ground to draw on), so the page needs no base map, no network and no data file.
   Edit a line near the parcels or the road: a right click on its first or last vertex offers **Extend to edge**
   when the end, carried straight on, meets an edge in the view; a right click beside a piece that sticks out
   beyond an edge offers **Trim to edge**. The map shows what would change while the option is offered.
+  Turn on **Trace** (the button beside the magnet, or T) and draw from a parcel's side: a click on another
+  side places the corners between, along the parcel; Tab takes the other way round, Ctrl draws straight and
+  Backspace takes the traced stretch back. It works in a cut, a reshape or a hole drawn in an edit too.
   **Add point** opens a small box beside the new point: type its distance in metres or a percentage, along the
   edge or the whole line, from either end, and press Enter. Edit a line from the drawings list: a right click on
   an inner vertex or beside an edge offers **Split here**: a click cuts the way used last (**Split into parts** at
