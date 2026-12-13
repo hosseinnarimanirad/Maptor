@@ -5470,4 +5470,43 @@
   <data name="mapPanel_offset_hint" xml:space="preserve">
     <value>Enter للتطبيق · Esc للإلغاء · المؤشر يحدد الجهة</value>
   </data>
+  <data name="mapPanel_edit_move" xml:space="preserve">
+    <value>نقل</value>
+  </data>
+  <data name="mapPanel_edit_copyAsPart" xml:space="preserve">
+    <value>نسخ كجزء</value>
+  </data>
+  <data name="mapPanel_edit_copyAsFeature" xml:space="preserve">
+    <value>نسخ كمَعلم</value>
+  </data>
+  <data name="mapPanel_edit_rotate" xml:space="preserve">
+    <value>تدوير</value>
+  </data>
+  <data name="mapPanel_edit_rotateAround" xml:space="preserve">
+    <value>تدوير حول هذه النقطة</value>
+  </data>
+  <data name="mapPanel_currentPart_copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="mapPanel_rotate_angle" xml:space="preserve">
+    <value>الزاوية</value>
+  </data>
+  <data name="mapPanel_rotate_hint" xml:space="preserve">
+    <value>Enter للتطبيق · Esc للإلغاء · − للتدوير بالاتجاه الآخر</value>
+  </data>
+  <data name="map_sketch_takeNote" xml:space="preserve">
+    <value>انقر على الموضع الذي يُمسك منه الشكل · Esc للإلغاء</value>
+  </data>
+  <data name="map_sketch_moveNote" xml:space="preserve">
+    <value>نقل: انقر حيث يجب أن يذهب ذلك الموضع · L و B لكتابة الطول والاتجاه · Esc للإلغاء</value>
+  </data>
+  <data name="map_sketch_copyNote" xml:space="preserve">
+    <value>نسخ: انقر حيث يجب أن يذهب ذلك الموضع · L و B لكتابة الطول والاتجاه · Esc للإلغاء</value>
+  </data>
+  <data name="map_sketch_rotateNote" xml:space="preserve">
+    <value>تدوير: المؤشر يحدد الزاوية، أو اكتبها · النقر أو Enter للتطبيق · Esc للإلغاء</value>
+  </data>
+  <data name="map_sketch_moveOnPolygon" xml:space="preserve">
+    <value>لا يمكن وضع مضلع فوق مضلع آخر من هذا الشكل أو داخله</value>
+  </data>
 </root>

@@ -36,6 +36,21 @@ public enum EditSketchKind
 
     /// <summary>No line is drawn: the line itself moved sideways by a distance, or the polygon grown or shrunk.</summary>
     OffsetMove,
+
+    /// <summary>No line is drawn: the shape or a part picked up at a place and put down at another (EditableFeatureLayer.Transform.cs).</summary>
+    Move,
+
+    /// <summary>No line is drawn: as <see cref="Move"/>, the original staying; the copy is a new part of the feature.</summary>
+    Copy,
+
+    /// <summary>No line is drawn: as <see cref="Move"/>, the original staying; the copy is a new feature.</summary>
+    CopyIntoFeatures,
+
+    /// <summary>No line is drawn: the shape or a part turned round its middle, the place it was taken at following the pointer.</summary>
+    Rotate,
+
+    /// <summary>No line is drawn: the shape or a part turned round the place it was started at.</summary>
+    RotateAround,
 }
 
 // Changes made with a line the user draws in the edit: a polygon cut with a line, a new stretch of a line or of a
@@ -395,8 +410,7 @@ public partial class EditableFeatureLayer
 
         var polygons = Polygons();
 
-        // outside every polygon, not round one, and crossing none
-        if (polygons.Any(p => points.Any(point => Contains(p, point)) || CrossesAny(points, p) || p.Geometries![0].Points.Any(v => IsInsideRing(points, v))))
+        if (polygons.Any(p => !IsClearOf(points, p)))
             return false;
 
         polygons.Add(Geometry.Create(new List<Geometry> { Geometry.CreatePolygonRing(Oriented(points, clockwise: false), srid) }, GeometryType.Polygon, srid));
@@ -525,6 +539,11 @@ public partial class EditableFeatureLayer
     }
 
     // true when an edge of the ring crosses or touches an edge of any ring of the polygon
+    // true when the ring is outside the polygon, not round it, and crosses none of its rings: the two can be parts of
+    // one shape without one becoming a hole of the other
+    private static bool IsClearOf(IReadOnlyList<Point> ring, Geometry polygon)
+        => !ring.Any(point => Contains(polygon, point)) && !CrossesAny(ring, polygon) && !polygon.Geometries![0].Points.Any(v => IsInsideRing(ring, v));
+
     private static bool CrossesAny(IReadOnlyList<Point> ring, Geometry polygon)
     {
         foreach (var other in polygon.Geometries!)

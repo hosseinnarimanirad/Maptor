@@ -663,7 +663,7 @@ public partial class MapViewer : NotifiableUserControl
 
         _traceMarks = new TraceMarks(mapOverlay);
 
-        _offsetMarks = new OffsetMarks(mapOverlay);
+        _changeMarks = new ShapeChangeMarks(mapOverlay);
 
         _editSketchNote = new MapNote(mapOverlay);
 
@@ -2768,6 +2768,14 @@ public partial class MapViewer : NotifiableUserControl
             return;
         }
 
+        // nor does a move, a copy or a turn (MapViewer.Transform.cs)
+        if (EditableFeatureLayer.IsTransform(kind))
+        {
+            BeginTransform(CurrentEditingLayer, kind, start);
+
+            return;
+        }
+
         if (start is { } from)
             _editSketchPoints.Add(new sb.Point(from.X, from.Y));
 
@@ -2801,6 +2809,13 @@ public partial class MapViewer : NotifiableUserControl
         if (EditableFeatureLayer.IsOffset(kind))
         {
             ClickOffset(point);
+
+            return;
+        }
+
+        if (EditableFeatureLayer.IsTransform(kind))
+        {
+            ClickTransform(point);
 
             return;
         }
@@ -2869,6 +2884,9 @@ public partial class MapViewer : NotifiableUserControl
         if (EditableFeatureLayer.IsOffset(kind))
             return PlaceOffset();
 
+        if (EditableFeatureLayer.IsTransform(kind))
+            return PlaceTransform();
+
         var points = _editSketchPoints.Select(p => new sb.Point(p.X, p.Y)).ToList();
 
         var done = kind switch
@@ -2928,6 +2946,13 @@ public partial class MapViewer : NotifiableUserControl
             return;
         }
 
+        if (IsTransforming)
+        {
+            TakeBackTransform();
+
+            return;
+        }
+
         if (TryTakeBackTracedEditSketch())
         {
             _drawPhaseGesture?.RaiseHover();
@@ -2955,6 +2980,13 @@ public partial class MapViewer : NotifiableUserControl
         if (EditableFeatureLayer.IsOffset(kind))
         {
             ShowOffset(pointer);
+
+            return;
+        }
+
+        if (EditableFeatureLayer.IsTransform(kind))
+        {
+            ShowTransform(pointer);
 
             return;
         }
@@ -6678,7 +6710,7 @@ public partial class MapViewer : NotifiableUserControl
                 {
                     _continueLineBand?.Hide();
                     _editSketchMarks?.Hide();
-                    _offsetMarks?.Hide();
+                    _changeMarks?.Hide();
                     HideTrace();
                 }
 
@@ -6723,6 +6755,7 @@ public partial class MapViewer : NotifiableUserControl
         _editSketchKind = null;
         _editSketchPoints.Clear();
         ForgetOffset();
+        ForgetTransform();
         _editSketchMarks?.Hide();
         _editSketchNote?.Hide();
     }
@@ -7105,8 +7138,8 @@ public partial class MapViewer : NotifiableUserControl
             return;
         }
 
-        // an offset being set: digits type its distance (MapViewer.Offset.cs)
-        if (HandleOffsetKey(e.Key))
+        // an offset or a turn being set: digits type its distance or its angle in its box
+        if (HandleOffsetKey(e.Key) || HandleTransformKey(e.Key))
         {
             e.Handled = true;
 

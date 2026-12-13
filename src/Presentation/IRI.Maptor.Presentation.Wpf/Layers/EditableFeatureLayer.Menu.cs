@@ -116,6 +116,13 @@ public partial class EditableFeatureLayer
         if (CanReshape && (HasArea || !isLineEnd))
             items.Add(ReshapeItem(here));
 
+        // the part taken at this vertex: moved, copied or turned (EditableFeatureLayer.Transform.cs)
+        if (CanTransform)
+        {
+            items.Add(MoveItem(here));
+            items.Add(RotateItem(here));
+        }
+
         var display = new EditMenuItem(Texts.mapPanel_currentPoint_displayCoordinate, Icon(PackIconMaterialKind.AxisArrowInfo), () => ToggleCoordinateLabel(point, locateable)) { Id = "edit.coordinates.display" };
 
         var copy = new EditMenuItem(Texts.mapPanel_currentPoint_copyCoordinate, Icon(PackIconMaterialKind.ContentCopy), () => CopyCoordinate(point)) { Id = "edit.coordinates.copy" };
@@ -204,6 +211,13 @@ public partial class EditableFeatureLayer
             // a new stretch of the line or the outline, drawn from here
             if (CanReshape)
                 items.Add(ReshapeItem(edge.Point));
+
+            // the part taken at this place: moved, copied or turned (EditableFeatureLayer.Transform.cs)
+            if (CanTransform)
+            {
+                items.Add(MoveItem(edge.Point));
+                items.Add(RotateItem(edge.Point));
+            }
 
             // a copy beside the line, or the part itself moved sideways (EditableFeatureLayer.Offset.cs): used less
             // and it changes the parts, so on the ring it is two clicks, under More
@@ -307,6 +321,40 @@ public partial class EditableFeatureLayer
             Id = "edit.cut",
             Priority = ActionPriority + 1,
             Slot = RingSlot.Top,
+        };
+
+    // "move" groups the move and the two copies, as "split here" groups its two ways: a click on the ring runs the one
+    // used last (the move at first)
+    private EditMenuItem MoveItem(Point start)
+    {
+        var kinds = new List<EditMenuItem>
+        {
+            new(Texts.mapPanel_edit_move, Icon(PackIconMaterialKind.CursorMove), () => BeginEditSketch(EditSketchKind.Move, start)) { Id = "edit.move.move" },
+            new(Texts.mapPanel_edit_copyAsPart, Icon(PackIconMaterialKind.ContentDuplicate), () => BeginEditSketch(EditSketchKind.Copy, start)) { Id = "edit.move.copyPart" },
+        };
+
+        if (CanCopyIntoFeatures)
+            kinds.Add(new EditMenuItem(Texts.mapPanel_edit_copyAsFeature, EditIcons.SplitIntoFeatures, () => BeginEditSketch(EditSketchKind.CopyIntoFeatures, start)) { Id = "edit.move.copyFeature" });
+
+        return new EditMenuItem(Texts.mapPanel_edit_move, Icon(PackIconMaterialKind.CursorMove), kinds)
+        {
+            Id = "edit.move",
+            Priority = ActionPriority - 1,
+            Slot = RingSlot.Bottom,
+        };
+    }
+
+    // "rotate" groups its two pivots: the middle of the part, or this place
+    private EditMenuItem RotateItem(Point start)
+        => new(Texts.mapPanel_edit_rotate, Icon(PackIconMaterialKind.RotateRight), new[]
+        {
+            new EditMenuItem(Texts.mapPanel_edit_rotate, Icon(PackIconMaterialKind.RotateRight), () => BeginEditSketch(EditSketchKind.Rotate, start)) { Id = "edit.rotate.middle" },
+            new EditMenuItem(Texts.mapPanel_edit_rotateAround, Icon(PackIconMaterialKind.Rotate3dVariant), () => BeginEditSketch(EditSketchKind.RotateAround, start)) { Id = "edit.rotate.here" },
+        })
+        {
+            Id = "edit.rotate",
+            Priority = ActionPriority - 1,
+            Slot = RingSlot.UpperLeft,
         };
 
     // a new stretch of the line or the outline, drawn from here

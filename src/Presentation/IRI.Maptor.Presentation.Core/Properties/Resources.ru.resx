@@ -5470,4 +5470,43 @@
   <data name="mapPanel_offset_hint" xml:space="preserve">
     <value>Enter применяет · Esc отменяет · сторону задаёт указатель</value>
   </data>
+  <data name="mapPanel_edit_move" xml:space="preserve">
+    <value>Переместить</value>
+  </data>
+  <data name="mapPanel_edit_copyAsPart" xml:space="preserve">
+    <value>Копировать как часть</value>
+  </data>
+  <data name="mapPanel_edit_copyAsFeature" xml:space="preserve">
+    <value>Копировать как объект</value>
+  </data>
+  <data name="mapPanel_edit_rotate" xml:space="preserve">
+    <value>Повернуть</value>
+  </data>
+  <data name="mapPanel_edit_rotateAround" xml:space="preserve">
+    <value>Повернуть вокруг этой точки</value>
+  </data>
+  <data name="mapPanel_currentPart_copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="mapPanel_rotate_angle" xml:space="preserve">
+    <value>Угол</value>
+  </data>
+  <data name="mapPanel_rotate_hint" xml:space="preserve">
+    <value>Enter применяет · Esc отменяет · − поворачивает в другую сторону</value>
+  </data>
+  <data name="map_sketch_takeNote" xml:space="preserve">
+    <value>Щёлкните место, за которое берётся фигура · Esc отменяет</value>
+  </data>
+  <data name="map_sketch_moveNote" xml:space="preserve">
+    <value>Перемещение: щёлкните, куда должно попасть это место · L и B задают длину и азимут · Esc отменяет</value>
+  </data>
+  <data name="map_sketch_copyNote" xml:space="preserve">
+    <value>Копирование: щёлкните, куда должно попасть это место · L и B задают длину и азимут · Esc отменяет</value>
+  </data>
+  <data name="map_sketch_rotateNote" xml:space="preserve">
+    <value>Поворот: угол задаёт указатель, или введите его · щелчок или Enter применяет · Esc отменяет</value>
+  </data>
+  <data name="map_sketch_moveOnPolygon" xml:space="preserve">
+    <value>Полигон нельзя поместить на другой полигон этой фигуры или внутрь него</value>
+  </data>
 </root>

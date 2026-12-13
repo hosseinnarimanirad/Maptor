@@ -5470,4 +5470,43 @@
   <data name="mapPanel_offset_hint" xml:space="preserve">
     <value>Enter से लागू · Esc से रद्द · दिशा पॉइंटर तय करता है</value>
   </data>
+  <data name="mapPanel_edit_move" xml:space="preserve">
+    <value>खिसकाएँ</value>
+  </data>
+  <data name="mapPanel_edit_copyAsPart" xml:space="preserve">
+    <value>भाग के रूप में प्रति</value>
+  </data>
+  <data name="mapPanel_edit_copyAsFeature" xml:space="preserve">
+    <value>फ़ीचर के रूप में प्रति</value>
+  </data>
+  <data name="mapPanel_edit_rotate" xml:space="preserve">
+    <value>घुमाएँ</value>
+  </data>
+  <data name="mapPanel_edit_rotateAround" xml:space="preserve">
+    <value>यहाँ के चारों ओर घुमाएँ</value>
+  </data>
+  <data name="mapPanel_currentPart_copy" xml:space="preserve">
+    <value>प्रति</value>
+  </data>
+  <data name="mapPanel_rotate_angle" xml:space="preserve">
+    <value>कोण</value>
+  </data>
+  <data name="mapPanel_rotate_hint" xml:space="preserve">
+    <value>Enter से लागू · Esc से रद्द · − दूसरी दिशा में घुमाता है</value>
+  </data>
+  <data name="map_sketch_takeNote" xml:space="preserve">
+    <value>उस स्थान पर क्लिक करें जहाँ से आकृति पकड़ी जाए · Esc से रद्द</value>
+  </data>
+  <data name="map_sketch_moveNote" xml:space="preserve">
+    <value>खिसकाना: क्लिक करें जहाँ वह स्थान जाना चाहिए · L और B लंबाई और दिशा टाइप करते हैं · Esc से रद्द</value>
+  </data>
+  <data name="map_sketch_copyNote" xml:space="preserve">
+    <value>प्रति: क्लिक करें जहाँ वह स्थान जाना चाहिए · L और B लंबाई और दिशा टाइप करते हैं · Esc से रद्द</value>
+  </data>
+  <data name="map_sketch_rotateNote" xml:space="preserve">
+    <value>घुमाना: पॉइंटर कोण देता है, या उसे टाइप करें · क्लिक या Enter से लागू · Esc से रद्द</value>
+  </data>
+  <data name="map_sketch_moveOnPolygon" xml:space="preserve">
+    <value>बहुभुज को इसी आकृति के किसी दूसरे बहुभुज के ऊपर या भीतर नहीं रखा जा सकता</value>
+  </data>
 </root>

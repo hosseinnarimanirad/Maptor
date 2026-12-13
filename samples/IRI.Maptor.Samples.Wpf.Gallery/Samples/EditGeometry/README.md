@@ -49,6 +49,10 @@ ground to draw on), so the page needs no base map, no network and no data file.
   Right-click an edge and choose **More** for **Offset copy** (a road gets a parallel copy), **Offset copy as a
   feature** and **Offset (move)** (a parcel grows or shrinks): move the pointer for the side and the distance, or
   type a distance in metres, then click or press Enter. **Offset** on the **Multi part** tab starts the same.
+  Right-click a vertex or an edge for **Move** (bottom of the menu; hold the pointer on it for **Copy as part** and
+  **Copy as feature**) and **Rotate** (upper left; also **Rotate around here**): a parcel or a road is taken by the
+  clicked place and put where the next click says, or turned by the pointer or a typed angle. **Move**, **Rotate**
+  and **Copy** on the **Multi part** tab do it to the whole shape.
   While a point is placed or dragged, type `L` and a length in metres, `A` and a turn angle, or `B` and a bearing.
 - **Long line** adds a drawing of 2,500 vertices, to see how editing behaves on a big geometry. With all of it
   in view no handles are drawn (more than 2,000 vertices in view) and the map asks to zoom in.

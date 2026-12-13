@@ -20,16 +20,16 @@ namespace IRI.Maptor.Presentation.Wpf.Controls;
 // (EditableFeatureLayer.Offset.cs). It runs as a line drawn in an edit does (the same draw phase, the same ways out:
 // Esc, a right click, the edit ending), but no line is drawn: the pointer gives the side and the distance, through
 // snapping, so a pointer on another edge offsets exactly up to it. The distance is shown in a box beside the place
-// the offset was started at (OffsetBox, the look of the position box); a digit starts typing in it, in ground metres,
+// the offset was started at (MapValueBox, the look of the position box); a digit starts typing in it, in ground metres,
 // and from then on the pointer gives only the side; its button puts the offset on the other side until the pointer
 // crosses the shape. A click or Enter places it, as one step of undo. What is added shows in green and what is taken
 // away in red, as every offered change does. Started from the sketch bar on a shape of several parts, the first click
 // names the part.
 public partial class MapViewer
 {
-    private OffsetMarks? _offsetMarks;
+    private ShapeChangeMarks? _changeMarks;
 
-    private OffsetBox? _offsetBox;
+    private MapValueBox? _offsetBox;
 
     // the part being offset, -1 while it is still to be clicked
     private int _offsetPart = -1;
@@ -48,11 +48,11 @@ public partial class MapViewer
 
     private bool IsOffsetting => _editSketchKind is { } kind && EditableFeatureLayer.IsOffset(kind);
 
-    /// <summary>The marks of the offset being set; for tests.</summary>
-    public OffsetMarks? OffsetMarksOnMap => _offsetMarks;
+    /// <summary>The marks of the change being set (an offset, a move, a turn, a copy); for tests.</summary>
+    public ShapeChangeMarks? ShapeChangeMarksOnMap => _changeMarks;
 
     /// <summary>The distance box of the offset being set, or null; for tests.</summary>
-    public OffsetBox? OffsetBoxOnMap => _offsetBox;
+    public MapValueBox? OffsetBoxOnMap => _offsetBox;
 
     /// <summary>The part being offset, -1 when none; for tests.</summary>
     public int OffsetPartOnMap => IsOffsetting ? _offsetPart : -1;
@@ -82,19 +82,13 @@ public partial class MapViewer
         _offsetPointer = null;
         _offsetOtherSideOf = null;
 
-        _offsetMarks?.Hide();
+        _changeMarks?.Hide();
 
         if (_offsetBox is { } box)
         {
             _offsetBox = null;
 
-            var hadFocus = box.IsKeyboardFocusWithin;
-
-            this.menuOverlay.Children.Remove(box);
-
-            // the keys go back to the map: with the focus left nowhere, its window would get none (Ctrl+Z, Esc)
-            if (hadFocus && !this.Focus())
-                Window.GetWindow(this)?.Focus();
+            RemoveValueBox(box);
         }
     }
 
@@ -111,13 +105,15 @@ public partial class MapViewer
     // put (or dragged to) until the offset is over
     private void ShowOffsetBox(EditableFeatureLayer layer, sb.Point anchor)
     {
-        var box = new OffsetBox();
+        var localization = LocalizationManager.Instance;
+
+        var box = new MapValueBox(localization["mapPanel_position_distance"], "m", localization["mapPanel_offset_hint"], localization["mapPanel_offset_otherSide"]);
 
         box.Changed = () => ShowOffset(sb.Point.NaN);
 
         box.Commit = PlaceOffset;
 
-        box.OtherSide = () =>
+        box.ButtonPressed = () =>
         {
             if (_offsetPointer is not { } at || layer.OffsetDistanceTo(_offsetPart, at) is not { } toPointer)
                 return;
@@ -129,25 +125,9 @@ public partial class MapViewer
 
         box.Closed = EndEditSketch;
 
-        var screen = MapToScreen(anchor.AsWpfPoint());
-
-        var edge = layer.FindEdge(anchor, double.MaxValue, -1);
-
-        box.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-
-        var (left, top) = PlaceBeside(screen, box.DesiredSize,
-            edge is { } e1 ? MapToScreen(e1.Start.AsWpfPoint()) : screen,
-            edge is { } e2 ? MapToScreen(e2.End.AsWpfPoint()) : screen);
-
-        // on whole pixels: the text of the box stays sharp
-        Canvas.SetLeft(box, Math.Round(left));
-        Canvas.SetTop(box, Math.Round(top));
-
-        box.RenderTransform = box.DragOffset;
-
         _offsetBox = box;
 
-        this.menuOverlay.Children.Add(box);
+        PutValueBox(box, layer, anchor);
     }
 
     // a click: the part first when it is still to be named, else the offset is placed at the pointer
@@ -198,7 +178,7 @@ public partial class MapViewer
 
     private void ShowOffset(sb.Point pointer)
     {
-        if (CurrentEditingLayer is not { } layer || _offsetMarks is null || _editSketchKind is not { } kind)
+        if (CurrentEditingLayer is not { } layer || _changeMarks is null || _editSketchKind is not { } kind)
             return;
 
         if (!pointer.IsNaN())
@@ -223,19 +203,19 @@ public partial class MapViewer
         // a map unit is not a metre in Web Mercator: the ground length of one, at the shape
         var groundPerMapUnit = WebMercatorGround.Length(foot, new sb.Point(foot.X + 100, foot.Y)) / 100;
 
-        _offsetBox?.ShowDistance(Math.Abs(toPointer) * groundPerMapUnit);
+        _offsetBox?.ShowValue(Math.Abs(toPointer) * groundPerMapUnit);
 
         var hasTyped = _offsetBox?.HasTyped == true;
 
         // what is typed and is no distance: nothing to show (the box frames its field)
-        if (hasTyped && (_offsetBox!.TypedMetres is null || !(groundPerMapUnit > 0)))
+        if (hasTyped && (_offsetBox!.TypedValue is null || !(groundPerMapUnit > 0)))
         {
             HideOffset();
 
             return;
         }
 
-        var size = hasTyped ? _offsetBox!.TypedMetres!.Value / groundPerMapUnit : Math.Abs(toPointer);
+        var size = hasTyped ? _offsetBox!.TypedValue!.Value / groundPerMapUnit : Math.Abs(toPointer);
 
         var distance = side * size;
 
@@ -265,7 +245,7 @@ public partial class MapViewer
             ? new sb.Point(foot.X + toward.X / toward.Length * size * side * pointerSide, foot.Y + toward.Y / toward.Length * size * side * pointerSide)
             : foot;
 
-        _offsetMarks.Show(OnScreen(added ?? []), OnScreen(removed), MapToScreen(foot.AsWpfPoint()), MapToScreen(end.AsWpfPoint()));
+        _changeMarks.Show(OnScreen(added ?? []), OnScreen(removed), MapToScreen(foot.AsWpfPoint()), MapToScreen(end.AsWpfPoint()));
 
         // a polygon: the strip it gains in green, the strip it loses in red, as a reshape shows them
         var areas = new List<(IReadOnlyList<IReadOnlyList<Point>> Rings, Color Colour, bool Outlined)>();
@@ -286,7 +266,7 @@ public partial class MapViewer
     {
         _offsetDistance = null;
 
-        _offsetMarks?.Hide();
+        _changeMarks?.Hide();
 
         _editSketchMarks?.HideAreas();
     }
@@ -310,7 +290,7 @@ public partial class MapViewer
     {
         if (_offsetBox is { HasTyped: true } box)
         {
-            box.DistanceText = string.Empty;
+            box.ValueText = string.Empty;
 
             return;
         }

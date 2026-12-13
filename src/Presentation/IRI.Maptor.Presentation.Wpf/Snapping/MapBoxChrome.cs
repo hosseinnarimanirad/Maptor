@@ -10,7 +10,7 @@ namespace IRI.Maptor.Presentation.Wpf.Snapping;
 
 /// <summary>
 /// The look and the drag shared by the small boxes typed in on the map (<see cref="PositionBox"/>,
-/// <see cref="OffsetBox"/>): the opaque frame, a row of a name, a field and what follows it, Maptor's button at the
+/// <see cref="MapValueBox"/>): the opaque frame, a row of a name, a field and what follows it, Maptor's button at the
 /// height of the rows, the hint under the rows, and dragging the box by its background. It holds no values.
 /// </summary>
 internal static class MapBoxChrome

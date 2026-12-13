@@ -116,7 +116,7 @@ public class MapUiOffsetTest
             host.MoveTo(new WpfPoint(420, 250));
             host.Pump(300);
 
-            var marks = host.Map.OffsetMarksOnMap!;
+            var marks = host.Map.ShapeChangeMarksOnMap!;
 
             Assert.True(marks.IsShown);
 
@@ -136,7 +136,7 @@ public class MapUiOffsetTest
             var metresOf100Pixels = WebMercatorGround.Length(host.ToMap(new WpfPoint(400, 300)), host.ToMap(new WpfPoint(400, 200)));
 
             Assert.False(box.HasTyped);
-            Assert.InRange(double.Parse(box.DistanceText, CultureInfo.InvariantCulture), metresOf100Pixels * 0.49, metresOf100Pixels * 0.51);
+            Assert.InRange(double.Parse(box.ValueText, CultureInfo.InvariantCulture), metresOf100Pixels * 0.49, metresOf100Pixels * 0.51);
 
             host.Snapshot("offset-line-preview");
 
@@ -149,9 +149,9 @@ public class MapUiOffsetTest
 
             Assert.True(box.HasTyped);
             Assert.True(box.IsKeyboardFocusWithin);
-            Assert.Equal(typed.Substring(0, 1), box.DistanceText);
+            Assert.Equal(typed.Substring(0, 1), box.ValueText);
 
-            box.DistanceText = typed;
+            box.ValueText = typed;
             host.Pump(200);
 
             var expected = 300 - 100 * double.Parse(typed, CultureInfo.InvariantCulture) / metresOf100Pixels;
@@ -162,13 +162,13 @@ public class MapUiOffsetTest
             host.Snapshot("offset-line-typed");
 
             // "other side": the copy goes below the line, until the pointer crosses the line
-            box.OtherSide!.Invoke();
+            box.ButtonPressed!.Invoke();
             host.Pump(200);
 
             Assert.All(Assert.Single(marks.Lines), p => Assert.InRange(p.Y, 600 - expected - 1.5, 600 - expected + 1.5));
 
             // the field emptied: the pointer gives the distance again, still on the other side
-            box.DistanceText = string.Empty;
+            box.ValueText = string.Empty;
             host.Pump(200);
 
             Assert.False(box.HasTyped);
@@ -244,8 +244,8 @@ public class MapUiOffsetTest
             host.MoveTo(new WpfPoint(400, 275));
             host.Pump(300);
 
-            Assert.True(host.Map.OffsetMarksOnMap!.IsShown);
-            Assert.Empty(host.Map.OffsetMarksOnMap.Lines);
+            Assert.True(host.Map.ShapeChangeMarksOnMap!.IsShown);
+            Assert.Empty(host.Map.ShapeChangeMarksOnMap.Lines);
             Assert.True(host.Map.OffsetBoxOnMap!.IsShownInvalid);
             Assert.Equal(0, host.Map.EditSketchMarksOnMap!.AreaCount);
 
@@ -261,7 +261,7 @@ public class MapUiOffsetTest
             host.MoveTo(new WpfPoint(400, 180));
             host.Pump(300);
 
-            var ring = Assert.Single(host.Map.OffsetMarksOnMap.Lines);
+            var ring = Assert.Single(host.Map.ShapeChangeMarksOnMap.Lines);
 
             Assert.Equal(5, ring.Count);
             Assert.InRange(ring.Min(p => p.X), 229, 231);
@@ -294,7 +294,7 @@ public class MapUiOffsetTest
             host.MoveTo(new WpfPoint(400, 140));
             host.Pump(300);
 
-            ring = Assert.Single(host.Map.OffsetMarksOnMap.Lines);
+            ring = Assert.Single(host.Map.ShapeChangeMarksOnMap.Lines);
 
             Assert.InRange(ring.Min(p => p.Y), 139, 141);
             Assert.InRange(ring.Min(p => p.X), 189, 191);
@@ -305,7 +305,7 @@ public class MapUiOffsetTest
             host.Pump(300);
 
             Assert.Null(host.Map.EditSketchOnMap);
-            Assert.False(host.Map.OffsetMarksOnMap.IsShown);
+            Assert.False(host.Map.ShapeChangeMarksOnMap.IsShown);
             Assert.Null(host.Map.OffsetBoxOnMap);
             Assert.InRange(AreaInPixels(host), 340 * 190 - 800, 340 * 190 + 800);
 

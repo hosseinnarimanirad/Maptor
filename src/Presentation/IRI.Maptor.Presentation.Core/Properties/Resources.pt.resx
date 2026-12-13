@@ -5470,4 +5470,43 @@
   <data name="mapPanel_offset_hint" xml:space="preserve">
     <value>Enter aplica · Esc cancela · o ponteiro define o lado</value>
   </data>
+  <data name="mapPanel_edit_move" xml:space="preserve">
+    <value>Mover</value>
+  </data>
+  <data name="mapPanel_edit_copyAsPart" xml:space="preserve">
+    <value>Copiar como parte</value>
+  </data>
+  <data name="mapPanel_edit_copyAsFeature" xml:space="preserve">
+    <value>Copiar como feição</value>
+  </data>
+  <data name="mapPanel_edit_rotate" xml:space="preserve">
+    <value>Girar</value>
+  </data>
+  <data name="mapPanel_edit_rotateAround" xml:space="preserve">
+    <value>Girar em torno daqui</value>
+  </data>
+  <data name="mapPanel_currentPart_copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="mapPanel_rotate_angle" xml:space="preserve">
+    <value>Ângulo</value>
+  </data>
+  <data name="mapPanel_rotate_hint" xml:space="preserve">
+    <value>Enter aplica · Esc cancela · − gira no outro sentido</value>
+  </data>
+  <data name="map_sketch_takeNote" xml:space="preserve">
+    <value>Clique no ponto por onde segurar a forma · Esc cancela</value>
+  </data>
+  <data name="map_sketch_moveNote" xml:space="preserve">
+    <value>Mover: clique onde esse ponto deve ir · L e B digitam o comprimento e o azimute · Esc cancela</value>
+  </data>
+  <data name="map_sketch_copyNote" xml:space="preserve">
+    <value>Copiar: clique onde esse ponto deve ir · L e B digitam o comprimento e o azimute · Esc cancela</value>
+  </data>
+  <data name="map_sketch_rotateNote" xml:space="preserve">
+    <value>Girar: o ponteiro dá o ângulo, ou digite-o · clique ou Enter aplica · Esc cancela</value>
+  </data>
+  <data name="map_sketch_moveOnPolygon" xml:space="preserve">
+    <value>Um polígono não pode ser colocado sobre ou dentro de outro polígono desta forma</value>
+  </data>
 </root>

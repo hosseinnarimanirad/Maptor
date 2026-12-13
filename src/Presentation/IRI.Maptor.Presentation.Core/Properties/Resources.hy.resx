@@ -5470,4 +5470,43 @@
   <data name="mapPanel_offset_hint" xml:space="preserve">
     <value>Enter՝ տեղադրել · Esc՝ չեղարկել · կողմը որոշում է ցուցիչը</value>
   </data>
+  <data name="mapPanel_edit_move" xml:space="preserve">
+    <value>Տեղափոխել</value>
+  </data>
+  <data name="mapPanel_edit_copyAsPart" xml:space="preserve">
+    <value>Պատճենել որպես մաս</value>
+  </data>
+  <data name="mapPanel_edit_copyAsFeature" xml:space="preserve">
+    <value>Պատճենել որպես օբյեկտ</value>
+  </data>
+  <data name="mapPanel_edit_rotate" xml:space="preserve">
+    <value>Պտտել</value>
+  </data>
+  <data name="mapPanel_edit_rotateAround" xml:space="preserve">
+    <value>Պտտել այս կետի շուրջ</value>
+  </data>
+  <data name="mapPanel_currentPart_copy" xml:space="preserve">
+    <value>Պատճենել</value>
+  </data>
+  <data name="mapPanel_rotate_angle" xml:space="preserve">
+    <value>Անկյուն</value>
+  </data>
+  <data name="mapPanel_rotate_hint" xml:space="preserve">
+    <value>Enter՝ տեղադրել · Esc՝ չեղարկել · −՝ պտտել հակառակ ուղղությամբ</value>
+  </data>
+  <data name="map_sketch_takeNote" xml:space="preserve">
+    <value>Սեղմեք այն տեղը, որից բռնվում է պատկերը · Esc՝ չեղարկել</value>
+  </data>
+  <data name="map_sketch_moveNote" xml:space="preserve">
+    <value>Տեղափոխում՝ սեղմեք, թե ուր պետք է գնա այդ տեղը · L և B՝ երկարություն և ազիմուտ · Esc՝ չեղարկել</value>
+  </data>
+  <data name="map_sketch_copyNote" xml:space="preserve">
+    <value>Պատճենում՝ սեղմեք, թե ուր պետք է գնա այդ տեղը · L և B՝ երկարություն և ազիմուտ · Esc՝ չեղարկել</value>
+  </data>
+  <data name="map_sketch_rotateNote" xml:space="preserve">
+    <value>Պտտում՝ ցուցիչը տալիս է անկյունը, կամ մուտքագրեք այն · սեղմումը կամ Enter-ը տեղադրում է · Esc՝ չեղարկել</value>
+  </data>
+  <data name="map_sketch_moveOnPolygon" xml:space="preserve">
+    <value>Բազմանկյունը չի կարելի դնել այս պատկերի մեկ այլ բազմանկյան վրա կամ ներսում</value>
+  </data>
 </root>

@@ -8,12 +8,13 @@ using System.Windows.Shapes;
 namespace IRI.Maptor.Presentation.Wpf.Snapping;
 
 /// <summary>
-/// What an offset would give, while its side and distance are being set, in the colours of every offered change
-/// (<see cref="ChangePreview"/>): what is added as a green dashed line, what is taken away as a red band over it,
-/// and a thin green line from the shape to the pointer (the distance). It lives on the overlay canvas, takes no
-/// mouse input and only shows where it is told; it does not work the offset out.
+/// What a change of the edited shape would give while it is being set (an offset, a move, a turn, a copy), in the
+/// colours of every offered change (<see cref="ChangePreview"/>): what is added as green dashed lines, what is taken
+/// away as red bands over it, and a thin green line that measures (the distance of an offset, the way of a move).
+/// Unlike <see cref="ChangePreview"/> it draws several lines and rings at once. It lives on the overlay canvas,
+/// takes no mouse input and only shows where it is told; it does not work the change out.
 /// </summary>
-public sealed class OffsetMarks
+public sealed class ShapeChangeMarks
 {
     private const string LightBrush = "IRI.Maptor.Brushes.OnMap.HandleFill";
     private const string AddBrush = "IRI.Maptor.Brushes.Valid";
@@ -25,7 +26,7 @@ public sealed class OffsetMarks
     private readonly Path _added;
     private readonly Line _distance;
 
-    public OffsetMarks(Canvas overlay)
+    public ShapeChangeMarks(Canvas overlay)
     {
         _halo = new Path { StrokeThickness = 7, Opacity = .7, StrokeLineJoin = PenLineJoin.Round };
         _halo.SetResourceReference(Shape.StrokeProperty, LightBrush);
@@ -48,7 +49,7 @@ public sealed class OffsetMarks
         }
     }
 
-    /// <summary>True while an offset is shown (also one with nothing left at its distance).</summary>
+    /// <summary>True while a change is shown (also one that leaves nothing).</summary>
     public bool IsShown => _distance.Visibility == Visibility.Visible;
 
     /// <summary>The lines that would be added, on the overlay (none when nothing is left at the distance); for tests.</summary>
@@ -57,10 +58,10 @@ public sealed class OffsetMarks
     /// <summary>The lines that would be taken away, on the overlay; for tests.</summary>
     public IReadOnlyList<IReadOnlyList<Point>> RemovedLines { get; private set; } = [];
 
-    /// <param name="added">What the offset adds, on the overlay; empty when nothing is left at this distance.</param>
-    /// <param name="removed">What it takes away (the line that is moved), on the overlay; empty for a copy.</param>
-    /// <param name="from">The place on the shape the distance is measured from, on the overlay.</param>
-    /// <param name="to">Where the distance is measured to, on the overlay.</param>
+    /// <param name="added">What the change adds, on the overlay; empty when it leaves nothing.</param>
+    /// <param name="removed">What it takes away (the shape where it was), on the overlay; empty for a copy.</param>
+    /// <param name="from">Where the measuring line starts, on the overlay.</param>
+    /// <param name="to">Where it ends, on the overlay.</param>
     public void Show(IReadOnlyList<IReadOnlyList<Point>> added, IReadOnlyList<IReadOnlyList<Point>> removed, Point from, Point to)
     {
         Lines = added;

@@ -100,6 +100,10 @@ public partial class MapViewer
         if (!IsTraceOn || !_isPlacingVertex || _snapper is null || _vertexDragSegment is not null || mapPoint.IsNaN())
             return null;
 
+        // a shape being moved is held at a point, but no line is drawn from it
+        if (IsTransforming)
+            return null;
+
         // Ctrl held: straight; typed values: the segment they give
         if ((Keyboard.Modifiers & ModifierKeys.Control) != 0 || _segmentInput.Constraint.IsActive)
             return null;

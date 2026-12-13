@@ -5470,4 +5470,43 @@
   <data name="mapPanel_offset_hint" xml:space="preserve">
     <value>Enter دایدەنێت · Esc هەڵدەوەشێنێتەوە · نیشاندەر لاکە دیاری دەکات</value>
   </data>
+  <data name="mapPanel_edit_move" xml:space="preserve">
+    <value>گواستنەوە</value>
+  </data>
+  <data name="mapPanel_edit_copyAsPart" xml:space="preserve">
+    <value>لەبەرگرتنەوە وەک بەش</value>
+  </data>
+  <data name="mapPanel_edit_copyAsFeature" xml:space="preserve">
+    <value>لەبەرگرتنەوە وەک تایبەتمەندی</value>
+  </data>
+  <data name="mapPanel_edit_rotate" xml:space="preserve">
+    <value>سووڕاندن</value>
+  </data>
+  <data name="mapPanel_edit_rotateAround" xml:space="preserve">
+    <value>سووڕاندن بە دەوری ئێرەدا</value>
+  </data>
+  <data name="mapPanel_currentPart_copy" xml:space="preserve">
+    <value>لەبەرگرتنەوە</value>
+  </data>
+  <data name="mapPanel_rotate_angle" xml:space="preserve">
+    <value>گۆشە</value>
+  </data>
+  <data name="mapPanel_rotate_hint" xml:space="preserve">
+    <value>Enter دایدەنێت · Esc هەڵدەوەشێنێتەوە · − بە ئاراستەی تر دەیسووڕێنێت</value>
+  </data>
+  <data name="map_sketch_takeNote" xml:space="preserve">
+    <value>کلیک لەو شوێنە بکە کە شێوەکەی لێ دەگیرێت · Esc هەڵدەوەشێنێتەوە</value>
+  </data>
+  <data name="map_sketch_moveNote" xml:space="preserve">
+    <value>گواستنەوە: کلیک لەو شوێنە بکە کە ئەو خاڵە دەبێت بچێتە ئەوێ · L و B درێژی و ئاراستە دەنووسن · Esc هەڵدەوەشێنێتەوە</value>
+  </data>
+  <data name="map_sketch_copyNote" xml:space="preserve">
+    <value>لەبەرگرتنەوە: کلیک لەو شوێنە بکە کە ئەو خاڵە دەبێت بچێتە ئەوێ · L و B درێژی و ئاراستە دەنووسن · Esc هەڵدەوەشێنێتەوە</value>
+  </data>
+  <data name="map_sketch_rotateNote" xml:space="preserve">
+    <value>سووڕاندن: نیشاندەر گۆشەکە دەدات، یان بینووسە · کلیک یان Enter دایدەنێت · Esc هەڵدەوەشێنێتەوە</value>
+  </data>
+  <data name="map_sketch_moveOnPolygon" xml:space="preserve">
+    <value>فرەلا ناتوانرێت بخرێتە سەر یان ناو فرەلایەکی تری ئەم شێوەیە</value>
+  </data>
 </root>

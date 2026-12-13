@@ -5470,4 +5470,43 @@
   <data name="mapPanel_offset_hint" xml:space="preserve">
     <value>Enter 放置 · Esc 取消 · 指针确定方向</value>
   </data>
+  <data name="mapPanel_edit_move" xml:space="preserve">
+    <value>移动</value>
+  </data>
+  <data name="mapPanel_edit_copyAsPart" xml:space="preserve">
+    <value>复制为部分</value>
+  </data>
+  <data name="mapPanel_edit_copyAsFeature" xml:space="preserve">
+    <value>复制为要素</value>
+  </data>
+  <data name="mapPanel_edit_rotate" xml:space="preserve">
+    <value>旋转</value>
+  </data>
+  <data name="mapPanel_edit_rotateAround" xml:space="preserve">
+    <value>绕此处旋转</value>
+  </data>
+  <data name="mapPanel_currentPart_copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="mapPanel_rotate_angle" xml:space="preserve">
+    <value>角度</value>
+  </data>
+  <data name="mapPanel_rotate_hint" xml:space="preserve">
+    <value>Enter 放置 · Esc 取消 · − 反向旋转</value>
+  </data>
+  <data name="map_sketch_takeNote" xml:space="preserve">
+    <value>单击用来抓住图形的位置 · Esc 取消</value>
+  </data>
+  <data name="map_sketch_moveNote" xml:space="preserve">
+    <value>移动：单击该位置要到达的地方 · L 和 B 输入长度和方位角 · Esc 取消</value>
+  </data>
+  <data name="map_sketch_copyNote" xml:space="preserve">
+    <value>复制：单击该位置要到达的地方 · L 和 B 输入长度和方位角 · Esc 取消</value>
+  </data>
+  <data name="map_sketch_rotateNote" xml:space="preserve">
+    <value>旋转：指针给出角度，或直接输入 · 单击或 Enter 放置 · Esc 取消</value>
+  </data>
+  <data name="map_sketch_moveOnPolygon" xml:space="preserve">
+    <value>多边形不能放在此图形的另一个多边形之上或之内</value>
+  </data>
 </root>

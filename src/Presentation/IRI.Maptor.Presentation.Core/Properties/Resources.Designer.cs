@@ -9952,6 +9952,123 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Move.
+        /// </summary>
+        public static string mapPanel_edit_move {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_move", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy as part.
+        /// </summary>
+        public static string mapPanel_edit_copyAsPart {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_copyAsPart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy as feature.
+        /// </summary>
+        public static string mapPanel_edit_copyAsFeature {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_copyAsFeature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rotate.
+        /// </summary>
+        public static string mapPanel_edit_rotate {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_rotate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rotate around here.
+        /// </summary>
+        public static string mapPanel_edit_rotateAround {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_rotateAround", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy.
+        /// </summary>
+        public static string mapPanel_currentPart_copy {
+            get {
+                return ResourceManager.GetString("mapPanel_currentPart_copy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Angle.
+        /// </summary>
+        public static string mapPanel_rotate_angle {
+            get {
+                return ResourceManager.GetString("mapPanel_rotate_angle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter places it · Esc cancels · − turns the other way.
+        /// </summary>
+        public static string mapPanel_rotate_hint {
+            get {
+                return ResourceManager.GetString("mapPanel_rotate_hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click the place to hold the shape at · Esc cancels.
+        /// </summary>
+        public static string map_sketch_takeNote {
+            get {
+                return ResourceManager.GetString("map_sketch_takeNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move: click where that place goes · L and B type the length and bearing · Esc cancels.
+        /// </summary>
+        public static string map_sketch_moveNote {
+            get {
+                return ResourceManager.GetString("map_sketch_moveNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy: click where that place goes · L and B type the length and bearing · Esc cancels.
+        /// </summary>
+        public static string map_sketch_copyNote {
+            get {
+                return ResourceManager.GetString("map_sketch_copyNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rotate: the pointer gives the angle, or type it · a click or Enter places it · Esc cancels.
+        /// </summary>
+        public static string map_sketch_rotateNote {
+            get {
+                return ResourceManager.GetString("map_sketch_rotateNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A polygon cannot be put on or inside another polygon of this shape.
+        /// </summary>
+        public static string map_sketch_moveOnPolygon {
+            get {
+                return ResourceManager.GetString("map_sketch_moveOnPolygon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Guides.
         /// </summary>
         public static string sketchBar_aids_guides {

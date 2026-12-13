@@ -5470,4 +5470,43 @@
   <data name="mapPanel_offset_hint" xml:space="preserve">
     <value>Entrée le place · Échap annule · le pointeur fixe le côté</value>
   </data>
+  <data name="mapPanel_edit_move" xml:space="preserve">
+    <value>Déplacer</value>
+  </data>
+  <data name="mapPanel_edit_copyAsPart" xml:space="preserve">
+    <value>Copier comme partie</value>
+  </data>
+  <data name="mapPanel_edit_copyAsFeature" xml:space="preserve">
+    <value>Copier comme entité</value>
+  </data>
+  <data name="mapPanel_edit_rotate" xml:space="preserve">
+    <value>Pivoter</value>
+  </data>
+  <data name="mapPanel_edit_rotateAround" xml:space="preserve">
+    <value>Pivoter autour d'ici</value>
+  </data>
+  <data name="mapPanel_currentPart_copy" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="mapPanel_rotate_angle" xml:space="preserve">
+    <value>Angle</value>
+  </data>
+  <data name="mapPanel_rotate_hint" xml:space="preserve">
+    <value>Entrée le place · Échap annule · − tourne dans l'autre sens</value>
+  </data>
+  <data name="map_sketch_takeNote" xml:space="preserve">
+    <value>Cliquez à l'endroit par lequel tenir la forme · Échap annule</value>
+  </data>
+  <data name="map_sketch_moveNote" xml:space="preserve">
+    <value>Déplacer : cliquez là où cet endroit doit aller · L et B saisissent la longueur et le gisement · Échap annule</value>
+  </data>
+  <data name="map_sketch_copyNote" xml:space="preserve">
+    <value>Copier : cliquez là où cet endroit doit aller · L et B saisissent la longueur et le gisement · Échap annule</value>
+  </data>
+  <data name="map_sketch_rotateNote" xml:space="preserve">
+    <value>Pivoter : le pointeur donne l'angle, ou saisissez-le · un clic ou Entrée le place · Échap annule</value>
+  </data>
+  <data name="map_sketch_moveOnPolygon" xml:space="preserve">
+    <value>Un polygone ne peut pas être placé sur un autre polygone de cette forme ni à l'intérieur</value>
+  </data>
 </root>

@@ -681,6 +681,20 @@
                                     Command="{Binding OffsetCommand}"/>
                         </StackPanel>
 
+                        <!--the whole shape moved, turned or copied: the pointer says where (EditableFeatureLayer.Transform.cs)-->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,0"
+                                    Visibility="{Binding CanInsertVertices, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}">
+                            <Button x:Name="moveShape" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+                                    Content="{Binding [mapPanel_edit_move], Source={StaticResource Localization}}"
+                                    Command="{Binding MoveCommand}"/>
+                            <Button x:Name="rotateShape" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="6,0,0,0"
+                                    Content="{Binding [mapPanel_edit_rotate], Source={StaticResource Localization}}"
+                                    Command="{Binding RotateCommand}"/>
+                            <Button x:Name="copyShape" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="6,0,0,0"
+                                    Content="{Binding [mapPanel_currentPart_copy], Source={StaticResource Localization}}"
+                                    Command="{Binding CopyCommand}"/>
+                        </StackPanel>
+
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,2">
                             <Button x:Name="separateAllParts" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
                                     Content="{Binding [mapPanel_currentPart_eachPartFeature], Source={StaticResource Localization}}"

@@ -5470,4 +5470,43 @@
   <data name="mapPanel_offset_hint" xml:space="preserve">
     <value>Enter yerləşdirir · Esc ləğv edir · tərəfi göstərici təyin edir</value>
   </data>
+  <data name="mapPanel_edit_move" xml:space="preserve">
+    <value>Köçür</value>
+  </data>
+  <data name="mapPanel_edit_copyAsPart" xml:space="preserve">
+    <value>Hissə kimi surət</value>
+  </data>
+  <data name="mapPanel_edit_copyAsFeature" xml:space="preserve">
+    <value>Obyekt kimi surət</value>
+  </data>
+  <data name="mapPanel_edit_rotate" xml:space="preserve">
+    <value>Fırlat</value>
+  </data>
+  <data name="mapPanel_edit_rotateAround" xml:space="preserve">
+    <value>Bu nöqtə ətrafında fırlat</value>
+  </data>
+  <data name="mapPanel_currentPart_copy" xml:space="preserve">
+    <value>Surət</value>
+  </data>
+  <data name="mapPanel_rotate_angle" xml:space="preserve">
+    <value>Bucaq</value>
+  </data>
+  <data name="mapPanel_rotate_hint" xml:space="preserve">
+    <value>Enter yerləşdirir · Esc ləğv edir · − əks tərəfə fırladır</value>
+  </data>
+  <data name="map_sketch_takeNote" xml:space="preserve">
+    <value>Fiqurun tutulacağı yerə klikləyin · Esc ləğv edir</value>
+  </data>
+  <data name="map_sketch_moveNote" xml:space="preserve">
+    <value>Köçürmə: həmin yerin gedəcəyi nöqtəyə klikləyin · L və B uzunluğu və azimutu yazır · Esc ləğv edir</value>
+  </data>
+  <data name="map_sketch_copyNote" xml:space="preserve">
+    <value>Surət: həmin yerin gedəcəyi nöqtəyə klikləyin · L və B uzunluğu və azimutu yazır · Esc ləğv edir</value>
+  </data>
+  <data name="map_sketch_rotateNote" xml:space="preserve">
+    <value>Fırlatma: bucağı göstərici təyin edir, ya da yazın · klik və ya Enter yerləşdirir · Esc ləğv edir</value>
+  </data>
+  <data name="map_sketch_moveOnPolygon" xml:space="preserve">
+    <value>Poliqonu bu fiqurun başqa poliqonunun üstünə və ya içinə qoymaq olmaz</value>
+  </data>
 </root>
