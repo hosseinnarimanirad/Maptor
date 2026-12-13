@@ -5443,4 +5443,31 @@
   <data name="map_trace_pillTab" xml:space="preserve">
     <value>Tab: diğer yol</value>
   </data>
+  <data name="mapPanel_edit_offsetCopy" xml:space="preserve">
+    <value>Paralel kopya</value>
+  </data>
+  <data name="mapPanel_edit_offsetCopyIntoFeatures" xml:space="preserve">
+    <value>Paralel kopya, detay olarak</value>
+  </data>
+  <data name="mapPanel_edit_offset" xml:space="preserve">
+    <value>Paralel kaydır</value>
+  </data>
+  <data name="mapPanel_currentPart_offset" xml:space="preserve">
+    <value>Öteleme</value>
+  </data>
+  <data name="map_sketch_offsetNote" xml:space="preserve">
+    <value>Öteleme: imleç tarafı ve mesafeyi belirler ya da bir mesafe yazın · tıklama veya Enter yerleştirir · Esc iptal eder</value>
+  </data>
+  <data name="map_sketch_offsetPickNote" xml:space="preserve">
+    <value>Öteleme: ötelenecek parçaya tıklayın · Esc iptal eder</value>
+  </data>
+  <data name="map_sketch_offsetNothing" xml:space="preserve">
+    <value>Bu mesafede öteleme için yer yok</value>
+  </data>
+  <data name="mapPanel_offset_otherSide" xml:space="preserve">
+    <value>Diğer taraf</value>
+  </data>
+  <data name="mapPanel_offset_hint" xml:space="preserve">
+    <value>Enter yerleştirir · Esc iptal eder · tarafı imleç belirler</value>
+  </data>
 </root>

@@ -5443,4 +5443,31 @@
   <data name="map_trace_pillTab" xml:space="preserve">
     <value>Tab：另一方向</value>
   </data>
+  <data name="mapPanel_edit_offsetCopy" xml:space="preserve">
+    <value>偏移复制</value>
+  </data>
+  <data name="mapPanel_edit_offsetCopyIntoFeatures" xml:space="preserve">
+    <value>偏移复制为要素</value>
+  </data>
+  <data name="mapPanel_edit_offset" xml:space="preserve">
+    <value>偏移（移动）</value>
+  </data>
+  <data name="mapPanel_currentPart_offset" xml:space="preserve">
+    <value>偏移</value>
+  </data>
+  <data name="map_sketch_offsetNote" xml:space="preserve">
+    <value>偏移：指针确定方向和距离，或输入距离 · 单击或 Enter 放置 · Esc 取消</value>
+  </data>
+  <data name="map_sketch_offsetPickNote" xml:space="preserve">
+    <value>偏移：单击要偏移的部分 · Esc 取消</value>
+  </data>
+  <data name="map_sketch_offsetNothing" xml:space="preserve">
+    <value>此距离下没有偏移的空间</value>
+  </data>
+  <data name="mapPanel_offset_otherSide" xml:space="preserve">
+    <value>另一侧</value>
+  </data>
+  <data name="mapPanel_offset_hint" xml:space="preserve">
+    <value>Enter 放置 · Esc 取消 · 指针确定方向</value>
+  </data>
 </root>

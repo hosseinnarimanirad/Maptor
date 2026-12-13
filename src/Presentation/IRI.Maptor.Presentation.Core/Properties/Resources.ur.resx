@@ -5443,4 +5443,31 @@
   <data name="map_trace_pillTab" xml:space="preserve">
     <value>Tab: دوسرا راستہ</value>
   </data>
+  <data name="mapPanel_edit_offsetCopy" xml:space="preserve">
+    <value>متوازی نقل</value>
+  </data>
+  <data name="mapPanel_edit_offsetCopyIntoFeatures" xml:space="preserve">
+    <value>متوازی نقل بطور فیچر</value>
+  </data>
+  <data name="mapPanel_edit_offset" xml:space="preserve">
+    <value>متوازی منتقلی</value>
+  </data>
+  <data name="mapPanel_currentPart_offset" xml:space="preserve">
+    <value>آفسیٹ</value>
+  </data>
+  <data name="map_sketch_offsetNote" xml:space="preserve">
+    <value>آفسیٹ: پوائنٹر سمت اور فاصلہ طے کرتا ہے، یا فاصلہ ٹائپ کریں · کلک یا Enter لاگو کرتا ہے · Esc منسوخ</value>
+  </data>
+  <data name="map_sketch_offsetPickNote" xml:space="preserve">
+    <value>آفسیٹ: جس حصے کو ہٹانا ہے اس پر کلک کریں · Esc منسوخ</value>
+  </data>
+  <data name="map_sketch_offsetNothing" xml:space="preserve">
+    <value>اس فاصلے پر آفسیٹ کی گنجائش نہیں</value>
+  </data>
+  <data name="mapPanel_offset_otherSide" xml:space="preserve">
+    <value>دوسری طرف</value>
+  </data>
+  <data name="mapPanel_offset_hint" xml:space="preserve">
+    <value>Enter لاگو کرتا ہے · Esc منسوخ · سمت پوائنٹر طے کرتا ہے</value>
+  </data>
 </root>

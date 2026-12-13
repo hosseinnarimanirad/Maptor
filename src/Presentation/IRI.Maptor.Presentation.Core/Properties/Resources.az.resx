@@ -5443,4 +5443,31 @@
   <data name="map_trace_pillTab" xml:space="preserve">
     <value>Tab: digər yol</value>
   </data>
+  <data name="mapPanel_edit_offsetCopy" xml:space="preserve">
+    <value>Paralel surət</value>
+  </data>
+  <data name="mapPanel_edit_offsetCopyIntoFeatures" xml:space="preserve">
+    <value>Paralel surət obyekt kimi</value>
+  </data>
+  <data name="mapPanel_edit_offset" xml:space="preserve">
+    <value>Paralel sürüşdürmə</value>
+  </data>
+  <data name="mapPanel_currentPart_offset" xml:space="preserve">
+    <value>Ofset</value>
+  </data>
+  <data name="map_sketch_offsetNote" xml:space="preserve">
+    <value>Ofset: göstərici tərəfi və məsafəni təyin edir, ya da məsafəni yazın · klik və ya Enter yerləşdirir · Esc ləğv edir</value>
+  </data>
+  <data name="map_sketch_offsetPickNote" xml:space="preserve">
+    <value>Ofset: sürüşdüriləcək hissəyə klikləyin · Esc ləğv edir</value>
+  </data>
+  <data name="map_sketch_offsetNothing" xml:space="preserve">
+    <value>Bu məsafədə ofset üçün yer yoxdur</value>
+  </data>
+  <data name="mapPanel_offset_otherSide" xml:space="preserve">
+    <value>Digər tərəf</value>
+  </data>
+  <data name="mapPanel_offset_hint" xml:space="preserve">
+    <value>Enter yerləşdirir · Esc ləğv edir · tərəfi göstərici təyin edir</value>
+  </data>
 </root>

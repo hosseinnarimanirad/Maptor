@@ -46,6 +46,9 @@ ground to draw on), so the page needs no base map, no network and no data file.
   (click a new way from that edge and end on the outline: green is added, red taken off). A line gets
   **Reshape** too. The **Multi part** tab has **Add hole** and **Add part**; a right click on the edge of a hole
   offers **Delete hole**. Backspace takes the last point back, Esc leaves with no change.
+  Right-click an edge and choose **More** for **Offset copy** (a road gets a parallel copy), **Offset copy as a
+  feature** and **Offset (move)** (a parcel grows or shrinks): move the pointer for the side and the distance, or
+  type a distance in metres, then click or press Enter. **Offset** on the **Multi part** tab starts the same.
   While a point is placed or dragged, type `L` and a length in metres, `A` and a turn angle, or `B` and a bearing.
 - **Long line** adds a drawing of 2,500 vertices, to see how editing behaves on a big geometry. With all of it
   in view no handles are drawn (more than 2,000 vertices in view) and the map asks to zoom in.

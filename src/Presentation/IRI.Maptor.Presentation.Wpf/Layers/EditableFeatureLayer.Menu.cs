@@ -205,6 +205,36 @@ public partial class EditableFeatureLayer
             if (CanReshape)
                 items.Add(ReshapeItem(edge.Point));
 
+            // a copy beside the line, or the part itself moved sideways (EditableFeatureLayer.Offset.cs): used less
+            // and it changes the parts, so on the ring it is two clicks, under More
+            if (CanOffset)
+            {
+                var offsets = new List<EditMenuItem>();
+
+                if (CanOffsetCopyIntoParts)
+                    offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopy, Icon(PackIconMaterialKind.ContentDuplicate), () => BeginEditSketch(EditSketchKind.OffsetCopy, edge.Point)) { Id = "edit.offset.copy" });
+
+                if (CanOffsetCopyIntoFeatures)
+                    offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopyIntoFeatures, EditIcons.SplitIntoFeatures, () => BeginEditSketch(EditSketchKind.OffsetCopyIntoFeatures, edge.Point)) { Id = "edit.offset.copyFeature" });
+
+                offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offset, Icon(PackIconMaterialKind.ArrowExpandHorizontal), () => BeginEditSketch(EditSketchKind.OffsetMove, edge.Point)) { Id = "edit.offset.move" });
+
+                if (IsRingMenu)
+                {
+                    items.Add(new EditMenuItem(Texts.mapPanel_edit_more, Icon(PackIconMaterialKind.DotsHorizontal), offsets)
+                    {
+                        Id = "edit.edge.more",
+                        OpensOnClick = true,
+                        Priority = MorePriority,
+                        Slot = RingSlot.Right,
+                    });
+                }
+                else
+                {
+                    items.AddRange(offsets);
+                }
+            }
+
             // on the edge of a hole: take it away (the polygon is filled there)
             if (CanDrawInEdit && IsHole(edge.Part))
             {

@@ -5443,4 +5443,31 @@
   <data name="map_trace_pillTab" xml:space="preserve">
     <value>Tab: ڕێگای تر</value>
   </data>
+  <data name="mapPanel_edit_offsetCopy" xml:space="preserve">
+    <value>لەبەرگیراوەی تەریب</value>
+  </data>
+  <data name="mapPanel_edit_offsetCopyIntoFeatures" xml:space="preserve">
+    <value>لەبەرگیراوەی تەریب وەک تایبەتمەندی</value>
+  </data>
+  <data name="mapPanel_edit_offset" xml:space="preserve">
+    <value>گواستنەوەی تەریب</value>
+  </data>
+  <data name="mapPanel_currentPart_offset" xml:space="preserve">
+    <value>ئۆفسێت</value>
+  </data>
+  <data name="map_sketch_offsetNote" xml:space="preserve">
+    <value>ئۆفسێت: نیشاندەر لا و دووری دیاری دەکات، یان دوورییەک بنووسە · کلیک یان Enter دایدەنێت · Esc هەڵدەوەشێنێتەوە</value>
+  </data>
+  <data name="map_sketch_offsetPickNote" xml:space="preserve">
+    <value>ئۆفسێت: کلیک لەسەر ئەو بەشە بکە کە دەتەوێت · Esc هەڵدەوەشێنێتەوە</value>
+  </data>
+  <data name="map_sketch_offsetNothing" xml:space="preserve">
+    <value>لەم دوورییەدا جێگە بۆ ئۆفسێت نییە</value>
+  </data>
+  <data name="mapPanel_offset_otherSide" xml:space="preserve">
+    <value>لای تر</value>
+  </data>
+  <data name="mapPanel_offset_hint" xml:space="preserve">
+    <value>Enter دایدەنێت · Esc هەڵدەوەشێنێتەوە · نیشاندەر لاکە دیاری دەکات</value>
+  </data>
 </root>

@@ -663,6 +663,8 @@ public partial class MapViewer : NotifiableUserControl
 
         _traceMarks = new TraceMarks(mapOverlay);
 
+        _offsetMarks = new OffsetMarks(mapOverlay);
+
         _editSketchNote = new MapNote(mapOverlay);
 
         presenter.RequestPickDrawingsToMerge = PickDrawingsToMerge;
@@ -2758,6 +2760,14 @@ public partial class MapViewer : NotifiableUserControl
 
         _editSketchPoints.Clear();
 
+        // an offset draws no line: the pointer gives its side and distance (MapViewer.Offset.cs)
+        if (EditableFeatureLayer.IsOffset(kind))
+        {
+            BeginOffset(CurrentEditingLayer, start);
+
+            return;
+        }
+
         if (start is { } from)
             _editSketchPoints.Add(new sb.Point(from.X, from.Y));
 
@@ -2787,6 +2797,13 @@ public partial class MapViewer : NotifiableUserControl
 
         if (point.IsNaN())
             return;
+
+        if (EditableFeatureLayer.IsOffset(kind))
+        {
+            ClickOffset(point);
+
+            return;
+        }
 
         if (kind is EditSketchKind.AddHole or EditSketchKind.AddPart)
         {
@@ -2849,6 +2866,9 @@ public partial class MapViewer : NotifiableUserControl
         if (CurrentEditingLayer is not { } layer || _editSketchKind is not { } kind)
             return false;
 
+        if (EditableFeatureLayer.IsOffset(kind))
+            return PlaceOffset();
+
         var points = _editSketchPoints.Select(p => new sb.Point(p.X, p.Y)).ToList();
 
         var done = kind switch
@@ -2901,6 +2921,13 @@ public partial class MapViewer : NotifiableUserControl
     // Backspace and Ctrl+Z: the last point goes (a traced stretch whole); with none left to take, the drawing ends
     private void TakeBackEditSketchPoint()
     {
+        if (IsOffsetting)
+        {
+            TakeBackOffset();
+
+            return;
+        }
+
         if (TryTakeBackTracedEditSketch())
         {
             _drawPhaseGesture?.RaiseHover();
@@ -2924,6 +2951,13 @@ public partial class MapViewer : NotifiableUserControl
     {
         if (_editSketchKind is not { } kind || CurrentEditingLayer is not { } layer || _editSketchMarks is null)
             return;
+
+        if (EditableFeatureLayer.IsOffset(kind))
+        {
+            ShowOffset(pointer);
+
+            return;
+        }
 
         var hasPointer = !pointer.IsNaN();
 
@@ -6644,6 +6678,7 @@ public partial class MapViewer : NotifiableUserControl
                 {
                     _continueLineBand?.Hide();
                     _editSketchMarks?.Hide();
+                    _offsetMarks?.Hide();
                     HideTrace();
                 }
 
@@ -6687,6 +6722,7 @@ public partial class MapViewer : NotifiableUserControl
 
         _editSketchKind = null;
         _editSketchPoints.Clear();
+        ForgetOffset();
         _editSketchMarks?.Hide();
         _editSketchNote?.Hide();
     }
@@ -7069,6 +7105,14 @@ public partial class MapViewer : NotifiableUserControl
             return;
         }
 
+        // an offset being set: digits type its distance (MapViewer.Offset.cs)
+        if (HandleOffsetKey(e.Key))
+        {
+            e.Handled = true;
+
+            return;
+        }
+
         // a line being continued: Enter goes back to the plain edit, Backspace takes the last added point away
         if (IsContinuingLine && e.Key is Key.Enter or Key.Back)
         {
@@ -7225,7 +7269,7 @@ public partial class MapViewer : NotifiableUserControl
             return OwnSnapTargets.Of(edited.GetPartsPoints(), end.Part, end.IsFirst);
 
         // a line drawn in the edit snaps to the edited shape, rings all round, and to its own points
-        if (IsEditSketching && CurrentEditingLayer is { } shaped)
+        if (IsEditSketching && !IsOffsetting && CurrentEditingLayer is { } shaped)
         {
             var outlines = shaped.GetPartsPoints()
                 .Select(part => (IReadOnlyList<sb.Point>)(shaped.HasArea && part.Count >= 3 ? part.Concat(new[] { part[0] }).ToList() : part.ToList()))

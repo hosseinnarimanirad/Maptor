@@ -27,6 +27,15 @@ public enum EditSketchKind
 
     /// <summary>A ring outside the polygons, or a line beside the lines: a new part.</summary>
     AddPart,
+
+    /// <summary>No line is drawn: a line's copy at a distance beside it, a new part of the feature (EditableFeatureLayer.Offset.cs).</summary>
+    OffsetCopy,
+
+    /// <summary>No line is drawn: a line's copy at a distance beside it, a new feature.</summary>
+    OffsetCopyIntoFeatures,
+
+    /// <summary>No line is drawn: the line itself moved sideways by a distance, or the polygon grown or shrunk.</summary>
+    OffsetMove,
 }
 
 // Changes made with a line the user draws in the edit: a polygon cut with a line, a new stretch of a line or of a

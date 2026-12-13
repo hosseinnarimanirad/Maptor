@@ -5443,4 +5443,31 @@
   <data name="map_trace_pillTab" xml:space="preserve">
     <value>Tab : l'autre sens</value>
   </data>
+  <data name="mapPanel_edit_offsetCopy" xml:space="preserve">
+    <value>Copie parallèle</value>
+  </data>
+  <data name="mapPanel_edit_offsetCopyIntoFeatures" xml:space="preserve">
+    <value>Copie parallèle en entité</value>
+  </data>
+  <data name="mapPanel_edit_offset" xml:space="preserve">
+    <value>Décalage (déplacer)</value>
+  </data>
+  <data name="mapPanel_currentPart_offset" xml:space="preserve">
+    <value>Décalage</value>
+  </data>
+  <data name="map_sketch_offsetNote" xml:space="preserve">
+    <value>Décalage : le pointeur fixe le côté et la distance, ou saisissez une distance · un clic ou Entrée le place · Échap annule</value>
+  </data>
+  <data name="map_sketch_offsetPickNote" xml:space="preserve">
+    <value>Décalage : cliquez sur la partie à décaler · Échap annule</value>
+  </data>
+  <data name="map_sketch_offsetNothing" xml:space="preserve">
+    <value>Pas de place pour un décalage à cette distance</value>
+  </data>
+  <data name="mapPanel_offset_otherSide" xml:space="preserve">
+    <value>L'autre côté</value>
+  </data>
+  <data name="mapPanel_offset_hint" xml:space="preserve">
+    <value>Entrée le place · Échap annule · le pointeur fixe le côté</value>
+  </data>
 </root>

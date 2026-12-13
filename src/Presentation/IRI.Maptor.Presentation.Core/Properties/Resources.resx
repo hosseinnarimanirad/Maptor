@@ -5594,4 +5594,31 @@
   <data name="map_trace_pillTab" xml:space="preserve">
     <value>Tab: other way</value>
   </data>
+  <data name="mapPanel_edit_offsetCopy" xml:space="preserve">
+    <value>Offset copy</value>
+  </data>
+  <data name="mapPanel_edit_offsetCopyIntoFeatures" xml:space="preserve">
+    <value>Offset copy as a feature</value>
+  </data>
+  <data name="mapPanel_edit_offset" xml:space="preserve">
+    <value>Offset (move)</value>
+  </data>
+  <data name="mapPanel_currentPart_offset" xml:space="preserve">
+    <value>Offset</value>
+  </data>
+  <data name="map_sketch_offsetNote" xml:space="preserve">
+    <value>Offset: the pointer sets the side and the distance, or type a distance · a click or Enter places it · Esc cancels</value>
+  </data>
+  <data name="map_sketch_offsetPickNote" xml:space="preserve">
+    <value>Offset: click the part to offset · Esc cancels</value>
+  </data>
+  <data name="map_sketch_offsetNothing" xml:space="preserve">
+    <value>No room for an offset at this distance</value>
+  </data>
+  <data name="mapPanel_offset_otherSide" xml:space="preserve">
+    <value>Other side</value>
+  </data>
+  <data name="mapPanel_offset_hint" xml:space="preserve">
+    <value>Enter places it · Esc cancels · the pointer gives the side</value>
+  </data>
 </root>

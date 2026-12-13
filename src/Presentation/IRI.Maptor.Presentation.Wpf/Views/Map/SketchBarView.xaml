@@ -674,6 +674,11 @@
                             <Button x:Name="addPart" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="6,0,0,0"
                                     Content="{Binding [mapPanel_currentPart_addPart], Source={StaticResource Localization}}"
                                     Command="{Binding AddPartCommand}"/>
+                            <!--a copy beside a line, a polygon grown or shrunk: the pointer sets the side and the distance
+                                (EditableFeatureLayer.Offset.cs)-->
+                            <Button x:Name="offset" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="6,0,0,0"
+                                    Content="{Binding [mapPanel_currentPart_offset], Source={StaticResource Localization}}"
+                                    Command="{Binding OffsetCommand}"/>
                         </StackPanel>
 
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,2">

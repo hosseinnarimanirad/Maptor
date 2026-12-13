@@ -5443,4 +5443,31 @@
   <data name="map_trace_pillTab" xml:space="preserve">
     <value>Tab: другой путь</value>
   </data>
+  <data name="mapPanel_edit_offsetCopy" xml:space="preserve">
+    <value>Параллельная копия</value>
+  </data>
+  <data name="mapPanel_edit_offsetCopyIntoFeatures" xml:space="preserve">
+    <value>Параллельная копия как объект</value>
+  </data>
+  <data name="mapPanel_edit_offset" xml:space="preserve">
+    <value>Параллельный сдвиг</value>
+  </data>
+  <data name="mapPanel_currentPart_offset" xml:space="preserve">
+    <value>Смещение</value>
+  </data>
+  <data name="map_sketch_offsetNote" xml:space="preserve">
+    <value>Смещение: указатель задаёт сторону и расстояние, или введите расстояние · щелчок или Enter применяет · Esc отменяет</value>
+  </data>
+  <data name="map_sketch_offsetPickNote" xml:space="preserve">
+    <value>Смещение: щёлкните часть, которую нужно сместить · Esc отменяет</value>
+  </data>
+  <data name="map_sketch_offsetNothing" xml:space="preserve">
+    <value>На этом расстоянии для смещения нет места</value>
+  </data>
+  <data name="mapPanel_offset_otherSide" xml:space="preserve">
+    <value>Другая сторона</value>
+  </data>
+  <data name="mapPanel_offset_hint" xml:space="preserve">
+    <value>Enter применяет · Esc отменяет · сторону задаёт указатель</value>
+  </data>
 </root>

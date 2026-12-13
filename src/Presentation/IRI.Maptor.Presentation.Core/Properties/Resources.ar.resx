@@ -5443,4 +5443,31 @@
   <data name="map_trace_pillTab" xml:space="preserve">
     <value>Tab: الاتجاه الآخر</value>
   </data>
+  <data name="mapPanel_edit_offsetCopy" xml:space="preserve">
+    <value>نسخة موازية</value>
+  </data>
+  <data name="mapPanel_edit_offsetCopyIntoFeatures" xml:space="preserve">
+    <value>نسخة موازية كمَعلم</value>
+  </data>
+  <data name="mapPanel_edit_offset" xml:space="preserve">
+    <value>إزاحة موازية (نقل)</value>
+  </data>
+  <data name="mapPanel_currentPart_offset" xml:space="preserve">
+    <value>إزاحة</value>
+  </data>
+  <data name="map_sketch_offsetNote" xml:space="preserve">
+    <value>إزاحة: المؤشر يحدد الجهة والمسافة، أو اكتب مسافة · النقر أو Enter للتطبيق · Esc للإلغاء</value>
+  </data>
+  <data name="map_sketch_offsetPickNote" xml:space="preserve">
+    <value>إزاحة: انقر على الجزء المراد إزاحته · Esc للإلغاء</value>
+  </data>
+  <data name="map_sketch_offsetNothing" xml:space="preserve">
+    <value>لا يوجد متسع للإزاحة عند هذه المسافة</value>
+  </data>
+  <data name="mapPanel_offset_otherSide" xml:space="preserve">
+    <value>الجهة الأخرى</value>
+  </data>
+  <data name="mapPanel_offset_hint" xml:space="preserve">
+    <value>Enter للتطبيق · Esc للإلغاء · المؤشر يحدد الجهة</value>
+  </data>
 </root>

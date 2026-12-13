@@ -5443,4 +5443,31 @@
   <data name="map_trace_pillTab" xml:space="preserve">
     <value>Tab՝ մյուս ճանապարհը</value>
   </data>
+  <data name="mapPanel_edit_offsetCopy" xml:space="preserve">
+    <value>Զուգահեռ պատճեն</value>
+  </data>
+  <data name="mapPanel_edit_offsetCopyIntoFeatures" xml:space="preserve">
+    <value>Զուգահեռ պատճեն որպես օբյեկտ</value>
+  </data>
+  <data name="mapPanel_edit_offset" xml:space="preserve">
+    <value>Զուգահեռ տեղաշարժ</value>
+  </data>
+  <data name="mapPanel_currentPart_offset" xml:space="preserve">
+    <value>Շեղում</value>
+  </data>
+  <data name="map_sketch_offsetNote" xml:space="preserve">
+    <value>Շեղում՝ ցուցիչը որոշում է կողմը և հեռավորությունը, կամ մուտքագրեք հեռավորությունը · սեղմումը կամ Enter-ը տեղադրում է · Esc՝ չեղարկել</value>
+  </data>
+  <data name="map_sketch_offsetPickNote" xml:space="preserve">
+    <value>Շեղում՝ սեղմեք շեղվող մասի վրա · Esc՝ չեղարկել</value>
+  </data>
+  <data name="map_sketch_offsetNothing" xml:space="preserve">
+    <value>Այս հեռավորության վրա շեղման համար տեղ չկա</value>
+  </data>
+  <data name="mapPanel_offset_otherSide" xml:space="preserve">
+    <value>Մյուս կողմը</value>
+  </data>
+  <data name="mapPanel_offset_hint" xml:space="preserve">
+    <value>Enter՝ տեղադրել · Esc՝ չեղարկել · կողմը որոշում է ցուցիչը</value>
+  </data>
 </root>

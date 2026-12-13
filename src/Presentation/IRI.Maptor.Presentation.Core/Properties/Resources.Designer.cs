@@ -9871,6 +9871,87 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Offset copy.
+        /// </summary>
+        public static string mapPanel_edit_offsetCopy {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_offsetCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offset copy as a feature.
+        /// </summary>
+        public static string mapPanel_edit_offsetCopyIntoFeatures {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_offsetCopyIntoFeatures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offset (move).
+        /// </summary>
+        public static string mapPanel_edit_offset {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_offset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offset.
+        /// </summary>
+        public static string mapPanel_currentPart_offset {
+            get {
+                return ResourceManager.GetString("mapPanel_currentPart_offset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offset: the pointer sets the side and the distance, or type a distance · a click or Enter places it · Esc cancels.
+        /// </summary>
+        public static string map_sketch_offsetNote {
+            get {
+                return ResourceManager.GetString("map_sketch_offsetNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offset: click the part to offset · Esc cancels.
+        /// </summary>
+        public static string map_sketch_offsetPickNote {
+            get {
+                return ResourceManager.GetString("map_sketch_offsetPickNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No room for an offset at this distance.
+        /// </summary>
+        public static string map_sketch_offsetNothing {
+            get {
+                return ResourceManager.GetString("map_sketch_offsetNothing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Other side.
+        /// </summary>
+        public static string mapPanel_offset_otherSide {
+            get {
+                return ResourceManager.GetString("mapPanel_offset_otherSide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter places it · Esc cancels · the pointer gives the side.
+        /// </summary>
+        public static string mapPanel_offset_hint {
+            get {
+                return ResourceManager.GetString("mapPanel_offset_hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Guides.
         /// </summary>
         public static string sketchBar_aids_guides {

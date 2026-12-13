@@ -5443,4 +5443,31 @@
   <data name="map_trace_pillTab" xml:space="preserve">
     <value>Tab: दूसरा रास्ता</value>
   </data>
+  <data name="mapPanel_edit_offsetCopy" xml:space="preserve">
+    <value>समानांतर प्रति</value>
+  </data>
+  <data name="mapPanel_edit_offsetCopyIntoFeatures" xml:space="preserve">
+    <value>समानांतर प्रति फ़ीचर के रूप में</value>
+  </data>
+  <data name="mapPanel_edit_offset" xml:space="preserve">
+    <value>समानांतर खिसकाएँ</value>
+  </data>
+  <data name="mapPanel_currentPart_offset" xml:space="preserve">
+    <value>ऑफ़सेट</value>
+  </data>
+  <data name="map_sketch_offsetNote" xml:space="preserve">
+    <value>ऑफ़सेट: पॉइंटर दिशा और दूरी तय करता है, या दूरी टाइप करें · क्लिक या Enter से लागू · Esc से रद्द</value>
+  </data>
+  <data name="map_sketch_offsetPickNote" xml:space="preserve">
+    <value>ऑफ़सेट: जिस भाग को खिसकाना है उस पर क्लिक करें · Esc से रद्द</value>
+  </data>
+  <data name="map_sketch_offsetNothing" xml:space="preserve">
+    <value>इस दूरी पर ऑफ़सेट के लिए जगह नहीं है</value>
+  </data>
+  <data name="mapPanel_offset_otherSide" xml:space="preserve">
+    <value>दूसरी ओर</value>
+  </data>
+  <data name="mapPanel_offset_hint" xml:space="preserve">
+    <value>Enter से लागू · Esc से रद्द · दिशा पॉइंटर तय करता है</value>
+  </data>
 </root>

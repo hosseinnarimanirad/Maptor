@@ -34,15 +34,8 @@ public readonly record struct PositionRequest(bool WholeLine, bool FromEnd, doub
 /// </summary>
 public sealed class PositionBox : Border
 {
-    private const string InvalidBrush = "IRI.Maptor.Brushes.Invalid";
     private const string TextBrush = "IRI.Maptor.Brushes.OnMap.Text";
-
-    private const string MutedBrush = "IRI.Maptor.Brushes.Muted";
-
-    // the opaque white of things on the map
-    private const string SolidSurfaceBrush = "IRI.Maptor.Brushes.OnMap.HandleFill";
     private const string FieldBorderBrush = "IRI.Maptor.Brushes.Surface.Border";
-    private const string AccentBrush = "MahApps.Brushes.Highlight";
     // the fill of the choice that is on, and the ink the design system gives for text on that fill
     private const string ChoiceFillBrush = "MahApps.Brushes.Accent";
     private const string OnAccentBrush = "IRI.Maptor.Brushes.OnAccent.Text";
@@ -50,8 +43,8 @@ public sealed class PositionBox : Border
     private readonly Func<bool, double> _totalLength;
     private readonly Func<bool, bool, double> _currentDistance;
 
-    private readonly Field _distance;
-    private readonly Field _percent;
+    private readonly MapNumberField _distance;
+    private readonly MapNumberField _percent;
     private readonly TextBlock _otherEndText;
     private readonly Border _edgeChoice;
     private readonly Border _lineChoice;
@@ -66,7 +59,7 @@ public sealed class PositionBox : Border
     private bool _isValid = true;
 
     // the field whose typed value is not a place on the line, if any
-    private Field? _invalidField;
+    private MapNumberField? _invalidField;
 
     // true while a field is filled in by the box itself, not typed
     private bool _isWriting;
@@ -90,8 +83,8 @@ public sealed class PositionBox : Border
         _fromStartText = localization["mapPanel_position_fromStart"];
         _fromEndText = localization["mapPanel_position_fromEnd"];
 
-        _distance = new Field("m");
-        _percent = new Field("%");
+        _distance = new MapNumberField("m");
+        _percent = new MapNumberField("%");
 
         // which end the distance is taken from, and the way to the other one
         _otherEndText = new TextBlock { Text = _fromStartText, Margin = new Thickness(5, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
@@ -101,8 +94,8 @@ public sealed class PositionBox : Border
         otherEndContent.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.SwapHorizontal, Width = 13, Height = 13, VerticalAlignment = VerticalAlignment.Center });
         otherEndContent.Children.Add(_otherEndText);
 
-        // the buttons of Maptor (a grey outline, flat), at the height of the rows
-        Resources.MergedDictionaries.Add(new IRI.Maptor.Presentation.Wpf.Helpers.SharedResourceDictionary { Source = ButtonStyles });
+        // the frame, the buttons of Maptor and the keys of the box: as every box typed in on the map
+        MapBoxChrome.Frame(this);
 
         var otherEnd = new Button
         {
@@ -112,7 +105,7 @@ public sealed class PositionBox : Border
             Margin = new Thickness(6, 0, 0, 0),
         };
 
-        Styled(otherEnd);
+        MapBoxChrome.Styled(otherEnd);
 
         // the edge between the two neighbours, or the whole line: one of the two is on
         _edgeChoice = Choice(localization["mapPanel_position_segment"], isFirst: true);
@@ -133,8 +126,8 @@ public sealed class PositionBox : Border
 
         var rows = new StackPanel();
 
-        rows.Children.Add(Row(localization["mapPanel_position_distance"], _distance, otherEnd));
-        rows.Children.Add(Row(localization["mapPanel_position_percent"], _percent, scope));
+        rows.Children.Add(MapBoxChrome.Row(localization["mapPanel_position_distance"], _distance, otherEnd));
+        rows.Children.Add(MapBoxChrome.Row(localization["mapPanel_position_percent"], _percent, scope));
 
         if (canSplit)
         {
@@ -165,7 +158,7 @@ public sealed class PositionBox : Border
                     Margin = new Thickness(6, 4, 0, 0),
                 };
 
-                Styled(button);
+                MapBoxChrome.Styled(button);
 
                 button.Click += (s, e) => SplitNow(intoFeatures);
 
@@ -180,26 +173,9 @@ public sealed class PositionBox : Border
             rows.Children.Add(_split);
         }
 
-        var hint = new TextBlock { Text = localization["mapPanel_position_hint"], FontSize = 11, Margin = new Thickness(0, 5, 0, 0), TextWrapping = TextWrapping.Wrap, MaxWidth = 300 };
-        hint.SetResourceReference(TextBlock.ForegroundProperty, MutedBrush);
-
-        rows.Children.Add(hint);
+        rows.Children.Add(MapBoxChrome.Hint(localization["mapPanel_position_hint"]));
 
         Child = rows;
-        Padding = new Thickness(8, 6, 8, 7);
-        CornerRadius = new CornerRadius(5);
-        BorderThickness = new Thickness(1);
-
-        // a panel that is typed in: fully opaque, so the map does not show through and dim it
-        SetResourceReference(BackgroundProperty, SolidSurfaceBrush);
-        SetResourceReference(BorderBrushProperty, FieldBorderBrush);
-
-        // flat, with no shadow: an effect draws the box through a bitmap, which blurs its text; whole pixels keep it sharp
-        UseLayoutRounding = true;
-        SnapsToDevicePixels = true;
-
-        // Enter, Delete and the like belong to the box while the focus is in it, not to the edit on the map
-        MapKeyScope.SetIsOwnScope(this, true);
 
         _distance.Box.TextChanged += (s, e) => Typed(isPercent: false);
         _percent.Box.TextChanged += (s, e) => Typed(isPercent: true);
@@ -214,14 +190,8 @@ public sealed class PositionBox : Border
         // the wheel over a field changes its number; anywhere on the box it is the box's, so the map does not zoom
         PreviewMouseWheel += OnPreviewMouseWheel;
 
-        // a press in the box is the box's: it must not pan the map or take the box away. On its background (not
-        // on a field or a button, which take their own presses) it drags the box.
-        Cursor = Cursors.SizeAll;
-
-        MouseDown += OnMouseDown;
-        MouseMove += OnMouseMove;
-        MouseUp += OnMouseUp;
-        LostMouseCapture += (s, e) => _dragFrom = null;
+        // a press in the box is the box's; on its background it drags the box
+        MapBoxChrome.MakeDraggable(this, DragOffset);
 
         ShowScope();
 
@@ -372,45 +342,6 @@ public sealed class PositionBox : Border
     /// </summary>
     public TranslateTransform DragOffset { get; } = new();
 
-    // where the pointer was, in the parent's coordinates, at the last step of a drag; null while none is on
-    private Point? _dragFrom;
-
-    private void OnMouseDown(object sender, MouseButtonEventArgs e)
-    {
-        e.Handled = true;
-
-        if (e.ChangedButton != MouseButton.Left || VisualParent is not IInputElement parent || !CaptureMouse())
-            return;
-
-        _dragFrom = e.GetPosition(parent);
-    }
-
-    private void OnMouseMove(object sender, MouseEventArgs e)
-    {
-        if (_dragFrom is not { } from || VisualParent is not IInputElement parent)
-            return;
-
-        e.Handled = true;
-
-        var now = e.GetPosition(parent);
-
-        MoveBy(now - from);
-
-        _dragFrom = now;
-    }
-
-    private void OnMouseUp(object sender, MouseButtonEventArgs e)
-    {
-        e.Handled = true;
-
-        if (_dragFrom is null)
-            return;
-
-        _dragFrom = null;
-
-        ReleaseMouseCapture();
-    }
-
     /// <summary>Moves the box by <paramref name="offset"/> pixels, as a drag does.</summary>
     public void MoveBy(Vector offset)
     {
@@ -558,7 +489,7 @@ public sealed class PositionBox : Border
         ShowValidity(null);
     }
 
-    private void ShowValidity(Field? typed)
+    private void ShowValidity(MapNumberField? typed)
     {
         _invalidField = _isValid ? null : typed;
 
@@ -571,36 +502,7 @@ public sealed class PositionBox : Border
 
     private void RaiseChanged() => Changed?.Invoke(Request);
 
-    private const double RowHeight = 26;
-
-    private static readonly Uri ButtonStyles = new("pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.Button.xaml");
-
-    private const string ButtonStyleKey = "IRI.Maptor.Styles.Button.Secondary";
-
-    // a Maptor button at the height of the rows
-    private static void Styled(Button button)
-    {
-        button.SetResourceReference(StyleProperty, ButtonStyleKey);
-
-        button.Height = RowHeight;
-        button.MinHeight = RowHeight;
-        button.MinWidth = 0;
-        button.Focusable = false;
-    }
-
-    private static FrameworkElement Row(string label, Field field, FrameworkElement last)
-    {
-        var name = new TextBlock { Text = label, MinWidth = 58, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) };
-        name.SetResourceReference(TextBlock.ForegroundProperty, TextBrush);
-
-        var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 2) };
-
-        row.Children.Add(name);
-        row.Children.Add(field.Frame);
-        row.Children.Add(last);
-
-        return row;
-    }
+    private const double RowHeight = MapBoxChrome.RowHeight;
 
     private static Border Choice(string text, bool isFirst)
     {
@@ -619,109 +521,9 @@ public sealed class PositionBox : Border
         return choice;
     }
 
-    /// <summary>
-    /// A number field with its unit inside its frame. The frame is drawn here, and the text box inside has none of
-    /// its own, so the field looks the same under any theme; the frame turns to the accent colour with the focus
-    /// and to the invalid colour for a value that cannot be used.
-    /// </summary>
-    private sealed class Field
-    {
-        public Field(string unit)
-        {
-            Box = new TextBox
-            {
-                Width = 66,
-                BorderThickness = new Thickness(0),
-                Background = Brushes.Transparent,
-                Padding = new Thickness(0),
-                VerticalAlignment = VerticalAlignment.Center,
-                VerticalContentAlignment = VerticalAlignment.Center,
-                Template = PlainTemplate(),
-            };
-
-            Box.SetResourceReference(TextBox.ForegroundProperty, TextBrush);
-            Box.SetResourceReference(TextBox.CaretBrushProperty, TextBrush);
-
-            var unitText = new TextBlock { Text = unit, FontSize = 11, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 0, 0) };
-            unitText.SetResourceReference(TextBlock.ForegroundProperty, MutedBrush);
-
-            var content = new StackPanel { Orientation = Orientation.Horizontal };
-
-            content.Children.Add(Box);
-            content.Children.Add(unitText);
-
-            Frame = new Border
-            {
-                Child = content,
-                Height = RowHeight,
-                Padding = new Thickness(7, 0, 7, 0),
-                BorderThickness = new Thickness(1),
-                CornerRadius = new CornerRadius(3),
-                // numbers read left to right in every language
-                FlowDirection = FlowDirection.LeftToRight,
-                Cursor = Cursors.IBeam,
-            };
-
-            Frame.SetResourceReference(BackgroundProperty, SolidSurfaceBrush);
-
-            // a click anywhere in the frame goes to the text
-            Frame.MouseLeftButtonDown += (s, e) => { e.Handled = true; Box.Focus(); };
-
-            Box.GotKeyboardFocus += (s, e) => ShowFrame(_isInvalid);
-            Box.LostKeyboardFocus += (s, e) => ShowFrame(_isInvalid);
-
-            ShowFrame(false);
-        }
-
-        public TextBox Box { get; }
-
-        public Border Frame { get; }
-
-        private bool _isInvalid;
-
-        public void ShowFrame(bool isInvalid)
-        {
-            _isInvalid = isInvalid;
-
-            Frame.SetResourceReference(BorderBrushProperty, isInvalid ? InvalidBrush : Box.IsKeyboardFocused ? AccentBrush : FieldBorderBrush);
-        }
-
-        // only the text: no frame, underline or watermark of a theme
-        private static ControlTemplate PlainTemplate()
-        {
-            var host = new FrameworkElementFactory(typeof(ScrollViewer)) { Name = "PART_ContentHost" };
-
-            host.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty, ScrollBarVisibility.Hidden);
-            host.SetValue(ScrollViewer.VerticalScrollBarVisibilityProperty, ScrollBarVisibility.Hidden);
-            host.SetValue(FocusableProperty, false);
-
-            return new ControlTemplate(typeof(TextBox)) { VisualTree = host };
-        }
-    }
-
-    private static string FormatMetres(double value) => value.ToString("0.00", CultureInfo.InvariantCulture);
+    private static string FormatMetres(double value) => MapNumberField.FormatMetres(value);
 
     private static string FormatPercent(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
 
-    /// <summary>The number in <paramref name="text"/>, with Latin, Persian or Arabic digits and a point or a comma for the decimals; NaN when it is none.</summary>
-    private static double Parse(string? text)
-    {
-        if (string.IsNullOrWhiteSpace(text))
-            return double.NaN;
-
-        var latin = new StringBuilder(text.Length);
-
-        foreach (var c in text.Trim())
-        {
-            latin.Append(c switch
-            {
-                >= '۰' and <= '۹' => (char)('0' + (c - '۰')),
-                >= '٠' and <= '٩' => (char)('0' + (c - '٠')),
-                ',' or '٫' or '،' => '.',
-                _ => c,
-            });
-        }
-
-        return double.TryParse(latin.ToString(), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var value) ? value : double.NaN;
-    }
+    private static double Parse(string? text) => MapNumberField.Parse(text);
 }
