@@ -7,52 +7,50 @@ using WpfPoint = System.Windows.Point;
 
 namespace IRI.Maptor.Tests.MapUi;
 
-/// <summary>What the mouse checks ask of the right-click menu of an edit, while it is on the map.</summary>
+/// <summary>What the mouse checks ask of the right-click menu of an edit (the ring), while it is on the map.</summary>
 internal static class EditMenuCheck
 {
-    public static EditMenuView Menu(MapUiHost host)
+    public static RingMenuView Ring(MapUiHost host)
     {
-        var menu = host.Map.EditMenuOnMap;
+        var ring = host.Map.RingMenuOnMap;
 
-        Assert.NotNull(menu);
+        Assert.NotNull(ring);
 
-        return menu!;
+        return ring!;
     }
 
-    /// <summary>The names of the lines of the menu, in order (not those a line opens).</summary>
-    public static string[] Texts(MapUiHost host) => Menu(host).Menu.Items.Select(i => i.Text).ToArray();
+    /// <summary>The names of the actions of the menu, in order (not those a group holds).</summary>
+    public static string[] Texts(MapUiHost host) => Ring(host).Menu.Items.Select(i => i.Text).ToArray();
 
-    // a line of the menu, or of the line that is open
-    private static EditMenuItem Item(EditMenuView menu, string text)
+    /// <summary>An action of the menu, or of one of its groups.</summary>
+    public static EditMenuItem Item(MapUiHost host, string text)
     {
-        var item = menu.Menu.Items.Concat(menu.Menu.Items.SelectMany(i => i.Children)).FirstOrDefault(i => i.Text == text);
+        var menu = Ring(host).Menu;
 
-        Assert.True(item is not null, $"the menu has no line \"{text}\"");
+        var item = menu.Items.Concat(menu.Items.SelectMany(i => i.Children)).FirstOrDefault(i => i.Text == text);
+
+        Assert.True(item is not null, $"the menu has no action \"{text}\"");
 
         return item!;
     }
 
-    /// <summary>Does what a click on the line does, without the mouse.</summary>
-    public static void Run(MapUiHost host, string text)
-    {
-        var menu = Menu(host);
+    /// <summary>Does what a click on the button does, without the mouse (for an action of a group: as if it were shown).</summary>
+    public static void Run(MapUiHost host, string text) => Ring(host).Choose(Item(host, text));
 
-        menu.Choose(Item(menu, text));
-    }
-
-    /// <summary>Clicks the line with the real mouse.</summary>
+    /// <summary>Clicks the button with the real mouse.</summary>
     public static void Click(MapUiHost host, string text) => host.Click(CentreOf(host, text));
 
-    /// <summary>The middle of the line, on the map; the line must be shown and in the window.</summary>
+    /// <summary>The middle of the button, on the map; the button must be shown and in the window.</summary>
     public static WpfPoint CentreOf(MapUiHost host, string text)
     {
-        var menu = Menu(host);
+        var button = Ring(host).ButtonOf(Item(host, text));
 
-        var row = menu.RowOf(Item(menu, text));
+        Assert.True(button is not null, $"the button \"{text}\" is not shown");
+        Assert.True(System.Windows.PresentationSource.FromVisual(button!) is not null, $"the button \"{text}\" is not in the window");
 
-        Assert.True(row is not null, $"the line \"{text}\" is not shown");
-        Assert.True(System.Windows.PresentationSource.FromVisual(row!) is not null, $"the line \"{text}\" is not in the window");
-
-        return row!.TranslatePoint(new WpfPoint(row.ActualWidth / 2, row.ActualHeight / 2), host.Map);
+        return button!.TranslatePoint(new WpfPoint(button.ActualWidth / 2, button.ActualHeight / 2), host.Map);
     }
+
+    /// <summary>The middle of the ring (the place it is for), on the map.</summary>
+    public static WpfPoint Centre(MapUiHost host) => Ring(host).TranslatePoint(new WpfPoint(0, 0), host.Map);
 }

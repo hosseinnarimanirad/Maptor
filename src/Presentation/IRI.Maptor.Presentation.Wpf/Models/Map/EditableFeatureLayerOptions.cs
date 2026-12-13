@@ -75,6 +75,13 @@ public class EditableFeatureLayerOptions : Notifier
     public System.Collections.Generic.IReadOnlyList<System.Windows.Media.Color?> PartColors { get; set; } = [];
 
 
+    /// <summary>
+    /// How the right-click menu of a vertex or an edge is shown: a ring of round buttons around the place (with no
+    /// Finish and Cancel), or the list of named lines beside the pointer (with them).
+    /// </summary>
+    public EditMenuKind EditMenuKind { get; set; } = EditMenuKind.Ring;
+
+
     // ****************************** Measure ******************************
 
     private bool _isEdgeLabelVisible = false;

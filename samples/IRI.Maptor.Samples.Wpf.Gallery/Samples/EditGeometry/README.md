@@ -18,15 +18,19 @@ ground to draw on), so the page needs no base map, no network and no data file.
 - `SketchBarView`: finish and cancel, the snapping switch and its layers, guides, the cursor box and the measures.
 - In an edit: drag a vertex (it snaps). Point at the line: a diamond handle shows under the pointer (a triangle at
   the middle of an edge when midpoint snapping is on); click to add a vertex there, or press and drag to add it and
-  move it at once; a right click beside the line offers **Add point**. Click a vertex and press Delete to remove it;
+  move it at once; a right click beside the line offers **Add point**. The right-click menu of a vertex or an edge
+  is a ring of round buttons around it, with the map seen between them; the name of the button under the pointer
+  shows under the ring, a button with a corner mark holds more (rest on it), and Esc or a click on the map closes
+  it. Finish and Cancel are on the sketch bar. Click a vertex and press Delete to remove it;
   Ctrl+Z and Ctrl+Y undo and redo. Drag a length label where it reads best.
   Edit a line near the parcels or the road: a right click on its first or last vertex offers **Extend to edge**
   when the end, carried straight on, meets an edge in the view; a right click beside a piece that sticks out
   beyond an edge offers **Trim to edge**. The map shows what would change while the option is offered.
   **Add point** opens a small box beside the new point: type its distance in metres or a percentage, along the
   edge or the whole line, from either end, and press Enter. Edit a line from the drawings list: a right click on
-  an inner vertex or beside an edge offers **Split here**, which then asks **Split into parts** or
-  **Split into features**; the box has a button for each. Into parts, the drawing stays one drawing with one more
+  an inner vertex or beside an edge offers **Split here**: a click cuts the way used last (**Split into parts** at
+  first), and resting the pointer on it shows **Split into parts** and **Split into features**; the box has a
+  button for each. Into parts, the drawing stays one drawing with one more
   part. Into features, each side gets its own colour and a tag ("kept" or "new"), a click on a "new" tag makes
   that side the one that keeps the name, and on accept each "new" side becomes a drawing of its own. In the
   geometry details, the parts list shows the same, and can make one part a drawing of its own or put it back.

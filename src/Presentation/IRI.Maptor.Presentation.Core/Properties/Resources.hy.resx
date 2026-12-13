@@ -5353,4 +5353,10 @@
   <data name="mapPanel_currentPart_oneFeature" xml:space="preserve">
     <value>Մեկ օբյեկտ</value>
   </data>
+  <data name="mapPanel_edit_coordinates" xml:space="preserve">
+    <value>Կոորդինատներ</value>
+  </data>
+  <data name="mapPanel_edit_more" xml:space="preserve">
+    <value>Ավելին</value>
+  </data>
 </root>

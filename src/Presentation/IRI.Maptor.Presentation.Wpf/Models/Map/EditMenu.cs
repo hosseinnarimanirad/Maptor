@@ -4,8 +4,8 @@ using System.Collections.Generic;
 namespace IRI.Maptor.Presentation.Wpf.Models;
 
 /// <summary>
-/// One line of the right-click menu of an edit: its name, its icon, and either what it does or the lines it opens.
-/// It only describes the line; the menu on the map shows it and calls <see cref="Run"/>.
+/// One action of the right-click menu of an edit: its name, its icon, and either what it does or the actions it
+/// groups. It only describes the action; the menu on the map shows it and calls <see cref="Run"/>.
 /// </summary>
 public sealed class EditMenuItem
 {
@@ -14,38 +14,83 @@ public sealed class EditMenuItem
         Text = text;
         Icon = icon;
         Run = run;
+        Id = text;
     }
 
-    /// <summary>A line that opens other lines beside it.</summary>
+    /// <summary>
+    /// An action that groups others. In the ring its button runs the group's default (<see cref="EditMenuDefaults"/>:
+    /// the one used last, else the first that removes nothing) and resting the pointer on it shows the others; in the
+    /// list it opens them beside it.
+    /// </summary>
     public EditMenuItem(string text, string? icon, IReadOnlyList<EditMenuItem> children)
     {
         Text = text;
         Icon = icon;
         Children = children;
+        Id = text;
     }
 
     public string Text { get; }
 
+    /// <summary>
+    /// What the action is known by while the application runs, whatever its name in the current language: the last
+    /// used action of a group is remembered by it. The name when not set.
+    /// </summary>
+    public string Id { get; init; }
+
     /// <summary>The icon as path markup (see <see cref="EditIcons"/> and <c>MapOptionsIcon</c>); null for none.</summary>
     public string? Icon { get; }
 
-    /// <summary>What the line does; null for a line that opens others.</summary>
+    /// <summary>What the action does; null for a group.</summary>
     public Action? Run { get; }
 
     public IReadOnlyList<EditMenuItem> Children { get; } = [];
 
     public bool HasChildren => Children.Count > 0;
 
-    /// <summary>A line that removes something: shown in the colour of danger.</summary>
+    /// <summary>An action that removes something: shown in the colour of danger, and never a group's default.</summary>
     public bool IsDanger { get; init; }
 
-    /// <summary>A divider is drawn above this line.</summary>
+    /// <summary>A divider is drawn above this line (in the list).</summary>
     public bool StartsGroup { get; init; }
+
+    /// <summary>
+    /// Which actions keep a button when the ring has more than it can show: the higher first, equal ones in the order
+    /// given; the others go under "More".
+    /// </summary>
+    public int Priority { get; init; }
+
+    /// <summary>The place of the action on the ring wherever it is offered, so the hand learns it; null for the next free one.</summary>
+    public RingSlot? Slot { get; init; }
 }
 
 /// <summary>
-/// The right-click menu of an edit, at a vertex or beside an edge: Finish and Cancel on top (when the edit can be
-/// ended from here), then the lines for that place.
+/// The six places of a button around the clicked place: an arc over it, as the older ring had (left, upper left,
+/// top, upper right, right), and one under it for a sixth action. Mirrored in a right-to-left language.
+/// </summary>
+public enum RingSlot
+{
+    Top,
+    UpperRight,
+    Right,
+    Bottom,
+    Left,
+    UpperLeft,
+}
+
+/// <summary>How the right-click menu of an edit is shown.</summary>
+public enum EditMenuKind
+{
+    /// <summary>Round buttons around the clicked place, with the map seen between them (<c>RingMenuView</c>).</summary>
+    Ring,
+
+    /// <summary>A list of named lines beside the pointer, with Finish and Cancel on top (<c>EditMenuView</c>).</summary>
+    List,
+}
+
+/// <summary>
+/// The right-click menu of an edit, at a vertex or beside an edge: the actions for that place, and in the list
+/// Finish and Cancel on top (when the edit can be ended from there).
 /// </summary>
 public sealed class EditMenu
 {
@@ -56,9 +101,26 @@ public sealed class EditMenu
 
     public IReadOnlyList<EditMenuItem> Items { get; }
 
+    public EditMenuKind Kind { get; init; } = EditMenuKind.List;
+
+    /// <summary>
+    /// The place the menu is for, in map coordinates (a vertex, or the point on an edge): the ring stands around it.
+    /// Null for where the pointer was.
+    /// </summary>
+    public System.Windows.Point? Anchor { get; init; }
+
+    /// <summary>
+    /// The place is marked with a thin circle: on an edge, where nothing else shows it. Not at a vertex, whose handle
+    /// shows it.
+    /// </summary>
+    public bool MarksPlace { get; init; }
+
     public string FinishText { get; init; } = string.Empty;
 
     public string CancelText { get; init; } = string.Empty;
+
+    /// <summary>The name of the button that shows what did not fit on the ring.</summary>
+    public string MoreText { get; init; } = string.Empty;
 
     /// <summary>Ends the edit and keeps it; null when the menu has no Finish and Cancel.</summary>
     public Action? Finish { get; init; }

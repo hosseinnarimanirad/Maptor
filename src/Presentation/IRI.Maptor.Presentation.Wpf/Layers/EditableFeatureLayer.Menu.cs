@@ -35,9 +35,10 @@ using Texts = IRI.Maptor.Presentation.Core.Properties.Resources;
 
 namespace IRI.Maptor.Presentation.Wpf.Layers;
 
-// The right-click menu of an edit: which lines it has at a vertex and beside an edge. This part only says what
-// can be done at that place (an EditMenu); the map shows it (RequestEditMenu) and the lines call back into the
-// edit. It took the place of the ring of round buttons, which had five places and no names (2026-12-12).
+// The right-click menu of an edit: which actions it has at a vertex and beside an edge. This part only says what
+// can be done at that place (an EditMenu); the map shows it (RequestEditMenu) as a ring of round buttons around the
+// place (RingMenuView, 2026-12-13) or as a list of named lines (EditMenuView, Options.EditMenuKind), and the
+// actions call back into the edit.
 public partial class EditableFeatureLayer
 {
     /// <summary>Asks the map to show the menu where the right click was.</summary>
@@ -45,10 +46,20 @@ public partial class EditableFeatureLayer
 
     private static string? Icon(PackIconMaterialKind kind) => MapOptionsIcon.FromMaterial(kind);
 
+    // the ring has room for six; these say which stay when there are more (the rest go under "More") and where the
+    // ones that are offered everywhere stand
+    private const int DeletePriority = 100;
+    private const int ActionPriority = 50;
+    private const int CoordinatesPriority = 10;
+
+    private bool IsRingMenu => Options.EditMenuKind == EditMenuKind.Ring;
+
     /// <summary>
     /// The menu of a vertex: what an end of a line has ("continue line", "extend to edge" when the end, carried
     /// straight on, meets an edge), what a vertex between two others has ("position on line" when it lies on the
-    /// straight line between them, "split here" in an edit that may split), then delete and the coordinates.
+    /// straight line between them, "split here" in an edit that may split), then delete and the coordinates. On the
+    /// ring the coordinates are one group (show / copy) and Finish and Cancel are not offered: the sketch bar and the
+    /// keys end the edit.
     /// </summary>
     private void RegisterMapOptionsForVertices(MouseButtonEventArgs e, IPoint point, Locateable locateable)
     {
@@ -59,25 +70,46 @@ public partial class EditableFeatureLayer
         var extension = isLineEnd ? FindExtension(locateable) : null;
 
         if (isLineEnd && RequestContinueLine is { } continueLine)
-            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_continueLine, Icon(PackIconMaterialKind.VectorPolylinePlus), () => continueLine(locateable)));
+            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_continueLine, Icon(PackIconMaterialKind.VectorPolylinePlus), () => continueLine(locateable)) { Priority = ActionPriority });
 
         if (extension is not null)
-            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_extendToEdge, Icon(PackIconMaterialKind.RayStartArrow), () => TryExtendToEdge(locateable, extension)));
+            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_extendToEdge, Icon(PackIconMaterialKind.RayStartArrow), () => TryExtendToEdge(locateable, extension)) { Priority = ActionPriority });
 
         if (!isLineEnd && IsOnStraightLine(locateable) && RequestPositionOnLine is { } position)
-            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_positionOnLine, Icon(PackIconMaterialKind.Ruler), () => position(locateable)));
+            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_positionOnLine, Icon(PackIconMaterialKind.Ruler), () => position(locateable)) { Priority = ActionPriority });
 
         if (!isLineEnd && CanSplitAt(locateable))
             items.Add(SplitItem(intoFeatures => TrySplitAt(locateable, intoFeatures)));
 
-        items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_delete, Icon(PackIconMaterialKind.TrashCanOutline), () => TryDeleteVertex(locateable)) { IsDanger = true });
+        items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_delete, Icon(PackIconMaterialKind.TrashCanOutline), () => TryDeleteVertex(locateable))
+        {
+            IsDanger = true,
+            Priority = DeletePriority,
+            Slot = RingSlot.LowerLeft,
+        });
 
-        items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_displayCoordinate, Icon(PackIconMaterialKind.AxisArrowInfo), () => ToggleCoordinateLabel(point, locateable)) { StartsGroup = true });
+        var display = new EditMenuItem(Texts.mapPanel_currentPoint_displayCoordinate, Icon(PackIconMaterialKind.AxisArrowInfo), () => ToggleCoordinateLabel(point, locateable)) { Id = "edit.coordinates.display" };
 
-        items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_copyCoordinate, Icon(PackIconMaterialKind.ContentCopy), () => CopyCoordinate(point)));
+        var copy = new EditMenuItem(Texts.mapPanel_currentPoint_copyCoordinate, Icon(PackIconMaterialKind.ContentCopy), () => CopyCoordinate(point)) { Id = "edit.coordinates.copy" };
 
-        // a sketch is ended by its own keys and clicks, not from here
-        ShowMenu(items, e, withFinish: !Options.IsNewDrawing);
+        if (IsRingMenu)
+        {
+            items.Add(new EditMenuItem(Texts.mapPanel_edit_coordinates, Icon(PackIconMaterialKind.AxisArrowInfo), new[] { display, copy })
+            {
+                Id = "edit.coordinates",
+                Priority = CoordinatesPriority,
+                Slot = RingSlot.LowerRight,
+            });
+        }
+        else
+        {
+            items.Add(new EditMenuItem(display.Text, display.Icon, display.Run!) { StartsGroup = true });
+            items.Add(copy);
+        }
+
+        // a sketch is ended by its own keys and clicks, not from here; the ring is not for ending an edit either.
+        // The ring stands around the vertex, which shows the place itself.
+        ShowMenu(items, e, withFinish: !Options.IsNewDrawing && !IsRingMenu, anchor: new System.Windows.Point(point.X, point.Y), marksPlace: false);
 
         // after the menu: showing it takes away what was shown for the one before
         if (extension is not null)
@@ -85,11 +117,14 @@ public partial class EditableFeatureLayer
     }
 
     /// <summary>
-    /// The menu of the edited geometry at <paramref name="mapPoint"/> (Web Mercator): Finish and Cancel, and, when
-    /// the point is on an edge (within reach of the edge handle), "add point" there, "split here" in an edit that
-    /// may split, and "trim to edge" on a piece of a line that sticks out beyond an edge (<see cref="FindTrim"/>).
+    /// The menu of the edited geometry at <paramref name="mapPoint"/> (Web Mercator): when the point is on an edge
+    /// (within reach of the edge handle), "add point" there, "split here" in an edit that may split, and "trim to
+    /// edge" on a piece of a line that sticks out beyond an edge (<see cref="FindTrim"/>). The list also has Finish
+    /// and Cancel, and is shown away from an edge with only those; the ring has neither, so away from an edge it is
+    /// not shown.
     /// </summary>
-    public void ShowEditOptions(MouseButtonEventArgs e, Point mapPoint)
+    /// <returns>Whether a menu was asked for: when not, the map's own right-click options are for this click.</returns>
+    public bool ShowEditOptions(MouseButtonEventArgs e, Point mapPoint)
     {
         var hit = CanInsertVertices
             ? FindEdge(mapPoint, _screenToMap(EdgeHandleReach), _screenToMap(VertexReach))
@@ -107,36 +142,52 @@ public partial class EditableFeatureLayer
             {
                 if (InsertVertex(edge, edge.Point) is { } added)
                     RequestPositionOnLine?.Invoke(added);
-            }));
+            }) { Priority = ActionPriority });
 
             if (CanSplitAt(edge))
                 items.Add(SplitItem(intoFeatures => TrySplitAt(edge, intoFeatures)));
 
             if (trim is not null)
-                items.Add(new EditMenuItem(Texts.mapPanel_edit_trimToEdge, Icon(PackIconMaterialKind.ContentCut), () => TryTrimToEdge(edge, trim)));
+                items.Add(new EditMenuItem(Texts.mapPanel_edit_trimToEdge, Icon(PackIconMaterialKind.ContentCut), () => TryTrimToEdge(edge, trim)) { Priority = ActionPriority });
         }
 
-        ShowMenu(items, e, withFinish: true);
+        if (IsRingMenu && items.Count == 0)
+            return false;
+
+        // the ring stands around the place on the edge the actions are for, marked with a thin circle
+        var anchor = hit is { } at ? new System.Windows.Point(at.Point.X, at.Point.Y) : (System.Windows.Point?)null;
+
+        ShowMenu(items, e, withFinish: !IsRingMenu, anchor, marksPlace: true);
 
         if (trim is not null)
             RequestPreviewChange?.Invoke(trim.Removed, true);
+
+        return true;
     }
 
-    // "split here" opens the two ways to cut: the line stays one feature and gains a part, or its two sides become
-    // two features
+    // "split here" groups the two ways to cut: the line stays one feature and gains a part, or its two sides become
+    // two features. On the ring a click runs the one used last (into parts at first).
     private static EditMenuItem SplitItem(Action<bool> split)
         => new(Texts.mapPanel_edit_split, EditIcons.SplitHere, new[]
         {
-            new EditMenuItem(Texts.mapPanel_edit_splitIntoParts, EditIcons.SplitIntoParts, () => split(false)),
-            new EditMenuItem(Texts.mapPanel_edit_splitIntoFeatures, EditIcons.SplitIntoFeatures, () => split(true)),
-        });
+            new EditMenuItem(Texts.mapPanel_edit_splitIntoParts, EditIcons.SplitIntoParts, () => split(false)) { Id = "edit.split.parts" },
+            new EditMenuItem(Texts.mapPanel_edit_splitIntoFeatures, EditIcons.SplitIntoFeatures, () => split(true)) { Id = "edit.split.features" },
+        })
+        {
+            Id = "edit.split",
+            Priority = ActionPriority,
+        };
 
-    private void ShowMenu(List<EditMenuItem> items, MouseButtonEventArgs e, bool withFinish)
+    private void ShowMenu(List<EditMenuItem> items, MouseButtonEventArgs e, bool withFinish, System.Windows.Point? anchor, bool marksPlace)
     {
         var menu = new EditMenu(items)
         {
+            Kind = Options.EditMenuKind,
+            Anchor = anchor,
+            MarksPlace = marksPlace,
             FinishText = Texts.mapPanel_edit_finish,
             CancelText = Texts.mapPanel_edit_cancel,
+            MoreText = Texts.mapPanel_edit_more,
             Finish = withFinish ? () => FinishEditing() : null,
             Cancel = withFinish ? () => CancelEditing() : null,
         };

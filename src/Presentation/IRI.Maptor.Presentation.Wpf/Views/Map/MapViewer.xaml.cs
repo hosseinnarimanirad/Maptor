@@ -3810,6 +3810,13 @@ public partial class MapViewer : NotifiableUserControl
         if (e.ChangedButton != MouseButton.Right || itemIsMoving)
             return;
 
+        if (menu.Kind == EditMenuKind.Ring)
+        {
+            ShowRingMenu(menu, e);
+
+            return;
+        }
+
         var at = e.GetPosition(this.mapView);
 
         var view = new EditMenuView(menu);
@@ -3849,6 +3856,63 @@ public partial class MapViewer : NotifiableUserControl
         this.mapView.Children.Add(view);
 
         e.Handled = true;
+    }
+
+    private RingMenuView? _ringMenu;
+
+    /// <summary>The ring menu of the edit, while it is on the map (a click or a pan on the map takes it away).</summary>
+    public RingMenuView? RingMenuOnMap
+        => _ringMenu is { } ring && this.mapView.Children.Contains(ring) ? ring : null;
+
+    /// <summary>
+    /// Puts the ring menu of an edit around the place it is for (the vertex, or the point on the edge), so the place
+    /// stays in view in its middle; near the edge of the map the ring opens out as a fan.
+    /// </summary>
+    private void ShowRingMenu(EditMenu menu, MouseButtonEventArgs e)
+    {
+        var at = e.GetPosition(this.mapView);
+
+        // the place on the screen, by how far it is from where the pointer was
+        if (menu.Anchor is { } anchor && this.viewTransform is not null)
+            at += MapToScreen(anchor) - MapToScreen(ScreenToMap(at));
+
+        var view = new RingMenuView(menu, at, new Size(this.mapView.ActualWidth, this.mapView.ActualHeight));
+
+        view.Closed = () =>
+        {
+            if (ReferenceEquals(RingMenuOnMap, view))
+                RemoveRightClickOptions();
+        };
+
+        var transform = new TransformGroup();
+
+        transform.Children.Add(this.panTransformForPoints);
+        transform.Children.Add(new TranslateTransform(at.X, at.Y));
+
+        view.RenderTransform = transform;
+
+        Canvas.SetZIndex(view, int.MaxValue);
+
+        view.Tag = new LayerTag(this.MapScale) { IsTiled = false, LayerType = LayerType.RightClickOption };
+
+        _ringMenu = view;
+
+        this.mapView.Children.Add(view);
+
+        e.Handled = true;
+    }
+
+    // Esc with the ring on the map: one step back (the list of More, an open group), then the ring goes. True when
+    // Esc was the ring's.
+    private bool EscapeRingMenu()
+    {
+        if (RingMenuOnMap is not { } ring)
+            return false;
+
+        if (!ring.Back())
+            RemoveRightClickOptions();
+
+        return true;
     }
 
     /// <summary>The piece the position box measures, as drawn on the map; for tests.</summary>
@@ -4120,11 +4184,11 @@ public partial class MapViewer : NotifiableUserControl
         var screenLocation = e.GetPosition(this.mapView);
 
         // beside the line of an edited geometry, within reach of the edge handle: its own options, with "Add point"
-        // (a right click on the line itself is handled by the line; a measurement has no such options)
-        if (EdgeHandleLayer is { Options.IsMeasureMode: false } edited && EdgeHandleAt(screenLocation, e.OriginalSource) is not null)
+        // (a right click on the line itself is handled by the line; a measurement has no such options). When the edit
+        // has nothing for the place, the map's own options are shown.
+        if (EdgeHandleLayer is { Options.IsMeasureMode: false } edited && EdgeHandleAt(screenLocation, e.OriginalSource) is not null &&
+            edited.ShowEditOptions(e, ScreenToMap(screenLocation).AsPoint()))
         {
-            edited.ShowEditOptions(e, ScreenToMap(screenLocation).AsPoint());
-
             return;
         }
 
@@ -6270,7 +6334,14 @@ public partial class MapViewer : NotifiableUserControl
             (Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Windows)) != 0)
             return;
 
-        // Esc, in order: what is typed, then the reference edge, then the usual Cancel
+        // Esc, in order: the ring menu, what is typed, then the reference edge, then the usual Cancel
+        if (e.Key == Key.Escape && EscapeRingMenu())
+        {
+            e.Handled = true;
+
+            return;
+        }
+
         if (e.Key == Key.Escape && !_segmentInput.IsActive && _referenceEdge.Clear())
         {
             e.Handled = true;
@@ -7653,6 +7724,14 @@ public partial class MapViewer : NotifiableUserControl
         if (e.Handled || e.Key != Key.Escape || _presenter == null || Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase ||
             MapKeyScope.IsFocusInOwnScope)
             return;
+
+        // the ring menu of an edit: Esc closes it, not the edit
+        if (EscapeRingMenu())
+        {
+            e.Handled = true;
+
+            return;
+        }
 
         // a line being continued: Esc goes back to the plain edit, which goes on
         if (IsContinuingLine)

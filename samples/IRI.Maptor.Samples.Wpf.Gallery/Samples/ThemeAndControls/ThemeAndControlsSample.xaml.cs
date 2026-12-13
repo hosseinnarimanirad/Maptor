@@ -1,8 +1,16 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Shapes;
 using IRI.Maptor.Presentation.Core.Models;
+using IRI.Maptor.Presentation.Wpf.ViewModels;
 using IRI.Maptor.Presentation.Wpf.Helpers;
+using IRI.Maptor.Presentation.Wpf.Models;
+using IRI.Maptor.Presentation.Wpf.Snapping;
+using MahApps.Metro.IconPacks;
 
 namespace IRI.Maptor.Samples.Wpf.Gallery.Samples.ThemeAndControls;
 
@@ -91,5 +99,83 @@ public partial class ThemeAndControlsSample : UserControl
         // turning it OFF changes nothing visible, so refresh the readout here
         if (followWindows.IsChecked != true)
             Sync(ThemeHelper.Current);
+    }
+
+    // ---------------------------------------------------------------- the ring menu, with made-up actions
+
+    private RingMenuView? _ring;
+
+    private void OnRingStageClick(object sender, MouseButtonEventArgs e) => RemoveRing();
+
+    private void RemoveRing()
+    {
+        ringStage.Children.Clear();
+
+        _ring = null;
+    }
+
+    private void OnRingStageRightClick(object sender, MouseButtonEventArgs e)
+    {
+        e.Handled = true;
+
+        RemoveRing();
+
+        var at = e.GetPosition(ringStage);
+
+        // a vertex where the stage was clicked: the ring stands around it and leaves it in view
+        var vertex = new Ellipse { Width = 9, Height = 9, Fill = Brushes.White, Stroke = Brushes.Black, StrokeThickness = 1 };
+
+        Canvas.SetLeft(vertex, at.X - 4.5);
+        Canvas.SetTop(vertex, at.Y - 4.5);
+
+        ringStage.Children.Add(vertex);
+
+        EditMenuItem Action(string text, string? icon, int priority = 0, bool danger = false, RingSlot? slot = null) =>
+            new(text, icon, () => ringStageStatus.Text = $"Ran: {text}") { Id = "demo." + text, Priority = priority, IsDanger = danger, Slot = slot };
+
+        static string? Icon(PackIconMaterialKind kind) => MapOptionsIcon.FromMaterial(kind);
+
+        // eight: the five of highest priority get a button, the other three are under More
+        var items = new List<EditMenuItem>
+        {
+            new("Move", null, new[]
+            {
+                Action("Move by distance and angle", Icon(PackIconMaterialKind.ArrowExpandAll)),
+                Action("Move to typed coordinates", Icon(PackIconMaterialKind.Crosshairs)),
+                Action("Move onto a line", Icon(PackIconMaterialKind.VectorLine)),
+            }) { Id = "demo.move", Priority = 50 },
+
+            new("Split here", EditIcons.SplitHere, new[]
+            {
+                Action("Split into parts", EditIcons.SplitIntoParts),
+                Action("Split into features", EditIcons.SplitIntoFeatures),
+            }) { Id = "demo.split", Priority = 50 },
+
+            Action("Continue line", Icon(PackIconMaterialKind.VectorPolylinePlus), priority: 40),
+            Action("Delete point", Icon(PackIconMaterialKind.TrashCanOutline), priority: 100, danger: true, slot: RingSlot.LowerLeft),
+
+            new("Coordinates", Icon(PackIconMaterialKind.AxisArrowInfo), new[]
+            {
+                Action("Display coordinates", Icon(PackIconMaterialKind.AxisArrowInfo)),
+                Action("Copy coordinates", Icon(PackIconMaterialKind.ContentCopy)),
+            }) { Id = "demo.coordinates", Priority = 30, Slot = RingSlot.LowerRight },
+
+            Action("Make right angle", Icon(PackIconMaterialKind.AngleRight)),
+            Action("Fillet corner", Icon(PackIconMaterialKind.VectorCurve)),
+            Action("Chamfer corner", Icon(PackIconMaterialKind.VectorPolyline)),
+        };
+
+        var menu = new EditMenu(items) { Kind = EditMenuKind.Ring, MoreText = "More" };
+
+        var ring = new RingMenuView(menu, at, new Size(ringStage.ActualWidth, ringStage.ActualHeight))
+        {
+            RenderTransform = new TranslateTransform(at.X, at.Y),
+        };
+
+        ring.Closed = RemoveRing;
+
+        _ring = ring;
+
+        ringStage.Children.Add(ring);
     }
 }

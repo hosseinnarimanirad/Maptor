@@ -5353,4 +5353,10 @@
   <data name="mapPanel_currentPart_oneFeature" xml:space="preserve">
     <value>一个要素</value>
   </data>
+  <data name="mapPanel_edit_coordinates" xml:space="preserve">
+    <value>坐标</value>
+  </data>
+  <data name="mapPanel_edit_more" xml:space="preserve">
+    <value>更多</value>
+  </data>
 </root>

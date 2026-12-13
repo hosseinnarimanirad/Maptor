@@ -5353,4 +5353,10 @@
   <data name="mapPanel_currentPart_oneFeature" xml:space="preserve">
     <value>Un elemento</value>
   </data>
+  <data name="mapPanel_edit_coordinates" xml:space="preserve">
+    <value>Coordinate</value>
+  </data>
+  <data name="mapPanel_edit_more" xml:space="preserve">
+    <value>Altro</value>
+  </data>
 </root>

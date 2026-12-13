@@ -134,7 +134,7 @@ public class MapUiTrimExtendTest
             AssertNear(host, new WpfPoint(200, 300), points[0], 0.2);
             AssertNear(host, new WpfPoint(700, 300), points[1], 0.2);
 
-            Assert.Null(host.Map.EditMenuOnMap);
+            Assert.Null(host.Map.RingMenuOnMap);
             Assert.Equal(0, PreviewLines(host));
 
             host.Snapshot("extend-done");
@@ -169,10 +169,8 @@ public class MapUiTrimExtendTest
             host.MoveTo(new WpfPoint(560, 304));
             host.RightClick();
 
-            var menu = EditMenuCheck.Menu(host);
-
-            Assert.NotNull(menu.FinishButton);
-            Assert.NotNull(menu.CancelButton);
+            // the ring marks the place on the piece; the trimmed-off piece is drawn and stays in view
+            Assert.True(EditMenuCheck.Ring(host).ShowsMarker);
             Assert.Contains(Resources.map_draw_addPoint, EditMenuCheck.Texts(host));
             Assert.Contains(Resources.mapPanel_edit_trimToEdge, EditMenuCheck.Texts(host));
 

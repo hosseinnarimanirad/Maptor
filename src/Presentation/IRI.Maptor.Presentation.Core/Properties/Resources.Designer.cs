@@ -6874,6 +6874,24 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Coordinates.
+        /// </summary>
+        public static string mapPanel_edit_coordinates {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_coordinates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to More.
+        /// </summary>
+        public static string mapPanel_edit_more {
+            get {
+                return ResourceManager.GetString("mapPanel_edit_more", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Split here.
         /// </summary>
         public static string mapPanel_edit_split {
