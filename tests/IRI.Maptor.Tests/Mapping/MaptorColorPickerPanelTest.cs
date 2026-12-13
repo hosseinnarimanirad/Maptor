@@ -13,12 +13,11 @@ namespace IRI.Maptor.Tests.Mapping;
 [Collection(WpfCollection.Name)]
 public class MaptorColorPickerPanelTest
 {
-    private static bool s_resourcesLoaded;
-
     /// <summary>The panel's XAML uses app-level styles (sizes, effects, swatch tokens), as in the apps.</summary>
     private static MaptorColorPickerPanel CreatePanel()
     {
-        if (!s_resourcesLoaded)
+        // each test starts with empty application resources (WpfTestHost)
+        if (!Application.Current.Resources.Contains("IRI.Maptor.Styles.Size.Text.Small"))
         {
             foreach (var source in new[]
                      {
@@ -30,8 +29,6 @@ public class MaptorColorPickerPanelTest
             {
                 Application.Current.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new System.Uri(source) });
             }
-
-            s_resourcesLoaded = true;
         }
 
         return new MaptorColorPickerPanel();

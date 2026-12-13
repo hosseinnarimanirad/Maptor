@@ -30,6 +30,8 @@ internal static class WpfTestHost
                     if (Application.Current is null)
                         _ = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
 
+                    StartFromFreshResources();
+
                     action();
                 }
                 catch (Exception ex)
@@ -45,6 +47,28 @@ internal static class WpfTestHost
 
         if (failure is not null)
             throw new InvalidOperationException($"WPF test body threw: {failure}", failure);
+    }
+
+    /// <summary>
+    /// Every test starts with empty application resources and an empty <c>SharedResourceDictionary</c> cache, so what
+    /// it loads is built on its own thread. Left from an earlier test, they belong to that test's thread, which has
+    /// ended: a view then throws "a different thread owns it", or misses a resource the earlier test did not load,
+    /// and whether a test passes depends on the order the tests run in. A test loads what it needs itself
+    /// (<see cref="EnsureMahAppsResources"/>, its own Ensure… helper).
+    /// </summary>
+    private static void StartFromFreshResources()
+    {
+        Application.Current.Resources = new ResourceDictionary();
+
+        // looked up by name: the private test project links this file
+        var cacheField = Type.GetType("IRI.Maptor.Presentation.Wpf.Helpers.SharedResourceDictionary, IRI.Maptor.Presentation.Wpf")
+            ?.GetField("_cache", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+
+        if (cacheField?.GetValue(null) is System.Collections.IDictionary cache)
+        {
+            lock (cache)
+                cache.Clear();
+        }
     }
 
     /// <summary>
