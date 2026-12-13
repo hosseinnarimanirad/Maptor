@@ -5528,4 +5528,13 @@
   <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
     <value>Merge {0} features into feature {1}? It keeps its ID and attributes; the others are deleted.</value>
   </data>
+  <data name="cmd_drawingLegendItem_mergeWith" xml:space="preserve">
+    <value>Merge with…</value>
+  </data>
+  <data name="map_merge_pickHint" xml:space="preserve">
+    <value>Click a line to merge into “{0}” · Esc ends</value>
+  </data>
+  <data name="map_merge_clickToMerge" xml:space="preserve">
+    <value>{0}: click to merge</value>
+  </data>
 </root>

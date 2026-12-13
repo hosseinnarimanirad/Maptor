@@ -5377,4 +5377,13 @@
   <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
     <value>{0} تایبەتمەندی لە تایبەتمەندیی {1} تێکەڵ بکرێن؟ ناسنامە و تایبەتییەکانی دەمێنێت؛ ئەوانی تر دەسڕدرێنەوە.</value>
   </data>
+  <data name="cmd_drawingLegendItem_mergeWith" xml:space="preserve">
+    <value>تێکەڵ بکە لەگەڵ…</value>
+  </data>
+  <data name="map_merge_pickHint" xml:space="preserve">
+    <value>کلیک لە هێڵێک بکە بۆ تێکەڵکردن لە «{0}» · Esc کۆتایی</value>
+  </data>
+  <data name="map_merge_clickToMerge" xml:space="preserve">
+    <value>{0}: کلیک بکە بۆ تێکەڵکردن</value>
+  </data>
 </root>

@@ -3106,6 +3106,7 @@ public abstract class MapViewModelBase : ViewModelBase
                    layer => LegendCommand.CreateZoomToExtentCommand(this, layer),
                    layer => LegendCommand.CreateRemoveDrawingItemLayer(this, layer),
                    layer => LegendCommand.CreateEditDrawingItemLayer(this, layer),
+                   layer => LegendCommand.CreateMergeDrawingItemsCommand(this, layer),
                    layer => LegendCommand.CreateExportDrawingItemLayerAsShapefile(this, layer),
                    layer => LegendCommand.CreateExportDrawingItemLayerAsGeoJson(this, layer),
                    layer => LegendCommand.CreateExportDrawingItemLayerAsDxf(this, layer),
@@ -3210,6 +3211,48 @@ public abstract class MapViewModelBase : ViewModelBase
 
         ClearLayer(item.HighlightGeometryKey.ToString(), true, true);
     }
+
+    // ---------------------------------------------------------------- line drawings merged into one
+
+    /// <summary>A drawing other drawings can be merged into, or merged into another: a visible line drawing, not a text.</summary>
+    public static bool IsMergeableDrawing(DrawingItemLayer? drawing)
+        => drawing is { IsTextLayer: false } && MergedLines.IsLine(drawing.Geometry);
+
+    /// <summary>True when <paramref name="target"/> is a line drawing and another line drawing is there to merge into it.</summary>
+    public bool CanMergeDrawingsInto(DrawingItemLayer target)
+        => IsMergeableDrawing(target) && DrawingItems.Any(d => !ReferenceEquals(d, target) && IsMergeableDrawing(d));
+
+    /// <summary>
+    /// Merges <paramref name="other"/> into <paramref name="target"/>: the target keeps its name and look and gets
+    /// the lines of both (<see cref="MergedLines"/>); the other drawing is removed. False, with nothing changed,
+    /// when either is not a line drawing or they are the same.
+    /// </summary>
+    public bool MergeDrawingItems(DrawingItemLayer target, DrawingItemLayer other)
+    {
+        if (ReferenceEquals(target, other) || !IsMergeableDrawing(target) || !IsMergeableDrawing(other))
+            return false;
+
+        if (MergedLines.Of(new[] { target.Geometry!, other.Geometry! }) is not { } merged)
+            return false;
+
+        target.Feature = new Feature<Point>(merged, target.LayerName);
+
+        ClearLayer(target);
+        AddLayer(target);
+
+        RemoveDrawingItem(other);
+
+        // the outline of the chosen drawing follows its new shape
+        target.RequestHighlightGeometry?.Invoke(target);
+
+        return true;
+    }
+
+    /// <summary>
+    /// Asks the map to let the user click, one after another, the line drawings to merge into the given one, until
+    /// Esc or a right click. Set by the map view; while it is not, "Merge with…" does nothing.
+    /// </summary>
+    public Func<DrawingItemLayer, Task>? RequestPickDrawingsToMerge;
 
     public void RemoveDrawingItem(string name)
     {

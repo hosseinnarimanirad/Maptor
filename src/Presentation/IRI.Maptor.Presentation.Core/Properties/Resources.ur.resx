@@ -5377,4 +5377,13 @@
   <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
     <value>{0} فیچرز کو فیچر {1} میں ضم کریں؟ اس کی ID اور خصوصیات باقی رہتی ہیں؛ باقی حذف ہو جاتے ہیں۔</value>
   </data>
+  <data name="cmd_drawingLegendItem_mergeWith" xml:space="preserve">
+    <value>ضم کریں…</value>
+  </data>
+  <data name="map_merge_pickHint" xml:space="preserve">
+    <value>“{0}” میں ضم کرنے کے لیے کسی لکیر پر کلک کریں · Esc ختم</value>
+  </data>
+  <data name="map_merge_clickToMerge" xml:space="preserve">
+    <value>{0}: ضم کرنے کے لیے کلک کریں</value>
+  </data>
 </root>

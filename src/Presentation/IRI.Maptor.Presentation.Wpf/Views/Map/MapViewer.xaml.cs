@@ -657,6 +657,10 @@ public partial class MapViewer : NotifiableUserControl
 
         _cursorBox = new CursorBox(mapOverlay);
 
+        _drawingPickMarks = new DrawingPickMarks(mapOverlay);
+
+        presenter.RequestPickDrawingsToMerge = PickDrawingsToMerge;
+
         // a new or dropped reference shows at once, without waiting for a mouse move
         _referenceEdge.Changed += RefreshDrawingAids;
 
@@ -3803,6 +3807,193 @@ public partial class MapViewer : NotifiableUserControl
         }
 
         _changePreview?.Show(points.Select(p => MapToScreen(p.AsWpfPoint())), isRemoval);
+    }
+
+    // ---------------------------------------------------------------- drawings clicked to merge into another
+    //
+    // After "Merge with…" on a line drawing, every click on another line drawing merges it into that one, until Esc,
+    // a right click, or nothing is left to merge. A drag still pans. The merge itself is the view model's
+    // (MergeDrawingItems); here the pointer is followed and the drawing under it is lit (DrawingPickMarks).
+
+    private DrawingPickMarks? _drawingPickMarks;
+
+    private DrawingItemLayer? _mergeTarget;
+
+    private DrawingItemLayer? _mergeLit;
+
+    private TaskCompletionSource? _mergeSession;
+
+    private Point? _mergePressedAt;
+
+    /// <summary>The drawing others are being merged into, while the user clicks them; for tests.</summary>
+    public DrawingItemLayer? MergeTarget => _mergeTarget;
+
+    /// <summary>The marks of the merge clicks; for tests.</summary>
+    public DrawingPickMarks? DrawingPickMarksOnMap => _drawingPickMarks;
+
+    private Task PickDrawingsToMerge(DrawingItemLayer target)
+    {
+        EndMergePick();
+
+        _mergeTarget = target;
+
+        _mergeSession = new TaskCompletionSource();
+
+        var localization = IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance;
+
+        _drawingPickMarks?.ShowNote(
+            string.Format(localization["map_merge_pickHint"], target.LayerName),
+            localization.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight);
+
+        PreviewMouseMove += MergePick_MouseMove;
+        PreviewMouseLeftButtonDown += MergePick_LeftDown;
+        PreviewMouseLeftButtonUp += MergePick_LeftUp;
+        PreviewMouseRightButtonDown += MergePick_RightDown;
+        PreviewMouseWheel += MergePick_Wheel;
+
+        if (Window.GetWindow(this) is Window window)
+            window.PreviewKeyDown += MergePick_KeyDown;
+
+        _presenter.DrawingItems.CollectionChanged += MergePick_DrawingsChanged;
+
+        return _mergeSession.Task;
+    }
+
+    private void EndMergePick()
+    {
+        if (_mergeTarget is null)
+            return;
+
+        PreviewMouseMove -= MergePick_MouseMove;
+        PreviewMouseLeftButtonDown -= MergePick_LeftDown;
+        PreviewMouseLeftButtonUp -= MergePick_LeftUp;
+        PreviewMouseRightButtonDown -= MergePick_RightDown;
+        PreviewMouseWheel -= MergePick_Wheel;
+
+        if (Window.GetWindow(this) is Window window)
+            window.PreviewKeyDown -= MergePick_KeyDown;
+
+        _presenter.DrawingItems.CollectionChanged -= MergePick_DrawingsChanged;
+
+        _drawingPickMarks?.Hide();
+
+        _mergeTarget = null;
+        _mergeLit = null;
+        _mergePressedAt = null;
+
+        var session = _mergeSession;
+
+        _mergeSession = null;
+
+        session?.TrySetResult();
+    }
+
+    // the line drawing under the pointer that can be merged into the target; null when there is none
+    private DrawingItemLayer? MergeCandidateAt(Point onMap)
+    {
+        if (_mergeTarget is null || this.viewTransform is null)
+            return null;
+
+        var at = ScreenToMap(onMap).AsPoint();
+
+        return _presenter.IdentifyDrawingItems(at, new IdentifyOptions { IncludeInvisibleLayers = false })
+                         .FirstOrDefault(d => !ReferenceEquals(d, _mergeTarget) && ViewModels.MapViewModelBase.IsMergeableDrawing(d));
+    }
+
+    private void LightMergeCandidate(Point onMap)
+    {
+        _mergeLit = MergeCandidateAt(onMap);
+
+        if (_mergeLit?.Geometry is not { } geometry)
+        {
+            _drawingPickMarks?.HideLit();
+
+            return;
+        }
+
+        var lines = geometry.Type == GeometryType.LineString ? new[] { geometry } : geometry.Geometries.ToArray();
+
+        var parts = lines
+            .Select(l => (IReadOnlyList<Point>)l.Points.Select(p => MapToScreen(p.AsWpfPoint())).ToList())
+            .ToList();
+
+        var colour = (_mergeLit.GetMainOrDefaultSymbology().Stroke as SolidColorBrush)?.Color ?? Colors.DarkOrange;
+
+        var localization = IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance;
+
+        _drawingPickMarks?.ShowLit(
+            parts,
+            colour,
+            string.Format(localization["map_merge_clickToMerge"], _mergeLit.LayerName),
+            onMap,
+            localization.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight);
+    }
+
+    private void MergePick_MouseMove(object sender, MouseEventArgs e) => LightMergeCandidate(e.GetPosition(this.mapView));
+
+    private void MergePick_LeftDown(object sender, MouseButtonEventArgs e) => _mergePressedAt = e.GetPosition(this.mapView);
+
+    // a click, not the end of a pan: merges the lit drawing. The button is left to the map, so a pan ends as usual
+    private void MergePick_LeftUp(object sender, MouseButtonEventArgs e)
+    {
+        var at = e.GetPosition(this.mapView);
+
+        var wasClick = _mergePressedAt is { } pressed && (at - pressed).Length < 4;
+
+        _mergePressedAt = null;
+
+        if (!wasClick || _mergeTarget is not { } target || MergeCandidateAt(at) is not { } other)
+            return;
+
+        _presenter.MergeDrawingItems(target, other);
+
+        if (!_presenter.CanMergeDrawingsInto(target))
+        {
+            EndMergePick();
+
+            return;
+        }
+
+        LightMergeCandidate(at);
+    }
+
+    private void MergePick_RightDown(object sender, MouseButtonEventArgs e)
+    {
+        e.Handled = true;
+
+        // the release of this right click ends the picking only: it opens no right-click options
+        MouseButtonEventHandler? once = null;
+
+        once = (s, up) =>
+        {
+            up.Handled = true;
+
+            PreviewMouseRightButtonUp -= once;
+        };
+
+        PreviewMouseRightButtonUp += once;
+
+        EndMergePick();
+    }
+
+    // the light is drawn in screen places: a zoom leaves it behind, so it goes until the pointer moves
+    private void MergePick_Wheel(object sender, MouseWheelEventArgs e) => _drawingPickMarks?.HideLit();
+
+    private void MergePick_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Escape)
+            return;
+
+        e.Handled = true;
+
+        EndMergePick();
+    }
+
+    // the drawing merged into was removed, or the list was emptied
+    private void MergePick_DrawingsChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+    {
+        if (_mergeTarget is { } target && !_presenter.DrawingItems.Contains(target))
+            EndMergePick();
     }
 
     // ---------------------------------------------------------------- the position box of a vertex on its line

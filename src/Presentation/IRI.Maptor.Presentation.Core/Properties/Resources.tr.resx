@@ -5377,4 +5377,13 @@
   <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
     <value>{0} öğe {1} öğesinde birleştirilsin mi? O, kimliğini ve özniteliklerini korur; diğerleri silinir.</value>
   </data>
+  <data name="cmd_drawingLegendItem_mergeWith" xml:space="preserve">
+    <value>Şununla birleştir…</value>
+  </data>
+  <data name="map_merge_pickHint" xml:space="preserve">
+    <value>“{0}” ile birleştirmek için bir çizgiye tıklayın · Esc bitirir</value>
+  </data>
+  <data name="map_merge_clickToMerge" xml:space="preserve">
+    <value>{0}: birleştirmek için tıklayın</value>
+  </data>
 </root>

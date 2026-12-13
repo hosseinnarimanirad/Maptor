@@ -5377,4 +5377,13 @@
   <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
     <value>Unir {0} entidades na entidade {1}? Ela mantém o seu ID e atributos; as outras são excluídas.</value>
   </data>
+  <data name="cmd_drawingLegendItem_mergeWith" xml:space="preserve">
+    <value>Unir com…</value>
+  </data>
+  <data name="map_merge_pickHint" xml:space="preserve">
+    <value>Clique numa linha para unir a “{0}” · Esc termina</value>
+  </data>
+  <data name="map_merge_clickToMerge" xml:space="preserve">
+    <value>{0}: clique para unir</value>
+  </data>
 </root>

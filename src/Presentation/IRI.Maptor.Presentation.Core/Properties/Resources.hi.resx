@@ -5377,4 +5377,13 @@
   <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
     <value>{0} फ़ीचर को फ़ीचर {1} में मिलाएँ? उसकी ID और विशेषताएँ बनी रहती हैं; बाकी हटा दिए जाते हैं।</value>
   </data>
+  <data name="cmd_drawingLegendItem_mergeWith" xml:space="preserve">
+    <value>इसके साथ मिलाएँ…</value>
+  </data>
+  <data name="map_merge_pickHint" xml:space="preserve">
+    <value>“{0}” में मिलाने के लिए किसी रेखा पर क्लिक करें · Esc से समाप्त</value>
+  </data>
+  <data name="map_merge_clickToMerge" xml:space="preserve">
+    <value>{0}: मिलाने के लिए क्लिक करें</value>
+  </data>
 </root>

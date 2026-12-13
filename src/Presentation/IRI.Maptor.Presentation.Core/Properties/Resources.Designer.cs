@@ -7162,6 +7162,33 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Merge with….
+        /// </summary>
+        public static string cmd_drawingLegendItem_mergeWith {
+            get {
+                return ResourceManager.GetString("cmd_drawingLegendItem_mergeWith", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click a line to merge into “{0}” · Esc ends.
+        /// </summary>
+        public static string map_merge_pickHint {
+            get {
+                return ResourceManager.GetString("map_merge_pickHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: click to merge.
+        /// </summary>
+        public static string map_merge_clickToMerge {
+            get {
+                return ResourceManager.GetString("map_merge_clickToMerge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Note: Coordinates are in longitude and latitude format.
         /// </summary>
         public static string mapPanel_input_coordinateNote {

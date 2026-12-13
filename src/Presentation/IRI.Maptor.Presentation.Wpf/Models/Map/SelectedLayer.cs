@@ -1496,8 +1496,7 @@ public class SelectedLayer : Notifier
            && HighlightedFeatures is { Count: >= 2 } chosen
            && chosen.All(f => f.Status is not (FeatureStatus.Removed or FeatureStatus.CanceledNew) && IsLine(f.TheGeometry));
 
-    private static bool IsLine(Geometry<Point>? geometry)
-        => geometry?.Type is GeometryType.LineString or GeometryType.MultiLineString;
+    private static bool IsLine(Geometry<Point>? geometry) => MergedLines.IsLine(geometry);
 
     private async Task MergeAsync()
     {
@@ -1550,24 +1549,8 @@ public class SelectedLayer : Notifier
 
         var first = features[0];
 
-        var lines = features
-            .SelectMany(f => f.TheGeometry.Type == GeometryType.LineString ? new[] { f.TheGeometry } : f.TheGeometry.Geometries.ToArray())
-            .Select(g => (IReadOnlyList<Point>)g.Points)
-            .ToList();
-
-        var joined = IRI.Maptor.Core.Spatial.Analysis.LineMerge.Join<Point>(lines);
-
-        if (joined is null)
+        if (MergedLines.Of(features.Select(f => f.TheGeometry).ToList()) is not { } merged)
             return false;
-
-        var srid = first.TheGeometry.Srid;
-
-        var parts = joined.Lines.Select(l => Geometry<Point>.Create(l.ToList(), GeometryType.LineString, srid)).ToList();
-
-        // one line stays a line where the feature was one; a multi-line feature stays a multi-line
-        var merged = parts.Count == 1 && first.TheGeometry.Type == GeometryType.LineString
-            ? parts[0]
-            : Geometry<Point>.Create(parts, GeometryType.MultiLineString, srid);
 
         if (!UpdateGeometry(first, merged))
             return false;

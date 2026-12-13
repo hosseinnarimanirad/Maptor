@@ -5377,4 +5377,13 @@
   <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
     <value>Միավորե՞լ {0} օբյեկտ {1} օբյեկտի մեջ։ Այն պահում է իր ID-ն և ատրիբուտները, մնացածը ջնջվում են։</value>
   </data>
+  <data name="cmd_drawingLegendItem_mergeWith" xml:space="preserve">
+    <value>Միավորել…</value>
+  </data>
+  <data name="map_merge_pickHint" xml:space="preserve">
+    <value>Սեղմեք գծի վրա՝ «{0}»-ի մեջ միավորելու համար · Esc՝ ավարտ</value>
+  </data>
+  <data name="map_merge_clickToMerge" xml:space="preserve">
+    <value>{0}՝ սեղմեք միավորելու համար</value>
+  </data>
 </root>

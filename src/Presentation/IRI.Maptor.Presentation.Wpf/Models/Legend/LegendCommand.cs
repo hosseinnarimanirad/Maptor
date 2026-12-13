@@ -487,6 +487,33 @@ public class LegendCommand : LegendCommandBase
         return result;
     }
 
+    // ***************** Merge with… **************
+    // *******************************************
+    /// <summary>
+    /// "Merge with…" on a line drawing: the user then clicks on the map the line drawings to merge into it, one
+    /// after another (<see cref="MapViewModelBase.RequestPickDrawingsToMerge"/>). Shown for line drawings; it can
+    /// run while another line drawing is there.
+    /// </summary>
+    public static ILegendCommand CreateMergeDrawingItemsCommand(MapViewModelBase map, DrawingItemLayer layer)
+    {
+        var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_mergeWith))
+        {
+            PathMarkup = EditIcons.JoinHere,
+            Layer = layer,
+            IsCommandVisible = MapViewModelBase.IsMergeableDrawing(layer),
+        };
+
+        result.Command = new RelayCommand(
+            async param =>
+            {
+                if (map.RequestPickDrawingsToMerge is { } pick && map.CanMergeDrawingsInto(layer))
+                    await pick(layer);
+            },
+            param => map.CanMergeDrawingsInto(layer));
+
+        return result;
+    }
+
     // ***************** Export As Shapefile *****
     // *******************************************
     public static ILegendCommand CreateExportDrawingItemLayerAsShapefile(MapViewModelBase map, DrawingItemLayer layer)

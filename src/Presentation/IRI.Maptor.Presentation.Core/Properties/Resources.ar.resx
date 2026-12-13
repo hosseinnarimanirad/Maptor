@@ -5377,4 +5377,13 @@
   <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
     <value>دمج {0} معالم في المعلم {1}؟ يحتفظ بمعرّفه وسماته، وتُحذف المعالم الأخرى.</value>
   </data>
+  <data name="cmd_drawingLegendItem_mergeWith" xml:space="preserve">
+    <value>دمج مع…</value>
+  </data>
+  <data name="map_merge_pickHint" xml:space="preserve">
+    <value>انقر على خط لدمجه في «{0}» · Esc للإنهاء</value>
+  </data>
+  <data name="map_merge_clickToMerge" xml:space="preserve">
+    <value>{0}: انقر للدمج</value>
+  </data>
 </root>

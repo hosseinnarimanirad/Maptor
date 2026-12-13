@@ -5377,4 +5377,13 @@
   <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
     <value>将 {0} 个要素合并到要素 {1}？它保留其 ID 和属性，其余要素将被删除。</value>
   </data>
+  <data name="cmd_drawingLegendItem_mergeWith" xml:space="preserve">
+    <value>合并到…</value>
+  </data>
+  <data name="map_merge_pickHint" xml:space="preserve">
+    <value>单击一条线将其合并到“{0}” · 按 Esc 结束</value>
+  </data>
+  <data name="map_merge_clickToMerge" xml:space="preserve">
+    <value>{0}：单击以合并</value>
+  </data>
 </root>

@@ -5377,4 +5377,13 @@
   <data name="dialog_msg_confirmMergeFeatures" xml:space="preserve">
     <value>¿Combinar {0} entidades en la entidad {1}? Conserva su ID y sus atributos; las demás se eliminan.</value>
   </data>
+  <data name="cmd_drawingLegendItem_mergeWith" xml:space="preserve">
+    <value>Combinar con…</value>
+  </data>
+  <data name="map_merge_pickHint" xml:space="preserve">
+    <value>Haga clic en una línea para combinarla con “{0}” · Esc termina</value>
+  </data>
+  <data name="map_merge_clickToMerge" xml:space="preserve">
+    <value>{0}: clic para combinar</value>
+  </data>
 </root>
