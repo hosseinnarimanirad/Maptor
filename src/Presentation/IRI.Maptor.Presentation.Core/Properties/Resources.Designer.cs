@@ -10114,6 +10114,60 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Select points.
+        /// </summary>
+        public static string mapPanel_selection_select {
+            get {
+                return ResourceManager.GetString("mapPanel_selection_select", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete selected points.
+        /// </summary>
+        public static string mapPanel_selection_delete {
+            get {
+                return ResourceManager.GetString("mapPanel_selection_delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete {0} points.
+        /// </summary>
+        public static string mapPanel_selection_deleteCount {
+            get {
+                return ResourceManager.GetString("mapPanel_selection_deleteCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} points selected · Delete removes them · Esc clears.
+        /// </summary>
+        public static string map_select_note {
+            get {
+                return ResourceManager.GetString("map_select_note", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select points: click a point or drag a box · {0} selected · Delete removes them · Esc ends.
+        /// </summary>
+        public static string map_select_modeNote {
+            get {
+                return ResourceManager.GetString("map_select_modeNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A part would be left with too few points.
+        /// </summary>
+        public static string map_select_tooFew {
+            get {
+                return ResourceManager.GetString("map_select_tooFew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Guides.
         /// </summary>
         public static string sketchBar_aids_guides {

@@ -788,6 +788,8 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
         _addresses.Clear();
 
+        ForgetVertexSelection();
+
         InvalidateMeasures();
 
         MakeLocateables(_webMercatorGeometry, _vertices);
@@ -1164,7 +1166,10 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
     private FrameworkElement MakeVertexElement(Locateable locateable, IPoint webMercatorPoint)
     {
         // the first vertex of a part is drawn larger, so a line's direction can be seen
-        var element = new VertexHandle(isFirst: _addresses.TryGetValue(locateable, out var address) && address.Index == 0);
+        var element = new VertexHandle(isFirst: _addresses.TryGetValue(locateable, out var address) && address.Index == 0)
+        {
+            IsInSelection = _selection.Contains(locateable),
+        };
 
         if (Options.IsNewDrawing)
         {
@@ -2171,6 +2176,9 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
         part.Vertices.RemoveAt(index);
 
         _addresses.Remove(vertex);
+
+        if (_selection.Remove(vertex))
+            RaisePropertyChanged(nameof(SelectedVertexCount));
 
         Readdress(part, index);
 
@@ -3438,6 +3446,8 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
                 _parts.Clear();
 
                 _addresses.Clear();
+
+                ForgetVertexSelection();
 
                 _totalLabel = null;
 

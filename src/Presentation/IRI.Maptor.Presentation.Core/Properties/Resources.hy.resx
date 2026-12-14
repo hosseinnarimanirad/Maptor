@@ -5524,4 +5524,22 @@
   <data name="map_align_splits" xml:space="preserve">
     <value>Այս բազմանկյունը կկտրվեր մասերի</value>
   </data>
+  <data name="mapPanel_selection_select" xml:space="preserve">
+    <value>Ընտրել կետեր</value>
+  </data>
+  <data name="mapPanel_selection_delete" xml:space="preserve">
+    <value>Ջնջել ընտրված կետերը</value>
+  </data>
+  <data name="mapPanel_selection_deleteCount" xml:space="preserve">
+    <value>Ջնջել {0} կետ</value>
+  </data>
+  <data name="map_select_note" xml:space="preserve">
+    <value>Ընտրված է {0} կետ · Delete՝ ջնջել · Esc՝ մաքրել ընտրությունը</value>
+  </data>
+  <data name="map_select_modeNote" xml:space="preserve">
+    <value>Ընտրել կետեր՝ սեղմեք կետը կամ քաշեք շրջանակ · ընտրված՝ {0} · Delete՝ ջնջել · Esc՝ ավարտել</value>
+  </data>
+  <data name="map_select_tooFew" xml:space="preserve">
+    <value>Մասերից մեկում շատ քիչ կետ կմնար</value>
+  </data>
 </root>

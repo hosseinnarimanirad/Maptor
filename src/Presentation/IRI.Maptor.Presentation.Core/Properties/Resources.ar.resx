@@ -5524,4 +5524,22 @@
   <data name="map_align_splits" xml:space="preserve">
     <value>سيُقطَّع هذا المضلع إلى أجزاء</value>
   </data>
+  <data name="mapPanel_selection_select" xml:space="preserve">
+    <value>تحديد النقاط</value>
+  </data>
+  <data name="mapPanel_selection_delete" xml:space="preserve">
+    <value>حذف النقاط المحددة</value>
+  </data>
+  <data name="mapPanel_selection_deleteCount" xml:space="preserve">
+    <value>حذف {0} نقاط</value>
+  </data>
+  <data name="map_select_note" xml:space="preserve">
+    <value>النقاط المحددة: {0} · Delete للحذف · Esc لإلغاء التحديد</value>
+  </data>
+  <data name="map_select_modeNote" xml:space="preserve">
+    <value>تحديد النقاط: انقر على نقطة أو اسحب مربعًا · المحدد: {0} · Delete للحذف · Esc للإنهاء</value>
+  </data>
+  <data name="map_select_tooFew" xml:space="preserve">
+    <value>سيبقى أحد الأجزاء بنقاط أقل من اللازم</value>
+  </data>
 </root>

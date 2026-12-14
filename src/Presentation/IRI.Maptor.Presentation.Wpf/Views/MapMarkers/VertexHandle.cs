@@ -7,7 +7,7 @@ namespace IRI.Maptor.Presentation.Wpf.Controls.MapMarkers;
 /// <summary>
 /// The handle of a vertex of a geometry being drawn or edited (decision D1 of the drawing and editing plan, look A):
 /// an 8 px white square with a thin dark line; under the pointer the line turns the accent colour; selected, the
-/// square is filled with the accent colour. The first vertex of a part is a larger square, so the direction of a
+/// square is filled with the accent colour (also when it is one of several selected together). The first vertex of a part is a larger square, so the direction of a
 /// line can be seen. The control is larger than the square and transparent around it, so the square is easy to hit.
 /// No animation, no hand cursor (the map sets the move cursor).
 /// </summary>
@@ -33,6 +33,8 @@ public sealed class VertexHandle : MapMarker
     private bool _isFirst;
 
     private bool _isSelected;
+
+    private bool _isInSelection;
 
     private bool _isUnderPointer;
 
@@ -80,6 +82,17 @@ public sealed class VertexHandle : MapMarker
         }
     }
 
+    /// <summary>True for a vertex selected together with others (multi-vertex select): drawn as a selected one.</summary>
+    public bool IsInSelection
+    {
+        get => _isInSelection;
+        set
+        {
+            _isInSelection = value;
+            UpdateLook();
+        }
+    }
+
     private void UpdateLook()
     {
         var size = _isFirst ? FirstSize : Size;
@@ -87,7 +100,7 @@ public sealed class VertexHandle : MapMarker
         _square.Width = size;
         _square.Height = size;
 
-        if (_isSelected)
+        if (_isSelected || _isInSelection)
         {
             _square.SetResourceReference(Shape.FillProperty, AccentBrush);
             _square.SetResourceReference(Shape.StrokeProperty, FillBrush);

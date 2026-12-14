@@ -5524,4 +5524,22 @@
   <data name="map_align_splits" xml:space="preserve">
     <value>यह बहुभुज टुकड़ों में कट जाएगा</value>
   </data>
+  <data name="mapPanel_selection_select" xml:space="preserve">
+    <value>बिंदु चुनें</value>
+  </data>
+  <data name="mapPanel_selection_delete" xml:space="preserve">
+    <value>चुने हुए बिंदु हटाएँ</value>
+  </data>
+  <data name="mapPanel_selection_deleteCount" xml:space="preserve">
+    <value>{0} बिंदु हटाएँ</value>
+  </data>
+  <data name="map_select_note" xml:space="preserve">
+    <value>{0} बिंदु चुने गए · Delete उन्हें हटाता है · Esc चयन साफ़ करता है</value>
+  </data>
+  <data name="map_select_modeNote" xml:space="preserve">
+    <value>बिंदु चुनें: बिंदु पर क्लिक करें या बॉक्स खींचें · {0} चुने गए · Delete उन्हें हटाता है · Esc से समाप्त</value>
+  </data>
+  <data name="map_select_tooFew" xml:space="preserve">
+    <value>किसी भाग में बहुत कम बिंदु बचेंगे</value>
+  </data>
 </root>

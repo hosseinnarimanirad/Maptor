@@ -5524,4 +5524,22 @@
   <data name="map_align_splits" xml:space="preserve">
     <value>Este polígono quedaría cortado en trozos</value>
   </data>
+  <data name="mapPanel_selection_select" xml:space="preserve">
+    <value>Seleccionar puntos</value>
+  </data>
+  <data name="mapPanel_selection_delete" xml:space="preserve">
+    <value>Eliminar los puntos seleccionados</value>
+  </data>
+  <data name="mapPanel_selection_deleteCount" xml:space="preserve">
+    <value>Eliminar {0} puntos</value>
+  </data>
+  <data name="map_select_note" xml:space="preserve">
+    <value>{0} puntos seleccionados · Supr los elimina · Esc borra la selección</value>
+  </data>
+  <data name="map_select_modeNote" xml:space="preserve">
+    <value>Seleccionar puntos: haga clic en un punto o arrastre un recuadro · {0} seleccionados · Supr los elimina · Esc termina</value>
+  </data>
+  <data name="map_select_tooFew" xml:space="preserve">
+    <value>Una parte quedaría con muy pocos puntos</value>
+  </data>
 </root>

@@ -443,6 +443,34 @@ internal sealed class MapUiHost
         Pump(150);
     }
 
+    /// <summary>
+    /// Does <paramref name="action"/> (clicks, a drag) with the real Ctrl key held down: the map reads the modifiers
+    /// from Windows. Ctrl is let go whatever happens.
+    /// </summary>
+    public void WithControl(Action action)
+    {
+        const byte ControlKey = 0x11;
+
+        _window.Activate();
+
+        Pump(50);
+
+        try
+        {
+            keybd_event(ControlKey, 0, 0, UIntPtr.Zero);
+
+            Pump(60);
+
+            action();
+        }
+        finally
+        {
+            keybd_event(ControlKey, 0, KeyUp, UIntPtr.Zero);
+        }
+
+        Pump(100);
+    }
+
     /// <summary>Takes the mouse capture away, as Alt+Tab or a dialog opening in the middle of a drag does.</summary>
     public void LoseCapture()
     {

@@ -99,7 +99,14 @@ public partial class EditableFeatureLayer
         if (canSplit && !IsRingMenu)
             items.Add(SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(locateable, intoFeatures))));
 
-        items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_delete, Icon(PackIconMaterialKind.TrashCanOutline), () => TryDeleteVertex(locateable))
+        // a vertex selected together with others: Delete is for all of them
+        var deletesSelection = IsInSelection(locateable) && SelectedVertexCount > 1;
+
+        var deleteText = deletesSelection
+            ? string.Format(System.Globalization.CultureInfo.CurrentCulture, Texts.mapPanel_selection_deleteCount, SelectedVertexCount)
+            : Texts.mapPanel_currentPoint_delete;
+
+        items.Add(new EditMenuItem(deleteText, Icon(PackIconMaterialKind.TrashCanOutline), () => { if (deletesSelection) DeleteSelectedVertices(); else TryDeleteVertex(locateable); })
         {
             IsDanger = true,
             Priority = DeletePriority,

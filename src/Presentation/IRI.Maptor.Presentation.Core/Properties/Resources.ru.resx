@@ -5524,4 +5524,22 @@
   <data name="map_align_splits" xml:space="preserve">
     <value>Этот полигон был бы разрезан на части</value>
   </data>
+  <data name="mapPanel_selection_select" xml:space="preserve">
+    <value>Выбрать точки</value>
+  </data>
+  <data name="mapPanel_selection_delete" xml:space="preserve">
+    <value>Удалить выбранные точки</value>
+  </data>
+  <data name="mapPanel_selection_deleteCount" xml:space="preserve">
+    <value>Удалить точки: {0}</value>
+  </data>
+  <data name="map_select_note" xml:space="preserve">
+    <value>Выбрано точек: {0} · Delete удаляет их · Esc снимает выбор</value>
+  </data>
+  <data name="map_select_modeNote" xml:space="preserve">
+    <value>Выбор точек: щёлкните точку или растяните рамку · выбрано: {0} · Delete удаляет их · Esc завершает</value>
+  </data>
+  <data name="map_select_tooFew" xml:space="preserve">
+    <value>В одной из частей осталось бы слишком мало точек</value>
+  </data>
 </root>

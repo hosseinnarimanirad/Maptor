@@ -5524,4 +5524,22 @@
   <data name="map_align_splits" xml:space="preserve">
     <value>Bu poligon parçalara bölünürdü</value>
   </data>
+  <data name="mapPanel_selection_select" xml:space="preserve">
+    <value>Noktaları seç</value>
+  </data>
+  <data name="mapPanel_selection_delete" xml:space="preserve">
+    <value>Seçili noktaları sil</value>
+  </data>
+  <data name="mapPanel_selection_deleteCount" xml:space="preserve">
+    <value>{0} noktayı sil</value>
+  </data>
+  <data name="map_select_note" xml:space="preserve">
+    <value>{0} nokta seçildi · Delete siler · Esc seçimi temizler</value>
+  </data>
+  <data name="map_select_modeNote" xml:space="preserve">
+    <value>Noktaları seç: bir noktaya tıklayın veya kutu sürükleyin · {0} seçildi · Delete siler · Esc bitirir</value>
+  </data>
+  <data name="map_select_tooFew" xml:space="preserve">
+    <value>Bir parçada çok az nokta kalırdı</value>
+  </data>
 </root>

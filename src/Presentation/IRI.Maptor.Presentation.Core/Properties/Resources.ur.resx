@@ -5524,4 +5524,22 @@
   <data name="map_align_splits" xml:space="preserve">
     <value>یہ کثیرالاضلاع ٹکڑوں میں کٹ جائے گا</value>
   </data>
+  <data name="mapPanel_selection_select" xml:space="preserve">
+    <value>نقطے منتخب کریں</value>
+  </data>
+  <data name="mapPanel_selection_delete" xml:space="preserve">
+    <value>منتخب نقطے حذف کریں</value>
+  </data>
+  <data name="mapPanel_selection_deleteCount" xml:space="preserve">
+    <value>{0} نقطے حذف کریں</value>
+  </data>
+  <data name="map_select_note" xml:space="preserve">
+    <value>{0} نقطے منتخب · Delete انہیں حذف کرتا ہے · Esc انتخاب صاف کرتا ہے</value>
+  </data>
+  <data name="map_select_modeNote" xml:space="preserve">
+    <value>نقطے منتخب کریں: نقطے پر کلک کریں یا خانہ کھینچیں · {0} منتخب · Delete انہیں حذف کرتا ہے · Esc ختم</value>
+  </data>
+  <data name="map_select_tooFew" xml:space="preserve">
+    <value>کسی حصے میں بہت کم نقطے رہ جائیں گے</value>
+  </data>
 </root>

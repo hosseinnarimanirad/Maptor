@@ -600,6 +600,21 @@
                                         Command="{Binding DeleteCurrentPointCommand}" >
                                 <iconPacks:Material Kind="TrashCanOutline"/>
                             </Button>
+
+                            <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
+
+                            <!--several points selected together (EditableFeatureLayer.Selection.cs): while "Select points"
+                                is on, a click on a point and a dragged box select, as Ctrl does; then all are deleted at once-->
+                            <ToggleButton x:Name="selectPoints" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.PanelGhost}" Width="28" Height="28" Margin="2,0"
+                                          ToolTip="{Binding [mapPanel_selection_select], Source={StaticResource Localization}}"
+                                          IsChecked="{Binding IsSelectingVertices, Mode=TwoWay}">
+                                <iconPacks:Material Kind="SelectDrag"/>
+                            </ToggleButton>
+                            <Button x:Name="deleteSelectedPoints" Style="{StaticResource IRI.Maptor.Styles.Button.CircleDanger}"
+                                        ToolTip="{Binding [mapPanel_selection_delete], Source={StaticResource Localization}}"
+                                        Command="{Binding DeleteSelectedVerticesCommand}" >
+                                <iconPacks:Material Kind="DeleteSweepOutline"/>
+                            </Button>
                         </StackPanel>
                     </TabItem>
 

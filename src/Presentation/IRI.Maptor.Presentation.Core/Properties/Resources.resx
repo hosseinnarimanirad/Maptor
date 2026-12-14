@@ -5675,4 +5675,22 @@
   <data name="map_align_splits" xml:space="preserve">
     <value>This polygon would be cut into pieces</value>
   </data>
+  <data name="mapPanel_selection_select" xml:space="preserve">
+    <value>Select points</value>
+  </data>
+  <data name="mapPanel_selection_delete" xml:space="preserve">
+    <value>Delete selected points</value>
+  </data>
+  <data name="mapPanel_selection_deleteCount" xml:space="preserve">
+    <value>Delete {0} points</value>
+  </data>
+  <data name="map_select_note" xml:space="preserve">
+    <value>{0} points selected · Delete removes them · Esc clears</value>
+  </data>
+  <data name="map_select_modeNote" xml:space="preserve">
+    <value>Select points: click a point or drag a box · {0} selected · Delete removes them · Esc ends</value>
+  </data>
+  <data name="map_select_tooFew" xml:space="preserve">
+    <value>A part would be left with too few points</value>
+  </data>
 </root>

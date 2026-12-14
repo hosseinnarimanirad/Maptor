@@ -5524,4 +5524,22 @@
   <data name="map_align_splits" xml:space="preserve">
     <value>Bu poliqon hissələrə bölünərdi</value>
   </data>
+  <data name="mapPanel_selection_select" xml:space="preserve">
+    <value>Nöqtələri seç</value>
+  </data>
+  <data name="mapPanel_selection_delete" xml:space="preserve">
+    <value>Seçilmiş nöqtələri sil</value>
+  </data>
+  <data name="mapPanel_selection_deleteCount" xml:space="preserve">
+    <value>{0} nöqtəni sil</value>
+  </data>
+  <data name="map_select_note" xml:space="preserve">
+    <value>{0} nöqtə seçilib · Delete silir · Esc seçimi təmizləyir</value>
+  </data>
+  <data name="map_select_modeNote" xml:space="preserve">
+    <value>Nöqtələri seç: nöqtəyə klikləyin və ya çərçivə çəkin · {0} seçilib · Delete silir · Esc bitirir</value>
+  </data>
+  <data name="map_select_tooFew" xml:space="preserve">
+    <value>Hissələrdən birində çox az nöqtə qalardı</value>
+  </data>
 </root>

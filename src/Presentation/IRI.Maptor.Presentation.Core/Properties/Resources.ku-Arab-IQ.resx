@@ -5524,4 +5524,22 @@
   <data name="map_align_splits" xml:space="preserve">
     <value>ئەم فرەگۆشەیە پارچەپارچە دەبێت</value>
   </data>
+  <data name="mapPanel_selection_select" xml:space="preserve">
+    <value>هەڵبژاردنی خاڵەکان</value>
+  </data>
+  <data name="mapPanel_selection_delete" xml:space="preserve">
+    <value>سڕینەوەی خاڵە هەڵبژێردراوەکان</value>
+  </data>
+  <data name="mapPanel_selection_deleteCount" xml:space="preserve">
+    <value>سڕینەوەی {0} خاڵ</value>
+  </data>
+  <data name="map_select_note" xml:space="preserve">
+    <value>{0} خاڵ هەڵبژێردراوە · Delete دەیانسڕێتەوە · Esc هەڵبژاردن پاک دەکاتەوە</value>
+  </data>
+  <data name="map_select_modeNote" xml:space="preserve">
+    <value>هەڵبژاردنی خاڵەکان: کلیک لە خاڵێک بکە یان چوارچێوەیەک ڕابکێشە · {0} هەڵبژێردراو · Delete دەیانسڕێتەوە · Esc کۆتایی پێدەهێنێت</value>
+  </data>
+  <data name="map_select_tooFew" xml:space="preserve">
+    <value>بەشێک خاڵی زۆر کەمی بۆ دەمێنێتەوە</value>
+  </data>
 </root>

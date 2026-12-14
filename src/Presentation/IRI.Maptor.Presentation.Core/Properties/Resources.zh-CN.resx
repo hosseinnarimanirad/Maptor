@@ -5524,4 +5524,22 @@
   <data name="map_align_splits" xml:space="preserve">
     <value>该面将被切成多块</value>
   </data>
+  <data name="mapPanel_selection_select" xml:space="preserve">
+    <value>选择节点</value>
+  </data>
+  <data name="mapPanel_selection_delete" xml:space="preserve">
+    <value>删除所选节点</value>
+  </data>
+  <data name="mapPanel_selection_deleteCount" xml:space="preserve">
+    <value>删除 {0} 个节点</value>
+  </data>
+  <data name="map_select_note" xml:space="preserve">
+    <value>已选 {0} 个节点 · Delete 删除 · Esc 清除选择</value>
+  </data>
+  <data name="map_select_modeNote" xml:space="preserve">
+    <value>选择节点：单击节点或拖出方框 · 已选 {0} 个 · Delete 删除 · Esc 结束</value>
+  </data>
+  <data name="map_select_tooFew" xml:space="preserve">
+    <value>某一部分的节点将会过少</value>
+  </data>
 </root>

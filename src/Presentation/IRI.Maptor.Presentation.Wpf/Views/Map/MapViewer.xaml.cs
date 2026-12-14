@@ -532,6 +532,12 @@ public partial class MapViewer : NotifiableUserControl
 
         // the edge handle of an edited geometry: shown on a move, used on a press (see #region Edge handle)
         this.mapView.MouseMove += MapView_MouseMoveForEdgeHandle;
+        // before the edge handle and the vertices: Ctrl, or "Select points", makes a press select vertices
+        this.mapView.PreviewMouseLeftButtonDown += MapView_PreviewMouseDownForVertexSelect;
+        this.mapView.PreviewMouseMove += MapView_PreviewMouseMoveForVertexSelect;
+        this.mapView.PreviewMouseLeftButtonUp += MapView_PreviewMouseUpForVertexSelect;
+        this.mapView.LostMouseCapture += MapView_LostMouseCaptureForVertexSelect;
+
         this.mapView.PreviewMouseLeftButtonDown += MapView_PreviewMouseDownForEdgeHandle;
         this.mapView.MouseLeave += MapView_MouseLeaveForEdgeHandle;
 
@@ -2559,7 +2565,8 @@ public partial class MapViewer : NotifiableUserControl
     // without a move leaves it where it was inserted (the click rule of vertices)
     private void MapView_PreviewMouseDownForEdgeHandle(object sender, MouseButtonEventArgs e)
     {
-        if (e.ChangedButton != MouseButton.Left)
+        // a press that selects vertices (MapViewer.VertexSelect.cs) is not one on an edge
+        if (e.ChangedButton != MouseButton.Left || e.Handled)
             return;
 
         // a double click ends "continue line": its first click has added a point, its second one adds none (seen
@@ -2738,6 +2745,9 @@ public partial class MapViewer : NotifiableUserControl
             return;
 
         EndContinueLine();
+
+        // the line drawn now has the map and its note
+        EndVertexSelect();
 
         RemoveRightClickOptions();
 
@@ -7206,7 +7216,11 @@ public partial class MapViewer : NotifiableUserControl
                 case Key.Delete:
                     e.Handled = true;
 
-                    editing.TryDeleteCurrentPoint();
+                    // the vertices selected together, when there are any; else the current one
+                    if (editing.SelectedVertexCount > 0)
+                        editing.DeleteSelectedVertices();
+                    else
+                        editing.TryDeleteCurrentPoint();
 
                     return;
             }
@@ -8246,6 +8260,11 @@ public partial class MapViewer : NotifiableUserControl
 
         CurrentEditingLayer.RequestPositionOnLine = ShowPositionBox;
 
+        // several vertices selected together: the note at the top counts them, a refused delete says why
+        CurrentEditingLayer.PropertyChanged += EditingLayer_VertexSelectionChanged;
+
+        CurrentEditingLayer.RequestPointerNote = ShowEditPointerNote;
+
         CurrentEditingLayer.RequestRefresh = l =>
         {
             this.RemoveEditableFeatureLayer(l);
@@ -8445,6 +8464,14 @@ public partial class MapViewer : NotifiableUserControl
             e.Handled = true;
 
             EndEditSketch();
+
+            return;
+        }
+
+        // vertices selected together, or "Select points" on: Esc ends that, not the edit
+        if (EndVertexSelect())
+        {
+            e.Handled = true;
 
             return;
         }

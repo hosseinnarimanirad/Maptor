@@ -5583,4 +5583,22 @@
   <data name="map_align_splits" xml:space="preserve">
     <value>این چندضلعی چند تکه می‌شود</value>
   </data>
+  <data name="mapPanel_selection_select" xml:space="preserve">
+    <value>انتخاب نقطه‌ها</value>
+  </data>
+  <data name="mapPanel_selection_delete" xml:space="preserve">
+    <value>حذف نقطه‌های انتخاب‌شده</value>
+  </data>
+  <data name="mapPanel_selection_deleteCount" xml:space="preserve">
+    <value>حذف {0} نقطه</value>
+  </data>
+  <data name="map_select_note" xml:space="preserve">
+    <value>{0} نقطه انتخاب شده · Delete حذف می‌کند · Esc انتخاب را پاک می‌کند</value>
+  </data>
+  <data name="map_select_modeNote" xml:space="preserve">
+    <value>انتخاب نقطه‌ها: روی نقطه کلیک کنید یا کادر بکشید · {0} انتخاب‌شده · Delete حذف می‌کند · Esc پایان</value>
+  </data>
+  <data name="map_select_tooFew" xml:space="preserve">
+    <value>برای یک بخش نقطهٔ کافی باقی نمی‌ماند</value>
+  </data>
 </root>
