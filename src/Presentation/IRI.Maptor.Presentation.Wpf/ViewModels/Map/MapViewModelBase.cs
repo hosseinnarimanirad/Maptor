@@ -2270,6 +2270,9 @@ public abstract class MapViewModelBase : ViewModelBase
                 return result.HasNotNullResult() ? result.Result : null;
             };
 
+            // the neighbours of a polygon are clicked on the map (MapViewer.Align.cs); the table writes them
+            selectedLayer.RequestPickNeighboursAsync = reference => PickNeighboursToAlignAsync(selectedLayer.AssociatedLayer, reference);
+
             selectedLayer.RequestEditAsync = async oldFeature =>
             {
                 selectedLayer.AssociatedLayer.IsBusy = true;
@@ -3253,6 +3256,32 @@ public abstract class MapViewModelBase : ViewModelBase
     /// Esc or a right click. Set by the map view; while it is not, "Merge with…" does nothing.
     /// </summary>
     public Func<DrawingItemLayer, Task>? RequestPickDrawingsToMerge;
+
+    /// <summary>
+    /// Asks the map to let the user click the polygons to align to the reference of the given session, until Enter
+    /// (true: apply the picks), Esc or a right click (false). Set by the map view.
+    /// </summary>
+    public Func<AlignSession, Task<bool>>? RequestPickNeighboursToAlign;
+
+    /// <summary>
+    /// "Align neighbours" of a polygon of a layer: the polygons that overlap it are picked, the user clicks others
+    /// on the map, and the picks come back when Enter ended it; null when the user left, the map cannot take the
+    /// clicks, or geometries may not be edited. Nothing is written here.
+    /// </summary>
+    public async Task<AlignSession?> PickNeighboursToAlignAsync(VectorLayer layer, Feature<Point> reference)
+    {
+        if (!CanEditGeometry || RequestPickNeighboursToAlign is null || reference?.TheGeometry is null)
+            return null;
+
+        if (layer?.DataSource is not IVectorDataSource source)
+            return null;
+
+        var session = new AlignSession(source, reference);
+
+        await session.PickOverlappingAsync();
+
+        return await RequestPickNeighboursToAlign(session) ? session : null;
+    }
 
     public void RemoveDrawingItem(string name)
     {

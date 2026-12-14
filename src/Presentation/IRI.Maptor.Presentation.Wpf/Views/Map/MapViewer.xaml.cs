@@ -669,6 +669,8 @@ public partial class MapViewer : NotifiableUserControl
 
         presenter.RequestPickDrawingsToMerge = PickDrawingsToMerge;
 
+        presenter.RequestPickNeighboursToAlign = PickNeighboursToAlign;
+
         // a new or dropped reference shows at once, without waiting for a mouse move
         _referenceEdge.Changed += RefreshDrawingAids;
 

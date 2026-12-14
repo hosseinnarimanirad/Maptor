@@ -5509,4 +5509,19 @@
   <data name="map_sketch_moveOnPolygon" xml:space="preserve">
     <value>Բազմանկյունը չի կարելի դնել այս պատկերի մեկ այլ բազմանկյան վրա կամ ներսում</value>
   </data>
+  <data name="featureTable_alignNeighbours" xml:space="preserve">
+    <value>Հավասարեցնել հարևանները</value>
+  </data>
+  <data name="map_align_note" xml:space="preserve">
+    <value>Հավասարեցնել հարևանները՝ սեղմեք բազմանկյունը՝ ընտրելու կամ ընտրությունը հանելու համար · ընտրված՝ {0} · Enter՝ կիրառել · Esc՝ չեղարկել</value>
+  </data>
+  <data name="map_align_nothing" xml:space="preserve">
+    <value>Այստեղ հավասարեցնելու բան չկա</value>
+  </data>
+  <data name="map_align_vanishes" xml:space="preserve">
+    <value>Այս բազմանկյունից ոչինչ չէր մնա</value>
+  </data>
+  <data name="map_align_splits" xml:space="preserve">
+    <value>Այս բազմանկյունը կկտրվեր մասերի</value>
+  </data>
 </root>

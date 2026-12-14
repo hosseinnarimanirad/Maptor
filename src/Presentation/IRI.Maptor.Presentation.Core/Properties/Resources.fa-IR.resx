@@ -5568,4 +5568,19 @@
   <data name="map_sketch_moveOnPolygon" xml:space="preserve">
     <value>چندضلعی را نمی‌توان روی یا درون چندضلعی دیگری از همین شکل گذاشت</value>
   </data>
+  <data name="featureTable_alignNeighbours" xml:space="preserve">
+    <value>هم‌مرز کردن همسایه‌ها</value>
+  </data>
+  <data name="map_align_note" xml:space="preserve">
+    <value>هم‌مرز کردن همسایه‌ها: برای انتخاب یا لغو انتخاب روی چندضلعی کلیک کنید · {0} انتخاب‌شده · Enter اعمال می‌کند · Esc لغو</value>
+  </data>
+  <data name="map_align_nothing" xml:space="preserve">
+    <value>اینجا چیزی برای هم‌مرز کردن نیست</value>
+  </data>
+  <data name="map_align_vanishes" xml:space="preserve">
+    <value>چیزی از این چندضلعی باقی نمی‌ماند</value>
+  </data>
+  <data name="map_align_splits" xml:space="preserve">
+    <value>این چندضلعی چند تکه می‌شود</value>
+  </data>
 </root>

@@ -5509,4 +5509,19 @@
   <data name="map_sketch_moveOnPolygon" xml:space="preserve">
     <value>لا يمكن وضع مضلع فوق مضلع آخر من هذا الشكل أو داخله</value>
   </data>
+  <data name="featureTable_alignNeighbours" xml:space="preserve">
+    <value>محاذاة الجيران</value>
+  </data>
+  <data name="map_align_note" xml:space="preserve">
+    <value>محاذاة الجيران: انقر على مضلع لاختياره أو إلغاء اختياره · المختار: {0} · Enter للتطبيق · Esc للإلغاء</value>
+  </data>
+  <data name="map_align_nothing" xml:space="preserve">
+    <value>لا شيء للمحاذاة هنا</value>
+  </data>
+  <data name="map_align_vanishes" xml:space="preserve">
+    <value>لن يبقى شيء من هذا المضلع</value>
+  </data>
+  <data name="map_align_splits" xml:space="preserve">
+    <value>سيُقطَّع هذا المضلع إلى أجزاء</value>
+  </data>
 </root>

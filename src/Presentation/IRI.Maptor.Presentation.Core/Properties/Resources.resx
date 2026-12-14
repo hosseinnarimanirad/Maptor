@@ -5660,4 +5660,19 @@
   <data name="map_sketch_moveOnPolygon" xml:space="preserve">
     <value>A polygon cannot be put on or inside another polygon of this shape</value>
   </data>
+  <data name="featureTable_alignNeighbours" xml:space="preserve">
+    <value>Align neighbours</value>
+  </data>
+  <data name="map_align_note" xml:space="preserve">
+    <value>Align neighbours: click a polygon to pick or unpick it · {0} picked · Enter applies · Esc cancels</value>
+  </data>
+  <data name="map_align_nothing" xml:space="preserve">
+    <value>Nothing to align here</value>
+  </data>
+  <data name="map_align_vanishes" xml:space="preserve">
+    <value>Nothing of this polygon would be left</value>
+  </data>
+  <data name="map_align_splits" xml:space="preserve">
+    <value>This polygon would be cut into pieces</value>
+  </data>
 </root>

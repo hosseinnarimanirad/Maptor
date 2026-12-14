@@ -10069,6 +10069,51 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Align neighbours.
+        /// </summary>
+        public static string featureTable_alignNeighbours {
+            get {
+                return ResourceManager.GetString("featureTable_alignNeighbours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Align neighbours: click a polygon to pick or unpick it · {0} picked · Enter applies · Esc cancels.
+        /// </summary>
+        public static string map_align_note {
+            get {
+                return ResourceManager.GetString("map_align_note", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing to align here.
+        /// </summary>
+        public static string map_align_nothing {
+            get {
+                return ResourceManager.GetString("map_align_nothing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing of this polygon would be left.
+        /// </summary>
+        public static string map_align_vanishes {
+            get {
+                return ResourceManager.GetString("map_align_vanishes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This polygon would be cut into pieces.
+        /// </summary>
+        public static string map_align_splits {
+            get {
+                return ResourceManager.GetString("map_align_splits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Guides.
         /// </summary>
         public static string sketchBar_aids_guides {

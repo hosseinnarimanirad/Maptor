@@ -382,6 +382,14 @@
                 <!--the chosen line features become one: the first chosen keeps its ID and attributes, the others are deleted-->
                 <iconPacks:PackIconMaterial Kind="Group" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
             </Button>
+            <Button Command="{Binding AlignNeighboursCommand}"
+                    Style="{StaticResource FeatureTable.Button}"
+                    ToolTip="{Binding [featureTable_alignNeighbours], Source={StaticResource Localization}}"
+                    Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}"
+                    Padding="0">
+                <!--neighbours clicked on the map are made to fit the chosen polygon, which stays as it is-->
+                <iconPacks:PackIconMaterial Kind="VectorIntersection" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+            </Button>
             <Button Command="{Binding UndoChangesCommand}"
                     Style="{StaticResource FeatureTable.Button}"
                     ToolTip="{Binding [featureTable_undo], Source={StaticResource Localization}}"

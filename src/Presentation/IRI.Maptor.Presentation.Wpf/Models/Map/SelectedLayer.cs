@@ -1575,6 +1575,76 @@ public class SelectedLayer : Notifier
         return true;
     }
 
+    /// <summary>
+    /// Asks the map to let the user click the neighbours of the given polygon that are to fit it, and gives back
+    /// the picks; null when the user left without applying. Set by the map's view model; while it is not, "Align
+    /// neighbours" is disabled.
+    /// </summary>
+    public Func<Feature<Point>, Task<AlignSession?>>? RequestPickNeighboursAsync { get; set; }
+
+    private RelayCommand? _alignNeighboursCommand;
+
+    /// <summary>
+    /// Makes neighbours fit the chosen polygon: the user clicks them on the map, then each gives up what it shares
+    /// with the chosen polygon and takes the pockets closed in between the two (see <see cref="AlignNeighbours"/>).
+    /// The chosen polygon is not changed.
+    /// </summary>
+    public RelayCommand AlignNeighboursCommand
+        => _alignNeighboursCommand ??= new RelayCommand(async param => await AlignNeighboursAsync(), param => CanExecuteAlignNeighbours());
+
+    // one row chosen, of a layer that can be edited, a polygon
+    private bool CanExecuteAlignNeighbours()
+        => RequestPickNeighboursAsync is not null && CanExecuteEditFeature() && AlignSession.IsPolygon(HighlightedFeatures!.First().TheGeometry);
+
+    private async Task AlignNeighboursAsync()
+    {
+        RequestCommitEdit?.Invoke();
+
+        if (!CanExecuteAlignNeighbours())
+            return;
+
+        var layer = AssociatedLayer;
+
+        layer.IsBusy = true;
+
+        try
+        {
+            var session = await RequestPickNeighboursAsync!.Invoke(HighlightedFeatures!.First());
+
+            if (session is null || AlignNeighbours(session) == 0)
+                return;
+
+            RequestRefreshLayer?.Invoke(layer);
+
+            await RefreshSelectedFeaturesOnMap(GetSelectedFeatures(), layer?.DefaultSymbology?.StrokeThickness);
+        }
+        catch (DomainException ex)
+        {
+            await _dialogService.ShowErrorMessage(ex);
+        }
+        catch (Exception ex)
+        {
+            await _dialogService.ShowErrorMessage(new MaptorUnknownException(ex.Message));
+        }
+        finally
+        {
+            layer.IsBusy = false;
+        }
+    }
+
+    /// <summary>
+    /// Gives every picked neighbour of <paramref name="session"/> its aligned shape, each tracked as an updated
+    /// feature, as an edit done by hand; the reference is not touched. Returns how many were changed (0 for a layer
+    /// that cannot be edited).
+    /// </summary>
+    public int AlignNeighbours(AlignSession session)
+    {
+        if (session is null || AssociatedLayer?.DataSource is not IEditableVectorDataSource)
+            return 0;
+
+        return session.Picked.Count(p => p.Alignment.Result is { } shape && UpdateGeometry(p.Feature, shape));
+    }
+
     private RelayCommand? _undoChangesCommand;
     public RelayCommand UndoChangesCommand
     {

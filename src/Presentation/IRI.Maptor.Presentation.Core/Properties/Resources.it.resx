@@ -5509,4 +5509,19 @@
   <data name="map_sketch_moveOnPolygon" xml:space="preserve">
     <value>Un poligono non può essere messo sopra o dentro un altro poligono di questa forma</value>
   </data>
+  <data name="featureTable_alignNeighbours" xml:space="preserve">
+    <value>Allinea i vicini</value>
+  </data>
+  <data name="map_align_note" xml:space="preserve">
+    <value>Allinea i vicini: fai clic su un poligono per sceglierlo o toglierlo · {0} scelti · Invio applica · Esc annulla</value>
+  </data>
+  <data name="map_align_nothing" xml:space="preserve">
+    <value>Qui non c'è nulla da allineare</value>
+  </data>
+  <data name="map_align_vanishes" xml:space="preserve">
+    <value>Di questo poligono non resterebbe nulla</value>
+  </data>
+  <data name="map_align_splits" xml:space="preserve">
+    <value>Questo poligono verrebbe tagliato in pezzi</value>
+  </data>
 </root>

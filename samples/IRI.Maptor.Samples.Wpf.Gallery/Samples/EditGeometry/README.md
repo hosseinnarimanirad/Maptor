@@ -53,6 +53,9 @@ ground to draw on), so the page needs no base map, no network and no data file.
   **Copy as feature**) and **Rotate** (upper left; also **Rotate around here**): a parcel or a road is taken by the
   clicked place and put where the next click says, or turned by the pointer or a typed angle. **Move**, **Rotate**
   and **Copy** on the **Multi part** tab do it to the whole shape.
+  After a parcel was changed, select it in the attribute table and choose **Align neighbours**: click the parcels
+  beside it (those that overlap it are picked already), each loses what it shares with it (red) and takes the
+  space closed in between the two (green); Enter applies, Esc leaves. The selected parcel is not changed.
   While a point is placed or dragged, type `L` and a length in metres, `A` and a turn angle, or `B` and a bearing.
 - **Long line** adds a drawing of 2,500 vertices, to see how editing behaves on a big geometry. With all of it
   in view no handles are drawn (more than 2,000 vertices in view) and the map asks to zoom in.

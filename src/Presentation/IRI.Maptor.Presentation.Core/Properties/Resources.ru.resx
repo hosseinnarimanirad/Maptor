@@ -5509,4 +5509,19 @@
   <data name="map_sketch_moveOnPolygon" xml:space="preserve">
     <value>Полигон нельзя поместить на другой полигон этой фигуры или внутрь него</value>
   </data>
+  <data name="featureTable_alignNeighbours" xml:space="preserve">
+    <value>Выровнять соседей</value>
+  </data>
+  <data name="map_align_note" xml:space="preserve">
+    <value>Выровнять соседей: щёлкните полигон, чтобы выбрать его или снять выбор · выбрано: {0} · Enter применяет · Esc отменяет</value>
+  </data>
+  <data name="map_align_nothing" xml:space="preserve">
+    <value>Здесь нечего выравнивать</value>
+  </data>
+  <data name="map_align_vanishes" xml:space="preserve">
+    <value>От этого полигона ничего не останется</value>
+  </data>
+  <data name="map_align_splits" xml:space="preserve">
+    <value>Этот полигон был бы разрезан на части</value>
+  </data>
 </root>
