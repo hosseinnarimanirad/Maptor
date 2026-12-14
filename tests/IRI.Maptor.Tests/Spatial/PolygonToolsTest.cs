@@ -81,6 +81,23 @@ public class PolygonToolsTest
     }
 
     [Fact]
+    public void EnclosedGap_BetweenTwoPolygons_ThatEndsAtCornersTheyShare_IsFound()
+    {
+        // the left one's side is pulled in to (7, 5); the gap ends at (10, 0) and (10, 10), corners of both, where
+        // four free pieces meet: each polygon used to close a loop of its own there and the gap was missed
+        var polygons = new[]
+        {
+            Wkt("POLYGON((0 0, 10 0, 7 5, 10 10, 0 10, 0 0))"),
+            Wkt("POLYGON((10 0, 20 0, 20 10, 10 10, 10 0))"),
+        };
+
+        var gap = Assert.Single(EnclosedGaps.Find(polygons, false, 1e-6));
+
+        Assert.Equal(15, gap.Area, 6);
+        Assert.Equal(new[] { 0, 1 }, gap.PolygonIndices);
+    }
+
+    [Fact]
     public void NoGap_WhenTheBlockIsFilled_OrTheHoleIsOnePolygons()
     {
         var tiled = new Geometry<Point>?[]

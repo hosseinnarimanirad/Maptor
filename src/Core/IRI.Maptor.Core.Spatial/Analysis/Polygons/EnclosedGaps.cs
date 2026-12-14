@@ -71,7 +71,9 @@ public static class EnclosedGaps
                 }
             }
 
-            foreach (var loop in PieceLoops.Chain(free, f => f.Piece, tolerance))
+            // turning right: the free pieces have their polygon on the left, so each loop walks round one piece of
+            // empty space; a gap that ends at corners its polygons share is then a loop of its own
+            foreach (var loop in PieceLoops.Chain(free, f => f.Piece, tolerance, turnsRight: true))
             {
                 var contributors = loop.Select(l => l.Polygon).Distinct().OrderBy(i => i).ToList();
 
