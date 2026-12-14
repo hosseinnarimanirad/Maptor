@@ -483,7 +483,8 @@ public class MapUiSessionTest
 
             host.Snapshot("look-sketch");
 
-            Assert.Equal(2, host.CountInMap<System.Windows.Shapes.Path>(p => p.StrokeDashArray is { Count: > 0 } && !p.IsHitTestVisible && p.Fill is null));
+            // those that show: the marks of other tools (an offset's dashed preview) are on the map too, hidden
+            Assert.Equal(2, host.CountInMap<System.Windows.Shapes.Path>(p => p.StrokeDashArray is { Count: > 0 } && !p.IsHitTestVisible && p.Fill is null && p.IsVisible));
 
             host.Click(new WpfPoint(300, 170));
             host.Click(new WpfPoint(300, 170));

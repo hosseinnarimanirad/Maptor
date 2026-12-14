@@ -146,8 +146,13 @@ public class MapUiSplitTest
             host.MoveTo(new WpfPoint(440, 304));
             host.RightClick();
 
-            // an edit that may not split: add point and reshape (a new stretch of the line)
-            Assert.Equal(new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_reshape }, EditMenuCheck.Texts(host));
+            // an edit that may not split: add point and reshape (a new stretch of the line), then what every edge
+            // has since: move, rotate, and the offsets under "More". No split.
+            Assert.Equal(
+                new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_reshape, Resources.mapPanel_edit_move, Resources.mapPanel_edit_rotate, Resources.mapPanel_edit_more },
+                EditMenuCheck.Texts(host));
+
+            Assert.DoesNotContain(Resources.mapPanel_edit_split, EditMenuCheck.Texts(host));
 
             host.Click(new WpfPoint(150, 450));
 
@@ -164,7 +169,14 @@ public class MapUiSplitTest
             // the ring: no Finish and Cancel; it stands on the point of the edge, which it marks
             var ring = EditMenuCheck.Ring(host);
 
-            Assert.Equal(new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_split, Resources.mapPanel_edit_reshape }, EditMenuCheck.Texts(host));
+            // add point, split and reshape, then move, rotate and "More" (the offsets): six, all on the ring
+            var offered = EditMenuCheck.Texts(host);
+
+            Assert.Equal(new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_split, Resources.mapPanel_edit_reshape }, offered.Take(3));
+            Assert.Equal(6, offered.Length);
+            Assert.Contains(Resources.mapPanel_edit_move, offered);
+            Assert.Contains(Resources.mapPanel_edit_rotate, offered);
+            Assert.Contains(Resources.mapPanel_edit_more, offered);
             Assert.True(ring.ShowsMarker);
             Assert.False(ring.Geometry.IsFan);
 
@@ -279,10 +291,17 @@ public class MapUiSplitTest
 
             var texts = EditMenuCheck.Texts(host);
 
+            // delete, reshape, move, rotate and "More": with move and rotate the ring has no room left for the two
+            // coordinate buttons, which are under "More" here, so that every action of the ring has a button and
+            // "More" is never put into a list of what did not fit
             Assert.Contains(Resources.mapPanel_currentPoint_delete, texts);
-            Assert.Contains(Resources.mapPanel_currentPoint_displayCoordinate, texts);
-            Assert.Contains(Resources.mapPanel_currentPoint_copyCoordinate, texts);
+            Assert.Contains(Resources.mapPanel_edit_move, texts);
+            Assert.Contains(Resources.mapPanel_edit_rotate, texts);
             Assert.Contains(Resources.mapPanel_edit_more, texts);
+            Assert.DoesNotContain(Resources.mapPanel_currentPoint_displayCoordinate, texts);
+            Assert.DoesNotContain(Resources.mapPanel_currentPoint_copyCoordinate, texts);
+            Assert.True(texts.Length <= 6, $"more actions than the ring has places: {string.Join(", ", texts)}");
+            Assert.Null(ring.Arrangement.MoreSlot);
             Assert.DoesNotContain(Resources.mapPanel_edit_split, texts);
             Assert.DoesNotContain(Resources.mapPanel_edit_finish, texts);
 
@@ -306,6 +325,8 @@ public class MapUiSplitTest
             Assert.Equal(Resources.mapPanel_edit_more, ring.OpenGroup?.Text);
             Assert.NotNull(ring.ButtonOf(EditMenuCheck.Item(host, Resources.mapPanel_edit_splitIntoParts)));
             Assert.NotNull(ring.ButtonOf(EditMenuCheck.Item(host, Resources.mapPanel_edit_splitIntoFeatures)));
+            Assert.NotNull(ring.ButtonOf(EditMenuCheck.Item(host, Resources.mapPanel_currentPoint_displayCoordinate)));
+            Assert.NotNull(ring.ButtonOf(EditMenuCheck.Item(host, Resources.mapPanel_currentPoint_copyCoordinate)));
 
             host.Snapshot("ring-vertex-more");
 

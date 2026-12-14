@@ -136,8 +136,11 @@ public partial class EditableFeatureLayer
 
         if (IsRingMenu)
         {
-            items.Add(new EditMenuItem(display.Text, display.Icon, display.Run!) { Id = display.Id, Priority = CoordinatesPriority });
-            items.Add(new EditMenuItem(copy.Text, copy.Icon, copy.Run!) { Id = copy.Id, Priority = CoordinatesPriority });
+            var coordinates = new[]
+            {
+                new EditMenuItem(display.Text, display.Icon, display.Run!) { Id = display.Id, Priority = CoordinatesPriority },
+                new EditMenuItem(copy.Text, copy.Icon, copy.Run!) { Id = copy.Id, Priority = CoordinatesPriority },
+            };
 
             // two clicks for what changes the parts of the line and is used less: the splits, join, position on line
             var more = new List<EditMenuItem>();
@@ -150,6 +153,14 @@ public partial class EditableFeatureLayer
 
             if (positionOnLine is not null)
                 more.Add(positionOnLine);
+
+            // The coordinates have buttons of their own while the ring has room for all. When it has not (move and
+            // rotate took two places), they go under "More" with the rest, so the ring keeps one "More" and never
+            // puts that group into a second list of what did not fit.
+            if (items.Count + coordinates.Length + (more.Count > 0 ? 1 : 0) <= RingMenuLayout.SlotCount)
+                items.AddRange(coordinates);
+            else
+                more.AddRange(coordinates);
 
             if (more.Count > 0)
             {
