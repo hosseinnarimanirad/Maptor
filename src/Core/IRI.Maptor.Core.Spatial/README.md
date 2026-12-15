@@ -30,6 +30,7 @@ dotnet add package IRI.Maptor.Core.Spatial
 - Spatial indexes: k-d tree (plain and balanced), R-tree, space-filling-curve R-tree, and a uniform box grid (`BoxGrid<TItem>`)
 - Map sheet/tile indexes for geodetic and UTM grids
 - Cartographic map grids: a geographic graticule, a UTM grid cut at its zone seams, or a grid of any projection — drawn as polylines in two weights, with edge values, at an interval chosen from the view
+- Importing rows into a layer (`Importing`): `FeatureImportConverter` turns a source row into the layer's fields by a column mapping (types, required fields, allowed values, text length) and its shape into WGS84; `LayerImportFields` takes the fields from a layer's `Field` list (leaving out the id and fields that cannot be written), `ImportFieldMatcher` proposes a source column for each field (name, then alias), and `LayerImportRun` turns the rows into `ImportCandidate`s: converted, the shape checked and repaired where it can be (`GeometryValidator`), and projected to the layer's coordinate system. A candidate says what blocks it or warns about it and gives the feature to add
 - Format I/O (see table below)
 
 ## Format I/O

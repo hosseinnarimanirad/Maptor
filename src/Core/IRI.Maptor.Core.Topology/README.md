@@ -130,6 +130,13 @@ appears. The catalogue knows which fix suits which kind (`TopologyRuleCatalog.Fi
 | `cutOverlap` | `polygonsNoOverlap` overlap, thin overlap, inside | Cuts the shared area out of one polygon (a choice per polygon) |
 | `giveGap` | `polygonsNoGap` sliver, enclosed gap | Adds the empty space to one neighbour (a choice per polygon) |
 
+## Checking features before they are added
+
+`ImportDuplicateCheck` (`.Importing`) marks the candidates of an import (`ImportCandidate` of
+IRI.Maptor.Core.Spatial) that have the same shape as an earlier candidate or as a feature the layer already
+holds. It runs `distinctPoints`, `distinctLines` (whole line) or `polygonsNoOverlap` (duplicate only), by the
+kind of shape, on the candidates and the layer's features together. Both are given in geodetic WGS84.
+
 ## Status
 
 Rules other than `geometryValid` skip a feature whose geometry cannot be repaired (it is reported by
