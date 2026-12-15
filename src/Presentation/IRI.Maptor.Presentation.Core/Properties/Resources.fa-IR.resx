@@ -5601,4 +5601,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>برای یک بخش نقطهٔ کافی باقی نمی‌ماند</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>ورود داده به لایه</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>عارضه‌های یک فایل را به این لایه اضافه کنید. عارضه‌ها به صورت تغییرات ذخیره‌نشده اضافه می‌شوند و تا زمانی که ذخیره نکنید چیزی ارسال نمی‌شود.</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>منبع</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>یکی از لایه‌های نقشه را انتخاب کنید یا یک فایل اضافه کنید.</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>افزودن فایل…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>افزودن ژئودیتابیس…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>تطبیق بر اساس نام</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>فیلد لایه</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>نوع</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>ستون منبع</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>فقط مقادیر مجاز</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>(هیچ‌کدام)</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{0} فیلد از {1} فیلد ستون منبع دارند</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} فیلد اجباری ستون منبع ندارند؛ هیچ ردیفی قابل افزودن نیست.</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>نوع هندسهٔ منبع با این لایه یکی نیست؛ هیچ ردیفی قابل افزودن نیست.</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>این لایه فیلدی ندارد که با ورود داده پر شود.</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>اجباری: یک ستون منبع انتخاب کنید</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>بررسی و پیش‌نمایش</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>بازگشت به نگاشت</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>در حال بررسی ردیف‌ها…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>بررسی انجام نشد.</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>{0} ردیف از {1} ردیف افزوده می‌شود</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>آماده</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>دارای هشدار</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>قابل افزودن نیست</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>ردیف</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>افزودن</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>یافته‌ها</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>منبع هیچ ردیفی ندارد.</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>هنوز چیزی افزوده نشده است. برای دیدن یک ردیف روی نقشه آن را انتخاب کنید.</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>این لایه عارضه‌ها را با جابه‌جایی نقشه بارگذاری می‌کند؛ بنابراین موارد تکراری فقط در عارضه‌های بارگذاری‌شده جست‌وجو می‌شوند.</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0}: مقدار الزامی است</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0}: «{1}» مقدار مجاز نیست</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0}: «{1}» بیش از حد طولانی است</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0}: «{1}» با نوع فیلد سازگار نیست</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>ردیف شکل ندارد</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>نوع شکل با نوع لایه یکی نیست</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>سیستم مختصات نامشخص است</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>تبدیل شکل به سیستم مختصات لایه انجام نشد</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0}: تبدیل «{1}» انجام نشد</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>شکل نامعتبر: {0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>شکل اصلاح شد: {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>شکل یکسان با ردیف {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>شکل یکسان با عارضهٔ {0} لایه</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>افزودن به لایه</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>در حال افزودن عارضه‌ها…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>{0} عارضه به لایه افزوده شد و هنوز ذخیره نشده است.</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>ذخیره، همهٔ تغییرات ذخیره‌نشدهٔ لایه را ثبت می‌کند. عارضه‌های افزوده‌شده در زبانهٔ «{0}» نیز فهرست شده‌اند.</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>لغو ورود داده</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>افزودن عارضه‌ها انجام نشد:</value>
+  </data>
 </root>

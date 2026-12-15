@@ -301,11 +301,32 @@ public static class DefaultActions
             }
             : null;
 
+        // layers with an editable source only; the source is a layer of the map, so a file is opened with the map's
+        // own commands (over this window) and becomes the source. The layers inside groups count too: a
+        // geodatabase's layers are added as one group
+        LayerSettings_ImportViewModel? importViewModel = layer is VectorLayer { DataSource: IRI.Maptor.Core.Persistence.Abstractions.IEditableVectorDataSource } importLayer
+            ? new LayerSettings_ImportViewModel(importLayer, () => viewModel.GetAllVectorLayers(viewModel.Layers))
+            {
+                RequestAddFileAsync = () => viewModel.AddDataFromFile(view),
+                RequestAddFolderAsync = () => viewModel.AddFileGeodatabase(view),
+                RequestShowOnMap = viewModel.ShowFeatureOnMapAsync,
+                RequestShowManyOnMap = viewModel.ShowFeaturesOnMapAsync,
+                RequestClearHighlight = viewModel.ClearFeatureHighlight,
+                RequestRefreshMap = () => viewModel.Refresh(isNewExtent: true),
+                RequestSaveAsync = () => viewModel.SaveLayerChangesAsync(layer),
+            }
+            : null;
+
+        // a layer added or removed on the map while the window was in the background
+        if (importViewModel is not null)
+            view.Activated += (_, _) => importViewModel.RefreshSources();
+
         LayerSettingsViewModel layerSettingsViewModel = new LayerSettingsViewModel(layer, exportViewModel, statisticsViewModel)
         {
             Symbology = symbologyViewModel,
             Geometry = geometryViewModel,
             TrackChanges = trackChangesViewModel,
+            Import = importViewModel,
         };
 
         view.DataContext = layerSettingsViewModel;
@@ -323,9 +344,10 @@ public static class DefaultActions
             // a job still running (a check, a fix of many features) stops with its window
             geometryViewModel?.Busy.Cancel();
             trackChangesViewModel?.Busy.Cancel();
+            importViewModel?.Busy.Cancel();
 
             // leave no highlight behind from the tabs (other highlights are not touched)
-            if (geometryViewModel?.HasHighlight == true || trackChangesViewModel?.HasHighlight == true)
+            if (geometryViewModel?.HasHighlight == true || trackChangesViewModel?.HasHighlight == true || importViewModel?.HasHighlight == true)
                 viewModel.ClearFeatureHighlight();
         };
 

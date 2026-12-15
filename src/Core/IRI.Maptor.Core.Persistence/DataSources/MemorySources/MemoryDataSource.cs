@@ -167,6 +167,34 @@ public class MemoryDataSource : VectorDataSource, IEditableVectorDataSource
         UpdateHasPendingChanges();
     }
 
+    public virtual void Add(IReadOnlyCollection<Feature<Point>> features)
+    {
+        if (features is null || features.Count == 0)
+            return;
+
+        var first = features.FirstOrDefault(f => f?.TheGeometry != null);
+
+        // as for one feature: a source that was loaded empty gets a set of its own
+        if (ReferenceEquals(_webMercatorFeatureSet, FeatureSet<Point>.Empty) && first != null)
+            _webMercatorFeatureSet = FeatureSet<Point>.CreateEmpty(first.TheGeometry.Srid, GeometryType ?? IRI.Maptor.Core.Common.Enums.GeometryType.None, Fields);
+
+        try
+        {
+            foreach (var feature in features)
+                _webMercatorFeatureSet.Add(feature);
+        }
+        finally
+        {
+            // also when a feature was refused halfway: the ones before it are in the source
+            if (GeometryType is null && first != null)
+                GeometryType = first.GeometryType;
+
+            UpdateExtent();
+
+            UpdateHasPendingChanges();
+        }
+    }
+
     public virtual void Remove(Feature<Point> feature)
     {
         this._webMercatorFeatureSet.Remove(feature);

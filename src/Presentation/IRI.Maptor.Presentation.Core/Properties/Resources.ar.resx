@@ -5542,4 +5542,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>سيبقى أحد الأجزاء بنقاط أقل من اللازم</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>استيراد</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>أضف معالم من ملف إلى هذه الطبقة. تُضاف كتغييرات غير محفوظة ولا يُرسل شيء حتى تحفظ.</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>المصدر</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>اختر طبقة من الخريطة أو أضف ملفًا.</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>إضافة ملف…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>إضافة قاعدة بيانات جغرافية…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>مطابقة حسب الاسم</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>حقل الطبقة</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>عمود المصدر</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>القيم المسموح بها فقط</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>(لا شيء)</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{0} من {1} حقول لها عمود مصدر</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} حقول إلزامية ليس لها عمود مصدر؛ لا يمكن إضافة أي صف.</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>المصدر يحتوي على نوع شكل يختلف عن هذه الطبقة؛ لا يمكن إضافة أي صف.</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>لا يوجد في هذه الطبقة حقل يمكن للاستيراد ملؤه.</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>إلزامي: اختر عمود مصدر</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>فحص ومعاينة</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>العودة إلى الربط</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>جارٍ فحص الصفوف…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>فشل الفحص.</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>ستُضاف {0} من {1} صفًا</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>جاهز</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>مع تحذيرات</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>لا يمكن إضافتها</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>الصف</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>الملاحظات</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>المصدر لا يحتوي على صفوف.</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>لم يُضف شيء بعد. حدّد صفًا لعرضه على الخريطة.</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>تحمّل هذه الطبقة معالمها مع تحريك الخريطة، لذا يُبحث عن التكرارات بين المعالم المحمّلة حاليًا فقط.</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0}: القيمة مطلوبة</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0}: «{1}» ليست قيمة مسموحًا بها</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0}: «{1}» طويلة جدًا</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0}: «{1}» لا تناسب نوع الحقل</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>الصف بلا شكل</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>نوع الشكل يختلف عن نوع الطبقة</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>نظام الإحداثيات غير معروف</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>تعذّر تحويل الشكل إلى نظام إحداثيات الطبقة</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0}: تعذّر تحويل «{1}»</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>شكل غير صالح: {0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>تم إصلاح الشكل: {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>الشكل نفسه كما في الصف {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>الشكل نفسه كما في المعلم {0} من الطبقة</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>إضافة إلى الطبقة</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>جارٍ إضافة المعالم…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>أُضيف {0} معلمًا إلى الطبقة ولم تُحفظ بعد.</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>الحفظ يخزّن كل تغييرات الطبقة غير المحفوظة. المعالم المضافة مدرجة أيضًا في تبويب «{0}».</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>تراجع عن الاستيراد</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>تعذّرت إضافة المعالم:</value>
+  </data>
 </root>

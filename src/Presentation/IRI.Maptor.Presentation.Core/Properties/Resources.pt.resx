@@ -5542,4 +5542,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>Uma parte ficaria com pontos a menos</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>Adicione feições de um arquivo a esta camada. Elas são adicionadas como alterações não salvas; nada é enviado até você salvar.</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>Origem</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>Escolha uma camada do mapa ou adicione um arquivo.</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>Adicionar arquivo…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>Adicionar geodatabase…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>Corresponder por nome</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>Campo da camada</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>Coluna de origem</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>Somente valores permitidos</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>(nenhuma)</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{0} de {1} campos têm coluna de origem</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} campos obrigatórios não têm coluna de origem; nenhuma linha pode ser adicionada.</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>A origem contém outro tipo de geometria que esta camada; nenhuma linha pode ser adicionada.</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>Esta camada não tem nenhum campo que a importação possa preencher.</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>Obrigatório: escolha uma coluna de origem</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>Verificar e pré-visualizar</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>Voltar ao mapeamento</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>A verificar as linhas…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>A verificação falhou.</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>Serão adicionadas {0} de {1} linhas</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>Prontas</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>Com avisos</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>Não podem ser adicionadas</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>Linha</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>Constatações</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>A origem não tem linhas.</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>Ainda nada foi adicionado. Selecione uma linha para a ver no mapa.</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>Esta camada carrega os elementos à medida que o mapa se move, pelo que os duplicados só são procurados entre os elementos carregados agora.</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0}: é necessário um valor</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0}: «{1}» não é um valor permitido</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0}: «{1}» é demasiado longo</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0}: «{1}» não corresponde ao tipo do campo</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>A linha não tem geometria</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>A geometria é de tipo diferente do da camada</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>O sistema de coordenadas é desconhecido</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>Não foi possível converter a geometria para o sistema de coordenadas da camada</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0}: não foi possível converter «{1}»</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>Geometria inválida: {0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>Geometria reparada: {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>Mesma geometria da linha {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>Mesma geometria do elemento {0} da camada</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>Adicionar à camada</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>A adicionar os elementos…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>Foram adicionados {0} elementos à camada e ainda não estão guardados.</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>Guardar armazena todas as alterações não guardadas da camada. Os elementos adicionados também estão listados no separador «{0}».</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>Anular importação</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>Não foi possível adicionar os elementos:</value>
+  </data>
 </root>

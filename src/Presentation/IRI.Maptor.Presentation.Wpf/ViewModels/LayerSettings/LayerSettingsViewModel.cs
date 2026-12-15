@@ -52,6 +52,11 @@ public class LayerSettingsViewModel : DialogViewModelBase
 
     public bool HasTrackChangesTab => TrackChanges is not null;
 
+    /// <summary>The Import tab: features of another layer of the map (a file) added to this layer.</summary>
+    public LayerSettings_ImportViewModel? Import { get; init; }
+
+    public bool HasImportTab => Import is not null;
+
     /// <summary>The read-only layer facts shown on the General tab.</summary>
     public LayerSettings_GeneralSummaryViewModel Summary { get; }
 

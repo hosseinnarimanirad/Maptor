@@ -5693,4 +5693,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>A part would be left with too few points</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>Add features from a file to this layer. They are added as unsaved changes; nothing is sent until you save.</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>Choose a layer of the map, or add a file.</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>Add file…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>Add geodatabase…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>Match by name</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>Layer field</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>Source column</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>Allowed values only</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>(none)</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{0} of {1} fields have a source column</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} required fields have no source column; no row can be added.</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>The source holds another kind of shape than this layer; no row can be added.</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>This layer has no field an import can fill.</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>Required: choose a source column</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>Check and preview</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>Back to mapping</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>Checking the rows…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>The check failed.</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>{0} of {1} rows will be added</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>With warnings</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>Cannot be added</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>Row</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>Findings</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>The source has no rows.</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>Nothing is added yet. Select a row to see it on the map.</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>This layer loads its features as the map moves, so duplicates are looked for only among the features loaded now.</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0}: a value is required</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0}: «{1}» is not an allowed value</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0}: «{1}» is too long</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0}: «{1}» does not fit the field's type</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>The row has no shape</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>The shape is of another kind than the layer's</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>The coordinate system is unknown</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>The shape could not be converted to the layer's coordinate system</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0}: «{1}» could not be converted</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>Invalid shape: {0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>Shape repaired: {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>Same shape as row {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>Same shape as feature {0} of the layer</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>Add to layer</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>Adding the features…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>{0} features were added to the layer and are not saved yet.</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>Save stores every unsaved change of the layer. The added features are also listed in the «{0}» tab.</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>Undo import</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>The features could not be added:</value>
+  </data>
 </root>

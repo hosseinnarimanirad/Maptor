@@ -5542,4 +5542,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>Una parte resterebbe con troppo pochi punti</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>Importa</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>Aggiungi a questo layer gli elementi di un file. Vengono aggiunti come modifiche non salvate; nulla viene inviato finché non salvi.</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>Origine</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>Scegli un layer della mappa o aggiungi un file.</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>Aggiungi file…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>Aggiungi geodatabase…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>Abbina per nome</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>Campo del layer</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>Colonna di origine</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>Solo valori consentiti</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>(nessuna)</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{0} campi su {1} hanno una colonna di origine</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} campi obbligatori non hanno una colonna di origine; nessuna riga può essere aggiunta.</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>L’origine contiene un tipo di geometria diverso da questo layer; nessuna riga può essere aggiunta.</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>Questo layer non ha campi che l’importazione possa compilare.</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>Obbligatorio: scegli una colonna di origine</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>Controlla e visualizza anteprima</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>Torna alla mappatura</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>Controllo delle righe…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>Il controllo non è riuscito.</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>Saranno aggiunte {0} righe su {1}</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>Pronte</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>Con avvisi</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>Non aggiungibili</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>Riga</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>Aggiungi</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>Rilievi</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>L'origine non ha righe.</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>Non è stato ancora aggiunto nulla. Selezionare una riga per vederla sulla mappa.</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>Questo layer carica le feature allo spostarsi della mappa, quindi i duplicati sono cercati solo tra le feature caricate ora.</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0}: è richiesto un valore</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0}: «{1}» non è un valore consentito</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0}: «{1}» è troppo lungo</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0}: «{1}» non corrisponde al tipo del campo</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>La riga non ha geometria</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>La geometria è di tipo diverso da quello del layer</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>Il sistema di coordinate è sconosciuto</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>Impossibile convertire la geometria nel sistema di coordinate del layer</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0}: impossibile convertire «{1}»</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>Geometria non valida: {0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>Geometria riparata: {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>Stessa geometria della riga {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>Stessa geometria della feature {0} del layer</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>Aggiungi al layer</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>Aggiunta delle feature…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>{0} feature sono state aggiunte al layer e non sono ancora salvate.</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>Salva memorizza tutte le modifiche non salvate del layer. Le feature aggiunte sono elencate anche nella scheda «{0}».</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>Annulla importazione</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>Impossibile aggiungere le feature:</value>
+  </data>
 </root>

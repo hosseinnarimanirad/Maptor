@@ -60,6 +60,11 @@
                 <TabItem Header="{Binding [layerSettings_export_title], Source={StaticResource Localization}}">
                     <maptor:LayerSettings_ExportView DataContext="{Binding Export}"/>
                 </TabItem>
+                <!--layers with an editable source only: the others cannot take new features-->
+                <TabItem Header="{Binding [layerSettings_import_title], Source={StaticResource Localization}}"
+                         Visibility="{Binding HasImportTab, Converter={StaticResource boolToVisibilityConverter}}">
+                    <maptor:LayerSettings_ImportView DataContext="{Binding Import}"/>
+                </TabItem>
                 <!--planned, not yet built. Shown rather than collapsed so the dialog advertises
                     what is coming; the muted disabled state plus the tooltip is what keeps them
                     from reading as broken. The header strip wraps to further rows as needed.-->

@@ -5542,4 +5542,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>Une partie resterait avec trop peu de points</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>Importer</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>Ajoutez des entités d’un fichier à cette couche. Elles sont ajoutées comme modifications non enregistrées ; rien n’est envoyé avant l’enregistrement.</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>Choisissez une couche de la carte ou ajoutez un fichier.</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>Ajouter un fichier…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>Ajouter une géodatabase…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>Associer par nom</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>Champ de la couche</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>Colonne source</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>Valeurs autorisées uniquement</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>(aucune)</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{0} champs sur {1} ont une colonne source</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} champs obligatoires n’ont pas de colonne source ; aucune ligne ne peut être ajoutée.</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>La source contient un autre type de géométrie que cette couche ; aucune ligne ne peut être ajoutée.</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>Cette couche n’a aucun champ que l’import puisse remplir.</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>Obligatoire : choisissez une colonne source</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>Vérifier et prévisualiser</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>Retour à la correspondance</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>Vérification des lignes…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>La vérification a échoué.</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>{0} lignes sur {1} seront ajoutées</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>Prêtes</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>Avec avertissements</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>Impossible à ajouter</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>Ligne</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>Constats</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>La source ne contient aucune ligne.</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>Rien n'est encore ajouté. Sélectionnez une ligne pour la voir sur la carte.</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>Cette couche charge ses entités au fil du déplacement de la carte ; les doublons ne sont donc recherchés que parmi les entités chargées.</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0} : une valeur est requise</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0} : « {1} » n'est pas une valeur autorisée</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0} : « {1} » est trop long</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0} : « {1} » ne correspond pas au type du champ</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>La ligne n'a pas de géométrie</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>La géométrie est d'un autre type que celle de la couche</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>Le système de coordonnées est inconnu</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>La géométrie n'a pas pu être convertie dans le système de coordonnées de la couche</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0} : « {1} » n'a pas pu être converti</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>Géométrie non valide : {0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>Géométrie réparée : {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>Même géométrie que la ligne {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>Même géométrie que l'entité {0} de la couche</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>Ajouter à la couche</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>Ajout des entités…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>{0} entités ont été ajoutées à la couche et ne sont pas encore enregistrées.</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>Enregistrer stocke toutes les modifications non enregistrées de la couche. Les entités ajoutées figurent aussi dans l'onglet « {0} ».</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>Annuler l'importation</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>Les entités n'ont pas pu être ajoutées :</value>
+  </data>
 </root>

@@ -20,6 +20,12 @@ public interface IEditableVectorDataSource : IDataSource
 
     void Add(Feature<Point> newValue);
 
+    /// <summary>
+    /// Adds several features at once (status = New): one pass over the source and one <see cref="ChangesChanged"/>,
+    /// where a call per feature makes the source look at all its features each time.
+    /// </summary>
+    void Add(IReadOnlyCollection<Feature<Point>> newValues);
+
     void Remove(Feature<Point> value);
 
     /// <summary>

@@ -5542,4 +5542,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>किसी भाग में बहुत कम बिंदु बचेंगे</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>आयात</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>किसी फ़ाइल की आकृतियाँ इस परत में जोड़ें। वे बिना सहेजे गए बदलावों के रूप में जुड़ती हैं; सहेजने तक कुछ नहीं भेजा जाता।</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>स्रोत</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>मानचित्र की कोई परत चुनें या फ़ाइल जोड़ें।</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>फ़ाइल जोड़ें…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>जियोडेटाबेस जोड़ें…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>नाम से मिलाएँ</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>परत का फ़ील्ड</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>प्रकार</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>स्रोत कॉलम</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>केवल अनुमत मान</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>(कोई नहीं)</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{1} में से {0} फ़ील्ड का स्रोत कॉलम है</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} अनिवार्य फ़ील्ड का स्रोत कॉलम नहीं है; कोई पंक्ति नहीं जोड़ी जा सकती।</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>स्रोत में इस परत से अलग प्रकार की आकृति है; कोई पंक्ति नहीं जोड़ी जा सकती।</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>इस परत में ऐसा कोई फ़ील्ड नहीं है जिसे आयात भर सके।</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>अनिवार्य: स्रोत कॉलम चुनें</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>जाँचें और पूर्वावलोकन करें</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>मैपिंग पर वापस</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>पंक्तियों की जाँच हो रही है…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>जाँच विफल रही।</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>{1} में से {0} पंक्तियाँ जोड़ी जाएँगी</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>तैयार</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>चेतावनी सहित</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>जोड़ी नहीं जा सकतीं</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>पंक्ति</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>जोड़ें</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>निष्कर्ष</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>स्रोत में कोई पंक्ति नहीं है।</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>अभी कुछ नहीं जोड़ा गया है। पंक्ति को मानचित्र पर देखने के लिए उसे चुनें।</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>यह लेयर मानचित्र खिसकने पर फ़ीचर लोड करती है, इसलिए डुप्लिकेट केवल अभी लोड किए गए फ़ीचरों में खोजे जाते हैं।</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0}: मान आवश्यक है</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0}: «{1}» अनुमत मान नहीं है</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0}: «{1}» बहुत लंबा है</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0}: «{1}» फ़ील्ड के प्रकार से मेल नहीं खाता</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>पंक्ति में कोई आकृति नहीं है</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>आकृति का प्रकार लेयर के प्रकार से भिन्न है</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>निर्देशांक प्रणाली अज्ञात है</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>आकृति को लेयर की निर्देशांक प्रणाली में बदला नहीं जा सका</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0}: «{1}» को बदला नहीं जा सका</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>अमान्य आकृति: {0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>आकृति सुधारी गई: {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>पंक्ति {0} जैसी ही आकृति</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>लेयर के फ़ीचर {0} जैसी ही आकृति</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>लेयर में जोड़ें</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>फ़ीचर जोड़े जा रहे हैं…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>लेयर में {0} फ़ीचर जोड़े गए और अभी सहेजे नहीं गए हैं।</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>सहेजने पर लेयर के सभी बिना सहेजे परिवर्तन सहेजे जाते हैं। जोड़े गए फ़ीचर «{0}» टैब में भी सूचीबद्ध हैं।</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>आयात पूर्ववत करें</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>फ़ीचर जोड़े नहीं जा सके:</value>
+  </data>
 </root>

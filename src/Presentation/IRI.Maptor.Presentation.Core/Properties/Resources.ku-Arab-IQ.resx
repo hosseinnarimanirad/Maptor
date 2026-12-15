@@ -5542,4 +5542,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>بەشێک خاڵی زۆر کەمی بۆ دەمێنێتەوە</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>هاوردەکردن</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>تایبەتمەندییەکانی فایلێک بۆ ئەم چینە زیاد بکە. وەک گۆڕانکاریی پاشەکەوتنەکراو زیاد دەکرێن؛ تا پاشەکەوت نەکەیت هیچ شتێک نانێردرێت.</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>سەرچاوە</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>چینێکی نەخشەکە هەڵبژێرە یان فایلێک زیاد بکە.</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>زیادکردنی فایل…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>زیادکردنی جیۆداتابەیس…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>گونجاندن بەپێی ناو</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>خانەی چین</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>جۆر</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>ستوونی سەرچاوە</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>تەنها نرخە ڕێپێدراوەکان</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>(هیچ)</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{0} لە {1} خانە ستوونی سەرچاوەیان هەیە</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} خانەی پێویست ستوونی سەرچاوەیان نییە؛ هیچ ڕیزێک زیاد ناکرێت.</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>جۆری شێوەی سەرچاوە لەگەڵ ئەم چینە جیاوازە؛ هیچ ڕیزێک زیاد ناکرێت.</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>ئەم چینە هیچ خانەیەکی نییە کە هاوردەکردن پڕی بکاتەوە.</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>پێویستە: ستوونێکی سەرچاوە هەڵبژێرە</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>پشکنین و پێشبینین</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>گەڕانەوە بۆ بەستنەوە</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>پشکنینی ڕیزەکان…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>پشکنین سەرکەوتوو نەبوو.</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>{0} ڕیز لە {1} ڕیز زیاد دەکرێت</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>ئامادە</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>لەگەڵ ئاگاداری</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>زیاد ناکرێت</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>ڕیز</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>زیادکردن</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>دۆزراوەکان</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>سەرچاوە هیچ ڕیزێکی نییە.</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>هێشتا هیچ شتێک زیاد نەکراوە. ڕیزێک هەڵبژێرە بۆ بینینی لەسەر نەخشە.</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>ئەم چینە تایبەتمەندییەکانی لەگەڵ جووڵەی نەخشە بار دەکات، بۆیە دووبارەکان تەنها لە نێو ئەوانەی ئێستا بارکراون دەگەڕێنرێن.</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0}: نرخ پێویستە</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0}: «{1}» نرخێکی ڕێپێدراو نییە</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0}: «{1}» زۆر درێژە</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0}: «{1}» لەگەڵ جۆری خانەکە ناگونجێت</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>ڕیزەکە شێوەی نییە</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>جۆری شێوەکە لە جۆری چینەکە جیاوازە</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>سیستەمی پۆتانەکان نەزانراوە</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>شێوەکە نەگۆڕدرا بۆ سیستەمی پۆتانەکانی چینەکە</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0}: «{1}» نەگۆڕدرا</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>شێوەی نادروست: {0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>شێوەکە چاککرا: {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>هەمان شێوەی ڕیزی {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>هەمان شێوەی تایبەتمەندیی {0}ی چینەکە</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>زیادکردن بۆ چین</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>زیادکردنی تایبەتمەندییەکان…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>{0} تایبەتمەندی بۆ چینەکە زیادکران و هێشتا پاشەکەوت نەکراون.</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>پاشەکەوتکردن هەموو گۆڕانکارییە پاشەکەوتنەکراوەکانی چینەکە هەڵدەگرێت. تایبەتمەندییە زیادکراوەکان لە تابی «{0}»یشدا لیست کراون.</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>هەڵوەشاندنەوەی هاوردەکردن</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>تایبەتمەندییەکان زیاد نەکران:</value>
+  </data>
 </root>

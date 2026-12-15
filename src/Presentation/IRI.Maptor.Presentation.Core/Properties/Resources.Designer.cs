@@ -4498,6 +4498,123 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Same shape as row {0}.
+        /// </summary>
+        public static string importCheck_kind_duplicateInFile {
+            get {
+                return ResourceManager.GetString("importCheck_kind_duplicateInFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Same shape as feature {0} of the layer.
+        /// </summary>
+        public static string importCheck_kind_duplicateInLayer {
+            get {
+                return ResourceManager.GetString("importCheck_kind_duplicateInLayer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid shape: {0}.
+        /// </summary>
+        public static string importCheck_kind_invalidGeometry {
+            get {
+                return ResourceManager.GetString("importCheck_kind_invalidGeometry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shape repaired: {0}.
+        /// </summary>
+        public static string importCheck_kind_repairedGeometry {
+            get {
+                return ResourceManager.GetString("importCheck_kind_repairedGeometry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: «{1}» could not be converted.
+        /// </summary>
+        public static string importIssue_kind_functionFailed {
+            get {
+                return ResourceManager.GetString("importIssue_kind_functionFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The row has no shape.
+        /// </summary>
+        public static string importIssue_kind_noShape {
+            get {
+                return ResourceManager.GetString("importIssue_kind_noShape", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: «{1}» is not an allowed value.
+        /// </summary>
+        public static string importIssue_kind_outOfDomain {
+            get {
+                return ResourceManager.GetString("importIssue_kind_outOfDomain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: a value is required.
+        /// </summary>
+        public static string importIssue_kind_required {
+            get {
+                return ResourceManager.GetString("importIssue_kind_required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The shape could not be converted to the layer's coordinate system.
+        /// </summary>
+        public static string importIssue_kind_shapeNotConverted {
+            get {
+                return ResourceManager.GetString("importIssue_kind_shapeNotConverted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: «{1}» is too long.
+        /// </summary>
+        public static string importIssue_kind_tooLong {
+            get {
+                return ResourceManager.GetString("importIssue_kind_tooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The coordinate system is unknown.
+        /// </summary>
+        public static string importIssue_kind_unknownSrid {
+            get {
+                return ResourceManager.GetString("importIssue_kind_unknownSrid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The shape is of another kind than the layer's.
+        /// </summary>
+        public static string importIssue_kind_wrongShapeType {
+            get {
+                return ResourceManager.GetString("importIssue_kind_wrongShapeType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: «{1}» does not fit the field's type.
+        /// </summary>
+        public static string importIssue_kind_wrongType {
+            get {
+                return ResourceManager.GetString("importIssue_kind_wrongType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Open the guide.
         /// </summary>
         public static string infoTip_openGuide {
@@ -5187,6 +5304,339 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string layerSettings_geometry_title {
             get {
                 return ResourceManager.GetString("layerSettings_geometry_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} rows will be added.
+        /// </summary>
+        public static string layerSettings_import_acceptedCount {
+            get {
+                return ResourceManager.GetString("layerSettings_import_acceptedCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add to layer.
+        /// </summary>
+        public static string layerSettings_import_add {
+            get {
+                return ResourceManager.GetString("layerSettings_import_add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save stores every unsaved change of the layer. The added features are also listed in the «{0}» tab..
+        /// </summary>
+        public static string layerSettings_import_addedHint {
+            get {
+                return ResourceManager.GetString("layerSettings_import_addedHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} features were added to the layer and are not saved yet..
+        /// </summary>
+        public static string layerSettings_import_addedNote {
+            get {
+                return ResourceManager.GetString("layerSettings_import_addedNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The features could not be added:.
+        /// </summary>
+        public static string layerSettings_import_addFailed {
+            get {
+                return ResourceManager.GetString("layerSettings_import_addFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add file….
+        /// </summary>
+        public static string layerSettings_import_addFile {
+            get {
+                return ResourceManager.GetString("layerSettings_import_addFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add geodatabase….
+        /// </summary>
+        public static string layerSettings_import_addFolder {
+            get {
+                return ResourceManager.GetString("layerSettings_import_addFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adding the features….
+        /// </summary>
+        public static string layerSettings_import_adding {
+            get {
+                return ResourceManager.GetString("layerSettings_import_adding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back to mapping.
+        /// </summary>
+        public static string layerSettings_import_back {
+            get {
+                return ResourceManager.GetString("layerSettings_import_back", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot be added.
+        /// </summary>
+        public static string layerSettings_import_blocked {
+            get {
+                return ResourceManager.GetString("layerSettings_import_blocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check and preview.
+        /// </summary>
+        public static string layerSettings_import_check {
+            get {
+                return ResourceManager.GetString("layerSettings_import_check", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking the rows….
+        /// </summary>
+        public static string layerSettings_import_checking {
+            get {
+                return ResourceManager.GetString("layerSettings_import_checking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add.
+        /// </summary>
+        public static string layerSettings_import_columnAdd {
+            get {
+                return ResourceManager.GetString("layerSettings_import_columnAdd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allowed values only.
+        /// </summary>
+        public static string layerSettings_import_columnDomain {
+            get {
+                return ResourceManager.GetString("layerSettings_import_columnDomain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Layer field.
+        /// </summary>
+        public static string layerSettings_import_columnField {
+            get {
+                return ResourceManager.GetString("layerSettings_import_columnField", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Findings.
+        /// </summary>
+        public static string layerSettings_import_columnNotes {
+            get {
+                return ResourceManager.GetString("layerSettings_import_columnNotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row.
+        /// </summary>
+        public static string layerSettings_import_columnRow {
+            get {
+                return ResourceManager.GetString("layerSettings_import_columnRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Source column.
+        /// </summary>
+        public static string layerSettings_import_columnSource {
+            get {
+                return ResourceManager.GetString("layerSettings_import_columnSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type.
+        /// </summary>
+        public static string layerSettings_import_columnType {
+            get {
+                return ResourceManager.GetString("layerSettings_import_columnType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The check failed..
+        /// </summary>
+        public static string layerSettings_import_failed {
+            get {
+                return ResourceManager.GetString("layerSettings_import_failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The source holds another kind of shape than this layer; no row can be added..
+        /// </summary>
+        public static string layerSettings_import_geometryMismatch {
+            get {
+                return ResourceManager.GetString("layerSettings_import_geometryMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add features from a file to this layer. They are added as unsaved changes; nothing is sent until you save..
+        /// </summary>
+        public static string layerSettings_import_intro {
+            get {
+                return ResourceManager.GetString("layerSettings_import_intro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This layer loads its features as the map moves, so duplicates are looked for only among the features loaded now..
+        /// </summary>
+        public static string layerSettings_import_liveNote {
+            get {
+                return ResourceManager.GetString("layerSettings_import_liveNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} fields have a source column.
+        /// </summary>
+        public static string layerSettings_import_mappedCount {
+            get {
+                return ResourceManager.GetString("layerSettings_import_mappedCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Match by name.
+        /// </summary>
+        public static string layerSettings_import_matchByName {
+            get {
+                return ResourceManager.GetString("layerSettings_import_matchByName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This layer has no field an import can fill..
+        /// </summary>
+        public static string layerSettings_import_noFields {
+            get {
+                return ResourceManager.GetString("layerSettings_import_noFields", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The source has no rows..
+        /// </summary>
+        public static string layerSettings_import_noRows {
+            get {
+                return ResourceManager.GetString("layerSettings_import_noRows", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (none).
+        /// </summary>
+        public static string layerSettings_import_noSourceColumn {
+            get {
+                return ResourceManager.GetString("layerSettings_import_noSourceColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing is added yet. Select a row to see it on the map..
+        /// </summary>
+        public static string layerSettings_import_previewNote {
+            get {
+                return ResourceManager.GetString("layerSettings_import_previewNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ready.
+        /// </summary>
+        public static string layerSettings_import_ready {
+            get {
+                return ResourceManager.GetString("layerSettings_import_ready", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Required: choose a source column.
+        /// </summary>
+        public static string layerSettings_import_required {
+            get {
+                return ResourceManager.GetString("layerSettings_import_required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} required fields have no source column; no row can be added..
+        /// </summary>
+        public static string layerSettings_import_requiredMissing {
+            get {
+                return ResourceManager.GetString("layerSettings_import_requiredMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Source.
+        /// </summary>
+        public static string layerSettings_import_source {
+            get {
+                return ResourceManager.GetString("layerSettings_import_source", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a layer of the map, or add a file..
+        /// </summary>
+        public static string layerSettings_import_sourceHint {
+            get {
+                return ResourceManager.GetString("layerSettings_import_sourceHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import.
+        /// </summary>
+        public static string layerSettings_import_title {
+            get {
+                return ResourceManager.GetString("layerSettings_import_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo import.
+        /// </summary>
+        public static string layerSettings_import_undo {
+            get {
+                return ResourceManager.GetString("layerSettings_import_undo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With warnings.
+        /// </summary>
+        public static string layerSettings_import_warnings {
+            get {
+                return ResourceManager.GetString("layerSettings_import_warnings", resourceCulture);
             }
         }
         

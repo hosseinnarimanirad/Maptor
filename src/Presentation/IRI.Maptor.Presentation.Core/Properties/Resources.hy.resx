@@ -5542,4 +5542,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>Մասերից մեկում շատ քիչ կետ կմնար</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>Ներմուծում</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>Ավելացրեք ֆայլի օբյեկտները այս շերտին։ Դրանք ավելացվում են որպես չպահպանված փոփոխություններ. մինչև պահպանելը ոչինչ չի ուղարկվում։</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>Աղբյուր</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>Ընտրեք քարտեզի շերտ կամ ավելացրեք ֆայլ։</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>Ավելացնել ֆայլ…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>Ավելացնել գեոտվյալների բազա…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>Համապատասխանեցնել ըստ անվան</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>Շերտի դաշտ</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>Տեսակ</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>Աղբյուրի սյունակ</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>Միայն թույլատրելի արժեքներ</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>(չկա)</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{1} դաշտից {0}-ը ունի աղբյուրի սյունակ</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} պարտադիր դաշտ չունի աղբյուրի սյունակ. ոչ մի տող չի կարող ավելացվել։</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>Աղբյուրի երկրաչափության տեսակը տարբերվում է այս շերտից. ոչ մի տող չի կարող ավելացվել։</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>Այս շերտը չունի դաշտ, որը ներմուծումը կարող է լրացնել։</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>Պարտադիր է. ընտրեք աղբյուրի սյունակ</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>Ստուգել և նախադիտել</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>Վերադառնալ համապատասխանեցմանը</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>Տողերը ստուգվում են…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>Ստուգումը ձախողվեց։</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>{1} տողից {0}-ը կավելացվի</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>Պատրաստ</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>Նախազգուշացումներով</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>Հնարավոր չէ ավելացնել</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>Տող</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>Ավելացնել</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>Հայտնաբերումներ</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>Աղբյուրը տողեր չունի։</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>Դեռ ոչինչ չի ավելացվել։ Ընտրեք տողը՝ այն քարտեզի վրա տեսնելու համար։</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>Այս շերտը օբյեկտները բեռնում է քարտեզի շարժման հետ, ուստի կրկնօրինակները փնտրվում են միայն այժմ բեռնված օբյեկտների մեջ։</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0}՝ արժեքը պարտադիր է</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0}՝ «{1}»-ը թույլատրելի արժեք չէ</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0}՝ «{1}»-ը չափազանց երկար է</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0}՝ «{1}»-ը չի համապատասխանում դաշտի տիպին</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>Տողը երկրաչափություն չունի</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>Երկրաչափության տիպը տարբերվում է շերտի տիպից</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>Կոորդինատային համակարգն անհայտ է</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>Երկրաչափությունը չհաջողվեց փոխարկել շերտի կոորդինատային համակարգի</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0}՝ «{1}»-ը չհաջողվեց փոխարկել</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>Անվավեր երկրաչափություն՝ {0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>Երկրաչափությունն ուղղվել է՝ {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>Նույն երկրաչափությունը, ինչ {0} տողում</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>Նույն երկրաչափությունը, ինչ շերտի {0} օբյեկտը</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>Ավելացնել շերտին</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>Օբյեկտներն ավելացվում են…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>Շերտին ավելացվել է {0} օբյեկտ, որոնք դեռ պահված չեն։</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>Պահելը պահում է շերտի բոլոր չպահված փոփոխությունները։ Ավելացված օբյեկտները նշված են նաև «{0}» ներդիրում։</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>Հետարկել ներմուծումը</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>Օբյեկտները չհաջողվեց ավելացնել՝</value>
+  </data>
 </root>

@@ -496,6 +496,12 @@ public class SqlServerDataSource : VectorDataSource, IEditableVectorDataSource
         this.AddAction?.Invoke(newValue);
     }
 
+    public void Add(IReadOnlyCollection<Feature<Point>> newValues)
+    {
+        foreach (var newValue in newValues ?? [])
+            Add(newValue);
+    }
+
     public void Remove(int featureId)
     {
         this.RemoveAction?.Invoke(featureId);

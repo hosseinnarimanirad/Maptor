@@ -5542,4 +5542,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>Una parte quedaría con muy pocos puntos</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>Añada entidades de un archivo a esta capa. Se añaden como cambios sin guardar; no se envía nada hasta que guarde.</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>Origen</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>Elija una capa del mapa o añada un archivo.</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>Añadir archivo…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>Añadir geodatabase…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>Emparejar por nombre</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>Campo de la capa</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>Columna de origen</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>Solo valores permitidos</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>(ninguna)</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{0} de {1} campos tienen columna de origen</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} campos obligatorios no tienen columna de origen; no se puede añadir ninguna fila.</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>El origen contiene otro tipo de geometría que esta capa; no se puede añadir ninguna fila.</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>Esta capa no tiene ningún campo que la importación pueda rellenar.</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>Obligatorio: elija una columna de origen</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>Comprobar y previsualizar</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>Volver a la asignación</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>Comprobando las filas…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>La comprobación falló.</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>Se añadirán {0} de {1} filas</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>Listas</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>Con advertencias</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>No se pueden añadir</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>Fila</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>Añadir</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>Hallazgos</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>El origen no tiene filas.</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>Aún no se ha añadido nada. Seleccione una fila para verla en el mapa.</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>Esta capa carga sus entidades al mover el mapa, por lo que los duplicados solo se buscan entre las entidades cargadas ahora.</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0}: se requiere un valor</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0}: «{1}» no es un valor permitido</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0}: «{1}» es demasiado largo</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0}: «{1}» no corresponde al tipo del campo</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>La fila no tiene geometría</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>La geometría es de otro tipo que la de la capa</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>El sistema de coordenadas es desconocido</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>No se pudo convertir la geometría al sistema de coordenadas de la capa</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0}: no se pudo convertir «{1}»</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>Geometría no válida: {0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>Geometría reparada: {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>Misma geometría que la fila {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>Misma geometría que la entidad {0} de la capa</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>Añadir a la capa</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>Añadiendo las entidades…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>Se añadieron {0} entidades a la capa y aún no se han guardado.</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>Guardar almacena todos los cambios no guardados de la capa. Las entidades añadidas también aparecen en la pestaña «{0}».</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>Deshacer importación</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>No se pudieron añadir las entidades:</value>
+  </data>
 </root>

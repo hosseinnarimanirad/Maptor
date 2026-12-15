@@ -5542,4 +5542,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>کسی حصے میں بہت کم نقطے رہ جائیں گے</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>امپورٹ</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>کسی فائل کے فیچرز اس لیئر میں شامل کریں۔ یہ غیر محفوظ شدہ تبدیلیوں کے طور پر شامل ہوتے ہیں؛ محفوظ کرنے تک کچھ نہیں بھیجا جاتا۔</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>ماخذ</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>نقشے کی کوئی لیئر منتخب کریں یا فائل شامل کریں۔</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>فائل شامل کریں…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>جیو ڈیٹا بیس شامل کریں…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>نام سے ملائیں</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>لیئر کا فیلڈ</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>قسم</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>ماخذ کالم</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>صرف مجاز اقدار</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>(کوئی نہیں)</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{1} میں سے {0} فیلڈز کا ماخذ کالم ہے</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} لازمی فیلڈز کا ماخذ کالم نہیں ہے؛ کوئی قطار شامل نہیں کی جا سکتی۔</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>ماخذ میں اس لیئر سے مختلف قسم کی شکل ہے؛ کوئی قطار شامل نہیں کی جا سکتی۔</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>اس لیئر میں کوئی ایسا فیلڈ نہیں جسے امپورٹ بھر سکے۔</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>لازمی: ماخذ کالم منتخب کریں</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>جانچ اور پیش منظر</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>میپنگ پر واپس</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>قطاروں کی جانچ ہو رہی ہے…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>جانچ ناکام رہی۔</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>{1} میں سے {0} قطاریں شامل ہوں گی</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>تیار</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>انتباہ کے ساتھ</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>شامل نہیں ہو سکتیں</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>قطار</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>شامل کریں</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>نتائج</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>ماخذ میں کوئی قطار نہیں ہے۔</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>ابھی کچھ شامل نہیں ہوا۔ نقشے پر دیکھنے کے لیے قطار منتخب کریں۔</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>یہ پرت نقشہ حرکت کرنے پر فیچر لوڈ کرتی ہے، اس لیے نقول صرف ابھی لوڈ شدہ فیچرز میں تلاش کی جاتی ہیں۔</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0}: قدر لازمی ہے</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0}: «{1}» اجازت شدہ قدر نہیں ہے</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0}: «{1}» بہت طویل ہے</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0}: «{1}» فیلڈ کی قسم سے مطابقت نہیں رکھتا</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>قطار میں کوئی شکل نہیں ہے</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>شکل کی قسم پرت کی قسم سے مختلف ہے</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>نظامِ محدد نامعلوم ہے</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>شکل کو پرت کے نظامِ محدد میں تبدیل نہیں کیا جا سکا</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0}: «{1}» تبدیل نہیں ہو سکا</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>غلط شکل: {0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>شکل درست کی گئی: {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>قطار {0} جیسی ہی شکل</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>پرت کے فیچر {0} جیسی ہی شکل</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>پرت میں شامل کریں</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>فیچرز شامل کیے جا رہے ہیں…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>پرت میں {0} فیچرز شامل کیے گئے اور ابھی محفوظ نہیں ہوئے۔</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>محفوظ کرنے سے پرت کی تمام غیر محفوظ تبدیلیاں محفوظ ہو جاتی ہیں۔ شامل کردہ فیچرز «{0}» ٹیب میں بھی درج ہیں۔</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>درآمد کالعدم کریں</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>فیچرز شامل نہیں ہو سکے:</value>
+  </data>
 </root>

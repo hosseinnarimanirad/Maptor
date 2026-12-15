@@ -5542,4 +5542,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>某一部分的节点将会过少</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>将文件中的要素添加到此图层。它们作为未保存的更改添加；在保存之前不会发送任何内容。</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>来源</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>选择地图中的一个图层，或添加文件。</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>添加文件…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>添加地理数据库…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>按名称匹配</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>图层字段</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>来源列</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>仅允许的值</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>（无）</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{1} 个字段中有 {0} 个设置了来源列</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} 个必填字段没有来源列；无法添加任何行。</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>来源的几何类型与此图层不同；无法添加任何行。</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>此图层没有可由导入填充的字段。</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>必填：请选择来源列</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>检查并预览</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>返回映射</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>正在检查行…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>检查失败。</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>将添加 {1} 行中的 {0} 行</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>就绪</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>有警告</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>无法添加</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>行</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>发现</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>源中没有行。</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>尚未添加任何内容。选择一行可在地图上查看。</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>此图层随地图移动加载要素，因此仅在当前已加载的要素中查找重复项。</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0}：必须有值</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0}：“{1}”不是允许的值</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0}：“{1}”过长</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0}：“{1}”与字段类型不符</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>该行没有图形</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>图形类型与图层不同</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>坐标系未知</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>无法将图形转换到图层的坐标系</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0}：无法转换“{1}”</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>图形无效：{0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>图形已修复：{0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>与第 {0} 行图形相同</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>与图层中的要素 {0} 图形相同</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>添加到图层</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>正在添加要素…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>已向图层添加 {0} 个要素，尚未保存。</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>保存会存储该图层所有未保存的更改。添加的要素也列在“{0}”选项卡中。</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>撤销导入</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>无法添加要素：</value>
+  </data>
 </root>

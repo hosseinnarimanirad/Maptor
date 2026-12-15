@@ -5542,4 +5542,154 @@
   <data name="map_select_tooFew" xml:space="preserve">
     <value>Bir parçada çok az nokta kalırdı</value>
   </data>
+  <data name="layerSettings_import_title" xml:space="preserve">
+    <value>İçe Aktar</value>
+  </data>
+  <data name="layerSettings_import_intro" xml:space="preserve">
+    <value>Bir dosyadaki nesneleri bu katmana ekleyin. Kaydedilmemiş değişiklikler olarak eklenirler; siz kaydedene kadar hiçbir şey gönderilmez.</value>
+  </data>
+  <data name="layerSettings_import_source" xml:space="preserve">
+    <value>Kaynak</value>
+  </data>
+  <data name="layerSettings_import_sourceHint" xml:space="preserve">
+    <value>Haritadan bir katman seçin veya dosya ekleyin.</value>
+  </data>
+  <data name="layerSettings_import_addFile" xml:space="preserve">
+    <value>Dosya ekle…</value>
+  </data>
+  <data name="layerSettings_import_addFolder" xml:space="preserve">
+    <value>Coğrafi veritabanı ekle…</value>
+  </data>
+  <data name="layerSettings_import_matchByName" xml:space="preserve">
+    <value>Ada göre eşleştir</value>
+  </data>
+  <data name="layerSettings_import_columnField" xml:space="preserve">
+    <value>Katman alanı</value>
+  </data>
+  <data name="layerSettings_import_columnType" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="layerSettings_import_columnSource" xml:space="preserve">
+    <value>Kaynak sütunu</value>
+  </data>
+  <data name="layerSettings_import_columnDomain" xml:space="preserve">
+    <value>Yalnızca izin verilen değerler</value>
+  </data>
+  <data name="layerSettings_import_noSourceColumn" xml:space="preserve">
+    <value>(yok)</value>
+  </data>
+  <data name="layerSettings_import_mappedCount" xml:space="preserve">
+    <value>{1} alandan {0} tanesinin kaynak sütunu var</value>
+  </data>
+  <data name="layerSettings_import_requiredMissing" xml:space="preserve">
+    <value>{0} zorunlu alanın kaynak sütunu yok; hiçbir satır eklenemez.</value>
+  </data>
+  <data name="layerSettings_import_geometryMismatch" xml:space="preserve">
+    <value>Kaynaktaki geometri türü bu katmandakinden farklı; hiçbir satır eklenemez.</value>
+  </data>
+  <data name="layerSettings_import_noFields" xml:space="preserve">
+    <value>Bu katmanda içe aktarmanın doldurabileceği alan yok.</value>
+  </data>
+  <data name="layerSettings_import_required" xml:space="preserve">
+    <value>Zorunlu: bir kaynak sütunu seçin</value>
+  </data>
+  <data name="layerSettings_import_check" xml:space="preserve">
+    <value>Denetle ve önizle</value>
+  </data>
+  <data name="layerSettings_import_back" xml:space="preserve">
+    <value>Eşlemeye dön</value>
+  </data>
+  <data name="layerSettings_import_checking" xml:space="preserve">
+    <value>Satırlar denetleniyor…</value>
+  </data>
+  <data name="layerSettings_import_failed" xml:space="preserve">
+    <value>Denetim başarısız oldu.</value>
+  </data>
+  <data name="layerSettings_import_acceptedCount" xml:space="preserve">
+    <value>{1} satırdan {0} satır eklenecek</value>
+  </data>
+  <data name="layerSettings_import_ready" xml:space="preserve">
+    <value>Hazır</value>
+  </data>
+  <data name="layerSettings_import_warnings" xml:space="preserve">
+    <value>Uyarılı</value>
+  </data>
+  <data name="layerSettings_import_blocked" xml:space="preserve">
+    <value>Eklenemez</value>
+  </data>
+  <data name="layerSettings_import_columnRow" xml:space="preserve">
+    <value>Satır</value>
+  </data>
+  <data name="layerSettings_import_columnAdd" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="layerSettings_import_columnNotes" xml:space="preserve">
+    <value>Bulgular</value>
+  </data>
+  <data name="layerSettings_import_noRows" xml:space="preserve">
+    <value>Kaynakta satır yok.</value>
+  </data>
+  <data name="layerSettings_import_previewNote" xml:space="preserve">
+    <value>Henüz hiçbir şey eklenmedi. Haritada görmek için bir satır seçin.</value>
+  </data>
+  <data name="layerSettings_import_liveNote" xml:space="preserve">
+    <value>Bu katman, harita hareket ettikçe detaylarını yükler; bu nedenle yinelenenler yalnızca şu an yüklü detaylar arasında aranır.</value>
+  </data>
+  <data name="importIssue_kind_required" xml:space="preserve">
+    <value>{0}: değer gerekli</value>
+  </data>
+  <data name="importIssue_kind_outOfDomain" xml:space="preserve">
+    <value>{0}: «{1}» izin verilen bir değer değil</value>
+  </data>
+  <data name="importIssue_kind_tooLong" xml:space="preserve">
+    <value>{0}: «{1}» çok uzun</value>
+  </data>
+  <data name="importIssue_kind_wrongType" xml:space="preserve">
+    <value>{0}: «{1}» alanın türüne uymuyor</value>
+  </data>
+  <data name="importIssue_kind_noShape" xml:space="preserve">
+    <value>Satırın geometrisi yok</value>
+  </data>
+  <data name="importIssue_kind_wrongShapeType" xml:space="preserve">
+    <value>Geometri türü katmanınkinden farklı</value>
+  </data>
+  <data name="importIssue_kind_unknownSrid" xml:space="preserve">
+    <value>Koordinat sistemi bilinmiyor</value>
+  </data>
+  <data name="importIssue_kind_shapeNotConverted" xml:space="preserve">
+    <value>Geometri katmanın koordinat sistemine dönüştürülemedi</value>
+  </data>
+  <data name="importIssue_kind_functionFailed" xml:space="preserve">
+    <value>{0}: «{1}» dönüştürülemedi</value>
+  </data>
+  <data name="importCheck_kind_invalidGeometry" xml:space="preserve">
+    <value>Geçersiz geometri: {0}</value>
+  </data>
+  <data name="importCheck_kind_repairedGeometry" xml:space="preserve">
+    <value>Geometri onarıldı: {0}</value>
+  </data>
+  <data name="importCheck_kind_duplicateInFile" xml:space="preserve">
+    <value>{0}. satırla aynı geometri</value>
+  </data>
+  <data name="importCheck_kind_duplicateInLayer" xml:space="preserve">
+    <value>Katmanın {0} detayıyla aynı geometri</value>
+  </data>
+  <data name="layerSettings_import_add" xml:space="preserve">
+    <value>Katmana ekle</value>
+  </data>
+  <data name="layerSettings_import_adding" xml:space="preserve">
+    <value>Detaylar ekleniyor…</value>
+  </data>
+  <data name="layerSettings_import_addedNote" xml:space="preserve">
+    <value>Katmana {0} detay eklendi ve henüz kaydedilmedi.</value>
+  </data>
+  <data name="layerSettings_import_addedHint" xml:space="preserve">
+    <value>Kaydet, katmanın kaydedilmemiş tüm değişikliklerini saklar. Eklenen detaylar «{0}» sekmesinde de listelenir.</value>
+  </data>
+  <data name="layerSettings_import_undo" xml:space="preserve">
+    <value>İçe aktarmayı geri al</value>
+  </data>
+  <data name="layerSettings_import_addFailed" xml:space="preserve">
+    <value>Detaylar eklenemedi:</value>
+  </data>
 </root>
