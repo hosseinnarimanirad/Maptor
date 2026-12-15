@@ -164,6 +164,17 @@ public class Field
             });
         }
 
+        // the key leads, wherever the type declares it (a base class's properties come last in reflection),
+        // so a table or a details list opens with the feature's id
+        var keyIndex = fields.FindIndex(f => string.Equals(f.Name, "Id", StringComparison.OrdinalIgnoreCase));
+
+        if (keyIndex > 0)
+        {
+            var key = fields[keyIndex];
+            fields.RemoveAt(keyIndex);
+            fields.Insert(0, key);
+        }
+
         return fields;
     }
 

@@ -77,6 +77,28 @@ public class FieldDataTypeTest
         Assert.Equal(expected, FieldDataTypes.FromClrType(type));
     }
 
+    private class KeyedBase
+    {
+        public int Id { get; set; }
+
+        public string? Note { get; set; }
+    }
+
+    private class Valve : KeyedBase
+    {
+        public string? Name { get; set; }
+
+        public double? Size { get; set; }
+    }
+
+    [Fact]
+    public void GetFields_PutsTheKeyFirst_AlsoWhenABaseClassDeclaresIt()
+    {
+        var names = Field.GetFields<Valve>().Select(f => f.Name).ToList();
+
+        Assert.Equal(new[] { "Id", "Name", "Size", "Note" }, names);
+    }
+
     [Fact]
     public void GetFields_FillsDataTypeFromThePropertyTypes()
     {
