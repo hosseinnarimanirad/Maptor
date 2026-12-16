@@ -5692,7 +5692,13 @@
   <data name="layerSettings_import_addFailed" xml:space="preserve">
     <value>फ़ीचर जोड़े नहीं जा सके:</value>
   </data>
-  <data name="sketchBar_advancedTools_toggle" xml:space="preserve">
-    <value>उन्नत उपकरण</value>
+  <data name="settings_editingHeader" xml:space="preserve">
+    <value>संपादन</value>
+  </data>
+  <data name="settings_editing_advancedTools" xml:space="preserve">
+    <value>उन्नत संपादन उपकरण</value>
+  </data>
+  <data name="settings_editing_advancedToolsHint" xml:space="preserve">
+    <value>विभाजन, काटना, आकार बदलना, ट्रेस, ज्यामिति विवरण और अन्य उन्नत उपकरण। स्नैपिंग हमेशा उपलब्ध रहती है।</value>
   </data>
 </root>

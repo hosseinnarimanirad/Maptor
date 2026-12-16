@@ -5692,7 +5692,13 @@
   <data name="layerSettings_import_addFailed" xml:space="preserve">
     <value>Detaylar eklenemedi:</value>
   </data>
-  <data name="sketchBar_advancedTools_toggle" xml:space="preserve">
-    <value>Gelişmiş araçlar</value>
+  <data name="settings_editingHeader" xml:space="preserve">
+    <value>Düzenleme</value>
+  </data>
+  <data name="settings_editing_advancedTools" xml:space="preserve">
+    <value>Gelişmiş düzenleme araçları</value>
+  </data>
+  <data name="settings_editing_advancedToolsHint" xml:space="preserve">
+    <value>Bölme, kesme, yeniden şekillendirme, izleme, geometri ayrıntıları ve diğer gelişmiş araçlar. Yapıştırma her zaman kullanılabilir.</value>
   </data>
 </root>

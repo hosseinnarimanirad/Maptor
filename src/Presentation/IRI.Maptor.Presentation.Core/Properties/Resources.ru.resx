@@ -5692,7 +5692,13 @@
   <data name="layerSettings_import_addFailed" xml:space="preserve">
     <value>Не удалось добавить объекты:</value>
   </data>
-  <data name="sketchBar_advancedTools_toggle" xml:space="preserve">
-    <value>Расширенные инструменты</value>
+  <data name="settings_editingHeader" xml:space="preserve">
+    <value>Редактирование</value>
+  </data>
+  <data name="settings_editing_advancedTools" xml:space="preserve">
+    <value>Расширенные инструменты редактирования</value>
+  </data>
+  <data name="settings_editing_advancedToolsHint" xml:space="preserve">
+    <value>Разделение, вырезание, изменение формы, трассировка, сведения о геометрии и другие расширенные инструменты. Привязка доступна всегда.</value>
   </data>
 </root>

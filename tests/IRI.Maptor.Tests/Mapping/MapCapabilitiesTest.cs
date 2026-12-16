@@ -233,23 +233,20 @@ public class MapCapabilitiesTest
             Settle();
             Assert.Equal(Visibility.Visible, button.Visibility);
 
-            // the switch between the two interfaces: on is advanced
+            // the user's choice between the two interfaces (made in the application's settings window)
             map.InitializeSettings(null, null, new MapSettings(), null);
             Settle();
 
-            var toggle = (System.Windows.Controls.Primitives.ToggleButton)sketchBar.FindName("advancedToolsToggle");
             var trace = (FrameworkElement)sketchBar.FindName("traceToggle");
             var advancedTools = new[] { "offset", "rotateShape", "copyShape", "partsTools" }.Select(n => (FrameworkElement)sketchBar.FindName(n)).ToList();
             var move = (FrameworkElement)sketchBar.FindName("moveShape");
 
-            Assert.True(toggle.IsChecked);
             Assert.Equal(Visibility.Visible, trace.Visibility);
             Assert.All(advancedTools, t => Assert.Equal(Visibility.Visible, t.Visibility));
 
-            toggle.IsChecked = false;
+            map.MapSettings.IsSimpleMode = true;
             Settle();
 
-            Assert.True(map.MapSettings.IsSimpleMode);
             Assert.Equal(Visibility.Collapsed, button.Visibility);
             Assert.Equal(Visibility.Collapsed, trace.Visibility);
             Assert.All(advancedTools, t => Assert.Equal(Visibility.Collapsed, t.Visibility));
@@ -258,7 +255,6 @@ public class MapCapabilitiesTest
             map.MapSettings.IsSimpleMode = false;
             Settle();
 
-            Assert.True(toggle.IsChecked);
             Assert.Equal(Visibility.Visible, button.Visibility);
             Assert.Equal(Visibility.Visible, trace.Visibility);
         });

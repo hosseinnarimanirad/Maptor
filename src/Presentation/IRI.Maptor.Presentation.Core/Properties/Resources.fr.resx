@@ -5692,7 +5692,13 @@
   <data name="layerSettings_import_addFailed" xml:space="preserve">
     <value>Les entités n'ont pas pu être ajoutées :</value>
   </data>
-  <data name="sketchBar_advancedTools_toggle" xml:space="preserve">
-    <value>Outils avancés</value>
+  <data name="settings_editingHeader" xml:space="preserve">
+    <value>Édition</value>
+  </data>
+  <data name="settings_editing_advancedTools" xml:space="preserve">
+    <value>Outils d'édition avancés</value>
+  </data>
+  <data name="settings_editing_advancedToolsHint" xml:space="preserve">
+    <value>Scinder, découper, remodeler, tracer, détails de la géométrie et autres outils avancés. L'accrochage reste toujours disponible.</value>
   </data>
 </root>

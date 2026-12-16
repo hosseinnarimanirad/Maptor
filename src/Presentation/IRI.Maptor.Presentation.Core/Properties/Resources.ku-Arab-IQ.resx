@@ -5692,7 +5692,13 @@
   <data name="layerSettings_import_addFailed" xml:space="preserve">
     <value>تایبەتمەندییەکان زیاد نەکران:</value>
   </data>
-  <data name="sketchBar_advancedTools_toggle" xml:space="preserve">
-    <value>ئامرازە پێشکەوتووەکان</value>
+  <data name="settings_editingHeader" xml:space="preserve">
+    <value>دەستکاری</value>
+  </data>
+  <data name="settings_editing_advancedTools" xml:space="preserve">
+    <value>ئامرازە پێشکەوتووەکانی دەستکاری</value>
+  </data>
+  <data name="settings_editing_advancedToolsHint" xml:space="preserve">
+    <value>دابەشکردن، بڕین، گۆڕینی شێوە، شوێنهەڵگرتن، وردەکاریی ئەندازە و ئامرازە پێشکەوتووەکانی تر. لکاندن هەمیشە بەردەستە.</value>
   </data>
 </root>

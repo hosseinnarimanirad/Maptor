@@ -5692,7 +5692,13 @@
   <data name="layerSettings_import_addFailed" xml:space="preserve">
     <value>Não foi possível adicionar os elementos:</value>
   </data>
-  <data name="sketchBar_advancedTools_toggle" xml:space="preserve">
-    <value>Ferramentas avançadas</value>
+  <data name="settings_editingHeader" xml:space="preserve">
+    <value>Edição</value>
+  </data>
+  <data name="settings_editing_advancedTools" xml:space="preserve">
+    <value>Ferramentas de edição avançadas</value>
+  </data>
+  <data name="settings_editing_advancedToolsHint" xml:space="preserve">
+    <value>Dividir, cortar, remodelar, traçar, detalhes da geometria e outras ferramentas avançadas. O encaixe está sempre disponível.</value>
   </data>
 </root>

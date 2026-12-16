@@ -10294,11 +10294,29 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Advanced tools.
+        ///   Looks up a localized string similar to Editing.
         /// </summary>
-        public static string sketchBar_advancedTools_toggle {
+        public static string settings_editingHeader {
             get {
-                return ResourceManager.GetString("sketchBar_advancedTools_toggle", resourceCulture);
+                return ResourceManager.GetString("settings_editingHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Advanced editing tools.
+        /// </summary>
+        public static string settings_editing_advancedTools {
+            get {
+                return ResourceManager.GetString("settings_editing_advancedTools", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Split, cut, reshape, trace, geometry details and other advanced tools. Snapping is always available..
+        /// </summary>
+        public static string settings_editing_advancedToolsHint {
+            get {
+                return ResourceManager.GetString("settings_editing_advancedToolsHint", resourceCulture);
             }
         }
         

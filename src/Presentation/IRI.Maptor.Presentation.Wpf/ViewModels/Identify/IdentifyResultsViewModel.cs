@@ -124,8 +124,9 @@ public class IdentifyResultsViewModel : Notifier
 
     /// <summary>
     /// Replace the results. Called on first open and on every later identify click.
-    /// Pairs whose layer is null or whose set holds no feature are skipped. Drawing items under
-    /// the click, if any, go into one drawings group after every data layer.
+    /// Pairs whose layer is null or whose set holds no feature are skipped. Data layers are ordered by
+    /// <see cref="OrderForDisplay"/>. Drawing items under the click, if any, go into one drawings group after
+    /// every data layer.
     /// </summary>
     public void Update(
         Point? location,
@@ -138,13 +139,18 @@ public class IdentifyResultsViewModel : Notifier
 
         if (results is not null)
         {
+            var nodes = new List<IdentifyLayerNode>();
+
             foreach (var (layer, hits) in results)
             {
                 if (layer is null || hits?.Features is null || hits.Features.Count == 0)
                     continue;
 
-                var node = new IdentifyLayerNode(layer, hits);
+                nodes.Add(new IdentifyLayerNode(layer, hits));
+            }
 
+            foreach (var node in OrderForDisplay(nodes))
+            {
                 AttachNode(node);
 
                 Layers.Add(node);
@@ -172,6 +178,24 @@ public class IdentifyResultsViewModel : Notifier
         RaiseResultProperties();
 
         SelectedNode = Layers.FirstOrDefault()?.Features.FirstOrDefault();
+    }
+
+    /// <summary>
+    /// The order of the data layers in the results: point layers, then line layers, then polygon layers, each by
+    /// name (decided 2026-12-16); a layer of another kind (none, mixed) comes after them. The shape is the one the
+    /// tree draws (<see cref="IdentifyLayerNode.SymbolMode"/>), so the order matches the icons.
+    /// </summary>
+    public static IEnumerable<IdentifyLayerNode> OrderForDisplay(IEnumerable<IdentifyLayerNode> nodes)
+    {
+        return nodes
+            .OrderBy(n => n.SymbolMode switch
+            {
+                SpatialModelMode.Point => 0,
+                SpatialModelMode.Polyline => 1,
+                SpatialModelMode.Polygon => 2,
+                _ => 3
+            })
+            .ThenBy(n => n.LayerName, StringComparer.CurrentCulture);
     }
 
     /// <summary>Drop every result (the host calls this when the window closes).</summary>

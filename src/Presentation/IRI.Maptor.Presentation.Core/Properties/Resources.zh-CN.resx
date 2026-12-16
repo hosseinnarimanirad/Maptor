@@ -5692,7 +5692,13 @@
   <data name="layerSettings_import_addFailed" xml:space="preserve">
     <value>无法添加要素：</value>
   </data>
-  <data name="sketchBar_advancedTools_toggle" xml:space="preserve">
-    <value>高级工具</value>
+  <data name="settings_editingHeader" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="settings_editing_advancedTools" xml:space="preserve">
+    <value>高级编辑工具</value>
+  </data>
+  <data name="settings_editing_advancedToolsHint" xml:space="preserve">
+    <value>拆分、裁剪、重塑、追踪、几何详情及其他高级工具。捕捉始终可用。</value>
   </data>
 </root>

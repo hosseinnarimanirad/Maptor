@@ -5751,7 +5751,13 @@
   <data name="layerSettings_import_addFailed" xml:space="preserve">
     <value>افزودن عارضه‌ها انجام نشد:</value>
   </data>
-  <data name="sketchBar_advancedTools_toggle" xml:space="preserve">
-    <value>ابزارهای پیشرفته</value>
+  <data name="settings_editingHeader" xml:space="preserve">
+    <value>ویرایش</value>
+  </data>
+  <data name="settings_editing_advancedTools" xml:space="preserve">
+    <value>ابزارهای پیشرفتهٔ ویرایش</value>
+  </data>
+  <data name="settings_editing_advancedToolsHint" xml:space="preserve">
+    <value>تقسیم، برش، تغییر شکل، ردگیری، جزئیات هندسه و دیگر ابزارهای پیشرفته. چسبیدن همیشه در دسترس است.</value>
   </data>
 </root>

@@ -5692,7 +5692,13 @@
   <data name="layerSettings_import_addFailed" xml:space="preserve">
     <value>Impossibile aggiungere le feature:</value>
   </data>
-  <data name="sketchBar_advancedTools_toggle" xml:space="preserve">
-    <value>Strumenti avanzati</value>
+  <data name="settings_editingHeader" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="settings_editing_advancedTools" xml:space="preserve">
+    <value>Strumenti di modifica avanzati</value>
+  </data>
+  <data name="settings_editing_advancedToolsHint" xml:space="preserve">
+    <value>Dividi, taglia, rimodella, traccia, dettagli della geometria e altri strumenti avanzati. Lo snap è sempre disponibile.</value>
   </data>
 </root>
