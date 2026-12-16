@@ -86,7 +86,7 @@ public class MapCapabilitiesTest
     }
 
     [Fact]
-    public void SketchBarButton_FollowsTheOptionAndTheCapability()
+    public void SketchBarButton_FollowsTheEditAndTheCapability()
     {
         WpfTestHost.Run(() =>
         {
@@ -103,9 +103,8 @@ public class MapCapabilitiesTest
 
             var map = new TestMap();
 
-            var options = EditableFeatureLayerOptions.CreateDefaultForEditing(false, false);
-
-            map.SketchBar.Options = options;
+            // no options yet (nothing is being edited): the bindings must not fail
+            map.SketchBar.Options = null!;
 
             var sketchBar = new SketchBarView { DataContext = map };
 
@@ -115,12 +114,16 @@ public class MapCapabilitiesTest
 
             void Settle() => Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
 
-            // the tool does not offer them (the default of the options)
             Settle();
             Assert.Equal(Visibility.Collapsed, button.Visibility);
 
-            // offered by the tool, and no rule: shown
-            options.IsGeometryDetailsAvailable = true;
+            // editing a measurement: never
+            map.SketchBar.Options = EditableFeatureLayerOptions.CreateDefaultForEditingMeasure(false, false);
+            Settle();
+            Assert.Equal(Visibility.Collapsed, button.Visibility);
+
+            // an ordinary edit, and no rule: shown
+            map.SketchBar.Options = EditableFeatureLayerOptions.CreateDefaultForEditing(false, false);
             Settle();
             Assert.Equal(Visibility.Visible, button.Visibility);
 

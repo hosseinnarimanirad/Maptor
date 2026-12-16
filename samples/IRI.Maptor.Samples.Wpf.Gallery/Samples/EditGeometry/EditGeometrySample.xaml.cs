@@ -62,8 +62,7 @@ public partial class EditGeometrySample : UserControl
             GeneralSettings.Default);
 
         // an edit starts without measure values (the ruler button of its bar turns them on); its bar has the
-        // button that opens the geometry details
-        presenter.MapSettings.EditingOptions.IsGeometryDetailsAvailable = true;
+        // button that opens the geometry details (allowed: the gallery gives no capability rule)
 
         // Connects the MapViewer to the view model and wires the default dialogs to the owner window.
         await MapInitializationHelper.InitializeMapAsync(map, Window.GetWindow(this)!, presenter);

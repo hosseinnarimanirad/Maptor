@@ -182,18 +182,6 @@ public class EditableFeatureLayerOptions : Notifier
     }
 
 
-    private bool _isGeometryDetailsAvailable;
-    public bool IsGeometryDetailsAvailable
-    {
-        get { return _isGeometryDetailsAvailable; }
-        set
-        {
-            _isGeometryDetailsAvailable = value;
-            RaisePropertyChanged();
-        }
-    }
-
-
     private bool _showAdvancedOptions = true;
     public bool ShowAdvancedOptions
     {
@@ -297,7 +285,6 @@ public class EditableFeatureLayerOptions : Notifier
 
             IsManualInputAvailable = isManualInputAvailable,
             IsMultiPartSupportAvailable = isMultipartSupportAvailable,
-            IsGeometryDetailsAvailable = false,
 
             ShowAdvancedOptions = showAdvancedOptions,
 
@@ -326,7 +313,6 @@ public class EditableFeatureLayerOptions : Notifier
 
             IsManualInputAvailable = isManualInputAvailable,
             IsMultiPartSupportAvailable = isMultipartSupportAvailable,
-            IsGeometryDetailsAvailable = false,
 
             ShowAdvancedOptions = showAdvancedOptions,
 
@@ -358,7 +344,6 @@ public class EditableFeatureLayerOptions : Notifier
 
             IsManualInputAvailable = isManualInputAvailable,
             IsMultiPartSupportAvailable = isMultipartSupportAvailable,
-            IsGeometryDetailsAvailable = false,
 
             ShowAdvancedOptions = showAdvancedOptions,
 
@@ -387,7 +372,6 @@ public class EditableFeatureLayerOptions : Notifier
 
             IsManualInputAvailable = isManualInputAvailable,
             IsMultiPartSupportAvailable = isMultipartSupportAvailable,
-            IsGeometryDetailsAvailable = false,
 
 
             ShowAdvancedOptions = showAdvancedOptions,
