@@ -4546,7 +4546,8 @@ public partial class MapViewer : NotifiableUserControl
             return fromStart > 0 && fromStart < total ? WebMercatorLinePosition.At(LineOf(request.WholeLine), fromStart) : null;
         }
 
-        var box = new PositionBox(layer.CanSplitAt(vertex), canUseWholeLine: whole is not null, Total, Current);
+        // the split from the box is one of the advanced edit tools
+        var box = new PositionBox(layer.OffersAdvancedTools && layer.CanSplitAt(vertex), canUseWholeLine: whole is not null, Total, Current);
 
         // the piece that is measured: from the end the distance is taken from, along the line, to the place
         box.Changed = request =>

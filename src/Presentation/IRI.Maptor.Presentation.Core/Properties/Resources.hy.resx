@@ -5692,4 +5692,7 @@
   <data name="layerSettings_import_addFailed" xml:space="preserve">
     <value>Օբյեկտները չհաջողվեց ավելացնել՝</value>
   </data>
+  <data name="sketchBar_advancedTools_toggle" xml:space="preserve">
+    <value>Ընդլայնված գործիքներ</value>
+  </data>
 </root>

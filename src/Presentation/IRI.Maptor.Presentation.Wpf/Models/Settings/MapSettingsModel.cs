@@ -391,6 +391,16 @@ public class MapSettingsModel : Notifier, IMapSettings
 
     #endregion
 
+    public bool IsSimpleMode
+    {
+        get => _settings.IsSimpleMode;
+        set
+        {
+            _settings.IsSimpleMode = value;
+            RaisePropertyChanged();
+        }
+    }
+
     public MapSettingsModel(IMapSettings settings/*, Action<bool> fireIsMouseWheelZoomEnabledChanged, Action<bool> fireIsDoubleClickZoomEnabledChanged*/)
     {
         this._settings = settings;

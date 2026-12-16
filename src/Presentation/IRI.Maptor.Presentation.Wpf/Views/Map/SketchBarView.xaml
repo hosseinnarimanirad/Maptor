@@ -299,8 +299,19 @@
                             setting, kept between sessions; it works with snapping off too, so it is not tied to the magnet.-->
                         <ToggleButton x:Name="traceToggle" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.PanelGhost}" Width="24" Height="24" Margin="2,0,0,0"
                                       IsChecked="{Binding MapSettings.Snapping_Trace, Mode=TwoWay}"
+                                      Visibility="{Binding Capabilities[Trace], Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}"
                                       ToolTip="{Binding [sketchBar_trace_toggle], Source={StaticResource Localization}}">
                             <iconPacks:PackIconMaterial Kind="VectorPolyline" Width="14" Height="14" Margin="0"
+                                                        Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                        </ToggleButton>
+
+                        <!--the user's choice between the simple and the advanced interface (a map setting, kept between
+                            sessions): off leaves out geometry details, the advanced edit tools and trace. Snapping and
+                            the guides stay in both.-->
+                        <ToggleButton x:Name="advancedToolsToggle" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.PanelGhost}" Width="24" Height="24" Margin="2,0,0,0"
+                                      IsChecked="{Binding MapSettings.IsSimpleMode, Mode=TwoWay, Converter={StaticResource notConverter}}"
+                                      ToolTip="{Binding [sketchBar_advancedTools_toggle], Source={StaticResource Localization}}">
+                            <iconPacks:PackIconMaterial Kind="ToolboxOutline" Width="14" Height="14" Margin="0"
                                                         Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
                         </ToggleButton>
                     </StackPanel>
@@ -700,7 +711,8 @@
                                 (EditableFeatureLayer.Offset.cs)-->
                             <Button x:Name="offset" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="6,0,0,0"
                                     Content="{Binding [mapPanel_currentPart_offset], Source={StaticResource Localization}}"
-                                    Command="{Binding OffsetCommand}"/>
+                                    Command="{Binding OffsetCommand}"
+                                    Visibility="{Binding DataContext.Capabilities[AdvancedEditTools], ElementName=root, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}"/>
                         </StackPanel>
 
                         <!--the whole shape moved, turned or copied: the pointer says where (EditableFeatureLayer.Transform.cs)-->
@@ -711,13 +723,17 @@
                                     Command="{Binding MoveCommand}"/>
                             <Button x:Name="rotateShape" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="6,0,0,0"
                                     Content="{Binding [mapPanel_edit_rotate], Source={StaticResource Localization}}"
-                                    Command="{Binding RotateCommand}"/>
+                                    Command="{Binding RotateCommand}"
+                                    Visibility="{Binding DataContext.Capabilities[AdvancedEditTools], ElementName=root, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}"/>
                             <Button x:Name="copyShape" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="6,0,0,0"
                                     Content="{Binding [mapPanel_currentPart_copy], Source={StaticResource Localization}}"
-                                    Command="{Binding CopyCommand}"/>
+                                    Command="{Binding CopyCommand}"
+                                    Visibility="{Binding DataContext.Capabilities[AdvancedEditTools], ElementName=root, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}"/>
                         </StackPanel>
 
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,2">
+                        <!--parts made features and joined again: with the advanced edit tools only-->
+                        <StackPanel x:Name="partsTools" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,2"
+                                    Visibility="{Binding DataContext.Capabilities[AdvancedEditTools], ElementName=root, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}">
                             <Button x:Name="separateAllParts" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
                                     Content="{Binding [mapPanel_currentPart_eachPartFeature], Source={StaticResource Localization}}"
                                     Command="{Binding SeparateAllPartsCommand}"

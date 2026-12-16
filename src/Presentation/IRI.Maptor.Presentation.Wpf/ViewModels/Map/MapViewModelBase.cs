@@ -347,6 +347,8 @@ public abstract class MapViewModelBase : ViewModelBase
                 _currentEditingLayer.RequestGetCoordinateDisplayMode = () => this.SketchBar.SpatialReference;
 
                 _currentEditingLayer.RequestGetMapSettings = () => this.MapSettings;
+
+                _currentEditingLayer.RequestHasCapability = this.Capabilities.Has;
             }
 
         }
@@ -355,9 +357,10 @@ public abstract class MapViewModelBase : ViewModelBase
 
     /// <summary>
     /// What the map's own user interface may offer the current user. Everything, until the application gives its
-    /// rule (<see cref="MapCapabilities.SetRule"/>): the map itself knows no users or permissions.
+    /// rule (<see cref="MapCapabilities.SetRule"/>): the map itself knows no users or permissions. The user's
+    /// simple interface (<see cref="IMapSettings.IsSimpleMode"/>) leaves the advanced ones out.
     /// </summary>
-    public MapCapabilities Capabilities { get; } = new();
+    public MapCapabilities Capabilities { get; }
 
     private GeometryDetailsViewModel _currentGeometryDetails;
 
@@ -1386,6 +1389,9 @@ public abstract class MapViewModelBase : ViewModelBase
 
     public MapViewModelBase()
     {
+        // asked every time: the settings object is replaced when the application loads its saved settings
+        Capabilities = new MapCapabilities(() => MapSettings?.IsSimpleMode == true);
+
         //HttpClient?.ConfigHttpClient(null);
 
         _drawingItems.CollectionChanged += (sender, e) =>
@@ -1478,7 +1484,14 @@ public abstract class MapViewModelBase : ViewModelBase
             // How the grids are drawn.
             if (e.PropertyName?.StartsWith("Grid_", StringComparison.Ordinal) == true && ReferenceEquals(sender, this.MapSettings))
                 MapGrids.ApplySettings(this.MapSettings);
+
+            // The simple interface leaves the advanced capabilities out.
+            if (e.PropertyName == nameof(IMapSettings.IsSimpleMode) && ReferenceEquals(sender, this.MapSettings))
+                Capabilities.Refresh();
         };
+
+        // these settings may bring another interface mode
+        Capabilities.Refresh();
 
         MapGrids.ApplySettings(this.MapSettings);
 

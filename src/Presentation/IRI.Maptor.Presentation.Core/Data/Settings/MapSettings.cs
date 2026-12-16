@@ -75,6 +75,9 @@ public class MapSettings : IMapSettings
 
     public bool Snapping_ShowCursorBox { get; set; } = true;
 
+    // advanced by default, so settings saved before this choice existed keep every tool
+    public bool IsSimpleMode { get; set; }
+
 
     public static MapSettings Default = new MapSettings();
 }

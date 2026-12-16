@@ -67,6 +67,25 @@ public sealed class EditMenuItem
     /// A group that only opens (as "More"): a click shows its actions instead of running one, so it has no default.
     /// </summary>
     public bool OpensOnClick { get; init; }
+
+    /// <summary>
+    /// An action beyond the everyday ones (split, cut, reshape, trim and extend, join, offset, rotate, copy): left
+    /// out where the advanced edit tools are not offered (<see cref="EditMenuFilter"/>).
+    /// </summary>
+    public bool IsAdvanced { get; init; }
+
+    /// <summary>The same group with other actions in it.</summary>
+    public EditMenuItem WithChildren(IReadOnlyList<EditMenuItem> children)
+        => new(Text, Icon, children)
+        {
+            Id = Id,
+            IsDanger = IsDanger,
+            StartsGroup = StartsGroup,
+            Priority = Priority,
+            Slot = Slot,
+            OpensOnClick = OpensOnClick,
+            IsAdvanced = IsAdvanced,
+        };
 }
 
 /// <summary>

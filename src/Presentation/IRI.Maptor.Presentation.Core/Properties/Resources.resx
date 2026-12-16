@@ -5843,4 +5843,7 @@
   <data name="layerSettings_import_addFailed" xml:space="preserve">
     <value>The features could not be added:</value>
   </data>
+  <data name="sketchBar_advancedTools_toggle" xml:space="preserve">
+    <value>Advanced tools</value>
+  </data>
 </root>

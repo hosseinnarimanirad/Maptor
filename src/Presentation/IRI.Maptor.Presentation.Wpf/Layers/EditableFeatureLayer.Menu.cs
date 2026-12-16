@@ -78,17 +78,17 @@ public partial class EditableFeatureLayer
 
         // where two parts meet end to end: join them (on the ring, under "More")
         var join = CanJoinAt(locateable)
-            ? new EditMenuItem(Texts.mapPanel_edit_joinHere, EditIcons.JoinHere, () => TryJoinAt(locateable)) { Id = "edit.join.here", Priority = ActionPriority + 1 }
+            ? new EditMenuItem(Texts.mapPanel_edit_joinHere, EditIcons.JoinHere, () => TryJoinAt(locateable)) { Id = "edit.join.here", Priority = ActionPriority + 1, IsAdvanced = true }
             : null;
 
         if (join is not null && !IsRingMenu)
             items.Add(join);
 
         if (extension is not null)
-            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_extendToEdge, Icon(PackIconMaterialKind.RayStartArrow), () => TryExtendToEdge(locateable, extension)) { Priority = ActionPriority });
+            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_extendToEdge, Icon(PackIconMaterialKind.RayStartArrow), () => TryExtendToEdge(locateable, extension)) { Priority = ActionPriority, IsAdvanced = true });
 
         var positionOnLine = !isLineEnd && IsOnStraightLine(locateable) && RequestPositionOnLine is { } position
-            ? new EditMenuItem(Texts.mapPanel_currentPoint_positionOnLine, Icon(PackIconMaterialKind.Ruler), () => position(locateable)) { Id = "edit.position.line", Priority = ActionPriority }
+            ? new EditMenuItem(Texts.mapPanel_currentPoint_positionOnLine, Icon(PackIconMaterialKind.Ruler), () => position(locateable)) { Id = "edit.position.line", Priority = ActionPriority, IsAdvanced = true }
             : null;
 
         if (positionOnLine is not null && !IsRingMenu)
@@ -153,6 +153,10 @@ public partial class EditableFeatureLayer
 
             if (positionOnLine is not null)
                 more.Add(positionOnLine);
+
+            // before the room is counted: what is not offered takes no place
+            items = Offered(items);
+            more = Offered(more);
 
             // The coordinates have buttons of their own while the ring has room for all. When it has not (move and
             // rotate took two places), they go under "More" with the rest, so the ring keeps one "More" and never
@@ -220,7 +224,7 @@ public partial class EditableFeatureLayer
                 items.Add(SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(edge, intoFeatures))));
 
             if (trim is not null)
-                items.Add(new EditMenuItem(Texts.mapPanel_edit_trimToEdge, Icon(PackIconMaterialKind.ContentCut), () => TryTrimToEdge(edge, trim)) { Priority = ActionPriority });
+                items.Add(new EditMenuItem(Texts.mapPanel_edit_trimToEdge, Icon(PackIconMaterialKind.ContentCut), () => TryTrimToEdge(edge, trim)) { Priority = ActionPriority, IsAdvanced = true });
 
             // a polygon is cut with a line drawn from here (EditableFeatureLayer.Shapes.cs), into parts or features
             if (CanCutPolygons)
@@ -244,12 +248,12 @@ public partial class EditableFeatureLayer
                 var offsets = new List<EditMenuItem>();
 
                 if (CanOffsetCopyIntoParts)
-                    offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopy, Icon(PackIconMaterialKind.ContentDuplicate), () => BeginEditSketch(EditSketchKind.OffsetCopy, edge.Point)) { Id = "edit.offset.copy" });
+                    offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopy, Icon(PackIconMaterialKind.ContentDuplicate), () => BeginEditSketch(EditSketchKind.OffsetCopy, edge.Point)) { Id = "edit.offset.copy", IsAdvanced = true });
 
                 if (CanOffsetCopyIntoFeatures)
-                    offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopyIntoFeatures, EditIcons.SplitIntoFeatures, () => BeginEditSketch(EditSketchKind.OffsetCopyIntoFeatures, edge.Point)) { Id = "edit.offset.copyFeature" });
+                    offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopyIntoFeatures, EditIcons.SplitIntoFeatures, () => BeginEditSketch(EditSketchKind.OffsetCopyIntoFeatures, edge.Point)) { Id = "edit.offset.copyFeature", IsAdvanced = true });
 
-                offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offset, Icon(PackIconMaterialKind.ArrowExpandHorizontal), () => BeginEditSketch(EditSketchKind.OffsetMove, edge.Point)) { Id = "edit.offset.move" });
+                offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offset, Icon(PackIconMaterialKind.ArrowExpandHorizontal), () => BeginEditSketch(EditSketchKind.OffsetMove, edge.Point)) { Id = "edit.offset.move", IsAdvanced = true });
 
                 if (IsRingMenu)
                 {
@@ -279,6 +283,8 @@ public partial class EditableFeatureLayer
                 });
             }
         }
+
+        items = Offered(items);
 
         if (IsRingMenu && items.Count == 0)
             return false;
@@ -326,6 +332,7 @@ public partial class EditableFeatureLayer
         {
             Id = "edit.split",
             Priority = ActionPriority,
+            IsAdvanced = true,
         };
 
     // "cut polygon" groups its two ways, as "split here" does: the pieces stay parts of one feature, or become features
@@ -339,6 +346,7 @@ public partial class EditableFeatureLayer
             Id = "edit.cut",
             Priority = ActionPriority + 1,
             Slot = RingSlot.Top,
+            IsAdvanced = true,
         };
 
     // "move" groups the move and the two copies, as "split here" groups its two ways: a click on the ring runs the one
@@ -348,11 +356,11 @@ public partial class EditableFeatureLayer
         var kinds = new List<EditMenuItem>
         {
             new(Texts.mapPanel_edit_move, Icon(PackIconMaterialKind.CursorMove), () => BeginEditSketch(EditSketchKind.Move, start)) { Id = "edit.move.move" },
-            new(Texts.mapPanel_edit_copyAsPart, Icon(PackIconMaterialKind.ContentDuplicate), () => BeginEditSketch(EditSketchKind.Copy, start)) { Id = "edit.move.copyPart" },
+            new(Texts.mapPanel_edit_copyAsPart, Icon(PackIconMaterialKind.ContentDuplicate), () => BeginEditSketch(EditSketchKind.Copy, start)) { Id = "edit.move.copyPart", IsAdvanced = true },
         };
 
         if (CanCopyIntoFeatures)
-            kinds.Add(new EditMenuItem(Texts.mapPanel_edit_copyAsFeature, EditIcons.SplitIntoFeatures, () => BeginEditSketch(EditSketchKind.CopyIntoFeatures, start)) { Id = "edit.move.copyFeature" });
+            kinds.Add(new EditMenuItem(Texts.mapPanel_edit_copyAsFeature, EditIcons.SplitIntoFeatures, () => BeginEditSketch(EditSketchKind.CopyIntoFeatures, start)) { Id = "edit.move.copyFeature", IsAdvanced = true });
 
         return new EditMenuItem(Texts.mapPanel_edit_move, Icon(PackIconMaterialKind.CursorMove), kinds)
         {
@@ -373,6 +381,7 @@ public partial class EditableFeatureLayer
             Id = "edit.rotate",
             Priority = ActionPriority - 1,
             Slot = RingSlot.UpperLeft,
+            IsAdvanced = true,
         };
 
     // a new stretch of the line or the outline, drawn from here
@@ -382,11 +391,16 @@ public partial class EditableFeatureLayer
             Id = "edit.reshape",
             Priority = ActionPriority,
             Slot = RingSlot.UpperRight,
+            IsAdvanced = true,
         };
+
+    // the actions offered now: all of them, or without the advanced ones (the simple interface, the application's rule)
+    private List<EditMenuItem> Offered(List<EditMenuItem> items)
+        => OffersAdvancedTools ? items : EditMenuFilter.WithoutAdvanced(items);
 
     private void ShowMenu(List<EditMenuItem> items, MouseButtonEventArgs e, bool withFinish, System.Windows.Point? anchor, bool marksPlace)
     {
-        var menu = new EditMenu(items)
+        var menu = new EditMenu(Offered(items))
         {
             Kind = Options.EditMenuKind,
             Anchor = anchor,

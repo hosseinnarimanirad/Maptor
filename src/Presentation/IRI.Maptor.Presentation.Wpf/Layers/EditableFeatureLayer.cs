@@ -235,6 +235,15 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
 
     public Func<IMapSettings>? RequestGetMapSettings;
 
+    /// <summary>Whether the map offers a capability now (<see cref="MapCapabilities.Has"/>); none: everything.</summary>
+    public Func<MapCapability, bool>? RequestHasCapability;
+
+    /// <summary>
+    /// Whether the edit tools beyond the everyday ones are offered (<see cref="MapCapability.AdvancedEditTools"/>):
+    /// not in the simple interface, and not when the application's rule says no.
+    /// </summary>
+    public bool OffersAdvancedTools => RequestHasCapability?.Invoke(MapCapability.AdvancedEditTools) ?? true;
+
     #endregion
 
 
@@ -3382,6 +3391,7 @@ public partial class EditableFeatureLayer : SymbolizableLayer, IDisposable
                 this.RequestFinishEditing = null;
                 this.RequestGetCoordinateDisplayMode = null;
                 this.RequestGetMapSettings = null;
+                this.RequestHasCapability = null;
                 this.RequestMoveLayerDown = null;
                 this.RequestMoveLayerUp = null;
                 this.RequestRefresh = null;

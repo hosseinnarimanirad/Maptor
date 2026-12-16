@@ -10294,6 +10294,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Advanced tools.
+        /// </summary>
+        public static string sketchBar_advancedTools_toggle {
+            get {
+                return ResourceManager.GetString("sketchBar_advancedTools_toggle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Trace along edges, other way, straight.
         /// </summary>
         public static string sketchBar_snapping_tipTrace {

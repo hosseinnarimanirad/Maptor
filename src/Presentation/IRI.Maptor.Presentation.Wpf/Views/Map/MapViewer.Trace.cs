@@ -6,6 +6,7 @@ using System.Windows.Input;
 
 using IRI.Maptor.Extensions;
 using IRI.Maptor.Presentation.Core.Localization;
+using IRI.Maptor.Presentation.Wpf.Models;
 using IRI.Maptor.Presentation.Wpf.Snapping;
 
 using sb = IRI.Maptor.Core.Common.Primitives;
@@ -32,7 +33,10 @@ public partial class MapViewer
     // half a pixel: ends of edges this close are one point
     private const double TraceJoinPixels = 0.5;
 
-    private bool IsTraceOn => _presenter?.MapSettings?.Snapping_Trace ?? false;
+    // the setting, where trace is offered at all (not in the simple interface, not against the application's rule)
+    private bool IsTraceOn => IsTraceOffered && (_presenter?.MapSettings?.Snapping_Trace ?? false);
+
+    private bool IsTraceOffered => _presenter?.Capabilities.Has(MapCapability.Trace) ?? true;
 
     /// <summary>The way a click would trace now, both ends included (Web Mercator), or null; for tests.</summary>
     public IReadOnlyList<sb.Point>? TraceWayOnMap => _traceWay;
@@ -272,7 +276,7 @@ public partial class MapViewer
     /// <summary>T switches Trace on and off; Tab, while a way is shown, takes the other way round. True when the key was used.</summary>
     private bool HandleTraceKey(Key key)
     {
-        if (_drawPhaseGesture is null || _presenter?.MapSettings is not { } settings)
+        if (_drawPhaseGesture is null || _presenter?.MapSettings is not { } settings || !IsTraceOffered)
             return false;
 
         switch (key)

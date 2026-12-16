@@ -9,4 +9,13 @@ public enum MapCapability
 {
     /// <summary>The geometry details (coordinate grid, parts, tools) of the geometry being edited or drawn.</summary>
     GeometryDetails = 1,
+
+    /// <summary>
+    /// The edit tools beyond moving, adding and deleting vertices and parts: split, cut, reshape, trim and extend,
+    /// join, offset and the like.
+    /// </summary>
+    AdvancedEditTools = 2,
+
+    /// <summary>Trace: drawing along the edges of other features.</summary>
+    Trace = 3,
 }

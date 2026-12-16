@@ -5692,4 +5692,7 @@
   <data name="layerSettings_import_addFailed" xml:space="preserve">
     <value>Não foi possível adicionar os elementos:</value>
   </data>
+  <data name="sketchBar_advancedTools_toggle" xml:space="preserve">
+    <value>Ferramentas avançadas</value>
+  </data>
 </root>

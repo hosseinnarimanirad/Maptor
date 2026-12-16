@@ -87,4 +87,10 @@ public interface IMapSettings
     /// typing those values.
     /// </summary>
     bool Snapping_ShowCursorBox { get; set; }
+
+    /// <summary>
+    /// The user's choice of a simple interface: the map's advanced tools (geometry details, the advanced edit
+    /// tools, trace) are not offered. False is the advanced interface, with everything the application allows.
+    /// </summary>
+    bool IsSimpleMode { get; set; }
 }
