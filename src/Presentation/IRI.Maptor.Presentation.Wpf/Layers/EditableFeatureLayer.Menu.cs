@@ -130,6 +130,8 @@ public partial class EditableFeatureLayer
             items.Add(RotateItem(here));
         }
 
+        items = Offered(items);
+
         var display = new EditMenuItem(Texts.mapPanel_currentPoint_displayCoordinate, Icon(PackIconMaterialKind.AxisArrowInfo), () => ToggleCoordinateLabel(point, locateable)) { Id = "edit.coordinates.display" };
 
         var copy = new EditMenuItem(Texts.mapPanel_currentPoint_copyCoordinate, Icon(PackIconMaterialKind.ContentCopy), () => CopyCoordinate(point)) { Id = "edit.coordinates.copy" };
@@ -155,7 +157,6 @@ public partial class EditableFeatureLayer
                 more.Add(positionOnLine);
 
             // before the room is counted: what is not offered takes no place
-            items = Offered(items);
             more = Offered(more);
 
             // The coordinates have buttons of their own while the ring has room for all. When it has not (move and
@@ -394,13 +395,14 @@ public partial class EditableFeatureLayer
             IsAdvanced = true,
         };
 
-    // the actions offered now: all of them, or without the advanced ones (the simple interface, the application's rule)
+    // the actions offered now: all of them, or without the advanced ones (the simple interface, the application's
+    // rule). Each menu asks once, before it counts its actions.
     private List<EditMenuItem> Offered(List<EditMenuItem> items)
         => OffersAdvancedTools ? items : EditMenuFilter.WithoutAdvanced(items);
 
     private void ShowMenu(List<EditMenuItem> items, MouseButtonEventArgs e, bool withFinish, System.Windows.Point? anchor, bool marksPlace)
     {
-        var menu = new EditMenu(Offered(items))
+        var menu = new EditMenu(items)
         {
             Kind = Options.EditMenuKind,
             Anchor = anchor,

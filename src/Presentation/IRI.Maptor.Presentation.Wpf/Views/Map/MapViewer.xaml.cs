@@ -8158,6 +8158,9 @@ public partial class MapViewer : NotifiableUserControl
         // their close button, Save and Cancel (Save and Cancel end the edit, which closes them too: twice does nothing)
         details.RequestClose += CloseGeometryDetails;
 
+        // open details go when they stop being offered (the simple interface, another user)
+        this._presenter.Capabilities.PropertyChanged += CloseGeometryDetailsWhenNotOffered;
+
         this._presenter.CurrentGeometryDetails = details;
 
         if (ShowsGeometryDetailsWindow)
@@ -8196,9 +8199,17 @@ public partial class MapViewer : NotifiableUserControl
             details.OnClosed();
         }
 
+        _presenter.Capabilities.PropertyChanged -= CloseGeometryDetailsWhenNotOffered;
+
         _presenter.CurrentGeometryDetails = null;
 
         window?.Close();
+    }
+
+    private void CloseGeometryDetailsWhenNotOffered(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (!_presenter.Capabilities.Has(MapCapability.GeometryDetails))
+            CloseGeometryDetails();
     }
 
     private Task<Response<Geometry<sb.Point>>> EditGeometry(Geometry<sb.Point> geometry)

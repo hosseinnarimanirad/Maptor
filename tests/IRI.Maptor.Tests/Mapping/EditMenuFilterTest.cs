@@ -93,6 +93,59 @@ public class EditMenuFilterTest
         return shown;
     }
 
+    private static EditMenu? MenuOnTheCorner(Func<MapCapability, bool>? capabilities, EditMenuKind kind)
+    {
+        var options = EditableFeatureLayerOptions.CreateDefaultForEditing(true, true);
+
+        options.EditMenuKind = kind;
+
+        var layer = new EditableFeatureLayer("edit", Square, Transform.Identity, d => d, (_, _) => { }, options)
+        {
+            PieceOwnerId = "57",
+            CanSplit = true,
+            RequestEditSketch = (_, _) => { },
+            RequestHasCapability = capabilities,
+        };
+
+        layer.GetPath(Transform.Identity);
+
+        EditMenu? shown = null;
+
+        layer.RequestEditMenu = (menu, _) => shown = menu;
+
+        // the right click on a vertex handle, as the handle raises it
+        var register = typeof(EditableFeatureLayer).GetMethod("RegisterMapOptionsForVertices", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+
+        var first = layer.GetVertices().Items.First();
+
+        register.Invoke(layer, new object[] { new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Right), new Point(first.X, first.Y), first });
+
+        return shown;
+    }
+
+    [Theory]
+    [InlineData(EditMenuKind.Ring)]
+    [InlineData(EditMenuKind.List)]
+    public void TheMenuOfAVertex_HasTheAdvancedTools_UntilTheyAreNotOffered(EditMenuKind kind) => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        var all = Flat(MenuOnTheCorner(_ => true, kind)!.Items).ToList();
+
+        Assert.Contains(all, i => i.Id == "edit.cut");
+        Assert.Contains(all, i => i.Id == "edit.rotate");
+
+        var simpleMenu = MenuOnTheCorner(c => c != MapCapability.AdvancedEditTools, kind)!;
+
+        var simple = Flat(simpleMenu.Items).ToList();
+
+        Assert.DoesNotContain(simple, i => i.IsAdvanced);
+        Assert.Contains(simple, i => i.Id == "edit.move.move");
+        Assert.Contains(simple, i => i.Id == "edit.coordinates.copy");
+        Assert.Contains(simple, i => i.IsDanger);
+
+        // with the advanced ones gone the ring has room for the coordinates: no "More" holding only them
+        Assert.DoesNotContain(simple, i => i.Id == "edit.vertex.more");
+    });
+
     [Theory]
     [InlineData(EditMenuKind.Ring)]
     [InlineData(EditMenuKind.List)]
