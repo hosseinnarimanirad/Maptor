@@ -353,6 +353,12 @@ public abstract class MapViewModelBase : ViewModelBase
     }
 
 
+    /// <summary>
+    /// What the map's own user interface may offer the current user. Everything, until the application gives its
+    /// rule (<see cref="MapCapabilities.SetRule"/>): the map itself knows no users or permissions.
+    /// </summary>
+    public MapCapabilities Capabilities { get; } = new();
+
     private GeometryDetailsViewModel _currentGeometryDetails;
 
     /// <summary>

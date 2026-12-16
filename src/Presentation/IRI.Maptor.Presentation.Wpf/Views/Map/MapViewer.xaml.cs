@@ -8138,6 +8138,10 @@ public partial class MapViewer : NotifiableUserControl
 
     private void ShowGeometryDetails(EditableFeatureLayer editableFeatureLayer)
     {
+        // the button is hidden then; this keeps every other way to ask closed too
+        if (!this._presenter.Capabilities.Has(MapCapability.GeometryDetails))
+            return;
+
         // one for an edit: asked for again, the open one stays as it is (its window comes to the front)
         if (_geometryDetails is not null)
         {

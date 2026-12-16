@@ -490,10 +490,17 @@
                         <iconPacks:Material Kind="Ruler"/>
                     </ToggleButton>
 
-                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight}" Margin="2"
+                    <!--shown when this tool offers the details (the options) and the application allows them
+                        to the current user (the capability)-->
+                    <Button x:Name="geometryDetailsButton" Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight}" Margin="2"
                             Command="{Binding CurrentEditingLayer.ShowGeometryDetailsCommand}"
-                            ToolTip="{Binding [mapPanel_edit_showGeometryDetails], Source={StaticResource Localization}}"
-                            Visibility="{Binding SketchBar.Options.IsGeometryDetailsAvailable, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}">
+                            ToolTip="{Binding [mapPanel_edit_showGeometryDetails], Source={StaticResource Localization}}">
+                        <Button.Visibility>
+                            <MultiBinding Converter="{StaticResource multiBooleanToVisibilityConverter}" FallbackValue="Collapsed">
+                                <Binding Path="SketchBar.Options.IsGeometryDetailsAvailable"/>
+                                <Binding Path="Capabilities[GeometryDetails]"/>
+                            </MultiBinding>
+                        </Button.Visibility>
                         <iconPacks:Material Kind="InformationOutline"/>
                     </Button>
 
