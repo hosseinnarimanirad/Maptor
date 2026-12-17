@@ -8,6 +8,8 @@ using System.Collections.ObjectModel;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Core.Localization;
 using IRI.Maptor.Presentation.Core.Models;
+using IRI.Maptor.Core.Common.Primitives;
+using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.Versioning;
 
 namespace IRI.Maptor.Presentation.Wpf.ViewModels.Versioning;
@@ -19,13 +21,29 @@ public class MySessionsFunctions
 
     public Func<long, CancellationToken, Task<List<MySessionProposalDto>>> LoadProposalsAsync { get; set; }
 
+    /// <summary>The editor's proposals across all sessions; null = the application has no "all edits" list.</summary>
+    public Func<MyEditsFilterDto, CancellationToken, Task<List<MySessionProposalDto>>>? LoadEditsAsync { get; set; }
+
+    /// <summary>The layers of the "all edits" layer filter; null = no layer filter.</summary>
+    public Func<CancellationToken, Task<List<VersionedLayerInfoDto>>>? LoadLayersAsync { get; set; }
+
+    /// <summary>(proposal id) → that proposal of the editor next to the live feature; null = no compare, no "show on map".</summary>
+    public Func<long, CancellationToken, Task<CompetitionCompareDto>>? LoadEditCompareAsync { get; set; }
+
+    /// <summary>Wire to the map's two-way comparison (live as "old", the proposal as "new").</summary>
+    public Action<Geometry<Point>?, Geometry<Point>?>? ShowGeometryComparison { get; set; }
+
+    /// <summary>(layer key, feature id) → opens the feature's history; null = no history button.</summary>
+    public Action<Guid, long>? OpenFeatureHistory { get; set; }
+
     public Action<string> ShowMessage { get; set; } = _ => { };
 }
 
 /// <summary>
 /// The editor's history: the sessions they submitted in a period and, for the chosen one, what became
 /// of each proposal (who decided and why, once that is final). "My pending" stays the working list;
-/// this is the record. Manual refresh, as in the other versioning views.
+/// this is the record, by session or as one filtered list of all edits. Manual refresh, as in the other
+/// versioning views.
 /// </summary>
 public class MySessionsViewModel : Notifier
 {
@@ -41,6 +59,34 @@ public class MySessionsViewModel : Notifier
         RefreshCommand = new RelayCommand(_ => _ = RefreshAsync(), _ => !IsBusy);
 
         Sessions.CollectionChanged += (_, _) => RaisePropertyChanged(nameof(IsEmpty));
+
+        Edits = new MyEditsViewModel(functions);
+        Edits.FilterChanged += (_, _) => _ = RefreshAsync();
+
+        Actions = new MyEditActions(functions);
+    }
+
+    /// <summary>The second tab: every edit of the period in one list, with filters.</summary>
+    public MyEditsViewModel Edits { get; }
+
+    /// <summary>What a row of either list offers: compare, show on map, feature history.</summary>
+    public MyEditActions Actions { get; }
+
+    private int _selectedTabIndex;
+    /// <summary>0 = by session, 1 = all edits. The period is shared, so the tab shown is loaded again.</summary>
+    public int SelectedTabIndex
+    {
+        get => _selectedTabIndex;
+        set
+        {
+            if (_selectedTabIndex == value)
+                return;
+
+            _selectedTabIndex = value;
+            RaisePropertyChanged();
+
+            _ = RefreshAsync();
+        }
     }
 
     public IReadOnlyList<VersioningPeriodOption> Periods => VersioningPeriodOption.All;
@@ -105,6 +151,24 @@ public class MySessionsViewModel : Notifier
 
     public async Task RefreshAsync()
     {
+        if (SelectedTabIndex == 1)
+        {
+            IsBusy = true;
+
+            try
+            {
+                await Edits.LoadAsync(SelectedPeriod.FromUtc);
+
+                LastRefreshedAt = DateTime.Now;
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+
+            return;
+        }
+
         IsBusy = true;
         _isRefreshing = true;
 
@@ -189,6 +253,8 @@ public class MySessionProposalRowViewModel
     }
 
     public MySessionProposalDto Item { get; }
+
+    public string SubmittedAtLabel => Item.SubmittedAt.ToLocalTime().ToString("yyyy/MM/dd HH:mm");
 
     public string TargetLabel => Item.TargetFeatureId?.ToString() ?? "—";
 

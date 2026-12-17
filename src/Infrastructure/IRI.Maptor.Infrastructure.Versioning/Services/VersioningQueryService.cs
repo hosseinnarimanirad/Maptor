@@ -169,17 +169,130 @@ public static class VersioningQueryService
     /// the approver and the reason are given only for a final outcome: until the approver commits, a
     /// review decision is provisional and stays hidden from the editor, as in "my pending".
     /// </summary>
-    public static async Task<List<MySessionProposalDto>> GetMySessionProposalsAsync(
+    public static Task<List<MySessionProposalDto>> GetMySessionProposalsAsync(
         DbContext context, long sessionId, int userId, CancellationToken cancellationToken = default)
-    {
-        var proposals = context.Set<Proposal>().AsNoTracking()
-            .Where(p => p.SessionId == sessionId && p.EditorUserId == userId);
+        => ToEditorProposalsAsync(
+            context,
+            context.Set<Proposal>().AsNoTracking().Where(p => p.SessionId == sessionId && p.EditorUserId == userId).OrderBy(p => p.Id),
+            cancellationToken);
 
+    /// <summary>The most proposals one "my edits" answer holds; the filters keep a real answer far below it.</summary>
+    public const int MaxEdits = 1000;
+
+    /// <summary>
+    /// The editor's own proposals across all their sessions, newest first, narrowed by the filter. The same
+    /// rows as a session's list, so the same rule: a decision is told only once it is final.
+    /// </summary>
+    public static Task<List<MySessionProposalDto>> GetMyEditsAsync(
+        DbContext context, int userId, MyEditsFilterDto filter, CancellationToken cancellationToken = default)
+    {
+        var proposals = context.Set<Proposal>().AsNoTracking().Where(p => p.EditorUserId == userId);
+
+        if (filter.FromUtc is { } fromUtc)
+            proposals = proposals.Where(p => p.SubmittedAt >= fromUtc);
+
+        if (filter.LayerKey is { } layerKey)
+            proposals = proposals.Where(p => p.Layer!.LayerKey == layerKey);
+
+        if (filter.ChangeType is { } changeType)
+            proposals = proposals.Where(p => p.ChangeType == changeType);
+
+        if (filter.FeatureId is { } featureId)
+            proposals = proposals.Where(p => p.TargetFeatureId == featureId);
+
+        proposals = filter.Outcome switch
+        {
+            // a provisional rejection is not told to the editor: it is still waiting
+            MyEditOutcome.Waiting => proposals.Where(p => p.State <= ProposalState.ProvisionallyRejected),
+            MyEditOutcome.Committed => proposals.Where(p => p.State == ProposalState.Committed),
+            MyEditOutcome.Rejected => proposals.Where(p => p.State == ProposalState.Rejected),
+            MyEditOutcome.Withdrawn => proposals.Where(p => p.State == ProposalState.Withdrawn),
+            _ => proposals,
+        };
+
+        return ToEditorProposalsAsync(
+            context, proposals.OrderByDescending(p => p.SubmittedAt).ThenByDescending(p => p.Id).Take(MaxEdits), cancellationToken);
+    }
+
+    /// <summary>
+    /// One of the editor's own proposals next to the live feature, in the shape of the review's compare so
+    /// the same page shows it. It holds that one proposal only, never the competitors, and the reviewer and
+    /// the reason only once the outcome is final.
+    /// </summary>
+    public static async Task<CompetitionCompareDto> GetMyEditCompareAsync(
+        DbContext context, long proposalId, int userId, CancellationToken cancellationToken = default)
+    {
+        var proposal = await context.Set<Proposal>().AsNoTracking()
+                .Include(p => p.Layer)
+                .Include(p => p.Session)
+                .SingleOrDefaultAsync(p => p.Id == proposalId && p.EditorUserId == userId, cancellationToken)
+            ?? throw new VersioningException("UnknownProposal", $"no proposal {proposalId} of this editor.");
+
+        var entityType = LiveFeatureReader.FindEntityType(context, proposal.Layer!.EntityName);
+
+        LiveFeatureStateDto? live = null;
+
+        if (proposal.TargetFeatureId is not null && entityType is not null)
+            live = await LiveFeatureReader.GetSnapshotAsync(context, entityType, proposal.TargetFeatureId.Value, cancellationToken);
+
+        var isWaiting = proposal.State <= ProposalState.ProvisionallyRejected;
+        var isFinal = proposal.State == ProposalState.Committed || proposal.State == ProposalState.Rejected;
+
+        var review = !isFinal
+            ? null
+            : await context.Set<DecisionRecord>().AsNoTracking()
+                .Where(d => d.ProposalId == proposal.Id
+                         && (d.Action == DecisionAction.SelectWinner || d.Action == DecisionAction.RejectProposal))
+                .OrderByDescending(d => d.Id)
+                .Select(d => new { d.ActorDisplayName, d.Reason })
+                .FirstOrDefaultAsync(cancellationToken);
+
+        return new CompetitionCompareDto
+        {
+            CompetitionId = proposal.CompetitionId,
+            LayerKey = proposal.Layer.LayerKey,
+            EntityName = proposal.Layer.EntityName,
+            TargetFeatureId = proposal.TargetFeatureId,
+            // the target of a waiting change is gone; after a commit a missing feature is just a deleted one
+            IsOrphaned = isWaiting && proposal.TargetFeatureId is not null && live is null,
+            Live = live,
+            WinnerProposalId = proposal.State == ProposalState.Committed ? proposal.Id : null,
+            ReviewerDisplayName = review?.ActorDisplayName,
+            Proposals =
+            {
+                new ProposalCompareDto
+                {
+                    ProposalId = proposal.Id,
+                    SessionId = proposal.SessionId,
+                    SessionTitle = proposal.Session?.Title,
+                    SessionComment = proposal.Session?.Comment,
+                    EditorUserId = proposal.EditorUserId,
+                    EditorDisplayName = proposal.EditorDisplayName,
+                    ChangeType = proposal.ChangeType,
+                    GeometryWkb = proposal.ProposedGeometry?.AsWkb(),
+                    Srid = proposal.ProposedGeometry?.Srid ?? 0,
+                    Attributes = proposal.ProposedAttributesJson is null
+                        ? null
+                        : CanonicalAttributeSerializer.Deserialize(proposal.ProposedAttributesJson),
+                    RejectionReason = proposal.State == ProposalState.Rejected ? review?.Reason : null,
+                    IsStale = isWaiting && VersioningGuards.IsStale(proposal.BaseRowVersion, live?.RowVersion),
+                    SubmittedAt = proposal.SubmittedAt,
+                },
+            },
+        };
+    }
+
+    /// <summary>The editor-facing rows of a set of the editor's own proposals, in the order of the query.</summary>
+    private static async Task<List<MySessionProposalDto>> ToEditorProposalsAsync(
+        DbContext context, IQueryable<Proposal> proposals, CancellationToken cancellationToken)
+    {
         var rows = await proposals
-            .OrderBy(p => p.Id)
             .Select(p => new
             {
                 p.Id,
+                p.SessionId,
+                SessionTitle = p.Session!.Title,
+                p.Layer!.LayerKey,
                 EntityName = p.Layer!.EntityName,
                 p.TargetFeatureId,
                 p.ChangeType,
@@ -216,6 +329,9 @@ public static class VersioningQueryService
                 return new MySessionProposalDto
                 {
                     ProposalId = r.Id,
+                    SessionId = r.SessionId,
+                    SessionTitle = r.SessionTitle,
+                    LayerKey = r.LayerKey,
                     EntityName = r.EntityName,
                     TargetFeatureId = r.TargetFeatureId,
                     ChangeType = r.ChangeType,

@@ -6,6 +6,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:versioning="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.Versioning"
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              mc:Ignorable="d"
              FontFamily="{StaticResource iranSans}">
@@ -16,14 +17,49 @@
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.All.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
+
+            <!-- the two proposal lists (of a session, of all edits) show the same rows -->
+            <DataTemplate x:Key="statusPillTemplate">
+                <Border Style="{Binding Item.Status, Converter={StaticResource editorFacingStatusToPillStyleConverter}}">
+                    <TextBlock Style="{Binding Item.Status, Converter={StaticResource editorFacingStatusToPillTextStyleConverter}}"
+                               Text="{Binding StatusLabel}"/>
+                </Border>
+            </DataTemplate>
+
+            <DataTemplate x:Key="editActionsTemplate">
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="0,0,4,0"
+                            ToolTip="{Binding [versioning_review_compare], Source={StaticResource Localization}}"
+                            Visibility="{Binding DataContext.Actions.CanCompare, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource boolToVisibilityConverter}}"
+                            Command="{Binding DataContext.Actions.OpenCompareCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}">
+                        <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}" Kind="CompareHorizontal"/>
+                    </Button>
+                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="0,0,4,0"
+                            ToolTip="{Binding [versioning_compare_showOnMap], Source={StaticResource Localization}}"
+                            Visibility="{Binding DataContext.Actions.CanShowOnMap, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource boolToVisibilityConverter}}"
+                            Command="{Binding DataContext.Actions.ShowOnMapCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}">
+                        <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}" Kind="MapMarkerOutline"/>
+                    </Button>
+                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="0,0,4,0"
+                            ToolTip="{Binding [versioning_map_history], Source={StaticResource Localization}}"
+                            Visibility="{Binding DataContext.Actions.CanShowHistory, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource boolToVisibilityConverter}}"
+                            Command="{Binding DataContext.Actions.ShowHistoryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}">
+                        <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}" Kind="History"/>
+                    </Button>
+                </StackPanel>
+            </DataTemplate>
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <Border Style="{StaticResource IRI.Maptor.Styles.Border.Panel}" Margin="8">
+    <Grid>
+    <Border Style="{StaticResource IRI.Maptor.Styles.Border.Panel}" Margin="8"
+            Visibility="{Binding Actions.IsListVisible, Converter={StaticResource boolToVisibilityConverter}}">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
@@ -48,8 +84,18 @@
                 </StackPanel>
             </Border>
 
+            <TabControl Grid.Row="1" Style="{StaticResource IRI.Maptor.Styles.TabControl}" SelectedIndex="{Binding SelectedTabIndex}">
+
+                <!-- ===================== by session ===================== -->
+                <TabItem Header="{Binding [versioning_sessions_tabSessions], Source={StaticResource Localization}}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
             <!-- the sessions of the period -->
-            <Grid Grid.Row="1">
+            <Grid Grid.Row="0">
                 <DataGrid Style="{StaticResource IRI.Maptor.Styles.DataGrid.ReadOnly}"
                           ItemsSource="{Binding Sessions}" SelectedItem="{Binding SelectedSession, Mode=TwoWay}" SelectionMode="Single"
                           Visibility="{Binding IsEmpty, Converter={StaticResource boolToInverseVisibilityConverter}}">
@@ -71,7 +117,7 @@
             </Grid>
 
             <!-- the proposals of the chosen session -->
-            <Grid Grid.Row="2" Margin="0,8,0,0"
+            <Grid Grid.Row="1" Margin="0,8,0,0"
                   Visibility="{Binding IsEmpty, Converter={StaticResource boolToInverseVisibilityConverter}}">
                 <DataGrid Style="{StaticResource IRI.Maptor.Styles.DataGrid.ReadOnly}"
                           ItemsSource="{Binding Proposals}" SelectionMode="Single"
@@ -80,20 +126,12 @@
                         <DataGridTextColumn Header="{Binding [versioning_review_colLayer], Source={StaticResource Localization}}" Binding="{Binding Item.EntityName}" Width="Auto"/>
                         <DataGridTextColumn Header="{Binding [versioning_review_colFeature], Source={StaticResource Localization}}" Binding="{Binding TargetLabel}" Width="Auto"/>
                         <DataGridTextColumn Header="{Binding [versioning_approval_colType], Source={StaticResource Localization}}" Binding="{Binding ChangeTypeLabel}" Width="Auto"/>
-                        <DataGridTemplateColumn Header="{Binding [versioning_myPending_colStatus], Source={StaticResource Localization}}" Width="Auto">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Border Style="{Binding Item.Status, Converter={StaticResource editorFacingStatusToPillStyleConverter}}">
-                                        <TextBlock Style="{Binding Item.Status, Converter={StaticResource editorFacingStatusToPillTextStyleConverter}}"
-                                                   Text="{Binding StatusLabel}"/>
-                                    </Border>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="{Binding [versioning_myPending_colStatus], Source={StaticResource Localization}}" Width="Auto" CellTemplate="{StaticResource statusPillTemplate}"/>
                         <DataGridTextColumn Header="{Binding [versioning_sessions_colDecided], Source={StaticResource Localization}}" Binding="{Binding FinalizedAtLabel}" Width="Auto"/>
                         <DataGridTextColumn Header="{Binding [versioning_approval_colReviewer], Source={StaticResource Localization}}" Binding="{Binding Item.ReviewerDisplayName}" Width="Auto"/>
                         <DataGridTextColumn Header="{Binding [versioning_timeline_colApprover], Source={StaticResource Localization}}" Binding="{Binding Item.ApproverDisplayName}" Width="Auto"/>
                         <DataGridTextColumn Header="{Binding [versioning_compare_reason], Source={StaticResource Localization}}" Binding="{Binding Item.Reason}" Width="*"/>
+                        <DataGridTemplateColumn Width="Auto" IsReadOnly="True" CellTemplate="{StaticResource editActionsTemplate}"/>
                     </DataGrid.Columns>
                 </DataGrid>
 
@@ -101,6 +139,93 @@
                            Text="{Binding [versioning_sessions_selectHint], Source={StaticResource Localization}}"
                            Visibility="{Binding HasSelection, Converter={StaticResource boolToInverseVisibilityConverter}}"/>
             </Grid>
+                    </Grid>
+                </TabItem>
+
+                <!-- ===================== all edits, filtered ===================== -->
+                <TabItem Header="{Binding [versioning_sessions_tabEdits], Source={StaticResource Localization}}"
+                         Visibility="{Binding Edits.IsAvailable, Converter={StaticResource boolToVisibilityConverter}}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4,6">
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="0,0,4,0" VerticalAlignment="Center"
+                                       Text="{Binding [versioning_review_colLayer], Source={StaticResource Localization}, StringFormat='{}{0}:'}"/>
+                            <ComboBox Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" Width="200" Margin="0,0,12,0"
+                                      ItemsSource="{Binding Edits.Layers}" SelectedItem="{Binding Edits.SelectedLayer}"
+                                      DisplayMemberPath="Label"/>
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="0,0,4,0" VerticalAlignment="Center"
+                                       Text="{Binding [versioning_myPending_colStatus], Source={StaticResource Localization}, StringFormat='{}{0}:'}"/>
+                            <ComboBox Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" Width="140" Margin="0,0,12,0"
+                                      ItemsSource="{Binding Edits.Outcomes}" SelectedItem="{Binding Edits.SelectedOutcome}"
+                                      DisplayMemberPath="Label"/>
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="0,0,4,0" VerticalAlignment="Center"
+                                       Text="{Binding [versioning_approval_colType], Source={StaticResource Localization}, StringFormat='{}{0}:'}"/>
+                            <ComboBox Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" Width="120" Margin="0,0,12,0"
+                                      ItemsSource="{Binding Edits.ChangeTypes}" SelectedItem="{Binding Edits.SelectedChangeType}"
+                                      DisplayMemberPath="Label"/>
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="0,0,4,0" VerticalAlignment="Center"
+                                       Text="{Binding [versioning_review_colFeature], Source={StaticResource Localization}, StringFormat='{}{0}:'}"/>
+                            <!-- typed, so it is applied by Enter or Refresh -->
+                            <TextBox Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}" Width="110"
+                                     Text="{Binding Edits.FeatureIdText, UpdateSourceTrigger=PropertyChanged}">
+                                <TextBox.InputBindings>
+                                    <KeyBinding Key="Return" Command="{Binding RefreshCommand}"/>
+                                </TextBox.InputBindings>
+                            </TextBox>
+                        </StackPanel>
+
+                        <Grid Grid.Row="1">
+                            <DataGrid Style="{StaticResource IRI.Maptor.Styles.DataGrid.ReadOnly}"
+                                      ItemsSource="{Binding Edits.Edits}" SelectionMode="Single"
+                                      Visibility="{Binding Edits.IsEmpty, Converter={StaticResource boolToInverseVisibilityConverter}}">
+                                <DataGrid.Columns>
+                        <DataGridTextColumn Header="{Binding [versioning_myPending_colSubmitted], Source={StaticResource Localization}}" Binding="{Binding SubmittedAtLabel}" Width="Auto"/>
+                        <DataGridTextColumn Header="{Binding [versioning_myPending_colSession], Source={StaticResource Localization}}" Binding="{Binding Item.SessionTitle}" Width="Auto"/>
+                        <DataGridTextColumn Header="{Binding [versioning_review_colLayer], Source={StaticResource Localization}}" Binding="{Binding Item.EntityName}" Width="Auto"/>
+                        <DataGridTextColumn Header="{Binding [versioning_review_colFeature], Source={StaticResource Localization}}" Binding="{Binding TargetLabel}" Width="Auto"/>
+                        <DataGridTextColumn Header="{Binding [versioning_approval_colType], Source={StaticResource Localization}}" Binding="{Binding ChangeTypeLabel}" Width="Auto"/>
+                        <DataGridTemplateColumn Header="{Binding [versioning_myPending_colStatus], Source={StaticResource Localization}}" Width="Auto" CellTemplate="{StaticResource statusPillTemplate}"/>
+                        <DataGridTextColumn Header="{Binding [versioning_sessions_colDecided], Source={StaticResource Localization}}" Binding="{Binding FinalizedAtLabel}" Width="Auto"/>
+                        <DataGridTextColumn Header="{Binding [versioning_approval_colReviewer], Source={StaticResource Localization}}" Binding="{Binding Item.ReviewerDisplayName}" Width="Auto"/>
+                        <DataGridTextColumn Header="{Binding [versioning_timeline_colApprover], Source={StaticResource Localization}}" Binding="{Binding Item.ApproverDisplayName}" Width="Auto"/>
+                        <DataGridTextColumn Header="{Binding [versioning_compare_reason], Source={StaticResource Localization}}" Binding="{Binding Item.Reason}" Width="*"/>
+                        <DataGridTemplateColumn Width="Auto" IsReadOnly="True" CellTemplate="{StaticResource editActionsTemplate}"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.EmptyState}"
+                                       Text="{Binding [versioning_sessions_editsEmpty], Source={StaticResource Localization}}"
+                                       Visibility="{Binding Edits.IsEmpty, Converter={StaticResource boolToVisibilityConverter}}"/>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+            </TabControl>
         </Grid>
     </Border>
+
+    <!-- ===================== one edit next to the live feature (read-only) ===================== -->
+    <!-- As in ApprovalQueueView: a ContentControl builds its template for null content too,
+         so the null case collapses explicitly. -->
+    <ContentControl Content="{Binding Actions.CurrentCompare}">
+        <ContentControl.Style>
+            <Style TargetType="ContentControl">
+                <Setter Property="Visibility" Value="Visible"/>
+                <Style.Triggers>
+                    <Trigger Property="Content" Value="{x:Null}">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </ContentControl.Style>
+        <ContentControl.ContentTemplate>
+            <DataTemplate>
+                <versioning:CompetitionCompareView/>
+            </DataTemplate>
+        </ContentControl.ContentTemplate>
+    </ContentControl>
+    </Grid>
 </UserControl>

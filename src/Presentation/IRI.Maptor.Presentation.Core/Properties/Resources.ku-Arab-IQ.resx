@@ -5770,4 +5770,19 @@
   <data name="versioning_report_empty" xml:space="preserve">
     <value>لەم ماوەیەدا هیچ نەنێردراوە.</value>
   </data>
+  <data name="versioning_sessions_tabSessions" xml:space="preserve">
+    <value>بەپێی دانیشتن</value>
+  </data>
+  <data name="versioning_sessions_tabEdits" xml:space="preserve">
+    <value>هەموو دەستکارییەکان</value>
+  </data>
+  <data name="versioning_sessions_allStatuses" xml:space="preserve">
+    <value>هەموو دۆخەکان</value>
+  </data>
+  <data name="versioning_sessions_allTypes" xml:space="preserve">
+    <value>هەموو جۆرەکان</value>
+  </data>
+  <data name="versioning_sessions_editsEmpty" xml:space="preserve">
+    <value>هیچ دەستکارییەک لەگەڵ ئەم فلتەرانە ناگونجێت.</value>
+  </data>
 </root>

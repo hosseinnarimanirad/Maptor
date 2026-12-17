@@ -5770,4 +5770,19 @@
   <data name="versioning_report_empty" xml:space="preserve">
     <value>此时间范围内没有提交任何内容。</value>
   </data>
+  <data name="versioning_sessions_tabSessions" xml:space="preserve">
+    <value>按会话</value>
+  </data>
+  <data name="versioning_sessions_tabEdits" xml:space="preserve">
+    <value>所有编辑</value>
+  </data>
+  <data name="versioning_sessions_allStatuses" xml:space="preserve">
+    <value>所有状态</value>
+  </data>
+  <data name="versioning_sessions_allTypes" xml:space="preserve">
+    <value>所有类型</value>
+  </data>
+  <data name="versioning_sessions_editsEmpty" xml:space="preserve">
+    <value>没有符合这些筛选条件的编辑。</value>
+  </data>
 </root>

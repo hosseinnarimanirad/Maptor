@@ -17195,5 +17195,50 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("versioning_report_empty", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By session.
+        /// </summary>
+        public static string versioning_sessions_tabSessions {
+            get {
+                return ResourceManager.GetString("versioning_sessions_tabSessions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All edits.
+        /// </summary>
+        public static string versioning_sessions_tabEdits {
+            get {
+                return ResourceManager.GetString("versioning_sessions_tabEdits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All statuses.
+        /// </summary>
+        public static string versioning_sessions_allStatuses {
+            get {
+                return ResourceManager.GetString("versioning_sessions_allStatuses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All types.
+        /// </summary>
+        public static string versioning_sessions_allTypes {
+            get {
+                return ResourceManager.GetString("versioning_sessions_allTypes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No edits match these filters..
+        /// </summary>
+        public static string versioning_sessions_editsEmpty {
+            get {
+                return ResourceManager.GetString("versioning_sessions_editsEmpty", resourceCulture);
+            }
+        }
     }
 }

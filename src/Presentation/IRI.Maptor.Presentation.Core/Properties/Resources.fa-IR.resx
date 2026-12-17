@@ -5829,4 +5829,19 @@
   <data name="versioning_report_empty" xml:space="preserve">
     <value>در این بازه چیزی ارسال نشده است.</value>
   </data>
+  <data name="versioning_sessions_tabSessions" xml:space="preserve">
+    <value>به تفکیک جلسه</value>
+  </data>
+  <data name="versioning_sessions_tabEdits" xml:space="preserve">
+    <value>همه ویرایش‌ها</value>
+  </data>
+  <data name="versioning_sessions_allStatuses" xml:space="preserve">
+    <value>همه وضعیت‌ها</value>
+  </data>
+  <data name="versioning_sessions_allTypes" xml:space="preserve">
+    <value>همه انواع</value>
+  </data>
+  <data name="versioning_sessions_editsEmpty" xml:space="preserve">
+    <value>ویرایشی با این فیلترها پیدا نشد.</value>
+  </data>
 </root>

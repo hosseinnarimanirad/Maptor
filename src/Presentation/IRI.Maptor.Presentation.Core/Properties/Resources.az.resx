@@ -5770,4 +5770,19 @@
   <data name="versioning_report_empty" xml:space="preserve">
     <value>Bu dövrdə heç nə göndərilməyib.</value>
   </data>
+  <data name="versioning_sessions_tabSessions" xml:space="preserve">
+    <value>Sessiyaya görə</value>
+  </data>
+  <data name="versioning_sessions_tabEdits" xml:space="preserve">
+    <value>Bütün düzəlişlər</value>
+  </data>
+  <data name="versioning_sessions_allStatuses" xml:space="preserve">
+    <value>Bütün statuslar</value>
+  </data>
+  <data name="versioning_sessions_allTypes" xml:space="preserve">
+    <value>Bütün növlər</value>
+  </data>
+  <data name="versioning_sessions_editsEmpty" xml:space="preserve">
+    <value>Bu filtrlərə uyğun düzəliş yoxdur.</value>
+  </data>
 </root>

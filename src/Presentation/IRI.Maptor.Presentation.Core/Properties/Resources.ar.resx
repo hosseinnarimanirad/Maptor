@@ -5770,4 +5770,19 @@
   <data name="versioning_report_empty" xml:space="preserve">
     <value>لم يُرسل شيء في هذه الفترة.</value>
   </data>
+  <data name="versioning_sessions_tabSessions" xml:space="preserve">
+    <value>حسب الجلسة</value>
+  </data>
+  <data name="versioning_sessions_tabEdits" xml:space="preserve">
+    <value>كل التعديلات</value>
+  </data>
+  <data name="versioning_sessions_allStatuses" xml:space="preserve">
+    <value>كل الحالات</value>
+  </data>
+  <data name="versioning_sessions_allTypes" xml:space="preserve">
+    <value>كل الأنواع</value>
+  </data>
+  <data name="versioning_sessions_editsEmpty" xml:space="preserve">
+    <value>لا توجد تعديلات تطابق هذه المرشحات.</value>
+  </data>
 </root>

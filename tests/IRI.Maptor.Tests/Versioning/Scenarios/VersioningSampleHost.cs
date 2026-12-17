@@ -50,6 +50,12 @@ internal sealed class VersioningSampleHost : IAsyncDisposable
     /// <summary>What the windows told the user (the text of every message box), in order.</summary>
     public List<string> Messages { get; } = new();
 
+    /// <summary>What "show on map" of "my sessions" sent to the map: whether a live and a proposed shape came.</summary>
+    public List<(bool HasLive, bool HasProposed)> MapComparisons { get; } = new();
+
+    /// <summary>The feature histories "my sessions" asked the application to open.</summary>
+    public List<(Guid LayerKey, long FeatureId)> OpenedHistories { get; } = new();
+
     public static async Task<VersioningSampleHost> StartAsync()
     {
         var databaseName = "maptor_versioning_" + Guid.NewGuid().ToString("N").Substring(0, 12);
@@ -179,6 +185,11 @@ internal sealed class VersioningSampleHost : IAsyncDisposable
         {
             LoadSessionsAsync = async (fromUtc, ct) => Unwrap(await VersioningWebApi.GetMySessionsAsync(baseUrl, fromUtc, httpClient: client, cancellationToken: ct)),
             LoadProposalsAsync = async (sessionId, ct) => Unwrap(await VersioningWebApi.GetMySessionProposalsAsync(baseUrl, sessionId, httpClient: client, cancellationToken: ct)),
+            LoadEditsAsync = async (filter, ct) => Unwrap(await VersioningWebApi.GetMyEditsAsync(baseUrl, filter, httpClient: client, cancellationToken: ct)),
+            LoadLayersAsync = async ct => Unwrap(await VersioningWebApi.GetLayersAsync(baseUrl, httpClient: client, cancellationToken: ct)),
+            LoadEditCompareAsync = async (proposalId, ct) => Unwrap(await VersioningWebApi.GetMyEditCompareAsync(baseUrl, proposalId, httpClient: client, cancellationToken: ct)),
+            ShowGeometryComparison = (live, proposed) => MapComparisons.Add((live is not null, proposed is not null)),
+            OpenFeatureHistory = (layerKey, featureId) => OpenedHistories.Add((layerKey, featureId)),
             ShowMessage = Messages.Add,
         };
     }

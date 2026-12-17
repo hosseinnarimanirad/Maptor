@@ -5770,4 +5770,19 @@
   <data name="versioning_report_empty" xml:space="preserve">
     <value>No se envió nada en este periodo.</value>
   </data>
+  <data name="versioning_sessions_tabSessions" xml:space="preserve">
+    <value>Por sesión</value>
+  </data>
+  <data name="versioning_sessions_tabEdits" xml:space="preserve">
+    <value>Todas las ediciones</value>
+  </data>
+  <data name="versioning_sessions_allStatuses" xml:space="preserve">
+    <value>Todos los estados</value>
+  </data>
+  <data name="versioning_sessions_allTypes" xml:space="preserve">
+    <value>Todos los tipos</value>
+  </data>
+  <data name="versioning_sessions_editsEmpty" xml:space="preserve">
+    <value>Ninguna edición coincide con estos filtros.</value>
+  </data>
 </root>

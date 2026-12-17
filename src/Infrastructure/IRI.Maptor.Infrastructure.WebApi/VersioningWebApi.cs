@@ -83,6 +83,49 @@ public static class VersioningWebApi
             : HttpTransport.GetAsync<List<MySessionProposalDto>>(url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
     }
 
+    /// <summary>GET {baseUrl}/Versioning/MyEdits — the editor's own proposals across their sessions, narrowed by the filter.</summary>
+    public static Task<Response<List<MySessionProposalDto>>> GetMyEditsAsync(
+        string baseUrl, MyEditsFilterDto filter,
+        string? bearerToken = null, Dictionary<string, string>? headers = null, HttpClient? httpClient = null,
+        CancellationToken cancellationToken = default)
+    {
+        var parameters = new List<string>();
+
+        if (filter.FromUtc is not null)
+            parameters.Add($"from={FormatTime(filter.FromUtc.Value)}");
+
+        if (filter.LayerKey is not null)
+            parameters.Add($"layerKey={filter.LayerKey}");
+
+        if (filter.Outcome is not null)
+            parameters.Add($"outcome={filter.Outcome}");
+
+        if (filter.ChangeType is not null)
+            parameters.Add($"changeType={filter.ChangeType}");
+
+        if (filter.FeatureId is not null)
+            parameters.Add($"featureId={filter.FeatureId}");
+
+        var url = $"{baseUrl.TrimEnd('/')}/Versioning/MyEdits" + (parameters.Count == 0 ? string.Empty : "?" + string.Join("&", parameters));
+
+        return httpClient is not null
+            ? HttpTransport.GetAsync<List<MySessionProposalDto>>(httpClient, url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken)
+            : HttpTransport.GetAsync<List<MySessionProposalDto>>(url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
+    }
+
+    /// <summary>GET {baseUrl}/Versioning/MyEdits/{proposalId} — one of the editor's own proposals next to the live feature.</summary>
+    public static Task<Response<CompetitionCompareDto>> GetMyEditCompareAsync(
+        string baseUrl, long proposalId,
+        string? bearerToken = null, Dictionary<string, string>? headers = null, HttpClient? httpClient = null,
+        CancellationToken cancellationToken = default)
+    {
+        var url = $"{baseUrl.TrimEnd('/')}/Versioning/MyEdits/{proposalId}";
+
+        return httpClient is not null
+            ? HttpTransport.GetAsync<CompetitionCompareDto>(httpClient, url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken)
+            : HttpTransport.GetAsync<CompetitionCompareDto>(url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
+    }
+
     /// <summary>GET {baseUrl}/Versioning/Reports/Summary — counts in total, by editor and by layer, within the caller's scope.</summary>
     public static Task<Response<VersioningReportDto>> GetReportAsync(
         string baseUrl, VersioningReportFilterDto filter,

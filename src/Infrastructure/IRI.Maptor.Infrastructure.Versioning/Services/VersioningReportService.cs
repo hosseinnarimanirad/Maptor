@@ -135,8 +135,8 @@ public static class VersioningReportService
             Name = name,
             Sessions = rows.Select(r => r.SessionId).Distinct().Count(),
             Proposals = rows.Count,
-            // a create has no feature yet (or its own new one): each is a feature of its own
-            Features = rows.Select(r => (r.LayerKey, r.ChangeType == ProposalChangeType.Create ? -r.ProposalId : r.TargetFeatureId ?? -r.ProposalId)).Distinct().Count(),
+            // a create gets the id of its feature when it is committed; until then each is a feature of its own
+            Features = rows.Select(r => (r.LayerKey, r.TargetFeatureId ?? -r.ProposalId)).Distinct().Count(),
             Creates = rows.Count(r => r.ChangeType == ProposalChangeType.Create),
             Updates = updates.Count,
             Deletes = rows.Count(r => r.ChangeType == ProposalChangeType.Delete),

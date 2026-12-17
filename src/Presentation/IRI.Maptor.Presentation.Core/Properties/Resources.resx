@@ -5921,4 +5921,19 @@
   <data name="versioning_report_empty" xml:space="preserve">
     <value>Nothing was submitted in this period.</value>
   </data>
+  <data name="versioning_sessions_tabSessions" xml:space="preserve">
+    <value>By session</value>
+  </data>
+  <data name="versioning_sessions_tabEdits" xml:space="preserve">
+    <value>All edits</value>
+  </data>
+  <data name="versioning_sessions_allStatuses" xml:space="preserve">
+    <value>All statuses</value>
+  </data>
+  <data name="versioning_sessions_allTypes" xml:space="preserve">
+    <value>All types</value>
+  </data>
+  <data name="versioning_sessions_editsEmpty" xml:space="preserve">
+    <value>No edits match these filters.</value>
+  </data>
 </root>

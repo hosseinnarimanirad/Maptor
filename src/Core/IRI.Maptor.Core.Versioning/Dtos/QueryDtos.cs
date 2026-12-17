@@ -77,6 +77,12 @@ public class MySessionProposalDto
 {
     public long ProposalId { get; set; }
 
+    public long SessionId { get; set; }
+
+    public string? SessionTitle { get; set; }
+
+    public Guid LayerKey { get; set; }
+
     public string EntityName { get; set; } = string.Empty;
 
     public long? TargetFeatureId { get; set; }
@@ -119,4 +125,28 @@ public class MyProposalDto
     public int CompetitorCount { get; set; }
 
     public DateTime SubmittedAt { get; set; }
+}
+
+/// <summary>How one of the editor's own proposals stands, as the editor may know it: a provisional review outcome is still "waiting".</summary>
+public enum MyEditOutcome : byte
+{
+    Waiting = 0,
+    Committed = 1,
+    Rejected = 2,
+    Withdrawn = 3,
+}
+
+/// <summary>What the editor's list of their own proposals is narrowed to; a null member does not filter.</summary>
+public class MyEditsFilterDto
+{
+    public DateTime? FromUtc { get; set; }
+
+    public Guid? LayerKey { get; set; }
+
+    public MyEditOutcome? Outcome { get; set; }
+
+    public ProposalChangeType? ChangeType { get; set; }
+
+    /// <summary>The live feature the proposal changes. A new feature has its id only once it is committed.</summary>
+    public long? FeatureId { get; set; }
 }

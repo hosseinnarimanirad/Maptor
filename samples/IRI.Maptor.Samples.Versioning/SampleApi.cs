@@ -280,6 +280,15 @@ public sealed class SampleApi : IAsyncDisposable
         versioning.MapGet("/MySessions/{sessionId:long}", async (HttpContext http, SampleVersioningContext db, long sessionId)
             => await VersioningQueryService.GetMySessionProposalsAsync(db, sessionId, Caller(http, SampleRole.Edit).Id));
 
+        versioning.MapGet("/MyEdits", async (HttpContext http, SampleVersioningContext db, DateTime? from, Guid? layerKey, MyEditOutcome? outcome, ProposalChangeType? changeType, long? featureId)
+            => await VersioningQueryService.GetMyEditsAsync(db, Caller(http, SampleRole.Edit).Id, new MyEditsFilterDto
+            {
+                FromUtc = from?.ToUniversalTime(), LayerKey = layerKey, Outcome = outcome, ChangeType = changeType, FeatureId = featureId,
+            }));
+
+        versioning.MapGet("/MyEdits/{proposalId:long}", async (HttpContext http, SampleVersioningContext db, long proposalId)
+            => await VersioningQueryService.GetMyEditCompareAsync(db, proposalId, Caller(http, SampleRole.Edit).Id));
+
         // ---- reports: an approver sees everyone, a reviewer the editors they have reviewed, an editor themselves
         versioning.MapGet("/Reports/Summary", async (HttpContext http, SampleVersioningContext db, DateTime? from, Guid? layerKey, int? editorUserId) =>
         {

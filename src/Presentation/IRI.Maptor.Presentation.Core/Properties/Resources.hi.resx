@@ -5770,4 +5770,19 @@
   <data name="versioning_report_empty" xml:space="preserve">
     <value>इस अवधि में कुछ सबमिट नहीं हुआ।</value>
   </data>
+  <data name="versioning_sessions_tabSessions" xml:space="preserve">
+    <value>सत्र के अनुसार</value>
+  </data>
+  <data name="versioning_sessions_tabEdits" xml:space="preserve">
+    <value>सभी संपादन</value>
+  </data>
+  <data name="versioning_sessions_allStatuses" xml:space="preserve">
+    <value>सभी स्थितियाँ</value>
+  </data>
+  <data name="versioning_sessions_allTypes" xml:space="preserve">
+    <value>सभी प्रकार</value>
+  </data>
+  <data name="versioning_sessions_editsEmpty" xml:space="preserve">
+    <value>इन फ़िल्टर से कोई संपादन मेल नहीं खाता।</value>
+  </data>
 </root>
