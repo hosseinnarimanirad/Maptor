@@ -5701,4 +5701,73 @@
   <data name="settings_editing_advancedToolsHint" xml:space="preserve">
     <value>دابەشکردن، بڕین، گۆڕینی شێوە، شوێنهەڵگرتن، وردەکاریی ئەندازە و ئامرازە پێشکەوتووەکانی تر. لکاندن هەمیشە بەردەستە.</value>
   </data>
+  <data name="versioning_sessions_period" xml:space="preserve">
+    <value>ماوە</value>
+  </data>
+  <data name="versioning_sessions_lastDays" xml:space="preserve">
+    <value>دوایین {0} ڕۆژ</value>
+  </data>
+  <data name="versioning_sessions_allTime" xml:space="preserve">
+    <value>هەموو کات</value>
+  </data>
+  <data name="versioning_sessions_colComment" xml:space="preserve">
+    <value>تێبینی</value>
+  </data>
+  <data name="versioning_sessions_colWaiting" xml:space="preserve">
+    <value>چاوەڕوان</value>
+  </data>
+  <data name="versioning_sessions_colDecided" xml:space="preserve">
+    <value>کاتی بڕیار</value>
+  </data>
+  <data name="versioning_sessions_empty" xml:space="preserve">
+    <value>لەم ماوەیەدا هیچت نەناردووە.</value>
+  </data>
+  <data name="versioning_sessions_selectHint" xml:space="preserve">
+    <value>دانیشتنێک هەڵبژێرە بۆ بینینی پێشنیارەکانی.</value>
+  </data>
+  <data name="versioning_report_editor" xml:space="preserve">
+    <value>دەستکاریکەر</value>
+  </data>
+  <data name="versioning_report_allEditors" xml:space="preserve">
+    <value>هەموو دەستکاریکەران</value>
+  </data>
+  <data name="versioning_report_allLayers" xml:space="preserve">
+    <value>هەموو چینەکان</value>
+  </data>
+  <data name="versioning_report_byEditor" xml:space="preserve">
+    <value>بەپێی دەستکاریکەر</value>
+  </data>
+  <data name="versioning_report_byLayer" xml:space="preserve">
+    <value>بەپێی چین</value>
+  </data>
+  <data name="versioning_report_total" xml:space="preserve">
+    <value>کۆ</value>
+  </data>
+  <data name="versioning_report_colSessions" xml:space="preserve">
+    <value>دانیشتنەکان</value>
+  </data>
+  <data name="versioning_report_colFeatures" xml:space="preserve">
+    <value>دیاردەکان</value>
+  </data>
+  <data name="versioning_report_colAttributeOnly" xml:space="preserve">
+    <value>تەنها تایبەتمەندییەکان</value>
+  </data>
+  <data name="versioning_report_colGeometryOnly" xml:space="preserve">
+    <value>تەنها ئەندازە</value>
+  </data>
+  <data name="versioning_report_colBoth" xml:space="preserve">
+    <value>تایبەتمەندی و ئەندازە</value>
+  </data>
+  <data name="versioning_report_colReturned" xml:space="preserve">
+    <value>گەڕێنراوە</value>
+  </data>
+  <data name="versioning_report_colAverageWait" xml:space="preserve">
+    <value>تێکڕای چاوەڕوانی (کاتژمێر)</value>
+  </data>
+  <data name="versioning_report_export" xml:space="preserve">
+    <value>هەناردن بۆ Excel</value>
+  </data>
+  <data name="versioning_report_empty" xml:space="preserve">
+    <value>لەم ماوەیەدا هیچ نەنێردراوە.</value>
+  </data>
 </root>

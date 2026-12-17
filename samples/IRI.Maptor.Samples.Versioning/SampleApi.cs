@@ -274,6 +274,26 @@ public sealed class SampleApi : IAsyncDisposable
         versioning.MapGet("/MyProposals", async (HttpContext http, SampleVersioningContext db)
             => await VersioningQueryService.GetMyProposalsAsync(db, Caller(http, SampleRole.Edit).Id));
 
+        versioning.MapGet("/MySessions", async (HttpContext http, SampleVersioningContext db, DateTime? from)
+            => await VersioningQueryService.GetMySessionsAsync(db, Caller(http, SampleRole.Edit).Id, from?.ToUniversalTime()));
+
+        versioning.MapGet("/MySessions/{sessionId:long}", async (HttpContext http, SampleVersioningContext db, long sessionId)
+            => await VersioningQueryService.GetMySessionProposalsAsync(db, sessionId, Caller(http, SampleRole.Edit).Id));
+
+        // ---- reports: an approver sees everyone, a reviewer the editors they have reviewed, an editor themselves
+        versioning.MapGet("/Reports/Summary", async (HttpContext http, SampleVersioningContext db, DateTime? from, Guid? layerKey, int? editorUserId) =>
+        {
+            var user = Caller(http, SampleRole.Edit | SampleRole.Review | SampleRole.Approve);
+
+            var access = (user.Roles & SampleRole.Approve) != 0 ? VersioningReportAccess.All
+                : (user.Roles & SampleRole.Review) != 0 ? VersioningReportAccess.ReviewedEditors
+                : VersioningReportAccess.Own;
+
+            var filter = new VersioningReportFilterDto { FromUtc = from?.ToUniversalTime(), LayerKey = layerKey, EditorUserId = editorUserId };
+
+            return await VersioningReportService.GetReportAsync(db, filter, user.Id, access);
+        });
+
         versioning.MapGet("/MyLayerPending", async (HttpContext http, SampleVersioningContext db, Guid layerKey)
             => await VersioningQueryService.GetMyLayerPendingAsync(db, layerKey, Caller(http, SampleRole.Edit).Id));
 

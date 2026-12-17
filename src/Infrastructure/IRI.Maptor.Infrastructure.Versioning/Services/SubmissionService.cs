@@ -65,6 +65,8 @@ public static class SubmissionService
 
         await ValidateTargetsExistAsync(context, submission, layers, cancellationToken);
 
+        var changes = await ProposalChangeSummary.LoadAsync(context, submission, layers, cancellationToken);
+
         var session = new VersionSession
         {
             EditorUserId = editorUserId,
@@ -92,6 +94,8 @@ public static class SubmissionService
             var competition = await ResolveCompetitionAsync(
                 context, layer, dto, editorUserId, joinedCompetitionOwners, cancellationToken);
 
+            var (geometryChanged, changedAttributeCount) = changes.Of(dto, geometry);
+
             var proposal = new Proposal
             {
                 Session = session,
@@ -106,6 +110,8 @@ public static class SubmissionService
                     ? null
                     : CanonicalAttributeSerializer.Serialize(dto.Attributes),
                 BaseRowVersion = dto.BaseRowVersion,
+                GeometryChanged = geometryChanged,
+                ChangedAttributeCount = changedAttributeCount,
                 SchemaSignatureAtSubmit = layer.SchemaSignature ?? string.Empty,
                 Competition = competition,
                 State = ProposalState.Submitted,

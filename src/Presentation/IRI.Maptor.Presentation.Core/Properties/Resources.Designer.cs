@@ -16988,5 +16988,212 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("versioning_timeline_load", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Period.
+        /// </summary>
+        public static string versioning_sessions_period {
+            get {
+                return ResourceManager.GetString("versioning_sessions_period", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last {0} days.
+        /// </summary>
+        public static string versioning_sessions_lastDays {
+            get {
+                return ResourceManager.GetString("versioning_sessions_lastDays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All time.
+        /// </summary>
+        public static string versioning_sessions_allTime {
+            get {
+                return ResourceManager.GetString("versioning_sessions_allTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comment.
+        /// </summary>
+        public static string versioning_sessions_colComment {
+            get {
+                return ResourceManager.GetString("versioning_sessions_colComment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waiting.
+        /// </summary>
+        public static string versioning_sessions_colWaiting {
+            get {
+                return ResourceManager.GetString("versioning_sessions_colWaiting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Decided.
+        /// </summary>
+        public static string versioning_sessions_colDecided {
+            get {
+                return ResourceManager.GetString("versioning_sessions_colDecided", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You submitted nothing in this period..
+        /// </summary>
+        public static string versioning_sessions_empty {
+            get {
+                return ResourceManager.GetString("versioning_sessions_empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a session to see its proposals..
+        /// </summary>
+        public static string versioning_sessions_selectHint {
+            get {
+                return ResourceManager.GetString("versioning_sessions_selectHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editor.
+        /// </summary>
+        public static string versioning_report_editor {
+            get {
+                return ResourceManager.GetString("versioning_report_editor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All editors.
+        /// </summary>
+        public static string versioning_report_allEditors {
+            get {
+                return ResourceManager.GetString("versioning_report_allEditors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All layers.
+        /// </summary>
+        public static string versioning_report_allLayers {
+            get {
+                return ResourceManager.GetString("versioning_report_allLayers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By editor.
+        /// </summary>
+        public static string versioning_report_byEditor {
+            get {
+                return ResourceManager.GetString("versioning_report_byEditor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By layer.
+        /// </summary>
+        public static string versioning_report_byLayer {
+            get {
+                return ResourceManager.GetString("versioning_report_byLayer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total.
+        /// </summary>
+        public static string versioning_report_total {
+            get {
+                return ResourceManager.GetString("versioning_report_total", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sessions.
+        /// </summary>
+        public static string versioning_report_colSessions {
+            get {
+                return ResourceManager.GetString("versioning_report_colSessions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Features.
+        /// </summary>
+        public static string versioning_report_colFeatures {
+            get {
+                return ResourceManager.GetString("versioning_report_colFeatures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Attributes only.
+        /// </summary>
+        public static string versioning_report_colAttributeOnly {
+            get {
+                return ResourceManager.GetString("versioning_report_colAttributeOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geometry only.
+        /// </summary>
+        public static string versioning_report_colGeometryOnly {
+            get {
+                return ResourceManager.GetString("versioning_report_colGeometryOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Attributes and geometry.
+        /// </summary>
+        public static string versioning_report_colBoth {
+            get {
+                return ResourceManager.GetString("versioning_report_colBoth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Returned.
+        /// </summary>
+        public static string versioning_report_colReturned {
+            get {
+                return ResourceManager.GetString("versioning_report_colReturned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Average wait (h).
+        /// </summary>
+        public static string versioning_report_colAverageWait {
+            get {
+                return ResourceManager.GetString("versioning_report_colAverageWait", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export to Excel.
+        /// </summary>
+        public static string versioning_report_export {
+            get {
+                return ResourceManager.GetString("versioning_report_export", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing was submitted in this period..
+        /// </summary>
+        public static string versioning_report_empty {
+            get {
+                return ResourceManager.GetString("versioning_report_empty", resourceCulture);
+            }
+        }
     }
 }

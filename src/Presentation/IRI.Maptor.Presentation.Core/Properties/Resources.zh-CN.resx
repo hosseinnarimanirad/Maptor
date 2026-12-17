@@ -5701,4 +5701,73 @@
   <data name="settings_editing_advancedToolsHint" xml:space="preserve">
     <value>拆分、裁剪、重塑、追踪、几何详情及其他高级工具。捕捉始终可用。</value>
   </data>
+  <data name="versioning_sessions_period" xml:space="preserve">
+    <value>时间范围</value>
+  </data>
+  <data name="versioning_sessions_lastDays" xml:space="preserve">
+    <value>最近 {0} 天</value>
+  </data>
+  <data name="versioning_sessions_allTime" xml:space="preserve">
+    <value>全部时间</value>
+  </data>
+  <data name="versioning_sessions_colComment" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="versioning_sessions_colWaiting" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="versioning_sessions_colDecided" xml:space="preserve">
+    <value>决定时间</value>
+  </data>
+  <data name="versioning_sessions_empty" xml:space="preserve">
+    <value>此时间范围内您没有提交任何内容。</value>
+  </data>
+  <data name="versioning_sessions_selectHint" xml:space="preserve">
+    <value>选择一个会话以查看其提案。</value>
+  </data>
+  <data name="versioning_report_editor" xml:space="preserve">
+    <value>编辑者</value>
+  </data>
+  <data name="versioning_report_allEditors" xml:space="preserve">
+    <value>所有编辑者</value>
+  </data>
+  <data name="versioning_report_allLayers" xml:space="preserve">
+    <value>所有图层</value>
+  </data>
+  <data name="versioning_report_byEditor" xml:space="preserve">
+    <value>按编辑者</value>
+  </data>
+  <data name="versioning_report_byLayer" xml:space="preserve">
+    <value>按图层</value>
+  </data>
+  <data name="versioning_report_total" xml:space="preserve">
+    <value>合计</value>
+  </data>
+  <data name="versioning_report_colSessions" xml:space="preserve">
+    <value>会话</value>
+  </data>
+  <data name="versioning_report_colFeatures" xml:space="preserve">
+    <value>要素</value>
+  </data>
+  <data name="versioning_report_colAttributeOnly" xml:space="preserve">
+    <value>仅属性</value>
+  </data>
+  <data name="versioning_report_colGeometryOnly" xml:space="preserve">
+    <value>仅几何</value>
+  </data>
+  <data name="versioning_report_colBoth" xml:space="preserve">
+    <value>属性和几何</value>
+  </data>
+  <data name="versioning_report_colReturned" xml:space="preserve">
+    <value>已退回</value>
+  </data>
+  <data name="versioning_report_colAverageWait" xml:space="preserve">
+    <value>平均等待（小时）</value>
+  </data>
+  <data name="versioning_report_export" xml:space="preserve">
+    <value>导出到 Excel</value>
+  </data>
+  <data name="versioning_report_empty" xml:space="preserve">
+    <value>此时间范围内没有提交任何内容。</value>
+  </data>
 </root>

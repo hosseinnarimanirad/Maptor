@@ -5701,4 +5701,73 @@
   <data name="settings_editing_advancedToolsHint" xml:space="preserve">
     <value>विभाजन, काटना, आकार बदलना, ट्रेस, ज्यामिति विवरण और अन्य उन्नत उपकरण। स्नैपिंग हमेशा उपलब्ध रहती है।</value>
   </data>
+  <data name="versioning_sessions_period" xml:space="preserve">
+    <value>अवधि</value>
+  </data>
+  <data name="versioning_sessions_lastDays" xml:space="preserve">
+    <value>पिछले {0} दिन</value>
+  </data>
+  <data name="versioning_sessions_allTime" xml:space="preserve">
+    <value>पूरी अवधि</value>
+  </data>
+  <data name="versioning_sessions_colComment" xml:space="preserve">
+    <value>टिप्पणी</value>
+  </data>
+  <data name="versioning_sessions_colWaiting" xml:space="preserve">
+    <value>प्रतीक्षा में</value>
+  </data>
+  <data name="versioning_sessions_colDecided" xml:space="preserve">
+    <value>निर्णय का समय</value>
+  </data>
+  <data name="versioning_sessions_empty" xml:space="preserve">
+    <value>इस अवधि में आपने कुछ सबमिट नहीं किया।</value>
+  </data>
+  <data name="versioning_sessions_selectHint" xml:space="preserve">
+    <value>प्रस्ताव देखने के लिए एक सत्र चुनें।</value>
+  </data>
+  <data name="versioning_report_editor" xml:space="preserve">
+    <value>संपादक</value>
+  </data>
+  <data name="versioning_report_allEditors" xml:space="preserve">
+    <value>सभी संपादक</value>
+  </data>
+  <data name="versioning_report_allLayers" xml:space="preserve">
+    <value>सभी लेयर</value>
+  </data>
+  <data name="versioning_report_byEditor" xml:space="preserve">
+    <value>संपादक के अनुसार</value>
+  </data>
+  <data name="versioning_report_byLayer" xml:space="preserve">
+    <value>लेयर के अनुसार</value>
+  </data>
+  <data name="versioning_report_total" xml:space="preserve">
+    <value>कुल</value>
+  </data>
+  <data name="versioning_report_colSessions" xml:space="preserve">
+    <value>सत्र</value>
+  </data>
+  <data name="versioning_report_colFeatures" xml:space="preserve">
+    <value>फ़ीचर</value>
+  </data>
+  <data name="versioning_report_colAttributeOnly" xml:space="preserve">
+    <value>केवल विशेषताएँ</value>
+  </data>
+  <data name="versioning_report_colGeometryOnly" xml:space="preserve">
+    <value>केवल ज्यामिति</value>
+  </data>
+  <data name="versioning_report_colBoth" xml:space="preserve">
+    <value>विशेषताएँ और ज्यामिति</value>
+  </data>
+  <data name="versioning_report_colReturned" xml:space="preserve">
+    <value>लौटाए गए</value>
+  </data>
+  <data name="versioning_report_colAverageWait" xml:space="preserve">
+    <value>औसत प्रतीक्षा (घंटे)</value>
+  </data>
+  <data name="versioning_report_export" xml:space="preserve">
+    <value>Excel में निर्यात</value>
+  </data>
+  <data name="versioning_report_empty" xml:space="preserve">
+    <value>इस अवधि में कुछ सबमिट नहीं हुआ।</value>
+  </data>
 </root>

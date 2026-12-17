@@ -5701,4 +5701,73 @@
   <data name="settings_editing_advancedToolsHint" xml:space="preserve">
     <value>التقسيم والقص وإعادة التشكيل والتتبع وتفاصيل الشكل الهندسي وغيرها من الأدوات المتقدمة. الالتقاط متاح دائماً.</value>
   </data>
+  <data name="versioning_sessions_period" xml:space="preserve">
+    <value>الفترة</value>
+  </data>
+  <data name="versioning_sessions_lastDays" xml:space="preserve">
+    <value>آخر {0} يومًا</value>
+  </data>
+  <data name="versioning_sessions_allTime" xml:space="preserve">
+    <value>كل الفترات</value>
+  </data>
+  <data name="versioning_sessions_colComment" xml:space="preserve">
+    <value>التعليق</value>
+  </data>
+  <data name="versioning_sessions_colWaiting" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+  <data name="versioning_sessions_colDecided" xml:space="preserve">
+    <value>وقت القرار</value>
+  </data>
+  <data name="versioning_sessions_empty" xml:space="preserve">
+    <value>لم ترسل شيئًا في هذه الفترة.</value>
+  </data>
+  <data name="versioning_sessions_selectHint" xml:space="preserve">
+    <value>اختر جلسة لعرض مقترحاتها.</value>
+  </data>
+  <data name="versioning_report_editor" xml:space="preserve">
+    <value>المحرر</value>
+  </data>
+  <data name="versioning_report_allEditors" xml:space="preserve">
+    <value>كل المحررين</value>
+  </data>
+  <data name="versioning_report_allLayers" xml:space="preserve">
+    <value>كل الطبقات</value>
+  </data>
+  <data name="versioning_report_byEditor" xml:space="preserve">
+    <value>حسب المحرر</value>
+  </data>
+  <data name="versioning_report_byLayer" xml:space="preserve">
+    <value>حسب الطبقة</value>
+  </data>
+  <data name="versioning_report_total" xml:space="preserve">
+    <value>الإجمالي</value>
+  </data>
+  <data name="versioning_report_colSessions" xml:space="preserve">
+    <value>الجلسات</value>
+  </data>
+  <data name="versioning_report_colFeatures" xml:space="preserve">
+    <value>المعالم</value>
+  </data>
+  <data name="versioning_report_colAttributeOnly" xml:space="preserve">
+    <value>السمات فقط</value>
+  </data>
+  <data name="versioning_report_colGeometryOnly" xml:space="preserve">
+    <value>الهندسة فقط</value>
+  </data>
+  <data name="versioning_report_colBoth" xml:space="preserve">
+    <value>السمات والهندسة</value>
+  </data>
+  <data name="versioning_report_colReturned" xml:space="preserve">
+    <value>المُعادة</value>
+  </data>
+  <data name="versioning_report_colAverageWait" xml:space="preserve">
+    <value>متوسط الانتظار (ساعة)</value>
+  </data>
+  <data name="versioning_report_export" xml:space="preserve">
+    <value>تصدير إلى Excel</value>
+  </data>
+  <data name="versioning_report_empty" xml:space="preserve">
+    <value>لم يُرسل شيء في هذه الفترة.</value>
+  </data>
 </root>

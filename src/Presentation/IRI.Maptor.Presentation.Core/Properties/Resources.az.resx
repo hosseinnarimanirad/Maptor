@@ -5701,4 +5701,73 @@
   <data name="settings_editing_advancedToolsHint" xml:space="preserve">
     <value>Bölmə, kəsmə, formanı dəyişmə, izləmə, həndəsə təfərrüatları və digər təkmil alətlər. Yapışdırma həmişə mövcuddur.</value>
   </data>
+  <data name="versioning_sessions_period" xml:space="preserve">
+    <value>Dövr</value>
+  </data>
+  <data name="versioning_sessions_lastDays" xml:space="preserve">
+    <value>Son {0} gün</value>
+  </data>
+  <data name="versioning_sessions_allTime" xml:space="preserve">
+    <value>Bütün dövr</value>
+  </data>
+  <data name="versioning_sessions_colComment" xml:space="preserve">
+    <value>Şərh</value>
+  </data>
+  <data name="versioning_sessions_colWaiting" xml:space="preserve">
+    <value>Gözləyir</value>
+  </data>
+  <data name="versioning_sessions_colDecided" xml:space="preserve">
+    <value>Qərar vaxtı</value>
+  </data>
+  <data name="versioning_sessions_empty" xml:space="preserve">
+    <value>Bu dövrdə heç nə göndərməmisiniz.</value>
+  </data>
+  <data name="versioning_sessions_selectHint" xml:space="preserve">
+    <value>Təkliflərini görmək üçün sessiya seçin.</value>
+  </data>
+  <data name="versioning_report_editor" xml:space="preserve">
+    <value>Redaktor</value>
+  </data>
+  <data name="versioning_report_allEditors" xml:space="preserve">
+    <value>Bütün redaktorlar</value>
+  </data>
+  <data name="versioning_report_allLayers" xml:space="preserve">
+    <value>Bütün laylar</value>
+  </data>
+  <data name="versioning_report_byEditor" xml:space="preserve">
+    <value>Redaktora görə</value>
+  </data>
+  <data name="versioning_report_byLayer" xml:space="preserve">
+    <value>Laya görə</value>
+  </data>
+  <data name="versioning_report_total" xml:space="preserve">
+    <value>Cəmi</value>
+  </data>
+  <data name="versioning_report_colSessions" xml:space="preserve">
+    <value>Sessiyalar</value>
+  </data>
+  <data name="versioning_report_colFeatures" xml:space="preserve">
+    <value>Obyektlər</value>
+  </data>
+  <data name="versioning_report_colAttributeOnly" xml:space="preserve">
+    <value>Yalnız atributlar</value>
+  </data>
+  <data name="versioning_report_colGeometryOnly" xml:space="preserve">
+    <value>Yalnız həndəsə</value>
+  </data>
+  <data name="versioning_report_colBoth" xml:space="preserve">
+    <value>Atributlar və həndəsə</value>
+  </data>
+  <data name="versioning_report_colReturned" xml:space="preserve">
+    <value>Qaytarılıb</value>
+  </data>
+  <data name="versioning_report_colAverageWait" xml:space="preserve">
+    <value>Orta gözləmə (saat)</value>
+  </data>
+  <data name="versioning_report_export" xml:space="preserve">
+    <value>Excel-ə ixrac</value>
+  </data>
+  <data name="versioning_report_empty" xml:space="preserve">
+    <value>Bu dövrdə heç nə göndərilməyib.</value>
+  </data>
 </root>

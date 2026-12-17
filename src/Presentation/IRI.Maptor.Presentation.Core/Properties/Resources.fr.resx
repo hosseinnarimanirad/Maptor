@@ -5701,4 +5701,73 @@
   <data name="settings_editing_advancedToolsHint" xml:space="preserve">
     <value>Scinder, découper, remodeler, tracer, détails de la géométrie et autres outils avancés. L'accrochage reste toujours disponible.</value>
   </data>
+  <data name="versioning_sessions_period" xml:space="preserve">
+    <value>Période</value>
+  </data>
+  <data name="versioning_sessions_lastDays" xml:space="preserve">
+    <value>{0} derniers jours</value>
+  </data>
+  <data name="versioning_sessions_allTime" xml:space="preserve">
+    <value>Toute la période</value>
+  </data>
+  <data name="versioning_sessions_colComment" xml:space="preserve">
+    <value>Commentaire</value>
+  </data>
+  <data name="versioning_sessions_colWaiting" xml:space="preserve">
+    <value>En attente</value>
+  </data>
+  <data name="versioning_sessions_colDecided" xml:space="preserve">
+    <value>Décidé le</value>
+  </data>
+  <data name="versioning_sessions_empty" xml:space="preserve">
+    <value>Vous n'avez rien soumis sur cette période.</value>
+  </data>
+  <data name="versioning_sessions_selectHint" xml:space="preserve">
+    <value>Sélectionnez une session pour voir ses propositions.</value>
+  </data>
+  <data name="versioning_report_editor" xml:space="preserve">
+    <value>Éditeur</value>
+  </data>
+  <data name="versioning_report_allEditors" xml:space="preserve">
+    <value>Tous les éditeurs</value>
+  </data>
+  <data name="versioning_report_allLayers" xml:space="preserve">
+    <value>Toutes les couches</value>
+  </data>
+  <data name="versioning_report_byEditor" xml:space="preserve">
+    <value>Par éditeur</value>
+  </data>
+  <data name="versioning_report_byLayer" xml:space="preserve">
+    <value>Par couche</value>
+  </data>
+  <data name="versioning_report_total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="versioning_report_colSessions" xml:space="preserve">
+    <value>Sessions</value>
+  </data>
+  <data name="versioning_report_colFeatures" xml:space="preserve">
+    <value>Entités</value>
+  </data>
+  <data name="versioning_report_colAttributeOnly" xml:space="preserve">
+    <value>Attributs seuls</value>
+  </data>
+  <data name="versioning_report_colGeometryOnly" xml:space="preserve">
+    <value>Géométrie seule</value>
+  </data>
+  <data name="versioning_report_colBoth" xml:space="preserve">
+    <value>Attributs et géométrie</value>
+  </data>
+  <data name="versioning_report_colReturned" xml:space="preserve">
+    <value>Renvoyées</value>
+  </data>
+  <data name="versioning_report_colAverageWait" xml:space="preserve">
+    <value>Attente moyenne (h)</value>
+  </data>
+  <data name="versioning_report_export" xml:space="preserve">
+    <value>Exporter vers Excel</value>
+  </data>
+  <data name="versioning_report_empty" xml:space="preserve">
+    <value>Rien n'a été soumis sur cette période.</value>
+  </data>
 </root>

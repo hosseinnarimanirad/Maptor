@@ -37,6 +37,15 @@ public class Proposal
     /// <summary>Canonical JSON (sorted keys, invariant culture); null for deletes.</summary>
     public string? ProposedAttributesJson { get; set; }
 
+    /// <summary>
+    /// For an update: whether the proposed geometry differed from the live one when it was submitted.
+    /// Null for a create or delete, and for proposals submitted before this was recorded.
+    /// </summary>
+    public bool? GeometryChanged { get; set; }
+
+    /// <summary>For an update: how many attribute values differed from the live feature at submit. Null as above.</summary>
+    public int? ChangedAttributeCount { get; set; }
+
     /// <summary>Live RowVersion at authoring time; null for creates.</summary>
     public byte[]? BaseRowVersion { get; set; }
 

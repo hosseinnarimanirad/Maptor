@@ -5701,4 +5701,73 @@
   <data name="settings_editing_advancedToolsHint" xml:space="preserve">
     <value>Բաժանում, կտրում, ձևափոխում, հետագծում, երկրաչափության մանրամասներ և այլ ընդլայնված գործիքներ։ Կպչումը միշտ հասանելի է։</value>
   </data>
+  <data name="versioning_sessions_period" xml:space="preserve">
+    <value>Ժամանակահատված</value>
+  </data>
+  <data name="versioning_sessions_lastDays" xml:space="preserve">
+    <value>Վերջին {0} օրը</value>
+  </data>
+  <data name="versioning_sessions_allTime" xml:space="preserve">
+    <value>Ամբողջ ժամանակը</value>
+  </data>
+  <data name="versioning_sessions_colComment" xml:space="preserve">
+    <value>Մեկնաբանություն</value>
+  </data>
+  <data name="versioning_sessions_colWaiting" xml:space="preserve">
+    <value>Սպասման մեջ</value>
+  </data>
+  <data name="versioning_sessions_colDecided" xml:space="preserve">
+    <value>Որոշման ժամանակը</value>
+  </data>
+  <data name="versioning_sessions_empty" xml:space="preserve">
+    <value>Այս ժամանակահատվածում ոչինչ չեք ուղարկել։</value>
+  </data>
+  <data name="versioning_sessions_selectHint" xml:space="preserve">
+    <value>Ընտրեք սեսիա՝ առաջարկները տեսնելու համար։</value>
+  </data>
+  <data name="versioning_report_editor" xml:space="preserve">
+    <value>Խմբագրող</value>
+  </data>
+  <data name="versioning_report_allEditors" xml:space="preserve">
+    <value>Բոլոր խմբագրողները</value>
+  </data>
+  <data name="versioning_report_allLayers" xml:space="preserve">
+    <value>Բոլոր շերտերը</value>
+  </data>
+  <data name="versioning_report_byEditor" xml:space="preserve">
+    <value>Ըստ խմբագրողի</value>
+  </data>
+  <data name="versioning_report_byLayer" xml:space="preserve">
+    <value>Ըստ շերտի</value>
+  </data>
+  <data name="versioning_report_total" xml:space="preserve">
+    <value>Ընդամենը</value>
+  </data>
+  <data name="versioning_report_colSessions" xml:space="preserve">
+    <value>Սեսիաներ</value>
+  </data>
+  <data name="versioning_report_colFeatures" xml:space="preserve">
+    <value>Օբյեկտներ</value>
+  </data>
+  <data name="versioning_report_colAttributeOnly" xml:space="preserve">
+    <value>Միայն ատրիբուտներ</value>
+  </data>
+  <data name="versioning_report_colGeometryOnly" xml:space="preserve">
+    <value>Միայն երկրաչափություն</value>
+  </data>
+  <data name="versioning_report_colBoth" xml:space="preserve">
+    <value>Ատրիբուտներ և երկրաչափություն</value>
+  </data>
+  <data name="versioning_report_colReturned" xml:space="preserve">
+    <value>Վերադարձված</value>
+  </data>
+  <data name="versioning_report_colAverageWait" xml:space="preserve">
+    <value>Միջին սպասում (ժ)</value>
+  </data>
+  <data name="versioning_report_export" xml:space="preserve">
+    <value>Արտահանել Excel</value>
+  </data>
+  <data name="versioning_report_empty" xml:space="preserve">
+    <value>Այս ժամանակահատվածում ոչինչ չի ուղարկվել։</value>
+  </data>
 </root>

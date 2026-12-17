@@ -5701,4 +5701,73 @@
   <data name="settings_editing_advancedToolsHint" xml:space="preserve">
     <value>Dividi, taglia, rimodella, traccia, dettagli della geometria e altri strumenti avanzati. Lo snap è sempre disponibile.</value>
   </data>
+  <data name="versioning_sessions_period" xml:space="preserve">
+    <value>Periodo</value>
+  </data>
+  <data name="versioning_sessions_lastDays" xml:space="preserve">
+    <value>Ultimi {0} giorni</value>
+  </data>
+  <data name="versioning_sessions_allTime" xml:space="preserve">
+    <value>Tutto il periodo</value>
+  </data>
+  <data name="versioning_sessions_colComment" xml:space="preserve">
+    <value>Commento</value>
+  </data>
+  <data name="versioning_sessions_colWaiting" xml:space="preserve">
+    <value>In attesa</value>
+  </data>
+  <data name="versioning_sessions_colDecided" xml:space="preserve">
+    <value>Deciso il</value>
+  </data>
+  <data name="versioning_sessions_empty" xml:space="preserve">
+    <value>Non hai inviato nulla in questo periodo.</value>
+  </data>
+  <data name="versioning_sessions_selectHint" xml:space="preserve">
+    <value>Seleziona una sessione per vedere le sue proposte.</value>
+  </data>
+  <data name="versioning_report_editor" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="versioning_report_allEditors" xml:space="preserve">
+    <value>Tutti gli editor</value>
+  </data>
+  <data name="versioning_report_allLayers" xml:space="preserve">
+    <value>Tutti i layer</value>
+  </data>
+  <data name="versioning_report_byEditor" xml:space="preserve">
+    <value>Per editor</value>
+  </data>
+  <data name="versioning_report_byLayer" xml:space="preserve">
+    <value>Per layer</value>
+  </data>
+  <data name="versioning_report_total" xml:space="preserve">
+    <value>Totale</value>
+  </data>
+  <data name="versioning_report_colSessions" xml:space="preserve">
+    <value>Sessioni</value>
+  </data>
+  <data name="versioning_report_colFeatures" xml:space="preserve">
+    <value>Elementi</value>
+  </data>
+  <data name="versioning_report_colAttributeOnly" xml:space="preserve">
+    <value>Solo attributi</value>
+  </data>
+  <data name="versioning_report_colGeometryOnly" xml:space="preserve">
+    <value>Solo geometria</value>
+  </data>
+  <data name="versioning_report_colBoth" xml:space="preserve">
+    <value>Attributi e geometria</value>
+  </data>
+  <data name="versioning_report_colReturned" xml:space="preserve">
+    <value>Restituite</value>
+  </data>
+  <data name="versioning_report_colAverageWait" xml:space="preserve">
+    <value>Attesa media (h)</value>
+  </data>
+  <data name="versioning_report_export" xml:space="preserve">
+    <value>Esporta in Excel</value>
+  </data>
+  <data name="versioning_report_empty" xml:space="preserve">
+    <value>Nulla è stato inviato in questo periodo.</value>
+  </data>
 </root>

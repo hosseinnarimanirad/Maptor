@@ -5760,4 +5760,73 @@
   <data name="settings_editing_advancedToolsHint" xml:space="preserve">
     <value>تقسیم، برش، تغییر شکل، ردگیری، جزئیات هندسه و دیگر ابزارهای پیشرفته. چسبیدن همیشه در دسترس است.</value>
   </data>
+  <data name="versioning_sessions_period" xml:space="preserve">
+    <value>بازه زمانی</value>
+  </data>
+  <data name="versioning_sessions_lastDays" xml:space="preserve">
+    <value>{0} روز اخیر</value>
+  </data>
+  <data name="versioning_sessions_allTime" xml:space="preserve">
+    <value>همه زمان‌ها</value>
+  </data>
+  <data name="versioning_sessions_colComment" xml:space="preserve">
+    <value>توضیح</value>
+  </data>
+  <data name="versioning_sessions_colWaiting" xml:space="preserve">
+    <value>در انتظار</value>
+  </data>
+  <data name="versioning_sessions_colDecided" xml:space="preserve">
+    <value>زمان تصمیم</value>
+  </data>
+  <data name="versioning_sessions_empty" xml:space="preserve">
+    <value>در این بازه چیزی ارسال نکرده‌اید.</value>
+  </data>
+  <data name="versioning_sessions_selectHint" xml:space="preserve">
+    <value>برای دیدن پیشنهادها یک جلسه را انتخاب کنید.</value>
+  </data>
+  <data name="versioning_report_editor" xml:space="preserve">
+    <value>ویرایش‌کننده</value>
+  </data>
+  <data name="versioning_report_allEditors" xml:space="preserve">
+    <value>همه ویرایش‌کنندگان</value>
+  </data>
+  <data name="versioning_report_allLayers" xml:space="preserve">
+    <value>همه لایه‌ها</value>
+  </data>
+  <data name="versioning_report_byEditor" xml:space="preserve">
+    <value>به تفکیک ویرایش‌کننده</value>
+  </data>
+  <data name="versioning_report_byLayer" xml:space="preserve">
+    <value>به تفکیک لایه</value>
+  </data>
+  <data name="versioning_report_total" xml:space="preserve">
+    <value>جمع</value>
+  </data>
+  <data name="versioning_report_colSessions" xml:space="preserve">
+    <value>جلسه‌ها</value>
+  </data>
+  <data name="versioning_report_colFeatures" xml:space="preserve">
+    <value>عارضه‌ها</value>
+  </data>
+  <data name="versioning_report_colAttributeOnly" xml:space="preserve">
+    <value>فقط توصیفی</value>
+  </data>
+  <data name="versioning_report_colGeometryOnly" xml:space="preserve">
+    <value>فقط هندسه</value>
+  </data>
+  <data name="versioning_report_colBoth" xml:space="preserve">
+    <value>توصیفی و هندسه</value>
+  </data>
+  <data name="versioning_report_colReturned" xml:space="preserve">
+    <value>بازگردانده</value>
+  </data>
+  <data name="versioning_report_colAverageWait" xml:space="preserve">
+    <value>میانگین انتظار (ساعت)</value>
+  </data>
+  <data name="versioning_report_export" xml:space="preserve">
+    <value>خروجی اکسل</value>
+  </data>
+  <data name="versioning_report_empty" xml:space="preserve">
+    <value>در این بازه چیزی ارسال نشده است.</value>
+  </data>
 </root>

@@ -50,9 +50,16 @@ public static class LiveFeatureReader
     /// <summary>Full current state of one live feature; null when it no longer exists.</summary>
     public static async Task<LiveFeatureStateDto?> GetSnapshotAsync(
         DbContext context, IEntityType entityType, long featureId, CancellationToken cancellationToken = default)
+        => (await GetSnapshotsAsync(context, entityType, new[] { featureId }, cancellationToken)).GetValueOrDefault(featureId);
+
+    /// <summary>Full current state of several live features (one query per 1000 ids); a missing id is not in the result.</summary>
+    public static async Task<Dictionary<long, LiveFeatureStateDto>> GetSnapshotsAsync(
+        DbContext context, IEntityType entityType, IReadOnlyCollection<long> featureIds, CancellationToken cancellationToken = default)
     {
-        if (!TryGetIdentity(entityType, out var schema, out var table, out var keyColumn))
-            return null;
+        var result = new Dictionary<long, LiveFeatureStateDto>();
+
+        if (featureIds.Count == 0 || !TryGetIdentity(entityType, out var schema, out var table, out var keyColumn))
+            return result;
 
         var geometryColumn = entityType.GetProperties()
             .FirstOrDefault(p => p.ClrType == typeof(Geometry<Point>))?
@@ -69,40 +76,50 @@ public static class LiveFeatureReader
         if (geometryColumn is not null)
             selectList += $", [{geometryColumn}].STAsBinary() AS [__wkb], [{geometryColumn}].STSrid AS [__srid]";
 
-        await using var command = CreateCommand(
-            context,
-            $"SELECT {selectList} FROM [{schema}].[{table}] WHERE [{keyColumn}] = {featureId}");
+        selectList += $", [{keyColumn}] AS [__id]";
 
-        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-
-        if (!await reader.ReadAsync(cancellationToken))
-            return null;
-
-        var snapshot = new LiveFeatureStateDto { FeatureId = featureId };
-
-        for (int i = 0; i < reader.FieldCount; i++)
+        foreach (var chunk in featureIds.Distinct().Chunk(1000))
         {
-            var name = reader.GetName(i);
-            var value = reader.IsDBNull(i) ? null : reader.GetValue(i);
+            await using var command = CreateCommand(
+                context,
+                $"SELECT {selectList} FROM [{schema}].[{table}] WHERE [{keyColumn}] IN ({string.Join(",", chunk)})");
 
-            switch (name)
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+
+            while (await reader.ReadAsync(cancellationToken))
             {
-                case "__wkb":
-                    snapshot.GeometryWkb = value as byte[];
-                    break;
-                case "__srid":
-                    snapshot.Srid = value is null ? 0 : Convert.ToInt32(value);
-                    break;
-                case "RowVersion":
-                    snapshot.RowVersion = value as byte[];
-                    break;
-                default:
-                    snapshot.Attributes[name] = value;
-                    break;
+                var snapshot = new LiveFeatureStateDto();
+
+                for (int i = 0; i < reader.FieldCount; i++)
+                {
+                    var name = reader.GetName(i);
+                    var value = reader.IsDBNull(i) ? null : reader.GetValue(i);
+
+                    switch (name)
+                    {
+                        case "__id":
+                            snapshot.FeatureId = Convert.ToInt64(value);
+                            break;
+                        case "__wkb":
+                            snapshot.GeometryWkb = value as byte[];
+                            break;
+                        case "__srid":
+                            snapshot.Srid = value is null ? 0 : Convert.ToInt32(value);
+                            break;
+                        case "RowVersion":
+                            snapshot.RowVersion = value as byte[];
+                            break;
+                        default:
+                            snapshot.Attributes[name] = value;
+                            break;
+                    }
+                }
+
+                result[snapshot.FeatureId] = snapshot;
             }
         }
 
-        return snapshot;
+        return result;
     }
 
     private static bool TryGetIdentity(IEntityType entityType, out string schema, out string table, out string keyColumn)

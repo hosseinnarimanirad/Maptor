@@ -170,6 +170,34 @@ internal sealed class VersioningSampleHost : IAsyncDisposable
         };
     }
 
+    public MySessionsFunctions MySessionsFunctions(SampleUser user)
+    {
+        var client = Http(user);
+        var baseUrl = Api.BaseUrl;
+
+        return new MySessionsFunctions
+        {
+            LoadSessionsAsync = async (fromUtc, ct) => Unwrap(await VersioningWebApi.GetMySessionsAsync(baseUrl, fromUtc, httpClient: client, cancellationToken: ct)),
+            LoadProposalsAsync = async (sessionId, ct) => Unwrap(await VersioningWebApi.GetMySessionProposalsAsync(baseUrl, sessionId, httpClient: client, cancellationToken: ct)),
+            ShowMessage = Messages.Add,
+        };
+    }
+
+    /// <param name="savePath">Where the export goes, as if the user chose it in the save dialog; null = no export button.</param>
+    public VersioningReportFunctions ReportFunctions(SampleUser user, string? savePath = null)
+    {
+        var client = Http(user);
+        var baseUrl = Api.BaseUrl;
+
+        return new VersioningReportFunctions
+        {
+            LoadReportAsync = async (filter, ct) => Unwrap(await VersioningWebApi.GetReportAsync(baseUrl, filter, httpClient: client, cancellationToken: ct)),
+            LoadLayersAsync = async ct => Unwrap(await VersioningWebApi.GetLayersAsync(baseUrl, httpClient: client, cancellationToken: ct)),
+            AskSavePathAsync = savePath is null ? null : () => Task.FromResult<string?>(savePath),
+            ShowMessage = Messages.Add,
+        };
+    }
+
     public InboxFunctions InboxFunctions(SampleUser user)
     {
         var client = Http(user);

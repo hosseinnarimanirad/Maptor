@@ -16,4 +16,15 @@ public static class VersioningLabels
         ProposalChangeType.Delete => LocalizationManager.Instance["versioning_changeType_delete"],
         _ => string.Empty,
     };
+
+    /// <summary>The status an editor sees on their own proposal; a competition shows how many proposals are in it.</summary>
+    public static string EditorStatus(EditorFacingStatus status, int competitorCount) => status switch
+    {
+        EditorFacingStatus.PendingReview => LocalizationManager.Instance["versioning_status_pendingReview"],
+        EditorFacingStatus.InCompetition => string.Format(LocalizationManager.Instance["versioning_status_inCompetition"], competitorCount),
+        EditorFacingStatus.UnderReview => LocalizationManager.Instance["versioning_status_underReview"],
+        EditorFacingStatus.Committed => LocalizationManager.Instance["versioning_status_committed"],
+        EditorFacingStatus.Rejected => LocalizationManager.Instance["versioning_status_rejected"],
+        _ => LocalizationManager.Instance["versioning_status_withdrawn"],
+    };
 }

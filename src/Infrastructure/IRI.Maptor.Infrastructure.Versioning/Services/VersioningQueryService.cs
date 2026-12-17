@@ -137,4 +137,97 @@ public static class VersioningQueryService
             })
             .ToList();
     }
+
+    /// <summary>The most sessions one history answer holds; the period filter keeps a real answer far below it.</summary>
+    public const int MaxSessions = 1000;
+
+    /// <summary>The editor's submitted sessions, newest first, with how their proposals stand.</summary>
+    public static async Task<List<MySessionDto>> GetMySessionsAsync(
+        DbContext context, int userId, DateTime? fromUtc = null, CancellationToken cancellationToken = default)
+    {
+        return await context.Set<VersionSession>().AsNoTracking()
+            .Where(s => s.EditorUserId == userId && (fromUtc == null || s.SubmittedAt >= fromUtc))
+            .OrderByDescending(s => s.SubmittedAt)
+            .Take(MaxSessions)
+            .Select(s => new MySessionDto
+            {
+                SessionId = s.Id,
+                Title = s.Title,
+                Comment = s.Comment,
+                SubmittedAt = s.SubmittedAt,
+                ProposalCount = s.Proposals.Count(),
+                WaitingCount = s.Proposals.Count(p => p.State <= ProposalState.ProvisionallyRejected),
+                CommittedCount = s.Proposals.Count(p => p.State == ProposalState.Committed),
+                RejectedCount = s.Proposals.Count(p => p.State == ProposalState.Rejected),
+                WithdrawnCount = s.Proposals.Count(p => p.State == ProposalState.Withdrawn),
+            })
+            .ToListAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// The proposals of one of the editor's sessions (none for somebody else's session). The reviewer,
+    /// the approver and the reason are given only for a final outcome: until the approver commits, a
+    /// review decision is provisional and stays hidden from the editor, as in "my pending".
+    /// </summary>
+    public static async Task<List<MySessionProposalDto>> GetMySessionProposalsAsync(
+        DbContext context, long sessionId, int userId, CancellationToken cancellationToken = default)
+    {
+        var proposals = context.Set<Proposal>().AsNoTracking()
+            .Where(p => p.SessionId == sessionId && p.EditorUserId == userId);
+
+        var rows = await proposals
+            .OrderBy(p => p.Id)
+            .Select(p => new
+            {
+                p.Id,
+                EntityName = p.Layer!.EntityName,
+                p.TargetFeatureId,
+                p.ChangeType,
+                p.State,
+                p.SubmittedAt,
+                p.FinalizedAt,
+                p.CompetitionId,
+                CompetitorCount = context.Set<Proposal>()
+                    .Count(o => o.CompetitionId == p.CompetitionId && o.State <= ProposalState.ProvisionallyRejected),
+            })
+            .ToListAsync(cancellationToken);
+
+        var decisions = await context.Set<DecisionRecord>().AsNoTracking()
+            .Where(d => (d.Action == DecisionAction.SelectWinner || d.Action == DecisionAction.RejectProposal || d.Action == DecisionAction.Approve)
+                     && proposals.Any(p => p.CompetitionId == d.CompetitionId))
+            .OrderBy(d => d.Id)
+            .Select(d => new { d.CompetitionId, d.ProposalId, d.Action, d.ActorDisplayName, d.Reason })
+            .ToListAsync(cancellationToken);
+
+        return rows
+            .Select(r =>
+            {
+                var isFinal = r.State == ProposalState.Committed || r.State == ProposalState.Rejected;
+
+                // a returned competition is decided again: the last record stands
+                var review = isFinal
+                    ? decisions.LastOrDefault(d => d.ProposalId == r.Id && d.Action != DecisionAction.Approve)
+                    : null;
+
+                var approval = isFinal
+                    ? decisions.LastOrDefault(d => d.CompetitionId == r.CompetitionId && d.Action == DecisionAction.Approve)
+                    : null;
+
+                return new MySessionProposalDto
+                {
+                    ProposalId = r.Id,
+                    EntityName = r.EntityName,
+                    TargetFeatureId = r.TargetFeatureId,
+                    ChangeType = r.ChangeType,
+                    Status = VersioningGuards.GetEditorFacingStatus(r.State, r.CompetitorCount),
+                    CompetitorCount = r.CompetitorCount,
+                    SubmittedAt = r.SubmittedAt,
+                    FinalizedAt = r.FinalizedAt,
+                    ReviewerDisplayName = review?.ActorDisplayName,
+                    ApproverDisplayName = approval?.ActorDisplayName,
+                    Reason = r.State == ProposalState.Rejected ? review?.Reason : null,
+                };
+            })
+            .ToList();
+    }
 }

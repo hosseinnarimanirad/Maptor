@@ -96,13 +96,5 @@ public class MyPendingRowViewModel
 
     public string ChangeTypeLabel => VersioningLabels.ChangeType(Item.ChangeType);
 
-    public string StatusLabel => Item.Status switch
-    {
-        EditorFacingStatus.PendingReview => LocalizationManager.Instance["versioning_status_pendingReview"],
-        EditorFacingStatus.InCompetition => string.Format(LocalizationManager.Instance["versioning_status_inCompetition"], Item.CompetitorCount),
-        EditorFacingStatus.UnderReview => LocalizationManager.Instance["versioning_status_underReview"],
-        EditorFacingStatus.Committed => LocalizationManager.Instance["versioning_status_committed"],
-        EditorFacingStatus.Rejected => LocalizationManager.Instance["versioning_status_rejected"],
-        _ => LocalizationManager.Instance["versioning_status_withdrawn"],
-    };
+    public string StatusLabel => VersioningLabels.EditorStatus(Item.Status, Item.CompetitorCount);
 }

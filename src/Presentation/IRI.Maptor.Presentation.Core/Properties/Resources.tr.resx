@@ -5701,4 +5701,73 @@
   <data name="settings_editing_advancedToolsHint" xml:space="preserve">
     <value>Bölme, kesme, yeniden şekillendirme, izleme, geometri ayrıntıları ve diğer gelişmiş araçlar. Yapıştırma her zaman kullanılabilir.</value>
   </data>
+  <data name="versioning_sessions_period" xml:space="preserve">
+    <value>Dönem</value>
+  </data>
+  <data name="versioning_sessions_lastDays" xml:space="preserve">
+    <value>Son {0} gün</value>
+  </data>
+  <data name="versioning_sessions_allTime" xml:space="preserve">
+    <value>Tüm zamanlar</value>
+  </data>
+  <data name="versioning_sessions_colComment" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="versioning_sessions_colWaiting" xml:space="preserve">
+    <value>Bekleyen</value>
+  </data>
+  <data name="versioning_sessions_colDecided" xml:space="preserve">
+    <value>Karar zamanı</value>
+  </data>
+  <data name="versioning_sessions_empty" xml:space="preserve">
+    <value>Bu dönemde hiçbir şey göndermediniz.</value>
+  </data>
+  <data name="versioning_sessions_selectHint" xml:space="preserve">
+    <value>Önerilerini görmek için bir oturum seçin.</value>
+  </data>
+  <data name="versioning_report_editor" xml:space="preserve">
+    <value>Düzenleyici</value>
+  </data>
+  <data name="versioning_report_allEditors" xml:space="preserve">
+    <value>Tüm düzenleyiciler</value>
+  </data>
+  <data name="versioning_report_allLayers" xml:space="preserve">
+    <value>Tüm katmanlar</value>
+  </data>
+  <data name="versioning_report_byEditor" xml:space="preserve">
+    <value>Düzenleyiciye göre</value>
+  </data>
+  <data name="versioning_report_byLayer" xml:space="preserve">
+    <value>Katmana göre</value>
+  </data>
+  <data name="versioning_report_total" xml:space="preserve">
+    <value>Toplam</value>
+  </data>
+  <data name="versioning_report_colSessions" xml:space="preserve">
+    <value>Oturumlar</value>
+  </data>
+  <data name="versioning_report_colFeatures" xml:space="preserve">
+    <value>Detaylar</value>
+  </data>
+  <data name="versioning_report_colAttributeOnly" xml:space="preserve">
+    <value>Yalnızca öznitelikler</value>
+  </data>
+  <data name="versioning_report_colGeometryOnly" xml:space="preserve">
+    <value>Yalnızca geometri</value>
+  </data>
+  <data name="versioning_report_colBoth" xml:space="preserve">
+    <value>Öznitelikler ve geometri</value>
+  </data>
+  <data name="versioning_report_colReturned" xml:space="preserve">
+    <value>İade edilen</value>
+  </data>
+  <data name="versioning_report_colAverageWait" xml:space="preserve">
+    <value>Ortalama bekleme (sa)</value>
+  </data>
+  <data name="versioning_report_export" xml:space="preserve">
+    <value>Excel'e aktar</value>
+  </data>
+  <data name="versioning_report_empty" xml:space="preserve">
+    <value>Bu dönemde hiçbir şey gönderilmedi.</value>
+  </data>
 </root>

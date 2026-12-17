@@ -198,6 +198,32 @@ public abstract class VersioningScenarioTestBase
         return viewModel;
     }
 
+    /// <summary>An editor opens "my sessions" (it loads the default period when it opens).</summary>
+    internal static async Task<(Window Window, MySessionsViewModel Sessions)> OpenMySessionsAsync(VersioningSampleHost host, SampleUser editor)
+    {
+        var viewModel = new MySessionsViewModel(host.MySessionsFunctions(editor));
+
+        var window = await VersioningUi.ShowAsync(new MySessionsView(), viewModel);
+
+        await VersioningUi.PressAsync(window, viewModel.RefreshCommand, null, () => viewModel.IsBusy);
+
+        return (window, viewModel);
+    }
+
+    /// <summary>Anyone with a versioning role opens the report; the server decides whose proposals it covers.</summary>
+    internal static async Task<(Window Window, VersioningReportViewModel Report)> OpenReportAsync(VersioningSampleHost host, SampleUser user, string? savePath = null)
+    {
+        var viewModel = new VersioningReportViewModel(host.ReportFunctions(user, savePath));
+
+        var window = await VersioningUi.ShowAsync(new VersioningReportView(), viewModel);
+
+        await viewModel.InitializeAsync();
+
+        await VersioningUi.SettleAsync(() => viewModel.IsBusy);
+
+        return (window, viewModel);
+    }
+
     internal static async Task<(Window Window, InboxViewModel Inbox)> OpenInboxAsync(VersioningSampleHost host, SampleUser user)
     {
         var viewModel = new InboxViewModel(host.InboxFunctions(user));

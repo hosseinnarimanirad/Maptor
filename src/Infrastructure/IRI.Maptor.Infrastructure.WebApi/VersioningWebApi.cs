@@ -57,6 +57,59 @@ public static class VersioningWebApi
             : HttpTransport.GetAsync<List<MyProposalDto>>(url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
     }
 
+    /// <summary>GET {baseUrl}/Versioning/MySessions — the editor's submitted sessions, newest first.</summary>
+    public static Task<Response<List<MySessionDto>>> GetMySessionsAsync(
+        string baseUrl, DateTime? fromUtc = null,
+        string? bearerToken = null, Dictionary<string, string>? headers = null, HttpClient? httpClient = null,
+        CancellationToken cancellationToken = default)
+    {
+        var url = $"{baseUrl.TrimEnd('/')}/Versioning/MySessions" + (fromUtc is null ? string.Empty : $"?from={FormatTime(fromUtc.Value)}");
+
+        return httpClient is not null
+            ? HttpTransport.GetAsync<List<MySessionDto>>(httpClient, url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken)
+            : HttpTransport.GetAsync<List<MySessionDto>>(url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
+    }
+
+    /// <summary>GET {baseUrl}/Versioning/MySessions/{sessionId} — the proposals of one of the editor's sessions.</summary>
+    public static Task<Response<List<MySessionProposalDto>>> GetMySessionProposalsAsync(
+        string baseUrl, long sessionId,
+        string? bearerToken = null, Dictionary<string, string>? headers = null, HttpClient? httpClient = null,
+        CancellationToken cancellationToken = default)
+    {
+        var url = $"{baseUrl.TrimEnd('/')}/Versioning/MySessions/{sessionId}";
+
+        return httpClient is not null
+            ? HttpTransport.GetAsync<List<MySessionProposalDto>>(httpClient, url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken)
+            : HttpTransport.GetAsync<List<MySessionProposalDto>>(url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
+    }
+
+    /// <summary>GET {baseUrl}/Versioning/Reports/Summary — counts in total, by editor and by layer, within the caller's scope.</summary>
+    public static Task<Response<VersioningReportDto>> GetReportAsync(
+        string baseUrl, VersioningReportFilterDto filter,
+        string? bearerToken = null, Dictionary<string, string>? headers = null, HttpClient? httpClient = null,
+        CancellationToken cancellationToken = default)
+    {
+        var parameters = new List<string>();
+
+        if (filter.FromUtc is not null)
+            parameters.Add($"from={FormatTime(filter.FromUtc.Value)}");
+
+        if (filter.LayerKey is not null)
+            parameters.Add($"layerKey={filter.LayerKey}");
+
+        if (filter.EditorUserId is not null)
+            parameters.Add($"editorUserId={filter.EditorUserId}");
+
+        var url = $"{baseUrl.TrimEnd('/')}/Versioning/Reports/Summary" + (parameters.Count == 0 ? string.Empty : "?" + string.Join("&", parameters));
+
+        return httpClient is not null
+            ? HttpTransport.GetAsync<VersioningReportDto>(httpClient, url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken)
+            : HttpTransport.GetAsync<VersioningReportDto>(url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
+    }
+
+    private static string FormatTime(DateTime utc)
+        => Uri.EscapeDataString(utc.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture));
+
     /// <summary>GET {baseUrl}/Versioning/MyLayerPending — own active proposals with geometry (overlay).</summary>
     public static Task<Response<List<MyLayerPendingFeatureDto>>> GetMyLayerPendingAsync(
         string baseUrl,

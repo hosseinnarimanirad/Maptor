@@ -46,6 +46,58 @@ public class MyLayerPendingFeatureDto
 /// Own-proposal row for the My-Pending panel. Status is the collapsed editor-facing
 /// label — provisional review outcomes are indistinguishable by design.
 /// </summary>
+/// <summary>One submitted session of the editor (a job), with how its proposals stand.</summary>
+public class MySessionDto
+{
+    public long SessionId { get; set; }
+
+    public string? Title { get; set; }
+
+    public string? Comment { get; set; }
+
+    public DateTime SubmittedAt { get; set; }
+
+    public int ProposalCount { get; set; }
+
+    /// <summary>Not final yet. A provisional review outcome counts here too: the editor learns it only at the end.</summary>
+    public int WaitingCount { get; set; }
+
+    public int CommittedCount { get; set; }
+
+    public int RejectedCount { get; set; }
+
+    public int WithdrawnCount { get; set; }
+}
+
+/// <summary>
+/// One proposal of the editor's session. Who decided and why is filled only once the outcome is final,
+/// for the same reason the status is collapsed until then.
+/// </summary>
+public class MySessionProposalDto
+{
+    public long ProposalId { get; set; }
+
+    public string EntityName { get; set; } = string.Empty;
+
+    public long? TargetFeatureId { get; set; }
+
+    public ProposalChangeType ChangeType { get; set; }
+
+    public EditorFacingStatus Status { get; set; }
+
+    public int CompetitorCount { get; set; }
+
+    public DateTime SubmittedAt { get; set; }
+
+    public DateTime? FinalizedAt { get; set; }
+
+    public string? ReviewerDisplayName { get; set; }
+
+    public string? ApproverDisplayName { get; set; }
+
+    public string? Reason { get; set; }
+}
+
 public class MyProposalDto
 {
     public long ProposalId { get; set; }

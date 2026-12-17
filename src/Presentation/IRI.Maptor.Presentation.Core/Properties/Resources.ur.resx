@@ -5701,4 +5701,73 @@
   <data name="settings_editing_advancedToolsHint" xml:space="preserve">
     <value>تقسیم، کاٹنا، شکل بدلنا، ٹریس، جیومیٹری کی تفصیلات اور دیگر اعلیٰ درجے کے اوزار۔ اسنیپنگ ہمیشہ دستیاب ہے۔</value>
   </data>
+  <data name="versioning_sessions_period" xml:space="preserve">
+    <value>مدت</value>
+  </data>
+  <data name="versioning_sessions_lastDays" xml:space="preserve">
+    <value>گزشتہ {0} دن</value>
+  </data>
+  <data name="versioning_sessions_allTime" xml:space="preserve">
+    <value>تمام مدت</value>
+  </data>
+  <data name="versioning_sessions_colComment" xml:space="preserve">
+    <value>تبصرہ</value>
+  </data>
+  <data name="versioning_sessions_colWaiting" xml:space="preserve">
+    <value>زیرِ انتظار</value>
+  </data>
+  <data name="versioning_sessions_colDecided" xml:space="preserve">
+    <value>فیصلے کا وقت</value>
+  </data>
+  <data name="versioning_sessions_empty" xml:space="preserve">
+    <value>اس مدت میں آپ نے کچھ جمع نہیں کرایا۔</value>
+  </data>
+  <data name="versioning_sessions_selectHint" xml:space="preserve">
+    <value>تجاویز دیکھنے کے لیے ایک سیشن منتخب کریں۔</value>
+  </data>
+  <data name="versioning_report_editor" xml:space="preserve">
+    <value>مدیر</value>
+  </data>
+  <data name="versioning_report_allEditors" xml:space="preserve">
+    <value>تمام مدیران</value>
+  </data>
+  <data name="versioning_report_allLayers" xml:space="preserve">
+    <value>تمام لیئرز</value>
+  </data>
+  <data name="versioning_report_byEditor" xml:space="preserve">
+    <value>بلحاظ مدیر</value>
+  </data>
+  <data name="versioning_report_byLayer" xml:space="preserve">
+    <value>بلحاظ لیئر</value>
+  </data>
+  <data name="versioning_report_total" xml:space="preserve">
+    <value>کل</value>
+  </data>
+  <data name="versioning_report_colSessions" xml:space="preserve">
+    <value>سیشنز</value>
+  </data>
+  <data name="versioning_report_colFeatures" xml:space="preserve">
+    <value>فیچرز</value>
+  </data>
+  <data name="versioning_report_colAttributeOnly" xml:space="preserve">
+    <value>صرف خصوصیات</value>
+  </data>
+  <data name="versioning_report_colGeometryOnly" xml:space="preserve">
+    <value>صرف جیومیٹری</value>
+  </data>
+  <data name="versioning_report_colBoth" xml:space="preserve">
+    <value>خصوصیات اور جیومیٹری</value>
+  </data>
+  <data name="versioning_report_colReturned" xml:space="preserve">
+    <value>واپس کیے گئے</value>
+  </data>
+  <data name="versioning_report_colAverageWait" xml:space="preserve">
+    <value>اوسط انتظار (گھنٹے)</value>
+  </data>
+  <data name="versioning_report_export" xml:space="preserve">
+    <value>Excel میں برآمد</value>
+  </data>
+  <data name="versioning_report_empty" xml:space="preserve">
+    <value>اس مدت میں کچھ جمع نہیں کرایا گیا۔</value>
+  </data>
 </root>

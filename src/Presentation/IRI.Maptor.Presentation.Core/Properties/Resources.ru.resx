@@ -5701,4 +5701,73 @@
   <data name="settings_editing_advancedToolsHint" xml:space="preserve">
     <value>Разделение, вырезание, изменение формы, трассировка, сведения о геометрии и другие расширенные инструменты. Привязка доступна всегда.</value>
   </data>
+  <data name="versioning_sessions_period" xml:space="preserve">
+    <value>Период</value>
+  </data>
+  <data name="versioning_sessions_lastDays" xml:space="preserve">
+    <value>Последние {0} дн.</value>
+  </data>
+  <data name="versioning_sessions_allTime" xml:space="preserve">
+    <value>За всё время</value>
+  </data>
+  <data name="versioning_sessions_colComment" xml:space="preserve">
+    <value>Комментарий</value>
+  </data>
+  <data name="versioning_sessions_colWaiting" xml:space="preserve">
+    <value>Ожидают</value>
+  </data>
+  <data name="versioning_sessions_colDecided" xml:space="preserve">
+    <value>Решено</value>
+  </data>
+  <data name="versioning_sessions_empty" xml:space="preserve">
+    <value>За этот период вы ничего не отправили.</value>
+  </data>
+  <data name="versioning_sessions_selectHint" xml:space="preserve">
+    <value>Выберите сеанс, чтобы увидеть его предложения.</value>
+  </data>
+  <data name="versioning_report_editor" xml:space="preserve">
+    <value>Редактор</value>
+  </data>
+  <data name="versioning_report_allEditors" xml:space="preserve">
+    <value>Все редакторы</value>
+  </data>
+  <data name="versioning_report_allLayers" xml:space="preserve">
+    <value>Все слои</value>
+  </data>
+  <data name="versioning_report_byEditor" xml:space="preserve">
+    <value>По редакторам</value>
+  </data>
+  <data name="versioning_report_byLayer" xml:space="preserve">
+    <value>По слоям</value>
+  </data>
+  <data name="versioning_report_total" xml:space="preserve">
+    <value>Итого</value>
+  </data>
+  <data name="versioning_report_colSessions" xml:space="preserve">
+    <value>Сеансы</value>
+  </data>
+  <data name="versioning_report_colFeatures" xml:space="preserve">
+    <value>Объекты</value>
+  </data>
+  <data name="versioning_report_colAttributeOnly" xml:space="preserve">
+    <value>Только атрибуты</value>
+  </data>
+  <data name="versioning_report_colGeometryOnly" xml:space="preserve">
+    <value>Только геометрия</value>
+  </data>
+  <data name="versioning_report_colBoth" xml:space="preserve">
+    <value>Атрибуты и геометрия</value>
+  </data>
+  <data name="versioning_report_colReturned" xml:space="preserve">
+    <value>Возвращено</value>
+  </data>
+  <data name="versioning_report_colAverageWait" xml:space="preserve">
+    <value>Среднее ожидание (ч)</value>
+  </data>
+  <data name="versioning_report_export" xml:space="preserve">
+    <value>Экспорт в Excel</value>
+  </data>
+  <data name="versioning_report_empty" xml:space="preserve">
+    <value>За этот период ничего не отправлено.</value>
+  </data>
 </root>
