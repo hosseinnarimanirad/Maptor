@@ -153,6 +153,7 @@ internal sealed class VersioningSampleHost : IAsyncDisposable
             LoadQueueAsync = async ct => Unwrap(await VersioningWebApi.GetApprovalQueueAsync(baseUrl, null, httpClient: client, cancellationToken: ct)),
             CommitAsync = async request => Unwrap(await VersioningWebApi.CommitAsync(baseUrl, request, httpClient: client)),
             ReturnAsync = async request => EnsureSuccess(await VersioningWebApi.ReturnCompetitionAsync(baseUrl, request, httpClient: client)),
+            LoadCompareAsync = async (id, ct) => Unwrap(await VersioningWebApi.GetApprovalCompareAsync(baseUrl, id, httpClient: client, cancellationToken: ct)),
             ShowMessage = Messages.Add,
         };
     }

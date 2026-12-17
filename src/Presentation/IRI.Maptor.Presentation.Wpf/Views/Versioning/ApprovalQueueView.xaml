@@ -7,6 +7,7 @@
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
+             xmlns:versioning="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.Versioning"
              mc:Ignorable="d"
              FontFamily="{StaticResource iranSans}">
     <UserControl.Resources>
@@ -20,6 +21,8 @@
     </UserControl.Resources>
 
     <Grid Margin="8">
+        <!-- ===================== list ===================== -->
+        <Grid Visibility="{Binding IsQueueVisible, Converter={StaticResource boolToVisibilityConverter}}">
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
@@ -100,6 +103,24 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
 
+                            <!-- what the row would commit, next to the live feature -->
+                            <DataGridTemplateColumn Width="Auto" IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource IRI.Maptor.Styles.Button.Primary.Small}"
+                                                Visibility="{Binding DataContext.CanCompare, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource boolToVisibilityConverter}}"
+                                                Command="{Binding DataContext.OpenCompareCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}" Kind="CompareHorizontal"/>
+                                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}"
+                                                           Text="{Binding [versioning_review_compare], Source={StaticResource Localization}}"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
                             <DataGridTemplateColumn Width="Auto" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -162,5 +183,27 @@
                           Content="{Binding [versioning_compare_staleOverride], Source={StaticResource Localization}}"/>
             </Grid>
         </Border>
+        </Grid>
+
+        <!-- ===================== compare (read-only) ===================== -->
+        <!-- As in ReviewQueueView: a ContentControl builds its template for null content too,
+             so the null case collapses explicitly. -->
+        <ContentControl Content="{Binding CurrentCompare}">
+            <ContentControl.Style>
+                <Style TargetType="ContentControl">
+                    <Setter Property="Visibility" Value="Visible"/>
+                    <Style.Triggers>
+                        <Trigger Property="Content" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Style>
+            <ContentControl.ContentTemplate>
+                <DataTemplate>
+                    <versioning:CompetitionCompareView/>
+                </DataTemplate>
+            </ContentControl.ContentTemplate>
+        </ContentControl>
     </Grid>
 </UserControl>

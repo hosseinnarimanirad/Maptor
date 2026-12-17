@@ -93,6 +93,22 @@ public static class CommitService
         return items.OrderBy(i => i.ResolvedAt).ToList();
     }
 
+    /// <summary>
+    /// What the approver is about to commit: the proposals of one waiting competition next to the live
+    /// feature, with the reviewer's choice. Only a resolved competition, so the approval permission
+    /// does not open what is still in the review queue.
+    /// </summary>
+    public static async Task<CompetitionCompareDto> GetApprovalCompareAsync(
+        DbContext context, long competitionId, CancellationToken cancellationToken = default)
+    {
+        var compare = await ReviewService.GetCompareAsync(context, competitionId, cancellationToken);
+
+        if (compare.State != CompetitionState.Resolved)
+            throw new VersioningException("CompetitionNotResolved", $"competition {competitionId} is {compare.State}.");
+
+        return compare;
+    }
+
     // ------------------------------------------------------------------ commit
 
     public static async Task<CommitResultDto> CommitAsync(

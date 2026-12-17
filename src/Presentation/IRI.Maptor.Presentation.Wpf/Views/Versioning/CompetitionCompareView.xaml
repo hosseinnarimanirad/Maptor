@@ -44,6 +44,12 @@
                     <Run Text=" — "/>
                     <Run Text="{Binding TargetLabel, Mode=OneWay}"/>
                 </TextBlock>
+                <!--the reviewer's name: known once the competition is resolved (the approver's compare)-->
+                <TextBlock DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="16,0,0,0" VerticalAlignment="Center"
+                           Visibility="{Binding HasReviewer, Converter={StaticResource boolToVisibilityConverter}}">
+                    <Run Text="{Binding [versioning_approval_colReviewer], Source={StaticResource Localization}, Mode=OneWay, StringFormat='{}{0}:'}"/>
+                    <Run Text="{Binding ReviewerDisplayName, Mode=OneWay}"/>
+                </TextBlock>
                 <Border/>
             </DockPanel>
         </Border>
@@ -83,6 +89,11 @@
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                <Border Style="{StaticResource IRI.Maptor.Styles.Pill.Valid}"
+                                        Visibility="{Binding IsWinner, Converter={StaticResource boolToVisibilityConverter}}">
+                                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.Pill.Text.Valid}"
+                                               Text="{Binding [versioning_approval_colWinner], Source={StaticResource Localization}}"/>
+                                </Border>
                                 <Border Style="{StaticResource IRI.Maptor.Styles.Pill.Invalid}"
                                         Visibility="{Binding IsDelete, Converter={StaticResource boolToVisibilityConverter}}">
                                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.Pill.Text.Invalid}"
@@ -95,6 +106,12 @@
                                 </Border>
                             </StackPanel>
 
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="0,4,0,0" TextWrapping="Wrap" MaxWidth="320"
+                                       Visibility="{Binding HasRejectionReason, Converter={StaticResource boolToVisibilityConverter}}">
+                                <Run Text="{Binding [versioning_compare_reason], Source={StaticResource Localization}, Mode=OneWay, StringFormat='{}{0}:'}"/>
+                                <Run Text="{Binding Item.RejectionReason, Mode=OneWay}"/>
+                            </TextBlock>
+
                             <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="0,0,6,0"
                                         Command="{Binding DataContext.ShowOnMapCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -106,6 +123,7 @@
                                     </StackPanel>
                                 </Button>
                                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.Primary.Small}"
+                                        Visibility="{Binding DataContext.IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource boolToInverseVisibilityConverter}}"
                                         Command="{Binding DataContext.SelectWinnerCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                         CommandParameter="{Binding}">
                                     <StackPanel Orientation="Horizontal">
@@ -128,7 +146,8 @@
         </Border>
 
         <!-- decision footer -->
-        <Border Grid.Row="4" Style="{StaticResource IRI.Maptor.Styles.Border.DialogFooter}">
+        <Border Grid.Row="4" Style="{StaticResource IRI.Maptor.Styles.Border.DialogFooter}"
+                Visibility="{Binding IsReadOnly, Converter={StaticResource boolToInverseVisibilityConverter}}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>

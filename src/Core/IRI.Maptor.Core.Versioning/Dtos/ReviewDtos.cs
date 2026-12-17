@@ -76,6 +76,9 @@ public class ProposalCompareDto
 
     public Dictionary<string, object?>? Attributes { get; set; }
 
+    /// <summary>Why the reviewer did not choose this proposal. Filled only for a resolved competition (the approver's compare).</summary>
+    public string? RejectionReason { get; set; }
+
     public bool IsStale { get; set; }
 
     public DateTime SubmittedAt { get; set; }
@@ -103,6 +106,12 @@ public class CompetitionCompareDto
     public bool IsOrphaned { get; set; }
 
     public LiveFeatureStateDto? Live { get; set; }
+
+    /// <summary>The proposal the reviewer chose. Filled only for a resolved competition (the approver's compare).</summary>
+    public long? WinnerProposalId { get; set; }
+
+    /// <summary>Who chose it. Filled only for a resolved competition.</summary>
+    public string? ReviewerDisplayName { get; set; }
 
     public List<ProposalCompareDto> Proposals { get; set; } = new();
 }

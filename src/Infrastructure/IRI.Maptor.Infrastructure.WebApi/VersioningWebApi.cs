@@ -190,6 +190,18 @@ public static class VersioningWebApi
             : HttpTransport.GetAsync<List<ApprovalQueueItemDto>>(url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
     }
 
+    public static Task<Response<CompetitionCompareDto>> GetApprovalCompareAsync(
+        string baseUrl, long competitionId,
+        string? bearerToken = null, Dictionary<string, string>? headers = null, HttpClient? httpClient = null,
+        CancellationToken cancellationToken = default)
+    {
+        var url = $"{baseUrl.TrimEnd('/')}/Versioning/Approval/Competitions/{competitionId}";
+
+        return httpClient is not null
+            ? HttpTransport.GetAsync<CompetitionCompareDto>(httpClient, url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken)
+            : HttpTransport.GetAsync<CompetitionCompareDto>(url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
+    }
+
     public static Task<Response<CommitResultDto>> CommitAsync(
         string baseUrl, CommitRequestDto request,
         string? bearerToken = null, Dictionary<string, string>? headers = null, HttpClient? httpClient = null,

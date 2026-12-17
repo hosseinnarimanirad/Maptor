@@ -142,7 +142,34 @@ public static class ReviewService
             });
         }
 
+        if (competition.State == CompetitionState.Resolved)
+            await AddReviewDecisionAsync(context, competition, dto, cancellationToken);
+
         return dto;
+    }
+
+    /// <summary>
+    /// The reviewer's decision on a resolved competition, for the approver: who chose, which proposal,
+    /// and why the others lost. A returned competition is decided again, so the last record stands.
+    /// </summary>
+    private static async Task AddReviewDecisionAsync(
+        DbContext context, Competition competition, CompetitionCompareDto dto, CancellationToken cancellationToken)
+    {
+        var decisions = await context.Set<DecisionRecord>().AsNoTracking()
+            .Where(d => d.CompetitionId == competition.Id
+                     && (d.Action == DecisionAction.SelectWinner || d.Action == DecisionAction.RejectProposal))
+            .OrderBy(d => d.Id)
+            .Select(d => new { d.Action, d.ProposalId, d.ActorDisplayName, d.Reason })
+            .ToListAsync(cancellationToken);
+
+        dto.WinnerProposalId = competition.WinnerProposalId;
+        dto.ReviewerDisplayName = decisions.LastOrDefault(d => d.Action == DecisionAction.SelectWinner)?.ActorDisplayName;
+
+        foreach (var proposal in dto.Proposals.Where(p => p.ProposalId != dto.WinnerProposalId))
+        {
+            proposal.RejectionReason = decisions
+                .LastOrDefault(d => d.Action == DecisionAction.RejectProposal && d.ProposalId == proposal.ProposalId)?.Reason;
+        }
     }
 
     // ---------------------------------------------------------- select winner

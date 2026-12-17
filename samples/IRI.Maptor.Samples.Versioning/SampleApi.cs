@@ -335,6 +335,12 @@ public sealed class SampleApi : IAsyncDisposable
             return await CommitService.GetApprovalQueueAsync(db, layerKey);
         });
 
+        versioning.MapGet("/Approval/Competitions/{competitionId:long}", async (HttpContext http, SampleVersioningContext db, long competitionId) =>
+        {
+            Caller(http, SampleRole.Approve);
+            return await CommitService.GetApprovalCompareAsync(db, competitionId);
+        });
+
         versioning.MapPost("/Approval/Commit", async (HttpContext http, SampleVersioningContext db, CommitRequestDto request) =>
         {
             var user = Caller(http, SampleRole.Approve);

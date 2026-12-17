@@ -278,4 +278,58 @@ public class Versioning_CompetitionScenarioTest : VersioningScenarioTestBase
             new[] { "DiameterMm", "InstalledAt", "IsActive", "Material", "Name", "PressureBar" },
             compare.AttributeRows.Select(r => r.FieldName));
     });
+
+    /// <summary>
+    /// The approver opens the compare of a waiting competition: both proposals next to the live row,
+    /// the reviewer's choice and reason, and nothing to decide on that page. The route answers only
+    /// for a competition that waits for approval.
+    /// </summary>
+    [SqlServerFact]
+    public void Approver_ComparesTheWaitingCompetition_BeforeCommitting() => Scenario(async host =>
+    {
+        await SubmitRenameAsync(host, Erik, 2, "Main 02 / Erik");
+        await SubmitRenameAsync(host, Mila, 2, "Main 02 / Mila");
+        await ReviewAndSelectAsync(host, Rosa, 2, Mila, reason: "Mila's survey is newer");
+
+        var approval = await OpenApprovalAsync(host, Anton);
+        var compare = await OpenCompareAsync(approval, approval.RowFor(2));
+
+        Assert.False(approval.Queue.IsQueueVisible);
+        Assert.True(compare.IsReadOnly);
+        Assert.Equal(Rosa.Name, compare.ReviewerDisplayName);
+        Assert.False(await VersioningUi.CanPressAsync(approval.Window, compare.SelectWinnerCommand, compare.Proposals[0]));
+        Assert.False(await VersioningUi.CanPressAsync(approval.Window, compare.CloseNoWinnerCommand));
+
+        var winner = compare.Proposals.Single(p => p.IsWinner);
+        var loser = compare.Proposals.Single(p => !p.IsWinner);
+
+        Assert.Equal(Mila.Id, winner.Item.EditorUserId);
+        Assert.False(winner.HasRejectionReason);
+        Assert.Equal("Mila's survey is newer", loser.Item.RejectionReason);
+
+        var nameRow = compare.AttributeRows.Single(r => r.FieldName == "Name");
+
+        Assert.Equal("Main 02", nameRow.LiveValue);
+        Assert.Equal(new[] { "Main 02 / Erik", "Main 02 / Mila" }, nameRow.Cells.Select(c => c.Value));
+
+        // back to the list, where the approver decides
+        await VersioningUi.PressAsync(approval.Window, compare.BackCommand, null, approval.Busy);
+
+        Assert.Null(approval.Queue.CurrentCompare);
+
+        await CommitAsync(approval, new[] { approval.RowFor(2) });
+
+        Assert.Empty(host.Messages);
+        Assert.Equal("Main 02 / Mila", (await LivePipeAsync(host, 2))!.Name);
+
+        // a competition still in the review queue is not the approver's to read
+        await SubmitRenameAsync(host, Erik, 3, "Main 03 / Erik");
+
+        var open = (await CompetitionsAsync(host)).Single(c => c.State == CompetitionState.Open);
+
+        var refused = await VersioningWebApi.GetApprovalCompareAsync(host.Api.BaseUrl, open.Id, httpClient: host.Http(Anton));
+
+        Assert.False(refused.IsSuccess);
+        Assert.Equal(Error("CompetitionNotResolved"), refused.Error?.Detail);
+    });
 }

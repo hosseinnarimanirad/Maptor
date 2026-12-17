@@ -168,6 +168,16 @@ public abstract class VersioningScenarioTestBase
         approval.Window.Close();
     }
 
+    /// <summary>The approver presses "compare" on a row; the window switches to the read-only compare page.</summary>
+    internal static async Task<CompetitionCompareViewModel> OpenCompareAsync(ApprovalWindow approval, ApprovalQueueRowViewModel row)
+    {
+        await VersioningUi.PressAsync(approval.Window, approval.Queue.OpenCompareCommand, row, approval.Busy);
+
+        Assert.NotNull(approval.Queue.CurrentCompare);
+
+        return approval.Queue.CurrentCompare!;
+    }
+
     internal static async Task ReturnAsync(ApprovalWindow approval, ApprovalQueueRowViewModel row, string reason)
     {
         await VersioningUi.TypeAsync(approval.Window, approval.Queue, nameof(approval.Queue.ReturnReason), reason);

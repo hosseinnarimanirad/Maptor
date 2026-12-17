@@ -22,6 +22,12 @@ public class ApprovalFunctions
     public Func<ReturnRequestDto, Task> ReturnAsync { get; set; }
 
     public Action<string> ShowMessage { get; set; } = _ => { };
+
+    /// <summary>The compare of one waiting competition. Optional: without it the list offers no compare button.</summary>
+    public Func<long, CancellationToken, Task<CompetitionCompareDto>>? LoadCompareAsync { get; set; }
+
+    /// <summary>(live, proposed) on the map, as in <see cref="ReviewFunctions.ShowGeometryComparison"/>.</summary>
+    public Action<IRI.Maptor.Core.Spatial.Primitives.Geometry<IRI.Maptor.Core.Common.Primitives.Point>?, IRI.Maptor.Core.Spatial.Primitives.Geometry<IRI.Maptor.Core.Common.Primitives.Point>?>? ShowGeometryComparison { get; set; }
 }
 
 /// <summary>
@@ -40,6 +46,7 @@ public class ApprovalQueueViewModel : Notifier
         RefreshCommand = new RelayCommand(_ => _ = RefreshAsync(), _ => !IsBusy);
         CommitSelectedCommand = new RelayCommand(_ => _ = CommitSelectedAsync(), _ => !IsBusy && Rows.Any(r => r.IsSelected));
         ReturnCommand = new RelayCommand(p => _ = ReturnAsync(p as ApprovalQueueRowViewModel), _ => !IsBusy);
+        OpenCompareCommand = new RelayCommand(p => _ = OpenCompareAsync(p as ApprovalQueueRowViewModel), _ => !IsBusy && CanCompare);
 
         Rows.CollectionChanged += (_, _) => RaisePropertyChanged(nameof(IsEmpty));
     }
@@ -83,6 +90,57 @@ public class ApprovalQueueViewModel : Notifier
     public RelayCommand CommitSelectedCommand { get; }
 
     public RelayCommand ReturnCommand { get; }
+
+    public RelayCommand OpenCompareCommand { get; }
+
+    /// <summary>False when the application gave no compare call: the button is then hidden.</summary>
+    public bool CanCompare => _functions.LoadCompareAsync is not null;
+
+    private CompetitionCompareViewModel? _currentCompare;
+    /// <summary>Non-null while the read-only compare is shown instead of the list.</summary>
+    public CompetitionCompareViewModel? CurrentCompare
+    {
+        get => _currentCompare;
+        private set { _currentCompare = value; RaisePropertyChanged(); RaisePropertyChanged(nameof(IsQueueVisible)); }
+    }
+
+    public bool IsQueueVisible => CurrentCompare is null;
+
+    /// <summary>
+    /// Shows what the row would commit, next to the live feature. The review's compare page is reused
+    /// read-only: the approver decides on the list (commit or return), never there.
+    /// </summary>
+    private async Task OpenCompareAsync(ApprovalQueueRowViewModel? row)
+    {
+        if (row is null || _functions.LoadCompareAsync is null)
+            return;
+
+        IsBusy = true;
+
+        try
+        {
+            var compare = new CompetitionCompareViewModel(
+                new ReviewFunctions { LoadCompareAsync = _functions.LoadCompareAsync, ShowMessage = _functions.ShowMessage },
+                isReadOnly: true)
+            {
+                RequestShowGeometryComparison = _functions.ShowGeometryComparison,
+            };
+
+            await compare.LoadAsync(row.Item.CompetitionId);
+
+            compare.CloseRequested += (_, _) => CurrentCompare = null;
+
+            CurrentCompare = compare;
+        }
+        catch (Exception ex)
+        {
+            _functions.ShowMessage(ex.Message);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
 
     public async Task RefreshAsync()
     {

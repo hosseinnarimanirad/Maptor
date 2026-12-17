@@ -27,9 +27,11 @@ public class CompetitionCompareViewModel : Notifier
 
     private CompetitionCompareDto? _competition;
 
-    public CompetitionCompareViewModel(ReviewFunctions functions)
+    /// <param name="isReadOnly">True for the approver: the same page, with nothing to decide on it.</param>
+    public CompetitionCompareViewModel(ReviewFunctions functions, bool isReadOnly = false)
     {
         _functions = functions;
+        IsReadOnly = isReadOnly;
 
         SelectWinnerCommand = new RelayCommand(p => _ = SelectWinnerAsync(p as ProposalCompareRowViewModel), p => CanDecide && p is ProposalCompareRowViewModel);
         CloseNoWinnerCommand = new RelayCommand(_ => _ = CloseNoWinnerAsync(), _ => CanClose);
@@ -60,9 +62,17 @@ public class CompetitionCompareViewModel : Notifier
     public bool HasStaleProposal => Proposals.Any(p => p.Item.IsStale);
 
     /// <summary>Orphaned targets are reject-only (D23); queued competitions wait (D19).</summary>
-    public bool CanDecide => !IsBusy && !IsOrphaned && !IsBlockedByPredecessor;
+    public bool CanDecide => !IsReadOnly && !IsBusy && !IsOrphaned && !IsBlockedByPredecessor;
 
-    public bool CanClose => !IsBusy && !IsBlockedByPredecessor;
+    public bool CanClose => !IsReadOnly && !IsBusy && !IsBlockedByPredecessor;
+
+    /// <summary>The approver's compare: the reviewer's choice is shown and the decision controls are hidden.</summary>
+    public bool IsReadOnly { get; }
+
+    /// <summary>Who resolved the competition; empty while it is still open.</summary>
+    public string? ReviewerDisplayName => _competition?.ReviewerDisplayName;
+
+    public bool HasReviewer => !string.IsNullOrEmpty(ReviewerDisplayName);
 
     private bool _isBusy;
     public bool IsBusy
@@ -101,7 +111,7 @@ public class CompetitionCompareViewModel : Notifier
 
         Proposals.Clear();
         foreach (var proposal in _competition.Proposals)
-            Proposals.Add(new ProposalCompareRowViewModel(proposal));
+            Proposals.Add(new ProposalCompareRowViewModel(proposal, isWinner: proposal.ProposalId == _competition.WinnerProposalId));
 
         BuildAttributeRows();
 
@@ -113,6 +123,8 @@ public class CompetitionCompareViewModel : Notifier
         RaisePropertyChanged(nameof(HasStaleProposal));
         RaisePropertyChanged(nameof(CanDecide));
         RaisePropertyChanged(nameof(CanClose));
+        RaisePropertyChanged(nameof(ReviewerDisplayName));
+        RaisePropertyChanged(nameof(HasReviewer));
     }
 
     private void BuildAttributeRows()
@@ -271,10 +283,16 @@ public class CompetitionCompareViewModel : Notifier
 
 public class ProposalCompareRowViewModel : Notifier
 {
-    public ProposalCompareRowViewModel(ProposalCompareDto item)
+    public ProposalCompareRowViewModel(ProposalCompareDto item, bool isWinner = false)
     {
         Item = item;
+        IsWinner = isWinner;
     }
+
+    /// <summary>The proposal the reviewer chose (known once the competition is resolved).</summary>
+    public bool IsWinner { get; }
+
+    public bool HasRejectionReason => !string.IsNullOrEmpty(Item.RejectionReason);
 
     public ProposalCompareDto Item { get; }
 
