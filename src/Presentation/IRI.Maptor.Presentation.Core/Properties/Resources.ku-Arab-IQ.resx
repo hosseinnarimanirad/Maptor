@@ -5809,4 +5809,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>چینی «{0}» ناخرێتە ژێر وەشانبەندی: خشتەکەی ئەوەی وەشانبەندی پێویستی پێیەتی نییە.</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>خشتە گۆڕاوە</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>خشتەی ئەم چینە دوای ناردنی ئەم گۆڕانکارییە گۆڕدراوە. پێش بڕیاردان نرخەکان بپشکنە.</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>ڕەتکردنەوەی هەڵبژێردراوەکان</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>هەڵبژاردنی هەموو</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>هەموو دانیشتنەکان</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>{0} لە {1} هەڵبژێردراوە</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>دانیشتن</value>
+  </data>
 </root>

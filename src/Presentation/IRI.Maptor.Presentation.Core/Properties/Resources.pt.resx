@@ -5809,4 +5809,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>A camada «{0}» não pode ser colocada sob controlo de versões: a sua tabela não tem o que o controlo de versões exige.</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>Tabela alterada</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>A tabela da camada foi alterada depois do envio desta proposta. Verifique os valores antes de decidir.</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>Rejeitar selecionados</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>Selecionar tudo</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>Todas as sessões</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>{0} de {1} selecionados</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>Sessão</value>
+  </data>
 </root>

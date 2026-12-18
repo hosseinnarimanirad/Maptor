@@ -5809,4 +5809,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>«{0}» layı versiyalaşdırmaya alına bilməz: cədvəlində versiyalaşdırmanın tələb etdikləri yoxdur.</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>Cədvəl dəyişib</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>Bu təklif göndərildikdən sonra təbəqənin cədvəli dəyişdirilib. Qərar verməzdən əvvəl dəyərləri yoxlayın.</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>Seçilənləri rədd et</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>Hamısını seç</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>Bütün sessiyalar</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>{1} sətirdən {0} seçilib</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>Sessiya</value>
+  </data>
 </root>

@@ -44,14 +44,14 @@ public sealed class ProposalChangeSummary
     }
 
     /// <summary>Both null for a create or delete, and when the live feature could not be read.</summary>
-    public (bool? GeometryChanged, int? ChangedAttributeCount) Of(ProposalSubmitDto proposal, Geometry<Point>? proposedGeometry)
+    public (bool? GeometryChanged, IReadOnlyList<string>? ChangedAttributes) Of(ProposalSubmitDto proposal, Geometry<Point>? proposedGeometry)
     {
         if (proposal.ChangeType != ProposalChangeType.Update
             || proposal.TargetFeatureId is null
             || !_live.TryGetValue((proposal.LayerKey, proposal.TargetFeatureId.Value), out var live))
             return (null, null);
 
-        return (IsGeometryChanged(proposedGeometry, live), CountChangedAttributes(proposal.Attributes, live.Attributes));
+        return (IsGeometryChanged(proposedGeometry, live), ChangedAttributes(proposal.Attributes, live.Attributes));
     }
 
     // ------------------------------------------------------------ attributes
@@ -61,19 +61,26 @@ public sealed class ProposalChangeSummary
     /// first, so a number or a date written in two ways is not a change. System attributes (key, audit
     /// stamps) are never written from a proposal and a name the live table does not have is not a value.
     /// </summary>
-    public static int CountChangedAttributes(IReadOnlyDictionary<string, object?>? proposed, IReadOnlyDictionary<string, object?> live)
+    public static IReadOnlyList<string> ChangedAttributes(IReadOnlyDictionary<string, object?>? proposed, IReadOnlyDictionary<string, object?> live)
     {
         if (proposed is null)
-            return 0;
+            return Array.Empty<string>();
 
         var proposedValues = Canonical(proposed);
         var liveValues = new Dictionary<string, object?>(Canonical(live), StringComparer.OrdinalIgnoreCase);
 
-        return proposedValues.Count(pair =>
-            !VersioningSystemAttributes.Contains(pair.Key)
-            && liveValues.TryGetValue(pair.Key, out var liveValue)
-            && !SameValue(pair.Value, liveValue));
+        return proposedValues
+            .Where(pair =>
+                !VersioningSystemAttributes.Contains(pair.Key)
+                && liveValues.TryGetValue(pair.Key, out var liveValue)
+                && !SameValue(pair.Value, liveValue))
+            .Select(pair => pair.Key)
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToList();
     }
+
+    public static int CountChangedAttributes(IReadOnlyDictionary<string, object?>? proposed, IReadOnlyDictionary<string, object?> live)
+        => ChangedAttributes(proposed, live).Count;
 
     private static Dictionary<string, object?> Canonical(IReadOnlyDictionary<string, object?> attributes)
         => CanonicalAttributeSerializer.Deserialize(CanonicalAttributeSerializer.Serialize(attributes));

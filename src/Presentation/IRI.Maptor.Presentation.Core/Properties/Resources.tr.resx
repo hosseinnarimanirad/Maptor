@@ -5809,4 +5809,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>«{0}» katmanı sürümlemeye alınamaz: tablosunda sürümlemenin gerektirdikleri yok.</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>Tablo değişti</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>Katmanın tablosu bu öneri gönderildikten sonra değiştirildi. Karar vermeden önce değerleri kontrol edin.</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>Seçilenleri reddet</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>Tümünü seç</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>Tüm oturumlar</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>{1} satırdan {0} seçili</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>Oturum</value>
+  </data>
 </root>

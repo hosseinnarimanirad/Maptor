@@ -298,6 +298,19 @@ public static class VersioningWebApi
             : HttpTransport.PostAsync<List<BulkAcceptResultItemDto>>(url, request, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
     }
 
+
+    public static Task<Response<List<BulkAcceptResultItemDto>>> BulkRejectAsync(
+        string baseUrl, BulkRejectRequestDto request,
+        string? bearerToken = null, Dictionary<string, string>? headers = null, HttpClient? httpClient = null,
+        CancellationToken cancellationToken = default)
+    {
+        var url = $"{baseUrl.TrimEnd('/')}/Versioning/Review/BulkReject";
+
+        return httpClient is not null
+            ? HttpTransport.PostAsync<List<BulkAcceptResultItemDto>>(httpClient, url, request, cancellationToken)
+            : HttpTransport.PostAsync<List<BulkAcceptResultItemDto>>(url, request, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
+    }
+
     // ----------------------------------------------------- approval + history (M4)
 
     public static Task<Response<List<ApprovalQueueItemDto>>> GetApprovalQueueAsync(

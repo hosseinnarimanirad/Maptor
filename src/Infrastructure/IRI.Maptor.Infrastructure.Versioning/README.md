@@ -61,14 +61,25 @@ Notes:
   or another editor's waiting proposal when, within 1 m, at least half of the smaller of the two
   lies on the other (length for lines, area for polygons; points within 1 m). Crossing or touching
   is not an overlap. Hints are deleted when either proposal is committed, rejected or withdrawn.
+- **A commit writes only what the editor changed.** For an update, the names of the changed
+  attributes are stored at submit (`Proposal.ChangedAttributeNamesJson`); the commit writes those
+  (and the geometry when it changed), so a stale proposal accepted with the override no longer puts
+  the editor's old copy of the other fields over what went live meanwhile. A proposal stored before
+  that column existed is written whole, as before.
+- **Table changed since submit**: review and approval queue rows carry `IsSchemaChanged` when the
+  layer's schema signature is no longer the one stored on the proposal
+  (`VersioningGuards.IsSchemaChanged`). It is a flag for the person deciding, not a stop.
+- **Bulk review** (`ReviewService.BulkAcceptAsync` / `BulkRejectAsync`): single proposals only, each
+  saved alone; a rejection takes one reason for all. A queue row of a single proposal names its
+  session (`SingleSessionId`, `SingleSessionTitle`) so a client can narrow the list to one session.
 - Services are in `Services/`: submission, review, commit, withdraw, inbox, history, the editor's own
   sessions and edits (`VersioningQueryService`), and the counted report (`VersioningReportService`:
   an approver sees everyone, a reviewer the editors whose proposals they have decided, an editor
   themselves; the host says which by `VersioningReportAccess`).
 - **A new version can add columns to the versioning tables**: after updating the package, add a
-  migration in your own project. The latest such change: `Proposal.GeometryChanged` and
-  `Proposal.ChangedAttributeCount` (both nullable), filled at submit for an update by comparing it
-  with the live feature. Proposals stored before the migration keep them empty and are counted in
+  migration in your own project. The latest such changes: `Proposal.GeometryChanged`,
+  `Proposal.ChangedAttributeCount` and `Proposal.ChangedAttributeNamesJson` (all nullable), filled at
+  submit for an update by comparing it with the live feature. Proposals stored before the migration keep them empty and are counted in
   none of the report's "what changed" columns.
 
 ## Switching versioning on or off for a layer

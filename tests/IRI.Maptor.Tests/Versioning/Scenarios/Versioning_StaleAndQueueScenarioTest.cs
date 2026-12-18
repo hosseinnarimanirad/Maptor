@@ -170,11 +170,11 @@ public class Versioning_StaleAndQueueScenarioTest : VersioningScenarioTestBase
 
     /// <summary>
     /// A proposal whose live row changed behind it: "accept selected" has no override, so the reviewer is
-    /// sent to the compare page. With the override at both desks the proposal's whole state replaces the
-    /// live row, so the other change is lost from live (B5); it stays in the feature's history.
+    /// sent to the compare page. With the override at both desks only what the editor changed is written,
+    /// so the other change stays live (B5, fixed 2026-12-18).
     /// </summary>
     [SqlServerFact]
-    public void StaleSingle_CannotBeBulkAccepted_AndTheOverrideReplacesTheWholeRow() => Scenario(async host =>
+    public void StaleSingle_CannotBeBulkAccepted_AndTheOverrideWritesOnlyWhatTheEditorChanged() => Scenario(async host =>
     {
         await SubmitRenameAsync(host, Erik, 3, "Main 03 / Erik");
 
@@ -205,10 +205,29 @@ public class Versioning_StaleAndQueueScenarioTest : VersioningScenarioTestBase
         var live = (await LivePipeAsync(host, 3))!;
 
         Assert.Equal("Main 03 / Erik", live.Name);
-        Assert.NotEqual(999, live.DiameterMm);
+        Assert.Equal(999, live.DiameterMm);
 
         await using (var db = host.Db())
-            Assert.Contains("999", (await db.Set<FeatureHistory>().AsNoTracking().SingleAsync()).AttributesJson);
+        {
+            Assert.Equal("""["Name"]""", (await db.Set<Proposal>().AsNoTracking().SingleAsync()).ChangedAttributeNamesJson);
+
+            // a proposal from before the names were recorded is still written whole
+            await db.Set<Proposal>().ExecuteUpdateAsync(s => s.SetProperty(p => p.ChangedAttributeNamesJson, (string?)null));
+        }
+
+        await SubmitRenameAsync(host, Mila, 4, "Main 04 / Mila");
+
+        await using (var db = host.Db())
+        {
+            await db.Set<Proposal>().ExecuteUpdateAsync(s => s.SetProperty(p => p.ChangedAttributeNamesJson, (string?)null));
+            await db.WaterPipes.Where(p => p.Id == 4).ExecuteUpdateAsync(s => s.SetProperty(p => p.DiameterMm, 999));
+        }
+
+        await ReviewAndSelectAsync(host, Rosa, 4, Mila, staleOverride: true);
+        await ApproveAllAsync(host, Anton, staleOverride: true);
+
+        Assert.Empty(host.Messages);
+        Assert.NotEqual(999, (await LivePipeAsync(host, 4))!.DiameterMm);
     });
 
     /// <summary>

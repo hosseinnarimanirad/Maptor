@@ -42,7 +42,10 @@ public static class LiveEntityWriter
         return entry;
     }
 
-    /// <summary>Overwrites a tracked live entity with the winner's full state.</summary>
+    /// <summary>
+    /// Writes the winner's update onto a tracked live entity: only what the editor changed when the
+    /// proposal recorded it (so a field changed in live meanwhile is kept), otherwise its full state.
+    /// </summary>
     public static void ApplyUpdate(
         EntityEntry entry, IEntityType entityType, Proposal winner,
         int editorUserId, string editorDisplayName, DateTime now, List<string> warnings)
@@ -74,9 +77,14 @@ public static class LiveEntityWriter
 
     private static void ApplyState(EntityEntry entry, IEntityType entityType, Proposal winner, List<string> warnings)
     {
+        // what the editor changed, when the proposal recorded it; null = write everything
+        var changedOnly = winner.ChangeType == ProposalChangeType.Update && winner.ChangedAttributeNamesJson is not null
+            ? new HashSet<string>(JsonSerializer.Deserialize<List<string>>(winner.ChangedAttributeNamesJson) ?? new(), StringComparer.OrdinalIgnoreCase)
+            : null;
+
         var geometryProperty = entityType.GetProperties().FirstOrDefault(p => p.ClrType == typeof(Geometry<Point>));
 
-        if (geometryProperty is not null)
+        if (geometryProperty is not null && (changedOnly is null || winner.GeometryChanged != false))
             entry.Property(geometryProperty.Name).CurrentValue = winner.ProposedGeometry;
 
         var attributes = winner.ProposedAttributesJson is null
@@ -98,6 +106,9 @@ public static class LiveEntityWriter
                 warnings.Add($"proposal {winner.Id}: attribute '{key}' has no column on '{entityType.ClrType.Name}' — dropped");
                 continue;
             }
+
+            if (changedOnly is not null && !changedOnly.Contains(key))
+                continue;
 
             entry.Property(property.Name).CurrentValue =
                 ConvertValue(value, property.ClrType, property.Name, entityType.ClrType.Name);

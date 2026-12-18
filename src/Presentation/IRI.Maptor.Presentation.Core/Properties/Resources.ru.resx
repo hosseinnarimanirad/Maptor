@@ -5809,4 +5809,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>Слой «{0}» нельзя поставить под версионирование: в его таблице нет того, что требуется для версионирования.</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>Таблица изменена</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>Таблица слоя была изменена после отправки этого предложения. Проверьте значения перед решением.</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>Отклонить выбранные</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>Выбрать все</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>Все сеансы</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>Выбрано {0} из {1}</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>Сеанс</value>
+  </data>
 </root>

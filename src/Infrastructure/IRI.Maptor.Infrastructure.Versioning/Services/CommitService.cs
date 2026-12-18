@@ -31,6 +31,8 @@ public static class CommitService
                 c.Id,
                 LayerKey = c.Layer!.LayerKey,
                 c.Layer.EntityName,
+                LayerSignature = c.Layer.SchemaSignature,
+                WinnerSignature = c.Winner!.SchemaSignatureAtSubmit,
                 c.TargetFeatureId,
                 c.RowVersion,
                 c.ResolvedAt,
@@ -85,6 +87,7 @@ public static class CommitService
                     ProposalCount = row.ProposalCount,
                     IsOrphaned = row.TargetFeatureId is not null && !hasLive,
                     IsStale = hasLive && VersioningGuards.IsStale(row.WinnerBaseRowVersion, live),
+                    IsSchemaChanged = VersioningGuards.IsSchemaChanged(row.WinnerSignature, row.LayerSignature),
                     CompetitionRowVersion = row.RowVersion,
                 });
             }

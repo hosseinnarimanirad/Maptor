@@ -5809,4 +5809,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>लेयर «{0}» को संस्करण नियंत्रण में नहीं रखा जा सकता: इसकी तालिका में वह नहीं है जो संस्करण नियंत्रण को चाहिए।</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>तालिका बदली</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>इस परत की तालिका इस प्रस्ताव के भेजे जाने के बाद बदली गई है। निर्णय से पहले मान जाँच लें।</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>चयनित अस्वीकार करें</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>सभी चुनें</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>सभी सत्र</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>{1} में से {0} चयनित</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>सत्र</value>
+  </data>
 </root>

@@ -17312,5 +17312,68 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("message_error_versioningLayerNotVersionable", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Table changed.
+        /// </summary>
+        public static string versioning_review_badgeSchemaChanged {
+            get {
+                return ResourceManager.GetString("versioning_review_badgeSchemaChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The layer's table was changed after this was submitted. Check the values before deciding..
+        /// </summary>
+        public static string versioning_review_badgeSchemaChangedHint {
+            get {
+                return ResourceManager.GetString("versioning_review_badgeSchemaChangedHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reject selected.
+        /// </summary>
+        public static string versioning_review_rejectSelected {
+            get {
+                return ResourceManager.GetString("versioning_review_rejectSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select all.
+        /// </summary>
+        public static string versioning_review_selectAll {
+            get {
+                return ResourceManager.GetString("versioning_review_selectAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All sessions.
+        /// </summary>
+        public static string versioning_review_allSessions {
+            get {
+                return ResourceManager.GetString("versioning_review_allSessions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} selected.
+        /// </summary>
+        public static string versioning_review_selectedCount {
+            get {
+                return ResourceManager.GetString("versioning_review_selectedCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Session.
+        /// </summary>
+        public static string versioning_review_colSession {
+            get {
+                return ResourceManager.GetString("versioning_review_colSession", resourceCulture);
+            }
+        }
     }
 }

@@ -5809,4 +5809,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>لا يمكن وضع الطبقة «{0}» تحت إدارة الإصدارات: جدولها لا يحتوي على ما تحتاجه إدارة الإصدارات.</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>تغيّر الجدول</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>تم تغيير جدول هذه الطبقة بعد إرسال هذا التعديل. تحقق من القيم قبل اتخاذ القرار.</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>رفض المحدد</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>تحديد الكل</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>كل الجلسات</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>تم تحديد {0} من {1}</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>الجلسة</value>
+  </data>
 </root>

@@ -150,6 +150,7 @@ internal sealed class VersioningSampleHost : IAsyncDisposable
             GroupProposalsAsync = async request => Unwrap(await VersioningWebApi.GroupProposalsAsync(baseUrl, request, httpClient: client)).CompetitionId,
             DismissSuggestionAsync = async id => EnsureSuccess(await VersioningWebApi.DismissSuggestionAsync(baseUrl, id, httpClient: client)),
             BulkAcceptAsync = async request => Unwrap(await VersioningWebApi.BulkAcceptAsync(baseUrl, request, httpClient: client)),
+            BulkRejectAsync = async request => Unwrap(await VersioningWebApi.BulkRejectAsync(baseUrl, request, httpClient: client)),
             ShowMessage = Messages.Add,
         };
     }

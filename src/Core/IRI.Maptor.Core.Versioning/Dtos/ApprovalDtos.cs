@@ -30,6 +30,9 @@ public class ApprovalQueueItemDto
     /// <summary>Target vanished from live after resolution — only a return is possible.</summary>
     public bool IsOrphaned { get; set; }
 
+    /// <summary>The layer's table changed after the winner was submitted (<see cref="VersioningGuards.IsSchemaChanged"/>).</summary>
+    public bool IsSchemaChanged { get; set; }
+
     public byte[] CompetitionRowVersion { get; set; } = Array.Empty<byte>();
 }
 

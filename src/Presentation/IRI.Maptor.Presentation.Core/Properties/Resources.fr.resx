@@ -5809,4 +5809,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>La couche « {0} » ne peut pas être mise sous versionnement : sa table n'a pas ce que le versionnement exige.</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>Table modifiée</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>La table de la couche a été modifiée après l’envoi de cette proposition. Vérifiez les valeurs avant de décider.</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>Rejeter la sélection</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>Tout sélectionner</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>Toutes les sessions</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>{0} sur {1} sélectionnés</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>Session</value>
+  </data>
 </root>

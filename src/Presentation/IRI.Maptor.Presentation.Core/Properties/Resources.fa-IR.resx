@@ -5868,4 +5868,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>لایه «{0}» را نمی‌توان زیر نسخه‌بندی برد: جدول آن آنچه نسخه‌بندی نیاز دارد را ندارد.</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>تغییر جدول</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>ساختار جدول این لایه پس از ارسال این تغییر عوض شده است. پیش از تصمیم، مقادیر را بررسی کنید.</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>رد موارد انتخاب‌شده</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>انتخاب همه</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>همه نشست‌ها</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>{0} از {1} انتخاب شده</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>نشست</value>
+  </data>
 </root>

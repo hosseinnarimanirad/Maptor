@@ -5809,4 +5809,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>«{0}» շերտը հնարավոր չէ դնել տարբերակավորման տակ. դրա աղյուսակը չունի այն, ինչ պահանջում է տարբերակավորումը։</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>Աղյուսակը փոխվել է</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>Շերտի աղյուսակը փոխվել է այս առաջարկն ուղարկելուց հետո։ Որոշելուց առաջ ստուգեք արժեքները։</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>Մերժել ընտրվածները</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>Ընտրել բոլորը</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>Բոլոր սեսիաները</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>Ընտրված է {0}՝ {1}-ից</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>Սեսիա</value>
+  </data>
 </root>

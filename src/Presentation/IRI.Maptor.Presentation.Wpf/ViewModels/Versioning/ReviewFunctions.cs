@@ -30,6 +30,9 @@ public class ReviewFunctions
 
     public Func<BulkAcceptRequestDto, Task<List<BulkAcceptResultItemDto>>> BulkAcceptAsync { get; set; }
 
+    /// <summary>Rejects the chosen single proposals with one reason. Null when the application has no route for it: no button then.</summary>
+    public Func<BulkRejectRequestDto, Task<List<BulkAcceptResultItemDto>>>? BulkRejectAsync { get; set; }
+
     /// <summary>User-facing message sink (host decides: dialog, snackbar, …).</summary>
     public Action<string> ShowMessage { get; set; } = _ => { };
 

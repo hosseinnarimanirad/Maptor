@@ -5809,4 +5809,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>La capa «{0}» no se puede poner bajo control de versiones: su tabla no tiene lo que el control de versiones necesita.</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>Tabla modificada</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>La tabla de la capa se modificó después de enviar este cambio. Revise los valores antes de decidir.</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>Rechazar seleccionados</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>Seleccionar todo</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>Todas las sesiones</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>{0} de {1} seleccionados</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>Sesión</value>
+  </data>
 </root>

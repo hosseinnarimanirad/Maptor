@@ -363,6 +363,12 @@ public sealed class SampleApi : IAsyncDisposable
             return Results.Ok();
         });
 
+        versioning.MapPost("/Review/BulkReject", async (HttpContext http, SampleVersioningContext db, BulkRejectRequestDto request) =>
+        {
+            var user = Caller(http, SampleRole.Review);
+            return await ReviewService.BulkRejectAsync(db, request, user.Id, user.Name);
+        });
+
         versioning.MapPost("/Review/BulkAccept", async (HttpContext http, SampleVersioningContext db, BulkAcceptRequestDto request) =>
         {
             var user = Caller(http, SampleRole.Review);

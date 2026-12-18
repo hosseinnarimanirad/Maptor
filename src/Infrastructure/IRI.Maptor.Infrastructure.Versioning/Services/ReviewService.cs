@@ -26,13 +26,14 @@ public static class ReviewService
                 c.Id,
                 LayerKey = c.Layer!.LayerKey,
                 c.Layer.EntityName,
+                LayerSignature = c.Layer.SchemaSignature,
                 c.TargetFeatureId,
                 c.Kind,
                 c.RowVersion,
                 PredecessorState = (CompetitionState?)c.Predecessor!.State,
                 Proposals = c.Proposals
                     .Where(p => p.State <= ProposalState.ProvisionallyRejected)
-                    .Select(p => new { p.Id, p.EditorDisplayName, p.SubmittedAt, p.BaseRowVersion, p.ChangeType })
+                    .Select(p => new { p.Id, p.EditorDisplayName, p.SubmittedAt, p.BaseRowVersion, p.ChangeType, p.SchemaSignatureAtSubmit, p.SessionId, SessionTitle = p.Session!.Title })
                     .ToList(),
                 // a pair of pending proposals shows on both of its competitions
                 SuggestionCount = context.Set<OverlapSuggestion>()
@@ -78,9 +79,12 @@ public static class ReviewService
                     IsBlockedByPredecessor = row.PredecessorState is not null
                         && !VersioningGuards.IsCompetitionTerminal(row.PredecessorState.Value),
                     HasDelete = row.Proposals.Any(p => p.ChangeType == ProposalChangeType.Delete),
+                    IsSchemaChanged = row.Proposals.Any(p => VersioningGuards.IsSchemaChanged(p.SchemaSignatureAtSubmit, row.LayerSignature)),
                     UndismissedSuggestionCount = row.SuggestionCount,
                     AuthorDisplayNames = row.Proposals.Select(p => p.EditorDisplayName).Distinct().ToList(),
                     SingleProposalId = row.Proposals.Count == 1 ? row.Proposals[0].Id : null,
+                    SingleSessionId = row.Proposals.Count == 1 ? row.Proposals[0].SessionId : null,
+                    SingleSessionTitle = row.Proposals.Count == 1 ? row.Proposals[0].SessionTitle : null,
                 });
             }
         }
@@ -480,6 +484,52 @@ public static class ReviewService
                 result.Error = ex.Message;
                 context.ChangeTracker.Clear();
             }
+
+            results.Add(result);
+        }
+
+        return results;
+    }
+
+    /// <summary>
+    /// Rejects many single proposals with one reason (a session that should not have been sent). Each
+    /// item is closed and saved alone, as in the bulk accept: one that changed meanwhile fails by itself.
+    /// </summary>
+    public static async Task<List<BulkAcceptResultItemDto>> BulkRejectAsync(
+        DbContext context, BulkRejectRequestDto request, int reviewerUserId, string reviewerDisplayName,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(request.Reason))
+            throw new VersioningException("RejectionReasonRequired", "rejecting needs a reason (FR-3.5).");
+
+        var results = new List<BulkAcceptResultItemDto>();
+
+        foreach (var item in request.Items)
+        {
+            var result = new BulkAcceptResultItemDto { CompetitionId = item.CompetitionId };
+
+            try
+            {
+                var (_, actives) = await LoadOpenCompetitionAsync(context, item.CompetitionId, cancellationToken);
+
+                if (actives.Count != 1)
+                    throw new VersioningException("NotASingleton", $"competition {item.CompetitionId} has {actives.Count} active proposals; use the compare view.");
+
+                context.ChangeTracker.Clear();
+
+                await CloseNoWinnerAsync(
+                    context,
+                    new CloseNoWinnerRequestDto { CompetitionId = item.CompetitionId, CompetitionRowVersion = item.CompetitionRowVersion, ReasonForAll = request.Reason },
+                    reviewerUserId, reviewerDisplayName, cancellationToken);
+
+                result.Succeeded = true;
+            }
+            catch (DomainException ex)
+            {
+                result.Error = ex.Message;
+            }
+
+            context.ChangeTracker.Clear();
 
             results.Add(result);
         }

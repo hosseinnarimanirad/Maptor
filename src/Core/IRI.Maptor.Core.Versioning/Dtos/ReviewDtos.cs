@@ -32,12 +32,20 @@ public class ReviewQueueItemDto
 
     public bool HasDelete { get; set; }
 
+    /// <summary>The layer's table changed after one of the proposals was submitted (<see cref="VersioningGuards.IsSchemaChanged"/>).</summary>
+    public bool IsSchemaChanged { get; set; }
+
     public int UndismissedSuggestionCount { get; set; }
 
     public List<string> AuthorDisplayNames { get; set; } = new();
 
     /// <summary>The lone proposal's id when this is a singleton — manual grouping (D16) needs it.</summary>
     public long? SingleProposalId { get; set; }
+
+    /// <summary>The lone proposal's session, so a queue can be narrowed to one session. Null for a competition of several.</summary>
+    public long? SingleSessionId { get; set; }
+
+    public string? SingleSessionTitle { get; set; }
 }
 
 /// <summary>Current live state of the target, for the compare view. Null when orphaned or create-only.</summary>
@@ -169,6 +177,14 @@ public class BulkAcceptItemDto
 public class BulkAcceptRequestDto
 {
     public List<BulkAcceptItemDto> Items { get; set; } = new();
+}
+
+/// <summary>Rejects many single proposals with one reason; per-item outcomes, as for the bulk accept.</summary>
+public class BulkRejectRequestDto
+{
+    public List<BulkAcceptItemDto> Items { get; set; } = new();
+
+    public string Reason { get; set; } = string.Empty;
 }
 
 public class BulkAcceptResultItemDto

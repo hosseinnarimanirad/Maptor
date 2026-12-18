@@ -83,7 +83,7 @@ public static class SubmissionService
             var competition = await ResolveCompetitionAsync(
                 context, layer, dto, editorUserId, joinedCompetitionOwners, cancellationToken);
 
-            var (geometryChanged, changedAttributeCount) = changes.Of(dto, geometry);
+            var (geometryChanged, changedAttributes) = changes.Of(dto, geometry);
 
             var proposal = new Proposal
             {
@@ -100,7 +100,8 @@ public static class SubmissionService
                     : CanonicalAttributeSerializer.Serialize(dto.Attributes),
                 BaseRowVersion = dto.BaseRowVersion,
                 GeometryChanged = geometryChanged,
-                ChangedAttributeCount = changedAttributeCount,
+                ChangedAttributeCount = changedAttributes?.Count,
+                ChangedAttributeNamesJson = changedAttributes is null ? null : System.Text.Json.JsonSerializer.Serialize(changedAttributes),
                 SchemaSignatureAtSubmit = layer.SchemaSignature ?? string.Empty,
                 Competition = competition,
                 State = ProposalState.Submitted,

@@ -235,8 +235,9 @@ public class Versioning_GateAndValidationScenarioTest : VersioningScenarioTestBa
         await SubmitAsync(7, "Colour", "blue");
         await SubmitAsync(8, "DiameterMm", 250);
 
-        // as if the column changed its type after the proposal was submitted
-        await AdminSqlAsync(host, """UPDATE [versioning].[Proposal] SET [ProposedAttributesJson] = REPLACE([ProposedAttributesJson], '"DiameterMm":250', '"DiameterMm":"wide"') WHERE [TargetFeatureId] = 8""");
+        // as if the column changed its type after the proposal was submitted (and the proposal is one
+        // from before the changed names were recorded, so every value is written)
+        await AdminSqlAsync(host, """UPDATE [versioning].[Proposal] SET [ChangedAttributeNamesJson] = NULL, [ProposedAttributesJson] = REPLACE([ProposedAttributesJson], '"DiameterMm":250', '"DiameterMm":"wide"') WHERE [TargetFeatureId] = 8""");
 
         var review = await OpenReviewAsync(host, Rosa);
 

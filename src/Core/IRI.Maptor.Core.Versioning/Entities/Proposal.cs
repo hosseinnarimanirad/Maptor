@@ -46,6 +46,13 @@ public class Proposal
     /// <summary>For an update: how many attribute values differed from the live feature at submit. Null as above.</summary>
     public int? ChangedAttributeCount { get; set; }
 
+    /// <summary>
+    /// For an update: the names of those attributes, as a JSON array. A commit writes only these (and the
+    /// geometry when <see cref="GeometryChanged"/>), so a field the editor did not touch keeps what went
+    /// live meanwhile. Null as above: such a proposal is written whole.
+    /// </summary>
+    public string? ChangedAttributeNamesJson { get; set; }
+
     /// <summary>Live RowVersion at authoring time; null for creates.</summary>
     public byte[]? BaseRowVersion { get; set; }
 

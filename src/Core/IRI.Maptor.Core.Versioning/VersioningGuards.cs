@@ -7,6 +7,15 @@ namespace IRI.Maptor.Core.Versioning;
 /// </summary>
 public static class VersioningGuards
 {
+    /// <summary>
+    /// The layer's table changed (a column added, removed, renamed or retyped) after the proposal was
+    /// submitted. Unknown on either side (an empty signature) is not a change.
+    /// </summary>
+    public static bool IsSchemaChanged(string? signatureAtSubmit, string? layerSignature)
+        => !string.IsNullOrEmpty(signatureAtSubmit)
+        && !string.IsNullOrEmpty(layerSignature)
+        && !string.Equals(signatureAtSubmit, layerSignature, StringComparison.Ordinal);
+
     /// <summary>Active = not yet terminal; relies on the ProposalState numbering (&lt;= 2).</summary>
     public static bool IsProposalActive(ProposalState state)
         => state <= ProposalState.ProvisionallyRejected;

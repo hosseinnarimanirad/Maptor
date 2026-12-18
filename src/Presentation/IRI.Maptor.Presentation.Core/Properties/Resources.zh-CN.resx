@@ -5809,4 +5809,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>图层“{0}”无法纳入版本管理：其数据表不具备版本管理所需的内容。</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>表已更改</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>此提交之后，图层的表结构已更改。请在决定前检查各项值。</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>拒绝所选</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>全选</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>所有会话</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>已选 {0} / {1}</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>会话</value>
+  </data>
 </root>

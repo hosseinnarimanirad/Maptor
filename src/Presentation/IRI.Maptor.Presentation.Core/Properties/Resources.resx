@@ -5960,4 +5960,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>Layer '{0}' cannot be put under versioning: its table does not have what versioning needs.</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>Table changed</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>The layer's table was changed after this was submitted. Check the values before deciding.</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>Reject selected</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>All sessions</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>{0} of {1} selected</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>Session</value>
+  </data>
 </root>

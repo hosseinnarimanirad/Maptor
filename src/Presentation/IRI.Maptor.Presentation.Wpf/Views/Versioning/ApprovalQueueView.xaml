@@ -88,6 +88,12 @@
                                                 <TextBlock Style="{StaticResource IRI.Maptor.Styles.Pill.Text.Warning}"
                                                            Text="{Binding [versioning_review_badgeStale], Source={StaticResource Localization}}"/>
                                             </Border>
+                                            <Border Style="{StaticResource IRI.Maptor.Styles.Pill.Warning}"
+                                                    ToolTip="{Binding [versioning_review_badgeSchemaChangedHint], Source={StaticResource Localization}}"
+                                                    Visibility="{Binding Item.IsSchemaChanged, Converter={StaticResource boolToVisibilityConverter}}">
+                                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.Pill.Text.Warning}"
+                                                           Text="{Binding [versioning_review_badgeSchemaChanged], Source={StaticResource Localization}}"/>
+                                            </Border>
                                             <Border Style="{StaticResource IRI.Maptor.Styles.Pill}"
                                                     Visibility="{Binding Item.IsOrphaned, Converter={StaticResource boolToVisibilityConverter}}">
                                                 <TextBlock Style="{StaticResource IRI.Maptor.Styles.Pill.Text}"

@@ -5809,4 +5809,25 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>Il layer «{0}» non può essere messo sotto versionamento: la sua tabella non ha ciò che il versionamento richiede.</value>
   </data>
+  <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
+    <value>Tabella modificata</value>
+  </data>
+  <data name="versioning_review_badgeSchemaChangedHint" xml:space="preserve">
+    <value>La tabella del layer è stata modificata dopo l’invio di questa proposta. Controllare i valori prima di decidere.</value>
+  </data>
+  <data name="versioning_review_rejectSelected" xml:space="preserve">
+    <value>Rifiuta selezionati</value>
+  </data>
+  <data name="versioning_review_selectAll" xml:space="preserve">
+    <value>Seleziona tutto</value>
+  </data>
+  <data name="versioning_review_allSessions" xml:space="preserve">
+    <value>Tutte le sessioni</value>
+  </data>
+  <data name="versioning_review_selectedCount" xml:space="preserve">
+    <value>{0} di {1} selezionati</value>
+  </data>
+  <data name="versioning_review_colSession" xml:space="preserve">
+    <value>Sessione</value>
+  </data>
 </root>

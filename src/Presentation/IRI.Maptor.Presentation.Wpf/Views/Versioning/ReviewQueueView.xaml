@@ -26,6 +26,12 @@
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.Pill.Text.Warning}"
                                    Text="{Binding [versioning_review_badgeStale], Source={StaticResource Localization}}"/>
                     </Border>
+                    <Border Style="{StaticResource IRI.Maptor.Styles.Pill.Warning}"
+                            ToolTip="{Binding [versioning_review_badgeSchemaChangedHint], Source={StaticResource Localization}}"
+                            Visibility="{Binding Item.IsSchemaChanged, Converter={StaticResource boolToVisibilityConverter}}">
+                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.Pill.Text.Warning}"
+                                   Text="{Binding [versioning_review_badgeSchemaChanged], Source={StaticResource Localization}}"/>
+                    </Border>
                     <Border Style="{StaticResource IRI.Maptor.Styles.Pill}"
                             Visibility="{Binding Item.IsOrphaned, Converter={StaticResource boolToVisibilityConverter}}">
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.Pill.Text}"
@@ -132,8 +138,22 @@
                     </Grid.RowDefinitions>
 
                     <Border Grid.Row="0" Style="{StaticResource IRI.Maptor.Styles.Border.Toolbar}" CornerRadius="4,4,0,0">
-                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal.Bold}"
-                                   Text="{Binding [versioning_review_singles], Source={StaticResource Localization}}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal.Bold}" VerticalAlignment="Center"
+                                       Text="{Binding [versioning_review_singles], Source={StaticResource Localization}}"/>
+                            <!-- narrow the list (to one session of an import, say), then tick all of it -->
+                            <ComboBox Style="{StaticResource IRI.Maptor.Styles.ComboBox.Small}" MinWidth="130" Margin="8,0,0,0"
+                                      ItemsSource="{Binding Layers}" SelectedItem="{Binding SelectedLayer}" DisplayMemberPath="Label"/>
+                            <ComboBox Style="{StaticResource IRI.Maptor.Styles.ComboBox.Small}" MinWidth="130" Margin="8,0,0,0"
+                                      ItemsSource="{Binding Editors}" SelectedItem="{Binding SelectedEditor}" DisplayMemberPath="Label"/>
+                            <ComboBox Style="{StaticResource IRI.Maptor.Styles.ComboBox.Small}" MinWidth="130" Margin="8,0,0,0"
+                                      ItemsSource="{Binding Sessions}" SelectedItem="{Binding SelectedSession}" DisplayMemberPath="Label"/>
+                            <CheckBox Style="{StaticResource IRI.Maptor.Styles.CheckBox.Small}" Margin="16,0,0,0" VerticalAlignment="Center"
+                                      IsChecked="{Binding IsAllSelected, Mode=TwoWay}"
+                                      Content="{Binding [versioning_review_selectAll], Source={StaticResource Localization}}"/>
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                       Text="{Binding SelectionLabel}"/>
+                        </StackPanel>
                     </Border>
 
                     <Grid Grid.Row="1">
@@ -153,6 +173,7 @@
                                 <DataGridTextColumn Header="{Binding [versioning_review_colLayer], Source={StaticResource Localization}}" Binding="{Binding Item.EntityName}" Width="Auto" IsReadOnly="True"/>
                                 <DataGridTextColumn Header="{Binding [versioning_review_colFeature], Source={StaticResource Localization}}" Binding="{Binding TargetLabel}" Width="Auto" IsReadOnly="True"/>
                                 <DataGridTextColumn Header="{Binding [versioning_review_colAuthors], Source={StaticResource Localization}}" Binding="{Binding AuthorsLabel}" Width="*" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="{Binding [versioning_review_colSession], Source={StaticResource Localization}}" Binding="{Binding SessionLabel}" Width="*" IsReadOnly="True"/>
                                 <DataGridTextColumn Header="{Binding [versioning_review_colAge], Source={StaticResource Localization}}" Binding="{Binding AgeLabel}" Width="Auto" IsReadOnly="True"/>
                                 <DataGridTextColumn Header="{Binding [versioning_review_colSuggestions], Source={StaticResource Localization}}" Binding="{Binding Item.UndismissedSuggestionCount}" Width="Auto" IsReadOnly="True"/>
                                 <DataGridTemplateColumn Width="Auto" CellTemplate="{StaticResource BadgesTemplate}" IsReadOnly="True"/>
@@ -186,6 +207,21 @@
                                        Text="{Binding [versioning_review_groupSelected], Source={StaticResource Localization}}"/>
                         </StackPanel>
                     </Button>
+                    <!-- one reason for all the ticked rows -->
+                    <StackPanel Orientation="Horizontal" Margin="16,0,0,0"
+                                Visibility="{Binding CanRejectSelected, Converter={StaticResource boolToVisibilityConverter}}">
+                        <TextBox Style="{StaticResource IRI.Maptor.Styles.TextBox}" Width="260" Margin="4" VerticalAlignment="Center"
+                                 mah:TextBoxHelper.Watermark="{Binding [versioning_compare_reason], Source={StaticResource Localization}}"
+                                 Text="{Binding RejectReason, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary}" Margin="4"
+                                Command="{Binding BulkRejectSelectedCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}" Kind="CloseCircleMultipleOutline"/>
+                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
+                                           Text="{Binding [versioning_review_rejectSelected], Source={StaticResource Localization}}"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
                 </StackPanel>
             </Border>
         </Grid>
