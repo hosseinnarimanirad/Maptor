@@ -33,7 +33,15 @@ Notes:
 - The **spatial index** on `Proposal.ProposedGeometry` / `FeatureHistory.Geometry`
   cannot be declared through EF — add `CREATE SPATIAL INDEX` statements to the migration
   by hand (geography grid; no bounding box required).
-- Services (submission, review, commit, inbox, history) are in `Services/`.
+- Services are in `Services/`: submission, review, commit, inbox, history, the editor's own
+  sessions and edits (`VersioningQueryService`), and the counted report (`VersioningReportService`:
+  an approver sees everyone, a reviewer the editors whose proposals they have decided, an editor
+  themselves; the host says which by `VersioningReportAccess`).
+- **A new version can add columns to the versioning tables**: after updating the package, add a
+  migration in your own project. The latest such change: `Proposal.GeometryChanged` and
+  `Proposal.ChangedAttributeCount` (both nullable), filled at submit for an update by comparing it
+  with the live feature. Proposals stored before the migration keep them empty and are counted in
+  none of the report's "what changed" columns.
 
 ## Switching versioning on or off for a layer
 
