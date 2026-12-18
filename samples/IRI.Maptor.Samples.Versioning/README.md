@@ -8,6 +8,10 @@ with two layers of made-up data, and a web API with the versioning endpoints. It
   they open the versioning windows of `IRI.Maptor.Presentation.Wpf`, press their buttons, and every
   press goes through HTTP to this API and into SQL Server.
 
+The flow it serves, in a short video:
+
+https://github.com/user-attachments/assets/3cc74122-737e-4763-80a4-e49b201043fd
+
 ## What is in it
 
 | File | What it is |

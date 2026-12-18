@@ -9,6 +9,10 @@ proposals targeting the same feature form a *competition* that a reviewer resolv
 selecting one winner; an approver commits the winner to the live state, with full
 decision history preserved.
 
+The flow in a short video, from two editors' proposals to the approved feature:
+
+https://github.com/user-attachments/assets/3cc74122-737e-4763-80a4-e49b201043fd
+
 ## Installation
 
 ```bash
