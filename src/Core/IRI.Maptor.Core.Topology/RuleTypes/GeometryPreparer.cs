@@ -50,7 +50,7 @@ internal static class GeometryPreparer
     {
         var key = $"prepared|{(polygons ? "rings" : "lines")}|{entityName}:{context.SelectionOf(entityName)}|{context.IsGeodetic}";
 
-        return context.GetShared(key, () =>
+        return context.GetShared(key, new[] { entityName }, null, () =>
         {
             var features = new List<Feature<Point>>();
             var geometries = new List<Geometry<Point>>();

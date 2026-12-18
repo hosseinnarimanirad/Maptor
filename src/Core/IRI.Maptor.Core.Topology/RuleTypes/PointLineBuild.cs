@@ -19,6 +19,16 @@ internal sealed class PointLineBuild
     public const double DefaultDistance = 0.5;
     public const double DefaultNearDistance = 50;
 
+    /// <summary>The rule types that read a build; once none of them is left in a check, its builds and line indexes are dropped.</summary>
+    private static readonly IReadOnlyCollection<string> PointsOnLinesRuleTypes = new[]
+    {
+        PointOnLineRuleType.TypeId,
+        PointOnOneLineRuleType.TypeId,
+        LineEndCoveredRuleType.TypeId,
+        LineCarriesPointsRuleType.TypeId,
+        SequenceAlongLineRuleType.TypeId,
+    };
+
     private PointLineBuild(string pointLayer, string lineLayer, IReadOnlyList<Feature<Point>> points, IReadOnlyList<Feature<Point>> lines, PointLineTopology<Point> topology)
     {
         PointLayer = pointLayer;
@@ -57,7 +67,7 @@ internal sealed class PointLineBuild
 
         var key = string.Format(CultureInfo.InvariantCulture, "pointsOnLines|{0}:{1}|{2}:{3}|{4:R}|{5}", pointLayer, context.SelectionOf(pointLayer), lineLayer, context.SelectionOf(lineLayer), distance, sequenceField);
 
-        return context.GetShared(key, () =>
+        return context.GetShared(key, new[] { pointLayer, lineLayer }, PointsOnLinesRuleTypes, () =>
         {
             var options = new PointLineTopologyOptions
             {
@@ -68,10 +78,15 @@ internal sealed class PointLineBuild
 
             var sequences = sequenceField is null ? null : points.Select(p => SequenceOf(p, sequenceField)).ToList();
 
-            var topology = new PointLineTopologyBuilder<Point>(options).Build(
-                lines.Select(l => l.TheGeometry).ToList(),
-                points.Select(PointOf).ToList(),
-                sequences);
+            // The line layer is prepared once for every point layer and distance on it (Gas: seven device layers on
+            // the pipeline, each at two distances).
+            var index = context.GetShared(
+                string.Format(CultureInfo.InvariantCulture, "pointLineIndex|{0}:{1}|{2}", lineLayer, context.SelectionOf(lineLayer), context.IsGeodetic),
+                new[] { lineLayer },
+                PointsOnLinesRuleTypes,
+                () => new PointLineIndex<Point>(lines.Select(l => l.TheGeometry).ToList(), context.IsGeodetic));
+
+            var topology = new PointLineTopologyBuilder<Point>(options).Build(index, points.Select(PointOf).ToList(), sequences);
 
             return new PointLineBuild(pointLayer, lineLayer, points, lines, topology);
         });

@@ -13,7 +13,7 @@ public sealed class TopologyRuleContext
 {
     private static readonly IReadOnlyList<Feature<Point>> NoFeatures = Array.Empty<Feature<Point>>();
 
-    private readonly IDictionary<string, object> _shared;
+    private readonly TopologySharedWork _shared;
 
     private readonly IReadOnlyDictionary<string, IReadOnlyList<Feature<Point>>> _layers;
 
@@ -23,7 +23,7 @@ public sealed class TopologyRuleContext
     /// <param name="featuresA">The features of layer A.</param>
     /// <param name="featuresB">The features of layer B; null when the rule has none.</param>
     /// <param name="isGeodetic">True for WGS84 longitude/latitude, false for an SRS in metres.</param>
-    /// <param name="shared">Work shared between the rules of one check; a new dictionary when null.</param>
+    /// <param name="shared">Work shared between the rules of one check; a new store when null.</param>
     /// <param name="layers">The features of every loaded layer, for the extra layers a rule type reads.</param>
     public TopologyRuleContext(
         TopologyRuleSet ruleSet,
@@ -32,7 +32,7 @@ public sealed class TopologyRuleContext
         IReadOnlyList<Feature<Point>> featuresA,
         IReadOnlyList<Feature<Point>>? featuresB,
         bool isGeodetic,
-        IDictionary<string, object>? shared = null,
+        TopologySharedWork? shared = null,
         IReadOnlyDictionary<string, IReadOnlyList<Feature<Point>>>? layers = null)
     {
         RuleSet = ruleSet ?? throw new ArgumentNullException(nameof(ruleSet));
@@ -41,7 +41,7 @@ public sealed class TopologyRuleContext
         FeaturesA = featuresA ?? throw new ArgumentNullException(nameof(featuresA));
         FeaturesB = featuresB ?? NoFeatures;
         IsGeodetic = isGeodetic;
-        _shared = shared ?? new Dictionary<string, object>(StringComparer.Ordinal);
+        _shared = shared ?? new TopologySharedWork();
         _layers = layers ?? new Dictionary<string, IReadOnlyList<Feature<Point>>>(StringComparer.Ordinal);
     }
 
@@ -64,19 +64,19 @@ public sealed class TopologyRuleContext
     /// <summary>
     /// The value stored under <paramref name="key"/> by an earlier rule of this check, or the one
     /// <paramref name="create"/> makes now. Keys should name the work and its inputs, e.g.
-    /// "pointsOnLines:Tower:Route:0.5".
+    /// "pointsOnLines:Tower:Route:0.5". Kept until the check ends; prefer the overload that says what the work is
+    /// made from, so that it is dropped once no later rule can use it.
     /// </summary>
     public TValue GetShared<TValue>(string key, Func<TValue> create) where TValue : class
-    {
-        if (_shared.TryGetValue(key, out var existing))
-            return (TValue)existing;
+        => _shared.Get(key, create);
 
-        var created = create();
-
-        _shared[key] = created;
-
-        return created;
-    }
+    /// <summary>
+    /// As <see cref="GetShared{TValue}(string, Func{TValue})"/>, dropped once no later rule of the check reads all of
+    /// <paramref name="layers"/> (and, when given, is of one of <paramref name="ruleTypeIds"/>).
+    /// </summary>
+    public TValue GetShared<TValue>(string key, IReadOnlyCollection<string> layers, IReadOnlyCollection<string>? ruleTypeIds, Func<TValue> create)
+        where TValue : class
+        => _shared.Get(key, create, layers ?? throw new ArgumentNullException(nameof(layers)), ruleTypeIds);
 
     /// <summary>A feature of layer A, as a finding refers to it.</summary>
     public FindingFeature FeatureA(Feature<Point> feature) => new FindingFeature(Rule.LayerA, feature.Id, FeatureRole.A);

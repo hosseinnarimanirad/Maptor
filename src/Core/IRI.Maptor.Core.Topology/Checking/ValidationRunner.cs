@@ -66,10 +66,11 @@ public sealed class ValidationRunner
             .Where(r => scope.Kind != CheckScopeKind.Layer || r.Involves(scope.EntityName!))
             .ToList();
 
-        var layers = rules
-            .SelectMany(r => (r.LayerB is null ? new[] { r.LayerA } : new[] { r.LayerA, r.LayerB }).Concat(_catalog.Find(r.RuleTypeId)!.ExtraLayersOf(r)))
-            .Distinct()
+        var layersOfRule = rules
+            .Select(r => (IReadOnlyCollection<string>)(r.LayerB is null ? new[] { r.LayerA } : new[] { r.LayerA, r.LayerB }).Concat(_catalog.Find(r.RuleTypeId)!.ExtraLayersOf(r)).Distinct().ToList())
             .ToList();
+
+        var layers = layersOfRule.SelectMany(l => l).Distinct().ToList();
 
         if (scope.Kind == CheckScopeKind.Features && !layers.Contains(scope.EntityName!))
             layers.Add(scope.EntityName!);
@@ -98,7 +99,10 @@ public sealed class ValidationRunner
             }
         }
 
-        var shared = new Dictionary<string, object>(StringComparer.Ordinal);
+        var featureCounts = featuresOf.ToDictionary(p => p.Key, p => p.Value.Count, StringComparer.Ordinal);
+        var hasFeatures = featuresOf.Count > 0;
+
+        var shared = new TopologySharedWork();
         var filtered = new Dictionary<(string Layer, string Filter), IReadOnlyList<Feature<Point>>>();
 
         IReadOnlyList<Feature<Point>> FeaturesFor(string layer, FeatureFilter? filter)
@@ -117,7 +121,7 @@ public sealed class ValidationRunner
         var collected = new List<(int RuleOrder, int KindOrder, string Line, TopologyIssue Issue)>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
 
-        for (int r = 0; r < rules.Count && featuresOf.Count > 0; r++)
+        for (int r = 0; r < rules.Count && hasFeatures; r++)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
@@ -151,6 +155,20 @@ public sealed class ValidationRunner
 
                 collected.Add((r, kindOrder, line, new TopologyIssue(finding, hash, rule.SeverityOf(finding.Kind, finding.Severity))));
             }
+
+            // What no later rule reads is dropped now, not at the end of the check: on a large check the prepared
+            // layers and indexes are many times the size of the data.
+            var later = Enumerable.Range(r + 1, rules.Count - r - 1).Select(i => (rules[i].RuleTypeId, layersOfRule[i])).ToList();
+
+            shared.Release(later);
+
+            foreach (var done in featuresOf.Keys.Where(l => !later.Any(x => x.Item2.Contains(l))).ToList())
+            {
+                featuresOf.Remove(done);
+
+                foreach (var key in filtered.Keys.Where(k => k.Layer == done).ToList())
+                    filtered.Remove(key);
+            }
         }
 
         var issues = collected
@@ -169,7 +187,7 @@ public sealed class ValidationRunner
             startedAt,
             clock.Elapsed,
             rules.Select(r => r.Id).ToList(),
-            featuresOf.ToDictionary(p => p.Key, p => p.Value.Count, StringComparer.Ordinal),
+            featureCounts,
             issues);
 
         return new TopologyCheckResult(issues, summary);

@@ -84,6 +84,41 @@ public class PointLineTopologyTest
         Assert.Equal(0, station.Offset, 6);
     }
 
+    [Fact]
+    public void OneIndex_ServesSeveralBuilds_AsSeparateBuildsWould()
+    {
+        // A null and a too-short line are kept so indices stay aligned, and reported by every build.
+        var lines = new[] { Line("LINESTRING(0 0, 1000 0)"), null, Line("LINESTRING(5 5, 5 5)"), Line("LINESTRING(1000 0, 1000 1000)") };
+        var valves = new Point?[] { new Point(250, 0.3), new Point(1000, 0), new Point(500, 40), null };
+        var markers = new Point?[] { new Point(1000, 600.2), new Point(2000, 0) };
+
+        var index = new PointLineIndex<Point>(lines);
+
+        foreach (var (points, tolerance) in new[] { (valves, 0.5), (valves, 50.0), (markers, 0.5) })
+        {
+            var options = new PointLineTopologyOptions { Tolerance = tolerance };
+
+            var separate = Build(lines, points, options: options);
+            var shared = new PointLineTopologyBuilder<Point>(options).Build(index, points);
+
+            Assert.Equal(Describe(separate), Describe(shared));
+        }
+    }
+
+    [Fact]
+    public void Index_PreparedForOtherCoordinates_IsRefused()
+    {
+        var index = new PointLineIndex<Point>(new[] { Line("LINESTRING(0 0, 1000 0)") }, isGeodetic: false);
+
+        Assert.Throws<ArgumentException>(() =>
+            new PointLineTopologyBuilder<Point>(new PointLineTopologyOptions { IsGeodetic = true }).Build(index, new Point?[] { new Point(1, 0) }));
+    }
+
+    private static List<string> Describe(PointLineTopology<Point> topology)
+        => topology.Issues.Select(i => $"{i.Code} line {i.LineIndex} point {i.PointIndex} part {i.PartIndex} value {i.Value}")
+            .Concat(topology.Lines.SelectMany(l => l.Stations.Select(s => $"{l.LineIndex}: {s}")))
+            .ToList();
+
     #endregion
 
     #region Order

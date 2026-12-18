@@ -46,38 +46,46 @@ public sealed class PointLineTopologyBuilder<T> where T : IPoint, new()
         if (lines is null)
             throw new ArgumentNullException(nameof(lines));
 
+        return Build(new PointLineIndex<T>(lines, _options.IsGeodetic, _options.GridCellSize), points, sequences);
+    }
+
+    /// <summary>
+    /// As <see cref="Build(IReadOnlyList{Geometry{T}}, IReadOnlyList{T}, IReadOnlyList{long?})"/>, over lines prepared
+    /// once for several builds. The index's coordinates and grid are used; <see cref="PointLineTopologyOptions.GridCellSize"/>
+    /// is not.
+    /// </summary>
+    /// <param name="lines">The prepared line layer.</param>
+    /// <param name="points">The point layer, in the lines' SRS.</param>
+    /// <param name="sequences">Optional sequence number per point (parallel to <paramref name="points"/>).</param>
+    public PointLineTopology<T> Build(
+        PointLineIndex<T> lines,
+        IReadOnlyList<T?> points,
+        IReadOnlyList<long?>? sequences = null)
+    {
+        if (lines is null)
+            throw new ArgumentNullException(nameof(lines));
+
         if (points is null)
             throw new ArgumentNullException(nameof(points));
 
         if (sequences is not null && sequences.Count != points.Count)
             throw new ArgumentException("There must be one sequence entry per point.", nameof(sequences));
 
+        if (_options.IsGeodetic is bool geodetic && geodetic != lines.IsGeodetic)
+            throw new ArgumentException("The lines were prepared for other coordinates than the options say.", nameof(lines));
+
         var issues = new List<PointLineIssue<T>>();
 
-        var isGeodetic = _options.IsGeodetic
-                         ?? lines.FirstOrDefault(l => l is not null && !l.IsNullOrEmpty())?.Srid == SridHelper.GeodeticWGS84;
+        var isGeodetic = lines.IsGeodetic;
 
         var tolerance = Math.Max(0, _options.Tolerance);
 
-        var preparedLines = PrepareLines(lines, isGeodetic, issues);
+        var preparedLines = lines.Prepared;
 
-        // A prefilter over segment boxes; the distance test below decides.
-        var grid = new BoxGrid<SegmentRef>(_options.GridCellSize ?? (isGeodetic ? 0.01 : 1000));
+        foreach (var line in preparedLines.Where(l => l.Parts.Count == 0))
+            issues.Add(new PointLineIssue<T>(PointLineIssueCode.InvalidLine, lineIndex: line.Index));
 
-        foreach (var line in preparedLines)
-        {
-            foreach (var part in line.Parts)
-            {
-                for (int s = 0; s < part.Vertices.Count - 1; s++)
-                {
-                    var start = part.Vertices[s];
-                    var end = part.Vertices[s + 1];
-
-                    grid.Add(new SegmentRef(line.Index, part.Index, s),
-                        Math.Min(start.X, end.X), Math.Min(start.Y, end.Y), Math.Max(start.X, end.X), Math.Max(start.Y, end.Y));
-                }
-            }
-        }
+        var grid = lines.Grid;
 
         // Membership: every line within the tolerance, the closest station on each.
         var stationsOfLines = preparedLines.ToDictionary(l => l.Index, _ => new List<LineStation<T>>());
@@ -87,7 +95,7 @@ public sealed class PointLineTopologyBuilder<T> where T : IPoint, new()
         {
             var point = points[p];
 
-            if (point is null || !IsFinite(point.X) || !IsFinite(point.Y))
+            if (point is null || !PointLineIndex<T>.IsFinite(point.X) || !PointLineIndex<T>.IsFinite(point.Y))
             {
                 issues.Add(new PointLineIssue<T>(PointLineIssueCode.InvalidPoint, pointIndex: p));
                 linesOfPoints[p] = Array.Empty<int>();
@@ -136,98 +144,10 @@ public sealed class PointLineTopologyBuilder<T> where T : IPoint, new()
         return new PointLineTopology<T>(result, linesOfPoints, issues, tolerance, isGeodetic);
     }
 
-    #region Lines
-
-    private sealed class PreparedPart
-    {
-        public int Index;
-        public List<T> Vertices = new();
-        public double[] Cumulative = Array.Empty<double>();
-        public double Length => Cumulative.Length == 0 ? 0 : Cumulative[Cumulative.Length - 1];
-    }
-
-    private sealed class PreparedLine
-    {
-        public int Index;
-        public Geometry<T>? Geometry;
-        public List<PreparedPart> Parts = new();
-        public double[] PartLengths = Array.Empty<double>();
-    }
-
-    private static List<PreparedLine> PrepareLines(IReadOnlyList<Geometry<T>?> lines, bool isGeodetic, List<PointLineIssue<T>> issues)
-    {
-        var prepared = new List<PreparedLine>(lines.Count);
-
-        for (int i = 0; i < lines.Count; i++)
-        {
-            var geometry = lines[i];
-
-            var line = new PreparedLine { Index = i, Geometry = geometry };
-
-            var parts = PartsOf(geometry);
-
-            line.PartLengths = new double[parts.Count];
-
-            for (int p = 0; p < parts.Count; p++)
-            {
-                var vertices = parts[p].Where(v => v is not null && IsFinite(v.X) && IsFinite(v.Y)).ToList();
-
-                if (vertices.Count < 2)
-                    continue;
-
-                var cumulative = new double[vertices.Count];
-
-                for (int v = 1; v < vertices.Count; v++)
-                    cumulative[v] = cumulative[v - 1] + Length(vertices[v - 1], vertices[v], isGeodetic);
-
-                if (cumulative[cumulative.Length - 1] <= 0)
-                    continue;
-
-                line.Parts.Add(new PreparedPart { Index = p, Vertices = vertices, Cumulative = cumulative });
-                line.PartLengths[p] = cumulative[cumulative.Length - 1];
-            }
-
-            if (line.Parts.Count == 0)
-                issues.Add(new PointLineIssue<T>(PointLineIssueCode.InvalidLine, lineIndex: i));
-
-            prepared.Add(line);
-        }
-
-        return prepared;
-    }
-
-    /// <summary>The vertex lists of a line or multi-line; anything else yields its leaf point lists.</summary>
-    private static List<List<T>> PartsOf(Geometry<T>? geometry)
-    {
-        var parts = new List<List<T>>();
-
-        void Collect(Geometry<T>? g)
-        {
-            if (g is null)
-                return;
-
-            if (g.Geometries is { Count: > 0 })
-            {
-                foreach (var child in g.Geometries)
-                    Collect(child);
-            }
-            else if (g.Points is not null)
-            {
-                parts.Add(g.Points);
-            }
-        }
-
-        Collect(geometry);
-
-        return parts;
-    }
-
-    #endregion
-
     #region Order and checks
 
     private PointLineTopologyLine<T> OrderAndCheck(
-        PreparedLine line,
+        PointLineIndex<T>.PreparedLine line,
         List<LineStation<T>> stations,
         bool hasSequences,
         double tolerance,
@@ -411,18 +331,6 @@ public sealed class PointLineTopologyBuilder<T> where T : IPoint, new()
 
     #region Geometry
 
-    private static bool IsFinite(double value) => !double.IsNaN(value) && !double.IsInfinity(value);
-
-    private static double Length(T first, T second, bool isGeodetic)
-    {
-        if (!isGeodetic)
-            return SpatialUtility.GetEuclideanLength(first, second);
-
-        var length = SpatialUtility.GetEllipsoidalLength(first, second);
-
-        return IsFinite(length) ? length : 0;
-    }
-
     /// <summary>
     /// Distance from the point to the segment and where its foot falls on it (0 = start, 1 = end),
     /// measured in a <see cref="LocalMetricFrame"/> centred on the point.
@@ -445,33 +353,6 @@ public sealed class PointLineTopologyBuilder<T> where T : IPoint, new()
         var fy = sy + t * dy;
 
         return (Math.Sqrt(fx * fx + fy * fy), t);
-    }
-
-    #endregion
-
-    #region Segment reference
-
-    private readonly struct SegmentRef : IEquatable<SegmentRef>
-    {
-        public SegmentRef(int line, int partPosition, int segment)
-        {
-            Line = line;
-            PartPosition = partPosition;
-            Segment = segment;
-        }
-
-        public int Line { get; }
-
-        /// <summary>Position in the prepared line's part list (not the input part index).</summary>
-        public int PartPosition { get; }
-
-        public int Segment { get; }
-
-        public bool Equals(SegmentRef other) => Line == other.Line && PartPosition == other.PartPosition && Segment == other.Segment;
-
-        public override bool Equals(object? obj) => obj is SegmentRef other && Equals(other);
-
-        public override int GetHashCode() => HashCode.Combine(Line, PartPosition, Segment);
     }
 
     #endregion
