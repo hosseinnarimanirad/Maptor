@@ -5936,4 +5936,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>No edits match these filters.</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>Withdraw</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>Withdraw the whole session</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>Withdraw this change? It will not be reviewed.</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>Withdraw the {0} waiting changes of this session? They will not be reviewed.</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>The value of field '{0}' cannot be saved in this layer. Correct it and save again.</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>The database refused a change; nothing was committed. Layer: {0}; features: {1}. Take them out of the batch or return them to the reviewer.</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>This can no longer be withdrawn: a reviewer has already decided it.</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>Layer '{0}' cannot be put under versioning: its table does not have what versioning needs.</value>
+  </data>
 </root>

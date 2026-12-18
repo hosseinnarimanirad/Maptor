@@ -14,8 +14,8 @@ namespace IRI.Maptor.Infrastructure.Versioning.Services;
 /// <summary>
 /// The submission half of the versioning pipeline (doc 02 P1/P2, C1/C2): validates a
 /// session, resolves each proposal into its competition (join an Open one, queue behind
-/// a Resolved one, or open a singleton), applies self-supersede, runs the overlap scan,
-/// and writes the N1 digests. One transaction per submission; an ambient transaction on
+/// a Resolved one, or open a singleton), applies self-supersede, runs the overlap scan
+/// (<see cref="OverlapScan"/>), and writes the N1 digests. One transaction per submission; an ambient transaction on
 /// the context is honored instead of starting a new one (test harnesses roll back).
 /// </summary>
 public static class SubmissionService
@@ -30,26 +30,10 @@ public static class SubmissionService
         if (submission.Proposals.Count == 0)
             throw new VersioningException("InvalidSubmission", "the session contains no proposals.");
 
-        if (context.Database.CurrentTransaction is not null)
-            return await SubmitCoreAsync(context, submission, editorUserId, editorDisplayName, cancellationToken);
-
-        // Contexts configured with EnableRetryOnFailure reject user transactions outside
-        // the execution strategy. The delegate may re-run on transient failures, so the
-        // tracker is cleared first — a rolled-back attempt must not leave doubled Adds.
-        var strategy = context.Database.CreateExecutionStrategy();
-
-        return await strategy.ExecuteAsync(async () =>
-        {
-            context.ChangeTracker.Clear();
-
-            await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
-
-            var result = await SubmitCoreAsync(context, submission, editorUserId, editorDisplayName, cancellationToken);
-
-            await transaction.CommitAsync(cancellationToken);
-
-            return result;
-        });
+        return await VersioningTransaction.RunAsync(
+            context,
+            () => SubmitCoreAsync(context, submission, editorUserId, editorDisplayName, cancellationToken),
+            cancellationToken);
     }
 
     private static async Task<SessionSubmitResultDto> SubmitCoreAsync(
@@ -60,6 +44,9 @@ public static class SubmissionService
         CancellationToken cancellationToken)
     {
         var layers = await LoadLayersAsync(context, submission, cancellationToken);
+
+        // the table of each layer, refused here when it cannot be under versioning
+        var entityTypes = layers.ToDictionary(l => l.Key, l => VersionedEntityContract.Require(context, l.Value.EntityName));
 
         ValidateNoDuplicateTargets(submission);
 
@@ -86,6 +73,8 @@ public static class SubmissionService
             var layer = layers[dto.LayerKey];
 
             ValidateProposal(dto);
+
+            ProposalValueCheck.Check(entityTypes[dto.LayerKey], dto);
 
             var geometry = ParseGeometry(dto);
 
@@ -124,6 +113,10 @@ public static class SubmissionService
 
         await SaveGuardedAsync(context, cancellationToken);
 
+        // the proposals this session replaced are finished: nothing is left to compare them with
+        await OverlapScan.RemoveForAsync(
+            context, entries.Where(e => e.SupersededId is not null).Select(e => e.SupersededId!.Value).ToList(), cancellationToken);
+
         // Overlap scan + competitor counts need the rows in the database.
         var results = new List<ProposalSubmitResultDto>();
 
@@ -136,7 +129,7 @@ public static class SubmissionService
                               && p.State <= ProposalState.ProvisionallyRejected,
                     cancellationToken);
 
-            var overlappingLive = await RunOverlapScanAsync(context, layer, proposal, cancellationToken);
+            var overlappingLive = await OverlapScan.RunAsync(context, layer, proposal, cancellationToken);
 
             results.Add(new ProposalSubmitResultDto
             {
@@ -392,89 +385,6 @@ public static class SubmissionService
         context.Set<Competition>().Add(competition);
 
         return competition;
-    }
-
-    // ------------------------------------------------------------- overlap scan
-
-    /// <summary>
-    /// D30/D45: one scan per submitted proposal, persisted as dismissable suggestions.
-    /// PendingVsLive feeds the editor advisory in the result; PendingVsPending is
-    /// reviewer-only (blind rule E8). Direct geography STIntersects — table and key
-    /// names come from EF metadata (live tables live in their own schemas, e.g. `sub`).
-    /// </summary>
-    private static async Task<List<long>> RunOverlapScanAsync(
-        DbContext context,
-        VersionedLayer layer,
-        Proposal proposal,
-        CancellationToken cancellationToken)
-    {
-        if (proposal.ProposedGeometry is null)
-            return new List<long>();
-
-        var overlappingLive = new List<long>();
-
-        var entityType = context.Model.GetEntityTypes()
-            .FirstOrDefault(t => string.Equals(t.ClrType.Name, layer.EntityName, StringComparison.OrdinalIgnoreCase));
-
-        if (entityType is not null && TryGetTableIdentity(entityType, out var schema, out var table, out var keyColumn))
-        {
-            var liveSql =
-                $"SELECT f.[{keyColumn}] AS [Value] FROM [{schema}].[{table}] f, [versioning].[Proposal] p " +
-                "WHERE p.[Id] = @proposalId AND f.[SHAPE] IS NOT NULL " +
-                "AND p.[ProposedGeometry].STIntersects(f.[SHAPE]) = 1 " +
-                $"AND f.[{keyColumn}] <> ISNULL(p.[TargetFeatureId], -1)";
-
-            overlappingLive = (await context.Database
-                    .SqlQueryRaw<int>(liveSql, new SqlParameter("@proposalId", proposal.Id))
-                    .ToListAsync(cancellationToken))
-                .Select(id => (long)id)
-                .ToList();
-
-            foreach (var liveId in overlappingLive)
-            {
-                context.Set<OverlapSuggestion>().Add(new OverlapSuggestion
-                {
-                    ProposalId = proposal.Id,
-                    Kind = OverlapKind.PendingVsLive,
-                    LiveFeatureId = liveId,
-                    ComputedAt = DateTime.UtcNow,
-                });
-            }
-        }
-
-        const string pendingSql =
-            "SELECT o.[Id] AS [Value] FROM [versioning].[Proposal] o, [versioning].[Proposal] p " +
-            "WHERE p.[Id] = @proposalId AND o.[Id] <> p.[Id] " +
-            "AND o.[VersionedLayerId] = p.[VersionedLayerId] " +
-            "AND o.[EditorUserId] <> p.[EditorUserId] " +
-            "AND o.[State] <= 2 AND o.[ProposedGeometry] IS NOT NULL " +
-            "AND o.[ProposedGeometry].STIntersects(p.[ProposedGeometry]) = 1";
-
-        var overlappingPending = await context.Database
-            .SqlQueryRaw<long>(pendingSql, new SqlParameter("@proposalId", proposal.Id))
-            .ToListAsync(cancellationToken);
-
-        foreach (var otherId in overlappingPending)
-        {
-            context.Set<OverlapSuggestion>().Add(new OverlapSuggestion
-            {
-                ProposalId = proposal.Id,
-                Kind = OverlapKind.PendingVsPending,
-                OtherProposalId = otherId,
-                ComputedAt = DateTime.UtcNow,
-            });
-        }
-
-        return overlappingLive;
-    }
-
-    private static bool TryGetTableIdentity(IEntityType entityType, out string schema, out string table, out string keyColumn)
-    {
-        schema = entityType.GetSchema() ?? "dbo";
-        table = entityType.GetTableName() ?? string.Empty;
-        keyColumn = entityType.FindPrimaryKey()?.Properties.FirstOrDefault()?.GetColumnName() ?? string.Empty;
-
-        return table.Length > 0 && keyColumn.Length > 0;
     }
 
     // ------------------------------------------------------------ notifications

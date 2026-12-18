@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>هیچ دەستکارییەک لەگەڵ ئەم فلتەرانە ناگونجێت.</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>کشاندنەوە</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>کشاندنەوەی هەموو دانیشتنەکە</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>ئەم گۆڕانکارییە بکشێنرێتەوە؟ پێداچوونەوەی بۆ ناکرێت.</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>{0} گۆڕانکاریی چاوەڕوانی ئەم دانیشتنە بکشێنرێنەوە؟ پێداچوونەوەیان بۆ ناکرێت.</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>بەهای خانەی «{0}» لەم چینەدا پاشەکەوت ناکرێت. ڕاستی بکەرەوە و دووبارە پاشەکەوتی بکە.</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>بنکەی دراوە گۆڕانکارییەکی ڕەت کردەوە؛ هیچ شتێک جێگیر نەکرا. چین: {0}؛ تایبەتمەندییەکان: {1}. لە دەستەکە لایان ببە یان بیانگەڕێنەوە بۆ پێداچوونەوەکار.</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>چیتر ناکشێنرێتەوە: پێداچوونەوەکار بڕیاری لەسەر داوە.</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>چینی «{0}» ناخرێتە ژێر وەشانبەندی: خشتەکەی ئەوەی وەشانبەندی پێویستی پێیەتی نییە.</value>
+  </data>
 </root>

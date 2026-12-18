@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>Nessuna modifica corrisponde a questi filtri.</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>Ritira</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>Ritira l'intera sessione</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>Ritirare questa modifica? Non verrà esaminata.</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>Ritirare le {0} modifiche in attesa di questa sessione? Non verranno esaminate.</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>Il valore del campo «{0}» non può essere salvato in questo layer. Correggerlo e salvare di nuovo.</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>Il database ha rifiutato una modifica; non è stato confermato nulla. Layer: {0}; elementi: {1}. Toglierli dal lotto o rimandarli al revisore.</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>Non è più possibile ritirarla: un revisore ha già deciso.</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>Il layer «{0}» non può essere messo sotto versionamento: la sua tabella non ha ciò che il versionamento richiede.</value>
+  </data>
 </root>

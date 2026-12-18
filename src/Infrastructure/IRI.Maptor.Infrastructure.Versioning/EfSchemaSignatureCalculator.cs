@@ -17,10 +17,10 @@ public static class EfSchemaSignatureCalculator
     /// </summary>
     private static readonly HashSet<string> _defaultExcludedColumns = new(StringComparer.OrdinalIgnoreCase)
     {
-        "RowVersion",
+        VersioningSystemAttributes.RowVersion,
         "OBJECTID",
-        "CreatedById", "CreatedByFullName", "CreatedAt",
-        "LastUpdatedById", "LastUpdatedByFullName", "LastUpdatedAt",
+        VersioningSystemAttributes.CreatedById, VersioningSystemAttributes.CreatedByFullName, VersioningSystemAttributes.CreatedAt,
+        VersioningSystemAttributes.LastUpdatedById, VersioningSystemAttributes.LastUpdatedByFullName, VersioningSystemAttributes.LastUpdatedAt,
     };
 
     public static string Calculate(IEntityType entityType, IEnumerable<string>? excludedColumns = null)

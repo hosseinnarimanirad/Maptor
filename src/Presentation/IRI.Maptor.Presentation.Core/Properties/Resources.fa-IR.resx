@@ -5844,4 +5844,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>ویرایشی با این فیلترها پیدا نشد.</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>پس گرفتن</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>پس گرفتن کل نشست</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>این تغییر پس گرفته شود؟ دیگر بازبینی نخواهد شد.</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>{0} تغییر در انتظار این نشست پس گرفته شود؟ دیگر بازبینی نخواهند شد.</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>مقدار فیلد «{0}» در این لایه قابل ذخیره نیست. آن را اصلاح و دوباره ذخیره کنید.</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>پایگاه داده یک تغییر را نپذیرفت؛ هیچ چیز ثبت نشد. لایه: {0}؛ عارضه‌ها: {1}. آن‌ها را از دسته بردارید یا به بازبین برگردانید.</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>دیگر قابل پس گرفتن نیست: بازبین درباره آن تصمیم گرفته است.</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>لایه «{0}» را نمی‌توان زیر نسخه‌بندی برد: جدول آن آنچه نسخه‌بندی نیاز دارد را ندارد.</value>
+  </data>
 </root>

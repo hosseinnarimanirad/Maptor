@@ -34,8 +34,10 @@ public static class ReviewService
                     .Where(p => p.State <= ProposalState.ProvisionallyRejected)
                     .Select(p => new { p.Id, p.EditorDisplayName, p.SubmittedAt, p.BaseRowVersion, p.ChangeType })
                     .ToList(),
+                // a pair of pending proposals shows on both of its competitions
                 SuggestionCount = context.Set<OverlapSuggestion>()
-                    .Count(s => s.DismissedAt == null && s.Proposal!.CompetitionId == c.Id),
+                    .Count(s => s.DismissedAt == null
+                             && (s.Proposal!.CompetitionId == c.Id || s.OtherProposal!.CompetitionId == c.Id)),
             })
             .ToListAsync(cancellationToken);
 
@@ -298,6 +300,8 @@ public static class ReviewService
         }
 
         await SaveWithConcurrencyGuardAsync(context, competition, request.CompetitionRowVersion, cancellationToken);
+
+        await OverlapScan.RemoveForAsync(context, actives.Select(p => p.Id).ToList(), cancellationToken);
     }
 
     // -------------------------------------------------------- manual grouping

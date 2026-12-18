@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>Aucune modification ne correspond à ces filtres.</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>Retirer toute la session</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>Retirer cette modification ? Elle ne sera pas examinée.</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>Retirer les {0} modifications en attente de cette session ? Elles ne seront pas examinées.</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>La valeur du champ « {0} » ne peut pas être enregistrée dans cette couche. Corrigez-la et enregistrez de nouveau.</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>La base de données a refusé une modification ; rien n'a été validé. Couche : {0} ; entités : {1}. Retirez-les du lot ou renvoyez-les au réviseur.</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>Le retrait n'est plus possible : un réviseur a déjà pris sa décision.</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>La couche « {0} » ne peut pas être mise sous versionnement : sa table n'a pas ce que le versionnement exige.</value>
+  </data>
 </root>

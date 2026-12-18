@@ -33,12 +33,11 @@ public static class LiveEntityWriter
 
         ApplyState(entry, entityType, winner, warnings);
 
-        SetIfExists(entry, entityType, "CreatedById", editorUserId);
-        SetIfExists(entry, entityType, "CreatedByFullName", editorDisplayName);
-        SetIfExists(entry, entityType, "CreatedAt", now);
-        SetIfExists(entry, entityType, "LastUpdatedById", editorUserId);
-        SetIfExists(entry, entityType, "LastUpdatedByFullName", editorDisplayName);
-        SetIfExists(entry, entityType, "LastUpdatedAt", now);
+        SetIfExists(entry, entityType, VersioningSystemAttributes.CreatedById, editorUserId);
+        SetIfExists(entry, entityType, VersioningSystemAttributes.CreatedByFullName, editorDisplayName);
+        SetIfExists(entry, entityType, VersioningSystemAttributes.CreatedAt, now);
+
+        StampUpdate(entry, entityType, editorUserId, editorDisplayName, now);
 
         return entry;
     }
@@ -50,9 +49,14 @@ public static class LiveEntityWriter
     {
         ApplyState(entry, entityType, winner, warnings);
 
-        SetIfExists(entry, entityType, "LastUpdatedById", editorUserId);
-        SetIfExists(entry, entityType, "LastUpdatedByFullName", editorDisplayName);
-        SetIfExists(entry, entityType, "LastUpdatedAt", now);
+        StampUpdate(entry, entityType, editorUserId, editorDisplayName, now);
+    }
+
+    private static void StampUpdate(EntityEntry entry, IEntityType entityType, int editorUserId, string editorDisplayName, DateTime now)
+    {
+        SetIfExists(entry, entityType, VersioningSystemAttributes.LastUpdatedById, editorUserId);
+        SetIfExists(entry, entityType, VersioningSystemAttributes.LastUpdatedByFullName, editorDisplayName);
+        SetIfExists(entry, entityType, VersioningSystemAttributes.LastUpdatedAt, now);
     }
 
     /// <summary>Loads the tracked live entity for an update/delete target; null when it no longer exists.</summary>
@@ -108,8 +112,11 @@ public static class LiveEntityWriter
             entry.Property(propertyName).CurrentValue = ConvertValue(value, property.ClrType, propertyName, entityType.ClrType.Name);
     }
 
-    /// <summary>Canonical-JSON primitives → column CLR types; failure = SchemaMismatch (blocks the batch).</summary>
-    private static object? ConvertValue(object? value, Type targetType, string propertyName, string entityName)
+    /// <summary>
+    /// Canonical-JSON primitives → column CLR types; failure = SchemaMismatch (blocks the batch).
+    /// <see cref="ProposalValueCheck"/> runs the same conversion at submit, so a value that passes there passes here.
+    /// </summary>
+    internal static object? ConvertValue(object? value, Type targetType, string propertyName, string entityName)
     {
         var type = Nullable.GetUnderlyingType(targetType) ?? targetType;
 

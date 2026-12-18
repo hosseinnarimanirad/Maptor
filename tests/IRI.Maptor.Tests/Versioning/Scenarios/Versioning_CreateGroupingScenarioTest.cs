@@ -31,8 +31,8 @@ public class Versioning_CreateGroupingScenarioTest : VersioningScenarioTestBase
         Assert.Equal(2, review.Queue.Singles.Count);
         Assert.Empty(review.Queue.Competitions);
 
-        // the second drawing overlaps the first; the hint is shown on one of the two rows only
-        Assert.Equal(new[] { 0, 1 }, review.Queue.Singles.Select(r => r.Item.UndismissedSuggestionCount).OrderBy(c => c));
+        // the second drawing is the same pipe as the first; the hint is shown on both rows
+        Assert.Equal(new[] { 1, 1 }, review.Queue.Singles.Select(r => r.Item.UndismissedSuggestionCount).OrderBy(c => c));
 
         foreach (var row in review.Queue.Singles)
             await VersioningUi.CheckAsync(review.Window, row, nameof(row.IsSelected));
@@ -86,25 +86,43 @@ public class Versioning_CreateGroupingScenarioTest : VersioningScenarioTestBase
 
         Assert.Equal(SampleDatabase.SeededPipeCount + 2, await db.WaterPipes.CountAsync());
 
-        // the hint is still there after both are live
-        Assert.Equal(1, await db.Set<OverlapSuggestion>().CountAsync());
+        // a hint compares proposals that wait; once both are live it is gone
+        Assert.Equal(0, await db.Set<OverlapSuggestion>().CountAsync());
     });
 
+    /// <summary>
+    /// The editor is told when a drawing looks like a pipe that is already live: most of it lies on that
+    /// pipe. A pipe that only crosses another, or continues from its end, is ordinary network drawing.
+    /// </summary>
     [SqlServerFact]
-    public void DrawingOverALivePipe_TellsTheEditorWhichOnes() => Scenario(async host =>
+    public void DrawingALivePipeAgain_TellsTheEditor_CrossingOrJoiningDoesNot() => Scenario(async host =>
     {
         var layer = await host.OpenLayerAsync(Erik, Pipes);
 
-        // crosses seeded pipe 1 at its middle
         var pipe = SampleDatabase.PipeLine(1, 0);
         var (a, b) = (pipe.Points[0], pipe.Points[^1]);
         var (mx, my) = ((a.X + b.X) / 2, (a.Y + b.Y) / 2);
 
+        // crosses seeded pipe 1 at its middle
         layer.Draw(SampleDatabase.Line(mx - 0.001, my + 0.001, mx + 0.001, my - 0.001), EditorLayer.PipeAttributes("Crossing"));
 
-        var submitted = (await layer.SubmitAsync("crossing")).Proposals.Single();
+        // continues from the end of pipe 1
+        layer.Draw(SampleDatabase.Line(b.X, b.Y, b.X + 0.002, b.Y), EditorLayer.PipeAttributes("Joining"));
 
-        Assert.Contains(1L, submitted.OverlappingLiveFeatureIds);
+        // pipe 1 once more, a hand's width beside it
+        layer.Draw(SampleDatabase.PipeLine(1, shiftDegrees: 0.000002), EditorLayer.PipeAttributes("Again"));
+
+        var submitted = (await layer.SubmitAsync("three drawings")).Proposals;
+
+        await using var db = host.Db();
+
+        var again = await db.Set<Proposal>().AsNoTracking()
+            .Where(p => p.ProposedAttributesJson!.Contains("Again"))
+            .Select(p => p.Id)
+            .SingleAsync();
+
+        Assert.Equal(new[] { 1L }, submitted.Single(p => p.ProposalId == again).OverlappingLiveFeatureIds);
+        Assert.All(submitted.Where(p => p.ProposalId != again), p => Assert.Empty(p.OverlappingLiveFeatureIds));
     });
 
     /// <summary>

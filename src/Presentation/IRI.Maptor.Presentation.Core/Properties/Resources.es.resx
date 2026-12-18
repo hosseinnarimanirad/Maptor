@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>Ninguna edición coincide con estos filtros.</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>Retirar</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>Retirar toda la sesión</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>¿Retirar este cambio? No se revisará.</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>¿Retirar los {0} cambios en espera de esta sesión? No se revisarán.</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>El valor del campo «{0}» no se puede guardar en esta capa. Corríjalo y guarde de nuevo.</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>La base de datos rechazó un cambio; no se confirmó nada. Capa: {0}; entidades: {1}. Quítelas del lote o devuélvalas al revisor.</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>Ya no se puede retirar: un revisor ya lo ha decidido.</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>La capa «{0}» no se puede poner bajo control de versiones: su tabla no tiene lo que el control de versiones necesita.</value>
+  </data>
 </root>

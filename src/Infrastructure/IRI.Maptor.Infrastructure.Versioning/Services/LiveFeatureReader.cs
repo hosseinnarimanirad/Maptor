@@ -34,7 +34,7 @@ public static class LiveFeatureReader
 
         await using var command = CreateCommand(
             context,
-            $"SELECT [{keyColumn}], [RowVersion] FROM [{schema}].[{table}] WHERE [{keyColumn}] IN ({idList})");
+            $"SELECT [{keyColumn}], [{VersioningSystemAttributes.RowVersion}] FROM [{schema}].[{table}] WHERE [{keyColumn}] IN ({idList})");
 
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
 
@@ -106,7 +106,7 @@ public static class LiveFeatureReader
                         case "__srid":
                             snapshot.Srid = value is null ? 0 : Convert.ToInt32(value);
                             break;
-                        case "RowVersion":
+                        case VersioningSystemAttributes.RowVersion:
                             snapshot.RowVersion = value as byte[];
                             break;
                         default:
@@ -131,7 +131,7 @@ public static class LiveFeatureReader
         return table.Length > 0 && keyColumn.Length > 0;
     }
 
-    private static DbCommand CreateCommand(DbContext context, string sql)
+    internal static DbCommand CreateCommand(DbContext context, string sql)
     {
         var connection = context.Database.GetDbConnection();
 

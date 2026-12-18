@@ -126,6 +126,32 @@ public static class VersioningWebApi
             : HttpTransport.GetAsync<CompetitionCompareDto>(url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
     }
 
+    /// <summary>POST {baseUrl}/Versioning/MyEdits/{proposalId}/Withdraw — the editor takes back one proposal the reviewer has not decided.</summary>
+    public static Task<Response<object>> WithdrawProposalAsync(
+        string baseUrl, long proposalId,
+        string? bearerToken = null, Dictionary<string, string>? headers = null, HttpClient? httpClient = null,
+        CancellationToken cancellationToken = default)
+    {
+        var url = $"{baseUrl.TrimEnd('/')}/Versioning/MyEdits/{proposalId}/Withdraw";
+
+        return httpClient is not null
+            ? HttpTransport.PostAsync<object>(httpClient, url, null, cancellationToken)
+            : HttpTransport.PostAsync<object>(url, null, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
+    }
+
+    /// <summary>POST {baseUrl}/Versioning/MySessions/{sessionId}/Withdraw — the editor takes back every waiting proposal of a session, or nothing.</summary>
+    public static Task<Response<object>> WithdrawSessionAsync(
+        string baseUrl, long sessionId,
+        string? bearerToken = null, Dictionary<string, string>? headers = null, HttpClient? httpClient = null,
+        CancellationToken cancellationToken = default)
+    {
+        var url = $"{baseUrl.TrimEnd('/')}/Versioning/MySessions/{sessionId}/Withdraw";
+
+        return httpClient is not null
+            ? HttpTransport.PostAsync<object>(httpClient, url, null, cancellationToken)
+            : HttpTransport.PostAsync<object>(url, null, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
+    }
+
     /// <summary>GET {baseUrl}/Versioning/Reports/Summary — counts in total, by editor and by layer, within the caller's scope.</summary>
     public static Task<Response<VersioningReportDto>> GetReportAsync(
         string baseUrl, VersioningReportFilterDto filter,

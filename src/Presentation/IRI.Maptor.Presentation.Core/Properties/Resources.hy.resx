@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>Այս զտիչներին համապատասխան խմբագրում չկա։</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>Հետ վերցնել</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>Հետ վերցնել ամբողջ աշխատաշրջանը</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>Հետ վերցնե՞լ այս փոփոխությունը։ Այն չի վերանայվի։</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>Հետ վերցնե՞լ այս աշխատաշրջանի սպասող {0} փոփոխությունները։ Դրանք չեն վերանայվի։</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>«{0}» դաշտի արժեքը հնարավոր չէ պահել այս շերտում։ Ուղղեք այն և կրկին պահեք։</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>Տվյալների բազան մերժեց փոփոխություններից մեկը. ոչինչ չհաստատվեց։ Շերտ՝ {0}. օբյեկտներ՝ {1}։ Հանեք դրանք խմբաքանակից կամ վերադարձրեք վերանայողին։</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>Այլևս հնարավոր չէ հետ վերցնել. վերանայողն արդեն որոշում է կայացրել։</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>«{0}» շերտը հնարավոր չէ դնել տարբերակավորման տակ. դրա աղյուսակը չունի այն, ինչ պահանջում է տարբերակավորումը։</value>
+  </data>
 </root>

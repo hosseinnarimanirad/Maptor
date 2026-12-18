@@ -53,6 +53,11 @@ internal sealed class VersioningSampleHost : IAsyncDisposable
     /// <summary>What "show on map" of "my sessions" sent to the map: whether a live and a proposed shape came.</summary>
     public List<(bool HasLive, bool HasProposed)> MapComparisons { get; } = new();
 
+    /// <summary>The yes/no questions the windows asked the user, in order, and what the user answers.</summary>
+    public List<string> Questions { get; } = new();
+
+    public bool AnswerYes { get; set; } = true;
+
     /// <summary>The feature histories "my sessions" asked the application to open.</summary>
     public List<(Guid LayerKey, long FeatureId)> OpenedHistories { get; } = new();
 
@@ -190,6 +195,9 @@ internal sealed class VersioningSampleHost : IAsyncDisposable
             LoadEditCompareAsync = async (proposalId, ct) => Unwrap(await VersioningWebApi.GetMyEditCompareAsync(baseUrl, proposalId, httpClient: client, cancellationToken: ct)),
             ShowGeometryComparison = (live, proposed) => MapComparisons.Add((live is not null, proposed is not null)),
             OpenFeatureHistory = (layerKey, featureId) => OpenedHistories.Add((layerKey, featureId)),
+            WithdrawProposalAsync = async proposalId => EnsureSuccess(await VersioningWebApi.WithdrawProposalAsync(baseUrl, proposalId, httpClient: client)),
+            WithdrawSessionAsync = async sessionId => EnsureSuccess(await VersioningWebApi.WithdrawSessionAsync(baseUrl, sessionId, httpClient: client)),
+            ConfirmAsync = question => { Questions.Add(question); return Task.FromResult(AnswerYes); },
             ShowMessage = Messages.Add,
         };
     }

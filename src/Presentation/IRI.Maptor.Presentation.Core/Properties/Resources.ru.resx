@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>Нет правок, соответствующих этим фильтрам.</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>Отозвать</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>Отозвать всю сессию</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>Отозвать это изменение? Оно не будет рассмотрено.</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>Отозвать ожидающие изменения этой сессии ({0})? Они не будут рассмотрены.</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>Значение поля «{0}» нельзя сохранить в этом слое. Исправьте его и сохраните снова.</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>База данных отклонила изменение; ничего не зафиксировано. Слой: {0}; объекты: {1}. Уберите их из пакета или верните рецензенту.</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>Отозвать уже нельзя: рецензент уже принял решение.</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>Слой «{0}» нельзя поставить под версионирование: в его таблице нет того, что требуется для версионирования.</value>
+  </data>
 </root>

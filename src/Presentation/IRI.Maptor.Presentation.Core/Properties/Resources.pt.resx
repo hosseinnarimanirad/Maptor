@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>Nenhuma edição corresponde a estes filtros.</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>Retirar</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>Retirar toda a sessão</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>Retirar esta alteração? Ela não será revista.</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>Retirar as {0} alterações em espera desta sessão? Elas não serão revistas.</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>O valor do campo «{0}» não pode ser guardado nesta camada. Corrija-o e guarde novamente.</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>A base de dados recusou uma alteração; nada foi confirmado. Camada: {0}; entidades: {1}. Retire-as do lote ou devolva-as ao revisor.</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>Já não pode ser retirada: um revisor já decidiu.</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>A camada «{0}» não pode ser colocada sob controlo de versões: a sua tabela não tem o que o controlo de versões exige.</value>
+  </data>
 </root>

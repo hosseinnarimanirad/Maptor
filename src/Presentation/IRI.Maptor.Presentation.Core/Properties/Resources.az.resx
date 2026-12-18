@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>Bu filtrlərə uyğun düzəliş yoxdur.</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>Geri götür</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>Bütün sessiyanı geri götür</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>Bu dəyişiklik geri götürülsün? Ona baxılmayacaq.</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>Bu sessiyanın gözləyən {0} dəyişikliyi geri götürülsün? Onlara baxılmayacaq.</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>«{0}» sahəsinin dəyəri bu layda saxlanıla bilmir. Onu düzəldin və yenidən saxlayın.</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>Verilənlər bazası bir dəyişikliyi rədd etdi; heç nə təsdiqlənmədi. Lay: {0}; obyektlər: {1}. Onları paketdən çıxarın və ya rəyçiyə qaytarın.</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>Artıq geri götürülə bilməz: rəyçi bu barədə qərar verib.</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>«{0}» layı versiyalaşdırmaya alına bilməz: cədvəlində versiyalaşdırmanın tələb etdikləri yoxdur.</value>
+  </data>
 </root>

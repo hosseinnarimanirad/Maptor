@@ -118,23 +118,10 @@ public static class CommitService
         if (request.Items.Count == 0)
             throw new VersioningException("InvalidCommit", "the batch contains no competitions.");
 
-        if (context.Database.CurrentTransaction is not null)
-            return await CommitCoreAsync(context, request, approverUserId, approverDisplayName, cancellationToken);
-
-        var strategy = context.Database.CreateExecutionStrategy();
-
-        return await strategy.ExecuteAsync(async () =>
-        {
-            context.ChangeTracker.Clear();
-
-            await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
-
-            var result = await CommitCoreAsync(context, request, approverUserId, approverDisplayName, cancellationToken);
-
-            await transaction.CommitAsync(cancellationToken);
-
-            return result;
-        });
+        return await VersioningTransaction.RunAsync(
+            context,
+            () => CommitCoreAsync(context, request, approverUserId, approverDisplayName, cancellationToken),
+            cancellationToken);
     }
 
     private static async Task<CommitResultDto> CommitCoreAsync(
@@ -156,6 +143,9 @@ public static class CommitService
         var createdEntries = new List<(Competition Competition, Proposal Winner, EntityEntry Entry, IProperty KeyProperty)>();
         var allWinners = new List<Proposal>();
         var allLosers = new List<Proposal>();
+
+        // live row → the winner that changes it, to name the change the database refuses
+        var liveChanges = new Dictionary<object, Proposal>(ReferenceEqualityComparer.Instance);
 
         foreach (var item in request.Items)
         {
@@ -188,6 +178,7 @@ public static class CommitService
                 var keyProperty = entityType.FindPrimaryKey()!.Properties.First();
 
                 createdEntries.Add((competition, winner, entry, keyProperty));
+                liveChanges[entry.Entity] = winner;
             }
             else
             {
@@ -196,13 +187,15 @@ public static class CommitService
                 var liveEntry = LiveEntityWriter.FindLiveEntry(context, entityType, targetId)
                     ?? throw new VersioningException("OrphanedTarget", $"feature {targetId} no longer exists in live; return competition {competition.Id} (D23). Nothing was committed.");
 
-                var liveRowVersion = (byte[])liveEntry.Property("RowVersion").CurrentValue!;
+                liveChanges[liveEntry.Entity] = winner;
+
+                var liveRowVersion = (byte[])liveEntry.Property(VersioningSystemAttributes.RowVersion).CurrentValue!;
 
                 if (VersioningGuards.IsStale(winner.BaseRowVersion, liveRowVersion) && !item.StaleOverride)
                     throw new VersioningException("StaleBaseRequiresOverride", $"live feature {targetId} changed after proposal {winner.Id} was authored; approving needs a fresh override (D8). Nothing was committed.");
 
                 // Race protection between this read and SaveChanges.
-                liveEntry.Property("RowVersion").OriginalValue = liveRowVersion;
+                liveEntry.Property(VersioningSystemAttributes.RowVersion).OriginalValue = liveRowVersion;
 
                 // Copy-on-write BEFORE the live row changes.
                 context.Add(BuildHistory(competition, winner, entityType, liveEntry, liveRowVersion, batch, now));
@@ -250,7 +243,7 @@ public static class CommitService
             .Select(g => new { ProposalId = g.Key, Reason = g.OrderByDescending(d => d.Id).First().Reason })
             .ToDictionaryAsync(x => x.ProposalId, x => x.Reason, cancellationToken);
 
-        await SaveGuardedAsync(context, cancellationToken);
+        await SaveGuardedAsync(context, cancellationToken, liveChanges);
 
         // Creates now have real ids — backfill so history/timeline queries can find them.
         foreach (var (competition, winner, entry, keyProperty) in createdEntries)
@@ -265,6 +258,9 @@ public static class CommitService
         WriteCommitDigests(context, allLosers, NotificationType.Rejected, now, id => reasons.TryGetValue(id, out var r) ? r : null);
 
         await SaveGuardedAsync(context, cancellationToken);
+
+        // finished proposals have nothing left to be compared with
+        await OverlapScan.RemoveForAsync(context, allWinners.Concat(allLosers).Select(p => p.Id).ToList(), cancellationToken);
 
         return new CommitResultDto
         {
@@ -287,7 +283,7 @@ public static class CommitService
 
             if (property.ClrType == typeof(Geometry<Point>))
                 geometry = (value as Geometry<Point>)?.Clone();
-            else if (!string.Equals(property.Name, "RowVersion", StringComparison.OrdinalIgnoreCase))
+            else if (!string.Equals(property.Name, VersioningSystemAttributes.RowVersion, StringComparison.OrdinalIgnoreCase))
                 attributes[property.Name] = value;
         }
 
@@ -339,24 +335,12 @@ public static class CommitService
         if (string.IsNullOrWhiteSpace(request.Reason))
             throw new VersioningException("ReturnReasonRequired", "a return must explain why (D17).");
 
-        if (context.Database.CurrentTransaction is not null)
+        await VersioningTransaction.RunAsync(context, async () =>
         {
             await ReturnCoreAsync(context, request, approverUserId, approverDisplayName, cancellationToken);
-            return;
-        }
 
-        var strategy = context.Database.CreateExecutionStrategy();
-
-        await strategy.ExecuteAsync(async () =>
-        {
-            context.ChangeTracker.Clear();
-
-            await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
-
-            await ReturnCoreAsync(context, request, approverUserId, approverDisplayName, cancellationToken);
-
-            await transaction.CommitAsync(cancellationToken);
-        });
+            return true;
+        }, cancellationToken);
     }
 
     private static async Task ReturnCoreAsync(
@@ -445,7 +429,9 @@ public static class CommitService
 
     // ------------------------------------------------------------------ shared
 
-    private static async Task SaveGuardedAsync(DbContext context, CancellationToken cancellationToken)
+    /// <param name="liveChanges">The live rows this save writes, each with its winner; null when it writes none.</param>
+    private static async Task SaveGuardedAsync(
+        DbContext context, CancellationToken cancellationToken, IReadOnlyDictionary<object, Proposal>? liveChanges = null)
     {
         try
         {
@@ -455,5 +441,48 @@ public static class CommitService
         {
             throw new VersioningException("ConcurrentLiveChange", "a competition or live feature changed during the commit; nothing was committed — refresh and retry (E9).");
         }
+        catch (DbUpdateException ex) when (liveChanges is not null && RefusedLiveWrite(context, ex, liveChanges) is { } refused)
+        {
+            throw refused;
+        }
+    }
+
+    /// <summary>
+    /// The database refused a live row (a unique index, a foreign key, a required column): something the
+    /// check at submit cannot know. The error names the layer and the features of the failed command, so
+    /// the approver can take them out of the batch or return them. A failed command can hold several
+    /// rows, so more than one feature may be named although one was refused. Null when the refused rows
+    /// are not live rows of this commit.
+    /// </summary>
+    private static VersioningException? RefusedLiveWrite(
+        DbContext context, DbUpdateException exception, IReadOnlyDictionary<object, Proposal> liveChanges)
+    {
+        var winners = exception.Entries
+            .Select(e => liveChanges.TryGetValue(e.Entity, out var winner) ? winner : null)
+            .Where(w => w is not null)
+            .Select(w => w!)
+            .Distinct()
+            .ToList();
+
+        if (winners.Count == 0)
+            return null;
+
+        var layerIds = winners.Select(w => w.VersionedLayerId).ToHashSet();
+
+        var layers = context.ChangeTracker.Entries<VersionedLayer>()
+            .Where(e => layerIds.Contains(e.Entity.Id))
+            .Select(e => e.Entity.EntityName)
+            .Distinct();
+
+        // a new feature has no id yet; its proposal number stands for it
+        var features = winners.Take(10).Select(w => w.TargetFeatureId?.ToString() ?? $"#{w.Id}").ToList();
+
+        if (winners.Count > features.Count)
+            features.Add("…");
+
+        return new VersioningException(
+            "LiveWriteRefused",
+            $"the database refused a live change of proposal(s) {string.Join(", ", winners.Select(w => w.Id))}: {exception.GetBaseException().Message} Nothing was committed.",
+            [string.Join(", ", layers), string.Join(", ", features)]);
     }
 }

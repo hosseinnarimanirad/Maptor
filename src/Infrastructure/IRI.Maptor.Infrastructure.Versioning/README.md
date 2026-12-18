@@ -16,7 +16,23 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 The SQL Server provider plugin from `IRI.Maptor.Infrastructure.EfCore.SqlServer` (`UseMaptor()`) must
 be active on the context — proposal/history geometry columns are typed `geography`
 (matching typical live SHAPE columns byte-for-byte, and letting the overlap scan run
-STIntersects directly against live data) and materialize into `Geometry<Point>` through it.
+directly against live data) and materialize into `Geometry<Point>` through it. **SQL Server is
+the only database supported**: the overlap scan and the live-feature reads are T-SQL.
+
+## What a feature table needs
+
+A table can be put under versioning when its entity has:
+
+| | Rule |
+|---|---|
+| Key | one whole-number column (`short`, `int` or `long`) |
+| `RowVersion` | `byte[]`, a concurrency token (`IsRowVersion()` / `[Timestamp]`) |
+| Geometry | exactly one `Geometry<Point>` property (any name) |
+| Audit columns (optional) | `CreatedById`, `CreatedByFullName`, `CreatedAt`, `LastUpdatedById`, `LastUpdatedByFullName`, `LastUpdatedAt`: filled at commit when present |
+
+The names are constants of `VersioningSystemAttributes` (Core). `VersionedEntityContract` checks a
+table: `Require` throws `LayerNotVersionable` (call it when a layer is switched on; submit calls it
+too), `FindProblemsAsync` lists every registered layer that does not fit (for a start-up log).
 
 Contents:
 
@@ -33,7 +49,19 @@ Notes:
 - The **spatial index** on `Proposal.ProposedGeometry` / `FeatureHistory.Geometry`
   cannot be declared through EF — add `CREATE SPATIAL INDEX` statements to the migration
   by hand (geography grid; no bounding box required).
-- Services are in `Services/`: submission, review, commit, inbox, history, the editor's own
+- **Values are checked at submit** (`ProposalValueCheck`): a value that cannot become its column's
+  type, a text longer than the column, or an empty value for a required column is refused with
+  `InvalidAttributeValue` and the field's name. What only the database knows (a unique index, a
+  check constraint, a foreign key) is found at commit and answered with `LiveWriteRefused`, naming
+  the layer and the features; nothing of that batch is written.
+- **Withdraw** (`WithdrawService`): an editor takes back one proposal, or every waiting proposal of
+  a session (all or nothing), while the reviewer has not decided. A competition left with no
+  proposal is dissolved.
+- **Overlap hints** (`OverlapScan`): a proposal is "the same object" as a live feature of its layer
+  or another editor's waiting proposal when, within 1 m, at least half of the smaller of the two
+  lies on the other (length for lines, area for polygons; points within 1 m). Crossing or touching
+  is not an overlap. Hints are deleted when either proposal is committed, rejected or withdrawn.
+- Services are in `Services/`: submission, review, commit, withdraw, inbox, history, the editor's own
   sessions and edits (`VersioningQueryService`), and the counted report (`VersioningReportService`:
   an approver sees everyone, a reviewer the editors whose proposals they have decided, an editor
   themselves; the host says which by `VersioningReportAccess`).

@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>لا توجد تعديلات تطابق هذه المرشحات.</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>سحب</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>سحب الجلسة كاملة</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>هل تريد سحب هذا التغيير؟ لن تتم مراجعته.</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>هل تريد سحب التغييرات المنتظرة ({0}) في هذه الجلسة؟ لن تتم مراجعتها.</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>لا يمكن حفظ قيمة الحقل «{0}» في هذه الطبقة. صحّحها ثم احفظ مرة أخرى.</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>رفضت قاعدة البيانات أحد التغييرات؛ لم يُعتمد أي شيء. الطبقة: {0}؛ المعالم: {1}. أزلها من الدفعة أو أعدها إلى المراجع.</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>لم يعد السحب ممكنًا: لقد اتخذ المراجع قراره بشأنه.</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>لا يمكن وضع الطبقة «{0}» تحت إدارة الإصدارات: جدولها لا يحتوي على ما تحتاجه إدارة الإصدارات.</value>
+  </data>
 </root>

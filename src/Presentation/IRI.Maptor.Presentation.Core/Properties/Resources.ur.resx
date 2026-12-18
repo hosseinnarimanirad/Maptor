@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>ان فلٹرز سے کوئی ترمیم مطابقت نہیں رکھتی۔</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>واپس لیں</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>پورا سیشن واپس لیں</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>یہ تبدیلی واپس لیں؟ اس کا جائزہ نہیں لیا جائے گا۔</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>اس سیشن کی منتظر {0} تبدیلیاں واپس لیں؟ ان کا جائزہ نہیں لیا جائے گا۔</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>فیلڈ «{0}» کی قدر اس لیئر میں محفوظ نہیں ہو سکتی۔ اسے درست کر کے دوبارہ محفوظ کریں۔</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>ڈیٹابیس نے ایک تبدیلی مسترد کر دی؛ کچھ بھی ثبت نہیں ہوا۔ لیئر: {0}؛ فیچرز: {1}۔ انہیں بیچ سے نکالیں یا جائزہ کار کو واپس بھیجیں۔</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>اب اسے واپس نہیں لیا جا سکتا: جائزہ کار اس پر فیصلہ کر چکا ہے۔</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>لیئر «{0}» کو ورژننگ کے تحت نہیں رکھا جا سکتا: اس کے جدول میں وہ نہیں جو ورژننگ کو درکار ہے۔</value>
+  </data>
 </root>

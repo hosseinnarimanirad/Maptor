@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>इन फ़िल्टर से कोई संपादन मेल नहीं खाता।</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>वापस लें</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>पूरा सत्र वापस लें</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>यह परिवर्तन वापस लें? इसकी समीक्षा नहीं होगी।</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>इस सत्र के प्रतीक्षारत {0} परिवर्तन वापस लें? उनकी समीक्षा नहीं होगी।</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>फ़ील्ड «{0}» का मान इस लेयर में सहेजा नहीं जा सकता। इसे ठीक करके फिर सहेजें।</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>डेटाबेस ने एक परिवर्तन अस्वीकार कर दिया; कुछ भी कमिट नहीं हुआ। लेयर: {0}; फ़ीचर: {1}। इन्हें बैच से हटाएँ या समीक्षक को लौटाएँ।</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>अब इसे वापस नहीं लिया जा सकता: समीक्षक इस पर निर्णय ले चुका है।</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>लेयर «{0}» को संस्करण नियंत्रण में नहीं रखा जा सकता: इसकी तालिका में वह नहीं है जो संस्करण नियंत्रण को चाहिए।</value>
+  </data>
 </root>

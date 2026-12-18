@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>没有符合这些筛选条件的编辑。</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>撤回</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>撤回整个会话</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>撤回此更改？它将不会被审核。</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>撤回此会话中 {0} 项等待中的更改？它们将不会被审核。</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>字段“{0}”的值无法保存到此图层。请更正后重新保存。</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>数据库拒绝了一项更改；未提交任何内容。图层：{0}；要素：{1}。请将它们从批次中移除或退回给审核人。</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>已无法撤回：审核人已对其作出决定。</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>图层“{0}”无法纳入版本管理：其数据表不具备版本管理所需的内容。</value>
+  </data>
 </root>

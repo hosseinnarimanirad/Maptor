@@ -5785,4 +5785,28 @@
   <data name="versioning_sessions_editsEmpty" xml:space="preserve">
     <value>Bu filtrelere uyan düzenleme yok.</value>
   </data>
+  <data name="versioning_sessions_withdraw" xml:space="preserve">
+    <value>Geri çek</value>
+  </data>
+  <data name="versioning_sessions_withdrawSession" xml:space="preserve">
+    <value>Tüm oturumu geri çek</value>
+  </data>
+  <data name="versioning_sessions_withdrawConfirm" xml:space="preserve">
+    <value>Bu değişiklik geri çekilsin mi? İncelenmeyecek.</value>
+  </data>
+  <data name="versioning_sessions_withdrawSessionConfirm" xml:space="preserve">
+    <value>Bu oturumun bekleyen {0} değişikliği geri çekilsin mi? İncelenmeyecekler.</value>
+  </data>
+  <data name="message_error_versioningInvalidAttributeValue" xml:space="preserve">
+    <value>«{0}» alanının değeri bu katmana kaydedilemiyor. Düzeltip yeniden kaydedin.</value>
+  </data>
+  <data name="message_error_versioningLiveWriteRefused" xml:space="preserve">
+    <value>Veritabanı bir değişikliği reddetti; hiçbir şey işlenmedi. Katman: {0}; nesneler: {1}. Bunları gruptan çıkarın veya inceleyene geri gönderin.</value>
+  </data>
+  <data name="message_error_versioningCannotWithdraw" xml:space="preserve">
+    <value>Artık geri çekilemez: inceleyen bu konuda karar verdi.</value>
+  </data>
+  <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
+    <value>«{0}» katmanı sürümlemeye alınamaz: tablosunda sürümlemenin gerektirdikleri yok.</value>
+  </data>
 </root>

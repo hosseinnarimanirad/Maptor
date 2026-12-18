@@ -15,7 +15,8 @@ namespace IRI.Maptor.Presentation.Wpf.ViewModels.Versioning;
 /// <summary>
 /// One job: what an editor can do with one of their own proposals, from whichever list shows it: open
 /// it next to the live feature (the review's compare page, read-only, with that one proposal), show it
-/// on the map, and open the history of its feature. Each is offered only when the application wired it.
+/// on the map, open the history of its feature, and take it back while the reviewer has not decided it.
+/// Each is offered only when the application wired it.
 /// </summary>
 public class MyEditActions : Notifier
 {
@@ -39,6 +40,12 @@ public class MyEditActions : Notifier
         ShowHistoryCommand = new RelayCommand(
             p => ShowHistory(p as MySessionProposalRowViewModel),
             p => CanShowHistory && p is MySessionProposalRowViewModel row && row.Item.TargetFeatureId is not null);
+
+        // "under review" is decided already (either way), so only what still waits for the reviewer
+        WithdrawCommand = new RelayCommand(
+            p => _ = WithdrawAsync(p as MySessionProposalRowViewModel),
+            p => !IsBusy && CanWithdraw && p is MySessionProposalRowViewModel row
+                && row.Item.Status is EditorFacingStatus.PendingReview or EditorFacingStatus.InCompetition);
     }
 
     public bool CanCompare => _functions.LoadEditCompareAsync is not null;
@@ -46,6 +53,11 @@ public class MyEditActions : Notifier
     public bool CanShowOnMap => CanCompare && _functions.ShowGeometryComparison is not null;
 
     public bool CanShowHistory => _functions.OpenFeatureHistory is not null;
+
+    public bool CanWithdraw => _functions.WithdrawProposalAsync is not null;
+
+    /// <summary>A proposal was withdrawn: the lists that show it are out of date.</summary>
+    public event EventHandler? Changed;
 
     private bool _isBusy;
     public bool IsBusy
@@ -70,6 +82,8 @@ public class MyEditActions : Notifier
 
     public RelayCommand ShowHistoryCommand { get; }
 
+    public RelayCommand WithdrawCommand { get; }
+
     private async Task OpenCompareAsync(MySessionProposalRowViewModel? row)
     {
         if (await LoadCompareAsync(row) is not { } compare)
@@ -93,6 +107,34 @@ public class MyEditActions : Notifier
     {
         if (row?.Item.TargetFeatureId is { } featureId)
             _functions.OpenFeatureHistory?.Invoke(row.Item.LayerKey, featureId);
+    }
+
+    private async Task WithdrawAsync(MySessionProposalRowViewModel? row)
+    {
+        if (row is null || _functions.WithdrawProposalAsync is null)
+            return;
+
+        if (_functions.ConfirmAsync is not null
+            && !await _functions.ConfirmAsync(LocalizationManager.Instance["versioning_sessions_withdrawConfirm"]))
+            return;
+
+        IsBusy = true;
+
+        try
+        {
+            await _functions.WithdrawProposalAsync(row.Item.ProposalId);
+        }
+        catch (Exception ex)
+        {
+            _functions.ShowMessage(ex.Message);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+
+        // also after a refusal: the row was out of date
+        Changed?.Invoke(this, EventArgs.Empty);
     }
 
     private async Task<CompetitionCompareViewModel?> LoadCompareAsync(MySessionProposalRowViewModel? row)

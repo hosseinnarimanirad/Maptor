@@ -204,11 +204,12 @@ public class Versioning_GateAndValidationScenarioTest : VersioningScenarioTestBa
     });
 
     /// <summary>
-    /// A commit writes by column name: an attribute the table does not have is left out with a warning,
-    /// a value that cannot become the column's type stops the commit (and the proposal cannot be repaired).
+    /// A commit writes by column name: an attribute the table does not have is left out with a warning.
+    /// A value that cannot become the column's type is refused when it is submitted; one that became
+    /// wrong afterwards (the table changed while the proposal waited) stops the commit.
     /// </summary>
     [SqlServerFact]
-    public void Commit_DropsUnknownAttributes_AndStopsOnAValueOfTheWrongType() => Scenario(async host =>
+    public void Commit_DropsUnknownAttributes_AndStopsOnAValueTheColumnCannotTake() => Scenario(async host =>
     {
         async Task SubmitAsync(long id, string attribute, object value)
         {
@@ -232,7 +233,10 @@ public class Versioning_GateAndValidationScenarioTest : VersioningScenarioTestBa
         }
 
         await SubmitAsync(7, "Colour", "blue");
-        await SubmitAsync(8, "DiameterMm", "wide");
+        await SubmitAsync(8, "DiameterMm", 250);
+
+        // as if the column changed its type after the proposal was submitted
+        await AdminSqlAsync(host, """UPDATE [versioning].[Proposal] SET [ProposedAttributesJson] = REPLACE([ProposedAttributesJson], '"DiameterMm":250', '"DiameterMm":"wide"') WHERE [TargetFeatureId] = 8""");
 
         var review = await OpenReviewAsync(host, Rosa);
 

@@ -17240,5 +17240,77 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("versioning_sessions_editsEmpty", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Withdraw.
+        /// </summary>
+        public static string versioning_sessions_withdraw {
+            get {
+                return ResourceManager.GetString("versioning_sessions_withdraw", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Withdraw the whole session.
+        /// </summary>
+        public static string versioning_sessions_withdrawSession {
+            get {
+                return ResourceManager.GetString("versioning_sessions_withdrawSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Withdraw this change? It will not be reviewed..
+        /// </summary>
+        public static string versioning_sessions_withdrawConfirm {
+            get {
+                return ResourceManager.GetString("versioning_sessions_withdrawConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Withdraw the {0} waiting changes of this session? They will not be reviewed..
+        /// </summary>
+        public static string versioning_sessions_withdrawSessionConfirm {
+            get {
+                return ResourceManager.GetString("versioning_sessions_withdrawSessionConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The value of field '{0}' cannot be saved in this layer. Correct it and save again..
+        /// </summary>
+        public static string message_error_versioningInvalidAttributeValue {
+            get {
+                return ResourceManager.GetString("message_error_versioningInvalidAttributeValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The database refused a change; nothing was committed. Layer: {0}; features: {1}. Take them out of the batch or return them to the reviewer..
+        /// </summary>
+        public static string message_error_versioningLiveWriteRefused {
+            get {
+                return ResourceManager.GetString("message_error_versioningLiveWriteRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This can no longer be withdrawn: a reviewer has already decided it..
+        /// </summary>
+        public static string message_error_versioningCannotWithdraw {
+            get {
+                return ResourceManager.GetString("message_error_versioningCannotWithdraw", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Layer '{0}' cannot be put under versioning: its table does not have what versioning needs..
+        /// </summary>
+        public static string message_error_versioningLayerNotVersionable {
+            get {
+                return ResourceManager.GetString("message_error_versioningLayerNotVersionable", resourceCulture);
+            }
+        }
     }
 }

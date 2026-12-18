@@ -36,6 +36,15 @@ public class MySessionsFunctions
     /// <summary>(layer key, feature id) → opens the feature's history; null = no history button.</summary>
     public Action<Guid, long>? OpenFeatureHistory { get; set; }
 
+    /// <summary>(proposal id) → the editor takes back one proposal that still waits for the reviewer; null = no withdraw button.</summary>
+    public Func<long, Task>? WithdrawProposalAsync { get; set; }
+
+    /// <summary>(session id) → the editor takes back every waiting proposal of a session; null = no button on the sessions.</summary>
+    public Func<long, Task>? WithdrawSessionAsync { get; set; }
+
+    /// <summary>Asks the user a yes/no question before a withdraw; null = it is done without asking.</summary>
+    public Func<string, Task<bool>>? ConfirmAsync { get; set; }
+
     public Action<string> ShowMessage { get; set; } = _ => { };
 }
 
@@ -64,6 +73,11 @@ public class MySessionsViewModel : Notifier
         Edits.FilterChanged += (_, _) => _ = RefreshAsync();
 
         Actions = new MyEditActions(functions);
+        Actions.Changed += (_, _) => _ = RefreshAsync();
+
+        WithdrawSessionCommand = new RelayCommand(
+            p => _ = WithdrawSessionAsync(p as MySessionRowViewModel),
+            p => !IsBusy && CanWithdrawSession && p is MySessionRowViewModel row && row.Item.WaitingCount > 0);
     }
 
     /// <summary>The second tab: every edit of the period in one list, with filters.</summary>
@@ -148,6 +162,39 @@ public class MySessionsViewModel : Notifier
     }
 
     public RelayCommand RefreshCommand { get; }
+
+    public bool CanWithdrawSession => _functions.WithdrawSessionAsync is not null;
+
+    /// <summary>Takes back every waiting change of a session. The server refuses when one of them is already decided.</summary>
+    public RelayCommand WithdrawSessionCommand { get; }
+
+    private async Task WithdrawSessionAsync(MySessionRowViewModel? row)
+    {
+        if (row is null || _functions.WithdrawSessionAsync is null)
+            return;
+
+        var question = string.Format(LocalizationManager.Instance["versioning_sessions_withdrawSessionConfirm"], row.Item.WaitingCount);
+
+        if (_functions.ConfirmAsync is not null && !await _functions.ConfirmAsync(question))
+            return;
+
+        IsBusy = true;
+
+        try
+        {
+            await _functions.WithdrawSessionAsync(row.Item.SessionId);
+        }
+        catch (Exception ex)
+        {
+            _functions.ShowMessage(ex.Message);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+
+        await RefreshAsync();
+    }
 
     public async Task RefreshAsync()
     {

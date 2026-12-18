@@ -49,6 +49,13 @@
                             CommandParameter="{Binding}">
                         <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}" Kind="History"/>
                     </Button>
+                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="0,0,4,0"
+                            ToolTip="{Binding [versioning_sessions_withdraw], Source={StaticResource Localization}}"
+                            Visibility="{Binding DataContext.Actions.CanWithdraw, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource boolToVisibilityConverter}}"
+                            Command="{Binding DataContext.Actions.WithdrawCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}">
+                        <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}" Kind="UndoVariant"/>
+                    </Button>
                 </StackPanel>
             </DataTemplate>
         </ResourceDictionary>
@@ -108,6 +115,19 @@
                         <DataGridTextColumn Header="{Binding [versioning_status_committed], Source={StaticResource Localization}}" Binding="{Binding Item.CommittedCount}" Width="Auto"/>
                         <DataGridTextColumn Header="{Binding [versioning_status_rejected], Source={StaticResource Localization}}" Binding="{Binding Item.RejectedCount}" Width="Auto"/>
                         <DataGridTextColumn Header="{Binding [versioning_status_withdrawn], Source={StaticResource Localization}}" Binding="{Binding Item.WithdrawnCount}" Width="Auto"/>
+                        <DataGridTemplateColumn Width="Auto" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+                                            ToolTip="{Binding [versioning_sessions_withdrawSession], Source={StaticResource Localization}}"
+                                            Visibility="{Binding DataContext.CanWithdrawSession, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource boolToVisibilityConverter}}"
+                                            Command="{Binding DataContext.WithdrawSessionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}">
+                                        <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}" Kind="UndoVariant"/>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
                     </DataGrid.Columns>
                 </DataGrid>
 
