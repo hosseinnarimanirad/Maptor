@@ -229,7 +229,7 @@
         short row; the name is in the list (and in the box's tooltip).-->
     <DataTemplate x:Key="sld.OperatorOptionTemplate" DataType="{x:Type vm:SldOption}">
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="{Binding Symbol}" MinWidth="14" FontWeight="SemiBold" VerticalAlignment="Center" TextAlignment="Center"
+            <TextBlock x:Name="sign" Text="{Binding Symbol}" MinWidth="14" FontWeight="SemiBold" VerticalAlignment="Center" TextAlignment="Center"
                        Foreground="{DynamicResource MahApps.Brushes.Accent}"/>
             <TextBlock x:Name="name" Text="{Binding Name}" Margin="6,0,0,0" VerticalAlignment="Center"/>
         </StackPanel>
@@ -237,6 +237,19 @@
             <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ComboBoxItem}}" Value="{x:Null}">
                 <Setter TargetName="name" Property="Visibility" Value="Collapsed"/>
             </DataTrigger>
+            <!--an operator without a sign (like, is empty …) is its name, in the closed box too; in the list the
+                empty sign keeps its width, so the names line up-->
+            <DataTrigger Binding="{Binding Symbol}" Value="{x:Null}">
+                <Setter TargetName="name" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Symbol}" Value="{x:Null}"/>
+                    <Condition Binding="{Binding RelativeSource={RelativeSource AncestorType=ComboBoxItem}}" Value="{x:Null}"/>
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="sign" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="name" Property="Margin" Value="0"/>
+            </MultiDataTrigger>
         </DataTemplate.Triggers>
     </DataTemplate>
 

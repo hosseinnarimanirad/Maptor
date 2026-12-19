@@ -5987,6 +5987,21 @@
   <data name="sldEditor_filter_addGroup" xml:space="preserve">
     <value>Add group</value>
   </data>
+  <data name="sldEditor_filter_likeHint" xml:space="preserve">
+    <value>{0} any text, {1} one character</value>
+  </data>
+  <data name="sldEditor_op_between" xml:space="preserve">
+    <value>between</value>
+  </data>
+  <data name="sldEditor_op_like" xml:space="preserve">
+    <value>like</value>
+  </data>
+  <data name="sldEditor_op_isNull" xml:space="preserve">
+    <value>is empty</value>
+  </data>
+  <data name="sldEditor_op_isNotNull" xml:space="preserve">
+    <value>is not empty</value>
+  </data>
   <data name="sldEditor_filter_removeGroup" xml:space="preserve">
     <value>Remove group</value>
   </data>

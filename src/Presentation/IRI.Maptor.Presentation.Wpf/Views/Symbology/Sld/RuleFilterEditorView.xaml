@@ -14,7 +14,7 @@
 
     <!--A rule's filter as condition rows, field – operator – value, joined by "and" or "or" (the word before a
         row; a click switches it for all rows of its group). A group is a block of rows with a word of its own,
-        one level deep. A filter the rows cannot show (spatial, like …) is kept and said so.
+        one level deep. A filter the rows cannot show (spatial, not, deeper groups …) is kept and said so.
         Hosted inside the editor's "Filter" card, so no card of its own.-->
 
     <UserControl.Resources>
@@ -73,9 +73,19 @@
                               AutomationProperties.Name="{Binding [sldEditor_filter_operator], Source={StaticResource Localization}}"
                               SelectedValuePath="Value" SelectedValue="{Binding Operator, Mode=TwoWay}"/>
 
-                    <TextBox Grid.Column="3" Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}"
-                             AutomationProperties.Name="{Binding [sldEditor_filter_value], Source={StaticResource Localization}}"
-                             Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    <!--the value follows the operator: none for "is empty" / "is not empty", two for "between"
+                        (a UniformGrid shares the width among the boxes that are shown)-->
+                    <UniformGrid Grid.Column="3" Rows="1">
+                        <TextBox Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}" AutomationProperties.AutomationId="filterValue"
+                                 AutomationProperties.Name="{Binding [sldEditor_filter_value], Source={StaticResource Localization}}"
+                                 mahApp:TextBoxHelper.Watermark="{Binding ValueHint}" ToolTip="{Binding ValueHint}"
+                                 Visibility="{Binding HasValue, Converter={StaticResource boolToVisibilityConverter}}"
+                                 Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBox Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}" Margin="4,0,0,0" AutomationProperties.AutomationId="filterUpperValue"
+                                 AutomationProperties.Name="{Binding [sldEditor_filter_value], Source={StaticResource Localization}}"
+                                 Visibility="{Binding IsBetween, Converter={StaticResource boolToVisibilityConverter}}"
+                                 Text="{Binding UpperValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </UniformGrid>
 
                     <Button Grid.Column="4" Style="{StaticResource sld.RowRemoveButton}" AutomationProperties.AutomationId="filterRemove"
                             Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"

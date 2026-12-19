@@ -1,5 +1,3 @@
-using System.Linq;
-
 using IRI.Maptor.Core.Ogc;
 using IRI.Maptor.Presentation.Core.Localization;
 
@@ -12,7 +10,7 @@ namespace IRI.Maptor.Presentation.Wpf.ViewModels.Symbology;
 /// </summary>
 public class RuleFilterViewModel : FilterGroupViewModel
 {
-    // a loaded filter the rows cannot show (spatial, like …)
+    // a loaded filter the rows cannot show (spatial, not, deeper groups …)
     private OgcFilter? _kept;
 
     public RuleFilterViewModel()
@@ -30,7 +28,7 @@ public class RuleFilterViewModel : FilterGroupViewModel
     /// <summary>Shows <paramref name="filter"/>; false when it is no filter at all.</summary>
     public bool Load(OgcFilter? filter)
     {
-        if (OgcFilterConditions.TryRead(filter, out var group) && CanShow(group!))
+        if (OgcFilterConditions.TryRead(filter, out var group))
         {
             _kept = null;
             Load(group!);
@@ -52,12 +50,4 @@ public class RuleFilterViewModel : FilterGroupViewModel
         RaisePropertyChanged(nameof(IsKeptAsLoaded));
         RaisePropertyChanged(nameof(Description));
     }
-
-    // rows are single comparisons so far: like / null / between stay kept as loaded
-    private static bool CanShow(FilterConditionGroup group) => group.Items.All(item => item switch
-    {
-        FilterCondition condition => condition.Operator <= FilterComparisonOperator.GreaterThanOrEqual,
-        FilterConditionGroup inner => CanShow(inner),
-        _ => false,
-    });
 }

@@ -101,6 +101,12 @@ public static class SldEditorOptions
         new SldOption(FilterComparisonOperator.LessThanOrEqual, L("sldEditor_op_lessThanOrEqual"), "≤"),
         new SldOption(FilterComparisonOperator.GreaterThan, L("sldEditor_op_greaterThan"), ">"),
         new SldOption(FilterComparisonOperator.GreaterThanOrEqual, L("sldEditor_op_greaterThanOrEqual"), "≥"),
+
+        // no sign: the name itself is shown in the row
+        new SldOption(FilterComparisonOperator.Between, L("sldEditor_op_between")),
+        new SldOption(FilterComparisonOperator.Like, L("sldEditor_op_like")),
+        new SldOption(FilterComparisonOperator.IsNull, L("sldEditor_op_isNull")),
+        new SldOption(FilterComparisonOperator.IsNotNull, L("sldEditor_op_isNotNull")),
     };
 
     public static IReadOnlyList<SldDashPreset> DashPresets => new[]

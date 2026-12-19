@@ -141,6 +141,112 @@ public class SldRuleFilterTest
     }
 
     [Fact]
+    public void LikeEmptyAndBetween_AreRows_SaidByTheirNames()
+    {
+        var rule = new RuleViewModel { HasFilter = true };
+        var row = Row(rule.Filter, 0);
+        var raised = new List<string?>();
+
+        row.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+
+        row.PropertyName = "Name";
+        row.Operator = FilterComparisonOperator.Like;
+        row.Value = "Park*";
+
+        Assert.Contains(nameof(FilterConditionViewModel.HasValue), raised);
+        Assert.Contains(nameof(FilterConditionViewModel.IsBetween), raised);
+        Assert.Contains(nameof(FilterConditionViewModel.ValueHint), raised);
+
+        string Name(FilterComparisonOperator op) => SldEditorOptions.FilterOperators.Single(o => Equals(o.Value, op)).Name;
+
+        Assert.Equal(10, SldEditorOptions.FilterOperators.Count);
+        Assert.True(row.HasValue);
+        Assert.Contains("*", row.ValueHint);
+        Assert.Equal($"Name {Name(FilterComparisonOperator.Like)} Park*", rule.FilterDescription);
+        Assert.IsType<OgcPropertyIsLike>(rule.ToRule().Filter.Predicate);
+
+        row.Operator = FilterComparisonOperator.IsNull;
+
+        Assert.False(row.HasValue);
+        Assert.Null(row.ValueHint);
+        Assert.Equal($"Name {Name(FilterComparisonOperator.IsNull)}", rule.FilterDescription);
+        Assert.IsType<OgcPropertyIsNull>(rule.ToRule().Filter.Predicate);
+
+        row.Operator = FilterComparisonOperator.IsNotNull;
+
+        Assert.Equal($"Name {Name(FilterComparisonOperator.IsNotNull)}", rule.FilterDescription);
+        Assert.IsType<OgcNot>(rule.ToRule().Filter.Predicate);
+
+        row.Operator = FilterComparisonOperator.Between;
+        row.Value = "100";
+        row.UpperValue = "400";
+
+        Assert.True(row.IsBetween);
+        Assert.Equal($"Name {Name(FilterComparisonOperator.Between)} 100 – 400", rule.FilterDescription);
+
+        var copy = Row(rule.Clone().Filter, 0);
+
+        Assert.Equal(FilterComparisonOperator.Between, copy.Operator);
+        Assert.Equal("100", copy.Value);
+        Assert.Equal("400", copy.UpperValue);
+    }
+
+    [Fact]
+    public void LoadedLike_IsARow_WithThePatternCharactersOfItsFile()
+    {
+        var rule = Load(new OgcPropertyIsLike
+        {
+            Expressions = { new OgcPropertyName { Value = "Name" }, new OgcLiteral { Value = "Park%" } },
+            WildCard = "%",
+            SingleChar = "_",
+            EscapeChar = "!",
+        });
+
+        var row = Row(rule.Filter, 0);
+
+        Assert.False(rule.IsAdvancedFilter);
+        Assert.Equal(FilterComparisonOperator.Like, row.Operator);
+        Assert.Equal("Park%", row.Value);
+        Assert.Contains("%", row.ValueHint);
+        Assert.Contains("_", row.ValueHint);
+        Assert.Equal("%", ((OgcPropertyIsLike)rule.ToRule().Filter.Predicate).WildCard);
+    }
+
+    [Fact]
+    public void View_ValueBoxesFollowTheOperator()
+    {
+        var rule = Load(Equal("Voltage", "400"));
+        var row = Row(rule.Filter, 0);
+
+        SldEditorTipsTest.Show(() => new RuleFilterEditorView { DataContext = rule }, view =>
+        {
+            bool Shown(string id) => SldEditorTipsTest.Descendants<TextBox>(view)
+                .Single(box => System.Windows.Automation.AutomationProperties.GetAutomationId(box) == id).IsVisible;
+
+            void Use(FilterComparisonOperator op)
+            {
+                row.Operator = op;
+                view.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+            }
+
+            Assert.True(Shown("filterValue"));
+            Assert.False(Shown("filterUpperValue"));
+
+            Use(FilterComparisonOperator.Between);
+            Assert.True(Shown("filterValue"));
+            Assert.True(Shown("filterUpperValue"));
+
+            Use(FilterComparisonOperator.IsNull);
+            Assert.False(Shown("filterValue"));
+            Assert.False(Shown("filterUpperValue"));
+
+            Use(FilterComparisonOperator.Like);
+            Assert.True(Shown("filterValue"));
+            Assert.False(Shown("filterUpperValue"));
+        });
+    }
+
+    [Fact]
     public void Group_IsSavedInsideTheOtherJoin_ReadBack_AndGoesWithItsLastRow()
     {
         var rule = new RuleViewModel { HasFilter = true };
