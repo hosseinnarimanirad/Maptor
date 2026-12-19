@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Windows.Media;
 
+using IRI.Maptor.Core.Ogc;
 using IRI.Maptor.Core.Ogc.SLD;
 using IRI.Maptor.Presentation.Core.Localization;
 

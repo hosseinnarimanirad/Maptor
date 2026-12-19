@@ -2,6 +2,7 @@ using System.Linq;
 using System.Windows.Media;
 
 using IRI.Maptor.Presentation.Wpf.ViewModels.Symbology;
+using IRI.Maptor.Core.Ogc;
 using IRI.Maptor.Core.Ogc.SLD;
 
 namespace IRI.Maptor.Tests.OGC;

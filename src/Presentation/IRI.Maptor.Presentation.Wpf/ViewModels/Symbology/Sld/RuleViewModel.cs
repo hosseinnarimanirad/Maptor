@@ -648,17 +648,3 @@ public class RuleViewModel : Notifier
         _ => "="
     };
 }
-
-/// <summary>
-/// Comparison operators supported by the simple SLD filter editor.
-/// </summary>
-public enum FilterComparisonOperator
-{
-    Equal,
-    NotEqual,
-    LessThan,
-    GreaterThan,
-    LessThanOrEqual,
-    GreaterThanOrEqual
-}
-
