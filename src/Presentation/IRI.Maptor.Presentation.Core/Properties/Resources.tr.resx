@@ -5830,4 +5830,43 @@
   <data name="versioning_review_colSession" xml:space="preserve">
     <value>Oturum</value>
   </data>
+  <data name="sldEditor_filter_and" xml:space="preserve">
+    <value>ve</value>
+  </data>
+  <data name="sldEditor_filter_or" xml:space="preserve">
+    <value>veya</value>
+  </data>
+  <data name="sldEditor_filter_addCondition" xml:space="preserve">
+    <value>Koşul ekle</value>
+  </data>
+  <data name="sldEditor_filter_removeCondition" xml:space="preserve">
+    <value>Koşulu kaldır</value>
+  </data>
+  <data name="sldEditor_filter_joinTip" xml:space="preserve">
+    <value>Bu koşullar için «ve» ile «veya» arasında geçiş yapmak üzere tıklayın</value>
+  </data>
+  <data name="sldEditor_filter_addGroup" xml:space="preserve">
+    <value>Grup ekle</value>
+  </data>
+  <data name="sldEditor_filter_removeGroup" xml:space="preserve">
+    <value>Grubu kaldır</value>
+  </data>
+  <data name="sldEditor_filter_likeHint" xml:space="preserve">
+    <value>{0} herhangi bir metin, {1} tek karakter</value>
+  </data>
+  <data name="sldEditor_op_between" xml:space="preserve">
+    <value>arasında</value>
+  </data>
+  <data name="sldEditor_op_like" xml:space="preserve">
+    <value>benzer</value>
+  </data>
+  <data name="sldEditor_op_isNull" xml:space="preserve">
+    <value>boş</value>
+  </data>
+  <data name="sldEditor_op_isNotNull" xml:space="preserve">
+    <value>boş değil</value>
+  </data>
+  <data name="sldEditor_tip_filter_both" xml:space="preserve">
+    <value>Her iki koşul da sağlanmalı</value>
+  </data>
 </root>

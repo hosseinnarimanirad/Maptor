@@ -551,6 +551,7 @@
                                                             <models:InfoTipExampleCollection>
                                                                 <models:InfoTipExample Label="{Binding [sldEditor_tip_filter_voltage], Source={StaticResource Localization}}" Value="Voltage = 400"/>
                                                                 <models:InfoTipExample Label="{Binding [sldEditor_tip_filter_towns], Source={StaticResource Localization}}" Value="Population ≥ 100000"/>
+                                                                <models:InfoTipExample Label="{Binding [sldEditor_tip_filter_both], Source={StaticResource Localization}}" Value="Voltage ≥ 230 and Status = active"/>
                                                             </models:InfoTipExampleCollection>
                                                         </controls:InfoTip.Examples>
                                                     </controls:InfoTip>

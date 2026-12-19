@@ -5830,4 +5830,43 @@
   <data name="versioning_review_colSession" xml:space="preserve">
     <value>Сеанс</value>
   </data>
+  <data name="sldEditor_filter_and" xml:space="preserve">
+    <value>и</value>
+  </data>
+  <data name="sldEditor_filter_or" xml:space="preserve">
+    <value>или</value>
+  </data>
+  <data name="sldEditor_filter_addCondition" xml:space="preserve">
+    <value>Добавить условие</value>
+  </data>
+  <data name="sldEditor_filter_removeCondition" xml:space="preserve">
+    <value>Удалить условие</value>
+  </data>
+  <data name="sldEditor_filter_joinTip" xml:space="preserve">
+    <value>Щёлкните, чтобы переключить «и» / «или» для этих условий</value>
+  </data>
+  <data name="sldEditor_filter_addGroup" xml:space="preserve">
+    <value>Добавить группу</value>
+  </data>
+  <data name="sldEditor_filter_removeGroup" xml:space="preserve">
+    <value>Удалить группу</value>
+  </data>
+  <data name="sldEditor_filter_likeHint" xml:space="preserve">
+    <value>{0} любой текст, {1} один символ</value>
+  </data>
+  <data name="sldEditor_op_between" xml:space="preserve">
+    <value>между</value>
+  </data>
+  <data name="sldEditor_op_like" xml:space="preserve">
+    <value>похоже на</value>
+  </data>
+  <data name="sldEditor_op_isNull" xml:space="preserve">
+    <value>пусто</value>
+  </data>
+  <data name="sldEditor_op_isNotNull" xml:space="preserve">
+    <value>не пусто</value>
+  </data>
+  <data name="sldEditor_tip_filter_both" xml:space="preserve">
+    <value>Должны выполняться оба условия</value>
+  </data>
 </root>

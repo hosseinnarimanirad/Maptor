@@ -6002,6 +6002,9 @@
   <data name="sldEditor_op_isNotNull" xml:space="preserve">
     <value>is not empty</value>
   </data>
+  <data name="sldEditor_tip_filter_both" xml:space="preserve">
+    <value>Both conditions must hold</value>
+  </data>
   <data name="sldEditor_filter_removeGroup" xml:space="preserve">
     <value>Remove group</value>
   </data>

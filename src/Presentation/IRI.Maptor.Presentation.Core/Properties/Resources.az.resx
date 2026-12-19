@@ -5830,4 +5830,43 @@
   <data name="versioning_review_colSession" xml:space="preserve">
     <value>Sessiya</value>
   </data>
+  <data name="sldEditor_filter_and" xml:space="preserve">
+    <value>və</value>
+  </data>
+  <data name="sldEditor_filter_or" xml:space="preserve">
+    <value>və ya</value>
+  </data>
+  <data name="sldEditor_filter_addCondition" xml:space="preserve">
+    <value>Şərt əlavə et</value>
+  </data>
+  <data name="sldEditor_filter_removeCondition" xml:space="preserve">
+    <value>Şərti sil</value>
+  </data>
+  <data name="sldEditor_filter_joinTip" xml:space="preserve">
+    <value>Bu şərtlər üçün «və» ilə «və ya» arasında dəyişmək üçün klikləyin</value>
+  </data>
+  <data name="sldEditor_filter_addGroup" xml:space="preserve">
+    <value>Qrup əlavə et</value>
+  </data>
+  <data name="sldEditor_filter_removeGroup" xml:space="preserve">
+    <value>Qrupu sil</value>
+  </data>
+  <data name="sldEditor_filter_likeHint" xml:space="preserve">
+    <value>{0} istənilən mətn, {1} bir simvol</value>
+  </data>
+  <data name="sldEditor_op_between" xml:space="preserve">
+    <value>arasında</value>
+  </data>
+  <data name="sldEditor_op_like" xml:space="preserve">
+    <value>bənzəyir</value>
+  </data>
+  <data name="sldEditor_op_isNull" xml:space="preserve">
+    <value>boşdur</value>
+  </data>
+  <data name="sldEditor_op_isNotNull" xml:space="preserve">
+    <value>boş deyil</value>
+  </data>
+  <data name="sldEditor_tip_filter_both" xml:space="preserve">
+    <value>Hər iki şərt ödənməlidir</value>
+  </data>
 </root>

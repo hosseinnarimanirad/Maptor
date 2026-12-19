@@ -5889,4 +5889,43 @@
   <data name="versioning_review_colSession" xml:space="preserve">
     <value>نشست</value>
   </data>
+  <data name="sldEditor_filter_and" xml:space="preserve">
+    <value>و</value>
+  </data>
+  <data name="sldEditor_filter_or" xml:space="preserve">
+    <value>یا</value>
+  </data>
+  <data name="sldEditor_filter_addCondition" xml:space="preserve">
+    <value>افزودن شرط</value>
+  </data>
+  <data name="sldEditor_filter_removeCondition" xml:space="preserve">
+    <value>حذف شرط</value>
+  </data>
+  <data name="sldEditor_filter_joinTip" xml:space="preserve">
+    <value>برای جابه‌جایی میان «و» و «یا» در این شرط‌ها کلیک کنید</value>
+  </data>
+  <data name="sldEditor_filter_addGroup" xml:space="preserve">
+    <value>افزودن گروه</value>
+  </data>
+  <data name="sldEditor_filter_removeGroup" xml:space="preserve">
+    <value>حذف گروه</value>
+  </data>
+  <data name="sldEditor_filter_likeHint" xml:space="preserve">
+    <value>{0} هر متنی، {1} یک نویسه</value>
+  </data>
+  <data name="sldEditor_op_between" xml:space="preserve">
+    <value>بین</value>
+  </data>
+  <data name="sldEditor_op_like" xml:space="preserve">
+    <value>شبیه</value>
+  </data>
+  <data name="sldEditor_op_isNull" xml:space="preserve">
+    <value>خالی است</value>
+  </data>
+  <data name="sldEditor_op_isNotNull" xml:space="preserve">
+    <value>خالی نیست</value>
+  </data>
+  <data name="sldEditor_tip_filter_both" xml:space="preserve">
+    <value>هر دو شرط باید برقرار باشند</value>
+  </data>
 </root>

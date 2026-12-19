@@ -5830,4 +5830,43 @@
   <data name="versioning_review_colSession" xml:space="preserve">
     <value>会话</value>
   </data>
+  <data name="sldEditor_filter_and" xml:space="preserve">
+    <value>且</value>
+  </data>
+  <data name="sldEditor_filter_or" xml:space="preserve">
+    <value>或</value>
+  </data>
+  <data name="sldEditor_filter_addCondition" xml:space="preserve">
+    <value>添加条件</value>
+  </data>
+  <data name="sldEditor_filter_removeCondition" xml:space="preserve">
+    <value>删除条件</value>
+  </data>
+  <data name="sldEditor_filter_joinTip" xml:space="preserve">
+    <value>单击可在这些条件的“且”与“或”之间切换</value>
+  </data>
+  <data name="sldEditor_filter_addGroup" xml:space="preserve">
+    <value>添加组</value>
+  </data>
+  <data name="sldEditor_filter_removeGroup" xml:space="preserve">
+    <value>删除组</value>
+  </data>
+  <data name="sldEditor_filter_likeHint" xml:space="preserve">
+    <value>{0} 任意文本，{1} 单个字符</value>
+  </data>
+  <data name="sldEditor_op_between" xml:space="preserve">
+    <value>介于</value>
+  </data>
+  <data name="sldEditor_op_like" xml:space="preserve">
+    <value>类似</value>
+  </data>
+  <data name="sldEditor_op_isNull" xml:space="preserve">
+    <value>为空</value>
+  </data>
+  <data name="sldEditor_op_isNotNull" xml:space="preserve">
+    <value>不为空</value>
+  </data>
+  <data name="sldEditor_tip_filter_both" xml:space="preserve">
+    <value>两个条件都必须满足</value>
+  </data>
 </root>

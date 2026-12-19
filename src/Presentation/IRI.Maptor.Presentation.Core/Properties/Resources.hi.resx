@@ -5830,4 +5830,43 @@
   <data name="versioning_review_colSession" xml:space="preserve">
     <value>सत्र</value>
   </data>
+  <data name="sldEditor_filter_and" xml:space="preserve">
+    <value>और</value>
+  </data>
+  <data name="sldEditor_filter_or" xml:space="preserve">
+    <value>या</value>
+  </data>
+  <data name="sldEditor_filter_addCondition" xml:space="preserve">
+    <value>शर्त जोड़ें</value>
+  </data>
+  <data name="sldEditor_filter_removeCondition" xml:space="preserve">
+    <value>शर्त हटाएँ</value>
+  </data>
+  <data name="sldEditor_filter_joinTip" xml:space="preserve">
+    <value>इन शर्तों के लिए «और» तथा «या» के बीच बदलने के लिए क्लिक करें</value>
+  </data>
+  <data name="sldEditor_filter_addGroup" xml:space="preserve">
+    <value>समूह जोड़ें</value>
+  </data>
+  <data name="sldEditor_filter_removeGroup" xml:space="preserve">
+    <value>समूह हटाएँ</value>
+  </data>
+  <data name="sldEditor_filter_likeHint" xml:space="preserve">
+    <value>{0} कोई भी पाठ, {1} एक वर्ण</value>
+  </data>
+  <data name="sldEditor_op_between" xml:space="preserve">
+    <value>के बीच</value>
+  </data>
+  <data name="sldEditor_op_like" xml:space="preserve">
+    <value>जैसा</value>
+  </data>
+  <data name="sldEditor_op_isNull" xml:space="preserve">
+    <value>खाली है</value>
+  </data>
+  <data name="sldEditor_op_isNotNull" xml:space="preserve">
+    <value>खाली नहीं है</value>
+  </data>
+  <data name="sldEditor_tip_filter_both" xml:space="preserve">
+    <value>दोनों शर्तें पूरी होनी चाहिए</value>
+  </data>
 </root>

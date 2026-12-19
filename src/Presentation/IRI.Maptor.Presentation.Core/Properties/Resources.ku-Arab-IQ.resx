@@ -5830,4 +5830,43 @@
   <data name="versioning_review_colSession" xml:space="preserve">
     <value>دانیشتن</value>
   </data>
+  <data name="sldEditor_filter_and" xml:space="preserve">
+    <value>و</value>
+  </data>
+  <data name="sldEditor_filter_or" xml:space="preserve">
+    <value>یان</value>
+  </data>
+  <data name="sldEditor_filter_addCondition" xml:space="preserve">
+    <value>زیادکردنی مەرج</value>
+  </data>
+  <data name="sldEditor_filter_removeCondition" xml:space="preserve">
+    <value>لابردنی مەرج</value>
+  </data>
+  <data name="sldEditor_filter_joinTip" xml:space="preserve">
+    <value>کرتە بکە بۆ گۆڕین لە نێوان «و» و «یان» بۆ ئەم مەرجانە</value>
+  </data>
+  <data name="sldEditor_filter_addGroup" xml:space="preserve">
+    <value>زیادکردنی گرووپ</value>
+  </data>
+  <data name="sldEditor_filter_removeGroup" xml:space="preserve">
+    <value>لابردنی گرووپ</value>
+  </data>
+  <data name="sldEditor_filter_likeHint" xml:space="preserve">
+    <value>{0} هەر دەقێک، {1} یەک پیت</value>
+  </data>
+  <data name="sldEditor_op_between" xml:space="preserve">
+    <value>لە نێوان</value>
+  </data>
+  <data name="sldEditor_op_like" xml:space="preserve">
+    <value>وەک</value>
+  </data>
+  <data name="sldEditor_op_isNull" xml:space="preserve">
+    <value>بەتاڵە</value>
+  </data>
+  <data name="sldEditor_op_isNotNull" xml:space="preserve">
+    <value>بەتاڵ نییە</value>
+  </data>
+  <data name="sldEditor_tip_filter_both" xml:space="preserve">
+    <value>دەبێت هەردوو مەرج بێنە دی</value>
+  </data>
 </root>

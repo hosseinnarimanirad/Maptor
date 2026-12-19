@@ -5830,4 +5830,43 @@
   <data name="versioning_review_colSession" xml:space="preserve">
     <value>Sessione</value>
   </data>
+  <data name="sldEditor_filter_and" xml:space="preserve">
+    <value>e</value>
+  </data>
+  <data name="sldEditor_filter_or" xml:space="preserve">
+    <value>o</value>
+  </data>
+  <data name="sldEditor_filter_addCondition" xml:space="preserve">
+    <value>Aggiungi condizione</value>
+  </data>
+  <data name="sldEditor_filter_removeCondition" xml:space="preserve">
+    <value>Rimuovi condizione</value>
+  </data>
+  <data name="sldEditor_filter_joinTip" xml:space="preserve">
+    <value>Fare clic per passare da «e» a «o» per queste condizioni</value>
+  </data>
+  <data name="sldEditor_filter_addGroup" xml:space="preserve">
+    <value>Aggiungi gruppo</value>
+  </data>
+  <data name="sldEditor_filter_removeGroup" xml:space="preserve">
+    <value>Rimuovi gruppo</value>
+  </data>
+  <data name="sldEditor_filter_likeHint" xml:space="preserve">
+    <value>{0} qualsiasi testo, {1} un carattere</value>
+  </data>
+  <data name="sldEditor_op_between" xml:space="preserve">
+    <value>tra</value>
+  </data>
+  <data name="sldEditor_op_like" xml:space="preserve">
+    <value>simile a</value>
+  </data>
+  <data name="sldEditor_op_isNull" xml:space="preserve">
+    <value>è vuoto</value>
+  </data>
+  <data name="sldEditor_op_isNotNull" xml:space="preserve">
+    <value>non è vuoto</value>
+  </data>
+  <data name="sldEditor_tip_filter_both" xml:space="preserve">
+    <value>Devono valere entrambe le condizioni</value>
+  </data>
 </root>

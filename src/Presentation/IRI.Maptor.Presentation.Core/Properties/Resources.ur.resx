@@ -5830,4 +5830,43 @@
   <data name="versioning_review_colSession" xml:space="preserve">
     <value>نشست</value>
   </data>
+  <data name="sldEditor_filter_and" xml:space="preserve">
+    <value>اور</value>
+  </data>
+  <data name="sldEditor_filter_or" xml:space="preserve">
+    <value>یا</value>
+  </data>
+  <data name="sldEditor_filter_addCondition" xml:space="preserve">
+    <value>شرط شامل کریں</value>
+  </data>
+  <data name="sldEditor_filter_removeCondition" xml:space="preserve">
+    <value>شرط ہٹائیں</value>
+  </data>
+  <data name="sldEditor_filter_joinTip" xml:space="preserve">
+    <value>ان شرائط کے لیے «اور» اور «یا» کے درمیان بدلنے کے لیے کلک کریں</value>
+  </data>
+  <data name="sldEditor_filter_addGroup" xml:space="preserve">
+    <value>گروپ شامل کریں</value>
+  </data>
+  <data name="sldEditor_filter_removeGroup" xml:space="preserve">
+    <value>گروپ ہٹائیں</value>
+  </data>
+  <data name="sldEditor_filter_likeHint" xml:space="preserve">
+    <value>{0} کوئی بھی متن، {1} ایک حرف</value>
+  </data>
+  <data name="sldEditor_op_between" xml:space="preserve">
+    <value>کے درمیان</value>
+  </data>
+  <data name="sldEditor_op_like" xml:space="preserve">
+    <value>جیسا</value>
+  </data>
+  <data name="sldEditor_op_isNull" xml:space="preserve">
+    <value>خالی ہے</value>
+  </data>
+  <data name="sldEditor_op_isNotNull" xml:space="preserve">
+    <value>خالی نہیں ہے</value>
+  </data>
+  <data name="sldEditor_tip_filter_both" xml:space="preserve">
+    <value>دونوں شرائط پوری ہونی چاہئیں</value>
+  </data>
 </root>
