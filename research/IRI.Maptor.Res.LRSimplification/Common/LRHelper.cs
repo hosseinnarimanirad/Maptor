@@ -66,6 +66,10 @@ public enum LrsExperiment
     E14TraversalRestartThin,
     /// <summary>E15: model rows of the resubmission LRS (no-rewind restart traversal) for E13, E12, the label choice, E3, E5 (<see cref="ResubmissionExperiments.ResubmissionLrsAsync"/>).</summary>
     E15ResubmissionLrs,
+    /// <summary>E17: RDP/NOPW/BOPW with line and with segment distance, and RW, on the thin-part polygons (<see cref="ResubmissionExperiments.DistanceDefinitionThinPartsAsync"/>).</summary>
+    E17DistanceThinParts,
+    /// <summary>E17 on the 348 features of the random sample (<see cref="ResubmissionExperiments.DistanceDefinitionRandomFeaturesAsync"/>).</summary>
+    E17DistanceRandomFeatures,
     /// <summary>E16 (exploratory): CTR alone under the E13 protocol, 348 features, 512² … 16² (<see cref="ResubmissionExperiments.CtrRandomFeaturesAsync"/>).</summary>
     E16CtrRandomFeatures,
     /// <summary>E16 (exploratory): CTR alone on the thin-part polygons under the E12 protocol (<see cref="ResubmissionExperiments.CtrThinPartsAsync"/>).</summary>
@@ -395,6 +399,8 @@ public static class LRHelper
             case LrsExperiment.Figure910Original: await AppendixSamplesExperiment.RunOriginalFigures910Async(writeFolder); return;
             case LrsExperiment.AppendixSamples: await AppendixSamplesExperiment.RunAsync(writeFolder); return;
             case LrsExperiment.E15ResubmissionLrs: await ResubmissionExperiments.ResubmissionLrsAsync(writeFolder); return;
+            case LrsExperiment.E17DistanceThinParts: await ResubmissionExperiments.DistanceDefinitionThinPartsAsync(writeFolder); return;
+            case LrsExperiment.E17DistanceRandomFeatures: await ResubmissionExperiments.DistanceDefinitionRandomFeaturesAsync(writeFolder); return;
             case LrsExperiment.E16CtrRandomFeatures: await ResubmissionExperiments.CtrRandomFeaturesAsync(writeFolder); return;
             case LrsExperiment.E16CtrThinParts: await ResubmissionExperiments.CtrThinPartsAsync(writeFolder); return;
             case LrsExperiment.E16Ctr2RandomFeatures: ResubmissionExperiments.CtrType = SimplificationType.CumulativeTriangleRoutine2; await ResubmissionExperiments.CtrRandomFeaturesAsync(writeFolder); return;

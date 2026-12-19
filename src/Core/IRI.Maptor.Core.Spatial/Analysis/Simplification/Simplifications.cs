@@ -1377,6 +1377,60 @@ public static class Simplifications
     }
 
     /// <summary>
+    /// NOPW measuring the distance to the chord <em>segment</em> instead of the infinite line through it (see
+    /// <see cref="SimplifyByRamerDouglasPeuckerSegment{T}"/>); otherwise identical to <see cref="SimplifyByNormalOpeningWindow{T}"/>.
+    /// Added 2026-12-18 for the distance-definition comparison (E17); not used by any published run.
+    /// </summary>
+    public static List<T> SimplifyByNormalOpeningWindowSegment<T>(List<T> pointList, SimplificationParameters parameters) where T : IPoint, new()
+    {
+        var result = new List<T>();
+
+        if (pointList.IsNullOrEmpty())
+            return result;
+
+        else if (pointList.Count < 3)
+            return pointList;
+
+        result.Add(pointList.First());
+
+        double effectiveThreshold = parameters.DistanceThreshold.Value;
+
+        int startIndex = 0, middleIndex = 1, endIndex = 2;
+
+        while (endIndex < pointList.Count)
+        {
+            while (middleIndex < endIndex)
+            {
+                var distance = Helpers.TopologyUtility.GetPointToLineSegmentDistance(pointList[middleIndex], pointList[startIndex], pointList[endIndex]);
+
+                if (distance > effectiveThreshold)
+                {
+                    result.Add(pointList[middleIndex]);
+
+                    startIndex = middleIndex;
+
+                    endIndex = middleIndex;
+
+                    break;
+                }
+
+                middleIndex++;
+            }
+
+            middleIndex = startIndex + 1;
+            endIndex++;
+        }
+
+        if (parameters.Retain3Points && result.Count == 1)
+            result.Add(pointList[pointList.Count() / 2]);
+
+        if (SpatialUtility.GetEuclideanLength(result.Last(), pointList.Last()) != 0)
+            result.Add(pointList.Last());
+
+        return result;
+    }
+
+    /// <summary>
     /// Ramer-Douglas-Peucker for a ring stored without its closing vertex (<see cref="SimplificationParameters.IsRing"/>):
     /// the ring is closed by repeating its first vertex, simplified as a closed line (divided at the vertex farthest
     /// from the first one, Douglas and Peucker 1973, p. 117) and returned again without the closing vertex. A ring that

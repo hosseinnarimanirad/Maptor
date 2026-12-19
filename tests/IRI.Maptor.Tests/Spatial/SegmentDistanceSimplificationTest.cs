@@ -52,6 +52,23 @@ public class SegmentDistanceSimplificationTest
     }
 
     [Fact]
+    public void NormalOpeningWindow_WithLineDistance_DropsASpikeBeyondTheChord_SegmentKeepsIt()
+    {
+        Assert.DoesNotContain(Simplifications.SimplifyByNormalOpeningWindow(SpikeBeyondChord(), Threshold(1)), p => p.X == 30);
+
+        Assert.Contains(Simplifications.SimplifyByNormalOpeningWindowSegment(SpikeBeyondChord(), Threshold(1)), p => p.X == 30);
+    }
+
+    [Fact]
+    public void NormalOpeningWindowSegment_AgreesOnAStraightLine()
+    {
+        var straight = Enumerable.Range(0, 20).Select(i => new Point(i, 0.1 * (i % 2))).ToList();
+
+        Assert.Equal(Simplifications.SimplifyByNormalOpeningWindow(straight, Threshold(1)),
+                     Simplifications.SimplifyByNormalOpeningWindowSegment(straight, Threshold(1)));
+    }
+
+    [Fact]
     public void RamerDouglasPeuckerSegment_AgreesOnAStraightLine()
     {
 

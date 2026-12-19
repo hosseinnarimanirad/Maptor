@@ -413,6 +413,66 @@ public static class ResubmissionExperiments
         }
     }
 
+    // ---------------------------------------------------------------------------------------------------------
+    // E17: distance to the chord line against distance to the chord segment
+    // ---------------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The E17 methods: RDP, NOPW and BOPW as published (distance to the infinite chord line) and the same three with the
+    /// distance to the chord segment (RDPs, NOPWs, BOPWs), plus RW, whose strip has no chord and so no segment form.
+    /// </summary>
+    public static List<Baseline> DistanceDefinitionBaselines()
+    {
+        var coefs = RevisionThresholdCoefficients;
+
+        var result = StandardBaselines(coefs);
+
+        result.Add(new Baseline("RDPs", SimplificationType.RamerDouglasPeucker, coefs, (px, c) => CreateParameters(px * c), Simplifications.SimplifyByRamerDouglasPeuckerSegment));
+        result.Add(new Baseline("NOPWs", SimplificationType.NormalOpeningWindow, coefs, (px, c) => CreateParameters(px * c), Simplifications.SimplifyByNormalOpeningWindowSegment));
+        result.Add(new Baseline("BOPWs", SimplificationType.BeforeOpeningWindow, coefs, (px, c) => CreateParameters(px * c), Simplifications.SimplifyByBeforeOpeningWindowSegment));
+
+        return result;
+    }
+
+    /// <summary>E17 on the 123 thin-part polygons (<see cref="ThinPartsFolder"/>): the E12 protocol, 512² … 16², no models.</summary>
+    public static Task DistanceDefinitionThinPartsAsync(string folder)
+        => DistanceDefinitionAsync(folder, PublishedFeaturesRevisionExperiment.LoadPublishedFeatures(ThinPartsFolder), $"features: {ThinPartsFolder}");
+
+    /// <summary>E17 on the 348 features of the random sample: the E13 protocol, 512² … 16², no models.</summary>
+    public static Task DistanceDefinitionRandomFeaturesAsync(string folder)
+        => DistanceDefinitionAsync(folder, PublishedFeaturesRevisionExperiment.LoadPublishedFeatures(LRHelper.PublishedRunFolder), $"features: {LRHelper.PublishedRunFolder}");
+
+    private static async Task DistanceDefinitionAsync(string folder, SortedDictionary<string, List<(int Index, Geometry<Point> Feature)>> layers, string description)
+    {
+        Directory.CreateDirectory(folder);
+
+        var screens = new[] { 512 }.Concat(CombinedScreenSizes).ToArray();
+        var baselines = DistanceDefinitionBaselines();
+
+        File.WriteAllText(Path.Combine(folder, "protocol.txt"),
+            $"{description} ({layers.Values.Sum(l => l.Count)})\r\nscreens: {string.Join(", ", screens)}\r\n" +
+            $"thresholds (px): {string.Join(", ", VisualLimitThresholdsPx)} (all run)\r\n" +
+            $"baselines: {string.Join(", ", baselines.Select(b => b.Name))} (RDPs/NOPWs/BOPWs = distance to the chord segment)\r\nmodels: none\r\n");
+
+        foreach (var size in screens)
+        {
+            var sub = Path.Combine(folder, $"Screen{size}");
+
+            Directory.CreateDirectory(sub);
+
+            using var writer = new StreamWriter(Path.Combine(sub, "All-summary.txt"), false);
+
+            writer.WriteLine(VisualSimplificationLog.GetHeader());
+
+            foreach (var (layer, features) in layers)
+            {
+                await RunVisualLimitAsync(layer, features, writer, new List<LogisticSimplification<Point>>(), size, baselines, VisualLimitThresholdsPx, int.MaxValue, MetricMarginPixels);
+
+                writer.Flush();
+            }
+        }
+    }
+
     /// <summary>E13 on the 16² screen alone: re-run after the Retain3Points fix for a ring reduced to one vertex (2026-10-06).</summary>
     public static async Task CombinedScales16Async(string folder)
     {
