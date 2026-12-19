@@ -70,6 +70,8 @@ public enum LrsExperiment
     E17DistanceThinParts,
     /// <summary>E17 on the 348 features of the random sample (<see cref="ResubmissionExperiments.DistanceDefinitionRandomFeaturesAsync"/>).</summary>
     E17DistanceRandomFeatures,
+    /// <summary>E17 examples for the figures (<see cref="ResubmissionExperiments.DistanceDefinitionSamplesAsync"/>).</summary>
+    E17DistanceSamples,
     /// <summary>E16 (exploratory): CTR alone under the E13 protocol, 348 features, 512² … 16² (<see cref="ResubmissionExperiments.CtrRandomFeaturesAsync"/>).</summary>
     E16CtrRandomFeatures,
     /// <summary>E16 (exploratory): CTR alone on the thin-part polygons under the E12 protocol (<see cref="ResubmissionExperiments.CtrThinPartsAsync"/>).</summary>
@@ -141,6 +143,9 @@ public static class LRHelper
 
     /// <summary>Every run writes into a new dated sub-folder so that published run folders are never touched.</summary>
     public const string OutputRoot = @"E:\University.Ph.D\4. Paper2\AlgorithmRun";
+
+    /// <summary>The runs of the 2027 ISPRS conference paper on the distance definition (E17) are written here.</summary>
+    public const string DistancePaperOutputRoot = @"E:\University.Ph.D\6. ISPRS Conf Paper 2027\AlgorithmRun";
 
     /// <summary>The run behind the LAS paper's Figure 8 and Appendix A; its 348 features are stored as <c>{layer}-F{i}.json</c>.</summary>
     public const string PublishedRunFolder = @"E:\University.Ph.D\4. Paper2\AlgorithmRun\1403-07-17-single feature multi threshold 128";
@@ -371,7 +376,9 @@ public static class LRHelper
 
     public static async Task GeneralTest(LrsExperiment experiment = LrsExperiment.SingleFeatureVaryingThreshold128)
     {
-        var writeFolder = Path.Combine(OutputRoot, $"{DateTime.Now:yyyy-MM-dd}-{experiment}");
+        var outputRoot = experiment is LrsExperiment.E17DistanceThinParts or LrsExperiment.E17DistanceRandomFeatures or LrsExperiment.E17DistanceSamples ? DistancePaperOutputRoot : OutputRoot;
+
+        var writeFolder = Path.Combine(outputRoot, $"{DateTime.Now:yyyy-MM-dd}-{experiment}");
 
         Directory.CreateDirectory(writeFolder);
 
@@ -400,6 +407,7 @@ public static class LRHelper
             case LrsExperiment.AppendixSamples: await AppendixSamplesExperiment.RunAsync(writeFolder); return;
             case LrsExperiment.E15ResubmissionLrs: await ResubmissionExperiments.ResubmissionLrsAsync(writeFolder); return;
             case LrsExperiment.E17DistanceThinParts: await ResubmissionExperiments.DistanceDefinitionThinPartsAsync(writeFolder); return;
+            case LrsExperiment.E17DistanceSamples: await ResubmissionExperiments.DistanceDefinitionSamplesAsync(writeFolder); return;
             case LrsExperiment.E17DistanceRandomFeatures: await ResubmissionExperiments.DistanceDefinitionRandomFeaturesAsync(writeFolder); return;
             case LrsExperiment.E16CtrRandomFeatures: await ResubmissionExperiments.CtrRandomFeaturesAsync(writeFolder); return;
             case LrsExperiment.E16CtrThinParts: await ResubmissionExperiments.CtrThinPartsAsync(writeFolder); return;

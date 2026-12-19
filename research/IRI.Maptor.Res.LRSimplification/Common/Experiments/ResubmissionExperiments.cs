@@ -442,11 +442,82 @@ public static class ResubmissionExperiments
     public static Task DistanceDefinitionRandomFeaturesAsync(string folder)
         => DistanceDefinitionAsync(folder, PublishedFeaturesRevisionExperiment.LoadPublishedFeatures(LRHelper.PublishedRunFolder), $"features: {LRHelper.PublishedRunFolder}");
 
+    /// <summary>
+    /// E17 can be run in short steps: the environment variable E17_SCREENS (e.g. "128,64,32,16") limits the screens, E17_PART
+    /// (e.g. "0/2") keeps every second layer starting at the first, and E17_TAG is appended to the run folder so that the steps
+    /// run side by side. The 512² screen of the 348 features alone takes about 2.7 hours, the 256² screen about 40 minutes.
+    /// </summary>
+    /// <summary>
+    /// E17 examples for the figures: the thin-part polygons named in E17_SAMPLES ("Layer:Index,...") at every screen of
+    /// E17_SCREENS (default 128), each simplified by the methods of <see cref="DistanceDefinitionBaselines"/> at 1 px.
+    /// Writes the original and every result as GeoJSON and a table of measures.
+    /// </summary>
+    public static async Task DistanceDefinitionSamplesAsync(string folder)
+    {
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
+        Directory.CreateDirectory(folder);
+
+        var layers = PublishedFeaturesRevisionExperiment.LoadPublishedFeatures(ThinPartsFolder);
+        var samples = (Environment.GetEnvironmentVariable("E17_SAMPLES") ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries).Select(s => (Layer: s.Split(':')[0], Index: int.Parse(s.Split(':')[1]))).ToList();
+        var screens = (Environment.GetEnvironmentVariable("E17_SCREENS") ?? "128").Split(',').Select(int.Parse).ToArray();
+
+        var report = new StringBuilder("Layer\tIndex\tScreen\tZoom\tPixel\tMethod\tPointsOriginal\tPointsSimplified\tCompression\tExcessDisplacement\tOmissionBeyond2\r\n");
+
+        foreach (var (layer, index) in samples)
+        {
+            var feature = layers[layer].Single(f => f.Index == index).Feature;
+
+            await feature.AsGeoJsonFeatureSet().SaveAsync(Path.Combine(folder, $"{layer}-F{index}-original.json"), false, true);
+
+            foreach (var screen in screens)
+            {
+                var box = feature.GetBoundingBox();
+                var zoom = WebMercatorUtility.EstimateZoomLevel(box, screen, screen);
+                var pixel = WebMercatorUtility.ToWebMercatorLength(zoom, 1);
+                var (extent, size) = MetricCanvas(box, pixel, MetricMarginPixels);
+
+                using var original = SimplificationHelper.RenderForMetric(new() { feature }, extent, size);
+
+                foreach (var baseline in DistanceDefinitionBaselines())
+                {
+                    var parameters = baseline.Parameters(pixel, 1.0);
+
+                    var (accuracy, simplified) = await SimplificationHelper.CompareBySingleFeature(feature, g => baseline.Apply(g, parameters), extent, size, original, layer, baseline.Name, zoom, new Stopwatch(), false, measureCollapsed: true);
+
+                    await simplified.AsGeoJsonFeatureSet().SaveAsync(Path.Combine(folder, $"{layer}-F{index}-S{screen}-{baseline.Name}.json"), false, true);
+
+                    report.Append($"{layer}\t{index}\t{screen}\t{zoom}\t{pixel:0.######}\t{baseline.Name}\t{feature.TotalNumberOfPoints}\t{simplified.TotalNumberOfPoints}\t{accuracy.Compression:0.0000}\t{accuracy.Raster.ExcessDisplacement:0.000000}\t{accuracy.Raster.OmissionBeyond2:0.0000}\r\n");
+                }
+            }
+        }
+
+        File.WriteAllText(Path.Combine(folder, "Samples-measures.tsv"), report.ToString());
+    }
+
     private static async Task DistanceDefinitionAsync(string folder, SortedDictionary<string, List<(int Index, Geometry<Point> Feature)>> layers, string description)
     {
+        folder += Environment.GetEnvironmentVariable("E17_TAG") ?? string.Empty;
+
         Directory.CreateDirectory(folder);
 
         var screens = new[] { 512 }.Concat(CombinedScreenSizes).ToArray();
+
+        if (Environment.GetEnvironmentVariable("E17_SCREENS") is { Length: > 0 } screenList)
+            screens = screenList.Split(',').Select(int.Parse).ToArray();
+
+        if (Environment.GetEnvironmentVariable("E17_PART") is { Length: > 0 } part)
+        {
+            var (k, n) = (int.Parse(part.Split('/')[0]), int.Parse(part.Split('/')[1]));
+
+            var kept = layers.Keys.Where((_, i) => i % n == k).ToHashSet();
+
+            foreach (var key in layers.Keys.Where(key => !kept.Contains(key)).ToList())
+                layers.Remove(key);
+
+            description += $" (layers: {string.Join(", ", layers.Keys)})";
+        }
+
         var baselines = DistanceDefinitionBaselines();
 
         File.WriteAllText(Path.Combine(folder, "protocol.txt"),
