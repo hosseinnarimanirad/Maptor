@@ -1,0 +1,121 @@
+<UserControl x:Class="IRI.Maptor.Presentation.Wpf.Controls.Symbology.Sld.RuleFilterEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
+             xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:vm="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.Symbology"
+             xmlns:sldViews="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.Symbology.Sld"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:RuleViewModel}"
+             d:DesignHeight="240" d:DesignWidth="420">
+
+    <!--A rule's filter as condition rows, field – operator – value, joined by "all" or "any", with the filter
+        read back as a sentence. A filter the rows cannot show (spatial, groups, like …) is kept and said so.
+        Hosted inside the editor's "Filter" card, so no card of its own.-->
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Views/Symbology/Sld/SldEditorStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <CheckBox Style="{StaticResource IRI.Maptor.Styles.CheckBox.Normal}" HorizontalAlignment="Left" Margin="0,2,0,6"
+                  Content="{Binding [sldEditor_filter_onlyMatching], Source={StaticResource Localization}}"
+                  IsChecked="{Binding HasFilter, Mode=TwoWay}"/>
+
+        <StackPanel IsEnabled="{Binding HasFilter}">
+            <StackPanel DataContext="{Binding Filter}">
+
+                <!--all / any: only when there is more than one row to join-->
+                <Border Style="{StaticResource IRI.Maptor.Styles.Border.SegmentTrack}" Margin="0,0,0,6"
+                        Visibility="{Binding HasSeveralConditions, Converter={StaticResource boolToVisibilityConverter}}">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton Style="{StaticResource IRI.Maptor.Styles.RadioButton.Segment}"                                     Content="{Binding [sldEditor_filter_matchAll], Source={StaticResource Localization}}"
+                                     IsChecked="{Binding MatchAll, Mode=TwoWay}"/>
+                        <RadioButton Style="{StaticResource IRI.Maptor.Styles.RadioButton.Segment}"                                     Content="{Binding [sldEditor_filter_matchAny], Source={StaticResource Localization}}"
+                                     IsChecked="{Binding MatchAny, Mode=TwoWay}"/>
+                    </StackPanel>
+                </Border>
+
+                <ItemsControl x:Name="rows" ItemsSource="{Binding Conditions}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:FilterConditionViewModel}">
+                            <Border Style="{StaticResource sld.FieldCard}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="3*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!--editable combo: suggests the layer's field names when the editor has layer context
+                                        (SldEditorViewModel.FieldNames), still accepts free text-->
+                                    <ComboBox Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" IsEditable="True"
+                                              ItemsSource="{Binding DataContext.FieldNames, RelativeSource={RelativeSource AncestorType=sldViews:SldEditorView}}"
+                                              mahApp:TextBoxHelper.Watermark="{Binding [sldEditor_field_labelFieldWatermark], Source={StaticResource Localization}}"
+                                              AutomationProperties.Name="{Binding [sldEditor_filter_property], Source={StaticResource Localization}}"
+                                              Text="{Binding PropertyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                    <ComboBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" MinWidth="64" Margin="4,0"
+                                              ItemsSource="{x:Static vm:SldEditorOptions.FilterOperators}"
+                                              ItemTemplate="{StaticResource sld.OperatorOptionTemplate}"
+                                              AutomationProperties.Name="{Binding [sldEditor_filter_operator], Source={StaticResource Localization}}"
+                                              SelectedValuePath="Value" SelectedValue="{Binding Operator, Mode=TwoWay}"/>
+
+                                    <TextBox Grid.Column="2" Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}"
+                                             AutomationProperties.Name="{Binding [sldEditor_filter_value], Source={StaticResource Localization}}"
+                                             Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                    <Button Grid.Column="3" Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}" Margin="4,0,0,0" VerticalAlignment="Center"
+                                            Command="{Binding DataContext.RemoveConditionCommand, ElementName=rows}" CommandParameter="{Binding}"
+                                            ToolTip="{Binding [sldEditor_filter_removeCondition], Source={StaticResource Localization}}"
+                                            AutomationProperties.Name="{Binding [sldEditor_filter_removeCondition], Source={StaticResource Localization}}">
+                                        <iconPacks:PackIconMaterial Kind="Close" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" HorizontalAlignment="Left" Command="{Binding AddConditionCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Plus" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}" Text="{Binding [sldEditor_filter_addCondition], Source={StaticResource Localization}}"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <!--the filter read back-->
+            <Border Style="{StaticResource IRI.Maptor.Styles.Border.Banner}" Margin="0,6,0,0">
+                <DockPanel>
+                    <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="FilterOutline" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                Width="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
+                                                Height="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
+                                                Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}" TextWrapping="Wrap"
+                               Text="{Binding FilterDescription}"/>
+                </DockPanel>
+            </Border>
+
+            <Border Style="{StaticResource IRI.Maptor.Styles.Border.Banner.Accent}" Margin="0,6,0,0"
+                    Visibility="{Binding IsAdvancedFilter, Converter={StaticResource boolToVisibilityConverter}}">
+                <DockPanel>
+                    <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="InformationOutline" Margin="0,0,8,0" VerticalAlignment="Top"
+                                                Width="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
+                                                Height="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
+                                                Foreground="{DynamicResource MahApps.Brushes.Accent}"/>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}" TextWrapping="Wrap"
+                               Text="{Binding [sldEditor_filter_advancedNotice], Source={StaticResource Localization}}"/>
+                </DockPanel>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

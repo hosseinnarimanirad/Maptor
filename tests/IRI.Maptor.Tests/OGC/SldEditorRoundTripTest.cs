@@ -31,10 +31,11 @@ public class SldEditorRoundTripTest
             MinScale = 1000,
             MaxScale = 500000,
             HasFilter = true,
-            FilterPropertyName = "type",
-            FilterOperator = FilterComparisonOperator.Equal,
-            FilterValue = "primary"
         };
+
+        rule.Filter.Conditions[0].PropertyName = "type";
+        rule.Filter.Conditions[0].Operator = FilterComparisonOperator.Equal;
+        rule.Filter.Conditions[0].Value = "primary";
 
         rule.Symbolizers.Add(new PointSymbolizerViewModel
         {
@@ -111,9 +112,10 @@ public class SldEditorRoundTripTest
 
         // Assert: filter survived
         Assert.True(rule.HasFilter);
-        Assert.Equal("type", rule.FilterPropertyName);
-        Assert.Equal(FilterComparisonOperator.Equal, rule.FilterOperator);
-        Assert.Equal("primary", rule.FilterValue);
+        var condition = Assert.Single(rule.Filter.Conditions);
+        Assert.Equal("type", condition.PropertyName);
+        Assert.Equal(FilterComparisonOperator.Equal, condition.Operator);
+        Assert.Equal("primary", condition.Value);
 
         // Assert: all five symbolizer types survived, in order
         Assert.Equal(

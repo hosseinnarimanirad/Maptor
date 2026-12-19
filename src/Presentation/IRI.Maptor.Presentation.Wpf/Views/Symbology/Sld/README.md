@@ -90,7 +90,7 @@ All inherit from `SymbolizerViewModelBase`:
 
 #### Supporting views
 - **`ScaleRangeEditorView`** - Edit min/max scale denominators
-- **`SimpleFilterEditorView`** - Editable single-condition filter (property / operator / value)
+- **`RuleFilterEditorView`** - A rule's filter as condition rows (property / operator / value) joined by all / any
 
 #### Utilities
 - **`SymbolizerDataTemplateSelector`** - Selects appropriate view based on symbolizer type

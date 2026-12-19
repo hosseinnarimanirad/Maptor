@@ -3,13 +3,12 @@ using System.Windows.Controls;
 namespace IRI.Maptor.Presentation.Wpf.Controls.Symbology.Sld;
 
 /// <summary>
-/// Interaction logic for SimpleFilterEditorView.xaml
+/// Interaction logic for RuleFilterEditorView.xaml
 /// </summary>
-public partial class SimpleFilterEditorView : UserControl
+public partial class RuleFilterEditorView : UserControl
 {
-    public SimpleFilterEditorView()
+    public RuleFilterEditorView()
     {
         InitializeComponent();
     }
 }
-

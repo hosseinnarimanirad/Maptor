@@ -557,7 +557,7 @@
                                                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" VerticalAlignment="Center"
                                                                Text="{Binding [sldEditor_common_filter], Source={StaticResource Localization}}"/>
                                                 </DockPanel>
-                                                <maptor:SimpleFilterEditorView/>
+                                                <maptor:RuleFilterEditorView/>
                                             </StackPanel>
                                         </Border>
                                     </StackPanel>

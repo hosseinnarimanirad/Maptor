@@ -171,10 +171,6 @@ public class RuleViewModel : Notifier
 
     #endregion
 
-    // A filter loaded from an existing rule that the simple editor can't represent
-    // (spatial/logical/like/…) is retained here so it round-trips unchanged.
-    private OgcFilter _loadedFilter;
-
     // Rule parts the editor doesn't surface, retained for lossless round-trip.
     private LegendGraphic? _loadedLegendGraphic;
     private ElseFilter? _loadedElseFilter;
@@ -200,67 +196,17 @@ public class RuleViewModel : Notifier
         }
     }
 
-    private string _filterPropertyName;
-    public string FilterPropertyName
-    {
-        get => _filterPropertyName;
-        set
-        {
-            _filterPropertyName = value;
-            RaisePropertyChanged();
-            RaisePropertyChanged(nameof(FilterDescription));
-            RaisePropertyChanged(nameof(IsAdvancedFilter));
-        }
-    }
+    /// <summary>The rule's conditions, as the filter card shows them.</summary>
+    public RuleFilterViewModel Filter { get; } = new RuleFilterViewModel();
 
-    private FilterComparisonOperator _filterOperator = FilterComparisonOperator.Equal;
-    public FilterComparisonOperator FilterOperator
-    {
-        get => _filterOperator;
-        set
-        {
-            _filterOperator = value;
-            RaisePropertyChanged();
-            RaisePropertyChanged(nameof(FilterDescription));
-            RaisePropertyChanged(nameof(IsAdvancedFilter));
-        }
-    }
-
-    private string _filterValue;
-    public string FilterValue
-    {
-        get => _filterValue;
-        set
-        {
-            _filterValue = value;
-            RaisePropertyChanged();
-            RaisePropertyChanged(nameof(FilterDescription));
-            RaisePropertyChanged(nameof(IsAdvancedFilter));
-        }
-    }
-
-    /// <summary>Human-readable summary of the current filter for the editor.</summary>
-    public string FilterDescription
-    {
-        get
-        {
-            if (!HasFilter)
-                return LocalizationManager.Instance["sldEditor_filter_noFilter"];
-
-            if (!string.IsNullOrWhiteSpace(FilterPropertyName))
-                return $"{FilterPropertyName} {OperatorSymbol(FilterOperator)} {FilterValue}";
-
-            return _loadedFilter?.Predicate != null
-                ? LocalizationManager.Instance["sldEditor_filter_advancedFilter"]
-                : LocalizationManager.Instance["sldEditor_filter_noFilter"];
-        }
-    }
+    /// <summary>The filter in words, for the rule list and the preview.</summary>
+    public string FilterDescription => HasFilter ? Filter.Description : LocalizationManager.Instance["sldEditor_filter_noFilter"];
 
     /// <summary>
-    /// The rule keeps a filter the simple editor cannot show (logical, spatial, like …); it is saved unchanged
-    /// until the user picks a field here.
+    /// The rule keeps a filter the condition rows cannot show (spatial, groups, like …); it is saved unchanged
+    /// until the user picks a field in a row.
     /// </summary>
-    public bool IsAdvancedFilter => HasFilter && string.IsNullOrWhiteSpace(FilterPropertyName) && _loadedFilter?.Predicate != null;
+    public bool IsAdvancedFilter => HasFilter && Filter.IsKeptAsLoaded;
 
     public ObservableCollection<SymbolizerViewModelBase> Symbolizers { get; } = new ObservableCollection<SymbolizerViewModelBase>();
 
@@ -313,6 +259,14 @@ public class RuleViewModel : Notifier
                                                      p => p is SymbolizerViewModelBase s && Symbolizers.IndexOf(s) >= 0 && Symbolizers.IndexOf(s) < Symbolizers.Count - 1);
 
         Symbolizers.CollectionChanged += OnSymbolizersCollectionChanged;
+
+        // a row, the all / any switch: the rule's filter changed
+        Filter.Changed += (_, _) =>
+        {
+            RaisePropertyChanged(nameof(Filter));
+            RaisePropertyChanged(nameof(FilterDescription));
+            RaisePropertyChanged(nameof(IsAdvancedFilter));
+        };
 
         PropertyChanged += (_, e) =>
         {
@@ -514,7 +468,7 @@ public class RuleViewModel : Notifier
             Abstract = Abstract,
             MinScaleDenominator = MinScale,
             MaxScaleDenominator = MaxScale,
-            Filter = HasFilter ? BuildFilter() : null,
+            Filter = HasFilter ? Filter.ToFilter() : null,
             LegendGraphic = _loadedLegendGraphic,
             ElseFilter = _loadedElseFilter,
             Symbolizers = Symbolizers.Select(s => s.ToSymbolizer()).ToList()
@@ -532,7 +486,7 @@ public class RuleViewModel : Notifier
         MaxScale = rule.MaxScaleDenominator;
         _loadedLegendGraphic = rule.LegendGraphic;
         _loadedElseFilter = rule.ElseFilter;
-        LoadFilter(rule.Filter);
+        HasFilter = Filter.Load(rule.Filter);
 
         Symbolizers.Clear();
         foreach (var symbolizer in rule.Symbolizers ?? Enumerable.Empty<Symbolizer>())
@@ -554,97 +508,4 @@ public class RuleViewModel : Notifier
             }
         }
     }
-
-    /// <summary>
-    /// Builds an <see cref="OgcFilter"/> from the simple property/operator/value fields.
-    /// If the property name is empty, falls back to a filter loaded from an existing rule
-    /// (so filters the simple editor can't represent are preserved on round-trip).
-    /// </summary>
-    private OgcFilter BuildFilter()
-    {
-        if (string.IsNullOrWhiteSpace(FilterPropertyName))
-            return _loadedFilter;
-
-        var property = new OgcPropertyName { Value = FilterPropertyName };
-        var literal = new OgcLiteral { Value = FilterValue };
-
-        OgcFilterBase predicate = FilterOperator switch
-        {
-            FilterComparisonOperator.Equal => new OgcPropertyIsEqualTo { Expressions = { property, literal } },
-            FilterComparisonOperator.NotEqual => new OgcPropertyIsNotEqualTo { Expressions = { property, literal } },
-            FilterComparisonOperator.LessThan => new OgcPropertyIsLessThan { Expressions = { property, literal } },
-            FilterComparisonOperator.GreaterThan => new OgcPropertyIsGreaterThan { Expressions = { property, literal } },
-            FilterComparisonOperator.LessThanOrEqual => new OgcPropertyIsLessThanOrEqualTo { Expressions = { property, literal } },
-            FilterComparisonOperator.GreaterThanOrEqual => new OgcPropertyIsGreaterThanOrEqualTo { Expressions = { property, literal } },
-            _ => new OgcPropertyIsEqualTo { Expressions = { property, literal } }
-        };
-
-        return new OgcFilter { Predicate = predicate };
-    }
-
-    /// <summary>
-    /// Populates the simple filter fields from an existing rule's filter, when it is a
-    /// single property/value comparison; otherwise retains it for lossless round-tripping.
-    /// </summary>
-    private void LoadFilter(OgcFilter filter)
-    {
-        _loadedFilter = filter;
-        FilterPropertyName = null;
-        FilterValue = null;
-        FilterOperator = FilterComparisonOperator.Equal;
-
-        if (filter?.Predicate == null)
-        {
-            HasFilter = false;
-            return;
-        }
-
-        HasFilter = true;
-
-        switch (filter.Predicate)
-        {
-            case OgcPropertyIsEqualTo eq:
-                SetSimpleFilter(eq.GetPropertyName(), FilterComparisonOperator.Equal, eq.GetLiteral());
-                break;
-            case OgcPropertyIsNotEqualTo ne:
-                SetSimpleFilter(ne.GetPropertyName(), FilterComparisonOperator.NotEqual, ne.GetLiteral());
-                break;
-            case OgcPropertyIsLessThan lt:
-                SetSimpleFilter(lt.GetPropertyName(), FilterComparisonOperator.LessThan, FormatLiteral(lt.GetLiteral()));
-                break;
-            case OgcPropertyIsGreaterThan gt:
-                SetSimpleFilter(gt.GetPropertyName(), FilterComparisonOperator.GreaterThan, FormatLiteral(gt.GetLiteral()));
-                break;
-            case OgcPropertyIsLessThanOrEqualTo le:
-                SetSimpleFilter(le.GetPropertyName(), FilterComparisonOperator.LessThanOrEqual, FormatLiteral(le.GetLiteral()));
-                break;
-            case OgcPropertyIsGreaterThanOrEqualTo ge:
-                SetSimpleFilter(ge.GetPropertyName(), FilterComparisonOperator.GreaterThanOrEqual, FormatLiteral(ge.GetLiteral()));
-                break;
-            default:
-                // Keep _loadedFilter for round-trip; fields stay empty (shown as "advanced").
-                break;
-        }
-    }
-
-    private void SetSimpleFilter(string propertyName, FilterComparisonOperator op, string value)
-    {
-        FilterPropertyName = propertyName;
-        FilterOperator = op;
-        FilterValue = value;
-    }
-
-    private static string FormatLiteral(double? value) =>
-        value?.ToString(System.Globalization.CultureInfo.InvariantCulture);
-
-    private static string OperatorSymbol(FilterComparisonOperator op) => op switch
-    {
-        FilterComparisonOperator.Equal => "=",
-        FilterComparisonOperator.NotEqual => "≠",
-        FilterComparisonOperator.LessThan => "<",
-        FilterComparisonOperator.GreaterThan => ">",
-        FilterComparisonOperator.LessThanOrEqual => "≤",
-        FilterComparisonOperator.GreaterThanOrEqual => "≥",
-        _ => "="
-    };
 }

@@ -27,7 +27,7 @@ public class SldEditorTipsTest
     private const string MaptorAll = "pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Maptor.All.xaml";
 
     // the view is built on the test's UI thread, then shown and handed to body
-    private static void Show(Func<FrameworkElement> build, Action<FrameworkElement> body)
+    internal static void Show(Func<FrameworkElement> build, Action<FrameworkElement> body)
     {
         WpfTestHost.Run(() =>
         {
@@ -81,7 +81,7 @@ public class SldEditorTipsTest
         });
     }
 
-    private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
+    internal static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
     {
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
         {

@@ -5981,4 +5981,22 @@
   <data name="versioning_review_colSession" xml:space="preserve">
     <value>Session</value>
   </data>
+  <data name="sldEditor_filter_matchAll" xml:space="preserve">
+    <value>All conditions</value>
+  </data>
+  <data name="sldEditor_filter_matchAny" xml:space="preserve">
+    <value>Any condition</value>
+  </data>
+  <data name="sldEditor_filter_and" xml:space="preserve">
+    <value>and</value>
+  </data>
+  <data name="sldEditor_filter_or" xml:space="preserve">
+    <value>or</value>
+  </data>
+  <data name="sldEditor_filter_addCondition" xml:space="preserve">
+    <value>Add condition</value>
+  </data>
+  <data name="sldEditor_filter_removeCondition" xml:space="preserve">
+    <value>Remove condition</value>
+  </data>
 </root>
