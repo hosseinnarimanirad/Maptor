@@ -5981,11 +5981,8 @@
   <data name="versioning_review_colSession" xml:space="preserve">
     <value>Session</value>
   </data>
-  <data name="sldEditor_filter_matchAll" xml:space="preserve">
-    <value>All conditions</value>
-  </data>
-  <data name="sldEditor_filter_matchAny" xml:space="preserve">
-    <value>Any condition</value>
+  <data name="sldEditor_filter_joinTip" xml:space="preserve">
+    <value>Click to switch between "and" and "or" for all conditions</value>
   </data>
   <data name="sldEditor_filter_and" xml:space="preserve">
     <value>and</value>

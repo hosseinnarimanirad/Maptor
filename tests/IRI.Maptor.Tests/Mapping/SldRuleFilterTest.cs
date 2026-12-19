@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Collections.Generic;
 using System.Windows.Controls;
 
 using IRI.Maptor.Core.Ogc;
@@ -54,19 +55,17 @@ public class SldRuleFilterTest
         filter.Conditions[0].Operator = FilterComparisonOperator.GreaterThanOrEqual;
         filter.Conditions[0].Value = "230";
 
-        Assert.False(filter.HasSeveralConditions);
         Assert.IsType<OgcPropertyIsGreaterThanOrEqualTo>(rule.ToRule().Filter.Predicate);
 
         filter.AddConditionCommand.Execute(null);
         filter.Conditions[1].PropertyName = "Status";
         filter.Conditions[1].Value = "active";
 
-        Assert.True(filter.HasSeveralConditions);
         Assert.IsType<OgcAnd>(rule.ToRule().Filter.Predicate);
 
-        filter.MatchAny = true;
+        filter.ToggleJoinCommand.Execute(null);
 
-        Assert.False(filter.MatchAll);
+        Assert.Equal(FilterConditionJoin.Any, filter.Join);
         Assert.IsType<OgcOr>(rule.ToRule().Filter.Predicate);
         Assert.Contains("Voltage ≥ 230", rule.FilterDescription);
         Assert.Contains("Status = active", rule.FilterDescription);
@@ -74,7 +73,7 @@ public class SldRuleFilterTest
         var copy = rule.Clone();
 
         Assert.True(copy.HasFilter);
-        Assert.True(copy.Filter.MatchAny);
+        Assert.Equal(FilterConditionJoin.Any, copy.Filter.Join);
         Assert.Equal(new[] { "Voltage", "Status" }, copy.Filter.Conditions.Select(row => row.PropertyName));
         Assert.Equal(new[] { "230", "active" }, copy.Filter.Conditions.Select(row => row.Value));
     }
@@ -94,7 +93,7 @@ public class SldRuleFilterTest
         Assert.True(changes > 1);
 
         var before = changes;
-        rule.Filter.MatchAny = true;
+        rule.Filter.ToggleJoinCommand.Execute(null);
         Assert.True(changes > before);
 
         before = changes;
@@ -137,7 +136,7 @@ public class SldRuleFilterTest
     }
 
     [Fact]
-    public void View_ShowsARowPerCondition_AndTheSwitchOnlyForSeveral()
+    public void View_ShowsARowPerCondition_AndTheJoinWordBeforeAllButTheFirst()
     {
         var rule = Load(new OgcOr { Predicates = { Equal("Status", "active"), Equal("Status", "planned") } });
 
@@ -146,25 +145,40 @@ public class SldRuleFilterTest
             static void Settle(System.Windows.FrameworkElement element)
                 => element.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
 
-            // a row: field box, operator box, value box
-            Assert.Equal(2, SldEditorTipsTest.Descendants<TextBox>(view).Count(box => box.DataContext is FilterConditionViewModel && !(box.TemplatedParent is ComboBox)));
+            List<Button> Buttons(string id) => SldEditorTipsTest.Descendants<Button>(view)
+                .Where(button => System.Windows.Automation.AutomationProperties.GetAutomationId(button) == id)
+                .ToList();
+
+            // a row: field box, operator box, value box, remove
             Assert.Equal(4, SldEditorTipsTest.Descendants<ComboBox>(view).Count());
+            Assert.Equal(2, Buttons("filterRemove").Count);
 
-            var sides = SldEditorTipsTest.Descendants<RadioButton>(view).ToList();
+            // the word stands before the second row only, and a click switches it
+            var joins = Buttons("filterJoin");
 
-            Assert.Equal(2, sides.Count);
-            Assert.All(sides, side => Assert.True(side.IsVisible));
-            Assert.Equal(new bool?[] { false, true }, sides.Select(side => side.IsChecked));
+            Assert.Equal(new[] { false, true }, joins.Select(join => join.IsVisible));
+            Assert.Equal(rule.Filter.JoinWord, joins[1].Content);
 
-            sides[0].IsChecked = true;
+            var or = rule.Filter.JoinWord;
 
-            Assert.True(rule.Filter.MatchAll);
+            joins[1].Command.Execute(null);
+            Settle(view);
 
-            rule.Filter.RemoveConditionCommand.Execute(rule.Filter.Conditions[1]);
+            Assert.Equal(FilterConditionJoin.All, rule.Filter.Join);
+            Assert.NotEqual(or, joins[1].Content);
+
+            // one row left: no word at all
+            rule.Filter.RemoveConditionCommand.Execute(rule.Filter.Conditions[0]);
             Settle(view);
 
             Assert.Equal(2, SldEditorTipsTest.Descendants<ComboBox>(view).Count());
-            Assert.All(sides, side => Assert.False(side.IsVisible));
+            Assert.False(Assert.Single(Buttons("filterJoin")).IsVisible);
+
+            // unticked: the rows are gone, not greyed
+            rule.HasFilter = false;
+            Settle(view);
+
+            Assert.All(SldEditorTipsTest.Descendants<ComboBox>(view), box => Assert.False(box.IsVisible));
         });
     }
 }

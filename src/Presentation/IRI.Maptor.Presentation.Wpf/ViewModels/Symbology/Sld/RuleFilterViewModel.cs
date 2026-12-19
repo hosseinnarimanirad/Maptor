@@ -11,7 +11,7 @@ using IRI.Maptor.Presentation.Core.Localization;
 namespace IRI.Maptor.Presentation.Wpf.ViewModels.Symbology;
 
 /// <summary>
-/// The filter of one rule as the editor shows it: condition rows, all of which or any of which must hold.
+/// The filter of one rule as the editor shows it: condition rows joined by "and" (all must hold) or "or" (any).
 /// Reading and writing the OGC filter is <see cref="OgcFilterConditions"/>; a filter the rows cannot show is
 /// kept and written back as it was, until a row names a field.
 /// </summary>
@@ -24,6 +24,7 @@ public class RuleFilterViewModel : Notifier
     {
         AddConditionCommand = new RelayCommand(_ => Add(new FilterConditionViewModel()));
         RemoveConditionCommand = new RelayCommand(row => Remove(row as FilterConditionViewModel), row => row is FilterConditionViewModel);
+        ToggleJoinCommand = new RelayCommand(_ => Join = Join == FilterConditionJoin.All ? FilterConditionJoin.Any : FilterConditionJoin.All);
 
         Add(new FilterConditionViewModel());
     }
@@ -35,6 +36,9 @@ public class RuleFilterViewModel : Notifier
 
     /// <summary>Removes the row passed as the parameter.</summary>
     public ICommand RemoveConditionCommand { get; }
+
+    /// <summary>Switches between all ("and") and any ("or").</summary>
+    public ICommand ToggleJoinCommand { get; }
 
     /// <summary>Raised when what <see cref="ToFilter"/> returns may have changed.</summary>
     public event EventHandler? Changed;
@@ -50,27 +54,13 @@ public class RuleFilterViewModel : Notifier
 
             _join = value;
             RaisePropertyChanged();
-            RaisePropertyChanged(nameof(MatchAll));
-            RaisePropertyChanged(nameof(MatchAny));
+            RaisePropertyChanged(nameof(JoinWord));
             RaiseChanged();
         }
     }
 
-    // the two sides of the all / any switch; a side switching off is the other one switching on
-    public bool MatchAll
-    {
-        get => Join == FilterConditionJoin.All;
-        set { if (value) Join = FilterConditionJoin.All; }
-    }
-
-    public bool MatchAny
-    {
-        get => Join == FilterConditionJoin.Any;
-        set { if (value) Join = FilterConditionJoin.Any; }
-    }
-
-    /// <summary>More than one row: only then does all / any mean something.</summary>
-    public bool HasSeveralConditions => Conditions.Count > 1;
+    /// <summary>"and" or "or" in the user's language: shown between the rows and in <see cref="Description"/>.</summary>
+    public string JoinWord => LocalizationManager.Instance[Join == FilterConditionJoin.Any ? "sldEditor_filter_or" : "sldEditor_filter_and"];
 
     /// <summary>The rule has a filter the rows cannot show, and no row has replaced it.</summary>
     public bool IsKeptAsLoaded => _kept?.Predicate != null && Conditions.All(row => row.IsEmpty);
@@ -84,9 +74,7 @@ public class RuleFilterViewModel : Notifier
 
             if (rows.Count > 0)
             {
-                var word = LocalizationManager.Instance[Join == FilterConditionJoin.Any ? "sldEditor_filter_or" : "sldEditor_filter_and"];
-
-                return string.Join($" {word} ", rows);
+                return string.Join($" {JoinWord} ", rows);
             }
 
             return LocalizationManager.Instance[IsKeptAsLoaded ? "sldEditor_filter_advancedFilter" : "sldEditor_filter_noFilter"];
@@ -164,7 +152,6 @@ public class RuleFilterViewModel : Notifier
 
     private void RaiseChanged()
     {
-        RaisePropertyChanged(nameof(HasSeveralConditions));
         RaisePropertyChanged(nameof(IsKeptAsLoaded));
         RaisePropertyChanged(nameof(Description));
         Changed?.Invoke(this, EventArgs.Empty);

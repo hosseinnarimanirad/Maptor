@@ -225,14 +225,61 @@
         </StackPanel>
     </DataTemplate>
 
-    <!--a filter operator: its sign, then its name-->
+    <!--a filter operator: its sign, then its name. In the closed box only the sign, so a condition fits one
+        short row; the name is in the list (and in the box's tooltip).-->
     <DataTemplate x:Key="sld.OperatorOptionTemplate" DataType="{x:Type vm:SldOption}">
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="{Binding Symbol}" MinWidth="18" FontWeight="SemiBold" VerticalAlignment="Center"
+            <TextBlock Text="{Binding Symbol}" MinWidth="14" FontWeight="SemiBold" VerticalAlignment="Center" TextAlignment="Center"
                        Foreground="{DynamicResource MahApps.Brushes.Accent}"/>
-            <TextBlock Text="{Binding Name}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="name" Text="{Binding Name}" Margin="6,0,0,0" VerticalAlignment="Center"/>
         </StackPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ComboBoxItem}}" Value="{x:Null}">
+                <Setter TargetName="name" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
     </DataTemplate>
+
+    <!--the "and" / "or" before a condition row: a word to click, which switches it for all rows-->
+    <Style x:Key="sld.JoinButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+        <Setter Property="FontSize" Value="{StaticResource IRI.Maptor.Styles.Size.Text.Small}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="MinWidth" Value="26"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="Padding" Value="5,0"/>
+        <Setter Property="Margin" Value="0,0,4,0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="chrome" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="{TemplateBinding Padding}"
+                            CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Control}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="chrome" Property="Background" Value="{DynamicResource MahApps.Brushes.Accent4}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="chrome" Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--removes a row: a quiet grey ✕ that turns red under the pointer (TabClose, outside a tab)-->
+    <Style x:Key="sld.RowRemoveButton" TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.TabClose}">
+        <Setter Property="Width" Value="20"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="2,0,0,0"/>
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray2}"/>
+    </Style>
 
     <!--a font family, drawn in itself-->
     <DataTemplate x:Key="sld.FontOptionTemplate">
