@@ -33,9 +33,10 @@ public class SldEditorRoundTripTest
             HasFilter = true,
         };
 
-        rule.Filter.Conditions[0].PropertyName = "type";
-        rule.Filter.Conditions[0].Operator = FilterComparisonOperator.Equal;
-        rule.Filter.Conditions[0].Value = "primary";
+        var row = (FilterConditionViewModel)rule.Filter.Items[0];
+        row.PropertyName = "type";
+        row.Operator = FilterComparisonOperator.Equal;
+        row.Value = "primary";
 
         rule.Symbolizers.Add(new PointSymbolizerViewModel
         {
@@ -112,7 +113,7 @@ public class SldEditorRoundTripTest
 
         // Assert: filter survived
         Assert.True(rule.HasFilter);
-        var condition = Assert.Single(rule.Filter.Conditions);
+        var condition = Assert.IsType<FilterConditionViewModel>(Assert.Single(rule.Filter.Items));
         Assert.Equal("type", condition.PropertyName);
         Assert.Equal(FilterComparisonOperator.Equal, condition.Operator);
         Assert.Equal("primary", condition.Value);

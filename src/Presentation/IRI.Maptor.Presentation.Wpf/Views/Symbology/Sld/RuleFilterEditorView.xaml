@@ -13,7 +13,8 @@
              d:DesignHeight="240" d:DesignWidth="420">
 
     <!--A rule's filter as condition rows, field – operator – value, joined by "and" or "or" (the word before a
-        row; a click switches it for all rows). A filter the rows cannot show (spatial, groups, like …) is kept and said so.
+        row; a click switches it for all rows of its group). A group is a block of rows with a word of its own,
+        one level deep. A filter the rows cannot show (spatial, like …) is kept and said so.
         Hosted inside the editor's "Filter" card, so no card of its own.-->
 
     <UserControl.Resources>
@@ -21,6 +22,104 @@
             <ResourceDictionary.MergedDictionaries>
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Views/Symbology/Sld/SldEditorStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <!--the word before a row or a group: that of the group the item is in (the DataContext of its list),
+                not shown before the first item-->
+            <Style x:Key="join" TargetType="Button" BasedOn="{StaticResource sld.JoinButton}">
+                <Setter Property="AutomationProperties.AutomationId" Value="filterJoin"/>
+                <Setter Property="Content" Value="{Binding DataContext.JoinWord, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                <Setter Property="Command" Value="{Binding DataContext.ToggleJoinCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                <Setter Property="ToolTip" Value="{Binding [sldEditor_filter_joinTip], Source={StaticResource Localization}}"/>
+                <Style.Triggers>
+                    <!--the item's container carries its place in the list-->
+                    <DataTrigger Binding="{Binding Path=(ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=ContentPresenter}}" Value="0">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!--the items of a group: rows and, in the outermost one, groups-->
+            <Style x:Key="items" TargetType="ItemsControl">
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="AlternationCount" Value="100000"/>
+                <Setter Property="Grid.IsSharedSizeScope" Value="True"/>
+            </Style>
+
+            <!--a row: word – field – operator sign – value – remove-->
+            <DataTemplate DataType="{x:Type vm:FilterConditionViewModel}">
+                <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="join"/>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Style="{StaticResource join}"/>
+
+                    <!--editable combo: suggests the layer's field names when the editor has layer context
+                        (SldEditorViewModel.FieldNames), still accepts free text-->
+                    <ComboBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" IsEditable="True"
+                              ItemsSource="{Binding DataContext.FieldNames, RelativeSource={RelativeSource AncestorType=sldViews:SldEditorView}}"
+                              mahApp:TextBoxHelper.Watermark="{Binding [sldEditor_field_labelFieldWatermark], Source={StaticResource Localization}}"
+                              AutomationProperties.Name="{Binding [sldEditor_filter_property], Source={StaticResource Localization}}"
+                              Text="{Binding PropertyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <ComboBox Grid.Column="2" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" Margin="4,0"
+                              ItemsSource="{x:Static vm:SldEditorOptions.FilterOperators}"
+                              ItemTemplate="{StaticResource sld.OperatorOptionTemplate}"
+                              ToolTip="{Binding SelectedItem.Name, RelativeSource={RelativeSource Self}}"
+                              AutomationProperties.Name="{Binding [sldEditor_filter_operator], Source={StaticResource Localization}}"
+                              SelectedValuePath="Value" SelectedValue="{Binding Operator, Mode=TwoWay}"/>
+
+                    <TextBox Grid.Column="3" Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}"
+                             AutomationProperties.Name="{Binding [sldEditor_filter_value], Source={StaticResource Localization}}"
+                             Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <Button Grid.Column="4" Style="{StaticResource sld.RowRemoveButton}" AutomationProperties.AutomationId="filterRemove"
+                            Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"
+                            ToolTip="{Binding [sldEditor_filter_removeCondition], Source={StaticResource Localization}}"
+                            AutomationProperties.Name="{Binding [sldEditor_filter_removeCondition], Source={StaticResource Localization}}">
+                        <iconPacks:PackIconMaterial Kind="Close" Width="8" Height="8"
+                                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                    </Button>
+                </Grid>
+            </DataTemplate>
+
+            <!--a group: the word of the list it is in, then its own rows behind an accent line, with its own
+                "add condition" and, beside it, the button that removes the whole group-->
+            <DataTemplate DataType="{x:Type vm:FilterGroupViewModel}">
+                <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="join"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Style="{StaticResource join}" VerticalAlignment="Top" Margin="0,4,4,0"/>
+
+                    <Border Grid.Column="1" BorderBrush="{DynamicResource MahApps.Brushes.Accent}" BorderThickness="2,0,0,0" Padding="6,0,0,0">
+                        <StackPanel>
+                            <ItemsControl Style="{StaticResource items}" ItemsSource="{Binding Items}"/>
+                            <DockPanel LastChildFill="False">
+                                <Button DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Command="{Binding AddConditionCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial Kind="Plus" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}" Text="{Binding [sldEditor_filter_addCondition], Source={StaticResource Localization}}"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button DockPanel.Dock="Right" Style="{StaticResource sld.RowRemoveButton}" AutomationProperties.AutomationId="filterRemoveGroup"
+                                        Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"
+                                        ToolTip="{Binding [sldEditor_filter_removeGroup], Source={StaticResource Localization}}"
+                                        AutomationProperties.Name="{Binding [sldEditor_filter_removeGroup], Source={StaticResource Localization}}">
+                                    <iconPacks:PackIconMaterial Kind="DeleteOutline" Width="11" Height="11"
+                                                                Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                                </Button>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </DataTemplate>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -31,75 +130,26 @@
 
         <StackPanel Visibility="{Binding HasFilter, Converter={StaticResource boolToVisibilityConverter}}">
 
-            <!--one grey panel for all rows; a row is join word – field – operator sign – value – remove-->
+            <!--one grey panel for everything-->
             <Border Style="{StaticResource IRI.Maptor.Styles.Border.Card}" Margin="0" Padding="6,6,4,6" DataContext="{Binding Filter}">
                 <StackPanel>
-                    <ItemsControl x:Name="rows" ItemsSource="{Binding Conditions}" Focusable="False" AlternationCount="100000" Grid.IsSharedSizeScope="True">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate DataType="{x:Type vm:FilterConditionViewModel}">
-                                <Grid Margin="0,0,0,4">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" SharedSizeGroup="join"/>
-                                        <ColumnDefinition Width="3*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="2*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
+                    <ItemsControl Style="{StaticResource items}" ItemsSource="{Binding Items}"/>
 
-                                    <!--"and" / "or" before every row but the first; a click switches it for all rows-->
-                                    <Button AutomationProperties.AutomationId="filterJoin"
-                                            Content="{Binding DataContext.JoinWord, ElementName=rows}"
-                                            Command="{Binding DataContext.ToggleJoinCommand, ElementName=rows}"
-                                            ToolTip="{Binding [sldEditor_filter_joinTip], Source={StaticResource Localization}}">
-                                        <Button.Style>
-                                            <Style TargetType="Button" BasedOn="{StaticResource sld.JoinButton}">
-                                                <Style.Triggers>
-                                                    <!--the row's container carries its place in the list-->
-                                                    <DataTrigger Binding="{Binding Path=(ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=ContentPresenter}}" Value="0">
-                                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button>
-
-                                    <!--editable combo: suggests the layer's field names when the editor has layer context
-                                        (SldEditorViewModel.FieldNames), still accepts free text-->
-                                    <ComboBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" IsEditable="True"
-                                              ItemsSource="{Binding DataContext.FieldNames, RelativeSource={RelativeSource AncestorType=sldViews:SldEditorView}}"
-                                              mahApp:TextBoxHelper.Watermark="{Binding [sldEditor_field_labelFieldWatermark], Source={StaticResource Localization}}"
-                                              AutomationProperties.Name="{Binding [sldEditor_filter_property], Source={StaticResource Localization}}"
-                                              Text="{Binding PropertyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-
-                                    <ComboBox Grid.Column="2" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" Margin="4,0"
-                                              ItemsSource="{x:Static vm:SldEditorOptions.FilterOperators}"
-                                              ItemTemplate="{StaticResource sld.OperatorOptionTemplate}"
-                                              ToolTip="{Binding SelectedItem.Name, RelativeSource={RelativeSource Self}}"
-                                              AutomationProperties.Name="{Binding [sldEditor_filter_operator], Source={StaticResource Localization}}"
-                                              SelectedValuePath="Value" SelectedValue="{Binding Operator, Mode=TwoWay}"/>
-
-                                    <TextBox Grid.Column="3" Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}"
-                                             AutomationProperties.Name="{Binding [sldEditor_filter_value], Source={StaticResource Localization}}"
-                                             Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-
-                                    <Button Grid.Column="4" Style="{StaticResource sld.RowRemoveButton}" AutomationProperties.AutomationId="filterRemove"
-                                            Command="{Binding DataContext.RemoveConditionCommand, ElementName=rows}" CommandParameter="{Binding}"
-                                            ToolTip="{Binding [sldEditor_filter_removeCondition], Source={StaticResource Localization}}"
-                                            AutomationProperties.Name="{Binding [sldEditor_filter_removeCondition], Source={StaticResource Localization}}">
-                                        <iconPacks:PackIconMaterial Kind="Close" Width="8" Height="8"
-                                                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
-                                    </Button>
-                                </Grid>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-
-                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" HorizontalAlignment="Left" Command="{Binding AddConditionCommand}">
-                        <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="Plus" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
-                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}" Text="{Binding [sldEditor_filter_addCondition], Source={StaticResource Localization}}"/>
-                        </StackPanel>
-                    </Button>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Command="{Binding AddConditionCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial Kind="Plus" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}" Text="{Binding [sldEditor_filter_addCondition], Source={StaticResource Localization}}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="6,0,0,0" Command="{Binding AddGroupCommand}"
+                                AutomationProperties.AutomationId="filterAddGroup">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial Kind="CodeParentheses" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}" Text="{Binding [sldEditor_filter_addGroup], Source={StaticResource Localization}}"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
                 </StackPanel>
             </Border>
 

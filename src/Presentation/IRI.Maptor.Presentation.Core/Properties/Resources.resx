@@ -5982,7 +5982,13 @@
     <value>Session</value>
   </data>
   <data name="sldEditor_filter_joinTip" xml:space="preserve">
-    <value>Click to switch between "and" and "or" for all conditions</value>
+    <value>Click to switch between "and" and "or" for these conditions</value>
+  </data>
+  <data name="sldEditor_filter_addGroup" xml:space="preserve">
+    <value>Add group</value>
+  </data>
+  <data name="sldEditor_filter_removeGroup" xml:space="preserve">
+    <value>Remove group</value>
   </data>
   <data name="sldEditor_filter_and" xml:space="preserve">
     <value>and</value>

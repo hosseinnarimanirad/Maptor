@@ -20,6 +20,8 @@ public class SldRuleFilterTest
     private static OgcFilterBase Equal(string field, string value)
         => new OgcPropertyIsEqualTo { Expressions = { new OgcPropertyName { Value = field }, new OgcLiteral { Value = value } } };
 
+    private static FilterConditionViewModel Row(FilterGroupViewModel group, int index) => (FilterConditionViewModel)group.Items[index];
+
     private static RuleViewModel Load(OgcFilterBase? predicate)
     {
         var rule = new RuleViewModel();
@@ -35,7 +37,8 @@ public class SldRuleFilterTest
         var rule = new RuleViewModel();
 
         Assert.False(rule.HasFilter);
-        Assert.True(Assert.Single(rule.Filter.Conditions).IsEmpty);
+        Assert.True(rule.Filter.IsEmpty);
+        Assert.Single(rule.Filter.Items);
         Assert.Null(rule.ToRule().Filter);
 
         // ticking the box without naming a field is still no filter
@@ -51,15 +54,15 @@ public class SldRuleFilterTest
         var rule = new RuleViewModel { HasFilter = true };
         var filter = rule.Filter;
 
-        filter.Conditions[0].PropertyName = "Voltage";
-        filter.Conditions[0].Operator = FilterComparisonOperator.GreaterThanOrEqual;
-        filter.Conditions[0].Value = "230";
+        Row(filter, 0).PropertyName = "Voltage";
+        Row(filter, 0).Operator = FilterComparisonOperator.GreaterThanOrEqual;
+        Row(filter, 0).Value = "230";
 
         Assert.IsType<OgcPropertyIsGreaterThanOrEqualTo>(rule.ToRule().Filter.Predicate);
 
         filter.AddConditionCommand.Execute(null);
-        filter.Conditions[1].PropertyName = "Status";
-        filter.Conditions[1].Value = "active";
+        Row(filter, 1).PropertyName = "Status";
+        Row(filter, 1).Value = "active";
 
         Assert.IsType<OgcAnd>(rule.ToRule().Filter.Predicate);
 
@@ -74,8 +77,8 @@ public class SldRuleFilterTest
 
         Assert.True(copy.HasFilter);
         Assert.Equal(FilterConditionJoin.Any, copy.Filter.Join);
-        Assert.Equal(new[] { "Voltage", "Status" }, copy.Filter.Conditions.Select(row => row.PropertyName));
-        Assert.Equal(new[] { "230", "active" }, copy.Filter.Conditions.Select(row => row.Value));
+        Assert.Equal(new[] { "Voltage", "Status" }, copy.Filter.Items.Cast<FilterConditionViewModel>().Select(row => row.PropertyName));
+        Assert.Equal(new[] { "230", "active" }, copy.Filter.Items.Cast<FilterConditionViewModel>().Select(row => row.Value));
     }
 
     [Fact]
@@ -86,7 +89,7 @@ public class SldRuleFilterTest
 
         rule.Changed += (_, _) => changes++;
 
-        rule.Filter.Conditions[0].PropertyName = "Status";
+        Row(rule.Filter, 0).PropertyName = "Status";
         Assert.Equal(1, changes);
 
         rule.Filter.AddConditionCommand.Execute(null);
@@ -97,7 +100,7 @@ public class SldRuleFilterTest
         Assert.True(changes > before);
 
         before = changes;
-        rule.Filter.RemoveConditionCommand.Execute(rule.Filter.Conditions[1]);
+        rule.Filter.RemoveCommand.Execute(Row(rule.Filter, 1));
         Assert.True(changes > before);
     }
 
@@ -108,9 +111,10 @@ public class SldRuleFilterTest
 
         Assert.True(rule.HasFilter);
 
-        rule.Filter.RemoveConditionCommand.Execute(rule.Filter.Conditions[0]);
+        rule.Filter.RemoveCommand.Execute(Row(rule.Filter, 0));
 
-        Assert.True(Assert.Single(rule.Filter.Conditions).IsEmpty);
+        Assert.True(rule.Filter.IsEmpty);
+        Assert.Single(rule.Filter.Items);
         Assert.Null(rule.ToRule().Filter);
     }
 
@@ -122,21 +126,77 @@ public class SldRuleFilterTest
 
         Assert.True(rule.HasFilter);
         Assert.True(rule.IsAdvancedFilter);
-        Assert.True(Assert.Single(rule.Filter.Conditions).IsEmpty);
+        Assert.True(rule.Filter.IsEmpty);
+        Assert.Single(rule.Filter.Items);
 
         // saved as it was
         var kept = Assert.IsType<OgcAnd>(rule.ToRule().Filter.Predicate);
         Assert.Same(spatial, kept.Predicates[1]);
 
-        rule.Filter.Conditions[0].PropertyName = "Voltage";
-        rule.Filter.Conditions[0].Value = "400";
+        Row(rule.Filter, 0).PropertyName = "Voltage";
+        Row(rule.Filter, 0).Value = "400";
 
         Assert.False(rule.IsAdvancedFilter);
         Assert.IsType<OgcPropertyIsEqualTo>(rule.ToRule().Filter.Predicate);
     }
 
     [Fact]
-    public void View_ShowsARowPerCondition_AndTheJoinWordBeforeAllButTheFirst()
+    public void Group_IsSavedInsideTheOtherJoin_ReadBack_AndGoesWithItsLastRow()
+    {
+        var rule = new RuleViewModel { HasFilter = true };
+        var filter = rule.Filter;
+
+        Row(filter, 0).PropertyName = "Voltage";
+        Row(filter, 0).Value = "400";
+
+        filter.AddGroupCommand.Execute(null);
+
+        var group = Assert.IsType<FilterGroupViewModel>(filter.Items[1]);
+
+        // two rows to fill, joined the other way; a group holds no groups
+        Assert.Equal(2, group.Items.Count);
+        Assert.Equal(FilterConditionJoin.Any, group.Join);
+        Assert.False(group.CanHoldGroups);
+        Assert.False(group.AddGroupCommand.CanExecute(null));
+
+        // still empty: one condition, written bare
+        Assert.IsType<OgcPropertyIsEqualTo>(rule.ToRule().Filter.Predicate);
+
+        Row(group, 0).PropertyName = "Status";
+        Row(group, 0).Value = "active";
+        Row(group, 1).PropertyName = "Status";
+        Row(group, 1).Value = "planned";
+
+        var and = Assert.IsType<OgcAnd>(rule.ToRule().Filter.Predicate);
+
+        Assert.IsType<OgcOr>(and.Predicates[1]);
+        Assert.Equal($"Voltage = 400 {filter.JoinWord} (Status = active {group.JoinWord} Status = planned)", rule.FilterDescription);
+
+        var copy = rule.Clone();
+        var copied = Assert.IsType<FilterGroupViewModel>(copy.Filter.Items[1]);
+
+        Assert.False(copy.IsAdvancedFilter);
+        Assert.Equal(FilterConditionJoin.Any, copied.Join);
+        Assert.Equal(new[] { "active", "planned" }, copied.Items.Cast<FilterConditionViewModel>().Select(row => row.Value));
+
+        // a change inside the group reaches the rule
+        var changes = 0;
+        copy.Changed += (_, _) => changes++;
+        Row(copied, 0).Value = "built";
+        Assert.True(changes > 0);
+
+        // the group goes with its last row, or as a whole
+        copied.RemoveCommand.Execute(copied.Items[0]);
+        Assert.Contains(copied, copy.Filter.Items);
+        copied.RemoveCommand.Execute(copied.Items[0]);
+        Assert.DoesNotContain(copied, copy.Filter.Items);
+
+        filter.RemoveCommand.Execute(group);
+        Assert.Single(filter.Items);
+    }
+
+    [Fact]
+    public void View_ShowsRowsAndGroups_WithTheJoinWordBeforeAllButTheFirst()
     {
         var rule = Load(new OgcOr { Predicates = { Equal("Status", "active"), Equal("Status", "planned") } });
 
@@ -167,8 +227,27 @@ public class SldRuleFilterTest
             Assert.Equal(FilterConditionJoin.All, rule.Filter.Join);
             Assert.NotEqual(or, joins[1].Content);
 
+            // a group: two more rows, with the group's own word before its second row
+            Assert.Single(Buttons("filterAddGroup")).Command.Execute(null);
+            Settle(view);
+
+            var group = (FilterGroupViewModel)rule.Filter.Items[2];
+
+            Assert.Equal(8, SldEditorTipsTest.Descendants<ComboBox>(view).Count());
+            Assert.Equal(3, Buttons("filterJoin").Count(join => join.IsVisible));
+            Assert.Equal(new[] { rule.Filter.JoinWord, rule.Filter.JoinWord, group.JoinWord }, Buttons("filterJoin").Where(join => join.IsVisible).Select(join => join.Content));
+
+            // the group's own remove takes the group and its rows away
+            var removeGroup = Assert.Single(Buttons("filterRemoveGroup"));
+
+            removeGroup.Command.Execute(removeGroup.CommandParameter);
+            Settle(view);
+
+            Assert.Equal(2, rule.Filter.Items.Count);
+            Assert.Equal(4, SldEditorTipsTest.Descendants<ComboBox>(view).Count());
+
             // one row left: no word at all
-            rule.Filter.RemoveConditionCommand.Execute(rule.Filter.Conditions[0]);
+            rule.Filter.RemoveCommand.Execute(rule.Filter.Items[0]);
             Settle(view);
 
             Assert.Equal(2, SldEditorTipsTest.Descendants<ComboBox>(view).Count());
