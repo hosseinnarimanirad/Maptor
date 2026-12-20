@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text;
 
 namespace IRI.Maptor.Core.Common.Helpers;
@@ -13,55 +12,6 @@ public static class StreamHelper
 
     private const int DoubleLength = 8;
 
-
-    public static void Serialize(object value, string path)
-    {
-        BinaryFormatter formatter = new BinaryFormatter();
-
-        using (Stream fStream = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None))
-        {
-            formatter.Serialize(fStream, value);
-        }
-    }
-
-    public static object Deserialize(string path)
-    {
-        if (!System.IO.File.Exists(path))
-        {
-            throw new NotImplementedException();
-        }
-
-        BinaryFormatter formatter = new BinaryFormatter();
-
-        using (Stream fStream = File.OpenRead(path))
-        {
-            return formatter.Deserialize(fStream);
-        }
-    }
-
-    public static byte[] Serialize<T>(T structure)
-    {
-        using (System.IO.MemoryStream stream = new System.IO.MemoryStream())
-        {
-            BinaryFormatter formatter = new BinaryFormatter();
-
-            formatter.Serialize(stream, structure);
-
-            stream.Flush();
-
-            return stream.ToArray();
-        }
-    }
-
-    public static T Deserialize<T>(byte[] buffer)
-    {
-        BinaryFormatter formatter = new BinaryFormatter();
-
-        using (System.IO.MemoryStream stream = new System.IO.MemoryStream(buffer))
-        {
-            return (T)formatter.Deserialize(stream);
-        }
-    }
 
     public static byte[] StructureToByteArray<T>(T structure)
     {

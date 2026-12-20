@@ -106,13 +106,13 @@ public class Geometry_DxfTest
     }
 
     [Fact]
-    public void ReadFromFile_WithNonExistentFile_ShouldThrowFileNotFoundException()
+    public async Task ReadFromFile_WithNonExistentFile_ShouldThrowFileNotFoundException()
     {
         // Arrange
         var nonExistentPath = Path.Combine(Path.GetTempPath(), $"nonexistent_{Guid.NewGuid()}.dxf");
 
         // Act & Assert
-        Assert.ThrowsAsync<FileNotFoundException>(async () => await DxfReader.ReadFromFile(nonExistentPath, 0));
+        await Assert.ThrowsAsync<FileNotFoundException>(async () => await DxfReader.ReadFromFile(nonExistentPath, 0));
     }
 
     #endregion
@@ -259,14 +259,14 @@ public class Geometry_DxfTest
 
 
     [Fact]
-    public void SaveAsDxf_WithNullPath_ShouldThrowArgumentException()
+    public async Task SaveAsDxf_WithNullPath_ShouldThrowArgumentException()
     {
         // Arrange
         var geometry = GeometrySamples.Point;
         string? nullPath = null;
 
         // Act & Assert
-        Assert.ThrowsAsync<ArgumentException>(async () => await geometry.SaveAsDxfAsync(nullPath!));
+        await Assert.ThrowsAsync<ArgumentException>(async () => await geometry.SaveAsDxfAsync(nullPath!));
     }
 
     [Fact]

@@ -47,7 +47,7 @@ public static class CryptographyHelper
     /// <returns></returns>
     public static string GetRandomDataBase64url(uint length)
     {
-        using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider())
+        using (var rng = RandomNumberGenerator.Create())
         {
             byte[] bytes = new byte[length];
             rng.GetBytes(bytes);

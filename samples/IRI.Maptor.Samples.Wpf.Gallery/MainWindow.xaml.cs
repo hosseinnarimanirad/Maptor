@@ -5,6 +5,9 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using IRI.Maptor.Presentation.Core.Models;
+
+// Window has had a ThemeMode property (WPF's Fluent theme) since .NET 9, which hides our enum by its plain name.
+using MaptorThemeMode = IRI.Maptor.Presentation.Core.Models.ThemeMode;
 using IRI.Maptor.Presentation.Wpf.Helpers;
 using IRI.Maptor.Samples.Wpf.Gallery.Shell;
 
@@ -132,7 +135,7 @@ public partial class MainWindow : Window
     {
         _syncingTheme = true;
 
-        darkSwitch.IsOn = theme.Mode == ThemeMode.Dark;
+        darkSwitch.IsOn = theme.Mode == MaptorThemeMode.Dark;
 
         _syncingTheme = false;
     }
@@ -140,6 +143,6 @@ public partial class MainWindow : Window
     private void OnDarkToggled(object sender, RoutedEventArgs e)
     {
         if (!_syncingTheme)
-            ThemeHelper.SetMode(darkSwitch.IsOn ? ThemeMode.Dark : ThemeMode.Light);
+            ThemeHelper.SetMode(darkSwitch.IsOn ? MaptorThemeMode.Dark : MaptorThemeMode.Light);
     }
 }

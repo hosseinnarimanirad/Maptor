@@ -84,8 +84,8 @@ public static class HashAlgorithmHelper
     public static byte[] GetSha256(string inputString)
     {
         byte[] bytes = Encoding.ASCII.GetBytes(inputString);
-        SHA256Managed sha256 = new SHA256Managed();
-        return sha256.ComputeHash(bytes);
+        using (var sha256 = SHA256.Create())
+            return sha256.ComputeHash(bytes);
     }
 
     public static string CalculateHash(string input, HashAlgorithm algorithm)

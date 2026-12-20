@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Net;
+using System.Net.Http;
 using System.Windows;
 using System.Diagnostics;
 using System.Windows.Media;
@@ -162,27 +163,20 @@ public class TileServiceLayer : BaseLayer
             if (IsOffline && _mapProvider.ShouldBeConnectedToInternet())
                 return GetNotFoundImage(tile);
 
-            WiseWebClient client = new WiseWebClient(3000);
-
-            // 1401.10.27
-            // by default webClient try to get proxy from IE
-            // and it makes it very slow
+            // 1401.10.27: no proxy means none at all; looking up the system (IE) proxy makes every tile slow
             // https://stackoverflow.com/a/4420429/1468295
-            //if (proxy != null)
-            //{
-            client.Proxy = proxy;
-            //}
+            using var handler = new HttpClientHandler { Proxy = proxy, UseProxy = proxy != null };
 
-            client.Headers.Add(HttpRequestHeader.UserAgent, "App!");
+            using var client = new HttpClient(handler) { Timeout = TimeSpan.FromMilliseconds(3000) };
+
+            client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "App!");
 
             var url = _mapProvider.GetUrl(tile);
 
             if (url == null)
                 return GetNotFoundImage(tile);
 
-            //System.Diagnostics.Debug.WriteLine("Getting Tile at " + url);
-
-            var byteImage = await client.DownloadDataTaskAsync(url);
+            var byteImage = await client.GetByteArrayAsync(url);
 
             if (ImageUtility.CreateBitmapImage(byteImage) == null)
                 return GetNotFoundImage(tile);

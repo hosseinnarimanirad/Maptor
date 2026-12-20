@@ -3,7 +3,7 @@
   <PropertyGroup>
     <PackageTags>GIS;spatial;ESRI;geodatabase;PersonalGdb;mdb;ArcGIS</PackageTags>
     <Description>Reads ESRI Personal Geodatabases (.mdb) via OleDb/ACE, handling ArcGIS 10.x/11.x schema differences and ACE provider selection automatically.</Description>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>

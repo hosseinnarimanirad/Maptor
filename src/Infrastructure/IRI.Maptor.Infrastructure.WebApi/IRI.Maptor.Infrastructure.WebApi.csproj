@@ -3,7 +3,7 @@
   <PropertyGroup>
     <PackageTags>GIS;spatial;WebApi;GeoJson;datasource;REST</PackageTags>
     <Description>Loads features from an HTTP web API (JSON/GeoJSON) as a vector data source, with bounding-box filtering via query parameters, so remote feature services behave like any other layer.</Description>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>

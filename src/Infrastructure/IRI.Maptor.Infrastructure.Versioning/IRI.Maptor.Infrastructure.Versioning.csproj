@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <PackageTags>GIS;spatial;versioning;persistence;EFCore</PackageTags>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Description>EF Core persistence for the Maptor feature-level spatial versioning core: entity configurations (schema "versioning"), canonical attribute serialization, and schema-signature computation from the EF model.</Description>
   </PropertyGroup>
 

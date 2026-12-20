@@ -3,12 +3,11 @@
   <PropertyGroup>
     <PackageTags>GIS;spatial;SqlServer;SqlGeometry;SqlGeography;WKB;GeoJson;GML</PackageTags>
     <Description>Conversion helpers between SQL Server SqlGeometry/SqlGeography and the Maptor model, plus GeoJSON/GML/GPX/Shapefile interchange and bounding-box/WKB utilities.</Description>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" />
-    <PackageReference Include="System.Data.SqlClient" /> 
   </ItemGroup>
 
   <ItemGroup>

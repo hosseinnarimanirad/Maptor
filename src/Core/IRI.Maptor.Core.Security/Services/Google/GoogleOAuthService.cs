@@ -1,6 +1,7 @@
 ﻿using IRI.Maptor.Core.Common.Helpers;
 using IRI.Maptor.Core.Common.Contracts.Google;
 using System.Net;
+using System.Net.Http;
 using System.Text;
 using IRI.Maptor.Core.Common.Services;
 
@@ -19,6 +20,8 @@ namespace IRI.Maptor.Core.Security.Services.Google
 
         const string userinfoRequestURI = "https://www.googleapis.com/oauth2/v3/userinfo";
         const string tokenRequestURI = "https://www.googleapis.com/oauth2/v4/token";
+
+        private static readonly HttpClient _http = new HttpClient();
 
         public static async Task<Response<GoogleOAuthUserInfoResult>> RunOAuth2()
         {
@@ -117,56 +120,28 @@ namespace IRI.Maptor.Core.Security.Services.Google
                 );
 
             // sends the request
-            HttpWebRequest tokenRequest = (HttpWebRequest)WebRequest.Create(tokenRequestURI);
-            tokenRequest.Method = "POST";
-            tokenRequest.ContentType = "application/x-www-form-urlencoded";
-            tokenRequest.Accept = "Accept=text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
-            byte[] _byteVersion = Encoding.ASCII.GetBytes(tokenRequestBody);
-            tokenRequest.ContentLength = _byteVersion.Length;
-            Stream stream = tokenRequest.GetRequestStream();
-            await stream.WriteAsync(_byteVersion, 0, _byteVersion.Length);
-            stream.Close();
+            using var content = new StringContent(tokenRequestBody, Encoding.ASCII, "application/x-www-form-urlencoded");
 
             try
             {
-                // gets the response
-                WebResponse tokenResponse = await tokenRequest.GetResponseAsync();
-                using (StreamReader reader = new StreamReader(tokenResponse.GetResponseStream()))
-                {
-                    // reads response body
-                    string responseText = await reader.ReadToEndAsync();
-                    //output(responseText);
+                using var tokenResponse = await _http.PostAsync(tokenRequestURI, content);
 
-                    // converts to dictionary
-                    Dictionary<string, string> tokenEndpointDecoded = JsonHelper.Deserialize<Dictionary<string, string>>(responseText);
+                string responseText = await tokenResponse.Content.ReadAsStringAsync();
 
-                    string access_token = tokenEndpointDecoded["access_token"];
+                if (!tokenResponse.IsSuccessStatusCode)
+                    return ResponseFactory.CreateError<GoogleOAuthUserInfoResult>(responseText);
 
-                    return await GetUserInfo(access_token);
-                }
+                // converts to dictionary
+                Dictionary<string, string> tokenEndpointDecoded = JsonHelper.Deserialize<Dictionary<string, string>>(responseText);
+
+                string access_token = tokenEndpointDecoded["access_token"];
+
+                return await GetUserInfo(access_token);
             }
-            catch (WebException ex)
+            catch (HttpRequestException)
             {
-                if (ex.Status == WebExceptionStatus.ProtocolError)
-                {
-                    var response = ex.Response as HttpWebResponse;
-                    if (response != null)
-                    {
-                        //output("HTTP: " + response.StatusCode);
-                        using (StreamReader reader = new StreamReader(response.GetResponseStream()))
-                        {
-                            // reads response body
-                            string responseText = reader.ReadToEnd();
-
-                            return ResponseFactory.CreateError<GoogleOAuthUserInfoResult>(responseText);
-                            //output(responseText);
-                        }
-                    }
-
-                }
+                return ResponseFactory.CreateError<GoogleOAuthUserInfoResult>(string.Empty);
             }
-
-            return ResponseFactory.CreateError<GoogleOAuthUserInfoResult>(string.Empty);
         }
          
         private static async Task<Response<GoogleOAuthUserInfoResult>> GetUserInfo(string access_token)
@@ -176,25 +151,14 @@ namespace IRI.Maptor.Core.Security.Services.Google
             // builds the  request
 
             // sends the request
-            HttpWebRequest userinfoRequest = (HttpWebRequest)WebRequest.Create(userinfoRequestURI);
-            userinfoRequest.Method = "GET";
-            userinfoRequest.Headers.Add(string.Format("Authorization: Bearer {0}", access_token));
-            userinfoRequest.ContentType = "application/x-www-form-urlencoded";
-            userinfoRequest.Accept = "Accept=text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
+            using var request = new HttpRequestMessage(HttpMethod.Get, userinfoRequestURI);
+
+            request.Headers.TryAddWithoutValidation("Authorization", $"Bearer {access_token}");
 
             // gets the response
-            WebResponse userinfoResponse = await userinfoRequest.GetResponseAsync();
+            using var userinfoResponse = await _http.SendAsync(request);
 
-            string resultString = null;
-
-            using (StreamReader userinfoResponseReader = new StreamReader(userinfoResponse.GetResponseStream()))
-            {
-                // reads response body
-                //string userinfoResponseText = await userinfoResponseReader.ReadToEndAsync();
-                //output(userinfoResponseText);
-
-                resultString = await userinfoResponseReader.ReadToEndAsync();
-            }
+            string resultString = await userinfoResponse.Content.ReadAsStringAsync();
 
             try
             {

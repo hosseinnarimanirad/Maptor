@@ -29,7 +29,7 @@ public class EncryptedMessage
         {
             EncryptedMessage result = new EncryptedMessage();
 
-            RijndaelManaged rm = new RijndaelManaged();
+            using var rm = Aes.Create();
 
             var encryptedMessage = RijndaelHelper.AesEncrypt(JsonSerializer.Serialize(value), rm.Key, rm.IV);
              

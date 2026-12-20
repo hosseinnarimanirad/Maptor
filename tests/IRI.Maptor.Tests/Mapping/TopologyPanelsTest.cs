@@ -32,8 +32,23 @@ namespace IRI.Maptor.Tests.Mapping;
 
 /// <summary>The Topology tab's workspace, panels and overlay on synthetic map layers near 51° E, 35.7° N.</summary>
 [Collection(WpfCollection.Name)]
-public class TopologyPanelsTest
+public class TopologyPanelsTest : IDisposable
 {
+    // every rules panel made here is detached afterwards: a panel left subscribed to language switches would
+    // rebuild its groups when a later test switches language, on this test's ended thread
+    private readonly List<TopologyRulesPanelViewModel> _rulesPanels = new();
+
+    private TopologyRulesPanelViewModel NewRulesPanel(TopologyWorkspace workspace)
+    {
+        var panel = new TopologyRulesPanelViewModel(workspace);
+
+        _rulesPanels.Add(panel);
+
+        return panel;
+    }
+
+    public void Dispose() => _rulesPanels.ForEach(p => p.Detach());
+
     private sealed class TestMap : MapViewModelBase
     {
     }
@@ -217,7 +232,7 @@ public class TopologyPanelsTest
         Assert.False(check.CanCheck);
         Assert.Contains(TopologyMessages.Text("topology_check_noRules")!, check.Warning);
 
-        var rules = new TopologyRulesPanelViewModel(workspace);
+        var rules = NewRulesPanel(workspace);
         rules.Rules[0].IsEnabled = true;
 
         Assert.False(workspace.HasSessionChanges);
@@ -274,7 +289,7 @@ public class TopologyPanelsTest
     public void RulesPanel_ChangesLastTheSession_AndResetAllUndoesThem() => OnUiThread(() =>
     {
         var f = new Fixture();
-        var panel = new TopologyRulesPanelViewModel(f.Workspace);
+        var panel = NewRulesPanel(f.Workspace);
 
         var onRoute = panel.Rules.Single(r => r.Rule.Id == "t.onRoute");
 
@@ -301,7 +316,7 @@ public class TopologyPanelsTest
     {
         // every rule off, as a session starts: the main guide still shows them all
         var workspace = new TopologyWorkspace(new TestMap(), Rules(), StandardRuleTypes.CreateCatalog(), _ => Array.Empty<VectorLayer>());
-        var panel = new TopologyRulesPanelViewModel(workspace);
+        var panel = NewRulesPanel(workspace);
 
         // by layer in the panel: the guide is by rule all the same
         panel.IsByLayer = true;
@@ -439,7 +454,7 @@ public class TopologyPanelsTest
     public void RulesPanel_AllRules_TurnsEveryRuleOffAndOn_AndShowsTheMixedState() => OnUiThread(() =>
     {
         var f = new Fixture();
-        var panel = new TopologyRulesPanelViewModel(f.Workspace);
+        var panel = NewRulesPanel(f.Workspace);
         var changed = new List<string?>();
         panel.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
 
@@ -485,7 +500,7 @@ public class TopologyPanelsTest
                 new TopologyRule("t.routes", GeometryValidRuleType.TypeId, "Route"),
             });
         var workspace = new TopologyWorkspace(new TestMap(), ruleSet, StandardRuleTypes.CreateCatalog(), _ => Array.Empty<VectorLayer>());
-        var panel = new TopologyRulesPanelViewModel(workspace);
+        var panel = NewRulesPanel(workspace);
 
         Assert.All(panel.Rules, r => Assert.False(r.IsExpanded));
         Assert.False(panel.IsSearching);
@@ -529,7 +544,7 @@ public class TopologyPanelsTest
                 new TopologyRule("t.onRoute", PointOnLineRuleType.TypeId, "Tower", "Route"),
             });
         var workspace = new TopologyWorkspace(new TestMap(), ruleSet, StandardRuleTypes.CreateCatalog(), _ => Array.Empty<VectorLayer>());
-        var panel = new TopologyRulesPanelViewModel(workspace);
+        var panel = NewRulesPanel(workspace);
 
         // by rule
         Assert.True(panel.IsByRule);
@@ -638,7 +653,7 @@ public class TopologyPanelsTest
         var ruleSet = new TopologyRuleSet("t", 1, new[] { new TopologyLayer("Tower", GeometryType.Point), new TopologyLayer("Route", GeometryType.LineString) },
             new[] { new TopologyRule("t.onRoute", PointOnLineRuleType.TypeId, "Tower", "Route", new RuleParameters(new Dictionary<string, object> { ["distance"] = 0.5, ["nearDistance"] = 50 })) });
         var workspace = new TopologyWorkspace(map, ruleSet, StandardRuleTypes.CreateCatalog(), _ => Array.Empty<VectorLayer>());
-        var panel = new TopologyRulesPanelViewModel(workspace);
+        var panel = NewRulesPanel(workspace);
 
         var distance = panel.Rules[0].Parameters.Single(p => p.Name == "distance");
 
@@ -730,7 +745,7 @@ public class TopologyPanelsTest
 
         _ = new TopologyCheckPanelView { DataContext = new TopologyCheckPanelViewModel(f.Workspace, () => { }) };
         _ = new TopologyIssuesPanelView { DataContext = issues };
-        _ = new TopologyRulesPanelView { DataContext = new TopologyRulesPanelViewModel(f.Workspace) };
+        _ = new TopologyRulesPanelView { DataContext = NewRulesPanel(f.Workspace) };
 
         lock (cache)
             cache.Clear();
@@ -966,7 +981,7 @@ public class TopologyPanelsTest
         try
         {
             var f = new Fixture();
-            var rules = new TopologyRulesPanelViewModel(f.Workspace);
+            var rules = NewRulesPanel(f.Workspace);
             var view = new TopologyRulesPanelView { DataContext = rules };
             var window = new Window
             {

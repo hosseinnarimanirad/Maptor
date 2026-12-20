@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <PackageTags>GIS;spatial;EntityFrameworkCore;EFCore;geometry;ORM</PackageTags>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Description>Provider-neutral EF Core support for IRI.Maptor Geometry&lt;Point&gt; properties: change-tracking comparer and model-configuration helpers shared by the SQL Server (IRI.Maptor.Infrastructure.EfCore.SqlServer) and PostgreSQL (IRI.Maptor.Infrastructure.EfCore.PostgreSql) provider plugins.</Description>
   </PropertyGroup>
 

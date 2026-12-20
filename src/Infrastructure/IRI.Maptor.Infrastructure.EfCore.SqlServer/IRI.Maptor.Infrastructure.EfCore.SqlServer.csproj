@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <PackageTags>GIS;spatial;EntityFrameworkCore;EFCore;SqlServer;geometry;ORM</PackageTags>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Description>EF Core SQL Server support for materializing geometry/geography columns directly into IRI.Maptor Geometry&lt;Point&gt;, replacing NetTopologySuite. Reusable across desktop (WPF) and service applications.</Description>
   </PropertyGroup>
 

@@ -400,6 +400,12 @@ public sealed class TopologyRulesPanelViewModel : Notifier
         LocalizationManager.Instance.LanguageChanged += Load;
     }
 
+    /// <summary>
+    /// Stops following language switches. The applications keep one panel for their whole run and need not call it;
+    /// a panel dropped earlier calls it, or the next switch rebuilds its groups on a thread that may have ended.
+    /// </summary>
+    public void Detach() => LocalizationManager.Instance.LanguageChanged -= Load;
+
     public string Header => TopologyMessages.Format("topology_rules_header", _workspace.RuleSet.Key, _workspace.RuleSet.Version);
 
     /// <summary>Every rule, in the rule set's order; <see cref="Groups"/> is what the panel lists.</summary>

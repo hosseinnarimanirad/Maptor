@@ -13,7 +13,7 @@ dotnet add package IRI.Maptor.Core.Security
 
 ## Features
 
-- AES/Rijndael symmetric encryption: `RijndaelHelper.AesEncrypt`/`AesDecrypt` with explicit key/IV, plus password-based `Encrypt`/`Decrypt`
+- AES symmetric encryption: `RijndaelHelper.AesEncrypt`/`AesDecrypt` with explicit key/IV
 - RSA public-key cryptography: `CryptoRSAHelper` with `RsaEncrypt`/`RsaDecrypt`, key-pair generation in XML (`GenerateKeysInXml`) and PEM (`GenerateKeysInPem`), and key-format conversion helpers
 - `RSACryptoServiceProviderExtension` — load public/private keys from DER blobs and PEM strings
 - Key containers: `RsaKeys` (XML key pair) and `RsaMessage`/`EncryptedMessage` envelopes

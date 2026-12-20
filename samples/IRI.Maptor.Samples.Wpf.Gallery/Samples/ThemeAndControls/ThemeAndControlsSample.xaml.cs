@@ -6,6 +6,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using IRI.Maptor.Presentation.Core.Models;
+// WPF 9 added System.Windows.ThemeMode (its Fluent theme); this file means ours.
+using ThemeMode = IRI.Maptor.Presentation.Core.Models.ThemeMode;
 using IRI.Maptor.Presentation.Wpf.ViewModels;
 using IRI.Maptor.Presentation.Wpf.Helpers;
 using IRI.Maptor.Presentation.Wpf.Models;

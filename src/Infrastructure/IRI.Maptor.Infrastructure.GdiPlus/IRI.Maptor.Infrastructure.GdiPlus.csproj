@@ -3,7 +3,7 @@
   <PropertyGroup>
     <PackageTags>GIS;spatial;GdiPlus;raster;GeoTIFF;worldfile;image-processing;remote-sensing</PackageTags>
     <Description>GDI+/System.Drawing bridge: georeferenced raster I/O (GeoTIFF, world files), digital image processing (image matrices, spatial-domain enhancement, template matching), and remote-sensing helpers.</Description>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
   </PropertyGroup>
 

@@ -7,7 +7,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <PackageTags>GIS;spatial;WPF;map;MapViewer;symbology;cartography;tiles</PackageTags>
     <Description>The WPF map UI library: the central MapViewer control, MVVM building blocks, layer types (feature, raster, grid, group), cartographic rendering and symbology, tile-service providers, map markers, converters/behaviors, and Excel/Word export helpers.</Description>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -52,8 +52,6 @@
     <PackageReference Include="Microsoft.Data.SqlClient" />
     <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" />
     <PackageReference Include="Stateless" />
-    <PackageReference Include="System.Data.SqlClient" />
-    <PackageReference Include="System.Drawing.Common" />
     <PackageReference Include="WriteableBitmapEx" />
     <PackageReference Include="MahApps.Metro" />
     <PackageReference Include="MahApps.Metro.IconPacks.Modern" />
