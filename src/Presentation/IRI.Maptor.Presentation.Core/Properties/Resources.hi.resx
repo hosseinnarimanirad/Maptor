@@ -5869,4 +5869,7 @@
   <data name="sldEditor_tip_filter_both" xml:space="preserve">
     <value>दोनों शर्तें पूरी होनी चाहिए</value>
   </data>
+  <data name="versioning_error_serverOutdated" xml:space="preserve">
+    <value>सर्वर में अभी यह सुविधा नहीं है: वह इस एप्लिकेशन से पुराना है। व्यवस्थापक से सर्वर अपडेट करने को कहें।</value>
+  </data>
 </root>

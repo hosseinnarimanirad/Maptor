@@ -5869,4 +5869,7 @@
   <data name="sldEditor_tip_filter_both" xml:space="preserve">
     <value>Hər iki şərt ödənməlidir</value>
   </data>
+  <data name="versioning_error_serverOutdated" xml:space="preserve">
+    <value>Server hələ bu funksiyanı dəstəkləmir: onun versiyası bu tətbiqdən köhnədir. Administratordan serveri yeniləməsini xahiş edin.</value>
+  </data>
 </root>

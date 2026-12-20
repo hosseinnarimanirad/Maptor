@@ -5869,4 +5869,7 @@
   <data name="sldEditor_tip_filter_both" xml:space="preserve">
     <value>Her iki koşul da sağlanmalı</value>
   </data>
+  <data name="versioning_error_serverOutdated" xml:space="preserve">
+    <value>Sunucuda bu özellik henüz yok: sunucu bu uygulamadan daha eski. Yöneticiden sunucuyu güncellemesini isteyin.</value>
+  </data>
 </root>

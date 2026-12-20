@@ -5869,4 +5869,7 @@
   <data name="sldEditor_tip_filter_both" xml:space="preserve">
     <value>يجب تحقق الشرطين معًا</value>
   </data>
+  <data name="versioning_error_serverOutdated" xml:space="preserve">
+    <value>الخادم لا يدعم هذه الميزة بعد، لأن إصداره أقدم من هذا التطبيق. اطلب من المسؤول تحديث الخادم.</value>
+  </data>
 </root>

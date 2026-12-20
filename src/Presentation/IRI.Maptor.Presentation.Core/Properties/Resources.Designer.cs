@@ -17215,6 +17215,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The server does not have this feature yet: it is older than this application. Ask the administrator to update the server.
+        /// </summary>
+        public static string versioning_error_serverOutdated {
+            get {
+                return ResourceManager.GetString("versioning_error_serverOutdated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to All statuses.
         /// </summary>
         public static string versioning_sessions_allStatuses {

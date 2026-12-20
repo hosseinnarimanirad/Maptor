@@ -5869,4 +5869,7 @@
   <data name="sldEditor_tip_filter_both" xml:space="preserve">
     <value>Deben cumplirse ambas condiciones</value>
   </data>
+  <data name="versioning_error_serverOutdated" xml:space="preserve">
+    <value>El servidor todavía no tiene esta función: es más antiguo que esta aplicación. Pida al administrador que actualice el servidor.</value>
+  </data>
 </root>

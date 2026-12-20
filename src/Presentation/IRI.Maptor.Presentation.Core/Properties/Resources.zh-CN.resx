@@ -5869,4 +5869,7 @@
   <data name="sldEditor_tip_filter_both" xml:space="preserve">
     <value>两个条件都必须满足</value>
   </data>
+  <data name="versioning_error_serverOutdated" xml:space="preserve">
+    <value>服务器尚不支持此功能：其版本比本应用旧。请联系管理员更新服务器。</value>
+  </data>
 </root>

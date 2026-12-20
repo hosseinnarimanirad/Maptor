@@ -71,7 +71,11 @@ public class MyEditsViewModel : Notifier
         };
         _selectedChangeType = ChangeTypes[0];
 
-        Edits.CollectionChanged += (_, _) => RaisePropertyChanged(nameof(IsEmpty));
+        Edits.CollectionChanged += (_, _) =>
+        {
+            RaisePropertyChanged(nameof(IsEmpty));
+            RaisePropertyChanged(nameof(ShowEmpty));
+        };
     }
 
     /// <summary>False when the application gave no way to load the list: the tab is hidden.</summary>
@@ -119,6 +123,17 @@ public class MyEditsViewModel : Notifier
 
     public bool IsEmpty => Edits.Count == 0;
 
+    private bool _loadFailed;
+
+    /// <summary>"No edits match these filters" only after a load that worked: after a failure the message said why.</summary>
+    public bool ShowEmpty => IsEmpty && !_loadFailed;
+
+    private void SetLoadFailed(bool value)
+    {
+        _loadFailed = value;
+        RaisePropertyChanged(nameof(ShowEmpty));
+    }
+
     private void SetFilter<T>(ref T field, T value, string propertyName) where T : class
     {
         if (value is null || ReferenceEquals(field, value))
@@ -136,6 +151,8 @@ public class MyEditsViewModel : Notifier
     {
         if (_functions.LoadEditsAsync is null)
             return;
+
+        SetLoadFailed(false);
 
         try
         {
@@ -170,6 +187,8 @@ public class MyEditsViewModel : Notifier
         }
         catch (Exception ex)
         {
+            Edits.Clear();
+            SetLoadFailed(true);
             _functions.ShowMessage(ex.Message);
         }
     }

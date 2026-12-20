@@ -6020,4 +6020,7 @@
   <data name="sldEditor_filter_removeCondition" xml:space="preserve">
     <value>Remove condition</value>
   </data>
+  <data name="versioning_error_serverOutdated" xml:space="preserve">
+    <value>The server does not have this feature yet: it is older than this application. Ask the administrator to update the server.</value>
+  </data>
 </root>

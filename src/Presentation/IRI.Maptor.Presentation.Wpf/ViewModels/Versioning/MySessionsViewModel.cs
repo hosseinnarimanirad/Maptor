@@ -67,7 +67,11 @@ public class MySessionsViewModel : Notifier
 
         RefreshCommand = new RelayCommand(_ => _ = RefreshAsync(), _ => !IsBusy);
 
-        Sessions.CollectionChanged += (_, _) => RaisePropertyChanged(nameof(IsEmpty));
+        Sessions.CollectionChanged += (_, _) =>
+        {
+            RaisePropertyChanged(nameof(IsEmpty));
+            RaisePropertyChanged(nameof(ShowSessionsEmpty));
+        };
 
         Edits = new MyEditsViewModel(functions);
         Edits.FilterChanged += (_, _) => _ = RefreshAsync();
@@ -98,8 +102,32 @@ public class MySessionsViewModel : Notifier
 
             _selectedTabIndex = value;
             RaisePropertyChanged();
+            RaisePropertyChanged(nameof(IsSessionsTabSelected));
+            RaisePropertyChanged(nameof(IsEditsTabSelected));
 
             _ = RefreshAsync();
+        }
+    }
+
+    /// <summary>The view switch in the toolbar (two segments); the same as <see cref="SelectedTabIndex"/> 0.</summary>
+    public bool IsSessionsTabSelected
+    {
+        get => SelectedTabIndex == 0;
+        set
+        {
+            if (value)
+                SelectedTabIndex = 0;
+        }
+    }
+
+    /// <summary>The view switch in the toolbar (two segments); the same as <see cref="SelectedTabIndex"/> 1.</summary>
+    public bool IsEditsTabSelected
+    {
+        get => SelectedTabIndex == 1;
+        set
+        {
+            if (value)
+                SelectedTabIndex = 1;
         }
     }
 
@@ -126,6 +154,11 @@ public class MySessionsViewModel : Notifier
     public ObservableCollection<MySessionProposalRowViewModel> Proposals { get; } = new();
 
     public bool IsEmpty => Sessions.Count == 0;
+
+    private bool _sessionsLoadFailed;
+
+    /// <summary>The "no sessions" text only after a load that worked: after a failure the message said why.</summary>
+    public bool ShowSessionsEmpty => IsEmpty && !_sessionsLoadFailed;
 
     private MySessionRowViewModel? _selectedSession;
     public MySessionRowViewModel? SelectedSession
@@ -218,6 +251,7 @@ public class MySessionsViewModel : Notifier
 
         IsBusy = true;
         _isRefreshing = true;
+        _sessionsLoadFailed = false;
 
         try
         {
@@ -235,12 +269,15 @@ public class MySessionsViewModel : Notifier
         }
         catch (Exception ex)
         {
+            Sessions.Clear();
+            _sessionsLoadFailed = true;
             _functions.ShowMessage(ex.Message);
         }
         finally
         {
             _isRefreshing = false;
             IsBusy = false;
+            RaisePropertyChanged(nameof(ShowSessionsEmpty));
         }
 
         await LoadProposalsAsync();

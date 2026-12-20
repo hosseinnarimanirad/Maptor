@@ -5869,4 +5869,7 @@
   <data name="sldEditor_tip_filter_both" xml:space="preserve">
     <value>Երկու պայմանն էլ պետք է կատարվեն</value>
   </data>
+  <data name="versioning_error_serverOutdated" xml:space="preserve">
+    <value>Սերվերը դեռ չունի այս հնարավորությունը. այն ավելի հին է, քան այս հավելվածը։ Խնդրեք ադմինիստրատորին թարմացնել սերվերը։</value>
+  </data>
 </root>

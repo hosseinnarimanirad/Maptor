@@ -5869,4 +5869,7 @@
   <data name="sldEditor_tip_filter_both" xml:space="preserve">
     <value>دەبێت هەردوو مەرج بێنە دی</value>
   </data>
+  <data name="versioning_error_serverOutdated" xml:space="preserve">
+    <value>ڕاژەکار هێشتا ئەم تایبەتمەندییەی نییە، چونکە وەشانەکەی لەم بەرنامەیە کۆنترە. داوا لە بەڕێوەبەر بکە ڕاژەکار نوێ بکاتەوە.</value>
+  </data>
 </root>

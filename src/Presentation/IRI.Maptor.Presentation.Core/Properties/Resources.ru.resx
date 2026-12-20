@@ -5869,4 +5869,7 @@
   <data name="sldEditor_tip_filter_both" xml:space="preserve">
     <value>Должны выполняться оба условия</value>
   </data>
+  <data name="versioning_error_serverOutdated" xml:space="preserve">
+    <value>На сервере пока нет этой функции: он старше этого приложения. Попросите администратора обновить сервер.</value>
+  </data>
 </root>
