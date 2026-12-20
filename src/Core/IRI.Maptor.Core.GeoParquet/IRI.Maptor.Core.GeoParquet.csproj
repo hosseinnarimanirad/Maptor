@@ -15,6 +15,8 @@
 
   <ItemGroup>
     <PackageReference Include="Parquet.Net" />
+    <!-- only to raise Parquet.Net's Snappier above its known vulnerability (see Directory.Packages.props) -->
+    <PackageReference Include="Snappier" />
   </ItemGroup>
 
   <ItemGroup>
