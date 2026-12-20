@@ -28,6 +28,9 @@ public class TimelineFunctions
 
     /// <summary>(old, new) in WebMercator — wire to the presenter's RequestShowGeometryComparison.</summary>
     public Action<Geometry<Point>?, Geometry<Point>?>? ShowGeometryComparison { get; set; }
+
+    /// <summary>The user clicks a feature on the map (usually <see cref="VersionedFeaturePick.PickAsync"/>); null hides "Pick on map".</summary>
+    public Func<Task<(Guid LayerKey, long FeatureId)?>>? PickFeatureAsync { get; set; }
 }
 
 /// <summary>
@@ -45,6 +48,7 @@ public class FeatureTimelineViewModel : Notifier
         _functions = functions;
 
         LoadCommand = new RelayCommand(_ => _ = LoadAsync(), _ => !IsBusy);
+        PickCommand = new RelayCommand(_ => _ = PickAsync(), _ => !IsBusy && CanPick);
         ShowOnMapCommand = new RelayCommand(p => ShowOnMap(p as TimelineRowViewModel));
     }
 
@@ -98,6 +102,27 @@ public class FeatureTimelineViewModel : Notifier
 
     public RelayCommand LoadCommand { get; }
 
+    /// <summary>"Pick on map": the feature the user clicks, instead of typing its id.</summary>
+    public RelayCommand PickCommand { get; }
+
+    public bool CanPick => _functions.PickFeatureAsync is not null;
+
+    private async Task PickAsync()
+    {
+        if (_functions.PickFeatureAsync is null)
+            return;
+
+        var picked = await _functions.PickFeatureAsync();
+
+        if (picked is not { } target)
+        {
+            _functions.ShowMessage(LocalizationManager.Instance["versioning_timeline_pickNothing"]);
+            return;
+        }
+
+        await LoadForAsync(target.LayerKey, target.FeatureId);
+    }
+
     public RelayCommand ShowOnMapCommand { get; }
 
     public async Task InitializeAsync()
@@ -138,7 +163,7 @@ public class FeatureTimelineViewModel : Notifier
 
     public async Task LoadAsync()
     {
-        if (SelectedLayer is null || !long.TryParse(FeatureIdText, out var featureId))
+        if (SelectedLayer is null || !Versioning.FeatureIdText.TryParse(this.FeatureIdText, out var featureId))
         {
             _functions.ShowMessage(LocalizationManager.Instance["versioning_timeline_featureIdInvalid"]);
             return;

@@ -5872,4 +5872,13 @@
   <data name="versioning_error_serverOutdated" xml:space="preserve">
     <value>सर्वर में अभी यह सुविधा नहीं है: वह इस एप्लिकेशन से पुराना है। व्यवस्थापक से सर्वर अपडेट करने को कहें।</value>
   </data>
+  <data name="versioning_timeline_pick" xml:space="preserve">
+    <value>मानचित्र पर चुनें</value>
+  </data>
+  <data name="versioning_timeline_pickTooltip" xml:space="preserve">
+    <value>इतिहास देखने के लिए मानचित्र पर संस्करणित परत की किसी वस्तु पर क्लिक करें</value>
+  </data>
+  <data name="versioning_timeline_pickNothing" xml:space="preserve">
+    <value>जहाँ आपने क्लिक किया वहाँ किसी संस्करणित परत की वस्तु नहीं मिली।</value>
+  </data>
 </root>

@@ -5872,4 +5872,13 @@
   <data name="versioning_error_serverOutdated" xml:space="preserve">
     <value>服务器尚不支持此功能：其版本比本应用旧。请联系管理员更新服务器。</value>
   </data>
+  <data name="versioning_timeline_pick" xml:space="preserve">
+    <value>在地图上选取</value>
+  </data>
+  <data name="versioning_timeline_pickTooltip" xml:space="preserve">
+    <value>在地图上单击版本化图层的要素以查看其历史</value>
+  </data>
+  <data name="versioning_timeline_pickNothing" xml:space="preserve">
+    <value>在您单击的位置未找到版本化图层的要素。</value>
+  </data>
 </root>

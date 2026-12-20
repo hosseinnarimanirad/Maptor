@@ -5872,4 +5872,13 @@
   <data name="versioning_error_serverOutdated" xml:space="preserve">
     <value>Սերվերը դեռ չունի այս հնարավորությունը. այն ավելի հին է, քան այս հավելվածը։ Խնդրեք ադմինիստրատորին թարմացնել սերվերը։</value>
   </data>
+  <data name="versioning_timeline_pick" xml:space="preserve">
+    <value>Ընտրել քարտեզի վրա</value>
+  </data>
+  <data name="versioning_timeline_pickTooltip" xml:space="preserve">
+    <value>Պատմությունը տեսնելու համար սեղմեք քարտեզի վրա տարբերակավորված շերտի օբյեկտի վրա</value>
+  </data>
+  <data name="versioning_timeline_pickNothing" xml:space="preserve">
+    <value>Ձեր սեղմած տեղում տարբերակավորված շերտի օբյեկտ չի գտնվել։</value>
+  </data>
 </root>

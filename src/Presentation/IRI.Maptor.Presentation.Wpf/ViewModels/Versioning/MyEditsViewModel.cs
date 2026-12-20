@@ -163,7 +163,7 @@ public class MyEditsViewModel : Notifier
             if (!string.IsNullOrWhiteSpace(FeatureIdText))
             {
                 // something that is not an id matches no feature
-                if (!long.TryParse(FeatureIdText.Trim(), out var typed))
+                if (!Versioning.FeatureIdText.TryParse(FeatureIdText, out var typed))
                 {
                     Edits.Clear();
                     return;

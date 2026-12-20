@@ -5872,4 +5872,13 @@
   <data name="versioning_error_serverOutdated" xml:space="preserve">
     <value>سرور میں ابھی یہ سہولت نہیں ہے کیونکہ اس کا ورژن اس ایپلیکیشن سے پرانا ہے۔ منتظم سے سرور اپ ڈیٹ کرنے کو کہیں۔</value>
   </data>
+  <data name="versioning_timeline_pick" xml:space="preserve">
+    <value>نقشے پر منتخب کریں</value>
+  </data>
+  <data name="versioning_timeline_pickTooltip" xml:space="preserve">
+    <value>تاریخچہ دیکھنے کے لیے نقشے پر ورژن والی تہہ کی کسی عارضے پر کلک کریں</value>
+  </data>
+  <data name="versioning_timeline_pickNothing" xml:space="preserve">
+    <value>جہاں آپ نے کلک کیا وہاں ورژن والی تہہ کا کوئی عارضہ نہیں ملا۔</value>
+  </data>
 </root>

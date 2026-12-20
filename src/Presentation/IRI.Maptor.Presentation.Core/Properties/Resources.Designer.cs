@@ -17224,6 +17224,33 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pick on map.
+        /// </summary>
+        public static string versioning_timeline_pick {
+            get {
+                return ResourceManager.GetString("versioning_timeline_pick", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No feature of a versioned layer was found where you clicked.
+        /// </summary>
+        public static string versioning_timeline_pickNothing {
+            get {
+                return ResourceManager.GetString("versioning_timeline_pickNothing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click a feature of a versioned layer on the map to see its history.
+        /// </summary>
+        public static string versioning_timeline_pickTooltip {
+            get {
+                return ResourceManager.GetString("versioning_timeline_pickTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to All statuses.
         /// </summary>
         public static string versioning_sessions_allStatuses {

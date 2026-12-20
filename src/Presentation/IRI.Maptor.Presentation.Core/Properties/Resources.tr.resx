@@ -5872,4 +5872,13 @@
   <data name="versioning_error_serverOutdated" xml:space="preserve">
     <value>Sunucuda bu özellik henüz yok: sunucu bu uygulamadan daha eski. Yöneticiden sunucuyu güncellemesini isteyin.</value>
   </data>
+  <data name="versioning_timeline_pick" xml:space="preserve">
+    <value>Haritada seç</value>
+  </data>
+  <data name="versioning_timeline_pickTooltip" xml:space="preserve">
+    <value>Geçmişini görmek için haritada sürümlü bir katmanın nesnesine tıklayın</value>
+  </data>
+  <data name="versioning_timeline_pickNothing" xml:space="preserve">
+    <value>Tıkladığınız yerde sürümlü bir katmana ait nesne bulunamadı.</value>
+  </data>
 </root>

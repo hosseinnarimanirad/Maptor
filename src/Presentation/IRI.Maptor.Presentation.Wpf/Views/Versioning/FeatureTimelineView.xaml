@@ -58,6 +58,18 @@
                         </StackPanel>
                     </Button>
 
+                    <!--no id to type: the user clicks the feature on the map (the window does not block the map)-->
+                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="8,0,0,0"
+                            Command="{Binding PickCommand}"
+                            ToolTip="{Binding [versioning_timeline_pickTooltip], Source={StaticResource Localization}}"
+                            Visibility="{Binding CanPick, Converter={StaticResource boolToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}" Kind="CursorDefaultClickOutline"/>
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}"
+                                       Text="{Binding [versioning_timeline_pick], Source={StaticResource Localization}}"/>
+                        </StackPanel>
+                    </Button>
+
                     <mah:ProgressRing Width="16" Height="16" Margin="12,0,0,0" IsActive="{Binding IsBusy}"/>
                 </StackPanel>
 
@@ -144,7 +156,7 @@
                               ItemsSource="{Binding AttributeRows}" SelectionMode="Single">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{Binding [versioning_compare_field], Source={StaticResource Localization}}" Binding="{Binding Name}" Width="Auto"/>
-                            <DataGridTextColumn Binding="{Binding Value}" Width="*"/>
+                            <DataGridTextColumn Header="{Binding [identify_value], Source={StaticResource Localization}}" Binding="{Binding Value}" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>

@@ -6023,4 +6023,13 @@
   <data name="versioning_error_serverOutdated" xml:space="preserve">
     <value>The server does not have this feature yet: it is older than this application. Ask the administrator to update the server.</value>
   </data>
+  <data name="versioning_timeline_pick" xml:space="preserve">
+    <value>Pick on map</value>
+  </data>
+  <data name="versioning_timeline_pickTooltip" xml:space="preserve">
+    <value>Click a feature of a versioned layer on the map to see its history</value>
+  </data>
+  <data name="versioning_timeline_pickNothing" xml:space="preserve">
+    <value>No feature of a versioned layer was found where you clicked.</value>
+  </data>
 </root>

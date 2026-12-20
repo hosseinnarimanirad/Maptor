@@ -5872,4 +5872,13 @@
   <data name="versioning_error_serverOutdated" xml:space="preserve">
     <value>O servidor ainda não tem esta função: é mais antigo do que esta aplicação. Peça ao administrador para atualizar o servidor.</value>
   </data>
+  <data name="versioning_timeline_pick" xml:space="preserve">
+    <value>Escolher no mapa</value>
+  </data>
+  <data name="versioning_timeline_pickTooltip" xml:space="preserve">
+    <value>Clique numa feição de uma camada versionada no mapa para ver o seu histórico</value>
+  </data>
+  <data name="versioning_timeline_pickNothing" xml:space="preserve">
+    <value>Não foi encontrada nenhuma feição de uma camada versionada onde clicou.</value>
+  </data>
 </root>

@@ -5872,4 +5872,13 @@
   <data name="versioning_error_serverOutdated" xml:space="preserve">
     <value>ڕاژەکار هێشتا ئەم تایبەتمەندییەی نییە، چونکە وەشانەکەی لەم بەرنامەیە کۆنترە. داوا لە بەڕێوەبەر بکە ڕاژەکار نوێ بکاتەوە.</value>
   </data>
+  <data name="versioning_timeline_pick" xml:space="preserve">
+    <value>هەڵبژاردن لەسەر نەخشە</value>
+  </data>
+  <data name="versioning_timeline_pickTooltip" xml:space="preserve">
+    <value>بۆ بینینی مێژوو، لەسەر نەخشە کلیک لە تایبەتمەندییەکی چینێکی وەشاندار بکە</value>
+  </data>
+  <data name="versioning_timeline_pickNothing" xml:space="preserve">
+    <value>لەو شوێنەی کلیکت کرد هیچ تایبەتمەندییەکی چینی وەشاندار نەدۆزرایەوە.</value>
+  </data>
 </root>

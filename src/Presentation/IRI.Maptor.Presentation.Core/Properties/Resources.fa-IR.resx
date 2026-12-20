@@ -5931,4 +5931,13 @@
   <data name="versioning_error_serverOutdated" xml:space="preserve">
     <value>سرور هنوز این امکان را ندارد، چون نسخه‌اش از این برنامه قدیمی‌تر است. از مدیر سامانه بخواهید سرور را به‌روز کند.</value>
   </data>
+  <data name="versioning_timeline_pick" xml:space="preserve">
+    <value>انتخاب روی نقشه</value>
+  </data>
+  <data name="versioning_timeline_pickTooltip" xml:space="preserve">
+    <value>برای دیدن تاریخچه، روی عارضه‌ای از یک لایه نسخه‌بند در نقشه کلیک کنید</value>
+  </data>
+  <data name="versioning_timeline_pickNothing" xml:space="preserve">
+    <value>جایی که کلیک کردید عارضه‌ای از لایه‌های نسخه‌بند پیدا نشد.</value>
+  </data>
 </root>

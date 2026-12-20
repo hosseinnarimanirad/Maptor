@@ -520,7 +520,17 @@
                                   SelectionMode="Single"
                                   CanUserSortColumns="False"
                                   CanUserReorderColumns="False"
-                                  HorizontalScrollBarVisibility="Disabled">
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  CopyingRowClipboardContent="OnAttributeRowCopying"
+                                  PreviewMouseRightButtonDown="OnAttributeGridRightButtonDown">
+                            <!--Ctrl+C or Copy: the value only (an id goes straight into a feature-id box)-->
+                            <DataGrid.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Command="ApplicationCommands.Copy"
+                                              CommandTarget="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                              Header="{Binding [cmd_contextMenu_copy], Source={StaticResource Localization}}"/>
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="{Binding [identify_attribute], Source={StaticResource Localization}}"
                                                     Binding="{Binding DisplayName}"

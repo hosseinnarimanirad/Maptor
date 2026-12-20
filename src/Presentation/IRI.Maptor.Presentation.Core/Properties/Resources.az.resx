@@ -5872,4 +5872,13 @@
   <data name="versioning_error_serverOutdated" xml:space="preserve">
     <value>Server hələ bu funksiyanı dəstəkləmir: onun versiyası bu tətbiqdən köhnədir. Administratordan serveri yeniləməsini xahiş edin.</value>
   </data>
+  <data name="versioning_timeline_pick" xml:space="preserve">
+    <value>Xəritədə seç</value>
+  </data>
+  <data name="versioning_timeline_pickTooltip" xml:space="preserve">
+    <value>Tarixçəsini görmək üçün xəritədə versiyalı laydan bir obyektə klikləyin</value>
+  </data>
+  <data name="versioning_timeline_pickNothing" xml:space="preserve">
+    <value>Kliklədiyiniz yerdə versiyalı laydan obyekt tapılmadı.</value>
+  </data>
 </root>

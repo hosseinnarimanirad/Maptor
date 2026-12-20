@@ -5872,4 +5872,13 @@
   <data name="versioning_error_serverOutdated" xml:space="preserve">
     <value>Le serveur ne propose pas encore cette fonction : il est plus ancien que cette application. Demandez à l'administrateur de mettre à jour le serveur.</value>
   </data>
+  <data name="versioning_timeline_pick" xml:space="preserve">
+    <value>Choisir sur la carte</value>
+  </data>
+  <data name="versioning_timeline_pickTooltip" xml:space="preserve">
+    <value>Cliquez sur une entité d'une couche versionnée sur la carte pour voir son historique</value>
+  </data>
+  <data name="versioning_timeline_pickNothing" xml:space="preserve">
+    <value>Aucune entité d'une couche versionnée n'a été trouvée à l'endroit cliqué.</value>
+  </data>
 </root>
