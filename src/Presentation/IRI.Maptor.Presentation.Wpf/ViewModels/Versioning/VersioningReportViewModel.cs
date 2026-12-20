@@ -43,27 +43,45 @@ public sealed class VersioningReportChoice
     public int? EditorUserId { get; }
 }
 
-/// <summary>One figure of the totals strip.</summary>
+/// <summary>One figure of the totals: a label and a number; a zero is drawn faint so the figures that count stand out.</summary>
 public sealed class VersioningReportFigure
 {
-    public VersioningReportFigure(string label, string value)
+    public VersioningReportFigure(string label, string value, bool isZero = false)
     {
         Label = label;
         Value = value;
+        IsZero = isZero;
     }
 
     public string Label { get; }
 
     public string Value { get; }
+
+    public bool IsZero { get; }
+}
+
+/// <summary>The figures of one column group (volume, change type, what changed, outcome, time), shown as one card.</summary>
+public sealed class VersioningReportFigureGroup
+{
+    public VersioningReportFigureGroup(string title, IReadOnlyList<VersioningReportFigure> figures)
+    {
+        Title = title;
+        Figures = figures;
+    }
+
+    public string Title { get; }
+
+    public IReadOnlyList<VersioningReportFigure> Figures { get; }
 }
 
 public sealed class VersioningReportColumn
 {
-    public VersioningReportColumn(string header, string path, Func<VersioningReportRowDto, object?> value)
+    public VersioningReportColumn(string header, string path, Func<VersioningReportRowDto, object?> value, string? group = null)
     {
         Header = header;
         Path = path;
         Value = value;
+        Group = group;
     }
 
     public string Header { get; }
@@ -72,6 +90,19 @@ public sealed class VersioningReportColumn
     public string Path { get; }
 
     public Func<VersioningReportRowDto, object?> Value { get; }
+
+    /// <summary>The title of the column's group; null for the name column.</summary>
+    public string? Group { get; }
+
+    /// <summary>The number as the report shows it: hours to one decimal, "—" when there is none.</summary>
+    public string Format(VersioningReportRowDto row) => Value(row) switch
+    {
+        null => "—",
+        double hours => hours.ToString("0.#", System.Globalization.CultureInfo.CurrentCulture),
+        var other => Convert.ToString(other, System.Globalization.CultureInfo.CurrentCulture) ?? "—",
+    };
+
+    public bool IsZero(VersioningReportRowDto row) => Value(row) is int count && count == 0;
 }
 
 /// <summary>
@@ -85,24 +116,32 @@ public static class VersioningReportColumns
     {
         static string Text(string key) => LocalizationManager.Instance[key];
 
+        var volume = Text("versioning_report_groupVolume");
+        var changeType = Text("versioning_report_groupChangeType");
+        var whatChanged = Text("versioning_report_groupWhatChanged");
+        var outcome = Text("versioning_report_groupOutcome");
+        var time = Text("versioning_report_groupTime");
+
         return new List<VersioningReportColumn>
         {
             new(Text(nameHeaderKey), nameof(VersioningReportRowDto.Name), r => r.Name),
-            new(Text("versioning_report_colSessions"), nameof(VersioningReportRowDto.Sessions), r => r.Sessions),
-            new(Text("versioning_review_colCount"), nameof(VersioningReportRowDto.Proposals), r => r.Proposals),
-            new(Text("versioning_report_colFeatures"), nameof(VersioningReportRowDto.Features), r => r.Features),
-            new(Text("versioning_changeType_create"), nameof(VersioningReportRowDto.Creates), r => r.Creates),
-            new(Text("versioning_changeType_update"), nameof(VersioningReportRowDto.Updates), r => r.Updates),
-            new(Text("versioning_changeType_delete"), nameof(VersioningReportRowDto.Deletes), r => r.Deletes),
-            new(Text("versioning_report_colAttributeOnly"), nameof(VersioningReportRowDto.AttributeOnly), r => r.AttributeOnly),
-            new(Text("versioning_report_colGeometryOnly"), nameof(VersioningReportRowDto.GeometryOnly), r => r.GeometryOnly),
-            new(Text("versioning_report_colBoth"), nameof(VersioningReportRowDto.AttributeAndGeometry), r => r.AttributeAndGeometry),
-            new(Text("versioning_sessions_colWaiting"), nameof(VersioningReportRowDto.Waiting), r => r.Waiting),
-            new(Text("versioning_status_committed"), nameof(VersioningReportRowDto.Committed), r => r.Committed),
-            new(Text("versioning_status_rejected"), nameof(VersioningReportRowDto.Rejected), r => r.Rejected),
-            new(Text("versioning_status_withdrawn"), nameof(VersioningReportRowDto.Withdrawn), r => r.Withdrawn),
-            new(Text("versioning_report_colReturned"), nameof(VersioningReportRowDto.Returned), r => r.Returned),
-            new(Text("versioning_report_colAverageWait"), nameof(VersioningReportRowDto.AverageWaitHours), r => r.AverageWaitHours),
+            new(Text("versioning_report_colSessions"), nameof(VersioningReportRowDto.Sessions), r => r.Sessions, volume),
+            new(Text("versioning_review_colCount"), nameof(VersioningReportRowDto.Proposals), r => r.Proposals, volume),
+            new(Text("versioning_report_colFeatures"), nameof(VersioningReportRowDto.Features), r => r.Features, volume),
+            new(Text("versioning_changeType_create"), nameof(VersioningReportRowDto.Creates), r => r.Creates, changeType),
+            new(Text("versioning_changeType_update"), nameof(VersioningReportRowDto.Updates), r => r.Updates, changeType),
+            new(Text("versioning_changeType_delete"), nameof(VersioningReportRowDto.Deletes), r => r.Deletes, changeType),
+            new(Text("versioning_report_colAttributeOnly"), nameof(VersioningReportRowDto.AttributeOnly), r => r.AttributeOnly, whatChanged),
+            new(Text("versioning_report_colGeometryOnly"), nameof(VersioningReportRowDto.GeometryOnly), r => r.GeometryOnly, whatChanged),
+            new(Text("versioning_report_colBoth"), nameof(VersioningReportRowDto.AttributeAndGeometry), r => r.AttributeAndGeometry, whatChanged),
+            new(Text("versioning_sessions_colWaiting"), nameof(VersioningReportRowDto.Waiting), r => r.Waiting, outcome),
+            new(Text("versioning_status_committed"), nameof(VersioningReportRowDto.Committed), r => r.Committed, outcome),
+            new(Text("versioning_status_rejected"), nameof(VersioningReportRowDto.Rejected), r => r.Rejected, outcome),
+            new(Text("versioning_status_withdrawn"), nameof(VersioningReportRowDto.Withdrawn), r => r.Withdrawn, outcome),
+            new(Text("versioning_report_colReturned"), nameof(VersioningReportRowDto.Returned), r => r.Returned, outcome),
+            // rounded: 3.4666… hours reads as 3.5
+            new(Text("versioning_report_colAverageWait"), nameof(VersioningReportRowDto.AverageWaitHours),
+                r => r.AverageWaitHours is { } hours ? Math.Round(hours, 1) : null, time),
         };
     }
 }
@@ -171,14 +210,37 @@ public class VersioningReportViewModel : Notifier
 
     public ObservableCollection<VersioningReportFigure> Totals { get; } = new();
 
+    /// <summary>The same figures as <see cref="Totals"/>, one card per column group.</summary>
+    public ObservableCollection<VersioningReportFigureGroup> TotalGroups { get; } = new();
+
     public bool IsEmpty => _report.Total.Proposals == 0;
 
     private int _selectedTabIndex;
-    /// <summary>0 = by editor, 1 = by layer; the export writes the tab that is open.</summary>
+    /// <summary>0 = by editor, 1 = by layer; the export writes the grouping that is shown.</summary>
     public int SelectedTabIndex
     {
         get => _selectedTabIndex;
-        set { _selectedTabIndex = value; RaisePropertyChanged(); }
+        set
+        {
+            _selectedTabIndex = value;
+            RaisePropertyChanged();
+            RaisePropertyChanged(nameof(IsByEditorSelected));
+            RaisePropertyChanged(nameof(IsByLayerSelected));
+        }
+    }
+
+    /// <summary>The grouping switch in the toolbar (two segments); the same as <see cref="SelectedTabIndex"/> 0.</summary>
+    public bool IsByEditorSelected
+    {
+        get => SelectedTabIndex == 0;
+        set { if (value) SelectedTabIndex = 0; }
+    }
+
+    /// <summary>The grouping switch in the toolbar; the same as <see cref="SelectedTabIndex"/> 1.</summary>
+    public bool IsByLayerSelected
+    {
+        get => SelectedTabIndex == 1;
+        set { if (value) SelectedTabIndex = 1; }
     }
 
     public bool CanExport => _functions.AskSavePathAsync is not null;
@@ -237,8 +299,17 @@ public class VersioningReportViewModel : Notifier
             Fill(ByLayer, _report.ByLayer);
 
             Totals.Clear();
-            foreach (var column in VersioningReportColumns.For(EditorHeaderKey).Skip(1))
-                Totals.Add(new VersioningReportFigure(column.Header, Convert.ToString(column.Value(_report.Total)) ?? "—"));
+            TotalGroups.Clear();
+
+            foreach (var group in VersioningReportColumns.For(EditorHeaderKey).Skip(1).GroupBy(c => c.Group))
+            {
+                var figures = group.Select(c => new VersioningReportFigure(c.Header, c.Format(_report.Total), c.IsZero(_report.Total))).ToList();
+
+                foreach (var figure in figures)
+                    Totals.Add(figure);
+
+                TotalGroups.Add(new VersioningReportFigureGroup(group.Key ?? string.Empty, figures));
+            }
 
             UpdateEditorChoices();
 

@@ -17197,6 +17197,51 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Volume.
+        /// </summary>
+        public static string versioning_report_groupVolume {
+            get {
+                return ResourceManager.GetString("versioning_report_groupVolume", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change type.
+        /// </summary>
+        public static string versioning_report_groupChangeType {
+            get {
+                return ResourceManager.GetString("versioning_report_groupChangeType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What changed.
+        /// </summary>
+        public static string versioning_report_groupWhatChanged {
+            get {
+                return ResourceManager.GetString("versioning_report_groupWhatChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outcome.
+        /// </summary>
+        public static string versioning_report_groupOutcome {
+            get {
+                return ResourceManager.GetString("versioning_report_groupOutcome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time.
+        /// </summary>
+        public static string versioning_report_groupTime {
+            get {
+                return ResourceManager.GetString("versioning_report_groupTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Nothing was submitted in this period..
         /// </summary>
         public static string versioning_report_empty {

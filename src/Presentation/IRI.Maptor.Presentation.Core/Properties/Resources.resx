@@ -6035,4 +6035,19 @@
   <data name="identify_copyId" xml:space="preserve">
     <value>Copy Id</value>
   </data>
+  <data name="versioning_report_groupVolume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="versioning_report_groupChangeType" xml:space="preserve">
+    <value>Change type</value>
+  </data>
+  <data name="versioning_report_groupWhatChanged" xml:space="preserve">
+    <value>What changed</value>
+  </data>
+  <data name="versioning_report_groupOutcome" xml:space="preserve">
+    <value>Outcome</value>
+  </data>
+  <data name="versioning_report_groupTime" xml:space="preserve">
+    <value>Time</value>
+  </data>
 </root>

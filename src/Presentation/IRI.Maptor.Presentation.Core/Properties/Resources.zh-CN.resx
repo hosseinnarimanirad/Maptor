@@ -5884,4 +5884,19 @@
   <data name="identify_copyId" xml:space="preserve">
     <value>复制 Id</value>
   </data>
+  <data name="versioning_report_groupVolume" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="versioning_report_groupChangeType" xml:space="preserve">
+    <value>更改类型</value>
+  </data>
+  <data name="versioning_report_groupWhatChanged" xml:space="preserve">
+    <value>更改内容</value>
+  </data>
+  <data name="versioning_report_groupOutcome" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="versioning_report_groupTime" xml:space="preserve">
+    <value>时间</value>
+  </data>
 </root>

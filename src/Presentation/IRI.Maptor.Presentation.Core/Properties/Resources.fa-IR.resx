@@ -5943,4 +5943,19 @@
   <data name="identify_copyId" xml:space="preserve">
     <value>رونوشت شناسه</value>
   </data>
+  <data name="versioning_report_groupVolume" xml:space="preserve">
+    <value>حجم کار</value>
+  </data>
+  <data name="versioning_report_groupChangeType" xml:space="preserve">
+    <value>نوع تغییر</value>
+  </data>
+  <data name="versioning_report_groupWhatChanged" xml:space="preserve">
+    <value>چه چیزی تغییر کرد</value>
+  </data>
+  <data name="versioning_report_groupOutcome" xml:space="preserve">
+    <value>نتیجه</value>
+  </data>
+  <data name="versioning_report_groupTime" xml:space="preserve">
+    <value>زمان</value>
+  </data>
 </root>

@@ -5884,4 +5884,19 @@
   <data name="identify_copyId" xml:space="preserve">
     <value>Копировать Id</value>
   </data>
+  <data name="versioning_report_groupVolume" xml:space="preserve">
+    <value>Объём</value>
+  </data>
+  <data name="versioning_report_groupChangeType" xml:space="preserve">
+    <value>Тип изменения</value>
+  </data>
+  <data name="versioning_report_groupWhatChanged" xml:space="preserve">
+    <value>Что изменилось</value>
+  </data>
+  <data name="versioning_report_groupOutcome" xml:space="preserve">
+    <value>Итог</value>
+  </data>
+  <data name="versioning_report_groupTime" xml:space="preserve">
+    <value>Время</value>
+  </data>
 </root>

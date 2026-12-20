@@ -5884,4 +5884,19 @@
   <data name="identify_copyId" xml:space="preserve">
     <value>لەبەرگرتنەوەی ناسنامە</value>
   </data>
+  <data name="versioning_report_groupVolume" xml:space="preserve">
+    <value>قەبارە</value>
+  </data>
+  <data name="versioning_report_groupChangeType" xml:space="preserve">
+    <value>جۆری گۆڕانکاری</value>
+  </data>
+  <data name="versioning_report_groupWhatChanged" xml:space="preserve">
+    <value>چی گۆڕا</value>
+  </data>
+  <data name="versioning_report_groupOutcome" xml:space="preserve">
+    <value>ئەنجام</value>
+  </data>
+  <data name="versioning_report_groupTime" xml:space="preserve">
+    <value>کات</value>
+  </data>
 </root>

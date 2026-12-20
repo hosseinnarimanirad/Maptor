@@ -5884,4 +5884,19 @@
   <data name="identify_copyId" xml:space="preserve">
     <value>Պատճենել Id-ն</value>
   </data>
+  <data name="versioning_report_groupVolume" xml:space="preserve">
+    <value>Ծավալ</value>
+  </data>
+  <data name="versioning_report_groupChangeType" xml:space="preserve">
+    <value>Փոփոխության տեսակ</value>
+  </data>
+  <data name="versioning_report_groupWhatChanged" xml:space="preserve">
+    <value>Ինչ է փոխվել</value>
+  </data>
+  <data name="versioning_report_groupOutcome" xml:space="preserve">
+    <value>Արդյունք</value>
+  </data>
+  <data name="versioning_report_groupTime" xml:space="preserve">
+    <value>Ժամանակ</value>
+  </data>
 </root>

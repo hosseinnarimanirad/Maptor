@@ -27,37 +27,11 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <!-- filters -->
+            <!-- the grouping switch, filters, and the export at the end of the row -->
             <Border Grid.Row="0" Style="{StaticResource IRI.Maptor.Styles.Border.Toolbar}" CornerRadius="4,4,0,0">
-                <StackPanel Orientation="Horizontal">
-                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
-                            Command="{Binding RefreshCommand}">
-                        <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}" Kind="Refresh"/>
-                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}"
-                                       Text="{Binding [versioning_review_refresh], Source={StaticResource Localization}}"/>
-                        </StackPanel>
-                    </Button>
-
-                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="12,0,4,0" VerticalAlignment="Center"
-                               Text="{Binding [versioning_sessions_period], Source={StaticResource Localization}, StringFormat='{}{0}:'}"/>
-                    <ComboBox Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" Width="140" Margin="0,0,12,0"
-                              ItemsSource="{Binding Periods}" SelectedItem="{Binding SelectedPeriod}"
-                              DisplayMemberPath="Label"/>
-
-                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="0,0,4,0" VerticalAlignment="Center"
-                               Text="{Binding [versioning_review_colLayer], Source={StaticResource Localization}, StringFormat='{}{0}:'}"/>
-                    <ComboBox Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" Width="200" Margin="0,0,12,0"
-                              ItemsSource="{Binding Layers}" SelectedItem="{Binding SelectedLayer}"
-                              DisplayMemberPath="Label"/>
-
-                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="0,0,4,0" VerticalAlignment="Center"
-                               Text="{Binding [versioning_report_editor], Source={StaticResource Localization}, StringFormat='{}{0}:'}"/>
-                    <ComboBox Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" Width="200" Margin="0,0,12,0"
-                              ItemsSource="{Binding Editors}" SelectedItem="{Binding SelectedEditor}"
-                              DisplayMemberPath="Label"/>
-
-                    <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+                <DockPanel LastChildFill="False">
+                    <Button DockPanel.Dock="Right"
+                            Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
                             Command="{Binding ExportCommand}"
                             Visibility="{Binding CanExport, Converter={StaticResource boolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
@@ -67,45 +41,96 @@
                         </StackPanel>
                     </Button>
 
-                    <mah:ProgressRing Width="16" Height="16" Margin="12,0,0,0" IsActive="{Binding IsBusy}"/>
-                </StackPanel>
-            </Border>
+                    <Border DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.Border.SegmentTrack}" Margin="0,0,12,0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Style="{StaticResource IRI.Maptor.Styles.RadioButton.Segment}" GroupName="versioningReportView"
+                                         IsChecked="{Binding IsByEditorSelected}"
+                                         Content="{Binding [versioning_report_byEditor], Source={StaticResource Localization}}"/>
+                            <RadioButton Style="{StaticResource IRI.Maptor.Styles.RadioButton.Segment}" GroupName="versioningReportView"
+                                         IsChecked="{Binding IsByLayerSelected}"
+                                         Content="{Binding [versioning_report_byLayer], Source={StaticResource Localization}}"/>
+                        </StackPanel>
+                    </Border>
 
-            <!-- totals of what the filters select -->
-            <Border Grid.Row="1" Style="{StaticResource IRI.Maptor.Styles.Border.Card}" Margin="4"
-                    Visibility="{Binding IsEmpty, Converter={StaticResource boolToInverseVisibilityConverter}}">
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal.Bold}" Margin="4,0,12,0" VerticalAlignment="Center"
-                               Text="{Binding [versioning_report_total], Source={StaticResource Localization}}"/>
-                    <ItemsControl ItemsSource="{Binding Totals}">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel Orientation="Horizontal"/>
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <StackPanel Orientation="Horizontal" Margin="0,2,16,2">
-                                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Text="{Binding Label, StringFormat='{}{0}:'}"/>
-                                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Normal.Bold}" Margin="4,0,0,0" Text="{Binding Value}"/>
-                                </StackPanel>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                    <Button DockPanel.Dock="Left"
+                            Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
+                            Command="{Binding RefreshCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}" Kind="Refresh"/>
+                            <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}"
+                                       Text="{Binding [versioning_review_refresh], Source={StaticResource Localization}}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <TextBlock DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="12,0,4,0" VerticalAlignment="Center"
+                               Text="{Binding [versioning_sessions_period], Source={StaticResource Localization}, StringFormat='{}{0}:'}"/>
+                    <ComboBox DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" Width="130" Margin="0,0,12,0"
+                              ItemsSource="{Binding Periods}" SelectedItem="{Binding SelectedPeriod}"
+                              DisplayMemberPath="Label"/>
+
+                    <TextBlock DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="0,0,4,0" VerticalAlignment="Center"
+                               Text="{Binding [versioning_review_colLayer], Source={StaticResource Localization}, StringFormat='{}{0}:'}"/>
+                    <ComboBox DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" Width="170" Margin="0,0,12,0"
+                              ItemsSource="{Binding Layers}" SelectedItem="{Binding SelectedLayer}"
+                              DisplayMemberPath="Label"/>
+
+                    <TextBlock DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Margin="0,0,4,0" VerticalAlignment="Center"
+                               Text="{Binding [versioning_report_editor], Source={StaticResource Localization}, StringFormat='{}{0}:'}"/>
+                    <ComboBox DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.ComboBox.Normal}" Width="170" Margin="0,0,12,0"
+                              ItemsSource="{Binding Editors}" SelectedItem="{Binding SelectedEditor}"
+                              DisplayMemberPath="Label"/>
+
+                    <mah:ProgressRing DockPanel.Dock="Left" Width="16" Height="16" IsActive="{Binding IsBusy}"/>
                 </DockPanel>
             </Border>
 
+            <!-- totals of what the filters select: one card per column group, zeros faint -->
+            <ItemsControl Grid.Row="1" Margin="4,4,4,0" ItemsSource="{Binding TotalGroups}"
+                          Visibility="{Binding IsEmpty, Converter={StaticResource boolToInverseVisibilityConverter}}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource IRI.Maptor.Styles.Border.Card}" Padding="8,4" VerticalAlignment="Stretch">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Text="{Binding Title}"/>
+                                <ItemsControl ItemsSource="{Binding Figures}" Margin="0,2,0,0">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel x:Name="figure" Margin="0,0,16,0" MinWidth="48">
+                                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Title}" Margin="0" Text="{Binding Value}"/>
+                                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}" Text="{Binding Label}"/>
+                                            </StackPanel>
+                                            <DataTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding IsZero}" Value="True">
+                                                    <Setter TargetName="figure" Property="Opacity" Value="0.45"/>
+                                                </DataTrigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
             <!-- the two groupings; their columns are built in code-behind from VersioningReportColumns -->
-            <Grid Grid.Row="2">
-                <TabControl Style="{StaticResource IRI.Maptor.Styles.TabControl}" SelectedIndex="{Binding SelectedTabIndex}"
-                            Visibility="{Binding IsEmpty, Converter={StaticResource boolToInverseVisibilityConverter}}">
-                    <TabItem Header="{Binding [versioning_report_byEditor], Source={StaticResource Localization}}">
-                        <DataGrid x:Name="editorGrid" Style="{StaticResource IRI.Maptor.Styles.DataGrid.ReadOnly}" ItemsSource="{Binding ByEditor}"/>
-                    </TabItem>
-                    <TabItem Header="{Binding [versioning_report_byLayer], Source={StaticResource Localization}}">
-                        <DataGrid x:Name="layerGrid" Style="{StaticResource IRI.Maptor.Styles.DataGrid.ReadOnly}" ItemsSource="{Binding ByLayer}"/>
-                    </TabItem>
-                </TabControl>
+            <Grid Grid.Row="2" Margin="0,4,0,0">
+                <Grid Visibility="{Binding IsEmpty, Converter={StaticResource boolToInverseVisibilityConverter}}">
+                    <DataGrid x:Name="editorGrid" Style="{StaticResource IRI.Maptor.Styles.DataGrid.ReadOnly}" ItemsSource="{Binding ByEditor}"
+                              Visibility="{Binding IsByEditorSelected, Converter={StaticResource boolToVisibilityConverter}}"/>
+                    <DataGrid x:Name="layerGrid" Style="{StaticResource IRI.Maptor.Styles.DataGrid.ReadOnly}" ItemsSource="{Binding ByLayer}"
+                              Visibility="{Binding IsByLayerSelected, Converter={StaticResource boolToVisibilityConverter}}"/>
+                </Grid>
 
                 <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.EmptyState}"
                            Text="{Binding [versioning_report_empty], Source={StaticResource Localization}}"

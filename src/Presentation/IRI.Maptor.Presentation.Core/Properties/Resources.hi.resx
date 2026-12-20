@@ -5884,4 +5884,19 @@
   <data name="identify_copyId" xml:space="preserve">
     <value>Id कॉपी करें</value>
   </data>
+  <data name="versioning_report_groupVolume" xml:space="preserve">
+    <value>मात्रा</value>
+  </data>
+  <data name="versioning_report_groupChangeType" xml:space="preserve">
+    <value>परिवर्तन का प्रकार</value>
+  </data>
+  <data name="versioning_report_groupWhatChanged" xml:space="preserve">
+    <value>क्या बदला</value>
+  </data>
+  <data name="versioning_report_groupOutcome" xml:space="preserve">
+    <value>परिणाम</value>
+  </data>
+  <data name="versioning_report_groupTime" xml:space="preserve">
+    <value>समय</value>
+  </data>
 </root>

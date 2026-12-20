@@ -5884,4 +5884,19 @@
   <data name="identify_copyId" xml:space="preserve">
     <value>نسخ المعرّف</value>
   </data>
+  <data name="versioning_report_groupVolume" xml:space="preserve">
+    <value>الحجم</value>
+  </data>
+  <data name="versioning_report_groupChangeType" xml:space="preserve">
+    <value>نوع التغيير</value>
+  </data>
+  <data name="versioning_report_groupWhatChanged" xml:space="preserve">
+    <value>ما الذي تغيّر</value>
+  </data>
+  <data name="versioning_report_groupOutcome" xml:space="preserve">
+    <value>النتيجة</value>
+  </data>
+  <data name="versioning_report_groupTime" xml:space="preserve">
+    <value>الوقت</value>
+  </data>
 </root>

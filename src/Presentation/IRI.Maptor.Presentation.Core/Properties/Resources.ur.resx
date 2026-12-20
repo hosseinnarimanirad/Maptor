@@ -5884,4 +5884,19 @@
   <data name="identify_copyId" xml:space="preserve">
     <value>شناخت کاپی کریں</value>
   </data>
+  <data name="versioning_report_groupVolume" xml:space="preserve">
+    <value>حجم</value>
+  </data>
+  <data name="versioning_report_groupChangeType" xml:space="preserve">
+    <value>تبدیلی کی قسم</value>
+  </data>
+  <data name="versioning_report_groupWhatChanged" xml:space="preserve">
+    <value>کیا بدلا</value>
+  </data>
+  <data name="versioning_report_groupOutcome" xml:space="preserve">
+    <value>نتیجہ</value>
+  </data>
+  <data name="versioning_report_groupTime" xml:space="preserve">
+    <value>وقت</value>
+  </data>
 </root>

@@ -5884,4 +5884,19 @@
   <data name="identify_copyId" xml:space="preserve">
     <value>Copia Id</value>
   </data>
+  <data name="versioning_report_groupVolume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="versioning_report_groupChangeType" xml:space="preserve">
+    <value>Tipo di modifica</value>
+  </data>
+  <data name="versioning_report_groupWhatChanged" xml:space="preserve">
+    <value>Cosa è cambiato</value>
+  </data>
+  <data name="versioning_report_groupOutcome" xml:space="preserve">
+    <value>Esito</value>
+  </data>
+  <data name="versioning_report_groupTime" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
 </root>
