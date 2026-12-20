@@ -42,18 +42,9 @@
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal" Margin="2,4">
-                        <iconPacks:PackIconMaterial x:Name="icon" Width="16" Height="16" VerticalAlignment="Center" Kind="FileOutline"/>
+                        <iconPacks:PackIconMaterial Width="16" Height="16" VerticalAlignment="Center" Kind="{Binding Icon}"/>
                         <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
-                    <DataTemplate.Triggers>
-                        <DataTrigger Binding="{Binding Kind}" Value="Inbox"><Setter TargetName="icon" Property="Kind" Value="InboxArrowDownOutline"/></DataTrigger>
-                        <DataTrigger Binding="{Binding Kind}" Value="MyPending"><Setter TargetName="icon" Property="Kind" Value="TimerSandEmpty"/></DataTrigger>
-                        <DataTrigger Binding="{Binding Kind}" Value="MySessions"><Setter TargetName="icon" Property="Kind" Value="ClipboardTextClockOutline"/></DataTrigger>
-                        <DataTrigger Binding="{Binding Kind}" Value="Review"><Setter TargetName="icon" Property="Kind" Value="ClipboardCheckOutline"/></DataTrigger>
-                        <DataTrigger Binding="{Binding Kind}" Value="Approval"><Setter TargetName="icon" Property="Kind" Value="CheckDecagramOutline"/></DataTrigger>
-                        <DataTrigger Binding="{Binding Kind}" Value="History"><Setter TargetName="icon" Property="Kind" Value="History"/></DataTrigger>
-                        <DataTrigger Binding="{Binding Kind}" Value="Reports"><Setter TargetName="icon" Property="Kind" Value="ChartBoxOutline"/></DataTrigger>
-                    </DataTemplate.Triggers>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>

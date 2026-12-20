@@ -134,6 +134,18 @@ public class MyEditsViewModel : Notifier
         RaisePropertyChanged(nameof(ShowEmpty));
     }
 
+    /// <summary>Selects the "waiting" status filter without loading; the caller loads.</summary>
+    internal void SelectWaitingQuietly()
+    {
+        var waiting = Outcomes.FirstOrDefault(o => o.Outcome == MyEditOutcome.Waiting);
+
+        if (waiting is null || ReferenceEquals(_selectedOutcome, waiting))
+            return;
+
+        _selectedOutcome = waiting;
+        RaisePropertyChanged(nameof(SelectedOutcome));
+    }
+
     private void SetFilter<T>(ref T field, T value, string propertyName) where T : class
     {
         if (value is null || ReferenceEquals(field, value))

@@ -43,3 +43,10 @@ public enum EditorFacingStatus : byte
     Rejected = 4,
     Withdrawn = 5,
 }
+
+/// <summary>Whether an editor's proposal still waits for someone (a reviewer or an approver): not committed, rejected or withdrawn.</summary>
+public static class EditorFacingStatusExtensions
+{
+    public static bool IsWaiting(this EditorFacingStatus status)
+        => status is EditorFacingStatus.PendingReview or EditorFacingStatus.InCompetition or EditorFacingStatus.UnderReview;
+}

@@ -32,6 +32,14 @@ public partial class VersioningWorkspaceWindow : MetroWindow
         return shown;
     }
 
+    /// <summary>Brings the window to the front on "My edits", showing the edits that still wait; false when it has no such page.</summary>
+    public bool ShowMyWaitingEdits()
+    {
+        var shown = ViewModel.ShowMyWaitingEdits();
+        BringToFront();
+        return shown;
+    }
+
     public Task ShowFeatureHistoryAsync(Guid layerKey, long featureId)
     {
         BringToFront();

@@ -46,6 +46,9 @@ public class MySessionsFunctions
     public Func<string, Task<bool>>? ConfirmAsync { get; set; }
 
     public Action<string> ShowMessage { get; set; } = _ => { };
+
+    /// <summary>Called after every refresh (a withdraw refreshes too), e.g. to count the waiting edits again.</summary>
+    public Action? Changed { get; set; }
 }
 
 /// <summary>
@@ -229,7 +232,36 @@ public class MySessionsViewModel : Notifier
         await RefreshAsync();
     }
 
+    /// <summary>The "All edits" view with only the edits that still wait (the application's My edits button).</summary>
+    public async Task ShowWaitingEditsAsync()
+    {
+        if (!Edits.IsAvailable)
+        {
+            await RefreshAsync();
+            return;
+        }
+
+        Edits.SelectWaitingQuietly();
+
+        if (SelectedTabIndex == 1)
+            await RefreshAsync();
+        else
+            SelectedTabIndex = 1;   // loads
+    }
+
     public async Task RefreshAsync()
+    {
+        try
+        {
+            await RefreshCoreAsync();
+        }
+        finally
+        {
+            _functions.Changed?.Invoke();
+        }
+    }
+
+    private async Task RefreshCoreAsync()
     {
         if (SelectedTabIndex == 1)
         {

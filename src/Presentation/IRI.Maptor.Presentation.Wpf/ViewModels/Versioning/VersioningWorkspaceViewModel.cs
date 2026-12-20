@@ -39,6 +39,9 @@ public class VersioningPageViewModel : Notifier
 
     public VersioningPageKind Kind { get; }
 
+    /// <summary>The page's icon, the same as on the ribbon button that opens it.</summary>
+    public MahApps.Metro.IconPacks.PackIconMaterialKind Icon => VersioningPageIcons.For(Kind);
+
     public string Title { get; }
 
     /// <summary>The page's view model, e.g. a <see cref="ReviewQueueViewModel"/>.</summary>
@@ -169,6 +172,23 @@ public class VersioningWorkspaceViewModel : Notifier
         SelectedPage = page;
 
         await timeline.LoadForAsync(layerKey, featureId);
+    }
+
+    /// <summary>
+    /// Shows "My edits" on its "All edits" view filtered to the edits that still wait (the application's My edits
+    /// button). False when the window has no such page.
+    /// </summary>
+    public bool ShowMyWaitingEdits()
+    {
+        if (Find(VersioningPageKind.MySessions) is not { } page || page.Content is not MySessionsViewModel mySessions)
+            return false;
+
+        page.MarkLoaded();
+        SelectedPage = page;
+
+        _ = mySessions.ShowWaitingEditsAsync();
+
+        return true;
     }
 
     private VersioningPageViewModel? Find(VersioningPageKind kind) => Pages.FirstOrDefault(p => p.Kind == kind);
