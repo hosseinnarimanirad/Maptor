@@ -5881,4 +5881,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>Tıkladığınız yerde sürümlü bir katmana ait nesne bulunamadı.</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>Id'yi kopyala</value>
+  </data>
 </root>

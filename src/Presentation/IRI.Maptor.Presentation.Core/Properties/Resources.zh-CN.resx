@@ -5881,4 +5881,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>在您单击的位置未找到版本化图层的要素。</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>复制 Id</value>
+  </data>
 </root>

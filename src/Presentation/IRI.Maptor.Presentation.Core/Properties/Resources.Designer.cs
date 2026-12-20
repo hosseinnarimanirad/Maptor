@@ -4318,6 +4318,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copy Id.
+        /// </summary>
+        public static string identify_copyId {
+            get {
+                return ResourceManager.GetString("identify_copyId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Features found.
         /// </summary>
         public static string identify_featuresFound {

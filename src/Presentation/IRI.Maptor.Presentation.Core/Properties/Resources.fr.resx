@@ -5881,4 +5881,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>Aucune entité d'une couche versionnée n'a été trouvée à l'endroit cliqué.</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>Copier l'Id</value>
+  </data>
 </root>

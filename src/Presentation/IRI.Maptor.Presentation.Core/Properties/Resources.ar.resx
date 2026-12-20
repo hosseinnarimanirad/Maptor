@@ -5881,4 +5881,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>لم يُعثر على معلم من طبقة ذات إصدارات في الموضع الذي نقرت عليه.</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>نسخ المعرّف</value>
+  </data>
 </root>

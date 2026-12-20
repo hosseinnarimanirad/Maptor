@@ -5881,4 +5881,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>لەو شوێنەی کلیکت کرد هیچ تایبەتمەندییەکی چینی وەشاندار نەدۆزرایەوە.</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>لەبەرگرتنەوەی ناسنامە</value>
+  </data>
 </root>

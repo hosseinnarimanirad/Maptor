@@ -5881,4 +5881,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>В месте щелчка не найден объект версионного слоя.</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>Копировать Id</value>
+  </data>
 </root>

@@ -5940,4 +5940,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>جایی که کلیک کردید عارضه‌ای از لایه‌های نسخه‌بند پیدا نشد.</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>رونوشت شناسه</value>
+  </data>
 </root>

@@ -44,6 +44,7 @@ public class IdentifyResultsViewModel : Notifier
         PanToCommand = new RelayCommand(_ => PanToSelection(), _ => SelectedNode is not null);
 
         CopyAttributesCommand = new RelayCommand(_ => CopySelectedAttributes(), _ => SelectedFeature is not null);
+        CopyIdCommand = new RelayCommand(_ => CopySelectedId(), _ => SelectedFeature is { Drawing: null });
 
         ShowInAttributeTableCommand = new RelayCommand(async _ => await ShowSelectionInAttributeTableAsync(), _ => CanShowInAttributeTable);
 
@@ -416,6 +417,9 @@ public class IdentifyResultsViewModel : Notifier
 
     public ICommand CopyAttributesCommand { get; }
 
+    /// <summary>Copies the selected feature's id, plain digits (toolbar button, the tree's right-click and Ctrl+C).</summary>
+    public ICommand CopyIdCommand { get; }
+
     public ICommand ShowInAttributeTableCommand { get; }
 
     /// <summary>A data layer's feature or layer node is selected (a drawing has no attribute table).</summary>
@@ -495,20 +499,33 @@ public class IdentifyResultsViewModel : Notifier
             RequestPanTo?.Invoke(features);
     }
 
-    private void CopySelectedAttributes()
+    private void CopySelectedId()
     {
-        if (SelectedFeature is null)
+        if (SelectedFeature is not { Drawing: null } feature)
             return;
 
+        CopyToClipboard(feature.Id.ToString(System.Globalization.CultureInfo.InvariantCulture));
+    }
+
+    private static void CopyToClipboard(string text)
+    {
         try
         {
-            ClipboardHelper.CopyText(BuildAttributesText(SelectedFeature));
+            ClipboardHelper.CopyText(text);
         }
         catch (Exception)
         {
             // the clipboard is a shared OS resource and can be locked by another process;
             // a failed copy is not worth an error dialog
         }
+    }
+
+    private void CopySelectedAttributes()
+    {
+        if (SelectedFeature is null)
+            return;
+
+        CopyToClipboard(BuildAttributesText(SelectedFeature));
     }
 
     /// <summary>Tab-separated "name ⇥ value" lines, one per displayed attribute, ready for a spreadsheet.</summary>
@@ -520,7 +537,7 @@ public class IdentifyResultsViewModel : Notifier
         {
             builder.Append(row.DisplayName);
             builder.Append('\t');
-            builder.AppendLine(row.IsNull ? string.Empty : row.DisplayText);
+            builder.AppendLine(row.CopyText);
         }
 
         return builder.ToString();

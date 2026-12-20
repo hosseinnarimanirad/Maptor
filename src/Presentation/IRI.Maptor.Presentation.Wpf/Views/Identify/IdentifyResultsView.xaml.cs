@@ -1,6 +1,7 @@
 using System.Windows.Controls;
 using System.Windows.Input;
 
+using IRI.Maptor.Presentation.Wpf.Models.Identify;
 using IRI.Maptor.Presentation.Wpf.ViewModels.Identify;
 
 namespace IRI.Maptor.Presentation.Wpf.Controls.Identify;
@@ -29,26 +30,45 @@ public partial class IdentifyResultsView : UserControl
         return true;
     }
 
-    /// <summary>Copying an attribute row (Ctrl+C or the row menu) copies its value only, not "name ⇥ value".</summary>
+    /// <summary>Copying an attribute row (Ctrl+C or the row menu) copies its value only, a number without formatting.</summary>
     private void OnAttributeRowCopying(object sender, DataGridRowClipboardEventArgs e)
     {
-        if (e.ClipboardRowContent.Count > 1)
-            e.ClipboardRowContent.RemoveRange(0, e.ClipboardRowContent.Count - 1);
+        if (e.Item is not IdentifyAttributeRow row || e.ClipboardRowContent.Count == 0)
+            return;
+
+        var column = e.ClipboardRowContent[e.ClipboardRowContent.Count - 1].Column;
+
+        e.ClipboardRowContent.Clear();
+        e.ClipboardRowContent.Add(new DataGridClipboardCellContent(row, column, row.CopyText));
     }
 
-    /// <summary>A right-click selects the row under the pointer, so the row menu's Copy copies that row.</summary>
-    private void OnAttributeGridRightButtonDown(object sender, MouseButtonEventArgs e)
+    /// <summary>A right-click selects the row (grid) or node (tree) under the pointer, so its menu acts on that one.</summary>
+    private void OnRightButtonDownSelectRow(object sender, MouseButtonEventArgs e)
     {
         var element = e.OriginalSource as System.Windows.DependencyObject;
 
-        while (element is not null and not DataGridRow)
+        while (element is not null and not DataGridRow and not TreeViewItem)
             element = System.Windows.Media.VisualTreeHelper.GetParent(element);
 
-        if (element is DataGridRow row)
+        switch (element)
         {
-            row.IsSelected = true;
-            row.Focus();
+            case DataGridRow row:
+                row.IsSelected = true;
+                row.Focus();
+                break;
+
+            case TreeViewItem item:
+                item.IsSelected = true;
+                item.Focus();
+                break;
         }
+    }
+
+    /// <summary>The tree's menu has only "Copy Id": it opens on a feature, not on a layer or a drawing.</summary>
+    private void OnTreeContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        if (ViewModel?.CopyIdCommand.CanExecute(null) != true)
+            e.Handled = true;
     }
 
     /// <summary>Double-clicking a feature row zooms to it; layer rows keep the default expand/collapse.</summary>

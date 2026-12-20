@@ -5881,4 +5881,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>Kliklədiyiniz yerdə versiyalı laydan obyekt tapılmadı.</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>İdentifikatoru kopyala</value>
+  </data>
 </root>

@@ -5881,4 +5881,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>जहाँ आपने क्लिक किया वहाँ किसी संस्करणित परत की वस्तु नहीं मिली।</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>Id कॉपी करें</value>
+  </data>
 </root>

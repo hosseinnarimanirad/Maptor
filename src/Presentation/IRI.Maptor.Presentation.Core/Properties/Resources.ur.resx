@@ -5881,4 +5881,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>جہاں آپ نے کلک کیا وہاں ورژن والی تہہ کا کوئی عارضہ نہیں ملا۔</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>شناخت کاپی کریں</value>
+  </data>
 </root>

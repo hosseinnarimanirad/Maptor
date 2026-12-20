@@ -5881,4 +5881,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>Ձեր սեղմած տեղում տարբերակավորված շերտի օբյեկտ չի գտնվել։</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>Պատճենել Id-ն</value>
+  </data>
 </root>

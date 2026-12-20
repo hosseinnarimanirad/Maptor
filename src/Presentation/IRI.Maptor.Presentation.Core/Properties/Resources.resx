@@ -6032,4 +6032,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>No feature of a versioned layer was found where you clicked.</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>Copy Id</value>
+  </data>
 </root>

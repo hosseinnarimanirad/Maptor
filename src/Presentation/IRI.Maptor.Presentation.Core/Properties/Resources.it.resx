@@ -5881,4 +5881,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>Nessun elemento di un layer versionato trovato nel punto cliccato.</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>Copia Id</value>
+  </data>
 </root>

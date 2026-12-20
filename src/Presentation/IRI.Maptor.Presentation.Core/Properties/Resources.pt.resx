@@ -5881,4 +5881,7 @@
   <data name="versioning_timeline_pickNothing" xml:space="preserve">
     <value>Não foi encontrada nenhuma feição de uma camada versionada onde clicou.</value>
   </data>
+  <data name="identify_copyId" xml:space="preserve">
+    <value>Copiar Id</value>
+  </data>
 </root>
