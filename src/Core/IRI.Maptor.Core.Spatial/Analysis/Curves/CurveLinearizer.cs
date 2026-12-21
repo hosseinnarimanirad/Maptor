@@ -53,9 +53,11 @@ public static class CurveLinearizer
 
     /// <summary>
     /// The points of an arc string: start, middle, end, middle, end, ... (an odd number of points, at least three),
-    /// each end being the start of the next arc. A point where two arcs meet is given once.
+    /// each end being the start of the next arc. A point where two arcs meet is given once. Every point is new;
+    /// Z and M, when the points have them, run evenly along each arc from its start to its middle point and on to
+    /// its end, as PostGIS gives them.
     /// </summary>
-    public static List<Point> Linearize<T>(IReadOnlyList<T> arcStringPoints, CurveTolerance tolerance) where T : IPoint
+    public static List<T> Linearize<T>(IReadOnlyList<T> arcStringPoints, CurveTolerance tolerance) where T : IPoint, new()
     {
         if (arcStringPoints is null)
             throw new ArgumentNullException(nameof(arcStringPoints));
@@ -63,13 +65,54 @@ public static class CurveLinearizer
         if (arcStringPoints.Count < 3 || arcStringPoints.Count % 2 == 0)
             throw new ArgumentException($"An arc string has an odd number of points, at least three; it has {arcStringPoints.Count}.", nameof(arcStringPoints));
 
-        var result = new List<Point> { new Point(arcStringPoints[0].X, arcStringPoints[0].Y) };
+        var result = new List<T> { Between(arcStringPoints[0], arcStringPoints[0], 0, arcStringPoints[0].X, arcStringPoints[0].Y) };
+        var xy = new List<Point>();
 
         for (int i = 0; i + 2 < arcStringPoints.Count; i += 2)
         {
-            var arc = CircularArc.FromThreePoints(arcStringPoints[i], arcStringPoints[i + 1], arcStringPoints[i + 2]);
+            T start = arcStringPoints[i], middle = arcStringPoints[i + 1], end = arcStringPoints[i + 2];
 
-            AppendAfterStart(result, arc, GetSegmentCount(arc, tolerance));
+            var arc = CircularArc.FromThreePoints(start, middle, end);
+            int count = GetSegmentCount(arc, tolerance);
+            double middleAt = arc.MiddleFraction;
+
+            xy.Clear();
+            AppendAfterStart(xy, arc, count);
+
+            for (int j = 1; j < count; j++)
+            {
+                double at = (double)j / count;
+
+                result.Add(at <= middleAt || middleAt >= 1
+                    ? Between(start, middle, middleAt > 0 ? at / middleAt : 1, xy[j - 1].X, xy[j - 1].Y)
+                    : Between(middle, end, (at - middleAt) / (1 - middleAt), xy[j - 1].X, xy[j - 1].Y));
+            }
+
+            result.Add(Between(end, end, 0, end.X, end.Y));
+        }
+
+        return result;
+    }
+
+    // A new point at (x, y) with the Z and M found at the share "at" of the way from one point to another.
+    private static T Between<T>(T from, T to, double at, double x, double y) where T : IPoint, new()
+    {
+        var result = new T { X = x, Y = y };
+
+        if (from is IHasZ fromZ && to is IHasZ toZ)
+        {
+            double z = fromZ.Z + (toZ.Z - fromZ.Z) * at;
+
+            if (result is PointZ pointZ) pointZ.Z = z;
+            else if (result is PointZM pointZM) pointZM.Z = z;
+        }
+
+        if (from is IHasM fromM && to is IHasM toM)
+        {
+            double m = fromM.M + (toM.M - fromM.M) * at;
+
+            if (result is PointM pointM) pointM.M = m;
+            else if (result is PointZM pointZM) pointZM.M = m;
         }
 
         return result;

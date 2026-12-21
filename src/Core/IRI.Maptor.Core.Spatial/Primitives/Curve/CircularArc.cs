@@ -98,6 +98,32 @@ public readonly struct CircularArc
 
     public bool IsCounterClockwise => SweepAngle > 0;
 
+    /// <summary>
+    /// Where the given middle point is along the arc: 0 at the start, 1 at the end, 0.5 when it is half-way.
+    /// For a straight arc it is the place of the point along the segment, held to 0..1.
+    /// </summary>
+    public double MiddleFraction
+    {
+        get
+        {
+            if (IsStraight)
+            {
+                double dx = _endX - _startX, dy = _endY - _startY;
+                double squared = dx * dx + dy * dy;
+
+                return squared > 0
+                    ? Math.Max(0, Math.Min(1, ((_middleX - _startX) * dx + (_middleY - _startY) * dy) / squared))
+                    : 0.5;
+            }
+
+            // The arc from the start to the middle is seen from the end under half its own angle.
+            double ax = _startX - _endX, ay = _startY - _endY;
+            double bx = _middleX - _endX, by = _middleY - _endY;
+
+            return 2 * Math.Atan2(ax * by - ay * bx, ax * bx + ay * by) / SweepAngle;
+        }
+    }
+
     /// <summary>Straight distance from start to end.</summary>
     public double ChordLength { get; }
 

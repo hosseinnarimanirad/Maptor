@@ -166,6 +166,18 @@ public class CircularArcTest
     }
 
     [Fact]
+    public void BoundingBox_MatchesPostGis()
+    {
+        // ST_Envelope of CIRCULARSTRING(431250.5 3954120.25, 433780.75 3956010.5, 437012.125 3955480.0) in
+        // PostGIS 3.5.2: the arc passes the top of its circle, 125 units above its middle point.
+        var box = Arc(431250.5, 3954120.25, 433780.75, 3956010.5, 437012.125, 3955480.0).GetBoundingBox();
+
+        Assert.Equal(431250.5, box.XMin); Assert.Equal(3954120.25, box.YMin);
+        Assert.Equal(437012.125, box.XMax);
+        Assert.Equal(3956135.342094414, box.YMax, 7);
+    }
+
+    [Fact]
     public void BoundingBox_OfAnArcThatPassesNoExtremeIsItsEnds()
     {
         // unit circle from 30° to 60°

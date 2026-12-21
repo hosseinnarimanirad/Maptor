@@ -34,6 +34,12 @@ public enum GeometryType
     [GeometryAttribute(GeometryCategory.Polygon, isMultiPart: false, isRingBase: true)]
     CurvePolygon = 10,
 
+    [GeometryAttribute(GeometryCategory.Polyline, isMultiPart: true, isRingBase: false)]
+    MultiCurve = 11,
+
+    [GeometryAttribute(GeometryCategory.Polygon, isMultiPart: true, isRingBase: true)]
+    MultiSurface = 12,
+
     [GeometryAttribute(GeometryCategory.None, isMultiPart: false, isRingBase: false)]
     None = 100,
 }

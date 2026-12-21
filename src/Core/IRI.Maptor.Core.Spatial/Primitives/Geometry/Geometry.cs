@@ -15,7 +15,7 @@ using System.Text;
 
 namespace IRI.Maptor.Core.Spatial.Primitives;
 
-public class Geometry<T> : IGeometry where T : IPoint, new()
+public partial class Geometry<T> : IGeometry where T : IPoint, new()
 {
     static readonly T NullPoint = default;
 
@@ -179,6 +179,10 @@ public class Geometry<T> : IGeometry where T : IPoint, new()
             case GeometryType.CircularString:
             case GeometryType.CompoundCurve:
             case GeometryType.CurvePolygon:
+            case GeometryType.MultiCurve:
+            case GeometryType.MultiSurface:
+                return this.HasAnyPoint() && CurveStructure.FindProblem(this) is null;
+
             default:
                 throw new NotImplementedException();
         }
@@ -200,6 +204,7 @@ public class Geometry<T> : IGeometry where T : IPoint, new()
         {
             case GeometryType.Point:
             case GeometryType.LineString:
+            case GeometryType.CircularString:
                 return true;
 
             case GeometryType.Polygon:
@@ -209,7 +214,6 @@ public class Geometry<T> : IGeometry where T : IPoint, new()
             case GeometryType.GeometryCollection:
                 return false;
 
-            case GeometryType.CircularString:
             case GeometryType.CompoundCurve:
             case GeometryType.CurvePolygon:
             default:
@@ -5049,6 +5053,10 @@ public class Geometry<T> : IGeometry where T : IPoint, new()
             case GeometryType.CircularString:
             case GeometryType.CompoundCurve:
             case GeometryType.CurvePolygon:
+            case GeometryType.MultiCurve:
+            case GeometryType.MultiSurface:
+                return CreateEmpty(type, srid);
+
             default:
                 throw new NotImplementedException();
         }
@@ -5070,8 +5078,14 @@ public class Geometry<T> : IGeometry where T : IPoint, new()
                 return Geometry<T>.Create(new List<T>(), type, srid);
 
             case GeometryType.CircularString:
+                return CreateCircularString(new List<T>(), srid);
+
             case GeometryType.CompoundCurve:
             case GeometryType.CurvePolygon:
+            case GeometryType.MultiCurve:
+            case GeometryType.MultiSurface:
+                return CreateCurveContainer(new List<Geometry<T>>(), type, srid);
+
             default:
                 throw new NotImplementedException();
         }
@@ -5196,10 +5210,12 @@ public class Geometry<T> : IGeometry where T : IPoint, new()
             case GeometryType.MultiPoint:
                 return CreateMultiPoint(points!, srid);
 
+            case GeometryType.CircularString:
+                return CreateCircularString(points, srid);
+
             case GeometryType.MultiLineString:
             case GeometryType.MultiPolygon:
             case GeometryType.GeometryCollection:
-            case GeometryType.CircularString:
             case GeometryType.CompoundCurve:
             case GeometryType.CurvePolygon:
             default:
@@ -5359,6 +5375,10 @@ public class Geometry<T> : IGeometry where T : IPoint, new()
 
     public static Geometry<T> Create(List<Geometry<T>> geometries, GeometryType type, int srid)
     {
+        // the parts of a curve type may be of different types (a compound curve of lines and arcs): no collection
+        if (type.IsCurve() && type != GeometryType.CircularString)
+            return CreateCurveContainer(geometries, type, srid);
+
         if (type != GeometryType.MultiLineString &&
             type != GeometryType.MultiPoint &&
             type != GeometryType.MultiPolygon &&
