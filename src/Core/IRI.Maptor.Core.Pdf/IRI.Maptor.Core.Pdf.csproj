@@ -14,9 +14,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="PdfSharpCore" />
-    <!-- only to raise PdfSharpCore's image decoder above its known vulnerabilities (see Directory.Packages.props) -->
-    <PackageReference Include="SixLabors.ImageSharp" />
+    <PackageReference Include="PDFsharp" />
+    <!-- only to raise PDFsharp's System.Security.Cryptography.Pkcs above its known vulnerability (see Directory.Packages.props) -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 
 </Project>

@@ -6,9 +6,9 @@ using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Pdf;
 using IRI.Maptor.Core.Spatial.IO.Dxf;
 using IRI.Maptor.Core.Spatial.Primitives;
-using PdfSharpCore.Pdf;
-using PdfSharpCore.Pdf.Advanced;
-using PdfSharpCore.Pdf.IO;
+using PdfSharp.Pdf;
+using PdfSharp.Pdf.Advanced;
+using PdfSharp.Pdf.IO;
 using Xunit;
 
 using Drawing = System.Drawing;
@@ -145,10 +145,11 @@ public class PdfLegendColumnTest
         var xObjects = resources?.Elements.GetDictionary("/XObject");
         Assert.NotNull(xObjects);
 
-        // One image paint per swatch (the two entries): "/I0 Do", "/I1 Do".
+        // One image paint per swatch (the two entries). PDFsharp stores identical images once,
+        // so the two equal swatches may share one XObject ("/I0 Do" twice).
         var content = GetAllContentText(doc);
-        Assert.Contains("/I0 Do", content);
-        Assert.Contains("/I1 Do", content);
+        var paints = System.Text.RegularExpressions.Regex.Matches(content, @"/I\d+ Do\b").Count;
+        Assert.Equal(2, paints);
     }
 
     [Fact]

@@ -5,7 +5,7 @@ using IRI.Maptor.Extensions;
 using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Labeling;
-using PdfSharpCore.Drawing;
+using PdfSharp.Drawing;
 
 namespace IRI.Maptor.Core.Pdf;
 

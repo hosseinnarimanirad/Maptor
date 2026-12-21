@@ -5,10 +5,10 @@ using IRI.Maptor.Extensions;
 using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Primitives;
-using PdfSharpCore.Pdf;
-using PdfSharpCore.Pdf.Advanced;
-using PdfSharpCore.Drawing;
-using static PdfSharpCore.Pdf.PdfDictionary;
+using PdfSharp.Pdf;
+using PdfSharp.Pdf.Advanced;
+using PdfSharp.Drawing;
+using static PdfSharp.Pdf.PdfDictionary;
 
 namespace IRI.Maptor.Core.Pdf;
 
@@ -1012,7 +1012,7 @@ public static class PdfWriter
         try
         {
             using var stream = new MemoryStream(marker.ImagePngBytes!, 0, marker.ImagePngBytes!.Length, false, true);
-            var xImage = XImage.FromStream(() => stream);
+            var xImage = XImage.FromStream(stream);
 
             gfx.DrawImage(xImage, center.X - marker.Width / 2.0, center.Y - marker.Height / 2.0, marker.Width, marker.Height);
 
@@ -1112,7 +1112,7 @@ public static class PdfWriter
                 // Convert byte[] to XImage
                 using var stream = new MemoryStream(tile.ImageBytes, 0, tile.ImageBytes.Length, false, true);
                 stream.Position = 0; // Reset position
-                var xImage = XImage.FromStream(() => stream);
+                var xImage = XImage.FromStream(stream);
 
                 // Transform tile extent to PDF coordinates
                 var rect = TransformExtent(tile.WebMercatorExtent);

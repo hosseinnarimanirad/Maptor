@@ -1,8 +1,8 @@
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Helpers;
 using IRI.Maptor.Core.SpatialReferenceSystem;
-using PdfSharpCore.Drawing;
-using PdfSharpCore.Pdf;
+using PdfSharp.Drawing;
+using PdfSharp.Pdf;
 
 namespace IRI.Maptor.Core.Pdf;
 
@@ -28,7 +28,7 @@ internal static class PdfMapComposer
     {
         var labelFamily = EmbeddedFontResolver.Register(decorations.LabelFontBytes, decorations.LabelFontFamily);
         var unicode = new XPdfFontOptions(PdfFontEncoding.Unicode);
-        var labelFont = new XFont(labelFamily, LabelFontSize, XFontStyle.Regular, unicode);
+        var labelFont = new XFont(labelFamily, LabelFontSize, XFontStyleEx.Regular, unicode);
 
         var centerGeodetic = MapProjects.WebMercatorToGeodeticWgs84(transform.MapExtent.Center);
         var cosCenterLatitude = Math.Cos(centerGeodetic.Y * Math.PI / 180.0);
@@ -424,7 +424,7 @@ internal static class PdfMapComposer
         if (string.IsNullOrWhiteSpace(decorations.AttributionText))
             return;
 
-        var font = new XFont(labelFont.FontFamily.Name, textHeight, XFontStyle.Regular, new XPdfFontOptions(PdfFontEncoding.Unicode));
+        var font = new XFont(labelFont.FontFamily.Name, textHeight, XFontStyleEx.Regular, new XPdfFontOptions(PdfFontEncoding.Unicode));
         var size = gfx.MeasureString(decorations.AttributionText, font);
         var textWidth = Math.Min(size.Width, maxTextWidth);
 
@@ -468,7 +468,7 @@ internal static class PdfMapComposer
         }
         else if (!string.IsNullOrWhiteSpace(decorations.TitleText))
         {
-            var titleFont = new XFont(labelFamily, TitleFontSize, XFontStyle.Bold, unicode);
+            var titleFont = new XFont(labelFamily, TitleFontSize, XFontStyleEx.Bold, unicode);
             gfx.DrawString(decorations.TitleText, titleFont, XBrushes.Black, box, XStringFormats.Center);
         }
     }
@@ -934,10 +934,10 @@ internal static class PdfMapComposer
         }
 
         y = DrawColumnTextElement(gfx, decorations.CompanyTitleVector, decorations.CompanyTitlePngBytes, decorations.CompanyTitleText,
-            left, y, width, maxHeight: 18, labelFamily, CompanyTitleFontSize, XFontStyle.Bold, unicode);
+            left, y, width, maxHeight: 18, labelFamily, CompanyTitleFontSize, XFontStyleEx.Bold, unicode);
 
         DrawColumnTextElement(gfx, decorations.CompanySubtitleVector, decorations.CompanySubtitlePngBytes, decorations.CompanySubtitleText,
-            left, y + 4, width, maxHeight: 14, labelFamily, CompanySubtitleFontSize, XFontStyle.Regular, unicode);
+            left, y + 4, width, maxHeight: 14, labelFamily, CompanySubtitleFontSize, XFontStyleEx.Regular, unicode);
     }
 
     /// <summary>
@@ -948,7 +948,7 @@ internal static class PdfMapComposer
     private static double DrawColumnTextElement(
         XGraphics gfx, PdfVectorLogo? vector, byte[]? png, string? text,
         double left, double top, double width, double maxHeight,
-        string labelFamily, double fontSize, XFontStyle fontStyle, XPdfFontOptions unicode)
+        string labelFamily, double fontSize, XFontStyleEx fontStyle, XPdfFontOptions unicode)
     {
         if (vector is { IsValid: true })
             return DrawVectorText(gfx, vector, left, top, width, maxHeight, XStringAlignment.Center);
@@ -957,7 +957,7 @@ internal static class PdfMapComposer
         {
             try
             {
-                using var image = XImage.FromStream(() => new MemoryStream(png));
+                using var image = XImage.FromStream(new MemoryStream(png));
                 var scale = Math.Min(width / image.PixelWidth, maxHeight / image.PixelHeight);
                 var w = image.PixelWidth * scale;
                 var h = image.PixelHeight * scale;
@@ -1058,7 +1058,7 @@ internal static class PdfMapComposer
 
         try
         {
-            using var image = XImage.FromStream(() => new MemoryStream(imageBytes));
+            using var image = XImage.FromStream(new MemoryStream(imageBytes));
 
             // Deliberately small — a brand mark, not a headline element.
             var height = (cell.Height - 2 * padding) * 0.7;
@@ -1084,7 +1084,7 @@ internal static class PdfMapComposer
     {
         try
         {
-            using var image = XImage.FromStream(() => new MemoryStream(imageBytes));
+            using var image = XImage.FromStream(new MemoryStream(imageBytes));
 
             var scale = Math.Min(box.Width / image.PixelWidth, box.Height / image.PixelHeight);
             var width = image.PixelWidth * scale;
@@ -1105,7 +1105,7 @@ internal static class PdfMapComposer
     {
         try
         {
-            using var image = XImage.FromStream(() => new MemoryStream(imageBytes));
+            using var image = XImage.FromStream(new MemoryStream(imageBytes));
 
             var height = area.Height - 2 * padding;
             var width = height * image.PixelWidth / image.PixelHeight;

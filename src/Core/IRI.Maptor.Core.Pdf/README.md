@@ -3,7 +3,7 @@
 [![NuGet](https://img.shields.io/nuget/v/IRI.Maptor.Core.Pdf?logo=nuget)](https://www.nuget.org/packages/IRI.Maptor.Core.Pdf/)
 [![Target](https://img.shields.io/badge/netstandard2.1-512BD4)](https://learn.microsoft.com/dotnet/standard/net-standard)
 
-Vector PDF export for the Maptor stack, built on PdfSharpCore. It offers two paths: simple export of a single `Geometry<Point>` or `Feature<Point>` to a one-page vector PDF, and decorated map export that composes a print-ready page from raster basemap tiles and vector layers with title, scale bar, graticule, neat line, logos, and toggleable PDF layers.
+Vector PDF export for the Maptor stack, built on PDFsharp 6 (MIT; kept at 6.2.4, the last MIT release). It offers two paths: simple export of a single `Geometry<Point>` or `Feature<Point>` to a one-page vector PDF, and decorated map export that composes a print-ready page from raster basemap tiles and vector layers with title, scale bar, graticule, neat line, logos, and toggleable PDF layers.
 
 ## Installation
 
@@ -87,15 +87,15 @@ File.WriteAllBytes("map.pdf", pdf);
 
 ## Dependencies
 
-- `PdfSharpCore`
+- `PDFsharp`
 - `IRI.Maptor.Core.Spatial`
 
 ## Limitations
 
-- Text is Latin-only — PdfSharpCore has no bidi/RTL shaping. For Persian/Arabic titles, supply a pre-rendered `TitlePngBytes` image.
+- Text is Latin-only — PDFsharp has no bidi/RTL shaping. For Persian/Arabic titles, supply a pre-rendered `TitlePngBytes` image.
 - The north arrow decoration is not implemented.
 - The legend column is fixed-width; content flows one column, then two, then shrinks (to a minimum) and is finally clipped with a "+N" indicator. Legend symbols are drawn as vector art (`PdfLegendSwatch`) and stay crisp at any zoom; a raster swatch is only used as a fallback for symbology the vector path can't express.
-- Raster/tile opacity is not applied to drawn images (a PdfSharpCore `DrawImage` limitation); vector opacity works.
+- Raster/tile opacity is not applied to drawn images (a PDFsharp `DrawImage` limitation); vector opacity works.
 - A `PdfMapText` below full opacity fades each part separately (no group opacity), so its parts show through each other.
 - `PdfOptions.PointMarker` only takes effect on the `WriteLayers` map-export path; the simple `ToPdf`/`Write` path always draws a circle of `PointCircleRadius`.
 - `PdfOptions.CoordinatePrecision` is currently unused (no coordinate rounding is applied).

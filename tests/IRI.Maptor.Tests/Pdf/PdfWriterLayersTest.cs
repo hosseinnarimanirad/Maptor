@@ -7,9 +7,9 @@ using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Pdf;
 using IRI.Maptor.Core.Spatial.IO.Dxf;
 using IRI.Maptor.Core.Spatial.Primitives;
-using PdfSharpCore.Pdf;
-using PdfSharpCore.Pdf.Advanced;
-using PdfSharpCore.Pdf.IO;
+using PdfSharp.Pdf;
+using PdfSharp.Pdf.Advanced;
+using PdfSharp.Pdf.IO;
 using Xunit;
 
 namespace IRI.Maptor.Tests.Pdf;

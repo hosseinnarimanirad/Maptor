@@ -1,11 +1,12 @@
-using PdfSharpCore.Fonts;
+using System.Runtime.InteropServices;
+using PdfSharp.Fonts;
 
 namespace IRI.Maptor.Core.Pdf;
 
 /// <summary>
-/// Resolves the decoration-label font from caller-supplied TTF bytes, delegating every
-/// other family to PdfSharpCore's system-font resolver. GlobalFontSettings.FontResolver
-/// is process-global, so registration happens once and later font bytes are ignored.
+/// Resolves the decoration-label font from caller-supplied TTF bytes and leaves every other family to
+/// PDFsharp's platform resolver (the Windows fonts on Windows). GlobalFontSettings.FontResolver is
+/// process-global, so registration happens once and later font bytes are ignored.
 /// </summary>
 internal sealed class EmbeddedFontResolver : IFontResolver
 {
@@ -17,24 +18,25 @@ internal sealed class EmbeddedFontResolver : IFontResolver
 
     private static volatile bool _registered;
 
+    private static bool _platformFontsSet;
+
     private static byte[]? _fontBytes;
-
-    private readonly IFontResolver _fallback = new PdfSharpCore.Utils.FontResolver();
-
-    public string DefaultFontName => _fontBytes != null ? FamilyName : _fallback.DefaultFontName;
 
     /// <summary>
     /// Registers the resolver globally (first call wins) and returns the family name to
     /// use for label fonts: <see cref="FamilyName"/> when the bytes were accepted,
-    /// otherwise <paramref name="fallbackFamily"/>.
+    /// otherwise <paramref name="fallbackFamily"/>. Also lets PDFsharp use the Windows fonts,
+    /// which it does not by default.
     /// </summary>
     public static string Register(byte[]? fontBytes, string fallbackFamily)
     {
-        if (fontBytes == null || fontBytes.Length == 0)
-            return fallbackFamily;
-
         lock (_registrationLock)
         {
+            UsePlatformFonts();
+
+            if (fontBytes == null || fontBytes.Length == 0)
+                return _registered ? FamilyName : fallbackFamily;
+
             if (!_registered)
             {
                 try
@@ -45,7 +47,7 @@ internal sealed class EmbeddedFontResolver : IFontResolver
                 }
                 catch
                 {
-                    // Another resolver was already locked in by PdfSharpCore; keep system fonts.
+                    // Another resolver was already locked in by PDFsharp; keep the platform fonts.
                     _fontBytes = null;
                 }
             }
@@ -54,19 +56,38 @@ internal sealed class EmbeddedFontResolver : IFontResolver
         return _registered ? FamilyName : fallbackFamily;
     }
 
-    public FontResolverInfo ResolveTypeface(string familyName, bool isBold, bool isItalic)
+    private static void UsePlatformFonts()
+    {
+        if (_platformFontsSet)
+            return;
+
+        _platformFontsSet = true;
+
+        try
+        {
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                GlobalFontSettings.UseWindowsFontsUnderWindows = true;
+        }
+        catch
+        {
+            // PDFsharp refuses once fonts are in use; whatever was set before stays.
+        }
+    }
+
+    public FontResolverInfo? ResolveTypeface(string familyName, bool isBold, bool isItalic)
     {
         if (_fontBytes != null && string.Equals(familyName, FamilyName, StringComparison.OrdinalIgnoreCase))
             return new FontResolverInfo(FaceName);
 
-        return _fallback.ResolveTypeface(familyName, isBold, isItalic);
+        // PDFsharp loads a platform font itself; GetFont is not called for it.
+        return PlatformFontResolver.ResolveTypeface(familyName, isBold, isItalic);
     }
 
-    public byte[] GetFont(string faceName)
+    public byte[]? GetFont(string faceName)
     {
         if (_fontBytes != null && string.Equals(faceName, FaceName, StringComparison.Ordinal))
             return _fontBytes;
 
-        return _fallback.GetFont(faceName);
+        return null;
     }
 }

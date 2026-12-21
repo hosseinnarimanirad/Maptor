@@ -1,5 +1,5 @@
 using IRI.Maptor.Core.Common.Primitives;
-using PdfSharpCore.Drawing;
+using PdfSharp.Drawing;
 
 namespace IRI.Maptor.Core.Pdf;
 
