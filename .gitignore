@@ -276,6 +276,8 @@ __pycache__/
 !/tools/GalleryScreenshots/
 # the script that writes the PROJ reference values the projection tests check against
 !/tools/ProjReference/
+# the script that writes the SQL Server reference values the curve tests check against
+!/tools/CurveReference/
 /scripts
 /CLAUDE.md
 /MaptorMobile.zip
