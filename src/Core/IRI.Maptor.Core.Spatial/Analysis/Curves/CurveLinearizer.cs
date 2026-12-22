@@ -95,7 +95,7 @@ public static class CurveLinearizer
     }
 
     // A new point at (x, y) with the Z and M found at the share "at" of the way from one point to another.
-    private static T Between<T>(T from, T to, double at, double x, double y) where T : IPoint, new()
+    internal static T Between<T>(T from, T to, double at, double x, double y) where T : IPoint, new()
     {
         var result = new T { X = x, Y = y };
 

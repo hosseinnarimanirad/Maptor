@@ -179,6 +179,18 @@ public static class WkbReader
             var byteOrder = (WkbByteOrder)byteOrderByte;
             var type = ReadGeometryType(stream, byteOrder, ref srid);
 
+            // the curve types (8 to 12, in every dimension) are read as curves and returned as straight geometry
+            if (IsCurveType(type))
+            {
+                return ((int)type / 1000) switch
+                {
+                    1 => CurveReading.ToStraight(ReadCurve<PointZ>(stream, byteOrder, type, srid)),
+                    2 => CurveReading.ToStraight(ReadCurve<PointM>(stream, byteOrder, type, srid)),
+                    3 => CurveReading.ToStraight(ReadCurve<PointZM>(stream, byteOrder, type, srid)),
+                    _ => CurveReading.ToStraight(ReadCurve<Point>(stream, byteOrder, type, srid)),
+                };
+            }
+
             switch (type)
             {
                 // 2D geometries
@@ -261,6 +273,75 @@ public static class WkbReader
                     throw new NotImplementedException($"WkbReader > Parse > unsupported type: {type.ToString()}");
             }
         }
+    }
+
+    #endregion
+
+    #region Curve types
+
+    private static bool IsCurveType(WkbGeometryType type) => (int)type % 1000 is >= (int)WkbGeometryType.CircularString and <= (int)WkbGeometryType.MultiSurface;
+
+    /// <summary>
+    /// Reads a curve type, or a line string or polygon that is part of one, as the curve it is. A part is a whole
+    /// geometry with its own byte order and type code; which parts a type may hold is checked by the factories.
+    /// </summary>
+    private static Geometry<T> ReadCurve<T>(BinaryReader reader, WkbByteOrder byteOrder, WkbGeometryType type, int srid) where T : IPoint, new()
+    {
+        int dimension = (int)type / 1000;
+        bool hasZ = dimension is 1 or 3, hasM = dimension is 2 or 3;
+
+        switch ((WkbGeometryType)((int)type % 1000))
+        {
+            case WkbGeometryType.LineString:
+                return Geometry<T>.Create(ReadLineStringOrRing<T>(reader, byteOrder, isRing: false, hasZ, hasM), GeometryType.LineString, srid);
+
+            case WkbGeometryType.CircularString:
+                return Geometry<T>.CreateCircularString(CurveReading.MendFullCircles(ReadLineStringOrRing<T>(reader, byteOrder, isRing: false, hasZ, hasM)), srid);
+
+            case WkbGeometryType.Polygon:
+                int numberOfRings = ReadInt32(reader, byteOrder);
+                var rings = new List<Geometry<T>>(numberOfRings);
+
+                for (int i = 0; i < numberOfRings; i++)
+                    rings.Add(Geometry<T>.Create(ReadLineStringOrRing<T>(reader, byteOrder, isRing: true, hasZ, hasM), GeometryType.LineString, srid));
+
+                return Geometry<T>.Create(rings, GeometryType.Polygon, srid);
+
+            case WkbGeometryType.CompoundCurve:
+                return Geometry<T>.CreateCompoundCurve(ReadCurveParts<T>(reader, byteOrder, dimension, srid), srid);
+
+            case WkbGeometryType.CurvePolygon:
+                return Geometry<T>.CreateCurvePolygon(ReadCurveParts<T>(reader, byteOrder, dimension, srid), srid);
+
+            case WkbGeometryType.MultiCurve:
+                return Geometry<T>.CreateMultiCurve(ReadCurveParts<T>(reader, byteOrder, dimension, srid), srid);
+
+            case WkbGeometryType.MultiSurface:
+                return Geometry<T>.CreateMultiSurface(ReadCurveParts<T>(reader, byteOrder, dimension, srid), srid);
+
+            default:
+                throw new InvalidDataException($"A {type} cannot be part of a curve geometry.");
+        }
+    }
+
+    private static List<Geometry<T>> ReadCurveParts<T>(BinaryReader reader, WkbByteOrder byteOrder, int dimension, int srid) where T : IPoint, new()
+    {
+        int numberOfParts = ReadInt32(reader, byteOrder);
+
+        var result = new List<Geometry<T>>(numberOfParts);
+
+        for (int i = 0; i < numberOfParts; i++)
+        {
+            var partByteOrder = (WkbByteOrder)reader.ReadByte();
+            var partType = ReadGeometryType(reader, partByteOrder);
+
+            if ((int)partType / 1000 != dimension)
+                throw new InvalidDataException($"A part ({partType}) does not have the dimension of the geometry it is in.");
+
+            result.Add(ReadCurve<T>(reader, partByteOrder, partType, srid));
+        }
+
+        return result;
     }
 
     #endregion

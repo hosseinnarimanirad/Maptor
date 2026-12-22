@@ -20,6 +20,10 @@ public static class WktReader
         if (string.IsNullOrWhiteSpace(wktString))
             return Geometry<Point>.Empty;
 
+        // the curve types have a reader of their own; it returns straight geometry
+        if (CurveWktParser.IsCurveText(wktString))
+            return CurveWktParser.Parse(wktString, srid);
+
         var typeChars = wktString.TakeWhile(c => c != '(').ToArray();
 
         if (typeChars == null || typeChars.Length == 0)

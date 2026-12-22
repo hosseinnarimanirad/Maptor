@@ -22,6 +22,12 @@ public readonly struct CurveTolerance
     /// </summary>
     public static CurveTolerance Analysis { get; } = OfRadius(0.0001, 0.001, 0.2);
 
+    /// <summary>
+    /// The same share of the radius for coordinates in degrees, where 1 mm and 20 cm mean nothing: the share alone
+    /// decides, between a billionth of a degree (about 0.1 mm on the ground) and one degree.
+    /// </summary>
+    public static CurveTolerance AnalysisInDegrees { get; } = OfRadius(0.0001, 1e-9, 1);
+
     /// <summary>One distance for every arc.</summary>
     /// <param name="maxDeviation">The farthest a segment may be from the curve, in coordinate units; more than 0.</param>
     /// <param name="maxSegmentsPerArc">The limit on the segments of one arc; when it is reached the deviation is exceeded.</param>

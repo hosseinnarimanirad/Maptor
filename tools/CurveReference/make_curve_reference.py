@@ -61,6 +61,14 @@ SHAPES = [
 ]
 
 
+# name, WKT (with Z where the name says so). SQL Server gives each back as text and as WKB, with its length and area.
+TEXTS = [(name, wkt) for name, wkt, _ in SHAPES] + [
+    ("one arc", "CIRCULARSTRING(0 0, 1 1, 2 0)"),
+    ("arc with z", "CIRCULARSTRING(0 0 5, 1 1 5, 2 0 5)"),
+    ("half disc with z", "CURVEPOLYGON(COMPOUNDCURVE(CIRCULARSTRING(0 0 7, 1 1 7, 2 0 7), (2 0 7, 0 0 7)))"),
+]
+
+
 def number(value):
     """A coordinate as plain decimals: WKT has no exponent form."""
     return format(Decimal(repr(value)), "f")
@@ -76,6 +84,15 @@ def ask(server, query):
     if done.returncode != 0:
         raise RuntimeError(done.stdout.strip() or done.stderr.strip())
     return done.stdout.strip().splitlines()[0].strip()
+
+
+def ask_long(server, query):
+    """As ask, for one value longer than the 256 characters sqlcmd shows by default."""
+    done = subprocess.run(["sqlcmd", "-S", server, "-y", "0", "-b", "-Q", "set nocount on; " + query],
+                          capture_output=True, text=True)
+    if done.returncode != 0:
+        raise RuntimeError(done.stdout.strip() or done.stderr.strip())
+    return "".join(done.stdout.split("\n")).strip()
 
 
 def length(server, start, middle, end):
@@ -101,6 +118,16 @@ def shape(server, wkt, probe):
     if answer == "invalid":
         raise RuntimeError("SQL Server does not take this shape as valid: " + wkt)
     return [float(v) for v in answer.split(";")]
+
+
+def text(server, wkt):
+    """SQL Server's own text, its WKB as hex (with Z when there is one), length and area of one curve geometry."""
+    declare = f"declare @g geometry = geometry::STGeomFromText('{wkt}', 0); "
+    sql_text = ask_long(server, declare + "select @g.AsTextZM();")
+    wkb = ask_long(server, declare + "select convert(varchar(max), @g.AsBinaryZM(), 2);")
+    measures = ask(server, declare + "select convert(varchar(40), @g.STLength(), 3) + ';' + convert(varchar(40), @g.STArea(), 3);")
+    curve_length, area = measures.split(";")
+    return sql_text, wkb, float(curve_length), float(area)
 
 
 def main():
@@ -148,6 +175,17 @@ def main():
         values = [repr(v) for v in (*shape(server, wkt, probe), *probe)]
         values = values[:2] + values[3:] + values[2:3]
         w(f'        ["{name}", ' + ", ".join(values) + "],")
+    w("    ];")
+    w("")
+    w("    /// <summary>")
+    w("    /// name, the WKT given to SQL Server, the WKT it gives back (AsTextZM), its WKB as hex (AsBinaryZM),")
+    w("    /// length, area.")
+    w("    /// </summary>")
+    w("    public static readonly object[][] Texts =")
+    w("    [")
+    for name, wkt in TEXTS:
+        sql_text, wkb, curve_length, area = text(server, wkt)
+        w(f'        ["{name}", "{wkt}", "{sql_text}", "{wkb}", {curve_length!r}, {area!r}],')
     w("    ];")
     w("}")
     w("")

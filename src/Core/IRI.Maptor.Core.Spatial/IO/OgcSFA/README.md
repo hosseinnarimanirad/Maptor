@@ -15,6 +15,7 @@ OGC Simple Feature Access (ISO 19125) serialization for `Geometry<T>` — one ge
 | SQL Server WKT read | Yes — `SqlServerWktReader.Parse` |
 | SQL Server WKT write | Yes — `geometry.AsSqlServerWkt()` |
 | Z / M / ZM dimensions | Yes (WKT dimension suffixes) |
+| Curve types (`CIRCULARSTRING`, `COMPOUNDCURVE`, `CURVEPOLYGON`, `MULTICURVE`, `MULTISURFACE`) | Read only, in WKT, SQL Server WKT, WKB and EWKB: returned as straight geometry (see below). Never written |
 
 <p align="center">
   <img src="../../images/sfa-geometry-types.png" alt="Simple Feature geometry types" width="800">
@@ -60,6 +61,26 @@ var restored = Geometry<Point>.FromWkb(wkb, srid: 4326);
 ```
 
 Byte-level layout of every geometry type: [WKB_Binary_Structure.md](WKB_Binary_Structure.md).
+
+### Curves are read as straight geometry
+
+A geometry with circular arcs is read and its arcs are turned into segments, so the result is always a
+`LineString`, `Polygon`, `MultiLineString` or `MultiPolygon`:
+
+```csharp
+var line = WktReader.Parse("CIRCULARSTRING (0 0, 1 1, 2 0)", srid: 32639);   // a LineString of 37 points
+```
+
+No segment is farther from its arc than a ten-thousandth of the arc's radius, and never less than 1 mm or
+more than 20 cm in the units of the coordinates (about 224 segments for a full circle). For SRID 4326 the
+share of the radius alone is used. Z and M run evenly along each arc from its start to its middle point
+and on to its end. A full circle given as one arc (start and end on the same point), which PostGIS
+writes and SQL Server refuses, is read as PostGIS reads it. A curve with a wrong layout (an even number of
+points, parts that do not meet, a ring that is not closed) throws an `ArgumentException` that says what
+is wrong.
+
+To keep the arcs themselves, build the curve with `Geometry<T>.CreateCircularString` and its
+siblings; the readers have no option for it.
 
 ### The PostGIS dialect (EWKB)
 
