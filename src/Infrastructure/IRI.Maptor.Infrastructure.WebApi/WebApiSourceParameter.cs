@@ -59,6 +59,13 @@ public class WebApiSourceParameter
     public IReadOnlyCollection<string>? DrawColumns { get; set; }
 
     /// <summary>
+    /// Live mode: lets the map layer name <see cref="DrawColumns"/> itself, from its labels and symbology, and
+    /// keep them up to date (<c>IServerQueryableVectorDataSource.CanDrawWithColumns</c>). Off by default; a layer
+    /// in Cache mode ignores it.
+    /// </summary>
+    public bool LeanMapFeatures { get; set; }
+
+    /// <summary>
     /// The kind of geometry the layer holds, from the application's layer definition when it has one. Only an
     /// empty layer needs it (its first feature is drawn as this kind); a layer with features says it itself.
     /// </summary>

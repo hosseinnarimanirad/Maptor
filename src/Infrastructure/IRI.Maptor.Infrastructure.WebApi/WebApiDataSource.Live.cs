@@ -797,6 +797,24 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
     /// </summary>
     private readonly HashSet<int> _liveLean = new();
 
+    public bool CanDrawWithColumns => IsLive && _parameters.LeanMapFeatures;
+
+    public Task CompleteAsync(IReadOnlyCollection<Feature<Point>> features) => CompleteLiveAsync(features, required: true);
+
+    /// <summary>
+    /// A lean feature moved on the map (dragged, aligned, fixed by a topology rule) is asked for its other
+    /// attributes at once, so whatever lists the pending changes shows them; the save asks again if this failed.
+    /// </summary>
+    public override bool UpdateGeometry(Feature<Point> feature, Geometry<Point> newGeometry)
+    {
+        var updated = base.UpdateGeometry(feature, newGeometry);
+
+        if (updated && IsLive)
+            _ = CompleteLiveAsync(new[] { feature }, required: false);
+
+        return updated;
+    }
+
     /// <summary>Above this many lean features in one read by geometry, its whole box is fetched instead of the features by id.</summary>
     private const int MaxLeanFeaturesCompletedById = 2000;
 

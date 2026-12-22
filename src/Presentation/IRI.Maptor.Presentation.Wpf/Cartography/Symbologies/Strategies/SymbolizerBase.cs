@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Primitives;
@@ -28,11 +29,27 @@ public abstract class SymbolizerBase : Notifier, ISymbolizer
     }
 
     private Func<Feature<Point>, bool> _filter = f => true;
+
+    // what the filter reads: nothing for the default filter, null (not known) for one given as code
+    private IReadOnlyCollection<string>? _filterFields = Array.Empty<string>();
+
     public virtual Func<Feature<Point>, bool> IsFilterPassed
     {
         get => _filter;
-        set => _filter = value;
+        set
+        {
+            _filter = value;
+            _filterFields = null;
+        }
     }
+
+    public void SetFilter(Func<Feature<Point>, bool> filter, IReadOnlyCollection<string>? fields)
+    {
+        _filter = filter;
+        _filterFields = fields;
+    }
+
+    public virtual IReadOnlyCollection<string>? UsedFields => _filterFields;
      
     /// <summary>
     /// Whether the rule draws at this map scale. <paramref name="mapScale"/> is the map's Web Mercator scale as

@@ -2,7 +2,9 @@
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Primitives;
 using System;
+using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Windows.Media;
 
 using IRI.Maptor.Extensions;
@@ -31,6 +33,22 @@ public class LabelSymbolizer : SymbolizerBase
             _labelAttribute = value;
 
             _template = LabelTemplate.IsTemplate(value) ? LabelTemplate.Parse(value) : null;
+        }
+    }
+
+    /// <summary>The filter's fields and the fields the label text is made of (a feature's own "Label" when none is named).</summary>
+    public override IReadOnlyCollection<string>? UsedFields
+    {
+        get
+        {
+            if (base.UsedFields is not { } filterFields)
+                return null;
+
+            IEnumerable<string> labelFields = _template is not null
+                ? _template.Parts.Where(part => part.IsField).Select(part => part.Text)
+                : new[] { string.IsNullOrEmpty(LabelAttribute) ? IRI.Maptor.Extensions.MapTextSld.LabelAttribute : LabelAttribute };
+
+            return filterFields.Concat(labelFields).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         }
     }
 

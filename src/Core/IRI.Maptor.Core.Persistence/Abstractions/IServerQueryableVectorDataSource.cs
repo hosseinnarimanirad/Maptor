@@ -53,6 +53,23 @@ public interface IServerQueryableVectorDataSource : IVectorDataSource
     /// asking the server for more. Includes local edits. Used to check what the user has seen, e.g. geometries.
     /// </summary>
     FeatureSet<Point> GetLoadedFeatures();
+
+    /// <summary>
+    /// True when the features fetched for the map hold only the attributes they are drawn with (the application
+    /// turned it on): then <see cref="GetLoadedFeatures"/> and a read by box may return features with few
+    /// attributes, while a read by geometry, a page and a save always work with all of them. A source that
+    /// always holds every attribute keeps the defaults of these three members.
+    /// </summary>
+    bool CanDrawWithColumns => false;
+
+    /// <summary>The attributes the map draws with now (labels, symbology); null for all of them. See <see cref="CanDrawWithColumns"/>.</summary>
+    void SetDrawColumns(IReadOnlyCollection<string>? columns) { }
+
+    /// <summary>
+    /// Gives those of <paramref name="features"/> that hold only their draw columns all their attributes, from
+    /// the server; the objects stay the same. Throws when the server cannot be asked.
+    /// </summary>
+    Task CompleteAsync(IReadOnlyCollection<Feature<Point>> features) => Task.CompletedTask;
 }
 
 public class FeatureQueryPage

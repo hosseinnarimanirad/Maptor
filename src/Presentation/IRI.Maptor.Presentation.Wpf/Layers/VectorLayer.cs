@@ -234,6 +234,8 @@ public class VectorLayer : SymbolizableLayer
         if (_vectorDataSource is null)
             return FeatureSet<Point>.Empty;
 
+        SyncDrawColumns();
+
         var feature = await _vectorDataSource.GetAsFeatureSetAsync(mapScale, mapExtent);
 
         if (feature is null || feature.HasNoGeometry())
@@ -559,6 +561,17 @@ public class VectorLayer : SymbolizableLayer
     }
 
     public override List<Field>? GetFields() => _vectorDataSource?.Fields;
+
+    /// <summary>
+    /// Before a read for drawing: a source that holds map features with only the attributes they are drawn with
+    /// is told which ones the symbolizers read now (<see cref="DrawColumns"/>), so a change of labels or
+    /// symbology is followed by the next draw. Nothing happens for any other source.
+    /// </summary>
+    public void SyncDrawColumns()
+    {
+        if (_dataSource is IServerQueryableVectorDataSource { CanDrawWithColumns: true } server)
+            server.SetDrawColumns(DrawColumns.Of(Symbolizers, GetFields()));
+    }
 
     #endregion
 

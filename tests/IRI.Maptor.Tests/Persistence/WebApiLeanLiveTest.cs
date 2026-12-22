@@ -246,6 +246,46 @@ public class WebApiLeanLiveTest
     }
 
     [Fact]
+    public async Task AFeatureMovedThroughTheSource_GetsItsAttributesAtOnce()
+    {
+        var (source, _) = await CreateAsync(new[] { "Name" });
+
+        var moved = (await source.GetAsFeatureSetAsync(5000, View)).Features.Single(f => f.Id == 3);
+
+        Assert.True(source.UpdateGeometry(moved, Geometry<Point>.Create(252_050, 6_250_050, SridHelper.WebMercator)));
+
+        for (int i = 0; i < 100 && moved.Attributes.Count < 5; i++)
+            await Task.Delay(20);
+
+        Assert.Equal(5, moved.Attributes.Count);
+
+        // the version before the edit got them too, so they do not count as changes
+        Assert.Equal(5, moved.OldVersion!.Attributes.Count);
+    }
+
+    [Fact]
+    public async Task Complete_GivesHeldFeaturesAllTheirAttributes()
+    {
+        var (source, _) = await CreateAsync(new[] { "Name" });
+
+        Assert.False(source.CanDrawWithColumns);
+
+        var held = source.GetLoadedFeatures().Features;
+
+        Assert.Empty(held);
+
+        await source.GetAsFeatureSetAsync(5000, View);
+
+        held = source.GetLoadedFeatures().Features;
+
+        Assert.All(held, f => Assert.Equal(2, f.Attributes.Count));
+
+        await source.CompleteAsync(held);
+
+        Assert.All(held, f => Assert.Equal(5, f.Attributes.Count));
+    }
+
+    [Fact]
     public async Task AnotherDrawColumn_ReachesTheFeaturesAlreadyHeld()
     {
         var (source, _) = await CreateAsync(new[] { "Name" });

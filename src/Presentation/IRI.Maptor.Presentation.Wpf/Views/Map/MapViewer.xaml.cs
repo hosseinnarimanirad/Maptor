@@ -1727,6 +1727,8 @@ public partial class MapViewer : NotifiableUserControl
 
         try
         {
+            layer.SyncDrawColumns();
+
             var feature = await (layer.DataSource as IVectorDataSource)!.GetAsFeatureSetAsync(mapScale, tile.WebMercatorExtent);
 
             if (feature is null || feature.Features.IsNullOrEmpty())
@@ -1803,6 +1805,8 @@ public partial class MapViewer : NotifiableUserControl
             var mapScale = this.MapScale;
 
             var generation = _nonTiledGeneration;
+
+            layer.SyncDrawColumns();
 
             var feature = await (layer.DataSource as IVectorDataSource)!.GetAsFeatureSetAsync(mapScale, extent);
 

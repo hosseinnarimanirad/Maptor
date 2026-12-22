@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -23,6 +24,39 @@ public static class OgcFilterConditions
         };
 
         return group != null;
+    }
+
+    /// <summary>
+    /// The fields <paramref name="filter"/> compares (none for no filter); false when it holds something
+    /// conditions cannot say, so its fields are not known.
+    /// </summary>
+    public static bool TryReadFields(OgcFilter? filter, out IReadOnlyCollection<string> fields)
+    {
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        fields = names;
+
+        if (filter?.Predicate is null)
+            return true;
+
+        if (!TryRead(filter, out var group) || group is null)
+            return false;
+
+        CollectFields(group, names);
+
+        return true;
+    }
+
+    private static void CollectFields(FilterNode node, HashSet<string> names)
+    {
+        if (node is FilterCondition condition && !string.IsNullOrWhiteSpace(condition.PropertyName))
+            names.Add(condition.PropertyName!);
+
+        if (node is FilterConditionGroup group)
+        {
+            foreach (var item in group.Items)
+                CollectFields(item, names);
+        }
     }
 
     /// <summary>

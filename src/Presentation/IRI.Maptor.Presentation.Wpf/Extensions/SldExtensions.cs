@@ -72,6 +72,15 @@ public static class SldExtensions
 
         Func<Feature<Point>, bool> elseCondition = feature => !otherConditions.Any(condition => condition(feature));
 
+        // what each rule's filter reads (null: not known); the else rule reads what all the others read
+        var fields = featureTypeStyle.Rules.ToDictionary(r => r, r => OgcFilterConditions.TryReadFields(r.Filter, out var names) ? names : null);
+
+        var otherFields = featureTypeStyle.Rules.Where(r => r.ElseFilter is null).Select(r => fields[r]).ToList();
+
+        IReadOnlyCollection<string>? elseFields = otherFields.Any(names => names is null)
+            ? null
+            : otherFields.SelectMany(names => names!).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
         foreach (var rule in featureTypeStyle.Rules)
         {
             foreach (var sldSymbolizer in rule.Symbolizers)
@@ -92,7 +101,10 @@ public static class SldExtensions
                 symbolizer.MaxScaleDenominator = rule.MaxScaleDenominator;
                 symbolizer.MinScaleDenominator = rule.MinScaleDenominator;
 
-                symbolizer.IsFilterPassed = rule.ElseFilter is not null ? elseCondition : conditions[rule];
+                if (rule.ElseFilter is not null)
+                    symbolizer.SetFilter(elseCondition, elseFields);
+                else
+                    symbolizer.SetFilter(conditions[rule], fields[rule]);
 
 
                 result.Add(symbolizer);

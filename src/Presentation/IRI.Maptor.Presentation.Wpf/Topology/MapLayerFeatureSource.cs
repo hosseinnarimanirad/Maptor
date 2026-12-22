@@ -130,6 +130,9 @@ public sealed class MapLayerFeatureSource : ILayerFeatureSource
 
         var result = (live.GetLoadedFeatures()?.Features ?? new List<Feature<Point>>()).Where(f => wanted.Contains(f.Id)).ToList();
 
+        // a feature the map holds may have only the attributes it is drawn with; a check reads others
+        await live.CompleteAsync(result);
+
         var missing = wanted.Except(result.Select(f => (long)f.Id)).ToList();
 
         if (missing.Count == 0)
