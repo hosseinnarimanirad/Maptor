@@ -55,6 +55,8 @@ public class VersioningWebDataSource : WebApiDataSource, IVersionedEditTarget
         {
             HasError = false;
 
+            await CompleteChangedLiveFeaturesAsync();
+
             var submission = BuildSubmission();
 
             if (submission.Proposals.Count == 0)

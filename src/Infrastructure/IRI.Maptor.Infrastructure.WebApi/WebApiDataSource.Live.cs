@@ -29,6 +29,10 @@ namespace IRI.Maptor.Infrastructure.WebApi;
 /// (more features than the server's cap) does not, so zooming in fetches its smaller tiles. Fetched
 /// features stay until the next <see cref="LoadAsync(CancellationToken)"/>; the set is not trimmed.
 /// </para>
+/// <para>
+/// With <see cref="WebApiSourceParameter.DrawColumns"/> the map's tiles bring only the attributes the map
+/// draws with, and such a feature is "lean" until its other attributes are needed: see the "Lean features" region.
+/// </para>
 /// </summary>
 public partial class WebApiDataSource : IServerQueryableVectorDataSource
 {
@@ -203,7 +207,9 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         // returned as it is here, an unknown one joins the set so that it can be edited and saved.
         var canonical = new List<Feature<Point>>(features.Count);
 
-        await RunOnOwnerContextAsync(() => MergeLive(features, canonical));
+        var lean = IsLeanAnswer(page, query);
+
+        await RunOnOwnerContextAsync(() => MergeLive(features, canonical, lean));
 
         Trace.TraceInformation($"Live page {query.PageIndex} ({canonical.Count} rows, total {page.TotalCount?.ToString() ?? "-"}) of '{_parameters.QueryUrl}' in {stopwatch.ElapsedMilliseconds} ms");
 
@@ -286,6 +292,7 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         lock (_liveSync)
         {
             _liveById.Clear();
+            _liveLean.Clear();
 
             _webMercatorFeatureSet = FeatureSet<Point>.CreateEmpty(SridHelper.WebMercator, geometryType ?? Core.Common.Enums.GeometryType.None, fields);
         }
@@ -337,9 +344,14 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         if (!await EnsureLiveTilesAsync(box, trackView: false))
             await FetchAllLiveAsync(box);
 
-        return hasFilter
+        var result = hasFilter
             ? FilterLive(g => g.Intersects(FilterGeometry!) && g.Intersects(geometry))
             : FilterLive(g => g.Intersects(geometry));
+
+        // what is read by geometry is shown, selected or edited: it needs all its attributes
+        await CompleteLiveReadAsync(result.Features, box);
+
+        return result;
     }
 
     public FeatureSet<Point> GetLoadedFeatures()
@@ -423,7 +435,7 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
             (query.MinX, query.MinY, query.MaxX, query.MaxY) = (lowerLeft.X, lowerLeft.Y, upperRight.X, upperRight.Y);
         }
 
-        var keyField = Fields?.FirstOrDefault(f => string.Equals(f.Name, "Id", StringComparison.OrdinalIgnoreCase))?.Name ?? "Id";
+        var keyField = LiveKeyField;
 
         IsProcessing = true;
 
@@ -563,13 +575,18 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
         var stopwatch = Stopwatch.StartNew();
 
+        // the columns this fetch asks for: the setting may change while it is on its way
+        var drawColumns = _parameters.DrawColumns?.ToList();
+
+        var lean = false;
+
         // Download and parsing off the UI thread; only the merge comes back to it.
         var (page, features) = await Task.Run(async () =>
         {
             var lowerLeft = MapProjects.WebMercatorToGeodeticWgs84(new Point(box.XMin, box.YMin));
             var upperRight = MapProjects.WebMercatorToGeodeticWgs84(new Point(box.XMax, box.YMax));
 
-            var query = new FeatureQueryDto { MinX = lowerLeft.X, MinY = lowerLeft.Y, MaxX = upperRight.X, MaxY = upperRight.Y };
+            var query = new FeatureQueryDto { MinX = lowerLeft.X, MinY = lowerLeft.Y, MaxX = upperRight.X, MaxY = upperRight.Y, Columns = drawColumns };
 
             await _loadGate.WaitAsync();
 
@@ -581,6 +598,8 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
                 if (!response.IsSuccess || response.Result is null)
                     throw new Exception(response.Error?.Detail ?? response.Error?.Title ?? "no answer");
 
+                lean = IsLeanAnswer(response.Result, query);
+
                 return (response.Result, ToWebMercatorFeatures(response.Result));
             }
             finally
@@ -591,7 +610,7 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
         var added = 0;
 
-        await RunOnOwnerContextAsync(() => added = MergeLive(features));
+        await RunOnOwnerContextAsync(() => added = MergeLive(features, lean: lean));
 
         if (page.Truncated)
             HasTruncatedLiveTiles = true;
@@ -604,8 +623,11 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
     /// <summary>
     /// Adds the features not known yet; a known feature, edited or not, keeps its object and state. With
     /// <paramref name="canonical"/>, also lists the source's object for every input feature, in input order.
+    /// <paramref name="lean"/> says the input holds only part of the attributes: a new feature is then noted as
+    /// lean, and a known lean feature takes from the input the attributes it does not hold yet (all of them, and
+    /// it stops being lean, when the input is not lean).
     /// </summary>
-    private int MergeLive(List<Feature<Point>> features, List<Feature<Point>>? canonical = null)
+    private int MergeLive(List<Feature<Point>> features, List<Feature<Point>>? canonical = null, bool lean = false)
     {
         var fresh = new List<Feature<Point>>();
 
@@ -613,6 +635,14 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         {
             if (_liveById.TryGetValue(feature.Id, out var known))
             {
+                if (_liveLean.Contains(known.Id))
+                {
+                    AddMissingAttributes(known, feature);
+
+                    if (!lean)
+                        _liveLean.Remove(known.Id);
+                }
+
                 canonical?.Add(known);
                 continue;
             }
@@ -620,6 +650,9 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
             _liveById[feature.Id] = feature;
             fresh.Add(feature);
             canonical?.Add(feature);
+
+            if (lean)
+                _liveLean.Add(feature.Id);
         }
 
         if (fresh.Count == 0)
@@ -666,7 +699,10 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
             foreach (var feature in _webMercatorFeatureSet.GetAllFeatures())
             {
                 if (feature.Status == FeatureStatus.Removed && _liveById.TryGetValue(feature.Id, out var known) && ReferenceEquals(known, feature))
+                {
                     _liveById.Remove(feature.Id);
+                    _liveLean.Remove(feature.Id);
+                }
             }
         }
     }
@@ -693,30 +729,17 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         }
 
         if (missingIds.Count == 0)
-            return own;
+        {
+            await CompleteLiveAsync(own, required: false);
 
-        var keyField = Fields?.FirstOrDefault(f => string.Equals(f.Name, "Id", StringComparison.OrdinalIgnoreCase))?.Name ?? "Id";
+            return own;
+        }
 
         var fetched = new Dictionary<int, Feature<Point>>();
 
         try
         {
-            const int chunkSize = 200;
-
-            for (int i = 0; i < missingIds.Count; i += chunkSize)
-            {
-                var ids = missingIds.Skip(i).Take(chunkSize).ToList();
-
-                var page = await QueryPageAsync(new FeatureQueryDto
-                {
-                    Filters = new List<FeatureFilterDto> { new() { Field = keyField, Operator = FeatureFilterOperator.In, Values = ids.Cast<object?>().ToList() } },
-                    PageIndex = 0,
-                    PageSize = ids.Count,
-                });
-
-                foreach (var feature in page.Features)
-                    fetched[feature.Id] = feature;
-            }
+            await QueryLiveByIdsAsync(missingIds, fetched);
         }
         catch (Exception ex)
         {
@@ -724,8 +747,172 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         }
 
         lock (_liveSync)
-            return own.Select(f => !_webMercatorFeatureSet.Contains(f) && fetched.TryGetValue(f.Id, out var known) ? known : f).ToList();
+            own = own.Select(f => !_webMercatorFeatureSet.Contains(f) && fetched.TryGetValue(f.Id, out var known) ? known : f).ToList();
+
+        // the source's own features are handed out to be shown or edited: with all their attributes
+        await CompleteLiveAsync(own, required: false);
+
+        return own;
     }
+
+    /// <summary>The name of the id column, as the layer's fields spell it.</summary>
+    private string LiveKeyField => Fields?.FirstOrDefault(f => string.Equals(f.Name, "Id", StringComparison.OrdinalIgnoreCase))?.Name ?? "Id";
+
+    /// <summary>
+    /// Asks the server for the features with these ids, all attributes, in chunks (the server refuses an 'In' of
+    /// more than 1,000 values), and merges them as a table page is merged. <paramref name="into"/> gets the
+    /// source's object per id; on a failure it keeps what arrived before it.
+    /// </summary>
+    private async Task QueryLiveByIdsAsync(IReadOnlyList<int> ids, Dictionary<int, Feature<Point>>? into = null)
+    {
+        const int chunkSize = 200;
+
+        var keyField = LiveKeyField;
+
+        for (int i = 0; i < ids.Count; i += chunkSize)
+        {
+            var chunk = ids.Skip(i).Take(chunkSize).ToList();
+
+            var page = await QueryPageAsync(new FeatureQueryDto
+            {
+                Filters = new List<FeatureFilterDto> { new() { Field = keyField, Operator = FeatureFilterOperator.In, Values = chunk.Cast<object?>().ToList() } },
+                PageIndex = 0,
+                PageSize = chunk.Count,
+            });
+
+            if (into is null)
+                continue;
+
+            foreach (var feature in page.Features)
+                into[feature.Id] = feature;
+        }
+    }
+
+    #region Lean features
+
+    /// <summary>
+    /// The ids of the features that hold only part of their attributes: fetched for the map with
+    /// <see cref="WebApiSourceParameter.DrawColumns"/>. Guarded by <see cref="_liveSync"/>. A feature leaves it
+    /// when the server's full row arrives: a table page, a read by geometry, the whole layer, or a save.
+    /// </summary>
+    private readonly HashSet<int> _liveLean = new();
+
+    /// <summary>Above this many lean features in one read by geometry, its whole box is fetched instead of the features by id.</summary>
+    private const int MaxLeanFeaturesCompletedById = 2000;
+
+    /// <summary>
+    /// Changes the attributes the map's tiles bring (<see cref="WebApiSourceParameter.DrawColumns"/>), e.g. when
+    /// the layer is labelled or styled by another column. When a column is asked that fetched tiles do not
+    /// carry, the tiles are asked again as the map needs them and known lean features take the new column.
+    /// </summary>
+    public void SetDrawColumns(IReadOnlyCollection<string>? columns)
+    {
+        var before = _parameters.DrawColumns;
+
+        var now = columns?.Where(c => !string.IsNullOrWhiteSpace(c)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+        _parameters.DrawColumns = now;
+
+        if (before is null)
+            return;
+
+        if (now is null || now.Any(column => !before.Contains(column, StringComparer.OrdinalIgnoreCase)))
+            _liveTiles.Clear();
+    }
+
+    /// <summary>The answer holds only the asked columns (a server that does not know the column list answers with all of them).</summary>
+    private static bool IsLeanAnswer(FeaturePageDto page, FeatureQueryDto query)
+        => query.Columns is not null && page.Columns.Count <= query.Columns.Count + 1;
+
+    /// <summary>Gives a lean feature the attributes it does not hold; what it holds, edited or not, is kept.</summary>
+    private static void AddMissingAttributes(Feature<Point> known, Feature<Point> from)
+    {
+        if (from.Attributes is null)
+            return;
+
+        known.Attributes ??= new Dictionary<string, object>();
+
+        foreach (var pair in from.Attributes)
+        {
+            known.Attributes.TryAdd(pair.Key, pair.Value);
+
+            // the version before a pending edit lacks them too, and they were not edited
+            known.OldVersion?.Attributes?.TryAdd(pair.Key, pair.Value);
+        }
+    }
+
+    /// <summary>
+    /// Makes the lean ones among <paramref name="features"/> complete: their rows are asked from the server by
+    /// id. A feature the server no longer has stays as it is. When <paramref name="required"/> is false a
+    /// failed request is logged and the features stay lean; otherwise it throws.
+    /// </summary>
+    private async Task CompleteLiveAsync(IEnumerable<Feature<Point>> features, bool required)
+    {
+        var ids = LeanIdsOf(features);
+
+        if (ids.Count == 0)
+            return;
+
+        try
+        {
+            await QueryLiveByIdsAsync(ids);
+        }
+        catch (Exception ex) when (!required)
+        {
+            Trace.TraceWarning($"Attributes of {ids.Count} features of '{_parameters.QueryUrl}' failed: {ex.Message}");
+        }
+    }
+
+    /// <summary>The same for the result of a read by geometry: many lean features are fetched by their box, not by id.</summary>
+    private async Task CompleteLiveReadAsync(IEnumerable<Feature<Point>> features, BoundingBox webMercatorBox)
+    {
+        if (LeanIdsOf(features).Count <= MaxLeanFeaturesCompletedById)
+        {
+            await CompleteLiveAsync(features, required: false);
+
+            return;
+        }
+
+        try
+        {
+            await FetchAllLiveAsync(webMercatorBox);
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceWarning($"Attributes of an area of '{_parameters.QueryUrl}' failed: {ex.Message}");
+        }
+    }
+
+    private List<int> LeanIdsOf(IEnumerable<Feature<Point>> features)
+    {
+        lock (_liveSync)
+        {
+            if (_liveLean.Count == 0)
+                return new List<int>();
+
+            return features.Where(f => f is not null && _liveLean.Contains(f.Id)).Select(f => f.Id).Distinct().ToList();
+        }
+    }
+
+    /// <summary>
+    /// Before a save: a changed feature that is still lean (its geometry was moved on the map, or it was
+    /// deleted there) gets its other attributes first, so the save never sends a row with attributes missing.
+    /// Throws when the server cannot be asked: the save must not go on.
+    /// </summary>
+    protected Task CompleteChangedLiveFeaturesAsync()
+    {
+        if (!IsLive)
+            return Task.CompletedTask;
+
+        List<Feature<Point>> changed;
+
+        lock (_liveSync)
+            changed = _webMercatorFeatureSet.GetAllFeatures().Where(f => f.Status is FeatureStatus.Updated or FeatureStatus.Removed).ToList();
+
+        return CompleteLiveAsync(changed, required: true);
+    }
+
+    #endregion
 
     private Task RunOnOwnerContextAsync(Action action)
     {

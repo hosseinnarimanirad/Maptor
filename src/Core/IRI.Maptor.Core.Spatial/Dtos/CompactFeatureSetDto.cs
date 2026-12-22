@@ -72,15 +72,18 @@ public class CompactFeatureSetDto
     /// Fills this instance from <paramref name="featureSet"/> in memory (the inverse of
     /// <see cref="ToFeatureSetDto"/>), for responses that carry the compact rows inside a larger
     /// object, such as <see cref="FeaturePageDto"/>. The columns are the first feature's attribute
-    /// names, as in <see cref="WriteAsync"/>.
+    /// names, as in <see cref="WriteAsync"/>; with <paramref name="wanted"/>, only those of them and the id column.
     /// </summary>
-    protected void Fill(FeatureSetDto featureSet)
+    protected void Fill(FeatureSetDto featureSet, ISet<string>? wanted = null)
     {
         var features = featureSet.Features ?? new List<FeatureDto>();
 
         Columns = features.Count > 0 && features[0].Attributes != null
             ? new List<string>(features[0].Attributes.Keys)
             : new List<string>();
+
+        if (wanted is not null)
+            Columns.RemoveAll(column => !wanted.Contains(column) && !string.Equals(column, "Id", StringComparison.OrdinalIgnoreCase));
 
         Srid = featureSet.Srid != 0 ? featureSet.Srid : (features.Count > 0 ? features[0].Srid : 0);
         Count = features.Count;

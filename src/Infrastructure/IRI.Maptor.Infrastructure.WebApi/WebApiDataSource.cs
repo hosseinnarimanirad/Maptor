@@ -267,6 +267,9 @@ public partial class WebApiDataSource : MemoryDataSource
         {
             HasError = false;
 
+            // Live mode: a changed feature the map fetched with its draw columns only is completed first
+            await CompleteChangedLiveFeaturesAsync();
+
             var dto = new FeatureSetChangesDto
             {
                 Added = _webMercatorFeatureSet.Features.Where(f => f.Status == FeatureStatus.New).Select(f => FeatureDto.Parse(f, SridHelper.GeodeticWGS84)).ToList(),

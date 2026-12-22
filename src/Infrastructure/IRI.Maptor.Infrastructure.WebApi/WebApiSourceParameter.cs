@@ -51,6 +51,14 @@ public class WebApiSourceParameter
     public string? QueryUrl { get; set; }
 
     /// <summary>
+    /// Live mode: the attributes the map draws with (labels, symbology). When set, the features fetched for the
+    /// map hold only these and the id; a feature gets its other attributes from the server when it is read by
+    /// geometry (identify, a selection), shown in the table, or saved. Null (the default): every fetched feature
+    /// holds all its attributes. An empty list: the id only.
+    /// </summary>
+    public IReadOnlyCollection<string>? DrawColumns { get; set; }
+
+    /// <summary>
     /// The kind of geometry the layer holds, from the application's layer definition when it has one. Only an
     /// empty layer needs it (its first feature is drawn as this kind); a layer with features says it itself.
     /// </summary>

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using IRI.Maptor.Core.Common.Primitives;
 
 namespace IRI.Maptor.Core.Spatial.Dtos;
 
@@ -26,6 +28,13 @@ public class FeatureQueryDto
     public double? MaxY { get; set; }
 
     public List<FeatureFilterDto>? Filters { get; set; }
+
+    /// <summary>
+    /// The attributes to return: null (the default) for all of them, an empty list for none. A feature's id and
+    /// geometry are always returned. The map asks for the few columns it draws with (labels, symbology), so a
+    /// layer on screen does not hold every attribute; the table, identify and a save ask for all.
+    /// </summary>
+    public List<string>? Columns { get; set; }
 
     /// <summary>
     /// Map search: features with any text attribute containing this text (case-insensitive). Combined with
@@ -125,7 +134,8 @@ public enum FeatureFilterOperator
 
 /// <summary>
 /// The answer to a <see cref="FeatureQueryDto"/>: the features in compact form (all attributes, as the
-/// layer's List endpoint returns them) plus the paging facts.
+/// layer's List endpoint returns them, or only the query's <see cref="FeatureQueryDto.Columns"/>) plus the
+/// paging facts.
 /// </summary>
 public class FeaturePageDto : CompactFeatureSetDto
 {
@@ -141,7 +151,8 @@ public class FeaturePageDto : CompactFeatureSetDto
     /// <summary>Extent mode only: more features match than the server's cap, and only the first ones (by id) are returned.</summary>
     public bool Truncated { get; set; }
 
-    public static FeaturePageDto Create(FeatureSetDto featureSet, int? totalCount, int? pageIndex, int? pageSize, bool truncated)
+    /// <param name="columns">The query's <see cref="FeatureQueryDto.Columns"/>: null keeps every attribute.</param>
+    public static FeaturePageDto Create(FeatureSetDto featureSet, int? totalCount, int? pageIndex, int? pageSize, bool truncated, IReadOnlyCollection<string>? columns = null)
     {
         var result = new FeaturePageDto
         {
@@ -151,8 +162,35 @@ public class FeaturePageDto : CompactFeatureSetDto
             Truncated = truncated,
         };
 
-        result.Fill(featureSet);
+        result.Fill(featureSet, WantedColumns(featureSet, columns));
 
         return result;
+    }
+
+    /// <summary>The asked columns as a set; a name the layer does not have is refused, as an unknown filter field is.</summary>
+    private static HashSet<string>? WantedColumns(FeatureSetDto featureSet, IReadOnlyCollection<string>? columns)
+    {
+        if (columns is null)
+            return null;
+
+        var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var field in featureSet.Fields ?? new List<Field>())
+            known.Add(field.Name);
+
+        if (featureSet.Features is { Count: > 0 } features && features[0].Attributes is { } first)
+            known.UnionWith(first.Keys);
+
+        var wanted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var column in columns)
+        {
+            if (string.IsNullOrWhiteSpace(column) || (known.Count > 0 && !known.Contains(column)))
+                throw new FeatureQueryException($"Unknown column '{column}'.");
+
+            wanted.Add(column);
+        }
+
+        return wanted;
     }
 }
