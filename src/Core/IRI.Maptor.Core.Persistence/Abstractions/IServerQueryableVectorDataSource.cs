@@ -70,6 +70,16 @@ public interface IServerQueryableVectorDataSource : IVectorDataSource
     /// the server; the objects stay the same. Throws when the server cannot be asked.
     /// </summary>
     Task CompleteAsync(IReadOnlyCollection<Feature<Point>> features) => Task.CompletedTask;
+
+    /// <summary>
+    /// Every feature of the layer for one reader that names the attributes it reads (an analysis, a check):
+    /// <paramref name="columns"/> only, null for all of them, an empty list for none. A source that asks the
+    /// server returns copies it does not keep, with the unsaved edits applied (a removed feature is left out, a
+    /// new one added), so the layer holds no more afterwards than before; they are not for editing. A source
+    /// that holds the whole layer returns its own features, with every attribute.
+    /// </summary>
+    async Task<IReadOnlyList<Feature<Point>>> ReadAllAsync(IReadOnlyCollection<string>? columns, CancellationToken cancellationToken = default)
+        => (await GetAsFeatureSetAsync().ConfigureAwait(false)).Features;
 }
 
 public class FeatureQueryPage

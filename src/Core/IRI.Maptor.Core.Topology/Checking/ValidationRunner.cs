@@ -268,6 +268,13 @@ public sealed class ValidationRunner
     }
 
     /// <summary>Every attribute the rules read from <paramref name="layer"/>, on either side.</summary>
+    /// <summary>
+    /// The attributes the enabled rules of <paramref name="ruleSet"/> read from <paramref name="layer"/> (rule
+    /// parameters and filters): what a caller that loads the features itself must ask its source for.
+    /// </summary>
+    public IReadOnlyCollection<string> FieldsOf(TopologyRuleSet ruleSet, string layer)
+        => FieldsOf((ruleSet ?? throw new ArgumentNullException(nameof(ruleSet))).Rules.Where(r => r.Enabled), layer);
+
     private IReadOnlyCollection<string> FieldsOf(IEnumerable<TopologyRule> rules, string layer)
         => rules.SelectMany(rule =>
             {

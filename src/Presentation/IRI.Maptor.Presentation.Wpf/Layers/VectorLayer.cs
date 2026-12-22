@@ -560,6 +560,20 @@ public class VectorLayer : SymbolizableLayer
         return await _vectorDataSource.GetAsFeatureSetAsync(geometry);
     }
 
+    /// <summary>
+    /// The whole layer for a reader that names the attributes it reads (an analysis, a check). A layer whose
+    /// features stay on a server asks it for those columns only and keeps nothing of the answer
+    /// (<see cref="IServerQueryableVectorDataSource.ReadAllAsync"/>: copies, not for editing); any other layer
+    /// returns its own features, as <see cref="GetFeaturesAsync()"/> does.
+    /// </summary>
+    public async Task<IReadOnlyList<Feature<Point>>> ReadAllAsync(IReadOnlyCollection<string>? fields, System.Threading.CancellationToken cancellationToken = default)
+    {
+        if (_vectorDataSource is IServerQueryableVectorDataSource { CanQueryServer: true } server)
+            return await server.ReadAllAsync(fields, cancellationToken);
+
+        return (await GetFeaturesAsync())?.Features ?? new List<Feature<Point>>();
+    }
+
     public override List<Field>? GetFields() => _vectorDataSource?.Fields;
 
     /// <summary>

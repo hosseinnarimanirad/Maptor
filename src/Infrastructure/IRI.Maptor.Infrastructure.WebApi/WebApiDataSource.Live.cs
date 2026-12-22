@@ -334,14 +334,22 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         // nothing is let go while a read by geometry or of the whole layer gathers its features
         Interlocked.Increment(ref _liveGatheringReads);
 
+        FeatureSet<Point> result;
+
         try
         {
-            return await GetLiveCoreAsync(geometry);
+            result = await GetLiveCoreAsync(geometry);
         }
         finally
         {
             Interlocked.Decrement(ref _liveGatheringReads);
         }
+
+        // the whole layer was read for this reader only: what the map does not show is let go again
+        if (geometry is null || geometry.IsNullOrEmpty())
+            await TrimLiveAsync();
+
+        return result;
     }
 
     private async Task<FeatureSet<Point>> GetLiveCoreAsync(Geometry<Point>? geometry)
@@ -349,13 +357,17 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         var hasGeometry = geometry is not null && !geometry.IsNullOrEmpty();
         var hasFilter = FilterGeometry is not null && !FilterGeometry.IsNullOrEmpty();
 
-        // No geometry: the whole layer (export, analyses): fetched once from the server, then held as in Cache mode.
+        // No geometry: the whole layer (an export), complete. Without a limit on what the layer holds it is fetched
+        // once and then held as in Cache mode; with one, the reader gets a list of its own and the layer lets go.
         if (!hasGeometry)
         {
             await EnsureAllLiveAsync();
 
             if (!hasFilter)
             {
+                if (!_liveFullyLoaded)
+                    return FilterLive(_ => true);
+
                 lock (_liveSync)
                     return _webMercatorFeatureSet;
             }
@@ -418,7 +430,10 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
     #region Whole layer and large areas
 
-    /// <summary>Set once the whole layer has been fetched: from then on no tile is fetched (the layer is as in Cache mode).</summary>
+    /// <summary>
+    /// Set once the whole layer has been fetched and is kept: from then on no tile is fetched (the layer is as in
+    /// Cache mode). Never set for a layer that lets features go (<see cref="LetsLiveFeaturesGo"/>).
+    /// </summary>
     private bool _liveFullyLoaded;
 
     private Lazy<Task>? _liveFullLoad;
@@ -433,8 +448,12 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
             try
             {
                 await FetchAllLiveAsync(null);
-                _liveFullyLoaded = true;
-                IsViewTruncated = false;
+
+                if (!LetsLiveFeaturesGo)
+                {
+                    _liveFullyLoaded = true;
+                    IsViewTruncated = false;
+                }
             }
             finally
             {
@@ -451,9 +470,28 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
     /// </summary>
     private async Task FetchAllLiveAsync(BoundingBox? webMercatorBox)
     {
+        Interlocked.Increment(ref _liveGatheringReads);
+
+        try
+        {
+            await QueryAllLiveAsync(webMercatorBox, null, features => RunOnOwnerContextAsync(() => MergeLive(features)), CancellationToken.None);
+        }
+        finally
+        {
+            Interlocked.Decrement(ref _liveGatheringReads);
+        }
+    }
+
+    /// <summary>
+    /// The server's features of the layer, or of <paramref name="webMercatorBox"/>, with <paramref name="columns"/>
+    /// (null for all), chunk by chunk to <paramref name="onChunk"/>. It only asks: what is done with a chunk
+    /// (merged into the layer, or gathered for one reader) is the caller's.
+    /// </summary>
+    private async Task QueryAllLiveAsync(BoundingBox? webMercatorBox, List<string>? columns, Func<List<Feature<Point>>, Task> onChunk, CancellationToken cancellationToken)
+    {
         var stopwatch = Stopwatch.StartNew();
 
-        var query = new FeatureQueryDto();
+        var query = new FeatureQueryDto { Columns = columns };
 
         if (webMercatorBox is BoundingBox box)
         {
@@ -467,8 +505,6 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
         IsProcessing = true;
 
-        Interlocked.Increment(ref _liveGatheringReads);
-
         try
         {
             int? lastId = null;
@@ -476,6 +512,8 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
             while (true)
             {
+                cancellationToken.ThrowIfCancellationRequested();
+
                 query.Filters = lastId is null
                     ? null
                     : new List<FeatureFilterDto> { new() { Field = keyField, Operator = FeatureFilterOperator.Gt, Value = lastId.Value } };
@@ -491,7 +529,7 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
                     return (response.Result, ToWebMercatorFeatures(response.Result));
                 });
 
-                await RunOnOwnerContextAsync(() => MergeLive(features));
+                await onChunk(features);
 
                 total += features.Count;
                 chunks++;
@@ -502,14 +540,89 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
                 lastId = page.Rows.Max(r => r.Id);
             }
 
-            Trace.TraceInformation($"Live {(webMercatorBox is null ? "whole layer" : "area")} of '{_parameters.QueryUrl}': {total} features in {chunks} requests, {stopwatch.ElapsedMilliseconds} ms");
+            Trace.TraceInformation($"Live {(webMercatorBox is null ? "whole layer" : "area")} of '{_parameters.QueryUrl}'{(columns is null ? "" : $", {columns.Count} columns")}: {total} features in {chunks} requests, {stopwatch.ElapsedMilliseconds} ms");
         }
         finally
         {
-            Interlocked.Decrement(ref _liveGatheringReads);
-
             IsProcessing = false;
         }
+    }
+
+    /// <summary>
+    /// The whole layer for one reader, with the attributes it names: asked from the server and handed over, never
+    /// merged into the layer, so the layer holds nothing more afterwards. Unsaved edits are applied to the copies.
+    /// </summary>
+    public async Task<IReadOnlyList<Feature<Point>>> ReadAllAsync(IReadOnlyCollection<string>? columns, CancellationToken cancellationToken = default)
+    {
+        // a layer that holds everything answers from memory, as a Cache layer does
+        if (!IsLive || _liveFullyLoaded)
+            return (await GetAsFeatureSetAsync((Geometry<Point>?)null)).Features;
+
+        // the server refuses a name the layer does not have
+        var asked = columns is null || Fields is null
+            ? null
+            : Fields.Select(f => f.Name).Where(name => columns.Contains(name, StringComparer.OrdinalIgnoreCase)).ToList();
+
+        var result = new List<Feature<Point>>();
+
+        await QueryAllLiveAsync(null, asked, features =>
+        {
+            result.AddRange(features);
+
+            return Task.CompletedTask;
+        }, cancellationToken);
+
+        await RunOnOwnerContextAsync(() => ApplyPendingLive(result, asked));
+
+        if (FilterGeometry is not null && !FilterGeometry.IsNullOrEmpty())
+            result.RemoveAll(f => f.TheGeometry is null || !f.TheGeometry.Intersects(FilterGeometry));
+
+        return result;
+    }
+
+    /// <summary>
+    /// Makes <paramref name="serverFeatures"/> what the user sees: a feature removed here leaves, one changed here
+    /// is replaced by a copy with its geometry and its values, and the new ones are added. Call under the lock.
+    /// </summary>
+    private void ApplyPendingLive(List<Feature<Point>> serverFeatures, List<string>? asked)
+    {
+        var changed = new Dictionary<int, Feature<Point>>();
+        var added = new List<Feature<Point>>();
+
+        foreach (var feature in _webMercatorFeatureSet.GetAllFeatures())
+        {
+            if (feature.Status == FeatureStatus.New)
+                added.Add(feature);
+            else if (feature.Status == FeatureStatus.Updated || feature.Status == FeatureStatus.Removed)
+                changed[feature.Id] = feature;
+        }
+
+        if (changed.Count > 0)
+        {
+            for (int i = 0; i < serverFeatures.Count; i++)
+            {
+                if (changed.TryGetValue(serverFeatures[i].Id, out var held))
+                    serverFeatures[i] = held.Status == FeatureStatus.Removed ? null! : PendingCopy(held, serverFeatures[i].Attributes, asked);
+            }
+
+            serverFeatures.RemoveAll(f => f is null);
+        }
+
+        serverFeatures.AddRange(added.Select(f => PendingCopy(f, null, asked)));
+    }
+
+    /// <summary>The server's values of the asked columns with the held feature's own values and geometry over them.</summary>
+    private static Feature<Point> PendingCopy(Feature<Point> held, Dictionary<string, object>? serverAttributes, List<string>? asked)
+    {
+        var attributes = serverAttributes is null ? new Dictionary<string, object>() : new Dictionary<string, object>(serverAttributes);
+
+        foreach (var pair in held.Attributes ?? new Dictionary<string, object>())
+        {
+            if (asked is null || attributes.ContainsKey(pair.Key) || asked.Contains(pair.Key, StringComparer.OrdinalIgnoreCase))
+                attributes[pair.Key] = pair.Value;
+        }
+
+        return new Feature<Point>(held.TheGeometry, attributes) { Id = held.Id };
     }
 
     /// <summary>

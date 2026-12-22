@@ -297,18 +297,8 @@ public sealed class TopologyCheckPanelViewModel : Notifier
             messages.Add(TopologyMessages.Text("topology_check_settingsInvalid") ?? "The Rules panel has a setting that cannot be used.");
         }
 
-        var wholeLayers = SelectedScope.Kind switch
-        {
-            CheckScopeKind.WholeData => Layers.ToList(),
-            CheckScopeKind.Layer => Layers.Where(l => l == SelectedLayer).ToList(),
-            _ => new List<TopologyLayerRow>(),
-        };
-
-        if (wholeLayers.Any(l => l.IsLive))
-        {
-            _isBlocked = true;
-            messages.Add(TopologyMessages.Text("topology_check_liveNeedsPartialScope") ?? "A Live layer holds only what is in view: check the map extent or a selection, or switch the layer to Cache.");
-        }
+        // A Live layer can be checked whole: its features come from the server with the fields the rules read
+        // (MapLayerFeatureSource), and the layer keeps none of them.
 
         if (!_workspace.RuleSet.Rules.Any(r => r.Enabled))
         {

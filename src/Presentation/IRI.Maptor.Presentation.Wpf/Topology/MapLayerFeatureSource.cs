@@ -24,8 +24,8 @@ namespace IRI.Maptor.Presentation.Wpf.Topology;
 /// two of the layers is returned once (by id).</item>
 /// <item>The layer is read on the thread that created this source (the UI thread), because map layers are not
 /// thread-safe; a check may ask from a worker thread.</item>
-/// <item><see cref="IsLive"/> tells whether the layer holds only what is in view (Live mode), so a panel can offer
-/// only partial scopes; <see cref="WatchChanges"/> tells when results may be out of date.</item>
+/// <item><see cref="IsLive"/> tells whether the layer holds only what is in view (Live mode): its whole-layer read
+/// then asks the server for the named fields; <see cref="WatchChanges"/> tells when results may be out of date.</item>
 /// </list>
 /// </summary>
 public sealed class MapLayerFeatureSource : ILayerFeatureSource
@@ -68,7 +68,7 @@ public sealed class MapLayerFeatureSource : ILayerFeatureSource
 
     public string LayerName => string.Join(", ", _layers.Select(l => l.LayerName));
 
-    /// <summary>True when a layer holds only what is in view, so a whole-layer check would check the screen.</summary>
+    /// <summary>True when a layer holds only what is in view: a whole-layer read then comes from the server.</summary>
     public bool IsLive => _layers.Any(IsLiveLayer);
 
     public static bool IsLiveLayer(VectorLayer layer) => layer.DataSource is IServerQueryableVectorDataSource { CanQueryServer: true };
@@ -79,7 +79,7 @@ public sealed class MapLayerFeatureSource : ILayerFeatureSource
 
         var query = box is null ? null : WebMercatorRectangle(box.Value);
 
-        var features = await ReadAsync(query).ConfigureAwait(false);
+        var features = await ReadAsync(query, fields, cancellationToken).ConfigureAwait(false);
 
         cancellationToken.ThrowIfCancellationRequested();
 
@@ -191,7 +191,11 @@ public sealed class MapLayerFeatureSource : ILayerFeatureSource
 
     public override string ToString() => $"{LayerName} as {EntityName} ({(IsLive ? "Live" : "Cache")})";
 
-    private Task<IReadOnlyList<Feature<Point>>> ReadAsync(Geometry<Point>? webMercatorQuery)
+    /// <summary>
+    /// By box: the layer's read by geometry. The whole layer: with <paramref name="fields"/> only, so a layer whose
+    /// features stay on a server is not loaded with every attribute, nor kept loaded, for one check.
+    /// </summary>
+    private Task<IReadOnlyList<Feature<Point>>> ReadAsync(Geometry<Point>? webMercatorQuery, IReadOnlyCollection<string> fields, CancellationToken cancellationToken)
         => OnLayerThreadAsync(async () =>
         {
             var result = new List<Feature<Point>>();
@@ -199,9 +203,11 @@ public sealed class MapLayerFeatureSource : ILayerFeatureSource
 
             foreach (var layer in _layers)
             {
-                var set = await layer.GetFeaturesAsync(webMercatorQuery);
+                var read = webMercatorQuery is null
+                    ? await layer.ReadAllAsync(fields, cancellationToken)
+                    : (await layer.GetFeaturesAsync(webMercatorQuery))?.Features;
 
-                foreach (var feature in set?.Features ?? Enumerable.Empty<Feature<Point>>())
+                foreach (var feature in read ?? Enumerable.Empty<Feature<Point>>())
                 {
                     if (_layers.Count == 1 || seen.Add(feature.Id))
                         result.Add(feature);

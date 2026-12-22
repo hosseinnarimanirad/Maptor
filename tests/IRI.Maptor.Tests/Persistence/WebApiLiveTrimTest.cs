@@ -40,6 +40,9 @@ public class WebApiLiveTrimTest
 
         public int Requests;
 
+        /// <summary>The columns of the latest request (null: all of them).</summary>
+        public List<string>? LastColumns;
+
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             if (request.RequestUri!.AbsolutePath.EndsWith("/Extent", StringComparison.OrdinalIgnoreCase))
@@ -76,6 +79,8 @@ public class WebApiLiveTrimTest
                 rows = rows.Skip(pageIndex * query.PageSize).Take(query.PageSize);
 
             Interlocked.Increment(ref Requests);
+
+            LastColumns = query.Columns;
 
             var set = new FeatureSetDto(rows.Select(r => FeatureDto.Parse(r, SridHelper.GeodeticWGS84)).ToList(), null, 1);
 
@@ -279,6 +284,89 @@ public class WebApiLiveTrimTest
         Assert.All(lastPage.Features, f => Assert.True(source.Holds(f)));
         Assert.False(source.Holds(firstPage!.Features[0]));
         Assert.True(HeldIds(source).Count <= 5000, $"{HeldIds(source).Count} rows held");
+    }
+
+    [Fact]
+    public async Task TheWholeLayerForOneReader_HasOnlyTheNamedColumns_AndTheLayerKeepsNoneOfIt()
+    {
+        var (source, server) = await CreateAsync(rows: 7000, maxLiveFeatures: 50);
+
+        await TravelAsync(source, 1, 3);
+
+        var heldBefore = HeldIds(source);
+
+        // "Height" is not a column of the layer: it is left out instead of being refused by the server
+        var read = await source.ReadAllAsync(new[] { "Note", "Height" });
+
+        Assert.Equal(7000, read.Count);
+        Assert.Equal(new[] { "Note" }, server.LastColumns);
+        Assert.All(read, f => Assert.Equal(new[] { "Id", "Note" }, f.Attributes.Keys.OrderBy(k => k)));
+
+        Assert.Equal(heldBefore, HeldIds(source));
+        Assert.All(read.Take(10), f => Assert.False(source.Holds(f)));
+    }
+
+    [Fact]
+    public async Task TheWholeLayerForOneReader_ShowsTheUnsavedEdits()
+    {
+        var (source, _) = await CreateAsync(rows: 400, maxLiveFeatures: 50);
+
+        // drawn with "Name" only, then moved and renamed; another valve is removed
+        var moved = Assert.Single((await source.GetAsFeatureSetAsync(MapScale, ViewOf(1))).Features);
+        var removed = Assert.Single((await source.GetAsFeatureSetAsync(MapScale, ViewOf(2))).Features);
+
+        var newPlace = Geometry<Point>.Create(FirstX + Step + 50, Y, SridHelper.WebMercator);
+
+        Assert.True(source.UpdateGeometry(moved, newPlace));
+
+        var old = new Dictionary<string, object>(moved.Attributes);
+        moved.Attributes["Name"] = "Renamed";
+        Assert.True(source.UpdateAttributes(moved, old));
+
+        source.Remove(removed);
+
+        var read = await source.ReadAllAsync(new[] { "Name", "Note" });
+
+        Assert.Equal(399, read.Count);
+        Assert.DoesNotContain(read, f => f.Id == 2);
+
+        var copy = Assert.Single(read, f => f.Id == 1);
+
+        Assert.NotSame(moved, copy);
+        Assert.Equal(newPlace.AsPoint().X, copy.TheGeometry.AsPoint().X);
+        Assert.Equal("Renamed", copy.Attributes["Name"]);
+        Assert.Equal("Made-up row 1", copy.Attributes["Note"]?.ToString());
+    }
+
+    [Fact]
+    public async Task TheWholeLayerComplete_IsHandedOver_AndNotKept_WhenTheLayerHasALimit()
+    {
+        var (source, _) = await CreateAsync(rows: 7000, maxLiveFeatures: 50);
+
+        var all = await source.GetAsFeatureSetAsync((Geometry<Point>?)null);
+
+        Assert.Equal(7000, all.Features.Count);
+        Assert.All(all.Features.Take(10), f => Assert.Equal(3, f.Attributes.Count));
+
+        Assert.True(HeldIds(source).Count <= 5000, $"{HeldIds(source).Count} features held after the whole-layer read");
+
+        // the map still fetches its tiles: the layer is not "fully loaded"
+        await TravelAsync(source, 1, 3);
+    }
+
+    [Fact]
+    public async Task TheWholeLayerComplete_IsKept_WithoutALimit()
+    {
+        var (source, server) = await CreateAsync(rows: 300, maxLiveFeatures: 0);
+
+        Assert.Equal(300, (await source.GetAsFeatureSetAsync((Geometry<Point>?)null)).Features.Count);
+        Assert.Equal(300, HeldIds(source).Count);
+
+        var requests = server.Requests;
+
+        // from memory, for the named-columns reader too
+        Assert.Equal(300, (await source.ReadAllAsync(new[] { "Name" })).Count);
+        Assert.Equal(requests, server.Requests);
     }
 
     [Fact]
