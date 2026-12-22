@@ -76,7 +76,7 @@ foreach (var feature in parcels.ReadFeatures(new FileGdbReadOptions { OnRowError
   - Point, Multipoint, Polyline (one part gives a `LineString`, several parts a `MultiLineString`) and Polygon.
   - Polygon rings are grouped into holes and polygons by the shared `Geometry<T>.CreatePolygonOrMultiPolygon`, with OGC orientation (outer ring counter-clockwise).
   - Z and M values are dropped.
-  - True curves (arcs, Béziers, elliptic arcs) become straight segments between their end vertices, and the feature reports `HasCurves`.
+  - True curves (arcs, Béziers, elliptic arcs) become straight segments that follow each curve (within a ten-thousandth of an arc's radius, 1 mm to 20 cm), and the feature reports `HasCurves`. An elliptic arc given in a form GDAL does not read either, or a curve that cannot be read, stays the straight segment between its end vertices.
 - Coded-value lookups ignore the numeric storage type, so a `short` value finds an `xs:int` code.
 
 ## Not supported

@@ -63,6 +63,24 @@ public class GdbGeometryDecoderTest
 
         public ShapeBlob BoundingBox() => VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0);
 
+        public ShapeBlob Doubles(params double[] values)
+        {
+            foreach (var value in values)
+                _bytes.AddRange(BitConverter.GetBytes(value));
+
+            return this;
+        }
+
+        public ShapeBlob Int32(int value) => Raw(BitConverter.GetBytes(value));
+
+        /// <summary>A circular arc from the vertex at <paramref name="start"/>: a point on it (bits 0x80) or its centre.</summary>
+        public ShapeBlob Arc(int start, double x, double y, int bits = 0x80) => VarUInt((ulong)start).VarUInt(1).Doubles(x, y).Int32(bits);
+
+        public ShapeBlob Bezier(int start, double x1, double y1, double x2, double y2) => VarUInt((ulong)start).VarUInt(4).Doubles(x1, y1, x2, y2);
+
+        public ShapeBlob Ellipse(int start, double centerX, double centerY, double rotation, double semiMajor, double ratio, int bits)
+            => VarUInt((ulong)start).VarUInt(5).Doubles(centerX, centerY, rotation, semiMajor, ratio).Int32(bits);
+
         /// <summary>Writes real coordinates as running deltas, as the format stores them.</summary>
         public ShapeBlob Points(params double[] xy)
         {
@@ -208,10 +226,10 @@ public class GdbGeometryDecoderTest
     }
 
     [Fact]
-    public void GeneralPolyline_WithCurves_KeepsVerticesAndFlagsCurves()
+    public void GeneralPolyline_WithCurvesThatCannotBeRead_KeepsVerticesAndFlagsCurves()
     {
         // general polyline + curve flag: a curve count follows the part count; the curve
-        // descriptions come after the coordinates and are not read
+        // description here is of no known kind, so the shape stays straight between its vertices
         var result = Decode(new ShapeBlob().VarUInt(50 | 0x20000000).VarUInt(3).VarUInt(1).VarUInt(1).BoundingBox()
                                            .Points(0, 0, 5, 5, 10, 0)
                                            .Raw(0, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8));
@@ -220,6 +238,192 @@ public class GdbGeometryDecoderTest
         Assert.Equal(GeometryType.LineString, result.Geometry.Type);
         Assert.Equal(new[] { 0.0, 0, 5, 5, 10, 0 }, Xy(result.Geometry));
     }
+
+    #region Curves
+
+    private const uint GeneralPolyline = 50, GeneralPolygon = 51, CurveFlag = 0x20000000, ZFlag = 0x80000000, MFlag = 0x40000000;
+
+    private static void AssertOnCircle(IEnumerable<Point> points, double centerX, double centerY, double radius)
+        => Assert.All(points, p => Assert.Equal(radius, Math.Sqrt((p.X - centerX) * (p.X - centerX) + (p.Y - centerY) * (p.Y - centerY)), 9));
+
+    [Fact]
+    public void Arc_ThroughAPointOnIt_IsFollowed()
+    {
+        var result = Decode(new ShapeBlob().VarUInt(GeneralPolyline | CurveFlag).VarUInt(2).VarUInt(1).VarUInt(1).BoundingBox()
+                                           .Points(0, 0, 2, 0)
+                                           .Arc(0, 1, 1));
+
+        var points = result.Geometry.Points!;
+
+        Assert.True(result.HasCurves);
+        Assert.Equal(GeometryType.LineString, result.Geometry.Type);
+        Assert.False(result.Geometry.HasCurves());
+
+        // half a circle at a ten-thousandth of the radius: 112 segments
+        Assert.Equal(113, points.Count);
+        Assert.Equal(new[] { 0.0, 0 }, new[] { points[0].X, points[0].Y });
+        Assert.Equal(new[] { 2.0, 0 }, new[] { points[^1].X, points[^1].Y });
+        AssertOnCircle(points, 1, 0, 1);
+        Assert.All(points, p => Assert.True(p.Y >= 0));
+    }
+
+    [Theory]
+    [InlineData(0, true)]       // clockwise from the left end to the right one: over the top
+    [InlineData(0x8, false)]    // counter-clockwise: under
+    public void Arc_GivenByItsCentre_TurnsTheWayItsBitSays(int bits, bool overTheTop)
+    {
+        var result = Decode(new ShapeBlob().VarUInt(GeneralPolyline | CurveFlag).VarUInt(2).VarUInt(1).VarUInt(1).BoundingBox()
+                                           .Points(0, 0, 2, 0)
+                                           .Arc(0, 1, 0, bits));
+
+        var points = result.Geometry.Points!;
+
+        Assert.Equal(113, points.Count);
+        AssertOnCircle(points, 1, 0, 1);
+        Assert.All(points.Skip(1).Take(111), p => Assert.Equal(overTheTop, p.Y > 0));
+    }
+
+    [Fact]
+    public void Arc_BetweenStraightSegments_WithZAndNoM()
+    {
+        // Z values (one varint a point) and the "no M" byte lie between the coordinates and the curves
+        var result = Decode(new ShapeBlob().VarUInt(GeneralPolyline | CurveFlag | ZFlag | MFlag).VarUInt(4).VarUInt(1).VarUInt(1).BoundingBox()
+                                           .Points(0, 0, 1, 0, 3, 0, 4, 0)
+                                           .VarInt(5).VarInt(0).VarInt(70).VarInt(-3)
+                                           .Raw(0x42)
+                                           .Arc(1, 2, 1));
+
+        var points = result.Geometry.Points!;
+
+        Assert.Equal(GeometryType.LineString, result.Geometry.Type);
+        Assert.Equal(1 + 113 + 1, points.Count);
+        Assert.Equal(new[] { 0.0, 0, 1, 0 }, new[] { points[0].X, points[0].Y, points[1].X, points[1].Y });
+        Assert.Equal(new[] { 3.0, 0, 4, 0 }, new[] { points[^2].X, points[^2].Y, points[^1].X, points[^1].Y });
+        AssertOnCircle(points.Skip(1).Take(113), 2, 0, 1);
+    }
+
+    [Fact]
+    public void Arc_InTheSecondPart_IsFoundByItsIndexOverAllParts()
+    {
+        var result = Decode(new ShapeBlob().VarUInt(GeneralPolyline | CurveFlag).VarUInt(4).VarUInt(2).VarUInt(1).BoundingBox().VarUInt(2)
+                                           .Points(10, 10, 11, 11, 0, 0, 2, 0)
+                                           .Arc(2, 1, 1));
+
+        Assert.Equal(GeometryType.MultiLineString, result.Geometry.Type);
+        Assert.Equal(new[] { 10.0, 10, 11, 11 }, Xy(result.Geometry.Geometries![0]));
+        Assert.Equal(113, result.Geometry.Geometries![1].NumberOfPoints);
+    }
+
+    [Fact]
+    public void Polygon_HalfDisc_HasTheAreaOfTheCurve()
+    {
+        // a ring of one straight segment and the arc back over it
+        var result = Decode(new ShapeBlob().VarUInt(GeneralPolygon | CurveFlag).VarUInt(3).VarUInt(1).VarUInt(1).BoundingBox()
+                                           .Points(0, 0, 2, 0, 0, 0)
+                                           .Arc(1, 1, 1));
+
+        Assert.Equal(GeometryType.Polygon, result.Geometry.Type);
+        Assert.Equal(113, result.Geometry.Geometries![0].NumberOfPoints);
+        Assert.InRange(result.Geometry.EuclideanArea, Math.PI / 2 * (1 - 5e-4), Math.PI / 2);
+    }
+
+    [Fact]
+    public void Polygon_OfOneArcBackToItsStart_IsTheWholeCircle()
+    {
+        var result = Decode(new ShapeBlob().VarUInt(GeneralPolygon | CurveFlag).VarUInt(2).VarUInt(1).VarUInt(1).BoundingBox()
+                                           .Points(0, 0, 0, 0)
+                                           .Arc(0, 2, 0));
+
+        Assert.Equal(GeometryType.Polygon, result.Geometry.Type);
+        Assert.Equal(224, result.Geometry.Geometries![0].NumberOfPoints);
+
+        // straight segments are inside the circle: a little less, never more
+        Assert.InRange(result.Geometry.EuclideanArea, Math.PI * (1 - 5e-4), Math.PI);
+    }
+
+    [Fact]
+    public void Arc_MarkedAsALine_StaysStraight()
+    {
+        var result = Decode(new ShapeBlob().VarUInt(GeneralPolyline | CurveFlag).VarUInt(2).VarUInt(1).VarUInt(1).BoundingBox()
+                                           .Points(0, 0, 2, 0)
+                                           .Arc(0, 1, 1, 0x80 | 0x20));
+
+        Assert.True(result.HasCurves);
+        Assert.Equal(new[] { 0.0, 0, 2, 0 }, Xy(result.Geometry));
+    }
+
+    [Fact]
+    public void Bezier_IsFollowed()
+    {
+        var result = Decode(new ShapeBlob().VarUInt(GeneralPolyline | CurveFlag).VarUInt(3).VarUInt(1).VarUInt(1).BoundingBox()
+                                           .Points(-1, 0, 0, 0, 3, 0)
+                                           .Bezier(1, 1, 1, 2, 1));
+
+        var points = result.Geometry.Points!;
+
+        Assert.Equal(GeometryType.LineString, result.Geometry.Type);
+        Assert.True(points.Count > 20);
+        Assert.Equal(new[] { -1.0, 0, 0, 0 }, new[] { points[0].X, points[0].Y, points[1].X, points[1].Y });
+        Assert.Equal(new[] { 3.0, 0 }, new[] { points[^1].X, points[^1].Y });
+
+        // this curve is x = 3t, y = 3t(1 - t): highest at its middle, 0.75
+        Assert.All(points.Skip(1), p => Assert.Equal(p.X * (3 - p.X) / 3, p.Y, 9));
+        Assert.Equal(0.75, points.Max(p => p.Y), 3);
+    }
+
+    [Theory]
+    [InlineData(0.0, 2.0, 0.0, 0.0, 1.0)]                  // major axis along x
+    [InlineData(Math.PI / 2, 0.0, 2.0, -1.0, 0.0)]         // the same ellipse a quarter turn round
+    public void EllipticArc_TheShorterWay_IsFollowed(double rotation, double fromX, double fromY, double toX, double toY)
+    {
+        var result = Decode(new ShapeBlob().VarUInt(GeneralPolyline | CurveFlag).VarUInt(2).VarUInt(1).VarUInt(1).BoundingBox()
+                                           .Points(fromX, fromY, toX, toY)
+                                           .Ellipse(0, 0, 0, rotation, 2, 0.5, 0x1000));
+
+        var points = result.Geometry.Points!;
+
+        Assert.True(points.Count > 20);
+        Assert.Equal(new[] { fromX, fromY }, new[] { points[0].X, points[0].Y });
+        Assert.Equal(new[] { toX, toY }, new[] { points[^1].X, points[^1].Y });
+
+        Assert.All(points, p =>
+        {
+            // back into the ellipse's own axes
+            double x = p.X * Math.Cos(rotation) + p.Y * Math.Sin(rotation);
+            double y = -p.X * Math.Sin(rotation) + p.Y * Math.Cos(rotation);
+
+            Assert.Equal(1, x * x / 4 + y * y, 9);
+            Assert.True(x >= -1e-9 && y >= -1e-9, "a quarter of the ellipse, not three");
+        });
+    }
+
+    [Fact]
+    public void EllipticArc_TheLongerWay_GoesRoundTheOtherSide()
+    {
+        var result = Decode(new ShapeBlob().VarUInt(GeneralPolyline | CurveFlag).VarUInt(2).VarUInt(1).VarUInt(1).BoundingBox()
+                                           .Points(2, 0, 0, 1)
+                                           .Ellipse(0, 0, 0, 0, 2, 0.5, 0));
+
+        var points = result.Geometry.Points!;
+
+        Assert.All(points, p => Assert.Equal(1, p.X * p.X / 4 + p.Y * p.Y, 9));
+        Assert.Contains(points, p => p.Y < -0.9);
+        Assert.Contains(points, p => p.X < -1.9);
+    }
+
+    [Fact]
+    public void CurvesCutShort_KeepTheVertices()
+    {
+        // the arc's numbers are missing
+        var result = Decode(new ShapeBlob().VarUInt(GeneralPolyline | CurveFlag).VarUInt(2).VarUInt(1).VarUInt(1).BoundingBox()
+                                           .Points(0, 0, 2, 0)
+                                           .VarUInt(0).VarUInt(1).Raw(1, 2, 3));
+
+        Assert.True(result.HasCurves);
+        Assert.Equal(new[] { 0.0, 0, 2, 0 }, Xy(result.Geometry));
+    }
+
+    #endregion
 
     [Fact]
     public void GeneralPolygon_WithoutCurveFlag_HasNoCurveCount()

@@ -36,6 +36,14 @@ internal ref struct GdbByteReader
 
     public byte ReadByte() => ReadSpan(1)[0];
 
+    /// <summary>The next byte, not consumed.</summary>
+    public byte PeekByte()
+    {
+        var next = ReadSpan(1)[0];
+        Position--;
+        return next;
+    }
+
     public short ReadInt16() => BinaryPrimitives.ReadInt16LittleEndian(ReadSpan(2));
 
     public ushort ReadUInt16() => BinaryPrimitives.ReadUInt16LittleEndian(ReadSpan(2));

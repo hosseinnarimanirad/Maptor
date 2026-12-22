@@ -35,8 +35,9 @@ public sealed class FileGdbFeature
     public Geometry<Point>? Geometry { get; }
 
     /// <summary>
-    /// The stored shape had true curves (arcs, Béziers, elliptic arcs). They are returned as
-    /// straight segments between their end vertices, so the geometry is an approximation.
+    /// The stored shape had true curves (arcs, Béziers, elliptic arcs). They are returned as straight
+    /// segments that follow each curve (within a ten-thousandth of an arc's radius, 1 mm to 20 cm), so the
+    /// geometry is an approximation.
     /// </summary>
     public bool HasCurves { get; }
 

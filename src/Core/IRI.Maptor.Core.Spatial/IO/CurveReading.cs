@@ -1,4 +1,5 @@
 using IRI.Maptor.Core.Common.Abstractions;
+using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Analysis;
 using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
@@ -17,7 +18,25 @@ internal static class CurveReading
     /// radius, held between 1 mm and 20 cm for projected coordinates (<see cref="CurveTolerance.Analysis"/>).
     /// </summary>
     public static Geometry<T> ToStraight<T>(Geometry<T> curve) where T : IPoint, new()
-        => curve.Linearize(curve.Srid == SridHelper.GeodeticWGS84 ? CurveTolerance.AnalysisInDegrees : CurveTolerance.Analysis);
+        => curve.Linearize(ToleranceFor(curve.Srid));
+
+    /// <summary>
+    /// The points a reader puts in place of a cubic Bézier curve, which is never kept as a curve: its ends
+    /// included, at the tolerance of <see cref="ToStraight"/>.
+    /// </summary>
+    public static List<Point> BezierToPoints(Point start, Point control1, Point control2, Point end, int srid)
+        => CurveLinearizer.LinearizeBezier(start, control1, control2, end, ToleranceFor(srid));
+
+    /// <summary>
+    /// The points a reader puts in place of an arc of an ellipse, which is never kept as a curve; the parameters
+    /// are those of <see cref="CurveLinearizer.LinearizeEllipticArc"/>.
+    /// </summary>
+    public static List<Point> EllipticArcToPoints(Point center, double semiMajor, double semiMinor, double rotation, double startAngle, double sweepAngle, int srid)
+        => CurveLinearizer.LinearizeEllipticArc(center, semiMajor, semiMinor, rotation, startAngle, sweepAngle, ToleranceFor(srid));
+
+    // only SRID 4326 is known to be in degrees
+    private static CurveTolerance ToleranceFor(int srid)
+        => srid == SridHelper.GeodeticWGS84 ? CurveTolerance.AnalysisInDegrees : CurveTolerance.Analysis;
 
     /// <summary>
     /// The points of an arc string with every full circle given as one arc (start and end on the same point)
