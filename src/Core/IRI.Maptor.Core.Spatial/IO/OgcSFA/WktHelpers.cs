@@ -60,7 +60,7 @@ internal static class WktHelpers
         return cleanedPointArray
             .Split(',')
             .Select(p => p.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries)
-                            .Select(i => double.Parse(i))
+                            .Select(i => double.Parse(i, NumberStyles.Float, CultureInfo.InvariantCulture))
                             .ToList())
             .ToList();
     }
