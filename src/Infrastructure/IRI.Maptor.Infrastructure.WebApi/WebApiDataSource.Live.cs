@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using IRI.Maptor.Extensions;
@@ -27,7 +28,8 @@ namespace IRI.Maptor.Infrastructure.WebApi;
 /// <para>
 /// A tile counts as loaded when it, or a tile that contains it, was fetched completely; a truncated tile
 /// (more features than the server's cap) does not, so zooming in fetches its smaller tiles. Fetched
-/// features stay until the next <see cref="LoadAsync(CancellationToken)"/>; the set is not trimmed.
+/// features stay until the next <see cref="LoadAsync(CancellationToken)"/>, unless
+/// <see cref="WebApiSourceParameter.MaxLiveFeatures"/> is set: see the "Letting go" region.
 /// </para>
 /// <para>
 /// With <see cref="WebApiSourceParameter.DrawColumns"/> the map's tiles bring only the attributes the map
@@ -104,7 +106,11 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
         await EnsureLiveTilesAsync(boundingBox, trackView: true);
 
-        return FilterLive(g => g.Intersects(boundingBox));
+        var result = FilterLive(g => g.Intersects(boundingBox));
+
+        await TrimLiveAsync();
+
+        return result;
     }
 
     #region View truncation
@@ -211,6 +217,8 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
         await RunOnOwnerContextAsync(() => MergeLive(features, canonical, lean));
 
+        await TrimLiveAsync();
+
         Trace.TraceInformation($"Live page {query.PageIndex} ({canonical.Count} rows, total {page.TotalCount?.ToString() ?? "-"}) of '{_parameters.QueryUrl}' in {stopwatch.ElapsedMilliseconds} ms");
 
         return new FeatureQueryPage
@@ -293,6 +301,8 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         {
             _liveById.Clear();
             _liveLean.Clear();
+            _liveHolds.Clear();
+            _liveDropped.Clear();
 
             _webMercatorFeatureSet = FeatureSet<Point>.CreateEmpty(SridHelper.WebMercator, geometryType ?? Core.Common.Enums.GeometryType.None, fields);
         }
@@ -320,6 +330,21 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
     }
 
     private async Task<FeatureSet<Point>> GetLiveAsync(Geometry<Point>? geometry)
+    {
+        // nothing is let go while a read by geometry or of the whole layer gathers its features
+        Interlocked.Increment(ref _liveGatheringReads);
+
+        try
+        {
+            return await GetLiveCoreAsync(geometry);
+        }
+        finally
+        {
+            Interlocked.Decrement(ref _liveGatheringReads);
+        }
+    }
+
+    private async Task<FeatureSet<Point>> GetLiveCoreAsync(Geometry<Point>? geometry)
     {
         var hasGeometry = geometry is not null && !geometry.IsNullOrEmpty();
         var hasFilter = FilterGeometry is not null && !FilterGeometry.IsNullOrEmpty();
@@ -376,11 +401,14 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
         var zoom = ChooseZoom(webMercatorBox);
 
+        if (trackView)
+            Volatile.Write(ref _liveAskedZoom, zoom);
+
         var tiles = CoveringTiles(webMercatorBox, zoom).ToList();
 
         var complete = _liveFullyLoaded
             ? tiles.Select(_ => true).ToArray()
-            : await Task.WhenAll(tiles.Select(EnsureTileAsync));
+            : await Task.WhenAll(tiles.Select(tile => EnsureTileAsync(tile, trackView)));
 
         if (trackView)
             TrackView(zoom, tiles.Select((tile, i) => (tile, complete[i])).ToList());
@@ -439,6 +467,8 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
         IsProcessing = true;
 
+        Interlocked.Increment(ref _liveGatheringReads);
+
         try
         {
             int? lastId = null;
@@ -476,6 +506,8 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         }
         finally
         {
+            Interlocked.Decrement(ref _liveGatheringReads);
+
             IsProcessing = false;
         }
     }
@@ -520,7 +552,7 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
     /// when they were truncated. Never throws: a tile that fails is logged and left out (and counts as
     /// complete, since too many features is not the problem), so the rest of the map still draws.
     /// </summary>
-    private async Task<bool> EnsureTileAsync(LiveTileKey tile)
+    private async Task<bool> EnsureTileAsync(LiveTileKey tile, bool forView)
     {
         // Already loaded: this tile or a tile containing it, fetched completely (in flight: wait for it).
         for (int levelsUp = 0; levelsUp <= tile.Z; levelsUp++)
@@ -531,7 +563,11 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
             try
             {
                 if (await existing.Value == LiveTileState.Complete)
+                {
+                    TouchLiveTile(tile.Parent(levelsUp));
+
                     return true;
+                }
             }
             catch
             {
@@ -539,11 +575,15 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
             }
         }
 
-        var fetch = _liveTiles.GetOrAdd(tile, key => new Lazy<Task<LiveTileState>>(() => FetchTileAsync(key)));
+        var fetch = _liveTiles.GetOrAdd(tile, key => new Lazy<Task<LiveTileState>>(() => FetchTileAsync(key, forView)));
 
         try
         {
-            return await fetch.Value == LiveTileState.Complete;
+            var state = await fetch.Value;
+
+            TouchLiveTile(tile);
+
+            return state == LiveTileState.Complete;
         }
         catch (Exception ex)
         {
@@ -555,13 +595,13 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         }
     }
 
-    private async Task<LiveTileState> FetchTileAsync(LiveTileKey tile)
+    private async Task<LiveTileState> FetchTileAsync(LiveTileKey tile, bool forView)
     {
         ChangeLiveFetches(+1);
 
         try
         {
-            return await FetchTileCoreAsync(tile);
+            return await FetchTileCoreAsync(tile, forView);
         }
         finally
         {
@@ -569,7 +609,10 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
         }
     }
 
-    private async Task<LiveTileState> FetchTileCoreAsync(LiveTileKey tile)
+    /// <summary>The zoom level of the map's latest read, known as soon as that read starts.</summary>
+    private int _liveAskedZoom = -1;
+
+    private async Task<LiveTileState> FetchTileCoreAsync(LiveTileKey tile, bool forView)
     {
         var box = TileBox(tile);
 
@@ -589,6 +632,15 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
             var query = new FeatureQueryDto { MinX = lowerLeft.X, MinY = lowerLeft.Y, MaxX = upperRight.X, MaxY = upperRight.Y, Columns = drawColumns };
 
             await _loadGate.WaitAsync();
+
+            // The map has left this tile's zoom level while the tile waited: the tiles of the level it shows now
+            // go first. The tile is still fetched after them, not given up: a read may be waiting for it.
+            if (forView && tile.Z != Volatile.Read(ref _liveAskedZoom))
+            {
+                _loadGate.Release();
+
+                await _loadGate.WaitAsync();
+            }
 
             try
             {
@@ -610,7 +662,7 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
         var added = 0;
 
-        await RunOnOwnerContextAsync(() => added = MergeLive(features, lean: lean));
+        await RunOnOwnerContextAsync(() => added = MergeLive(features, lean: lean, tile: tile));
 
         if (page.Truncated)
             HasTruncatedLiveTiles = true;
@@ -625,9 +677,10 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
     /// <paramref name="canonical"/>, also lists the source's object for every input feature, in input order.
     /// <paramref name="lean"/> says the input holds only part of the attributes: a new feature is then noted as
     /// lean, and a known lean feature takes from the input the attributes it does not hold yet (all of them, and
-    /// it stops being lean, when the input is not lean).
+    /// it stops being lean, when the input is not lean). <paramref name="tile"/> is the fetched tile the input
+    /// is the answer for; without it the input counts as rows (see the "Letting go" region).
     /// </summary>
-    private int MergeLive(List<Feature<Point>> features, List<Feature<Point>>? canonical = null, bool lean = false)
+    private int MergeLive(List<Feature<Point>> features, List<Feature<Point>>? canonical = null, bool lean = false, LiveTileKey? tile = null)
     {
         var fresh = new List<Feature<Point>>();
 
@@ -653,6 +706,14 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
             if (lean)
                 _liveLean.Add(feature.Id);
+        }
+
+        if (LetsLiveFeaturesGo)
+        {
+            if (tile is LiveTileKey fetched)
+                _liveHolds.HoldTile(fetched, features.Select(f => f.Id));
+            else
+                _liveHolds.HoldRows(features.Select(f => f.Id));
         }
 
         if (fresh.Count == 0)
@@ -683,8 +744,17 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
         lock (_liveSync)
         {
+            var saved = new List<int>();
+
             foreach (var feature in _webMercatorFeatureSet.GetAllFeatures())
-                _liveById.TryAdd(feature.Id, feature);
+            {
+                if (_liveById.TryAdd(feature.Id, feature))
+                    saved.Add(feature.Id);
+            }
+
+            // no tile brought them: they stay as rows do
+            if (LetsLiveFeaturesGo)
+                _liveHolds.HoldRows(saved);
         }
     }
 
@@ -807,6 +877,8 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
     /// </summary>
     public override bool UpdateGeometry(Feature<Point> feature, Geometry<Point> newGeometry)
     {
+        TakeBackLive(feature);
+
         var updated = base.UpdateGeometry(feature, newGeometry);
 
         if (updated && IsLive)
@@ -928,6 +1000,158 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
             changed = _webMercatorFeatureSet.GetAllFeatures().Where(f => f.Status is FeatureStatus.Updated or FeatureStatus.Removed).ToList();
 
         return CompleteLiveAsync(changed, required: true);
+    }
+
+    #endregion
+
+    #region Letting go
+
+    /// <summary>The most recent rows (features read for a table page or by id, not held by a tile) that stay.</summary>
+    private const int MaxLiveRows = 5000;
+
+    /// <summary>The tiles used last that are never let go: more than a large screen shows at once.</summary>
+    private const int LiveTilesAlwaysKept = 256;
+
+    private static readonly object DroppedLean = new(), DroppedComplete = new();
+
+    /// <summary>Why each feature is still held; guarded by <see cref="_liveSync"/>.</summary>
+    private readonly LiveFeatureHolds<LiveTileKey> _liveHolds = new();
+
+    /// <summary>
+    /// The feature objects let go, for as long as someone else still has them (weak: it keeps none alive), each
+    /// with whether it was lean. So an edit through such an object can take it back instead of being lost.
+    /// </summary>
+    private readonly ConditionalWeakTable<Feature<Point>, object> _liveDropped = new();
+
+    /// <summary>Reads that gather features over several requests (by geometry, a large area, the whole layer) and are not done.</summary>
+    private int _liveGatheringReads;
+
+    private bool LetsLiveFeaturesGo => _parameters.MaxLiveFeatures > 0;
+
+    private void TouchLiveTile(LiveTileKey tile)
+    {
+        if (!LetsLiveFeaturesGo)
+            return;
+
+        lock (_liveSync)
+            _liveHolds.TouchTile(tile);
+    }
+
+    /// <summary>
+    /// With <see cref="WebApiSourceParameter.MaxLiveFeatures"/>: lets go of the rows beyond the most recent and,
+    /// above the limit, of the tiles the map used longest ago with the features only they held. A feature with a
+    /// pending change stays. Nothing is let go once the whole layer was read (it is then held as in Cache mode).
+    /// </summary>
+    private Task TrimLiveAsync()
+    {
+        if (!LetsLiveFeaturesGo || !IsLiveOverLimit())
+            return Task.CompletedTask;
+
+        return RunOnOwnerContextAsync(TrimLive);
+    }
+
+    private bool IsLiveOverLimit()
+        => _liveById.Count > _parameters.MaxLiveFeatures || _liveHolds.RowCount > MaxLiveRows + MaxLiveRows / 4;
+
+    private void TrimLive()
+    {
+        if (_liveFullyLoaded || Volatile.Read(ref _liveGatheringReads) > 0 || !IsLiveOverLimit())
+            return;
+
+        var limit = _parameters.MaxLiveFeatures;
+        var held = _liveById.Count;
+
+        // down to three quarters, so the next tile does not start it again
+        var (tiles, ids) = _liveHolds.Release(held, held > limit ? limit / 4 * 3 : limit, MaxLiveRows, LiveTilesAlwaysKept);
+
+        foreach (var tile in tiles)
+            _liveTiles.TryRemove(tile, out _);
+
+        var going = new HashSet<Feature<Point>>();
+        var staying = new List<int>();
+
+        foreach (var id in ids)
+        {
+            if (!_liveById.TryGetValue(id, out var feature))
+                continue;
+
+            if (feature.Status == FeatureStatus.Unchanged)
+                going.Add(feature);
+            else
+                staying.Add(id);
+        }
+
+        // a pending change is never let go; saved, it goes as rows do
+        _liveHolds.HoldRows(staying);
+
+        if (going.Count == 0)
+            return;
+
+        _webMercatorFeatureSet.Detach(going.Contains);
+
+        foreach (var feature in going)
+            ForgetLive(feature);
+
+        Trace.TraceInformation($"Live layer '{_parameters.QueryUrl}': let go of {going.Count} features and {tiles.Count} tiles, {_liveById.Count} features held");
+    }
+
+    private void ForgetLive(Feature<Point> feature)
+    {
+        _liveDropped.AddOrUpdate(feature, _liveLean.Remove(feature.Id) ? DroppedLean : DroppedComplete);
+
+        _liveById.Remove(feature.Id);
+    }
+
+    /// <summary>
+    /// Before an edit: a feature this layer handed out and has let go since (a row of a table left open, an
+    /// identify result) joins the layer again, so the edit is tracked and saved. When the layer has fetched the
+    /// feature again meanwhile, the edited object takes that one's place, unless that one has a pending change.
+    /// </summary>
+    private void TakeBackLive(Feature<Point> feature)
+    {
+        if (feature is null || !IsLive || !LetsLiveFeaturesGo)
+            return;
+
+        lock (_liveSync)
+        {
+            if (!_liveDropped.TryGetValue(feature, out var was) || feature.Status != FeatureStatus.Unchanged)
+                return;
+
+            if (_liveById.TryGetValue(feature.Id, out var later))
+            {
+                if (later.Status != FeatureStatus.Unchanged)
+                    return;
+
+                _webMercatorFeatureSet.Detach(f => ReferenceEquals(f, later));
+
+                ForgetLive(later);
+            }
+
+            _liveDropped.Remove(feature);
+
+            _webMercatorFeatureSet.Attach(new[] { feature });
+
+            _liveById[feature.Id] = feature;
+
+            if (ReferenceEquals(was, DroppedLean))
+                _liveLean.Add(feature.Id);
+
+            _liveHolds.HoldRows(new[] { feature.Id });
+        }
+    }
+
+    public override bool UpdateAttributes(Feature<Point> feature, Dictionary<string, object> oldAttributes)
+    {
+        TakeBackLive(feature);
+
+        return base.UpdateAttributes(feature, oldAttributes);
+    }
+
+    public override void Remove(Feature<Point> feature)
+    {
+        TakeBackLive(feature);
+
+        base.Remove(feature);
     }
 
     #endregion

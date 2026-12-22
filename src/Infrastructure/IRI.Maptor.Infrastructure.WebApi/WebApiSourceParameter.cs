@@ -66,6 +66,15 @@ public class WebApiSourceParameter
     public bool LeanMapFeatures { get; set; }
 
     /// <summary>
+    /// Live mode: about how many fetched features the layer keeps in memory. Above it, the tiles the map used
+    /// longest ago are let go with their features and are fetched again when the map comes back; rows read for
+    /// a table or by id are kept only while they are among the most recent. A feature with a pending change
+    /// always stays, and so do the tiles the map used last, so this is a target and not a hard limit.
+    /// 0 (the default): everything fetched stays until the layer is loaded again.
+    /// </summary>
+    public int MaxLiveFeatures { get; set; }
+
+    /// <summary>
     /// The kind of geometry the layer holds, from the application's layer definition when it has one. Only an
     /// empty layer needs it (its first feature is drawn as this kind); a layer with features says it itself.
     /// </summary>

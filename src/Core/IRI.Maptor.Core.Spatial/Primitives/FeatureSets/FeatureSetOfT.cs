@@ -186,6 +186,18 @@ public class FeatureSet<T> where T : IPoint, new()
         }
     }
 
+    /// <summary>
+    /// Takes unchanged features out of the set, the opposite of <see cref="Attach"/>: for a source that also lets
+    /// go of what it loaded in parts. A feature with a pending change is never taken out. Returns how many left.
+    /// </summary>
+    public int Detach(Predicate<Feature<T>> match)
+    {
+        if (ReferenceEquals(this, Empty))
+            return 0;
+
+        return _allFeatures.RemoveAll(f => f.Status == FeatureStatus.Unchanged && match(f));
+    }
+
     /// <summary>A new, empty and changeable set (unlike the shared <see cref="Empty"/>).</summary>
     public static FeatureSet<T> CreateEmpty(int srid, GeometryType geometryType, List<Field>? fields) => new FeatureSet<T>()
     {
