@@ -116,10 +116,28 @@ public class Geometry_SqlServerNativeBinaryGeographyTest
     }
 
     [Fact]
-    public void TestVersion2_Throws()
+    public void TestUnknownVersion_Throws()
     {
-        // Header: SRID (4326) + Version byte = 2 (unsupported: curves / FullGlobe / large geographies)
-        var bytes = System.BitConverter.GetBytes(_srid).Concat(new byte[] { 0x02 }).ToArray();
+        // Header: SRID (4326) + Version byte = 3 (versions 1 and 2 are read; 2 holds curves)
+        var bytes = System.BitConverter.GetBytes(_srid).Concat(new byte[] { 0x03 }).ToArray();
+
+        Assert.Throws<System.NotSupportedException>(
+            () => SqlServerSpatialNativeBinary.Deserialize(bytes, isGeography: true));
+    }
+
+    [Fact]
+    public void TestFullGlobe_Throws()
+    {
+        // version 2, valid, no points, no figures, one shape of type 11 (FullGlobe) with no figure
+        var bytes = System.BitConverter.GetBytes(_srid)
+            .Concat(new byte[] { 0x02, 0x04 })
+            .Concat(System.BitConverter.GetBytes(0))
+            .Concat(System.BitConverter.GetBytes(0))
+            .Concat(System.BitConverter.GetBytes(1))
+            .Concat(System.BitConverter.GetBytes(-1))
+            .Concat(System.BitConverter.GetBytes(-1))
+            .Concat(new byte[] { 0x0B })
+            .ToArray();
 
         Assert.Throws<System.NotSupportedException>(
             () => SqlServerSpatialNativeBinary.Deserialize(bytes, isGeography: true));

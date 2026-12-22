@@ -52,15 +52,18 @@ public static partial class SqlServerSpatialNativeBinary
 
             var version = stream.ReadByte();
 
-            // Only version 1 of the serialization format is supported. Version 2 (SQL Server 2012+) is only
-            // emitted for curves (CircularString/CompoundCurve/CurvePolygon), FullGlobe, or larger-than-a-hemisphere
-            // geographies ([MS-SSCLRT] §2.1.2/§2.1.4); those constructs are not representable here.
-            if (version != 1)
+            // Version 2 (SQL Server 2012+) is only emitted for curves (CircularString/CompoundCurve/CurvePolygon),
+            // FullGlobe, or larger-than-a-hemisphere geographies ([MS-SSCLRT] §2.1.2/§2.1.4).
+            if (version != 1 && version != 2)
                 throw new NotSupportedException(
-                    $"SQL Server spatial serialization format version {version} is not supported (only version 1). " +
-                    "Version 2 is used for curved geometries, FullGlobe, or larger-than-hemisphere geographies.");
+                    $"SQL Server spatial serialization format version {version} is not supported (only versions 1 and 2).");
 
             var serializationPropsByte = stream.ReadByte();
+
+            // curves: read as curves, returned as straight geometry (FullGlobe and larger-than-a-hemisphere are refused there)
+            if (version == 2 && (serializationPropsByte & (byte)(SerializationProp.P | SerializationProp.L)) == 0)
+                return DeserializeVersion2(stream, srid, serializationPropsByte, isGeography);
+
             var serializationProps = SerializationPropHelper.ParseFlags(serializationPropsByte);
 
             bool hasZ = serializationProps.HasFlag(SerializationProp.Z);

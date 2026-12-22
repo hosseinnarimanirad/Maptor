@@ -3,7 +3,8 @@
 `make_curve_reference.py` writes
 [`tests/IRI.Maptor.Tests/Spatial/CurveReferenceData.cs`](../../tests/IRI.Maptor.Tests/Spatial/CurveReferenceData.cs):
 the length of made-up circular arcs, and the area between each arc and its chord, as SQL Server computes them
-(`geometry` type, `STLength` and `STArea`). `CircularArcTest` checks Maptor's arc maths against them, so Maptor is
+(`geometry` type, `STLength` and `STArea`), and made-up curves as SQL Server writes them: as text, as WKB and as
+the bytes it stores (`Natives`, which the native binary reader is tested on). `CircularArcTest` checks Maptor's arc maths against them, so Maptor is
 held to an independent implementation rather than to numbers of its own.
 
 ```bash

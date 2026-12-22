@@ -69,6 +69,19 @@ TEXTS = [(name, wkt) for name, wkt, _ in SHAPES] + [
 ]
 
 
+# name, WKT, True for the geography type. SQL Server gives each as the bytes it stores (its native binary,
+# version 2 when the value holds an arc), with its length and area.
+NATIVES = [(name, wkt, False) for name, wkt in TEXTS] + [
+    ("lines of several points and two arcs", "COMPOUNDCURVE((0 0, 1 0, 2 0), CIRCULARSTRING(2 0, 3 1, 4 0, 5 -1, 6 0), (6 0, 7 0))", False),
+    ("compound curve that starts with an arc", "COMPOUNDCURVE(CIRCULARSTRING(0 0, 1 1, 2 0), (2 0, 5 0), CIRCULARSTRING(5 0, 6 1, 7 0))", False),
+    ("collection with an arc", "GEOMETRYCOLLECTION(POLYGON((0 0, 4 0, 4 4, 0 4, 0 0)), CIRCULARSTRING(0 0, 1 1, 2 0), POINT(7 7))", False),
+    ("empty arc string", "CIRCULARSTRING EMPTY", False),
+    ("empty compound curve", "COMPOUNDCURVE EMPTY", False),
+    ("empty curve polygon", "CURVEPOLYGON EMPTY", False),
+    ("arc on the globe", "CIRCULARSTRING(10 50, 10.5 50.5, 11 50)", True),
+]
+
+
 def number(value):
     """A coordinate as plain decimals: WKT has no exponent form."""
     return format(Decimal(repr(value)), "f")
@@ -130,6 +143,16 @@ def text(server, wkt):
     return sql_text, wkb, float(curve_length), float(area)
 
 
+def native(server, wkt, is_geography):
+    """The bytes SQL Server stores for the value, as hex, with its length and area."""
+    declare = (f"declare @g geography = geography::STGeomFromText('{wkt}', 4326); " if is_geography
+               else f"declare @g geometry = geometry::STGeomFromText('{wkt}', 32639); ")
+    stored = ask_long(server, declare + "select convert(varchar(max), convert(varbinary(max), @g), 2);")
+    measures = ask(server, declare + "select convert(varchar(40), @g.STLength(), 3) + ';' + convert(varchar(40), @g.STArea(), 3);")
+    curve_length, area = measures.split(";")
+    return stored, float(curve_length), float(area)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--server", default="(localdb)\\MSSQLLocalDB")
@@ -186,6 +209,17 @@ def main():
     for name, wkt in TEXTS:
         sql_text, wkb, curve_length, area = text(server, wkt)
         w(f'        ["{name}", "{wkt}", "{sql_text}", "{wkb}", {curve_length!r}, {area!r}],')
+    w("    ];")
+    w("")
+    w("    /// <summary>")
+    w("    /// name, the WKT given to SQL Server, whether as geography (SRID 4326) or geometry (SRID 32639), the bytes")
+    w("    /// it stores as hex, length (metres on the globe), area.")
+    w("    /// </summary>")
+    w("    public static readonly object[][] Natives =")
+    w("    [")
+    for name, wkt, is_geography in NATIVES:
+        stored, curve_length, area = native(server, wkt, is_geography)
+        w(f'        ["{name}", "{wkt}", {"true" if is_geography else "false"}, "{stored}", {curve_length!r}, {area!r}],')
     w("    ];")
     w("}")
     w("")

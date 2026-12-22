@@ -12,6 +12,7 @@ using IRI.Maptor.Infrastructure.SqlServerSpatialExtension.Helpers;
 using IRI.Maptor.Core.ShapefileFormat.ShapeTypes.Abstractions;
 using IRI.Maptor.Core.Spatial.Analysis;
 using IRI.Maptor.Core.Common.Enums;
+using IRI.Maptor.Core.Spatial.IO.OgcSFA;
 namespace IRI.Maptor.Extensions;
 
 public static class SqlGeometryExtensions
@@ -406,6 +407,14 @@ public static class SqlGeometryExtensions
         {
             return Geometry<Point>.Empty;
         }
+
+        // a value with arcs is read as straight geometry, an empty one too, by the reader of its standard bytes
+        // (they carry no Z or M, as the rest of this method reads none)
+        if (geometry.GetOpenGisType() is OpenGisGeometryType.CircularString or OpenGisGeometryType.CompoundCurve or OpenGisGeometryType.CurvePolygon)
+        {
+            return (Geometry<Point>)WkbReader.Parse(geometry.STAsBinary().Value, geometry.GetSrid())!;
+        }
+
         if (geometry.STIsEmpty().IsTrue)
         {
             return Geometry<Point>.CreateEmpty(geometry.GetOpenGisType().ToGeometryType(), geometry.GetSrid());
@@ -444,9 +453,6 @@ public static class SqlGeometryExtensions
                 result = SqlGeometryCollectionToGeometry(geometry);
                 break;
 
-            case OpenGisGeometryType.CircularString:
-            case OpenGisGeometryType.CompoundCurve:
-            case OpenGisGeometryType.CurvePolygon:
             default:
                 throw new NotImplementedException();
         }
