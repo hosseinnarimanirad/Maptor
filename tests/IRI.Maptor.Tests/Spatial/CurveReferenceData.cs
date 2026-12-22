@@ -28,4 +28,21 @@ public static class CurveReferenceData
         ["on one line", 0.0, 0.0, 5.0, 0.0, 10.0, 0.0, 10.0, double.NaN],
         ["on one line, middle outside", 0.0, 0.0, 15.0, 0.0, 10.0, 0.0, 10.0, double.NaN],
     ];
+
+    /// <summary>
+    /// name, length, area, x and y of a point outside the shape, distance from that point. The shapes are
+    /// written as WKT in the generator script and built again in code by the test, under the same name.
+    /// </summary>
+    public static readonly object[][] Shapes =
+    [
+        ["two arcs in a row", 6.283185307179588, 0.0, 2.5, 3.0, 2.3541019662496847],
+        ["lines and an arc", 9.141592653589793, 0.0, 1.0, 4.0, 3.0],
+        ["half disc", 5.141592653589794, 1.5707963267948972, 1.0, -2.0, 2.0],
+        ["circle of two arcs", 25.132741228718352, 50.26548245743671, 10.0, 7.0, 5.219544457292888],
+        ["circle of two arcs, clockwise", 25.132741228718352, 50.26548245743671, 10.0, 7.0, 5.219544457292888],
+        ["disc with a square hole", 33.13274122871835, 46.26548245743671, -3.0, -4.0, 4.06225774829855],
+        ["disc with a round hole", 31.41592653589794, 47.123889803846915, 4.0, 9.0, 5.000000000000001],
+        ["straight ring only", 16.0, 16.0, 6.0, 2.0, 2.0],
+        ["rounded rectangle, projected", 302.8318530719521, 5914.159265376627, 499990.0, 3899985.0, 22.01562118683663],
+    ];
 }

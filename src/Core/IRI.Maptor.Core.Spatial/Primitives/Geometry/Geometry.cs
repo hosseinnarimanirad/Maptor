@@ -221,7 +221,8 @@ public partial class Geometry<T> : IGeometry where T : IPoint, new()
         }
     }
 
-    public BoundingBox GetBoundingBox() => BoundingBox.CalculateBoundingBox(GetAllPoints());
+    // an arc reaches past its three points, so a geometry with curve types asks its arcs
+    public BoundingBox GetBoundingBox() => HoldsCurveTypes() ? GetCurveBoundingBox() : BoundingBox.CalculateBoundingBox(GetAllPoints());
 
     public bool IsPointOrMultiPoint() => this.Type.GetCategory() == GeometryCategory.Point;
     //{
@@ -491,8 +492,15 @@ public partial class Geometry<T> : IGeometry where T : IPoint, new()
     }
 
 
+    /// <summary>
+    /// The vertex closest to a point. For a curve type, which has no vertices to speak of, the closest point of
+    /// its lines: on an arc or on a segment.
+    /// </summary>
     public T GetNearestPoint(IPoint point)
     {
+        if (this.Type.IsCurve())
+            return GetNearestPointOnCurve(point);
+
         if (this.IsLeafGeometry())
         {
             var minDistance = double.MaxValue;
@@ -5506,16 +5514,23 @@ public partial class Geometry<T> : IGeometry where T : IPoint, new()
             case GeometryType.MultiLineString:
                 return 0;
 
+            case GeometryType.CircularString:
+            case GeometryType.CompoundCurve:
+            case GeometryType.MultiCurve:
+                return 0;
+
             case GeometryType.Polygon:
-                return this.GetUnsignedEuclideanAreaForPolygon();
+                return this.GetUnsignedEuclideanAreaForPolygon(ring => SpatialUtility.GetUnsignedEuclideanArea(ring.GetAllPoints()));
+
+            // exact: the arcs are measured, not points put on them
+            case GeometryType.CurvePolygon:
+                return this.GetUnsignedEuclideanAreaForPolygon(ring => ring.GetCurveRingArea());
 
             case GeometryType.MultiPolygon:
+            case GeometryType.MultiSurface:
                 return Geometries.Sum(g => g.GetUnsignedEuclideanArea());
 
             case GeometryType.GeometryCollection:
-            case GeometryType.CircularString:
-            case GeometryType.CompoundCurve:
-            case GeometryType.CurvePolygon:
             default:
                 throw new NotImplementedException();
         }
@@ -5526,7 +5541,7 @@ public partial class Geometry<T> : IGeometry where T : IPoint, new()
     //تشکیل شده. بنابر این بزرگ‌ترین مساحت متعلق به رینگ بزرگ 
     //و باقی همه حفره‌ها هستن
     //این الگوریتم اگه چندضلعی معتبر نباشه درست جواب نمی‌ده
-    private double GetUnsignedEuclideanAreaForPolygon()
+    private double GetUnsignedEuclideanAreaForPolygon(Func<Geometry<T>, double> ringArea)
     {
         if (this.Geometries is null || this.Geometries.Count == 0)
             return 0;
@@ -5536,7 +5551,7 @@ public partial class Geometry<T> : IGeometry where T : IPoint, new()
 
         for (int i = 0; i < this.Geometries.Count; i++)
         {
-            var area = SpatialUtility.GetUnsignedEuclideanArea(this.Geometries[i].GetAllPoints());
+            var area = ringArea(this.Geometries[i]);
 
             // If this ring is bigger than current outer, swap
             if (area > outerArea)
@@ -5558,7 +5573,8 @@ public partial class Geometry<T> : IGeometry where T : IPoint, new()
 
     #region Length
 
-    public double GetEuclideanLength() => GetLength(SpatialUtility.GetEuclideanLength);
+    // exact for a curve type: the arcs are measured, not points put on them
+    public double GetEuclideanLength() => Type.IsCurve() ? GetCurveEuclideanLength() : GetLength(SpatialUtility.GetEuclideanLength);
 
     public double GetSphericalLength()
     {
@@ -5765,10 +5781,15 @@ public partial class Geometry<T> : IGeometry where T : IPoint, new()
             case GeometryType.MultiPolygon:
                 return Geometries.Sum(g => g.GetLength(distanceFunc));
 
-            case GeometryType.GeometryCollection:
+            // a length over the globe has no arc of its own: measured on the straight copy
             case GeometryType.CircularString:
             case GeometryType.CompoundCurve:
             case GeometryType.CurvePolygon:
+            case GeometryType.MultiCurve:
+            case GeometryType.MultiSurface:
+                return Linearize().GetLength(distanceFunc);
+
+            case GeometryType.GeometryCollection:
             default:
                 throw new NotImplementedException("Geometry.cs > CalculateEuclideanLength");
         }

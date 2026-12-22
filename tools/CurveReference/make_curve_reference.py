@@ -2,7 +2,8 @@
 Writes tests/IRI.Maptor.Tests/Spatial/CurveReferenceData.cs: the length of made-up circular arcs, and the area
 between each arc and its chord, as SQL Server computes them (geometry type, STLength and STArea). CircularArcTest
 checks Maptor's arc maths against them, so it is held to an independent implementation rather than to numbers
-of its own.
+of its own. It also writes the length, the area and the distance to a point of whole curve geometries
+(SHAPES), which Geometry_CurveMeasureTest builds again in code under the same names.
 
 Usage:  python tools/CurveReference/make_curve_reference.py [--server "(localdb)\\MSSQLLocalDB"]
 Needs:  sqlcmd on the PATH and a SQL Server it can reach with Windows sign-in (LocalDB is enough). No database
@@ -37,6 +38,29 @@ ARCS = [
 ]
 
 
+# name, WKT, a point outside the shape to measure the distance from. Made-up shapes.
+SHAPES = [
+    ("two arcs in a row", "CIRCULARSTRING(0 0, 1 1, 2 0, 3 -1, 4 0)", (2.5, 3.0)),
+    ("lines and an arc", "COMPOUNDCURVE((-3 0, 0 0), CIRCULARSTRING(0 0, 1 1, 2 0), (2 0, 5 0))", (1.0, 4.0)),
+    ("half disc", "CURVEPOLYGON(COMPOUNDCURVE(CIRCULARSTRING(0 0, 1 1, 2 0), (2 0, 0 0)))", (1.0, -2.0)),
+    ("circle of two arcs", "CURVEPOLYGON(CIRCULARSTRING(0 0, 4 4, 8 0, 4 -4, 0 0))", (10.0, 7.0)),
+    ("circle of two arcs, clockwise", "CURVEPOLYGON(CIRCULARSTRING(0 0, 4 -4, 8 0, 4 4, 0 0))", (10.0, 7.0)),
+    ("disc with a square hole", "CURVEPOLYGON(CIRCULARSTRING(0 0, 4 4, 8 0, 4 -4, 0 0), (3 -1, 5 -1, 5 1, 3 1, 3 -1))", (-3.0, -4.0)),
+    ("disc with a round hole", "CURVEPOLYGON(CIRCULARSTRING(0 0, 4 4, 8 0, 4 -4, 0 0), CIRCULARSTRING(3 0, 4 1, 5 0, 4 -1, 3 0))", (4.0, 9.0)),
+    ("straight ring only", "CURVEPOLYGON((0 0, 4 0, 4 4, 0 4, 0 0))", (6.0, 2.0)),
+    ("rounded rectangle, projected",
+     "CURVEPOLYGON(COMPOUNDCURVE((500010 3900000, 500090 3900000), "
+     "CIRCULARSTRING(500090 3900000, 500097.0710678118655 3900002.9289321881345, 500100 3900010), "
+     "(500100 3900010, 500100 3900050), "
+     "CIRCULARSTRING(500100 3900050, 500097.0710678118655 3900057.0710678118655, 500090 3900060), "
+     "(500090 3900060, 500010 3900060), "
+     "CIRCULARSTRING(500010 3900060, 500002.9289321881345 3900057.0710678118655, 500000 3900050), "
+     "(500000 3900050, 500000 3900010), "
+     "CIRCULARSTRING(500000 3900010, 500002.9289321881345 3900002.9289321881345, 500010 3900000)))",
+     (499990.0, 3899985.0)),
+]
+
+
 def number(value):
     """A coordinate as plain decimals: WKT has no exponent form."""
     return format(Decimal(repr(value)), "f")
@@ -66,6 +90,17 @@ def segment_area(server, start, middle, end):
     answer = ask(server, f"declare @p geometry = geometry::STGeomFromText('{wkt}', 0); "
                          "if @p.STIsValid() = 1 select convert(varchar(40), @p.STArea(), 3) else select 'invalid';")
     return None if answer == "invalid" else float(answer)
+
+
+def shape(server, wkt, probe):
+    """Length, area and the distance to the probe point of one curve geometry."""
+    answer = ask(server, f"declare @g geometry = geometry::STGeomFromText('{wkt}', 0); "
+                         "if @g.STIsValid() = 0 select 'invalid' else "
+                         "select convert(varchar(40), @g.STLength(), 3) + ';' + convert(varchar(40), @g.STArea(), 3) + ';' + "
+                         f"convert(varchar(40), @g.STDistance(geometry::STGeomFromText('POINT({point(probe)})', 0)), 3);")
+    if answer == "invalid":
+        raise RuntimeError("SQL Server does not take this shape as valid: " + wkt)
+    return [float(v) for v in answer.split(";")]
 
 
 def main():
@@ -102,13 +137,25 @@ def main():
         values.append("double.NaN" if area is None else repr(area))
         w(f'        ["{name}", ' + ", ".join(values) + "],")
     w("    ];")
+    w("")
+    w("    /// <summary>")
+    w("    /// name, length, area, x and y of a point outside the shape, distance from that point. The shapes are")
+    w("    /// written as WKT in the generator script and built again in code by the test, under the same name.")
+    w("    /// </summary>")
+    w("    public static readonly object[][] Shapes =")
+    w("    [")
+    for name, wkt, probe in SHAPES:
+        values = [repr(v) for v in (*shape(server, wkt, probe), *probe)]
+        values = values[:2] + values[3:] + values[2:3]
+        w(f'        ["{name}", ' + ", ".join(values) + "],")
+    w("    ];")
     w("}")
     w("")
 
     with open(OUT, "w", encoding="utf-8", newline="\r\n") as fh:
         fh.write("\n".join(lines))
 
-    print(f"wrote {len(rows)} arcs from SQL Server {version} to {os.path.normpath(OUT)}")
+    print(f"wrote {len(rows)} arcs and {len(SHAPES)} shapes from SQL Server {version} to {os.path.normpath(OUT)}")
 
 
 if __name__ == "__main__":

@@ -836,6 +836,10 @@ public static class Sta_GeometryExtensions
         if (line == null || line.IsNullOrEmpty())
             throw new ArgumentException("Geometry is null or empty.", nameof(line));
 
+        // along the arcs themselves, not along the chords between their points
+        if (line.Type.IsCurve())
+            return line.GetCurvePointAtDistance(distance, fromEnd);
+
         var points = line.GetAllPoints();
 
         if (points.Count < 2)
