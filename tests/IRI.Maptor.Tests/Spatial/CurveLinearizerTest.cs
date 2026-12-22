@@ -88,14 +88,50 @@ public class CurveLinearizerTest
     [Fact]
     public void OneMillimetre_OnCommonRadii()
     {
-        // what the analysis tolerance costs: segments for a full turn at 1 mm
+        // what a fixed distance costs: segments for a full turn at 1 mm
         int Segments(double radius) => 2 * CurveLinearizer.GetSegmentCount(
-            CircularArc.FromThreePoints(-radius, 0, 0, radius, radius, 0), CurveTolerance.Analysis);
+            CircularArc.FromThreePoints(-radius, 0, 0, radius, radius, 0), new CurveTolerance(0.001));
 
         Assert.Equal(72, Segments(1));
         Assert.Equal(224, Segments(10));
         Assert.Equal(704, Segments(100));
         Assert.Equal(2222, Segments(1000));
+    }
+
+    [Fact]
+    public void AnalysisTolerance_GivesTheSameCountWhateverTheRadius()
+    {
+        // a ten-thousandth of the radius, between 1 mm and 20 cm: segments for a full turn
+        int Segments(double radius) => 2 * CurveLinearizer.GetSegmentCount(
+            CircularArc.FromThreePoints(-radius, 0, 0, radius, radius, 0), CurveTolerance.Analysis);
+
+        Assert.Equal(72, Segments(1));          // the 1 mm floor: a small arc needs fewer
+        Assert.Equal(224, Segments(10));
+        Assert.Equal(224, Segments(100));
+        Assert.Equal(224, Segments(1000));
+        Assert.Equal(224, Segments(2000));
+        Assert.Equal(498, Segments(10000));     // the 20 cm ceiling
+        Assert.Equal(1572, Segments(100000));
+    }
+
+    [Theory]
+    [InlineData(1, 0.001)]
+    [InlineData(100, 0.01)]
+    [InlineData(1000, 0.1)]
+    [InlineData(2000, 0.2)]
+    [InlineData(50000, 0.2)]
+    public void AnalysisTolerance_IsNeverLeftByMoreThanItAllows(double radius, double allowed)
+    {
+        Assert.Equal(allowed, CurveTolerance.Analysis.GetDeviation(radius), 12);
+
+        var arc = CircularArc.FromThreePoints(-radius, 0, 0, radius, radius, 0);
+        int count = CurveLinearizer.GetSegmentCount(arc, CurveTolerance.Analysis);
+
+        // the middle of a segment is where it is farthest from the arc
+        double deviation = radius * (1 - Math.Cos(Math.PI / count / 2));
+
+        Assert.True(deviation <= allowed);
+        Assert.Equal(count + 1, CurveLinearizer.Linearize(arc, CurveTolerance.Analysis).Count);
     }
 
     [Theory]
@@ -192,7 +228,17 @@ public class CurveLinearizerTest
     [Fact]
     public void Tolerance_HasItsStandardValuesAndRefusesNonsense()
     {
-        Assert.Equal(0.001, CurveTolerance.Analysis.MaxDeviation);
+        Assert.Equal(0.0001, CurveTolerance.Analysis.RadiusRatio);
+        Assert.Equal(0.001, CurveTolerance.Analysis.MinDeviation);
+        Assert.Equal(0.2, CurveTolerance.Analysis.MaxDeviation);
+
+        // one distance: the same for every radius
+        Assert.Equal(0, new CurveTolerance(0.5).RadiusRatio);
+        Assert.Equal(0.5, new CurveTolerance(0.5).GetDeviation(1e6));
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => CurveTolerance.OfRadius(0, 0.001, 0.2));
+        Assert.Throws<ArgumentOutOfRangeException>(() => CurveTolerance.OfRadius(0.0001, 0, 0.2));
+        Assert.Throws<ArgumentOutOfRangeException>(() => CurveTolerance.OfRadius(0.0001, 0.3, 0.2));
         Assert.Equal(CurveTolerance.DefaultMaxSegmentsPerArc, CurveTolerance.Analysis.MaxSegmentsPerArc);
 
         // half a pixel

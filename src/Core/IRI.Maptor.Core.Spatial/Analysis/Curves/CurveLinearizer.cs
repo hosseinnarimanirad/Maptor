@@ -30,7 +30,7 @@ public static class CurveLinearizer
         double sweep = Math.Abs(arc.SweepAngle);
 
         // A segment that spans the angle a leaves the arc by radius * (1 - cos(a / 2)) = 2 * radius * sin²(a / 4).
-        double ratio = Math.Min(1, tolerance.MaxDeviation / (2 * arc.Radius));
+        double ratio = Math.Min(1, tolerance.GetDeviation(arc.Radius) / (2 * arc.Radius));
         double step = Math.Min(LargestStep, 4 * Math.Asin(Math.Sqrt(ratio)));
 
         // a count that is whole but for rounding is not rounded up
