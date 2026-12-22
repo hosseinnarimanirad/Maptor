@@ -253,13 +253,13 @@ public static class EpsReader
                             // Cubic Bezier: x1 y1 x2 y2 x3 y3 curveto
                             if (i >= 6 && ParseCoordinates(tokens, i - 6, 6, out double[] curveCoords))
                             {
-                                // Approximate Bezier curve as line segments
-                                var curvePoints = ApproximateBezierCubic(
+                                // the Bezier curve as line segments, at the tolerance every reader uses
+                                var curvePoints = CurveReading.BezierToPoints(
                                     currentPoint ?? new Point(0, 0),
                                     new Point(curveCoords[0], curveCoords[1]),
                                     new Point(curveCoords[2], curveCoords[3]),
                                     new Point(curveCoords[4], curveCoords[5]),
-                                    10); // 10 segments
+                                    srid);
                                 currentPath.AddRange(curvePoints.Skip(1)); // Skip first point (already in path)
                                 currentPoint = new Point(curveCoords[4], curveCoords[5]);
                             }
@@ -400,21 +400,5 @@ public static class EpsReader
             }
         }
         return true;
-    }
-
-    /// <summary>
-    /// Approximates a cubic Bezier curve as line segments
-    /// </summary>
-    private static List<Point> ApproximateBezierCubic(Point p0, Point p1, Point p2, Point p3, int segments)
-    {
-        var points = new List<Point>();
-        for (int i = 0; i <= segments; i++)
-        {
-            double t = i / (double)segments;
-            double x = Math.Pow(1 - t, 3) * p0.X + 3 * Math.Pow(1 - t, 2) * t * p1.X + 3 * (1 - t) * Math.Pow(t, 2) * p2.X + Math.Pow(t, 3) * p3.X;
-            double y = Math.Pow(1 - t, 3) * p0.Y + 3 * Math.Pow(1 - t, 2) * t * p1.Y + 3 * (1 - t) * Math.Pow(t, 2) * p2.Y + Math.Pow(t, 3) * p3.Y;
-            points.Add(new Point(x, y));
-        }
-        return points;
     }
 }

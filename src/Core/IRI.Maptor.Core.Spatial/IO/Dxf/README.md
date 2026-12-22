@@ -89,11 +89,11 @@ IReadOnlyList<Point> samples = preview.SamplePoints;
 |---|---|---|
 | `POINT` | Point | |
 | `LINE` | LineString | Two points (start/end) |
-| `LWPOLYLINE` | LineString or Polygon | Polygon when the closed flag (70, bit 0) is set and ≥ 3 points |
-| `POLYLINE` / `VERTEX` | LineString or Polygon | Polygon when the closed flag (bit 0) is set |
-| `CIRCLE` | Polygon | Approximated with 32 segments |
-| `ARC` | LineString | Approximated with 32 segments |
-| `ELLIPSE` | Polygon or LineString | Polygon for a full ellipse, LineString for an elliptical arc; 32 segments |
+| `LWPOLYLINE` | LineString or Polygon | Polygon when the closed flag (70, bit 0) is set and ≥ 3 points; a bulged segment (42) is followed as the arc it is |
+| `POLYLINE` / `VERTEX` | LineString or Polygon | Polygon when the closed flag (bit 0) is set; a bulged segment (42) is followed as the arc it is |
+| `CIRCLE` | Polygon | Follows the circle (see "Arcs and curves" below) |
+| `ARC` | LineString | Follows the arc |
+| `ELLIPSE` | Polygon or LineString | Polygon for a full ellipse, LineString for an elliptical arc; follows the ellipse |
 | `SPLINE` | LineString or Polygon | Fit points used directly when present, otherwise de Boor sampling of the (rational) B-spline; Polygon when the closed flag is set |
 | `SOLID` / `TRACE` | Polygon | Zigzag corner order (1,2,4,3) reassembled into a ring; triangles supported; always annotation |
 | `3DFACE` | Polygon | XY projection of the face; always annotation (3D visualization facet, not a mapped feature) |
@@ -101,7 +101,7 @@ IReadOnlyList<Point> samples = preview.SamplePoints;
 | `TEXT` / `MTEXT` / `ATTRIB` | Point | Insertion point; text content in `DxfFeature.Text`; always annotation |
 | `LEADER` | LineString | Callout/arrow path from its WCS vertices; always annotation |
 | `DIMENSION` | expanded block geometry | The anonymous `*D` block (group 2) is expanded in place; always annotation |
-| `HATCH` | Polygon | Boundary paths (polyline paths with bulges flattened; edge paths with line edges and sampled arc edges); always annotation |
+| `HATCH` | Polygon | Boundary paths (polyline paths with bulged segments followed; edge paths with line edges and arc edges, the arcs followed); always annotation |
 | `WIPEOUT` | Polygon | Masking frame from the clip boundary (image space → world via insertion + U/V vectors); always annotation |
 | *(other)* | — | Unknown entities (MLEADER, RAY, XLINE, …) are skipped |
 
@@ -296,8 +296,10 @@ controls locked when the file carries a coordinate system), and a coordinate-sys
   no multi-layer authoring. (On read, `ReadFeatures` reports each entity's DXF layer.)
 - **Geometry-only writing.** The writer emits only `POINT`, `LWPOLYLINE` and `HATCH`; text, curves
   (`ARC`, `CIRCLE`, `ELLIPSE`, `SPLINE`) and blocks are read (see the table above) but never written.
-- **Arcs and curves are flattened on read** into line segments (32 per circle/arc/ellipse); they do
-  not round-trip as curves.
+- **Arcs and curves are turned into line segments on read**; they do not round-trip as curves. A circle,
+  an arc, an ellipse and a bulged polyline segment are followed within a ten-thousandth of the radius, not less than 0.001 and not more than 0.2 drawing units
+  (the tolerance of every reader; a full circle of radius 10 to 2,000 gets 224 segments, where a fixed 32 were used
+  before). A spline keeps its own sampling.
 - **Transparency support varies** across DXF viewers (group code 440).
 - `ReadFromFile`/`GetPreviewAsync` throw `FileNotFoundException` when the path does not exist.
 

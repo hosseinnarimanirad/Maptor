@@ -1041,5 +1041,135 @@ public class Geometry_DxfTest
     }
 
     #endregion
-}
 
+    #region Arcs are followed at the readers' tolerance
+
+    private static void AssertOnCircle(IEnumerable<Point> points, double centerX, double centerY, double radius)
+        => Assert.All(points, p => Assert.Equal(radius, Math.Sqrt((p.X - centerX) * (p.X - centerX) + (p.Y - centerY) * (p.Y - centerY)), 9));
+
+    // straight segments are inside the curve: a little less, never more
+    private static void AssertJustUnder(double exact, double actual, double relative = 5e-4)
+        => Assert.InRange(actual, exact * (1 - relative), exact * (1 + 1e-12));
+
+    private static IRI.Maptor.Core.Spatial.Primitives.Geometry<Point> ReadOne(params string[] entity)
+        => Assert.Single(DxfReader.Read(BuildDxf(blocksSection: Array.Empty<string>(), entitiesSection: entity), defaultSrid: 0));
+
+    [Fact]
+    public void Read_Circle_FollowsTheCircle()
+    {
+        var polygon = ReadOne("0", "CIRCLE", "10", "5", "20", "5", "40", "10");
+
+        Assert.Equal(GeometryType.Polygon, polygon.Type);
+
+        // a ten-thousandth of the radius: 224 segments, where a fixed 32 lost 0.6 % of the area
+        Assert.Equal(224, polygon.Geometries[0].Points.Count);
+        AssertOnCircle(polygon.Geometries[0].Points, 5, 5, 10);
+        AssertJustUnder(Math.PI * 100, polygon.EuclideanArea);
+    }
+
+    [Fact]
+    public void Read_Arc_FollowsTheArc()
+    {
+        // from 0° to 90°, counter-clockwise
+        var line = ReadOne("0", "ARC", "10", "0", "20", "0", "40", "10", "50", "0", "51", "90");
+
+        Assert.Equal(GeometryType.LineString, line.Type);
+        Assert.Equal(57, line.Points.Count);
+        Assert.Equal(10, line.Points[0].X, precision: 12);
+        Assert.Equal(10, line.Points[^1].Y, precision: 12);
+        AssertOnCircle(line.Points, 0, 0, 10);
+        Assert.All(line.Points, p => Assert.True(p.X >= -1e-9 && p.Y >= -1e-9));
+    }
+
+    [Fact]
+    public void Read_FullEllipse_HasTheAreaOfTheEllipse()
+    {
+        var polygon = ReadOne("0", "ELLIPSE", "10", "0", "20", "0", "11", "0", "21", "10", "40", "0.5", "41", "0", "42", "6.283185307179586");
+
+        Assert.Equal(GeometryType.Polygon, polygon.Type);
+        Assert.All(polygon.Geometries[0].Points, p => Assert.Equal(1, p.X * p.X / 25 + p.Y * p.Y / 100, 9));
+        AssertJustUnder(Math.PI * 10 * 5, polygon.EuclideanArea);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]      // extrusion (0, 0, -1): X is stored negated
+    public void Read_LwPolylineWithABulge_FollowsTheArc(bool mirrored)
+    {
+        // bulge 1 is half a circle, counter-clockwise from its vertex to the next: under the chord here
+        var entity = new List<string> { "0", "LWPOLYLINE", "90", "3", "70", "0", "10", "0", "20", "0", "42", "1", "10", "2", "20", "0", "10", "3", "20", "0" };
+
+        if (mirrored)
+            entity.AddRange(new[] { "210", "0", "220", "0", "230", "-1" });
+
+        var line = ReadOne(entity.ToArray());
+
+        double sign = mirrored ? -1 : 1;
+
+        // at radius 1 the 1 mm floor of the tolerance decides: 36 segments for half a circle
+        Assert.Equal(GeometryType.LineString, line.Type);
+        Assert.Equal(37 + 1, line.Points.Count);
+        Assert.Equal(0, line.Points[0].X, precision: 12);
+        Assert.Equal(3 * sign, line.Points[^1].X, precision: 12);
+        AssertOnCircle(line.Points.Take(37), 1 * sign, 0, 1);
+        Assert.All(line.Points, p => Assert.True(p.Y <= 1e-12));
+        Assert.Contains(line.Points, p => p.Y < -0.999);
+    }
+
+    [Fact]
+    public void Read_ClosedLwPolylineOfTwoBulges_IsADisc()
+    {
+        // the usual way a CAD drawing holds a filled circle or a "donut"
+        var polygon = ReadOne("0", "LWPOLYLINE", "90", "2", "70", "1", "10", "0", "20", "0", "42", "1", "10", "2", "20", "0", "42", "1");
+
+        Assert.Equal(GeometryType.Polygon, polygon.Type);
+        Assert.Equal(72, polygon.Geometries[0].Points.Count);
+        AssertOnCircle(polygon.Geometries[0].Points, 1, 0, 1);
+        AssertJustUnder(Math.PI, polygon.EuclideanArea, 2e-3);
+    }
+
+    [Fact]
+    public void Read_LwPolylineWithoutBulges_KeepsItsVertices()
+    {
+        var line = ReadOne("0", "LWPOLYLINE", "90", "3", "70", "0", "10", "0", "20", "0", "42", "0", "10", "2", "20", "0", "10", "3", "20", "1");
+
+        Assert.Equal(3, line.Points.Count);
+    }
+
+    [Fact]
+    public void Read_PolylineWithABulgedVertex_FollowsTheArc()
+    {
+        var line = ReadOne(
+            "0", "POLYLINE", "8", "roads", "66", "1", "70", "0",
+            "0", "VERTEX", "8", "roads", "10", "0", "20", "0", "42", "-1",
+            "0", "VERTEX", "8", "roads", "10", "2", "20", "0",
+            "0", "SEQEND");
+
+        // a negative bulge turns clockwise: over the chord
+        Assert.Equal(37, line.Points.Count);
+        AssertOnCircle(line.Points, 1, 0, 1);
+        Assert.All(line.Points, p => Assert.True(p.Y >= -1e-12));
+    }
+
+    [Fact]
+    public void ReadFeatures_HatchWithABulgedPolylineBoundary_FollowsTheArcs()
+    {
+        var dxf = BuildDxf(
+            blocksSection: Array.Empty<string>(),
+            entitiesSection: new[]
+            {
+                "0", "HATCH", "10", "0.0", "20", "0.0", "91", "1",
+                "92", "7", "72", "1", "73", "1", "93", "2",
+                "10", "0", "20", "0", "42", "1",
+                "10", "2", "20", "0", "42", "1",
+                "97", "0"
+            });
+
+        var feature = Assert.Single(DxfReader.ReadFeatures(dxf, defaultSrid: 0));
+
+        Assert.Equal(GeometryType.Polygon, feature.Geometry.Type);
+        AssertJustUnder(Math.PI, feature.Geometry.EuclideanArea, 2e-3);
+    }
+
+    #endregion
+}

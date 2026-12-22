@@ -584,7 +584,7 @@ public class DxfReader
 
     /// <summary>
     /// Parses a HATCH boundary into a (multi-ring) polygon. Both boundary path flavors are
-    /// supported: polyline paths (92 bit 1 set; vertices as 10/20, bulges flattened) and edge
+    /// supported: polyline paths (92 bit 1 set; vertices as 10/20, bulged segments followed) and edge
     /// paths (line edges contribute their start point — consecutive edges share endpoints — and
     /// arc edges are sampled). The elevation point (10/20 before 91) and the seed points
     /// (after 98) are not boundary data and are ignored. Pattern data is skipped.
@@ -592,6 +592,7 @@ public class DxfReader
     private static Geometry<Point>? ParseHatch(string[] lines, ref int index, int srid)
     {
         var rings = new List<List<Point>>();
+        var bulgesOfRing = new Dictionary<List<Point>, List<double>>();
         List<Point>? currentRing = null;
 
         int pathsRemaining = 0;
@@ -665,6 +666,20 @@ public class DxfReader
                     }
                     break;
 
+                case "42": // Polyline path: bulge of the segment that starts at the vertex just read
+                    if (currentRing != null && inPolylinePath && currentRing.Count > 0 &&
+                        double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out double bulge))
+                    {
+                        if (!bulgesOfRing.TryGetValue(currentRing, out var ringBulges))
+                            bulgesOfRing[currentRing] = ringBulges = new List<double>();
+
+                        while (ringBulges.Count < currentRing.Count)
+                            ringBulges.Add(0);
+
+                        ringBulges[currentRing.Count - 1] = bulge;
+                    }
+                    break;
+
                 case "40": // Arc edge radius
                     if (currentRing != null && edgeType == 2)
                         double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out arcRadius);
@@ -683,8 +698,8 @@ public class DxfReader
                 case "73": // Arc edge ccw flag — the arc edge's terminal code: sample it now
                     if (currentRing != null && !inPolylinePath && edgeType == 2 && arcRadius > 0)
                     {
-                        CadGeometryFactory.AppendSampledArc(currentRing, arcCenterX, arcCenterY, arcRadius, arcStartDeg, arcEndDeg,
-                            counterClockwise: value != "0");
+                        CadGeometryFactory.AppendArc(currentRing, arcCenterX, arcCenterY, arcRadius, arcStartDeg, arcEndDeg,
+                            counterClockwise: value != "0", srid);
                         arcRadius = 0;
                     }
                     break;
@@ -694,6 +709,12 @@ public class DxfReader
                     pathsRemaining = 0;
                     break;
             }
+        }
+
+        for (int i = 0; i < rings.Count; i++)
+        {
+            if (bulgesOfRing.TryGetValue(rings[i], out var ringBulges))
+                rings[i] = CadGeometryFactory.FollowBulges(rings[i], ringBulges, isClosed: true, srid);
         }
 
         return CadGeometryFactory.Hatch(rings, srid);
@@ -961,6 +982,7 @@ public class DxfReader
     private static Geometry<Point>? ParseLwPolyline(string[] lines, ref int index, int srid)
     {
         var points = new List<Point>();
+        var bulges = new List<double>();
         bool isClosed = false;
         int numVertices = 0;
         var ocs = new Ocs();
@@ -1002,10 +1024,16 @@ public class DxfReader
                             if (double.TryParse(lines[index].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out double y))
                             {
                                 points.Add(new Point(x, y));
+                                bulges.Add(0);
                                 index++;
                             }
                         }
                     }
+                    break;
+
+                case "42": // Bulge of the segment that starts at the vertex just read
+                    if (bulges.Count > 0 && double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out double bulge))
+                        bulges[bulges.Count - 1] = bulge;
                     break;
 
                 default:
@@ -1014,12 +1042,13 @@ public class DxfReader
             }
         }
 
-        return CadGeometryFactory.Polyline(points, isClosed, ocs.IsMirrored, srid);
+        return CadGeometryFactory.Polyline(points, isClosed, ocs.IsMirrored, srid, bulges);
     }
 
     private static Geometry<Point>? ParsePolyline(string[] lines, ref int index, int srid)
     {
         var points = new List<Point>();
+        var bulges = new List<double>();
         bool isClosed = false;
         var ocs = new Ocs();
 
@@ -1076,7 +1105,7 @@ public class DxfReader
                 if (entityType == "VERTEX")
                 {
                     index++;
-                    double x = 0, y = 0;
+                    double x = 0, y = 0, bulge = 0;
                     bool hasX = false, hasY = false;
 
                     while (index < lines.Length - 1)
@@ -1103,11 +1132,17 @@ public class DxfReader
                                 if (double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out y))
                                     hasY = true;
                                 break;
+                            case "42": // Bulge of the segment that starts at this vertex
+                                double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out bulge);
+                                break;
                         }
                     }
 
                     if (hasX && hasY)
+                    {
                         points.Add(new Point(x, y));
+                        bulges.Add(bulge);
+                    }
                 }
                 else if (entityType == "SEQEND")
                 {
@@ -1127,10 +1162,10 @@ public class DxfReader
             }
         }
 
-        return CadGeometryFactory.Polyline(points, isClosed, ocs.IsMirrored, srid);
+        return CadGeometryFactory.Polyline(points, isClosed, ocs.IsMirrored, srid, bulges);
     }
 
-    private static Geometry<Point>? ParseCircle(string[] lines, ref int index, int srid, int segments = 32)
+    private static Geometry<Point>? ParseCircle(string[] lines, ref int index, int srid)
     {
         double centerX = 0, centerY = 0, radius = 0;
         bool hasCenter = false, hasRadius = false;
@@ -1175,10 +1210,10 @@ public class DxfReader
             }
         }
 
-        return hasCenter && hasRadius ? CadGeometryFactory.Circle(centerX, centerY, radius, ocs.IsMirrored, srid, segments) : null;
+        return hasCenter && hasRadius ? CadGeometryFactory.Circle(centerX, centerY, radius, ocs.IsMirrored, srid) : null;
     }
 
-    private static Geometry<Point>? ParseArc(string[] lines, ref int index, int srid, int segments = 32)
+    private static Geometry<Point>? ParseArc(string[] lines, ref int index, int srid)
     {
         double centerX = 0, centerY = 0, radius = 0;
         double startAngle = 0, endAngle = 0;
@@ -1236,7 +1271,7 @@ public class DxfReader
         }
 
         if (hasCenter && hasRadius && hasStartAngle && hasEndAngle)
-            return CadGeometryFactory.Arc(centerX, centerY, radius, startAngle, endAngle, ocs.IsMirrored, srid, segments);
+            return CadGeometryFactory.Arc(centerX, centerY, radius, startAngle, endAngle, ocs.IsMirrored, srid);
 
         return null;
     }
@@ -1463,7 +1498,7 @@ public class DxfReader
 
     #endregion
 
-    private static Geometry<Point>? ParseEllipse(string[] lines, ref int index, int srid, int segments = 32)
+    private static Geometry<Point>? ParseEllipse(string[] lines, ref int index, int srid)
     {
         // ELLIPSE coordinates are WCS (no OCS): center 10/20, major-axis endpoint 11/21 as a
         // vector RELATIVE to the center, 40 = minor/major ratio, 41/42 = start/end parameters
@@ -1527,7 +1562,7 @@ public class DxfReader
         if (!hasCenter || !hasMajor)
             return null;
 
-        return CadGeometryFactory.Ellipse(centerX, centerY, majorX, majorY, ratio, startParam, endParam, srid, segments);
+        return CadGeometryFactory.Ellipse(centerX, centerY, majorX, majorY, ratio, startParam, endParam, srid);
     }
 
     private static Geometry<Point>? ParseSpline(string[] lines, ref int index, int srid)

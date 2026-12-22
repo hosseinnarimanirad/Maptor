@@ -209,15 +209,10 @@ public static class SvgReader
         return ParsePathData(dAttr.Value, srid);
     }
 
-    /// <summary>Line segments used for one Bézier curve.</summary>
-    private const int CurveSegments = 16;
-
-    /// <summary>Line segments used for a full turn of an elliptical arc (a partial arc gets its share).</summary>
-    private const int ArcSegmentsPerTurn = 64;
-
     /// <summary>
     /// Parses SVG path data (SVG 1.1, section 8.3): all commands, absolute and relative, with implicit
-    /// repeats. Curves and arcs are flattened into line segments. A subpath closed with Z becomes a polygon
+    /// repeats. Curves and arcs are turned into line segments at the tolerance every reader uses
+    /// (<see cref="CurveReading"/>). A subpath closed with Z becomes a polygon
     /// (its ring does not repeat the first point); an open subpath becomes a line string. Parsing stops at
     /// the first error and keeps what was read before it, as SVG renderers do.
     /// </summary>
@@ -322,14 +317,8 @@ public static class SvgReader
                         var ex = baseX + scanner.ReadNumber();
                         var ey = baseY + scanner.ReadNumber();
 
-                        double x0 = x, y0 = y;
-                        for (int i = 1; i <= CurveSegments; i++)
-                        {
-                            var t = (double)i / CurveSegments;
-                            var u = 1 - t;
-                            LineTo(u * u * u * x0 + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * ex,
-                                   u * u * u * y0 + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * ey);
-                        }
+                        foreach (var p in CurveReading.BezierToPoints(new Point(x, y), new Point(c1x, c1y), new Point(c2x, c2y), new Point(ex, ey), srid).Skip(1))
+                            LineTo(p.X, p.Y);
 
                         controlX = c2x;
                         controlY = c2y;
@@ -355,14 +344,12 @@ public static class SvgReader
                         var ex = baseX + scanner.ReadNumber();
                         var ey = baseY + scanner.ReadNumber();
 
-                        double x0 = x, y0 = y;
-                        for (int i = 1; i <= CurveSegments; i++)
-                        {
-                            var t = (double)i / CurveSegments;
-                            var u = 1 - t;
-                            LineTo(u * u * x0 + 2 * u * t * qx + t * t * ex,
-                                   u * u * y0 + 2 * u * t * qy + t * t * ey);
-                        }
+                        // the same curve as a cubic: each control point two thirds of the way to the quadratic's one
+                        var q1 = new Point(x + 2 * (qx - x) / 3, y + 2 * (qy - y) / 3);
+                        var q2 = new Point(ex + 2 * (qx - ex) / 3, ey + 2 * (qy - ey) / 3);
+
+                        foreach (var p in CurveReading.BezierToPoints(new Point(x, y), q1, q2, new Point(ex, ey), srid).Skip(1))
+                            LineTo(p.X, p.Y);
 
                         controlX = qx;
                         controlY = qy;
@@ -379,7 +366,7 @@ public static class SvgReader
                         var ex = baseX + scanner.ReadNumber();
                         var ey = baseY + scanner.ReadNumber();
 
-                        foreach (var p in FlattenArc(x, y, rx, ry, rotation, largeArc, sweep, ex, ey))
+                        foreach (var p in FlattenArc(x, y, rx, ry, rotation, largeArc, sweep, ex, ey, srid))
                             LineTo(p.X, p.Y);
                         break;
                     }
@@ -412,7 +399,7 @@ public static class SvgReader
     /// (x2, y2). Endpoint-to-centre conversion of SVG 1.1, appendix F.6.5, with radii scaled up per F.6.6.
     /// </summary>
     private static List<Point> FlattenArc(double x1, double y1, double rx, double ry, double rotationDegrees,
-        bool largeArc, bool sweep, double x2, double y2)
+        bool largeArc, bool sweep, double x2, double y2, int srid)
     {
         var result = new List<Point>();
 
@@ -461,17 +448,10 @@ public static class SvgReader
         else if (sweep && deltaTheta < 0)
             deltaTheta += 2 * Math.PI;
 
-        var segments = Math.Max(2, (int)Math.Ceiling(Math.Abs(deltaTheta) / (2 * Math.PI) * ArcSegmentsPerTurn));
+        result.AddRange(CurveReading.EllipticArcToPoints(new Point(cx, cy), rx, ry, phi, theta1, deltaTheta, srid).Skip(1));
 
-        for (int i = 1; i < segments; i++)
-        {
-            var theta = theta1 + deltaTheta * i / segments;
-            var ex = rx * Math.Cos(theta);
-            var ey = ry * Math.Sin(theta);
-            result.Add(new Point(cos * ex - sin * ey + cx, sin * ex + cos * ey + cy));
-        }
-
-        result.Add(new Point(x2, y2));
+        // the end is the given point, exactly
+        result[result.Count - 1] = new Point(x2, y2);
 
         return result;
     }

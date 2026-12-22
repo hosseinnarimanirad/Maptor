@@ -34,11 +34,12 @@ public class SvgPathTest
     {
         var points = ReadPath("M0 0 C 0 10 10 10 10 0").Points!;
 
-        Assert.Equal(17, points.Count);
+        Assert.True(points.Count > 17);
         Assert.Equal((10.0, 0.0), (points[^1].X, points[^1].Y));
         // t = 0.5 of this curve is (5, 7.5); the old reader put the control points (0, 10) and (10, 10) in the line
-        Assert.Equal(5, points[8].X, 9);
-        Assert.Equal(7.5, points[8].Y, 9);
+        var top = points.OrderByDescending(p => p.Y).First();
+        Assert.InRange(top.X, 4.5, 5.5);
+        Assert.Equal(7.5, top.Y, 2);
         Assert.DoesNotContain(points, p => p.Y > 7.5 + 1e-9);
     }
 
@@ -47,10 +48,11 @@ public class SvgPathTest
     {
         var points = ReadPath("M0 0 C 0 10 10 10 10 0 S 20 -10 20 0").Points!;
 
-        Assert.Equal(33, points.Count);
+        Assert.True(points.Count > 33);
         // second curve mirrors the first: t = 0.5 at (15, -7.5)
-        Assert.Equal(15, points[24].X, 9);
-        Assert.Equal(-7.5, points[24].Y, 9);
+        var bottom = points.OrderBy(p => p.Y).First();
+        Assert.InRange(bottom.X, 14.5, 15.5);
+        Assert.Equal(-7.5, bottom.Y, 2);
     }
 
     [Fact]
@@ -58,8 +60,11 @@ public class SvgPathTest
     {
         var points = ReadPath("M0 0 Q 5 10 10 0").Points!;
 
-        Assert.Equal(17, points.Count);
-        Assert.Equal(5, points[8].Y, 9); // t = 0.5: (5, 5)
+        Assert.True(points.Count > 17);
+        Assert.Equal(5, points.Max(p => p.Y), 2); // t = 0.5: (5, 5)
+
+        // this curve is y = x (10 - x) / 5
+        Assert.All(points, p => Assert.Equal(p.X * (10 - p.X) / 5, p.Y, 9));
     }
 
     [Theory]

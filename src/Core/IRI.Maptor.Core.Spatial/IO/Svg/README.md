@@ -146,8 +146,8 @@ gives a picture of a usable size. Stroke width and point radius are then in pixe
 
 - Only `circle`, `polyline`, `polygon`, `path`, and `g` elements are parsed; `rect`, `ellipse`,
   `line`, `text`, and transforms are ignored.
-- The path parser handles every command, absolute and relative. Bézier curves (`C`/`S`/`Q`/`T`) become
-  16 line segments each, and elliptical arcs (`A`) 64 segments per full turn. A subpath closed with `Z`
+- The path parser handles every command, absolute and relative. Bézier curves (`C`/`S`/`Q`/`T`) and
+  elliptical arcs (`A`) become line segments that follow them (within a ten-thousandth of the radius, not less than 0.001 and not more than 0.2 units, as every reader). A subpath closed with `Z`
   becomes a polygon; malformed path data keeps what was read before the error.
 - Round-trip fidelity is bounded by `CoordinatePrecision` (default 6 decimal places).
 - Styling applies on write only; stroke/fill attributes are not read back into options.

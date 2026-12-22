@@ -193,7 +193,7 @@ internal sealed class DwgEntityDecoder
 
         int count = ReadCount(d);
 
-        if ((flags & 16) != 0) d.ReadBitLong();   // number of bulges
+        int bulgeCount = (flags & 16) != 0 ? d.ReadBitLong() : 0;
 
         if (_version >= DwgVersion.R2010 && (flags & 1024) != 0)
             d.ReadBitLong();                      // number of vertex ids
@@ -213,8 +213,19 @@ internal sealed class DwgEntityDecoder
             points.Add(new Point(x, y));
         }
 
+        // the bulges follow the vertices, one for each
+        List<double>? bulges = null;
+
+        if (bulgeCount > 0 && bulgeCount <= count)
+        {
+            bulges = new List<double>(bulgeCount);
+
+            for (int i = 0; i < bulgeCount; i++)
+                bulges.Add(d.ReadBitDouble());
+        }
+
         entity.Entity.Type = "LWPOLYLINE";
-        entity.Entity.Geometry = CadGeometryFactory.Polyline(points, isClosed: (flags & 512) != 0, mirrored, _srid);
+        entity.Entity.Geometry = CadGeometryFactory.Polyline(points, isClosed: (flags & 512) != 0, mirrored, _srid, bulges);
     }
 
     private void DecodePolyline2D(DwgObject o, DwgEntity entity)
@@ -614,13 +625,23 @@ internal sealed class DwgEntityDecoder
                 d.ReadBit(); // closed
 
                 int vertexCount = ReadCount(d);
+                var bulges = new List<double>();
 
                 for (int i = 0; i < vertexCount; i++)
                 {
                     ring.Add(ReadRawPoint(d));
+                    bulges.Add(hasBulges ? d.ReadBitDouble() : 0);
+                }
 
-                    if (hasBulges)
-                        d.ReadBitDouble();
+                if (hasBulges)
+                {
+                    var followed = CadGeometryFactory.FollowBulges(ring, bulges, isClosed: true, _srid);
+
+                    if (!ReferenceEquals(followed, ring))
+                    {
+                        ring = followed;
+                        rings[rings.Count - 1] = ring;
+                    }
                 }
             }
             else
@@ -655,8 +676,8 @@ internal sealed class DwgEntityDecoder
                     bool counterClockwise = d.ReadBit();
 
                     if (radius > 0)
-                        CadGeometryFactory.AppendSampledArc(ring, center.X, center.Y, radius,
-                            startAngle * ToDegrees, endAngle * ToDegrees, counterClockwise);
+                        CadGeometryFactory.AppendArc(ring, center.X, center.Y, radius,
+                            startAngle * ToDegrees, endAngle * ToDegrees, counterClockwise, _srid);
                 }
                 break;
 

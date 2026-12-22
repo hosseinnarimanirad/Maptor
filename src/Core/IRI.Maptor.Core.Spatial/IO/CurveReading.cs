@@ -11,7 +11,7 @@ namespace IRI.Maptor.Core.Spatial.IO;
 /// geometry": the curve a format holds is turned into segments here, at one tolerance, so that no reader samples
 /// an arc itself and none returns a curve type.
 /// </summary>
-internal static class CurveReading
+public static class CurveReading
 {
     /// <summary>
     /// The straight geometry a reader returns for the curve it has read: within a ten-thousandth of each arc's

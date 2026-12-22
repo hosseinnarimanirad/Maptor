@@ -88,8 +88,10 @@ The format follows the Open Design Alliance's "Open Design Specification for .dw
   `Encoding.RegisterProvider(CodePagesEncodingProvider.Instance)` in the application; without it
   such text is read as Latin-1. From 2010 on, text is Unicode and needs nothing.
 - **Polyface meshes and polygon meshes** (POLYLINE variants) are skipped.
-- **A hatch boundary** gives the vertices of its polyline paths and line edges, with arc edges
-  sampled; bulges, ellipse edges and spline edges add no point (as in the DXF reader).
+- **A hatch boundary** gives the vertices of its polyline paths and line edges, with arc edges and
+  bulged segments followed; ellipse edges and spline edges add no point (as in the DXF reader).
+- **Bulges** of an LWPOLYLINE are followed as arcs (as in the DXF reader); those of the vertices of an
+  old-style 2D POLYLINE are not read yet, so its segments stay straight.
 - **Checksums are not verified**; a damaged file fails while reading or loses the damaged objects.
 - **Tested against drawings written by one CAD program** (DXF drawings converted to DWG 2004, 2010,
   2013 and 2018, compared feature by feature with the DXF reader). Drawings saved by AutoCAD itself

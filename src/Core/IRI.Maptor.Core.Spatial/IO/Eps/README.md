@@ -164,7 +164,7 @@ range.
 
 ## Limitations
 
-- Cubic Bezier `curveto` segments are approximated as line segments on read; other arcs and other
+- Cubic Bezier `curveto` segments become line segments that follow the curve (at the tolerance every reader uses); other arcs and other
   operators are not parsed. A circle drawn by other software is read as a point too (its radius is lost).
 - Every closed path is read as its own polygon, so a polygon with holes comes back as separate polygons.
 - Round-trip fidelity is bounded by `CoordinatePrecision` (default 6 decimal places).

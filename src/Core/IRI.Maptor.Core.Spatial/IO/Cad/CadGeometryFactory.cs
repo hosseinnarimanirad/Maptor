@@ -7,7 +7,8 @@ namespace IRI.Maptor.Core.Spatial.IO.Cad;
 /// <summary>
 /// Builds the geometry of one CAD entity from its decoded numbers (centre, radius, vertices, ...).
 /// It knows nothing of a file format, so the DXF and DWG readers produce the same geometry for
-/// the same entity. Curves are flattened into line segments.
+/// the same entity. Curves are turned into line segments: circular arcs (ARC, CIRCLE, bulges) and ellipses
+/// through <see cref="CurveReading"/>, at the tolerance every reader uses; splines by their own sampling.
 /// <para>
 /// "mirrored" is the Object Coordinate System case the readers support: planar entities
 /// (LWPOLYLINE, 2D POLYLINE, CIRCLE, ARC, SOLID, INSERT, TEXT) whose extrusion direction is
@@ -29,12 +30,17 @@ internal static class CadGeometryFactory
 
     /// <summary>
     /// LWPOLYLINE and POLYLINE: a point for one vertex, a polygon when closed with at least three
-    /// vertices, otherwise a line string. Null when there is no vertex.
+    /// vertices, otherwise a line string. Null when there is no vertex. A bulge (one for each vertex, for
+    /// the segment that starts there) makes that segment an arc, which is followed.
     /// </summary>
-    public static Geometry<Point>? Polyline(List<Point> points, bool isClosed, bool mirrored, int srid)
+    public static Geometry<Point>? Polyline(List<Point> points, bool isClosed, bool mirrored, int srid, List<double>? bulges = null)
     {
         if (points.Count == 0)
             return null;
+
+        // in the entity's own coordinates, before any mirroring: a bulge's sign is the way the arc turns there
+        if (bulges is not null)
+            points = FollowBulges(points, bulges, isClosed, srid);
 
         Mirror(points, mirrored);
 
@@ -53,9 +59,9 @@ internal static class CadGeometryFactory
     }
 
     /// <summary>
-    /// A circle approximated as a polygon. Null when the radius is not positive.
+    /// A circle as a polygon that follows it. Null when the radius is not positive.
     /// </summary>
-    public static Geometry<Point>? Circle(double centerX, double centerY, double radius, bool mirrored, int srid, int segments = 32)
+    public static Geometry<Point>? Circle(double centerX, double centerY, double radius, bool mirrored, int srid)
     {
         if (!(radius > 0))
             return null;
@@ -63,24 +69,19 @@ internal static class CadGeometryFactory
         if (mirrored)
             centerX = -centerX;
 
-        var points = new List<Point>();
-        for (int i = 0; i < segments; i++)
-        {
-            double angle = 2 * Math.PI * i / segments;
-            double x = centerX + radius * Math.Cos(angle);
-            double y = centerY + radius * Math.Sin(angle);
-            points.Add(new Point(x, y));
-        }
+        var ring = ArcPoints(centerX, centerY, radius, 0, 2 * Math.PI, srid);
 
-        return SingleRingPolygon(points, srid);
+        RemoveRepeatedClosingPoint(ring);
+
+        return SingleRingPolygon(ring, srid);
     }
 
     /// <summary>
-    /// An arc (angles in degrees, counter-clockwise from start to end) approximated as a line
-    /// string. Null when the radius is not positive.
+    /// An arc (angles in degrees, counter-clockwise from start to end) as a line string that follows it.
+    /// Null when the radius is not positive or the arc has no length.
     /// </summary>
     public static Geometry<Point>? Arc(double centerX, double centerY, double radius, double startAngle, double endAngle,
-        bool mirrored, int srid, int segments = 32)
+        bool mirrored, int srid)
     {
         if (!(radius > 0))
             return null;
@@ -93,26 +94,16 @@ internal static class CadGeometryFactory
         if (endRad < startRad)
             endRad += 2 * Math.PI;
 
-        double angleRange = endRad - startRad;
+        if (!(endRad > startRad))
+            return null;
 
-        // The centre and the angles are expressed in the entity's OCS, so the arc is sampled
+        // The centre and the angles are expressed in the entity's OCS, so the arc is turned into points
         // there first and mirrored into the WCS afterwards.
-        var points = new List<Point>();
-        for (int i = 0; i <= segments; i++)
-        {
-            double t = (double)i / segments;
-            double angle = startRad + angleRange * t;
-            double x = centerX + radius * Math.Cos(angle);
-            double y = centerY + radius * Math.Sin(angle);
-            points.Add(new Point(x, y));
-        }
+        var points = ArcPoints(centerX, centerY, radius, startRad, endRad - startRad, srid);
 
         Mirror(points, mirrored);
 
-        if (points.Count >= 2)
-            return Geometry<Point>.Create(points, GeometryType.LineString, srid);
-
-        return null;
+        return Geometry<Point>.Create(points, GeometryType.LineString, srid);
     }
 
     /// <summary>
@@ -121,7 +112,7 @@ internal static class CadGeometryFactory
     /// an elliptical arc a line string.
     /// </summary>
     public static Geometry<Point> Ellipse(double centerX, double centerY, double majorX, double majorY, double ratio,
-        double startParam, double endParam, int srid, int segments = 32)
+        double startParam, double endParam, int srid)
     {
         if (endParam <= startParam)
             endParam += 2 * Math.PI;
@@ -129,25 +120,90 @@ internal static class CadGeometryFactory
         double range = endParam - startParam;
         bool isFullEllipse = range >= 2 * Math.PI - 1e-9;
 
-        // Minor axis = ratio × (major axis rotated 90° CCW)
-        double minorX = -majorY * ratio;
-        double minorY = majorX * ratio;
+        double semiMajor = Math.Sqrt(majorX * majorX + majorY * majorY);
 
-        var points = new List<Point>();
-        int pointCount = isFullEllipse ? segments : segments + 1; // rings do not repeat the closing point
+        var points = CurveReading.EllipticArcToPoints(new Point(centerX, centerY), semiMajor, semiMajor * ratio,
+            Math.Atan2(majorY, majorX), startParam, range, srid);
 
-        for (int i = 0; i < pointCount; i++)
+        if (isFullEllipse)
         {
-            double t = startParam + range * i / segments;
-            double x = centerX + Math.Cos(t) * majorX + Math.Sin(t) * minorX;
-            double y = centerY + Math.Cos(t) * majorY + Math.Sin(t) * minorY;
-            points.Add(new Point(x, y));
+            // rings do not repeat the closing point
+            points.RemoveAt(points.Count - 1);
+
+            if (points.Count >= 3)
+                return SingleRingPolygon(points, srid);
         }
 
-        if (isFullEllipse && points.Count >= 3)
-            return SingleRingPolygon(points, srid);
-
         return Geometry<Point>.Create(points, GeometryType.LineString, srid);
+    }
+
+    /// <summary>
+    /// The vertices of a polyline with its bulged segments turned into points. A bulge is the tangent of a
+    /// quarter of the arc's angle, positive when the arc turns counter-clockwise from its vertex to the next;
+    /// the bulge of the last vertex is for the closing segment. A closed result ends on its first vertex
+    /// again. The list itself is returned when no segment is bulged.
+    /// </summary>
+    public static List<Point> FollowBulges(List<Point> points, List<double> bulges, bool isClosed, int srid)
+    {
+        var members = new List<Geometry<Point>>();
+        List<Point>? straight = null;
+        bool hasArc = false;
+
+        int segmentCount = isClosed ? points.Count : points.Count - 1;
+
+        for (int i = 0; i < segmentCount; i++)
+        {
+            Point from = points[i], to = points[(i + 1) % points.Count];
+
+            if (from.X == to.X && from.Y == to.Y)
+                continue;
+
+            double bulge = i < bulges.Count ? bulges[i] : 0;
+
+            if (bulge == 0 || double.IsNaN(bulge) || double.IsInfinity(bulge))
+            {
+                straight ??= new List<Point> { from };
+                straight.Add(to);
+                continue;
+            }
+
+            if (straight is not null)
+                members.Add(Geometry<Point>.Create(straight, GeometryType.LineString, srid));
+
+            straight = null;
+            hasArc = true;
+
+            // the arc's middle point: off the middle of the chord by bulge * half the chord, to the right of
+            // the way from one vertex to the next when the arc turns counter-clockwise
+            var middle = new Point(
+                (from.X + to.X) / 2 + bulge / 2 * (to.Y - from.Y),
+                (from.Y + to.Y) / 2 - bulge / 2 * (to.X - from.X));
+
+            members.Add(Geometry<Point>.CreateCircularString(new List<Point> { from, middle, to }, srid));
+        }
+
+        if (!hasArc)
+            return points;
+
+        if (straight is not null)
+            members.Add(Geometry<Point>.Create(straight, GeometryType.LineString, srid));
+
+        return CurveReading.ToStraight(Geometry<Point>.CreateCompoundCurve(members, srid)).Points!;
+    }
+
+    // The points of a circular arc from a start angle over a sweep (radians, counter-clockwise, at most a whole
+    // turn), both ends included: built as an arc and turned into points as every reader turns one.
+    private static List<Point> ArcPoints(double centerX, double centerY, double radius, double start, double sweep, int srid)
+    {
+        Point At(double angle) => new Point(centerX + radius * Math.Cos(angle), centerY + radius * Math.Sin(angle));
+
+        bool isWholeTurn = sweep >= 2 * Math.PI - 1e-9;
+
+        var arc = isWholeTurn
+            ? new List<Point> { At(start), At(start + Math.PI / 2), At(start + Math.PI), At(start + 3 * Math.PI / 2), At(start) }
+            : new List<Point> { At(start), At(start + sweep / 2), At(start + sweep) };
+
+        return CurveReading.ToStraight(Geometry<Point>.CreateCircularString(arc, srid)).Points!;
     }
 
     /// <summary>
@@ -255,8 +311,8 @@ internal static class CadGeometryFactory
     /// <summary>
     /// Adds the points of an arc edge of a hatch boundary (angles in degrees) to a ring.
     /// </summary>
-    public static void AppendSampledArc(List<Point> ring, double centerX, double centerY, double radius,
-        double startDeg, double endDeg, bool counterClockwise, int segments = 8)
+    public static void AppendArc(List<Point> ring, double centerX, double centerY, double radius,
+        double startDeg, double endDeg, bool counterClockwise, int srid)
     {
         double start = startDeg * Math.PI / 180.0;
         double end = endDeg * Math.PI / 180.0;
@@ -264,18 +320,12 @@ internal static class CadGeometryFactory
         if (end <= start)
             end += 2 * Math.PI;
 
-        var sampled = new List<Point>(segments + 1);
-
-        for (int i = 0; i <= segments; i++)
-        {
-            double angle = start + (end - start) * i / segments;
-            sampled.Add(new Point(centerX + radius * Math.Cos(angle), centerY + radius * Math.Sin(angle)));
-        }
+        var points = ArcPoints(centerX, centerY, radius, start, end - start, srid);
 
         if (!counterClockwise)
-            sampled.Reverse();
+            points.Reverse();
 
-        ring.AddRange(sampled);
+        ring.AddRange(points);
     }
 
     /// <summary>
