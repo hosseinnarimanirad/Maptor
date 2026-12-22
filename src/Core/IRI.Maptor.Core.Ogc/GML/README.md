@@ -53,6 +53,13 @@ What the readers and writers handle:
 - **Types**: Point, LineString, Polygon (with holes), MultiPoint, MultiLineString / MultiCurve, MultiPolygon / MultiSurface.
   One geometry element per call: a feature collection is not a geometry and gives a `FormatException` (read it
   with `GmlFeatureReader`).
+- **Curves (read only)**: `Curve` with its `segments` (`LineStringSegment`, `Arc`, `ArcString`, `Circle`, `ArcByBulge`,
+  `Geodesic`, `GeodesicString`), `CompositeCurve`, `OrientableCurve`, a `Ring` of curves as a polygon boundary, and
+  `Surface` with its `PolygonPatch`es, alone or as members of `MultiCurve` / `MultiSurface`. The library holds
+  straight geometry, so an arc is read as the points that follow it, within a ten-thousandth of its radius (not less
+  than 1 mm, not more than 20 cm). A curve comes back as a LineString, a surface as a Polygon or MultiPolygon. The GML
+  that SQL Server's `AsGml()` writes for a curve is read. `ArcByCenterPoint`, `CircleByCenterPoint` and the splines
+  give a `FormatException` that names the segment. The writers never write a curve.
 - **Z**: a geometry whose positions all have a Z value is read as `Geometry<PointZ>`, otherwise `Geometry<Point>`.
   A 3D position list is written with `srsDimension="3"`.
 - **Namespaces and spellings**: elements are matched by local name, so GML 2, 3.1 and 3.2 are read, with either

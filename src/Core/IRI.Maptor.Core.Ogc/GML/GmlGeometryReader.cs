@@ -15,6 +15,8 @@ namespace IRI.Maptor.Core.Ogc.GML;
 /// name, so the GML 2, GML 3.1 and GML 3.2 namespaces (and no namespace at all) are all accepted,
 /// with either spelling of rings (<c>outerBoundaryIs</c> / <c>exterior</c>), members
 /// (<c>pointMember</c> / <c>pointMembers</c>, …) and coordinates (<c>coordinates</c> / <c>pos</c> / <c>posList</c>).
+/// The GML 3 curves (<c>Curve</c>, <c>CompositeCurve</c>, <c>OrientableCurve</c>, a <c>Ring</c> of curves, a
+/// <c>Surface</c> of patches) are read as the straight geometry that follows them (<see cref="GmlCurveReader"/>).
 /// </summary>
 internal static class GmlGeometryReader
 {
@@ -51,7 +53,7 @@ internal static class GmlGeometryReader
         if (srid == 0)
             srid = ParseSrid(srsName);
 
-        var shape = ReadShape(element);
+        var shape = ReadShape(element, srid);
 
         if (IsLatitudeFirst(srsName, srid))
             SwapXY(shape);
@@ -68,7 +70,8 @@ internal static class GmlGeometryReader
             return false;
 
         return element.Name.LocalName is "Point" or "LineString" or "LinearRing" or "Polygon" or "MultiPoint"
-            or "MultiLineString" or "MultiCurve" or "MultiPolygon" or "MultiSurface" or "MultiGeometry";
+            or "MultiLineString" or "MultiCurve" or "MultiPolygon" or "MultiSurface" or "MultiGeometry"
+            or "Surface" or "PolygonPatch" || GmlCurveReader.IsCurveElement(element) && element.Name.LocalName != "Ring";
     }
 
     /// <summary>
@@ -111,7 +114,8 @@ internal static class GmlGeometryReader
             SwapXY(part);
     }
 
-    private static GmlShape ReadShape(XElement element)
+    // srid: only for the tolerance at which the arcs of a curve are followed
+    private static GmlShape ReadShape(XElement element, int srid)
     {
         switch (element.Name.LocalName)
         {
@@ -123,28 +127,48 @@ internal static class GmlGeometryReader
                 return new GmlShape(GeometryType.LineString, ReadCoordinates(element));
 
             case "Polygon":
-                return ReadPolygon(element);
+            case "PolygonPatch":
+                return ReadPolygon(element, srid);
+
+            case "Surface":
+                return ReadSurface(element, srid);
 
             case "MultiPoint":
-                return ReadMulti(element, GeometryType.MultiPoint, "pointMember", "pointMembers");
+                return ReadMulti(element, GeometryType.MultiPoint, srid, "pointMember", "pointMembers");
 
             case "MultiLineString":
             case "MultiCurve":
-                return ReadMulti(element, GeometryType.MultiLineString, "lineStringMember", "curveMember", "curveMembers");
+                return ReadMulti(element, GeometryType.MultiLineString, srid, "lineStringMember", "curveMember", "curveMembers");
 
             case "MultiPolygon":
             case "MultiSurface":
-                return ReadMulti(element, GeometryType.MultiPolygon, "polygonMember", "surfaceMember", "surfaceMembers");
+                return ReadMulti(element, GeometryType.MultiPolygon, srid, "polygonMember", "surfaceMember", "surfaceMembers");
 
             case "MultiGeometry":
-                return ReadMulti(element, GeometryType.GeometryCollection, "geometryMember", "geometryMembers");
+                return ReadMulti(element, GeometryType.GeometryCollection, srid, "geometryMember", "geometryMembers");
 
             default:
+                // a curve is read as the line that follows it
+                if (GmlCurveReader.IsCurveElement(element))
+                    return new GmlShape(GeometryType.LineString, GmlCurveReader.Read(element, srid));
+
                 throw new FormatException($"'{element.Name.LocalName}' is not a GML geometry element this reader supports.");
         }
     }
 
-    private static GmlShape ReadPolygon(XElement polygon)
+    // a Surface is its patches: one polygon, or several
+    private static GmlShape ReadSurface(XElement surface, int srid)
+    {
+        var patches = surface.Elements()
+            .Where(e => e.Name.LocalName == "patches")
+            .SelectMany(p => p.Elements())
+            .Select(patch => ReadShape(patch, srid))
+            .ToList();
+
+        return patches.Count == 1 ? patches[0] : new GmlShape(GeometryType.MultiPolygon, parts: patches);
+    }
+
+    private static GmlShape ReadPolygon(XElement polygon, int srid)
     {
         var rings = new List<GmlShape>();
 
@@ -153,29 +177,34 @@ internal static class GmlGeometryReader
         {
             foreach (var boundary in polygon.Elements().Where(e => names.Contains(e.Name.LocalName)))
             {
-                var ring = boundary.Elements().FirstOrDefault(e => e.Name.LocalName == "LinearRing")
+                // a LinearRing, or a Ring made of curves, which is read as the ring that follows them
+                var ring = boundary.Elements().FirstOrDefault(e => e.Name.LocalName is "LinearRing" or "Ring")
                     ?? throw new FormatException($"'{boundary.Name.LocalName}' holds no LinearRing.");
 
-                rings.Add(new GmlShape(GeometryType.LineString, WithoutClosingPoint(ReadCoordinates(ring))));
+                var positions = ring.Name.LocalName == "Ring" ? GmlCurveReader.Read(ring, srid) : ReadCoordinates(ring);
+
+                rings.Add(new GmlShape(GeometryType.LineString, WithoutClosingPoint(positions)));
             }
         }
 
         return new GmlShape(GeometryType.Polygon, parts: rings);
     }
 
-    private static GmlShape ReadMulti(XElement element, GeometryType type, params string[] memberNames)
+    private static GmlShape ReadMulti(XElement element, GeometryType type, int srid, params string[] memberNames)
     {
         var parts = element.Elements()
             .Where(e => memberNames.Contains(e.Name.LocalName))
             .SelectMany(member => member.Elements())
-            .Select(ReadShape)
+            .Select(member => ReadShape(member, srid))
+            // a Surface of several patches among the members of a MultiSurface: its polygons, not a multi polygon inside one
+            .SelectMany(part => type == GeometryType.MultiPolygon && part.Type == GeometryType.MultiPolygon ? part.Parts : new List<GmlShape> { part })
             .ToList();
 
         return new GmlShape(type, parts: parts);
     }
 
     /// <summary>The positions directly inside a Point, LineString or LinearRing, in whichever element they are given.</summary>
-    private static List<double[]> ReadCoordinates(XElement geometry)
+    internal static List<double[]> ReadCoordinates(XElement geometry)
     {
         var result = new List<double[]>();
 
