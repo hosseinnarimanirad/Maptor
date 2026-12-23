@@ -21,15 +21,6 @@ public partial class MapLegendItemView : UserControl//, IDisposable, INotifyProp
 {
     //private readonly System.Windows.Threading.DispatcherTimer _popupCloseTimer = new() { Interval = TimeSpan.FromMilliseconds(250) };
 
-    // fires on the same click as the bound MoveLayerUp/DownCommand; after the command has
-    // moved the row (live sort), the cursor is placed back on this layer's chevron so the
-    // user can click repeatedly without chasing the row
-    private void MoveLayerButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is Button button)
-            ReorderCursorFollower.FollowAfterReorder(button, this);
-    }
-
     #region Drag & drop reordering (within the same parent scope; both TOC and drawing panel)
 
     private const string LayerDragFormat = "IRI.Maptor.Presentation.LayerReorder";
@@ -424,17 +415,4 @@ public partial class MapLegendItemView : UserControl//, IDisposable, INotifyProp
     //{
     //    //pendingChangesPopupBorder.DataContext = DataContext;
     //}
-
-    private void layerTitle_KeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Enter)
-        {
-            // Move focus to the next focusable element in the tab order
-            var request = new TraversalRequest(FocusNavigationDirection.Next);
-
-            (sender as UIElement)?.MoveFocus(request);
-
-            e.Handled = true; // Prevents the Enter key from being treated as input
-        }
-    }
 }

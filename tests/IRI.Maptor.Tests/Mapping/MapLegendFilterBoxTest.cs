@@ -1,7 +1,5 @@
 using System;
-using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Threading;
 
 using IRI.Maptor.Presentation.Wpf.Controls;
 using IRI.Maptor.Presentation.Wpf.ViewModels.Map;
@@ -21,7 +19,7 @@ public class MapLegendFilterBoxTest
         Run((box, legend) =>
         {
             legend.LayerNameFilterText = "match";
-            Pump();
+            LegendViewHost.Pump();
 
             Assert.Equal("match", box.Text);
 
@@ -44,42 +42,10 @@ public class MapLegendFilterBoxTest
 
     private static void Run(Action<TextBox, LegendViewModel> check)
     {
-        WpfTestHost.Run(() =>
-        {
-            WpfTestHost.EnsureMahAppsResources();
+        var legend = new LegendViewModel();
 
-            Application.Current.Resources.MergedDictionaries.Add(new ResourceDictionary
-            {
-                Source = new Uri("pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Maptor.All.xaml", UriKind.Absolute)
-            });
-
-            var legend = new LegendViewModel();
-            var view = new MapLegendView { LegendViewModel = legend };
-
-            var window = new Window
-            {
-                Content = view,
-                Width = 400,
-                Height = 300,
-                Left = -4000,
-                ShowActivated = false,
-                ShowInTaskbar = false,
-                WindowStartupLocation = WindowStartupLocation.Manual
-            };
-
-            try
-            {
-                window.Show();
-                Pump();
-
-                check(Assert.IsType<TextBox>(view.FindName("layerNameFilterBox")), legend);
-            }
-            finally
-            {
-                window.Close();
-            }
-        });
+        LegendViewHost.Run(
+            () => new MapLegendView { LegendViewModel = legend },
+            view => check(Assert.IsType<TextBox>(view.FindName("layerNameFilterBox")), legend));
     }
-
-    private static void Pump() => Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
 }
