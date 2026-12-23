@@ -67,6 +67,43 @@ public class WebApiSaveTest
         return feature;
     }
 
+    private sealed class RefusingServer(string detail) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest)
+            {
+                Content = new StringContent(
+                    $$$"""{"success":false,"error":{"code":"SomeRule","resourceKey":"{{{detail}}}","parameters":[2,"a,b"]}}""", Encoding.UTF8, "application/json"),
+            });
+    }
+
+    [Fact]
+    public async Task ARefusalOfTheApplication_KeepsItsKeyAndParameters_AndTheChanges()
+    {
+        var source = new WebApiDataSource(new WebApiSourceParameter("http://layers.test/list", "http://layers.test/sync")
+        {
+            HttpClient = new HttpClient(new RefusingServer("app_some_rule")),
+        });
+
+        NewFeature(source, 250_000);
+
+        ServerRefusedException? raised = null;
+        source.SaveRefused += (_, refusal) => raised = refusal;
+
+        var thrown = await Assert.ThrowsAsync<ServerRefusedException>(() => source.SaveChangesAsync());
+
+        Assert.Same(raised, thrown);
+        Assert.Equal("app_some_rule", thrown.MessageResourceKey);
+        Assert.Equal(new[] { "2", "a,b" }, thrown.MessageResourceParameters!.Select(p => p.ToString()));
+        Assert.True(source.HasPendingChanges);
+    }
+
+    [Theory]
+    [InlineData("The server is busy.")]
+    [InlineData("Failed")]
+    [InlineData(null)]
+    public void APlainText_IsNotARefusalKey(string? detail) => Assert.Null(ServerRefusedException.TryCreate(detail, null));
+
     [Fact]
     public async Task WithNoSyncAddress_SaveSaysSo_AndTheChangesStay()
     {

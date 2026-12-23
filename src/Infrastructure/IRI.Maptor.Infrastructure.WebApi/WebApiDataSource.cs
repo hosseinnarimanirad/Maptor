@@ -242,6 +242,26 @@ public partial class WebApiDataSource : MemoryDataSource
     }
 
 
+    /// <summary>
+    /// The server refused a save for a reason of the application's own. Raised before SaveChangesAsync throws the same
+    /// exception; the changes are still pending, so a handler can point to the features the parameters name.
+    /// </summary>
+    public event EventHandler<ServerRefusedException>? SaveRefused;
+
+    /// <summary>The exception for a save the server did not accept: a versioning rule, the application's own reason, or the plain text.</summary>
+    protected Exception ToSaveException(IRI.Maptor.Core.Common.Services.ProblemDetails? error, string? message)
+    {
+        if (IRI.Maptor.Core.Versioning.VersioningApiErrors.ToException(error?.Title, error?.Detail, error?.Parameters) is { } versioningError)
+            return versioningError;
+
+        if (ServerRefusedException.TryCreate(error?.Detail, error?.Parameters) is not { } refusal)
+            return new Exception(message);
+
+        SaveRefused?.Invoke(this, refusal);
+
+        return refusal;
+    }
+
     private int _lastTemporaryId;
 
     /// <summary>
@@ -342,8 +362,7 @@ public partial class WebApiDataSource : MemoryDataSource
                 {
                     // Typed versioning errors (e.g. the D26 direct-sync gate) rethrow as
                     // DomainExceptions so the standard dialog path localizes them.
-                    throw IRI.Maptor.Core.Versioning.VersioningApiErrors.ToException(response.Error?.Title, response.Error?.Detail, response.Error?.Parameters)
-                        ?? new Exception(response.ErrorMessage);
+                    throw ToSaveException(response.Error, response.ErrorMessage);
                 }
             }
         }

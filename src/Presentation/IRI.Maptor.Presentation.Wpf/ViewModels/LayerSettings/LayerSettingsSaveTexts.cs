@@ -1,7 +1,7 @@
 using System;
 
 using IRI.Maptor.Core.Common.Exceptions;
-using IRI.Maptor.Presentation.Core.Localization;
+using IRI.Maptor.Extensions;
 
 namespace IRI.Maptor.Presentation.Wpf.ViewModels.LayerSettings;
 
@@ -15,9 +15,8 @@ public static class LayerSettingsSaveTexts
     /// </summary>
     public static string FailureReason(Exception exception)
     {
-        return exception is DomainException { MessageResourceKey: var key } &&
-               key is not ("message_error_domainException" or "message_error_unknown")
-            ? LocalizationManager.Instance[key]
+        return exception is DomainException { MessageResourceKey: not ("message_error_domainException" or "message_error_unknown") } known
+            ? known.GetLocalizedMessage()
             : exception.Message;
     }
 }
