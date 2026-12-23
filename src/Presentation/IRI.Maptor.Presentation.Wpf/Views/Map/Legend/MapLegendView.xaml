@@ -375,7 +375,9 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <TextBox Grid.Column="0"  
+                <!--Delay is for typing only: an emptied box (the X button) filters at once, see the handler-->
+                <TextBox Grid.Column="0" x:Name="layerNameFilterBox"
+                      TextChanged="layerNameFilterBox_TextChanged"
                       Text="{Binding ElementName=root, Path=LegendViewModel.LayerNameFilterText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=300}" 
                       mahApp:TextBoxHelper.Watermark="{Binding [legend_filter_searchLayerWatermark], Source={StaticResource Localization}}" 
                       mahApp:TextBoxHelper.ClearTextButton="True"
@@ -544,11 +546,14 @@
         </Border>
         <!--row 1 held a dashed accent line under the tools; the band's own bottom rule replaces it-->
 
+        <!--CacheLength 0: a row is costly to build, and every filter change builds the rows again; the default
+            cache also builds a page of rows out of sight, as many as are in view-->
         <TreeView Grid.Row="2"
                   ItemsSource="{Binding Source={StaticResource collectionViewSource}}"
                   ItemTemplate="{StaticResource legendTemplate}"
                   VirtualizingPanel.IsVirtualizing="True"
-                  VirtualizingPanel.VirtualizationMode="Recycling">
+                  VirtualizingPanel.VirtualizationMode="Recycling"
+                  VirtualizingPanel.CacheLength="0">
             <!--<TreeView.Resources>
                 <Style TargetType="TreeViewItem" BasedOn="{StaticResource {x:Type TreeViewItem}}">
                     <Setter Property="HorizontalContentAlignment" Value="Left" />

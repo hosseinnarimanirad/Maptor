@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Threading;
 using System.Collections.ObjectModel;
@@ -142,6 +143,14 @@ public partial class MapLegendView : NotifiableUserControl
     //}
     //public static readonly DependencyProperty LayersProperty =
     //    DependencyProperty.Register(nameof(Layers), typeof(ObservableCollection<ILayer>), typeof(MapLegendView), new PropertyMetadata(null));
+
+
+    // the binding's delay saves a filter run per key typed; there is nothing to wait for once the box is empty
+    private void layerNameFilterBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (sender is TextBox { Text.Length: 0 } box)
+            box.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+    }
 
 
     private void CollectionViewSource_Filter(object sender, FilterEventArgs e)
