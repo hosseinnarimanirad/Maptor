@@ -75,7 +75,11 @@ public class LegendViewModel : Notifier
         (SelectedDataSourceKindCount > 0 && SelectedDataSourceKindCount < (_dataSourceKindFilterItems?.Count ?? 0));
 
 
+    /// <summary>Set by the view: builds the whole list again.</summary>
     public Func<Task>? RequestRefreshView { get; set; }
+
+    /// <summary>Set by the view: applies the filters again, and builds the list again only if they list other layers now.</summary>
+    public Func<Task>? RequestApplyFilter { get; set; }
 
     public Action? RequestNotifyFilterChanged { get; set; }
 
@@ -108,7 +112,7 @@ public class LegendViewModel : Notifier
 
     private void InvalidateFilterCache()
     {
-        RequestRefreshView?.Invoke(); 
+        RequestApplyFilter?.Invoke();
     }
 
     public bool IsFilterPassedCached(ILayer layer)
@@ -164,6 +168,9 @@ public class LegendViewModel : Notifier
         RaisePropertyChanged(nameof(HiddenDataSourceKindCount));
         RaisePropertyChanged(nameof(IsDataSourceKindFilterActive));
         RaisePropertyChanged(nameof(HasActiveFilter));
+
+        // the groups filter their own layers through a binding to this list, and the list itself never changes
+        RaisePropertyChanged(nameof(DataSourceKindFilterItems));
     }
 
     private void DataSourceKindFilterItem_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)

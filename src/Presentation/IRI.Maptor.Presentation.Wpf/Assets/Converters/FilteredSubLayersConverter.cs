@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Data;
+using IRI.Maptor.Presentation.Wpf.Helpers;
 using IRI.Maptor.Presentation.Wpf.Models.Legend;
 using IRI.Maptor.Presentation.Core.Layers;
 using IRI.Maptor.Core.Common.Enums;
@@ -36,21 +37,25 @@ public class FilteredSubLayersConverter : IMultiValueConverter
 
         var view = GetSortedView(layers);
 
-        // assigning Filter refreshes the view by itself; a second Refresh() was a second pass
-        // over the group's items on every key typed in the legend's filter box
-        if (!hasNameFilter && !hasKindFilter)
+        // assigning Filter refreshes the view, and the group's rows are then built again. So a view gets its filter
+        // once, only what the filter looks for changes, and the view is refreshed when that changes its items
+        if (view.Filter?.Target is not SubLayerFilter filter)
         {
-            if (view.Filter is not null)
-                view.Filter = null;
+            filter = new SubLayerFilter();
+
+            Set(filter);
+
+            view.Filter = filter.Passes;
         }
         else
         {
-            view.Filter = obj =>
-            {
-                if (obj is not ILayer layer) return false;
-                return FilterPredicate(layer, filterText!, allowedKinds, hasNameFilter, hasKindFilter);
-            };
+            Set(filter);
+
+            view.RefreshIfFilterResultChanged(filter.Passes);
         }
+
+        void Set(SubLayerFilter f)
+            => f.Condition = layer => FilterPredicate(layer, filterText!, allowedKinds, hasNameFilter, hasKindFilter);
 
         // always the view, never the bare collection: a target that switches between the two is
         // a new ItemsSource, and the group's sub-tree is generated again from scratch
@@ -91,6 +96,14 @@ public class FilteredSubLayersConverter : IMultiValueConverter
         }
 
         return view;
+    }
+
+    /// <summary>The filter a group's view keeps; <see cref="Condition"/> is what the legend's filter asks for now.</summary>
+    private sealed class SubLayerFilter
+    {
+        public Predicate<ILayer> Condition { get; set; } = _ => true;
+
+        public bool Passes(object item) => item is ILayer layer && Condition(layer);
     }
 
     private static bool FilterPredicate(ILayer layer, string filterText, List<DataSourceKind> allowedKinds, bool hasNameFilter, bool hasKindFilter)

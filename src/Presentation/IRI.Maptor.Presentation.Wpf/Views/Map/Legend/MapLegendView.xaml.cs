@@ -5,6 +5,7 @@ using System.Windows.Threading;
 using System.Collections.ObjectModel;
 
 using IRI.Maptor.Extensions;
+using IRI.Maptor.Presentation.Wpf.Helpers;
 using IRI.Maptor.Presentation.Wpf.ViewModels.Map;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Core.Layers;
@@ -49,6 +50,10 @@ public partial class MapLegendView : NotifiableUserControl
                                                 await control.Dispatcher.InvokeAsync(() => cvs.View.Refresh(), DispatcherPriority.Normal);
                                             }
                                         };
+
+                                        obj.RequestApplyFilter = async () => await control.Dispatcher.InvokeAsync(
+                                            () => (control.Resources["collectionViewSource"] as CollectionViewSource)?.View?.RefreshIfFilterResultChanged(control.PassesFilter),
+                                            DispatcherPriority.Normal);
 
                                         // The filter rejects every layer while LegendViewModel is null. When the layers
                                         // are added in the same turn as the DataContext, the view is built before this
@@ -153,45 +158,23 @@ public partial class MapLegendView : NotifiableUserControl
     }
 
 
-    private void CollectionViewSource_Filter(object sender, FilterEventArgs e)
+    private void CollectionViewSource_Filter(object sender, FilterEventArgs e) => e.Accepted = PassesFilter(e.Item);
+
+    private bool PassesFilter(object item)
     {
-        var item = e.Item as ILayer;
+        if (item is not ILayer layer || LegendViewModel is null)
+            return false;
 
-        if (item is null)
-        {
-            e.Accepted = false;
-            return;
-        }
-         
-        if (string.IsNullOrWhiteSpace(this.TocGroup) ||
-            !this.TocGroup.EqualsIgnoreCase(item.TocGroup))
-        {
-            e.Accepted = false;
-            return;
-        }
+        if (string.IsNullOrWhiteSpace(this.TocGroup) || !this.TocGroup.EqualsIgnoreCase(layer.TocGroup))
+            return false;
 
-        var passesTypeFilter = /*item.ShowInToc && (*/
-            (ShowVectorLayers && item.Type == LayerType.VectorLayer) ||
-            (ShowRasterLayers && item.Type == LayerType.Raster) ||
-            (ShowRasterLayers && item.Type == LayerType.ImagePyramid) ||
-            item.Type == LayerType.GroupLayer
-            //)
-            ;
+        var passesTypeFilter =
+            (ShowVectorLayers && layer.Type == LayerType.VectorLayer) ||
+            (ShowRasterLayers && layer.Type == LayerType.Raster) ||
+            (ShowRasterLayers && layer.Type == LayerType.ImagePyramid) ||
+            layer.Type == LayerType.GroupLayer;
 
-        if (!passesTypeFilter)
-        {
-            e.Accepted = false;
-            return;
-        }
-
-        if (LegendViewModel is null)
-        {
-            e.Accepted = false;
-            return;
-        }
-
-        e.Accepted = LegendViewModel.IsFilterPassedCached(item);
-         
+        return passesTypeFilter && LegendViewModel.IsFilterPassedCached(layer);
     }
 
     //private static bool IsDataSourceKindAllowed(ILayer layer, List<DataSourceKind> allowedKinds)
