@@ -40,6 +40,9 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 {
     private const double WebMercatorHalfWorld = 20037508.342789244;
 
+    /// <summary>Metres: a box edge this close to a tile's edge is on it. The edges are sums of large numbers, so they are rounded.</summary>
+    private const double TileEdgeTolerance = 1e-6;
+
     /// <summary>The deepest tile level a fetch uses; smaller requests (identify) reuse a tile of this level or above.</summary>
     private const int MaxLiveZoom = 20;
 
@@ -1315,7 +1318,8 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
     /// <summary>The level whose tile is at least as large as the box, so a box is covered by at most 2 × 2 tiles.</summary>
     private static int ChooseZoom(BoundingBox box)
     {
-        var span = Math.Max(box.Width, box.Height);
+        // a box of exactly one tile is that tile's level, also when rounding made it a hair larger
+        var span = Math.Max(box.Width, box.Height) - TileEdgeTolerance;
 
         if (!(span > 0))
             return MaxLiveZoom;
@@ -1332,8 +1336,8 @@ public partial class WebApiDataSource : IServerQueryableVectorDataSource
 
         // Half-open: a box's max edges are exclusive, so a box that is exactly one tile (as the renderer
         // asks) is that one tile, not also the three neighbours whose edges it touches.
-        int First(double offset) => Math.Clamp((int)Math.Floor(offset / size), 0, count - 1);
-        int Last(double offset, int first) => Math.Clamp(Math.Max((int)Math.Ceiling(offset / size) - 1, first), 0, count - 1);
+        int First(double offset) => Math.Clamp((int)Math.Floor((offset + TileEdgeTolerance) / size), 0, count - 1);
+        int Last(double offset, int first) => Math.Clamp(Math.Max((int)Math.Ceiling((offset - TileEdgeTolerance) / size) - 1, first), 0, count - 1);
 
         var firstColumn = First(box.XMin + WebMercatorHalfWorld);
         var lastColumn = Last(box.XMax + WebMercatorHalfWorld, firstColumn);

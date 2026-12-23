@@ -160,6 +160,37 @@ public class WebApiLiveTrimTest
 
     private static HashSet<int> HeldIds(WebApiDataSource source) => source.GetLoadedFeatures().GetAllFeatures().Select(f => f.Id).ToHashSet();
 
+    /// <summary>
+    /// The renderer asks tile by tile; the edges of a tile are rounded, so its box can be a hair larger than the tile.
+    /// It is still that one tile, not one of the level above (four times as large) and not a neighbour as well.
+    /// </summary>
+    [Fact]
+    public async Task ABoxOfOneTile_AsksForThatTileOnly()
+    {
+        const double half = 20037508.342789244;
+
+        for (int zoom = 8; zoom <= 20; zoom++)
+        {
+            var (source, server) = await CreateAsync(rows: 0, maxLiveFeatures: 0);
+
+            var count = 1 << zoom;
+            var size = 2 * half / count;
+
+            for (int i = 0; i < 40; i++)
+            {
+                // across France, one tile after the other
+                int x = (int)((half + 100_000) / size) + i, y = (int)((half - 6_250_000) / size) + i % 3;
+
+                await source.GetAsFeatureSetAsync(MapScale, new BoundingBox(x * size - half, half - (y + 1) * size, (x + 1) * size - half, half - y * size));
+            }
+
+            var asked = server.BoxWidthsSoFar();
+
+            Assert.True(asked.Count == 40, $"zoom {zoom}: {asked.Count} tiles asked for 40");
+            Assert.All(asked, width => Assert.Equal(360d / count, width, tolerance: 1e-9));
+        }
+    }
+
     [Fact]
     public async Task WithoutALimit_EverythingFetchedStays()
     {
