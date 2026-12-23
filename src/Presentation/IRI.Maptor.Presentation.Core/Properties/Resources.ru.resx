@@ -5899,4 +5899,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>Время</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>Объектов: около {0:N0}</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>Это большой слой. Рекомендуется загружать по видимой области (Live): карта открывается быстрее и занимает меньше памяти.</value>
+  </data>
 </root>

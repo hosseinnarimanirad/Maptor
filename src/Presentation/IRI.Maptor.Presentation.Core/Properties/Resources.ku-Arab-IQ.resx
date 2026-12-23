@@ -5899,4 +5899,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>کات</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>نزیکەی {0:N0} تایبەتمەندی</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>ئەمە چینێکی گەورەیە. بارکردن بەپێی دیمەنی نەخشە (Live) پێشنیار دەکرێت: نەخشە خێراتر دەکرێتەوە و بیرگەی کەمتر بەکاردەهێنێت.</value>
+  </data>
 </root>

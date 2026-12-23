@@ -5899,4 +5899,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>Vaxt</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>Təxminən {0:N0} obyekt</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>Bu, böyük laydır. Xəritə görünüşünə görə yükləmə (Live) tövsiyə olunur: xəritə daha tez açılır və daha az yaddaş işlədir.</value>
+  </data>
 </root>

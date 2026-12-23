@@ -5958,4 +5958,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>زمان</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>حدود {0:N0} عارضه</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>این لایه بزرگ است. بارگذاری برخط (Live) پیشنهاد می‌شود: نقشه زودتر باز می‌شود و حافظهٔ کمتری مصرف می‌کند.</value>
+  </data>
 </root>

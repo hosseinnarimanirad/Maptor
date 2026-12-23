@@ -5899,4 +5899,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>Tempo</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>Cerca de {0:N0} feições</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>Esta camada é grande. Recomenda-se carregar conforme a vista do mapa (Live): o mapa abre mais depressa e usa menos memória.</value>
+  </data>
 </root>

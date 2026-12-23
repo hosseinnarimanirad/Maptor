@@ -6050,4 +6050,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>Time</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>About {0:N0} features</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>This is a large layer. Load by map view (Live) is recommended: the map opens faster and uses less memory.</value>
+  </data>
 </root>

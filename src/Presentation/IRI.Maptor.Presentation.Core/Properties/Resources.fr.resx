@@ -5899,4 +5899,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>Délai</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>Environ {0:N0} entités</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>Cette couche est volumineuse. Le chargement selon la vue de la carte (Live) est recommandé : la carte s'ouvre plus vite et utilise moins de mémoire.</value>
+  </data>
 </root>

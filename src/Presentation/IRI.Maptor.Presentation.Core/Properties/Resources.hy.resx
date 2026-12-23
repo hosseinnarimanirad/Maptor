@@ -5899,4 +5899,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>Ժամանակ</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>Մոտ {0:N0} օբյեկտ</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>Սա մեծ շերտ է։ Խորհուրդ է տրվում բեռնել ըստ քարտեզի տեսքի (Live). քարտեզն ավելի արագ է բացվում և քիչ հիշողություն է օգտագործում։</value>
+  </data>
 </root>

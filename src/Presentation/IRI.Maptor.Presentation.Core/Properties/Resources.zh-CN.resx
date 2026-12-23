@@ -5899,4 +5899,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>时间</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>约 {0:N0} 个要素</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>这是一个大图层。建议按地图视图加载（Live）：地图打开更快，占用内存更少。</value>
+  </data>
 </root>

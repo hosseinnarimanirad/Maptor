@@ -5899,4 +5899,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>Tiempo</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>Unas {0:N0} entidades</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>Es una capa grande. Se recomienda cargar según la vista del mapa (Live): el mapa se abre más rápido y usa menos memoria.</value>
+  </data>
 </root>

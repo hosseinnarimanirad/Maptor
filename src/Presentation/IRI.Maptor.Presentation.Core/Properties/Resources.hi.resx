@@ -5899,4 +5899,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>समय</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>लगभग {0:N0} फ़ीचर</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>यह एक बड़ी परत है। मानचित्र दृश्य के अनुसार लोड करना (Live) सुझाया जाता है: मानचित्र जल्दी खुलता है और कम मेमोरी लेता है।</value>
+  </data>
 </root>

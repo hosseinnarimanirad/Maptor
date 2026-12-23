@@ -112,7 +112,13 @@ public static class LayerSettingAdmin
     /// </summary>
     public const int FirstCreatedGroupId = 900_000;
 
-    public static LayerSettingAdminDto ToAdminDto(ILayerSettingRecord row, List<string>? fieldNames) => new()
+    /// <summary>
+    /// Above this many features the admin window recommends <see cref="LayerLoadMode.Live"/>. Only advice: the
+    /// administrator chooses the mode, and a layer never changes it by itself.
+    /// </summary>
+    public const int LiveRecommendedAbove = 50_000;
+
+    public static LayerSettingAdminDto ToAdminDto(ILayerSettingRecord row, List<string>? fieldNames, long? featureCount = null) => new()
     {
         Id = row.Id,
         IsGroupLayer = row.IsGroupLayer,
@@ -121,6 +127,7 @@ public static class LayerSettingAdmin
         TableName = row.TableName,
         ServiceUrl = row.ServiceUrl,
         FieldNames = fieldNames,
+        FeatureCount = featureCount,
         Title = row.Title,
         IsActive = row.IsActive,
         IsLayerOn = row.IsLayerOn,

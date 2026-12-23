@@ -39,6 +39,9 @@ public class LayerSettingAdminDto : LayerSettingUpdateDto
 
     /// <summary>The attribute names of the layer's features (the label column choices); null for groups or an unknown table.</summary>
     public List<string>? FieldNames { get; set; }
+
+    /// <summary>Read-only: about how many features the layer has (the database's own estimate); null when unknown.</summary>
+    public long? FeatureCount { get; set; }
 }
 
 /// <summary>

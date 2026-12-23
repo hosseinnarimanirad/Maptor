@@ -9511,6 +9511,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to About {0:N0} features.
+        /// </summary>
+        public static string serverLayerSettings_featureCount {
+            get {
+                return ResourceManager.GetString("serverLayerSettings_featureCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Active.
         /// </summary>
         public static string serverLayerSettings_field_active {
@@ -9741,6 +9750,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         public static string serverLayerSettings_hint_dragDrop {
             get {
                 return ResourceManager.GetString("serverLayerSettings_hint_dragDrop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is a large layer. Load by map view (Live) is recommended: the map opens faster and uses less memory..
+        /// </summary>
+        public static string serverLayerSettings_hint_liveRecommended {
+            get {
+                return ResourceManager.GetString("serverLayerSettings_hint_liveRecommended", resourceCulture);
             }
         }
         

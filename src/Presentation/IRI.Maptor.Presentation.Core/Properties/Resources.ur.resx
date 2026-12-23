@@ -5899,4 +5899,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>وقت</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>تقریباً {0:N0} فیچرز</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>یہ ایک بڑی پرت ہے۔ نقشے کے منظر کے مطابق لوڈ کرنا (Live) تجویز کیا جاتا ہے: نقشہ جلدی کھلتا ہے اور کم میموری استعمال کرتا ہے۔</value>
+  </data>
 </root>

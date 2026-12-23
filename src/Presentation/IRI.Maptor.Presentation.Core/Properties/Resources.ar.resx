@@ -5899,4 +5899,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>الوقت</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>حوالي {0:N0} معلم</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>هذه طبقة كبيرة. يوصى بالتحميل حسب عرض الخريطة (Live): تفتح الخريطة أسرع وتستهلك ذاكرة أقل.</value>
+  </data>
 </root>

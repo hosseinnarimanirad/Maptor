@@ -853,6 +853,7 @@ public class ServerLayerSettingsViewModel : Notifier
             TableName = item.TableName,
             ServiceUrl = item.ServiceUrl,
             FieldNames = item.FieldNames.ToList(),
+            FeatureCount = item.FeatureCount,
             Title = edit.Title,
             IsActive = edit.IsActive,
             IsLayerOn = edit.IsLayerOn,

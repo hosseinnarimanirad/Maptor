@@ -5899,4 +5899,10 @@
   <data name="versioning_report_groupTime" xml:space="preserve">
     <value>Süre</value>
   </data>
+  <data name="serverLayerSettings_featureCount" xml:space="preserve">
+    <value>Yaklaşık {0:N0} detay</value>
+  </data>
+  <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
+    <value>Bu büyük bir katman. Harita görünümüne göre yükleme (Live) önerilir: harita daha hızlı açılır ve daha az bellek kullanır.</value>
+  </data>
 </root>

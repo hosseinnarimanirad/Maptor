@@ -980,6 +980,22 @@
                                      Visibility="{Binding IsLayer, Converter={StaticResource boolToVisibilityConverter}}">
                                 <ScrollViewer Style="{StaticResource tabScroll}">
                                     <StackPanel>
+                                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}" Margin="4,0,4,6"
+                                                   AutomationProperties.AutomationId="layerFeatureCount"
+                                                   Text="{Binding FeatureCountText}"
+                                                   Visibility="{Binding HasFeatureCount, Converter={StaticResource boolToVisibilityConverter}}"/>
+                                        <Border Style="{StaticResource IRI.Maptor.Styles.Border.Banner.Accent}" Margin="0,0,0,6"
+                                                AutomationProperties.AutomationId="layerLiveRecommended"
+                                                Visibility="{Binding IsLiveRecommended, Converter={StaticResource boolToVisibilityConverter}}">
+                                            <DockPanel>
+                                                <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="InformationOutline" Margin="0,0,8,0" VerticalAlignment="Top"
+                                                                            Width="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
+                                                                            Height="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
+                                                                            Foreground="{DynamicResource MahApps.Brushes.Accent}"/>
+                                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}" TextWrapping="Wrap"
+                                                           Text="{Binding [serverLayerSettings_hint_liveRecommended], Source={StaticResource Localization}}"/>
+                                            </DockPanel>
+                                        </Border>
                                         <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
                                             <StackPanel>
                                                 <RadioButton Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form}" GroupName="loadMode" IsChecked="{Binding IsCacheMode}" VerticalContentAlignment="Top">

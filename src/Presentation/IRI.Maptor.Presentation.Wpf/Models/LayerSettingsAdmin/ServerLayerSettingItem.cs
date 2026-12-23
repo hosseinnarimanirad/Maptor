@@ -80,6 +80,16 @@ public class ServerLayerSettingItem : Notifier, INotifyDataErrorInfo
     /// <summary>False: the label column is typed in instead of picked from a list.</summary>
     public bool HasFieldList => _original.FieldNames is { Count: > 0 };
 
+    /// <summary>About how many features the layer has; null when the server does not know.</summary>
+    public long? FeatureCount => _original.FeatureCount;
+
+    public bool HasFeatureCount => IsLayer && FeatureCount is not null;
+
+    public string FeatureCountText => string.Format(CultureInfo.CurrentCulture, Localization["serverLayerSettings_featureCount"], FeatureCount);
+
+    /// <summary>A large layer that is not Live: the Loading tab advises Live. The choice stays the administrator's.</summary>
+    public bool IsLiveRecommended => IsLayer && IsCacheMode && FeatureCount > LayerSettingAdmin.LiveRecommendedAbove;
+
     public DateTime UpdatedAt => _original.UpdatedAt;
 
     public ServerLayerSettingItem? Parent { get; internal set; }
@@ -517,6 +527,7 @@ public class ServerLayerSettingItem : Notifier, INotifyDataErrorInfo
 
             RaisePropertyChanged(nameof(IsCacheMode));
             RaisePropertyChanged(nameof(IsLiveMode));
+            RaisePropertyChanged(nameof(IsLiveRecommended));
         }
     }
 
@@ -680,6 +691,9 @@ public class ServerLayerSettingItem : Notifier, INotifyDataErrorInfo
         RaisePropertyChanged(nameof(UpdatedAt));
         RaisePropertyChanged(nameof(FieldNames));
         RaisePropertyChanged(nameof(HasFieldList));
+        RaisePropertyChanged(nameof(FeatureCountText));
+        RaisePropertyChanged(nameof(HasFeatureCount));
+        RaisePropertyChanged(nameof(IsLiveRecommended));
     }
 
     /// <summary>
