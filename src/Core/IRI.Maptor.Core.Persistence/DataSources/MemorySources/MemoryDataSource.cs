@@ -101,6 +101,22 @@ public class MemoryDataSource : VectorDataSource, IEditableVectorDataSource
 
     protected void UpdateExtent() => WebMercatorExtent = _webMercatorFeatureSet.Extent;
 
+    // After one geometry changed. A feature that lay inside the extent and touched none of its sides held none of them,
+    // so the extent can only grow, by the new box. One that touched a side may have let go of it: the extent is then
+    // worked out again, a pass over every feature (0.3 s for 100,000).
+    private void UpdateExtent(BoundingBox? oldBox, BoundingBox newBox)
+    {
+        var extent = WebMercatorExtent;
+
+        var wasInside = oldBox is { } old && extent.IsValid() && newBox.IsValid() &&
+                        old.XMin > extent.XMin && old.YMin > extent.YMin && old.XMax < extent.XMax && old.YMax < extent.YMax;
+
+        if (wasInside)
+            WebMercatorExtent = extent.Add(newBox);
+        else
+            UpdateExtent();
+    }
+
 
 
     // Get as FeatureSet of Point
@@ -206,10 +222,12 @@ public class MemoryDataSource : VectorDataSource, IEditableVectorDataSource
 
     public virtual bool UpdateGeometry(Feature<Point> feature, Geometry<Point> newGeometry)
     {
+        var oldBox = feature?.TheGeometry?.GetBoundingBox();
+
         if (!_webMercatorFeatureSet.UpdateGeometry(feature, newGeometry))
             return false;
 
-        UpdateExtent();
+        UpdateExtent(oldBox, newGeometry.GetBoundingBox());
 
         UpdateHasPendingChanges();
         return true;
