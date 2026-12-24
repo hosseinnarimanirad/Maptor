@@ -123,6 +123,66 @@ public class EditMenuFilterTest
         return shown;
     }
 
+    private static EditMenu MenuOnAVertexOfALine(Func<MapCapability, bool>? capabilities, EditMenuKind kind)
+    {
+        var options = EditableFeatureLayerOptions.CreateDefaultForEditing(true, true);
+
+        options.EditMenuKind = kind;
+
+        var line = Geometry<Point>.Create(new List<Point> { new(0, 0), new(100, 0), new(100, 100) }, GeometryType.LineString, SridHelper.WebMercator);
+
+        var layer = new EditableFeatureLayer("edit", line, Transform.Identity, d => d, (_, _) => { }, options)
+        {
+            PieceOwnerId = "57",
+            CanSplit = true,
+            RequestEditSketch = (_, _) => { },
+            RequestHasCapability = capabilities,
+        };
+
+        layer.GetPath(Transform.Identity);
+
+        EditMenu? shown = null;
+
+        layer.RequestEditMenu = (menu, _) => shown = menu;
+
+        var register = typeof(EditableFeatureLayer).GetMethod("RegisterMapOptionsForVertices", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+
+        var middle = layer.GetVertices().Items.Single(v => v.X == 100 && v.Y == 0);
+
+        register.Invoke(layer, new object[] { new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Right), new Point(middle.X, middle.Y), middle });
+
+        return shown!;
+    }
+
+    // the name of the delete action is its text, in the language of the run
+    private static string[] Ids(IEnumerable<EditMenuItem> items) => items.Select(i => i.IsDanger ? "delete" : i.Id).ToArray();
+
+    [Fact]
+    public void TheRingOfALineVertex_HasTheSplitsUnderMore_AndTheListHasThemAsLines() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        var ring = MenuOnAVertexOfALine(_ => true, EditMenuKind.Ring).Items;
+
+        // no room for the coordinates beside delete, reshape, move, rotate and "More": they are under "More" too
+        Assert.Equal(new[] { "delete", "edit.reshape", "edit.move", "edit.rotate", "edit.vertex.more" }, Ids(ring));
+        Assert.Equal(new[] { "edit.split.parts", "edit.split.features", "edit.coordinates.display", "edit.coordinates.copy" }, Ids(ring[^1].Children));
+        Assert.True(ring[^1].OpensOnClick);
+
+        var list = MenuOnAVertexOfALine(_ => true, EditMenuKind.List).Items;
+
+        Assert.Equal(new[] { "edit.split", "delete", "edit.reshape", "edit.move", "edit.rotate", "edit.coordinates.display", "edit.coordinates.copy" }, Ids(list));
+        Assert.True(list[^2].StartsGroup);
+    });
+
+    [Theory]
+    [InlineData(EditMenuKind.Ring)]
+    [InlineData(EditMenuKind.List)]
+    public void TheMenuOfALineVertex_HasNoSplit_WhereTheAdvancedToolsAreNotOffered(EditMenuKind kind) => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        var simple = MenuOnAVertexOfALine(c => c != MapCapability.AdvancedEditTools, kind).Items;
+
+        Assert.Equal(new[] { "delete", "edit.move", "edit.coordinates.display", "edit.coordinates.copy" }, Ids(simple));
+    });
+
     [Theory]
     [InlineData(EditMenuKind.Ring)]
     [InlineData(EditMenuKind.List)]

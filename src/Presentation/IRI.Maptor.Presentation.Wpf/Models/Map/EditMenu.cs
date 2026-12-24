@@ -74,6 +74,12 @@ public sealed class EditMenuItem
     /// </summary>
     public bool IsAdvanced { get; init; }
 
+    /// <summary>
+    /// On the ring the action is two clicks away, in the group "More" (a group so marked gives its actions to it);
+    /// the list shows it as any other. For what is used less and changes the parts of the geometry.
+    /// </summary>
+    public bool IsUnderMore { get; init; }
+
     /// <summary>The same group with other actions in it.</summary>
     public EditMenuItem WithChildren(IReadOnlyList<EditMenuItem> children)
         => new(Text, Icon, children)
@@ -85,6 +91,7 @@ public sealed class EditMenuItem
             Slot = Slot,
             OpensOnClick = OpensOnClick,
             IsAdvanced = IsAdvanced,
+            IsUnderMore = IsUnderMore,
         };
 }
 

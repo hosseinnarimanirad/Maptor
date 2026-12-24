@@ -57,13 +57,11 @@ public partial class EditableFeatureLayer
 
     /// <summary>
     /// The menu of a vertex: what an end of a line has ("continue line", "extend to edge" when the end, carried
-    /// straight on, meets an edge), what a vertex between two others has ("position on line" when it lies on the
-    /// straight line between them, "split here" in an edit that may split), "join here" where two parts meet, then
-    /// delete and the coordinates. On the ring what is safe or undone by Ctrl+Z is one click (continue line, extend to
-    /// edge, delete, show and copy coordinates, and on a polygon's corner cut and reshape, which change nothing until
-    /// their line is finished); what changes the parts of a line and is used less is under "More", a group that
-    /// opens on a click: the splits, join here and position on line. Finish and Cancel are not offered: the sketch bar
-    /// and the keys end the edit.
+    /// straight on, meets an edge), what a vertex between two others has ("split here" in an edit that may split,
+    /// "position on line" when it lies on the straight line between them), "join here" where two parts meet, then
+    /// delete, cut and reshape, move and rotate, and the coordinates. This method only says what can be done at the
+    /// vertex; <see cref="Arranged"/> puts it on the ring or in the list. Finish and Cancel are not offered on the
+    /// ring: the sketch bar and the keys end the edit.
     /// </summary>
     private void RegisterMapOptionsForVertices(MouseButtonEventArgs e, IPoint point, Locateable locateable)
     {
@@ -76,28 +74,20 @@ public partial class EditableFeatureLayer
         if (isLineEnd && RequestContinueLine is { } continueLine)
             items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_continueLine, Icon(PackIconMaterialKind.VectorPolylinePlus), () => continueLine(locateable)) { Priority = ActionPriority });
 
-        // where two parts meet end to end: join them (on the ring, under "More")
-        var join = CanJoinAt(locateable)
-            ? new EditMenuItem(Texts.mapPanel_edit_joinHere, EditIcons.JoinHere, () => TryJoinAt(locateable)) { Id = "edit.join.here", Priority = ActionPriority + 1, IsAdvanced = true }
-            : null;
-
-        if (join is not null && !IsRingMenu)
-            items.Add(join);
-
         if (extension is not null)
             items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_extendToEdge, Icon(PackIconMaterialKind.RayStartArrow), () => TryExtendToEdge(locateable, extension)) { Priority = ActionPriority, IsAdvanced = true });
 
-        var positionOnLine = !isLineEnd && IsOnStraightLine(locateable) && RequestPositionOnLine is { } position
-            ? new EditMenuItem(Texts.mapPanel_currentPoint_positionOnLine, Icon(PackIconMaterialKind.Ruler), () => position(locateable)) { Id = "edit.position.line", Priority = ActionPriority, IsAdvanced = true }
-            : null;
+        // what changes the parts of the line and is used less (the splits, join here, position on line): two clicks
+        // on the ring, under "More"
+        if (!isLineEnd && CanSplitAt(locateable))
+            items.Add(SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(locateable, intoFeatures)), underMore: true));
 
-        if (positionOnLine is not null && !IsRingMenu)
-            items.Add(positionOnLine);
+        // where two parts meet end to end: join them
+        if (CanJoinAt(locateable))
+            items.Add(new EditMenuItem(Texts.mapPanel_edit_joinHere, EditIcons.JoinHere, () => TryJoinAt(locateable)) { Id = "edit.join.here", Priority = ActionPriority + 1, IsAdvanced = true, IsUnderMore = true });
 
-        var canSplit = !isLineEnd && CanSplitAt(locateable);
-
-        if (canSplit && !IsRingMenu)
-            items.Add(SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(locateable, intoFeatures))));
+        if (!isLineEnd && IsOnStraightLine(locateable) && RequestPositionOnLine is { } position)
+            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_positionOnLine, Icon(PackIconMaterialKind.Ruler), () => position(locateable)) { Id = "edit.position.line", Priority = ActionPriority, IsAdvanced = true, IsUnderMore = true });
 
         // a vertex selected together with others: Delete is for all of them
         var deletesSelection = IsInSelection(locateable) && SelectedVertexCount > 1;
@@ -130,63 +120,16 @@ public partial class EditableFeatureLayer
             items.Add(RotateItem(here));
         }
 
-        items = Offered(items);
-
-        var display = new EditMenuItem(Texts.mapPanel_currentPoint_displayCoordinate, Icon(PackIconMaterialKind.AxisArrowInfo), () => ToggleCoordinateLabel(point, locateable)) { Id = "edit.coordinates.display" };
-
-        var copy = new EditMenuItem(Texts.mapPanel_currentPoint_copyCoordinate, Icon(PackIconMaterialKind.ContentCopy), () => CopyCoordinate(point)) { Id = "edit.coordinates.copy" };
-
-        if (IsRingMenu)
+        // in the list a divider stands above them
+        var coordinates = new[]
         {
-            var coordinates = new[]
-            {
-                new EditMenuItem(display.Text, display.Icon, display.Run!) { Id = display.Id, Priority = CoordinatesPriority },
-                new EditMenuItem(copy.Text, copy.Icon, copy.Run!) { Id = copy.Id, Priority = CoordinatesPriority },
-            };
-
-            // two clicks for what changes the parts of the line and is used less: the splits, join, position on line
-            var more = new List<EditMenuItem>();
-
-            if (canSplit)
-                more.AddRange(SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(locateable, intoFeatures))).Children);
-
-            if (join is not null)
-                more.Add(join);
-
-            if (positionOnLine is not null)
-                more.Add(positionOnLine);
-
-            // before the room is counted: what is not offered takes no place
-            more = Offered(more);
-
-            // The coordinates have buttons of their own while the ring has room for all. When it has not (move and
-            // rotate took two places), they go under "More" with the rest, so the ring keeps one "More" and never
-            // puts that group into a second list of what did not fit.
-            if (items.Count + coordinates.Length + (more.Count > 0 ? 1 : 0) <= RingMenuLayout.SlotCount)
-                items.AddRange(coordinates);
-            else
-                more.AddRange(coordinates);
-
-            if (more.Count > 0)
-            {
-                items.Add(new EditMenuItem(Texts.mapPanel_edit_more, Icon(PackIconMaterialKind.DotsHorizontal), more)
-                {
-                    Id = "edit.vertex.more",
-                    OpensOnClick = true,
-                    Priority = MorePriority,
-                    Slot = RingSlot.Right,
-                });
-            }
-        }
-        else
-        {
-            items.Add(new EditMenuItem(display.Text, display.Icon, display.Run!) { StartsGroup = true });
-            items.Add(copy);
-        }
+            new EditMenuItem(Texts.mapPanel_currentPoint_displayCoordinate, Icon(PackIconMaterialKind.AxisArrowInfo), () => ToggleCoordinateLabel(point, locateable)) { Id = "edit.coordinates.display", Priority = CoordinatesPriority, StartsGroup = !IsRingMenu },
+            new EditMenuItem(Texts.mapPanel_currentPoint_copyCoordinate, Icon(PackIconMaterialKind.ContentCopy), () => CopyCoordinate(point)) { Id = "edit.coordinates.copy", Priority = CoordinatesPriority },
+        };
 
         // a sketch is ended by its own keys and clicks, not from here; the ring is not for ending an edit either.
         // The ring stands around the vertex, which shows the place itself.
-        ShowMenu(items, e, withFinish: !Options.IsNewDrawing && !IsRingMenu, anchor: new System.Windows.Point(point.X, point.Y), marksPlace: false);
+        ShowMenu(Arranged(items, coordinates, "edit.vertex.more"), e, withFinish: !Options.IsNewDrawing && !IsRingMenu, anchor: new System.Windows.Point(point.X, point.Y), marksPlace: false);
 
         // after the menu: showing it takes away what was shown for the one before
         if (extension is not null)
@@ -195,10 +138,10 @@ public partial class EditableFeatureLayer
 
     /// <summary>
     /// The menu of the edited geometry at <paramref name="mapPoint"/> (Web Mercator): when the point is on an edge
-    /// (within reach of the edge handle), "add point" there, "split here" in an edit that may split, and "trim to
-    /// edge" on a piece of a line that sticks out beyond an edge (<see cref="FindTrim"/>). The list also has Finish
-    /// and Cancel, and is shown away from an edge with only those; the ring has neither, so away from an edge it is
-    /// not shown.
+    /// (within reach of the edge handle), "add point" there, "split here" in an edit that may split, "trim to edge"
+    /// on a piece of a line that sticks out beyond an edge (<see cref="FindTrim"/>), cut and reshape, move and
+    /// rotate, the offsets, and "delete hole" on the edge of a hole. The list also has Finish and Cancel, and is
+    /// shown away from an edge with only those; the ring has neither, so away from an edge it is not shown.
     /// </summary>
     /// <returns>Whether a menu was asked for: when not, the map's own right-click options are for this click.</returns>
     public bool ShowEditOptions(MouseButtonEventArgs e, Point mapPoint)
@@ -243,33 +186,16 @@ public partial class EditableFeatureLayer
             }
 
             // a copy beside the line, or the part itself moved sideways (EditableFeatureLayer.Offset.cs): used less
-            // and it changes the parts, so on the ring it is two clicks, under More
+            // and it changes the parts, so on the ring it is two clicks, under "More"
             if (CanOffset)
             {
-                var offsets = new List<EditMenuItem>();
-
                 if (CanOffsetCopyIntoParts)
-                    offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopy, Icon(PackIconMaterialKind.ContentDuplicate), () => BeginEditSketch(EditSketchKind.OffsetCopy, edge.Point)) { Id = "edit.offset.copy", IsAdvanced = true });
+                    items.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopy, Icon(PackIconMaterialKind.ContentDuplicate), () => BeginEditSketch(EditSketchKind.OffsetCopy, edge.Point)) { Id = "edit.offset.copy", IsAdvanced = true, IsUnderMore = true });
 
                 if (CanOffsetCopyIntoFeatures)
-                    offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopyIntoFeatures, EditIcons.SplitIntoFeatures, () => BeginEditSketch(EditSketchKind.OffsetCopyIntoFeatures, edge.Point)) { Id = "edit.offset.copyFeature", IsAdvanced = true });
+                    items.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopyIntoFeatures, EditIcons.SplitIntoFeatures, () => BeginEditSketch(EditSketchKind.OffsetCopyIntoFeatures, edge.Point)) { Id = "edit.offset.copyFeature", IsAdvanced = true, IsUnderMore = true });
 
-                offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offset, Icon(PackIconMaterialKind.ArrowExpandHorizontal), () => BeginEditSketch(EditSketchKind.OffsetMove, edge.Point)) { Id = "edit.offset.move", IsAdvanced = true });
-
-                if (IsRingMenu)
-                {
-                    items.Add(new EditMenuItem(Texts.mapPanel_edit_more, Icon(PackIconMaterialKind.DotsHorizontal), offsets)
-                    {
-                        Id = "edit.edge.more",
-                        OpensOnClick = true,
-                        Priority = MorePriority,
-                        Slot = RingSlot.Right,
-                    });
-                }
-                else
-                {
-                    items.AddRange(offsets);
-                }
+                items.Add(new EditMenuItem(Texts.mapPanel_edit_offset, Icon(PackIconMaterialKind.ArrowExpandHorizontal), () => BeginEditSketch(EditSketchKind.OffsetMove, edge.Point)) { Id = "edit.offset.move", IsAdvanced = true, IsUnderMore = true });
             }
 
             // on the edge of a hole: take it away (the polygon is filled there)
@@ -285,7 +211,7 @@ public partial class EditableFeatureLayer
             }
         }
 
-        items = Offered(items);
+        items = Arranged(items, [], "edit.edge.more");
 
         if (IsRingMenu && items.Count == 0)
             return false;
@@ -299,6 +225,48 @@ public partial class EditableFeatureLayer
             RequestPreviewChange?.Invoke(trim.Removed, true);
 
         return true;
+    }
+
+    /// <summary>
+    /// The actions of a menu as its kind shows them, without those that are not offered. The list has every action
+    /// as a line of its own, the coordinates last. The ring has six places: an action marked
+    /// <see cref="EditMenuItem.IsUnderMore"/> goes into the one group "More" (a group so marked gives its actions),
+    /// which opens on a click, and so do the coordinates when the ring has no room for buttons of their own; the
+    /// ring then never puts "More" into a second list of what did not fit.
+    /// </summary>
+    private List<EditMenuItem> Arranged(List<EditMenuItem> items, IReadOnlyList<EditMenuItem> coordinates, string moreId)
+    {
+        // before the room is counted: what is not offered takes no place
+        items = Offered(items);
+
+        if (!IsRingMenu)
+        {
+            items.AddRange(coordinates);
+
+            return items;
+        }
+
+        var more = items.Where(i => i.IsUnderMore).SelectMany(i => i.HasChildren ? i.Children : new[] { i }).ToList();
+
+        items = items.Where(i => !i.IsUnderMore).ToList();
+
+        if (items.Count + coordinates.Count + (more.Count > 0 ? 1 : 0) <= RingMenuLayout.SlotCount)
+            items.AddRange(coordinates);
+        else
+            more.AddRange(coordinates);
+
+        if (more.Count > 0)
+        {
+            items.Add(new EditMenuItem(Texts.mapPanel_edit_more, Icon(PackIconMaterialKind.DotsHorizontal), more)
+            {
+                Id = moreId,
+                OpensOnClick = true,
+                Priority = MorePriority,
+                Slot = RingSlot.Right,
+            });
+        }
+
+        return items;
     }
 
     /// <summary>
@@ -323,8 +291,8 @@ public partial class EditableFeatureLayer
     }
 
     // "split here" groups the two ways to cut: the line stays one feature and gains a part, or its two sides become
-    // two features. On the ring a click runs the one used last (into parts at first).
-    private static EditMenuItem SplitItem(Action<bool> split)
+    // two features. On the ring a click runs the one used last (into parts at first); at a vertex the two are under "More".
+    private static EditMenuItem SplitItem(Action<bool> split, bool underMore = false)
         => new(Texts.mapPanel_edit_split, EditIcons.SplitHere, new[]
         {
             new EditMenuItem(Texts.mapPanel_edit_splitIntoParts, EditIcons.SplitIntoParts, () => split(false)) { Id = "edit.split.parts" },
@@ -334,6 +302,7 @@ public partial class EditableFeatureLayer
             Id = "edit.split",
             Priority = ActionPriority,
             IsAdvanced = true,
+            IsUnderMore = underMore,
         };
 
     // "cut polygon" groups its two ways, as "split here" does: the pieces stay parts of one feature, or become features
