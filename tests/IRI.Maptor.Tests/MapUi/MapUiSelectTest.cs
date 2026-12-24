@@ -39,8 +39,6 @@ public class MapUiSelectTest
     {
         host.ViewModel.SketchBar.Snapping.IsEnabled = false;
 
-        EditMenuDefaults.Session.Clear();
-
         var ring = Geometry<Point>.CreatePolygonRing(corners.Select(host.ToMap).ToList(), SridHelper.WebMercator);
 
         var polygon = Geometry<Point>.Create(new List<Geometry<Point>> { ring }, GeometryType.Polygon, SridHelper.WebMercator);

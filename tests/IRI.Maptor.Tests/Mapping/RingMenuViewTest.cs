@@ -9,28 +9,22 @@ using IRI.Maptor.Tests.Common;
 namespace IRI.Maptor.Tests.Mapping;
 
 /// <summary>
-/// The ring menu of an edit without the mouse: a click on a group runs its default and remembers the action used,
-/// a group with no default opens, "More" opens the list of what did not fit, and Back steps out.
+/// The ring menu of an edit without the mouse: a click on a group shows its actions and runs nothing,
+/// "More" opens the list of what did not fit, and Back steps out.
 /// </summary>
 [Collection(WpfCollection.Name)]
 public class RingMenuViewTest
 {
     private static readonly Size Map = new(800, 600);
 
-    private static (RingMenuView Ring, List<string> Ran, EditMenuDefaults Defaults) Make(params EditMenuItem[] items)
-    {
-        var defaults = new EditMenuDefaults();
-
-        var ring = new RingMenuView(new EditMenu(items) { Kind = EditMenuKind.Ring, MoreText = "More" }, new Point(400, 300), Map, defaults);
-
-        return (ring, new List<string>(), defaults);
-    }
+    private static RingMenuView Make(params EditMenuItem[] items)
+        => new(new EditMenu(items) { Kind = EditMenuKind.Ring, MoreText = "More" }, new Point(400, 300), Map);
 
     private static EditMenuItem Action(List<string> ran, string text, bool danger = false)
         => new(text, null, () => ran.Add(text)) { IsDanger = danger };
 
     [Fact]
-    public void AClickOnAGroup_RunsItsDefault_AndAnActionChosenInsideBecomesTheDefault() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    public void AClickOnAGroup_ShowsItsActionsAndRunsNothing_AnActionOfItRunsAndCloses() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
     {
         var ran = new List<string>();
 
@@ -38,7 +32,7 @@ public class RingMenuViewTest
         var features = Action(ran, "features");
         var split = new EditMenuItem("split", null, new[] { parts, features }) { Id = "split" };
 
-        var (ring, _, defaults) = Make(split, Action(ran, "delete", danger: true));
+        var ring = Make(split, Action(ran, "delete", danger: true));
 
         var closed = 0;
 
@@ -48,41 +42,32 @@ public class RingMenuViewTest
 
         ring.Choose(split);
 
-        Assert.Equal(new[] { "parts" }, ran);
-        Assert.Equal(1, closed);
-
-        // shown, then one chosen: it is what the group runs from now on
-        ring.Open(split);
-
+        Assert.Empty(ran);
+        Assert.Equal(0, closed);
         Assert.Same(split, ring.OpenGroup);
         Assert.NotNull(ring.ButtonOf(features));
 
-        ring.Choose(features);
-
-        Assert.Same(features, defaults.DefaultOf(split));
-
+        // a second click on the group leaves its actions shown
         ring.Choose(split);
 
-        Assert.Equal(new[] { "parts", "features", "features" }, ran);
-    });
+        Assert.Same(split, ring.OpenGroup);
 
-    [Fact]
-    public void AGroupThatOnlyRemoves_OpensOnAClick_InsteadOfRunningAnything() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
-    {
-        var ran = new List<string>();
+        ring.Choose(features);
 
-        var group = new EditMenuItem("remove", null, new[] { Action(ran, "a", danger: true), Action(ran, "b", danger: true) });
+        Assert.Equal(new[] { "features" }, ran);
+        Assert.Equal(1, closed);
 
-        var (ring, _, _) = Make(group);
+        // nothing is remembered: the next ring opens the group again
+        var next = Make(split);
 
-        ring.Choose(group);
+        next.Choose(split);
 
-        Assert.Empty(ran);
-        Assert.Same(group, ring.OpenGroup);
+        Assert.Equal(new[] { "features" }, ran);
+        Assert.Same(split, next.OpenGroup);
 
-        Assert.True(ring.Back());
-        Assert.Null(ring.OpenGroup);
-        Assert.False(ring.Back());
+        Assert.True(next.Back());
+        Assert.Null(next.OpenGroup);
+        Assert.False(next.Back());
     });
 
     [Fact]
@@ -92,7 +77,7 @@ public class RingMenuViewTest
 
         var items = Enumerable.Range(0, 8).Select(i => Action(ran, $"a{i}")).ToArray();
 
-        var (ring, _, _) = Make(items);
+        var ring = Make(items);
 
         Assert.Equal(5, items.Count(i => ring.ButtonOf(i) is not null));
         Assert.NotNull(ring.MoreButton);

@@ -22,8 +22,8 @@ namespace IRI.Maptor.Presentation.Wpf.Snapping;
 
 /// <summary>
 /// The right-click menu of an edit as a ring of round buttons around the clicked place, with the map seen between
-/// them and in the middle. A click on a group runs its default (<see cref="EditMenuDefaults"/>); resting the pointer
-/// on it shows the group's actions in place of the other buttons, until the pointer leaves the ring. The actions
+/// them and in the middle. A click on a group, or resting the pointer on it, shows the group's actions in place of the
+/// other buttons, until the pointer leaves the ring: a group never runs anything by itself. The actions
 /// that have no button are in the menu of names that "More" opens beside it (<see cref="EditMenuView"/>). The name
 /// of the button under the pointer is shown under the ring.
 /// <para>
@@ -77,10 +77,9 @@ public sealed class RingMenuView : Canvas
 
     /// <param name="centre">The clicked place, on the map (the view's origin is put there).</param>
     /// <param name="mapSize">The size of the map, so the ring opens out as a fan near its edge.</param>
-    public RingMenuView(EditMenu menu, Point centre, Size mapSize, EditMenuDefaults? defaults = null)
+    public RingMenuView(EditMenu menu, Point centre, Size mapSize)
     {
         Menu = menu ?? throw new ArgumentNullException(nameof(menu));
-        Defaults = defaults ?? EditMenuDefaults.Session;
 
         _centre = centre;
         _mapSize = mapSize;
@@ -134,8 +133,6 @@ public sealed class RingMenuView : Canvas
 
     public EditMenu Menu { get; }
 
-    public EditMenuDefaults Defaults { get; }
-
     /// <summary>The menu is done with: an action was chosen. The map takes it away.</summary>
     public Action? Closed;
 
@@ -166,26 +163,17 @@ public sealed class RingMenuView : Canvas
     /// <summary>The "More" button, while it is shown.</summary>
     public FrameworkElement? MoreButton => _moreButton;
 
-    /// <summary>What a click on the button of a group runs: its default.</summary>
-    public EditMenuItem? DefaultOf(EditMenuItem group) => Defaults.DefaultOf(group);
-
     /// <summary>
     /// Does what a click on the button of <paramref name="item"/> does: an action runs and the menu closes; a group
-    /// runs its default, or shows its actions when it has none. An action of a group is remembered as its default.
+    /// shows its actions and runs nothing.
     /// </summary>
     public void Choose(EditMenuItem item)
     {
+        // a click on a group whose actions are shown already (opened by the rest just before) leaves them shown
         if (item.HasChildren)
-        {
-            if (Defaults.DefaultOf(item) is { } fallback)
-                Run(item, fallback);
-            else
-                Open(item);
-
-            return;
-        }
-
-        Run(ParentOf(item), item);
+            Open(item);
+        else
+            Run(item);
     }
 
     /// <summary>Shows the actions of <paramref name="group"/> in place of the other buttons; the group keeps its place.</summary>
@@ -497,14 +485,11 @@ public sealed class RingMenuView : Canvas
 
     private Button AddButton(EditMenuItem item, RingSlot slot, bool isOpen)
     {
-        // a group shows the action a click runs
-        var shown = item.HasChildren ? Defaults.DefaultOf(item) ?? item : item;
-
-        var button = MakeButton(shown.Icon ?? item.Icon, slot, item.IsDanger, isOpen, item.HasChildren);
+        var button = MakeButton(item.Icon, slot, item.IsDanger, isOpen, item.HasChildren);
 
         button.MouseEnter += (s, e) =>
         {
-            ShowPill(shown.Text);
+            ShowPill(item.Text);
 
             if (item.HasChildren && OpenGroup is null && !IsStillAfterClose(item))
                 StartOpenTimer(item, button);
@@ -571,14 +556,8 @@ public sealed class RingMenuView : Canvas
 
     // ---------------------------------------------------------------- running an action
 
-    private EditMenuItem? ParentOf(EditMenuItem item)
-        => Menu.Items.FirstOrDefault(g => g.Children.Contains(item));
-
-    private void Run(EditMenuItem? group, EditMenuItem action)
+    private void Run(EditMenuItem action)
     {
-        if (group is not null)
-            Defaults.Used(group, action);
-
         StopTimers();
 
         Closed?.Invoke();

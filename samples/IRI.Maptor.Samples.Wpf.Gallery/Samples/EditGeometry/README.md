@@ -19,9 +19,11 @@ ground to draw on), so the page needs no base map, no network and no data file.
 - In an edit: drag a vertex (it snaps). Point at the line: a diamond handle shows under the pointer (a triangle at
   the middle of an edge when midpoint snapping is on); click to add a vertex there, or press and drag to add it and
   move it at once; a right click beside the line offers **Add point**. The right-click menu of a vertex or an edge
-  is a ring of round buttons around it, with the map seen between them; the name of the button under the pointer
-  shows under the ring, a button with a chevron disc on its rim holds more (rest on it), and Esc or a click on the map closes
-  it. Finish and Cancel are on the sketch bar. Click a vertex and press Delete to remove it;
+  is a ring of up to five round buttons over it, with the map seen between them; the name of the button under the pointer
+  shows under the ring, a button with a chevron disc on its rim holds more than one way (click it or rest on it), **More**
+  opens the actions used least as a menu of names, and Esc or a click on the map closes it. Finish and Cancel are on the
+  sketch bar. While drawing, a right click opens the same ring with **Cancel**, **Remove last point**, **Finish part**
+  and **Finish**. Click a vertex and press Delete to remove it;
   Ctrl+Z and Ctrl+Y undo and redo. Drag a length label where it reads best.
   Edit a line near the parcels or the road: a right click on its first or last vertex offers **Extend to edge**
   when the end, carried straight on, meets an edge in the view; a right click beside a piece that sticks out
@@ -31,8 +33,8 @@ ground to draw on), so the page needs no base map, no network and no data file.
   Backspace takes the traced stretch back. It works in a cut, a reshape or a hole drawn in an edit too.
   **Add point** opens a small box beside the new point: type its distance in metres or a percentage, along the
   edge or the whole line, from either end, and press Enter. Edit a line from the drawings list: a right click on
-  an inner vertex or beside an edge offers **Split here**: a click cuts the way used last (**Split into parts** at
-  first), and resting the pointer on it shows **Split into parts** and **Split into features**; the box has a
+  an inner vertex or beside an edge offers **Split here**: a click on it shows **Split into parts** and **Split into features**, and the second
+  click cuts; the box has a
   button for each. Into parts, the drawing stays one drawing with one more
   part. Into features, each side gets its own colour and a tag ("kept" or "new"), a click on a "new" tag makes
   that side the one that keeps the name, and on accept each "new" side becomes a drawing of its own. In the
@@ -46,11 +48,11 @@ ground to draw on), so the page needs no base map, no network and no data file.
   (click a new way from that edge and end on the outline: green is added, red taken off). A line gets
   **Reshape** too. The **Multi part** tab has **Add hole** and **Add part**; a right click on the edge of a hole
   offers **Delete hole**. Backspace takes the last point back, Esc leaves with no change.
-  Right-click an edge and choose **More** for **Offset copy** (a road gets a parallel copy), **Offset copy as a
+  Right-click an edge and choose **Offset** (a button of the ring, or a line of **More**) for **Offset copy** (a road gets a parallel copy), **Offset copy as a
   feature** and **Offset (move)** (a parcel grows or shrinks): move the pointer for the side and the distance, or
   type a distance in metres, then click or press Enter. **Offset** on the **Multi part** tab starts the same.
-  Right-click a vertex or an edge for **Move** (bottom of the menu; hold the pointer on it for **Copy as part** and
-  **Copy as feature**) and **Rotate** (upper left; also **Rotate around here**): a parcel or a road is taken by the
+  Right-click a vertex or an edge for **Move** (with **Copy as part** and **Copy as feature**) and **Rotate** (also **Rotate around
+  here**), buttons of the ring or lines of **More**: a parcel or a road is taken by the
   clicked place and put where the next click says, or turned by the pointer or a typed angle. **Move**, **Rotate**
   and **Copy** on the **Multi part** tab do it to the whole shape.
   Hold Ctrl and click vertices, or Ctrl+drag a box round them (or switch **Select points** on in the bar's Current

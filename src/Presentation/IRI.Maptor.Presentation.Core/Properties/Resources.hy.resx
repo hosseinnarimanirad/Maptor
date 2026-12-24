@@ -5905,4 +5905,7 @@
   <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
     <value>Սա մեծ շերտ է։ Խորհուրդ է տրվում բեռնել ըստ քարտեզի տեսքի (Live). քարտեզն ավելի արագ է բացվում և քիչ հիշողություն է օգտագործում։</value>
   </data>
+  <data name="map_draw_removeLastPoint" xml:space="preserve">
+    <value>Հեռացնել վերջին կետը</value>
+  </data>
 </root>

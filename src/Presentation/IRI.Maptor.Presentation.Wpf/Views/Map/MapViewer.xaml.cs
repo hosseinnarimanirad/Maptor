@@ -4803,29 +4803,23 @@ public partial class MapViewer : NotifiableUserControl
             return;
         }
 
+        // the options of a drawing, and of an edit with a guide edge to offer, are on the ring of the edit
+        var mapPoint = ScreenToMap(screenLocation).AsPoint();
+
+        var ring = this.Status != MapStatus.Drawing ? GetRightClickOptionsForEditGuide(mapPoint)
+                 : this.MapAction != MapAction.DrawRectangle ? GetRightClickOptionsForDraw(mapPoint)
+                 : null;
+
+        if (ring is not null)
+        {
+            ShowRingMenu(ring, e);
+
+            return;
+        }
+
         FrameworkElement? view = null;
 
-        if (this.Status != MapStatus.Drawing && GetRightClickOptionsForEditGuide(ScreenToMap(screenLocation).AsPoint()) is { } editOptions)
-        {
-            var context = (ILocatable)editOptions.DataContext;
-
-            context.Location = ScreenToMap(screenLocation).AsPoint();
-
-            view = editOptions;
-        }
-        else if (this.Status == MapStatus.Drawing && this.MapAction != MapAction.DrawRectangle)
-        {
-            view = GetRightClickOptionsForDraw(ScreenToMap(screenLocation).AsPoint());
-
-            var context = (ILocatable)view.DataContext;
-
-            context.Location = ScreenToMap(screenLocation).AsPoint();
-
-            view = (FrameworkElement)Activator.CreateInstance(view.GetType());
-
-            view.DataContext = context;
-        }
-        else if (rightClickOptions != null)
+        if (rightClickOptions != null)
         {
             view = (FrameworkElement)Activator.CreateInstance(rightClickOptions.GetType());
 
@@ -7136,11 +7130,7 @@ public partial class MapViewer : NotifiableUserControl
                 case Key.Back:
                     e.Handled = true;
 
-                    // a traced stretch goes whole
-                    if (TryTakeBackTracedDrawing() || drawingLayer.GetLayer().TryRemoveLastPlacedVertex())
-                        _drawPhaseGesture?.RaiseHover();
-                    else if (drawingLayer.GetLayer().GetVertices().Items.Count == 1)
-                        CancelDrawing();
+                    TakeBackLastDrawingPoint();
 
                     return;
 
@@ -7237,6 +7227,19 @@ public partial class MapViewer : NotifiableUserControl
     /// user does to finish (Enter, a double click, a click on a placed point), not for the Finish button, which is
     /// disabled while the sketch is not valid.
     /// </summary>
+    // Backspace, and "remove last point" of the right-click ring: a traced stretch goes whole, and the only point
+    // left takes the drawing with it
+    private void TakeBackLastDrawingPoint()
+    {
+        if (drawingLayer is null)
+            return;
+
+        if (TryTakeBackTracedDrawing() || drawingLayer.GetLayer().TryRemoveLastPlacedVertex())
+            _drawPhaseGesture?.RaiseHover();
+        else if (drawingLayer.GetLayer().GetVertices().Items.Count == 1)
+            CancelDrawing();
+    }
+
     private void TryFinishDrawingFromUser()
     {
         if (drawingLayer is null)
@@ -7730,12 +7733,61 @@ public partial class MapViewer : NotifiableUserControl
     /// <summary>
     /// D4 (2026-11-28): while a geometry is edited, a right click on an edge of another feature (one that can be
     /// snapped to) offers guides from that edge, which the drag of a vertex then follows; while there is such an edge,
-    /// a right click elsewhere offers to remove it. With the edit's own Cancel and Finish. Null otherwise (the map's
-    /// usual options then). Not for a measurement, which has no edit options.
+    /// a right click elsewhere offers to remove it. With the edit's own Cancel and Finish, on the ring of the edit. Null
+    /// otherwise (the map's usual options then). Not for a measurement, which has no edit options.
     /// </summary>
-    private FrameworkElement? GetRightClickOptionsForEditGuide(sb.Point mapPoint)
+    private EditMenu? GetRightClickOptionsForEditGuide(sb.Point mapPoint)
     {
-        if (CurrentEditingLayer is not { Options.IsMeasureMode: false } editing || drawingLayer is not null || !AreGuidesOn)
+        if (CurrentEditingLayer is not { Options.IsMeasureMode: false } editing || drawingLayer is not null)
+            return null;
+
+        // shown at once, so it is clear which edge was taken; the drag of a vertex shows it again
+        if (GuideEdgeItem(mapPoint, showAtOnce: true) is not { } guide)
+            return null;
+
+        return RingOf(
+            new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_cancel, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CloseThick), () => editing.CancelEditingCommand.Execute(null)) { Id = "edit.cancel", IsDanger = true },
+            guide,
+            new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_finish, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CheckBold), () => editing.FinishEditing()) { Id = "edit.finish" });
+    }
+
+    /// <summary>
+    /// The options of a drawing, on the ring of the edit (<see cref="RingMenuView"/>), from left to right: cancel,
+    /// remove the last point, guides from the edge under the pointer, finish the part, finish. What cannot be done
+    /// now (finish with too few points) is not offered.
+    /// </summary>
+    /// <param name="mapPoint">Where the right click was: on an edge that can be snapped to, the options offer guides from it.</param>
+    private EditMenu GetRightClickOptionsForDraw(sb.Point mapPoint)
+    {
+        var items = new List<EditMenuItem>
+        {
+            new(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_cancelDrawing, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CloseThick), CancelDrawing) { Id = "draw.cancel", IsDanger = true },
+        };
+
+        if (_drawPhaseGesture is not null)
+            items.Add(new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_removeLastPoint, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.VectorPolylineMinus), TakeBackLastDrawingPoint) { Id = "draw.removeLastPoint" });
+
+        if (GuideEdgeItem(mapPoint, showAtOnce: false) is { } guide)
+            items.Add(guide);
+
+        if (_presenter.CanFinishDrawingPart)
+            items.Add(new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_finishDrawingPart, MapOptionsIcon.FromPhosphorIcons(MahApps.Metro.IconPacks.PackIconPhosphorIconsKind.CirclesThreePlusFill), FinishDrawingPart) { Id = "draw.finishPart" });
+
+        if (_presenter.CanFinishNewDrawing)
+            items.Add(new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_finishDrawing, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CheckBold), FinishDrawing) { Id = "draw.finish" });
+
+        return RingOf(items.ToArray());
+    }
+
+    private static EditMenu RingOf(params EditMenuItem[] items)
+        => new(items) { Kind = EditMenuKind.Ring, MoreText = IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_more };
+
+    // On an edge that can be snapped to: guides from that edge (its extension, the perpendicular and the parallel to
+    // it). On the reference edge itself, or anywhere else while there is one: remove it. Null where there is neither,
+    // and while the guides are off.
+    private EditMenuItem? GuideEdgeItem(sb.Point mapPoint, bool showAtOnce)
+    {
+        if (!AreGuidesOn)
             return null;
 
         var edge = _snapper?.EdgeAt(mapPoint);
@@ -7746,138 +7798,25 @@ public partial class MapViewer : NotifiableUserControl
 
         var isNew = edge is not null && !edge.SameAs(current);
 
-        var presenter = new MapOptionsViewModel(
-            leftToolTip: IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_cancel,
-            rightToolTip: IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_finish,
-            middleToolTip: isNew
-                ? IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_guidesFromEdge
-                : IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_removeGuideEdge,
-
-            leftSymbol: MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CloseThick),
-            rightSymbol: MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CheckBold),
-            middleSymbol: MapOptionsIcon.FromMaterial(isNew
-                ? MahApps.Metro.IconPacks.PackIconMaterialKind.AngleRight
-                : MahApps.Metro.IconPacks.PackIconMaterialKind.VectorPolylineRemove));
-
-        presenter.LeftCommandAction = i =>
-        {
-            this.RemoveRightClickOptions();
-
-            editing.CancelEditingCommand.Execute(null);
-        };
-
-        presenter.RightCommandAction = i =>
-        {
-            this.RemoveRightClickOptions();
-
-            editing.FinishEditing();
-        };
-
-        presenter.MiddleCommandAction = i =>
+        void Run()
         {
             if (isNew)
-            {
                 _referenceEdge.Set(edge!);
-
-                // shown at once, so it is clear which edge was taken; the drag of a vertex shows it again
-                _guideOverlay?.ShowReference(MapToScreen(edge!.Start.AsWpfPoint()), MapToScreen(edge.End.AsWpfPoint()));
-            }
             else
-            {
                 _referenceEdge.Clear();
 
+            if (!showAtOnce)
+                return;
+
+            if (isNew)
+                _guideOverlay?.ShowReference(MapToScreen(edge!.Start.AsWpfPoint()), MapToScreen(edge.End.AsWpfPoint()));
+            else
                 _guideOverlay?.HideReference();
-            }
-
-            this.RemoveRightClickOptions();
-        };
-
-        return new MapThreeOptions(true) { DataContext = presenter };
-    }
-
-    /// <param name="mapPoint">Where the right click was: on an edge that can be snapped to, the options offer guides from it.</param>
-    private FrameworkElement GetRightClickOptionsForDraw(sb.Point mapPoint)
-    {
-        //IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_currentPoint_copyCoordinate
-        //leftToolTip: IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_cancel,
-        //rightToolTip: IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_finish,
-
-        var presenter = new MapOptionsViewModel(
-            rightToolTip: IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_finishDrawing,        //"تکمیل",
-            leftToolTip: IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_cancelDrawing,         // "لغو",
-            middleToolTip: IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_finishDrawingPart,   // "تکمیل تکه‌جاری",
-
-            rightSymbol: MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CheckBold),
-            leftSymbol: MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CloseThick),
-            middleSymbol: MapOptionsIcon.FromPhosphorIcons(MahApps.Metro.IconPacks.PackIconPhosphorIconsKind.CirclesThreePlusFill));
-
-        presenter.LeftCommandAction = i =>
-        {
-            this.CancelDrawing();
-            this.RemoveRightClickOptions();
-        };
-        presenter.RightCommandAction = i =>
-        {
-            this.FinishDrawing();
-            this.RemoveRightClickOptions();
-        };
-
-        presenter.CanExecuteRightCommandAction = i => _presenter.CanFinishNewDrawing;
-
-        presenter.MiddleCommandAction = i =>
-        {
-            this.FinishDrawingPart();
-            this.RemoveRightClickOptions();
-        };
-
-        presenter.CanExecuteMiddleCommandAction = i => _presenter.CanFinishDrawingPart;
-
-        // On an edge that can be snapped to: a fourth option, guides from that edge (its extension, the
-        // perpendicular and the parallel to it). On the reference edge itself, or anywhere else while there is one:
-        // remove it.
-        var edge = AreGuidesOn ? _snapper?.EdgeAt(mapPoint) : null;
-        var current = AreGuidesOn ? _referenceEdge.Reference : null;
-
-        if (edge is null && current is null)
-        {
-            var view = new MapThreeOptions(true);
-
-            view.DataContext = presenter;
-
-            return view;
         }
 
-        var isNew = edge is not null && !edge.SameAs(current);
-
-        // the four-option layout has no middle slot: finish-part moves to the upper left
-        presenter.UpperLeftToolTip = presenter.MiddleToolTip;
-        presenter.UpperLeftSymbol = presenter.MiddleSymbol;
-        presenter.UpperLeftCommandAction = presenter.MiddleCommandAction;
-        presenter.CanExecuteUpperLeftCommandAction = presenter.CanExecuteMiddleCommandAction;
-
-        presenter.UpperRightToolTip = isNew
-            ? IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_guidesFromEdge
-            : IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_removeGuideEdge;
-
-        presenter.UpperRightSymbol = MapOptionsIcon.FromMaterial(isNew
-            ? MahApps.Metro.IconPacks.PackIconMaterialKind.AngleRight
-            : MahApps.Metro.IconPacks.PackIconMaterialKind.VectorPolylineRemove);
-
-        presenter.UpperRightCommandAction = i =>
-        {
-            if (isNew)
-                _referenceEdge.Set(edge!);
-            else
-                _referenceEdge.Clear();
-
-            this.RemoveRightClickOptions();
-        };
-
-        var fourOptions = new MapFourOptions();
-
-        fourOptions.DataContext = presenter;
-
-        return fourOptions;
+        return isNew
+            ? new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_guidesFromEdge, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.AngleRight), Run) { Id = "guide.fromEdge" }
+            : new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_removeGuideEdge, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.VectorPolylineRemove), Run) { Id = "guide.remove" };
     }
 
 

@@ -182,8 +182,6 @@ public class MapUiTraceTest
         {
             AddSquareToTrace(host, 300, 200, 500, 350);
 
-            EditMenuDefaults.Session.Clear();
-
             var editing = host.ViewModel.EditAsync(Square(host, 150, 100, 650, 450), null, new GeometryEditSubject("parcels", null));
 
             host.WaitFor(() => host.Map.CurrentEditingLayer is not null, "the edit did not start");

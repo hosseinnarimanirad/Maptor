@@ -6056,4 +6056,7 @@
   <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
     <value>This is a large layer. Load by map view (Live) is recommended: the map opens faster and uses less memory.</value>
   </data>
+  <data name="map_draw_removeLastPoint" xml:space="preserve">
+    <value>Remove last point</value>
+  </data>
 </root>

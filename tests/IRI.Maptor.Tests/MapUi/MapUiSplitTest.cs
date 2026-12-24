@@ -63,8 +63,6 @@ public class MapUiSplitTest
         host.ViewModel.SketchBar.Snapping.IsEnabled = false;
 
         // every check starts from the first default of each group of the ring ("split here": into parts)
-        EditMenuDefaults.Session.Clear();
-
         var editing = host.ViewModel.EditAsync(Line(host, line), null, canSplit ? new GeometryEditSubject("lines", null) { CanSplit = true } : null);
 
         host.WaitFor(() => host.Map.CurrentEditingLayer is not null, "the edit did not start");
@@ -191,7 +189,8 @@ public class MapUiSplitTest
 
             Assert.Equal(Resources.mapPanel_edit_split, ring.OpenGroup?.Text);
             Assert.Null(ring.ButtonOf(EditMenuCheck.Item(host, Resources.map_draw_addPoint)));
-            Assert.Equal(Resources.mapPanel_edit_splitIntoParts, ring.PillText);
+            // the button says what it is, not one of its ways
+            Assert.Equal(Resources.mapPanel_edit_split, ring.PillText);
 
             host.Snapshot("split-kinds");
 
@@ -233,7 +232,23 @@ public class MapUiSplitTest
             host.MoveTo(new WpfPoint(300, 304));
             host.RightClick();
 
+            // a click on "split here" cuts nothing, whatever was used before: it shows the two ways
             EditMenuCheck.Click(host, Resources.mapPanel_edit_split);
+            host.Pump(500);
+
+            ring = EditMenuCheck.Ring(host);
+
+            Assert.Equal(0, asked);
+            Assert.Same(EditMenuCheck.Item(host, Resources.mapPanel_edit_split), ring.OpenGroup);
+            Assert.Single(Parts(host));
+
+            // a second click on it leaves them shown
+            host.Click(EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_split));
+            host.Pump(300);
+
+            Assert.NotNull(ring.OpenGroup);
+
+            EditMenuCheck.Click(host, Resources.mapPanel_edit_splitIntoParts);
             host.Pump(500);
 
             Assert.Equal(1, asked);
@@ -242,17 +257,11 @@ public class MapUiSplitTest
 
             answer = true;
 
-            // "into features" was used last: now one click on "split here" cuts into features (asked again: yes)
+            // asked again, and "yes": cut into features
             host.MoveTo(new WpfPoint(300, 304));
             host.RightClick();
 
-            ring = EditMenuCheck.Ring(host);
-
-            var split = EditMenuCheck.Item(host, Resources.mapPanel_edit_split);
-
-            Assert.Equal(Resources.mapPanel_edit_splitIntoFeatures, ring.DefaultOf(split)?.Text);
-
-            EditMenuCheck.Click(host, Resources.mapPanel_edit_split);
+            EditMenuCheck.Click(host, Resources.mapPanel_edit_splitIntoFeatures);
             host.Pump(500);
 
             Assert.Null(host.Map.RingMenuOnMap);

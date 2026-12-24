@@ -5905,4 +5905,7 @@
   <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
     <value>ئەمە چینێکی گەورەیە. بارکردن بەپێی دیمەنی نەخشە (Live) پێشنیار دەکرێت: نەخشە خێراتر دەکرێتەوە و بیرگەی کەمتر بەکاردەهێنێت.</value>
   </data>
+  <data name="map_draw_removeLastPoint" xml:space="preserve">
+    <value>سڕینەوەی دوایین خاڵ</value>
+  </data>
 </root>

@@ -6928,6 +6928,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Remove last point.
+        /// </summary>
+        public static string map_draw_removeLastPoint {
+            get {
+                return ResourceManager.GetString("map_draw_removeLastPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Guides from this line.
         /// </summary>
         public static string map_draw_guidesFromEdge {

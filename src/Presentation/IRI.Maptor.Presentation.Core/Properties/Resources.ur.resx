@@ -5905,4 +5905,7 @@
   <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
     <value>یہ ایک بڑی پرت ہے۔ نقشے کے منظر کے مطابق لوڈ کرنا (Live) تجویز کیا جاتا ہے: نقشہ جلدی کھلتا ہے اور کم میموری استعمال کرتا ہے۔</value>
   </data>
+  <data name="map_draw_removeLastPoint" xml:space="preserve">
+    <value>آخری نقطہ ہٹائیں</value>
+  </data>
 </root>

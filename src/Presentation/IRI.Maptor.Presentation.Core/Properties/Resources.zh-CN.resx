@@ -5905,4 +5905,7 @@
   <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
     <value>这是一个大图层。建议按地图视图加载（Live）：地图打开更快，占用内存更少。</value>
   </data>
+  <data name="map_draw_removeLastPoint" xml:space="preserve">
+    <value>删除最后一个点</value>
+  </data>
 </root>

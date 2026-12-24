@@ -44,8 +44,6 @@ public class MapUiShapesTest
     {
         host.ViewModel.SketchBar.Snapping.IsEnabled = false;
 
-        EditMenuDefaults.Session.Clear();
-
         var editing = host.ViewModel.EditAsync(Square(host), null, new GeometryEditSubject("parcels", null) { CanSplit = true });
 
         host.WaitFor(() => host.Map.CurrentEditingLayer is not null, "the edit did not start");
@@ -60,8 +58,6 @@ public class MapUiShapesTest
     private static Task<Response<Geometry<Point>>> StartLineEdit(MapUiHost host, params WpfPoint[] line)
     {
         host.ViewModel.SketchBar.Snapping.IsEnabled = false;
-
-        EditMenuDefaults.Session.Clear();
 
         var geometry = Geometry<Point>.Create(line.Select(host.ToMap).ToList(), GeometryType.LineString, SridHelper.WebMercator);
 

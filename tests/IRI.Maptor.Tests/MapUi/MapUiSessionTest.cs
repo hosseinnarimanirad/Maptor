@@ -561,6 +561,71 @@ public class MapUiSessionTest
     }
 
     [Fact]
+    public void ARightClickWhileDrawing_OpensTheRing_RemoveLastPointTakesOneBack_AndFinishEndsTheLine()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            var cancel = IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_cancelDrawing;
+            var removeLast = IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_removeLastPoint;
+            var finish = IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_finishDrawing;
+
+            var drawing = host.ViewModel.GetDrawingAsync(DrawMode.Polyline);
+
+            host.Pump(200);
+
+            host.Click(new WpfPoint(200, 300));
+
+            // one point is no line yet: finishing is not offered
+            host.MoveTo(new WpfPoint(300, 280));
+            host.RightClick();
+
+            Assert.Equal(new[] { cancel, removeLast }, EditMenuCheck.Texts(host));
+
+            // Esc takes the ring away, not the drawing
+            host.Press(System.Windows.Input.Key.Escape);
+            host.Pump(200);
+
+            Assert.Null(host.Map.RingMenuOnMap);
+            Assert.False(drawing.IsCompleted);
+
+            host.Click(new WpfPoint(350, 250));
+            host.Click(new WpfPoint(500, 320));
+
+            host.MoveTo(new WpfPoint(560, 360));
+            host.RightClick();
+
+            // cancel at the left end, finish at the right end
+            Assert.Equal(new[] { cancel, removeLast, IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_finishDrawingPart, finish }, EditMenuCheck.Texts(host));
+
+            var centre = EditMenuCheck.Centre(host);
+
+            Assert.True(EditMenuCheck.CentreOf(host, cancel).X < centre.X - 30 && EditMenuCheck.CentreOf(host, finish).X > centre.X + 30);
+
+            host.Snapshot("draw-ring");
+
+            // the last point goes, the drawing goes on
+            EditMenuCheck.Click(host, removeLast);
+            host.Pump(300);
+
+            Assert.Null(host.Map.RingMenuOnMap);
+            Assert.False(drawing.IsCompleted);
+
+            host.MoveTo(new WpfPoint(560, 360));
+            host.RightClick();
+
+            EditMenuCheck.Click(host, finish);
+
+            var line = host.Await(drawing, "Finish of the ring did not finish the line").Result;
+
+            Assert.Equal(2, line.Points.Count);
+            AssertNear(host, host.ToMap(new WpfPoint(350, 250)), line.Points[1]);
+        }, Plain);
+    }
+
+    [Fact]
     public void ARealEnterKey_FinishesALine_AfterTheDrawButtonWasClicked()
     {
         if (!MapUiHost.IsEnabled)
@@ -702,29 +767,24 @@ public class MapUiSessionTest
             host.MoveTo(new WpfPoint(500, 451));
             host.RightClick();
 
-            var options = host.FindInMap<IRI.Maptor.Presentation.Wpf.Controls.MapOptions.MapThreeOptions>();
+            // the ring of the edit: cancel at the left end, finish at the right end, the guides between them
+            Assert.Equal(new[] { IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_cancel, IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_guidesFromEdge, IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_finish }, EditMenuCheck.Texts(host));
 
-            Assert.NotNull(options);
+            host.Snapshot("edit-guide-ring");
 
-            var menu = (IRI.Maptor.Presentation.Wpf.ViewModels.MapOptionsViewModel)options!.DataContext;
-
-            Assert.Equal(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_guidesFromEdge, menu.MiddleToolTip);
-            Assert.Equal(IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_finish, menu.RightToolTip);
-
-            menu.MiddleCommand.Execute(null);
+            EditMenuCheck.Click(host, IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_guidesFromEdge);
 
             host.Pump(200);
+
+            Assert.Null(host.Map.RingMenuOnMap);
 
             // with the guide edge set, a right click on empty map offers to remove it
             host.MoveTo(new WpfPoint(400, 120));
             host.RightClick();
 
-            var again = host.FindInMap<IRI.Maptor.Presentation.Wpf.Controls.MapOptions.MapThreeOptions>();
+            Assert.Equal(new[] { IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_cancel, IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_removeGuideEdge, IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_finish }, EditMenuCheck.Texts(host));
 
-            Assert.Equal(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_removeGuideEdge,
-                ((IRI.Maptor.Presentation.Wpf.ViewModels.MapOptionsViewModel)again!.DataContext).MiddleToolTip);
-
-            ((IRI.Maptor.Presentation.Wpf.ViewModels.MapOptionsViewModel)again.DataContext).LeftCommand.Execute(null);
+            EditMenuCheck.Click(host, IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_cancel);
 
             Assert.True(host.Await(editing, "Cancel from the menu did not end the edit").IsCanceled);
         }, settings => settings.Snapping_ShowCursorBox = false); // guides on: the menu is about them

@@ -44,8 +44,6 @@ public class MapUiTransformTest
     {
         host.ViewModel.SketchBar.Snapping.IsEnabled = false;
 
-        EditMenuDefaults.Session.Clear();
-
         var editing = host.ViewModel.EditAsync(geometry, null, new GeometryEditSubject("shapes", null) { CanSplit = true });
 
         host.WaitFor(() => host.Map.CurrentEditingLayer is not null, "the edit did not start");

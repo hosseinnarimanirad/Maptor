@@ -5905,4 +5905,7 @@
   <data name="serverLayerSettings_hint_liveRecommended" xml:space="preserve">
     <value>यह एक बड़ी परत है। मानचित्र दृश्य के अनुसार लोड करना (Live) सुझाया जाता है: मानचित्र जल्दी खुलता है और कम मेमोरी लेता है।</value>
   </data>
+  <data name="map_draw_removeLastPoint" xml:space="preserve">
+    <value>अंतिम बिंदु हटाएँ</value>
+  </data>
 </root>

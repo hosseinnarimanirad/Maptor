@@ -68,8 +68,8 @@ internal static class EditMenuCheck
     }
 
     /// <summary>
-    /// Brings the action in reach of the mouse, as a user would: for an action of a group of the ring, rests on the
-    /// group until it opens; for an action in the menu of "More", clicks "More", and for one a line of that menu
+    /// Brings the action in reach of the mouse, as a user would: for an action of a group of the ring, clicks the
+    /// group so it opens; for an action in the menu of "More", clicks "More", and for one a line of that menu
     /// holds, goes onto the line so its lines open.
     /// </summary>
     public static void Reveal(MapUiHost host, EditMenuItem item)
@@ -80,7 +80,7 @@ internal static class EditMenuCheck
         {
             if (!ReferenceEquals(ring.OpenGroup, group))
             {
-                host.MoveTo(CentreOf(host, group));
+                host.Click(CentreOf(host, group));
 
                 host.WaitFor(() => ReferenceEquals(ring.OpenGroup, group), $"the group \"{group.Text}\" did not open");
             }
