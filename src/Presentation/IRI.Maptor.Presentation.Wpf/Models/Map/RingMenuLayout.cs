@@ -9,8 +9,8 @@ namespace IRI.Maptor.Presentation.Wpf.Models;
 public sealed record RingPlace(EditMenuItem Item, RingSlot Slot);
 
 /// <summary>
-/// Which actions have a button on the ring and where, and which did not fit: those are shown by the "More" button,
-/// at <see cref="MoreSlot"/>.
+/// Which actions have a button on the ring and where, and which have none: those are in the menu that the "More"
+/// button opens, at <see cref="MoreSlot"/>.
 /// </summary>
 public sealed class RingArrangement
 {
@@ -23,7 +23,7 @@ public sealed class RingArrangement
 
     public IReadOnlyList<RingPlace> Places { get; }
 
-    /// <summary>The actions that did not fit, in order; empty when all did.</summary>
+    /// <summary>The actions with no button, in the order they were given; empty when all have one.</summary>
     public IReadOnlyList<EditMenuItem> Overflow { get; }
 
     /// <summary>Where "More" stands; null when all actions fit.</summary>
@@ -56,12 +56,19 @@ public sealed class RingGeometry
 }
 
 /// <summary>
-/// The rules of the ring menu, without drawing it: which actions get one of its six buttons, where the actions of a
+/// The rules of the ring menu, without drawing it: which actions get one of its few buttons, where the actions of a
 /// group go when it opens, and where the buttons stand on the map.
 /// </summary>
 public static class RingMenuLayout
 {
+    /// <summary>The places around the clicked place.</summary>
     public const int SlotCount = 6;
+
+    /// <summary>
+    /// How many buttons the menu itself has, "More" among them. One more when that keeps two actions of one priority
+    /// together (show and copy coordinates).
+    /// </summary>
+    public const int ButtonCount = 5;
 
     /// <summary>From the clicked place to the middle of a button on a full ring.</summary>
     public const double Radius = 56;
@@ -72,12 +79,9 @@ public static class RingMenuLayout
     // the space kept between the buttons of a fan, and between a button and the edge of the map
     private const double Gap = 4;
 
-    // the free places taken in this order: over the clicked place first, under it last
-    private static readonly RingSlot[] FillOrder =
-        [RingSlot.Top, RingSlot.UpperRight, RingSlot.UpperLeft, RingSlot.Right, RingSlot.Left, RingSlot.Bottom];
-
     // The places used for so many buttons, from left to right: side by side on an arc over the clicked place, never
-    // with an empty place between two buttons; the place under it only for a sixth.
+    // with an empty place between two buttons. An even number of them stands half a step to the left
+    // (AngleOf(slot, buttonCount)), so the buttons are the same on both sides of the top whatever their number.
     private static RingSlot[] WindowFor(int count) => count switch
     {
         <= 1 => [RingSlot.Top],
@@ -101,50 +105,52 @@ public static class RingMenuLayout
     };
 
     /// <summary>
-    /// The buttons of the menu itself: all actions when they fit in six; else the five that come first by
-    /// <see cref="EditMenuItem.Priority"/> and "More" for the rest. The buttons stand side by side over the clicked
-    /// place (<see cref="WindowFor"/>). An action with a <see cref="EditMenuItem.Slot"/> of Left stands at the left
-    /// end of them, Right at the right end, another slot where it says when that place is used (the first one when
-    /// two ask for the same); the others take the free places.
+    /// The way to a place in a menu of so many buttons. An even number of buttons stands half a step to the left, so
+    /// two or four are the same on both sides of the top, as the older ring of four was; with six the sixth follows
+    /// the right one down the arc instead of standing under the clicked place.
+    /// </summary>
+    public static double AngleOf(RingSlot slot, int buttonCount)
+    {
+        var angle = slot == RingSlot.Bottom && buttonCount >= SlotCount ? 45 : AngleOf(slot);
+
+        return buttonCount % 2 == 0 ? Normalize(angle - 22.5) : angle;
+    }
+
+    /// <summary>
+    /// The buttons of the menu itself: all actions when there are no more than <see cref="ButtonCount"/>; else the
+    /// ones of highest <see cref="EditMenuItem.Priority"/> and "More" for the rest. The buttons stand side by side
+    /// over the clicked place in the order the actions were given, "More" at the right end.
     /// </summary>
     public static RingArrangement Arrange(IReadOnlyList<EditMenuItem> items)
     {
-        var ranked = Ranked(items);
+        var kept = Kept(items);
 
-        var (shown, overflow) = Split(ranked, SlotCount);
+        var shown = items.Where(kept.Contains).ToList();
+
+        var overflow = items.Where(i => !kept.Contains(i)).ToList();
 
         var window = WindowFor(shown.Count + (overflow.Count > 0 ? 1 : 0));
 
-        var free = FillOrder.Where(window.Contains).ToList();
+        RingSlot? more = overflow.Count > 0 ? window[^1] : null;
 
-        var slots = new Dictionary<EditMenuItem, RingSlot>();
+        return new RingArrangement(shown.Select((item, i) => new RingPlace(item, window[i])).ToList(), overflow, more);
+    }
 
-        foreach (var item in shown)
-        {
-            var wanted = item.Slot switch
-            {
-                RingSlot.Left => window[0],
-                RingSlot.Right => window[^1],
-                var other => other,
-            };
+    // the actions that keep a button
+    private static HashSet<EditMenuItem> Kept(IReadOnlyList<EditMenuItem> items)
+    {
+        if (items.Count <= ButtonCount)
+            return new HashSet<EditMenuItem>(items);
 
-            if (wanted is { } slot && free.Remove(slot))
-                slots[item] = slot;
-        }
+        var ranked = Ranked(items);
 
-        foreach (var item in shown)
-        {
-            if (slots.ContainsKey(item))
-                continue;
+        var count = ButtonCount - 1;
 
-            slots[item] = free[0];
+        // two of one priority are not parted: the ring then has a sixth button
+        if (ranked[count].Priority == ranked[count - 1].Priority)
+            count++;
 
-            free.RemoveAt(0);
-        }
-
-        RingSlot? more = overflow.Count > 0 ? free[0] : null;
-
-        return new RingArrangement(shown.Select(i => new RingPlace(i, slots[i])).ToList(), overflow, more);
+        return new HashSet<EditMenuItem>(ranked.Take(count));
     }
 
     /// <summary>
@@ -175,13 +181,14 @@ public static class RingMenuLayout
     /// <summary>
     /// Where the six places stand around <paramref name="centre"/> on a map of <paramref name="mapSize"/>: a full
     /// ring when it fits; near an edge (or a corner) an arc that opens away from it, wide enough that the buttons do
-    /// not touch. The places keep their order around the ring either way.
+    /// not touch. The places keep their order around the ring either way. <paramref name="buttonCount"/> is the
+    /// number of buttons of the menu itself (<see cref="AngleOf(RingSlot, int)"/>).
     /// </summary>
-    public static RingGeometry Place(Point centre, Size mapSize, bool isRightToLeft)
+    public static RingGeometry Place(Point centre, Size mapSize, bool isRightToLeft, int buttonCount = ButtonCount)
     {
         double Natural(RingSlot slot)
         {
-            var angle = AngleOf(slot);
+            var angle = AngleOf(slot, buttonCount);
 
             return isRightToLeft ? Normalize(180 - angle) : angle;
         }

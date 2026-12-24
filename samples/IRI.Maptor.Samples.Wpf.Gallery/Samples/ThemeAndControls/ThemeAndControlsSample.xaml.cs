@@ -132,35 +132,36 @@ public partial class ThemeAndControlsSample : UserControl
 
         ringStage.Children.Add(vertex);
 
-        EditMenuItem Action(string text, string? icon, int priority = 0, bool danger = false, RingSlot? slot = null) =>
-            new(text, icon, () => ringStageStatus.Text = $"Ran: {text}") { Id = "demo." + text, Priority = priority, IsDanger = danger, Slot = slot };
+        EditMenuItem Action(string text, string? icon, int priority = 0, bool danger = false) =>
+            new(text, icon, () => ringStageStatus.Text = $"Ran: {text}") { Id = "demo." + text, Priority = priority, IsDanger = danger };
 
         static string? Icon(PackIconMaterialKind kind) => MapOptionsIcon.FromMaterial(kind);
 
-        // eight: the five of highest priority get a button, the other three are under More
+        // eight, in the order they are shown: the four of highest priority get a button, the others are lines of
+        // the menu of More
         var items = new List<EditMenuItem>
         {
-            new("Move", null, new[]
-            {
-                Action("Move by distance and angle", Icon(PackIconMaterialKind.ArrowExpandAll)),
-                Action("Move to typed coordinates", Icon(PackIconMaterialKind.Crosshairs)),
-                Action("Move onto a line", Icon(PackIconMaterialKind.VectorLine)),
-            }) { Id = "demo.move", Priority = 50 },
+            Action("Delete point", Icon(PackIconMaterialKind.TrashCanOutline), priority: 100, danger: true),
+            Action("Continue line", Icon(PackIconMaterialKind.VectorPolylinePlus), priority: 90),
 
             new("Split here", EditIcons.SplitHere, new[]
             {
                 Action("Split into parts", EditIcons.SplitIntoParts),
                 Action("Split into features", EditIcons.SplitIntoFeatures),
-            }) { Id = "demo.split", Priority = 50 },
+            }) { Id = "demo.split", Priority = 70 },
 
-            Action("Continue line", Icon(PackIconMaterialKind.VectorPolylinePlus), priority: 40),
-            Action("Delete point", Icon(PackIconMaterialKind.TrashCanOutline), priority: 100, danger: true, slot: RingSlot.Left),
+            new("Move", Icon(PackIconMaterialKind.CursorMove), new[]
+            {
+                Action("Move by distance and angle", Icon(PackIconMaterialKind.ArrowExpandAll)),
+                Action("Move to typed coordinates", Icon(PackIconMaterialKind.Crosshairs)),
+                Action("Move onto a line", Icon(PackIconMaterialKind.VectorLine)),
+            }) { Id = "demo.move", Priority = 50, StartsGroup = true },
 
             new("Coordinates", Icon(PackIconMaterialKind.AxisArrowInfo), new[]
             {
                 Action("Display coordinates", Icon(PackIconMaterialKind.AxisArrowInfo)),
                 Action("Copy coordinates", Icon(PackIconMaterialKind.ContentCopy)),
-            }) { Id = "demo.coordinates", Priority = 30, Slot = RingSlot.Right },
+            }) { Id = "demo.coordinates", Priority = 80 },
 
             Action("Make right angle", Icon(PackIconMaterialKind.AngleRight)),
             Action("Fillet corner", Icon(PackIconMaterialKind.VectorCurve)),

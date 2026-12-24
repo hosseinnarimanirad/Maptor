@@ -23,9 +23,9 @@ namespace IRI.Maptor.Presentation.Wpf.Snapping;
 /// <summary>
 /// The right-click menu of an edit as a ring of round buttons around the clicked place, with the map seen between
 /// them and in the middle. A click on a group runs its default (<see cref="EditMenuDefaults"/>); resting the pointer
-/// on it shows the group's actions in place of the other buttons, until the pointer leaves the ring. What does not fit
-/// on the ring is in the list that "More" opens beside it (<see cref="EditMenuView"/>). The name of the button under
-/// the pointer is shown under the ring.
+/// on it shows the group's actions in place of the other buttons, until the pointer leaves the ring. The actions
+/// that have no button are in the menu of names that "More" opens beside it (<see cref="EditMenuView"/>). The name
+/// of the button under the pointer is shown under the ring.
 /// <para>
 /// The view stands with its origin on the clicked place (the map puts it there) and draws around it. Which actions
 /// there are is the edit's business; where the buttons go is <see cref="RingMenuLayout"/>'s.
@@ -89,8 +89,8 @@ public sealed class RingMenuView : Canvas
         // the places are worked out here; the view itself is never mirrored
         FlowDirection = FlowDirection.LeftToRight;
 
-        Geometry = RingMenuLayout.Place(centre, mapSize, _isRightToLeft);
         Arrangement = RingMenuLayout.Arrange(menu.Items);
+        Geometry = RingMenuLayout.Place(centre, mapSize, _isRightToLeft, Arrangement.Places.Count + (Arrangement.MoreSlot is null ? 0 : 1));
 
         _pillText = new TextBlock { FontSize = 12, FlowDirection = _isRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight };
         _pillText.SetResourceReference(TextBlock.ForegroundProperty, TextBrush);
@@ -228,6 +228,11 @@ public sealed class RingMenuView : Canvas
 
         if (_mapSize.Width > 0 && (_centre.X + left + list.DesiredSize.Width > _mapSize.Width || _centre.X + left < 0))
             left = outwards ? at.X - ButtonSize / 2 - 4 - list.DesiredSize.Width : at.X + ButtonSize / 2 + 4;
+
+        // a line that holds others opens them beside the list, away from the ring: the list stands where they have
+        // room on the map too (they are about as wide as the list)
+        if (_mapSize.Width > 0 && !_isRightToLeft && arrangement.Overflow.Any(i => i.HasChildren))
+            left = Math.Max(-_centre.X, Math.Min(left, _mapSize.Width - _centre.X - 2 * list.DesiredSize.Width - 4));
 
         var top = at.Y - ButtonSize / 2;
 

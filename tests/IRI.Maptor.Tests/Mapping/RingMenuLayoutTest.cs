@@ -12,8 +12,8 @@ namespace IRI.Maptor.Tests.Mapping;
 /// </summary>
 public class RingMenuLayoutTest
 {
-    private static EditMenuItem Action(string text, int priority = 0, RingSlot? slot = null, bool danger = false)
-        => new(text, null, () => { }) { Priority = priority, Slot = slot, IsDanger = danger };
+    private static EditMenuItem Action(string text, int priority = 0, bool danger = false)
+        => new(text, null, () => { }) { Priority = priority, IsDanger = danger };
 
     private static EditMenuItem Group(string text, params EditMenuItem[] children) => new(text, null, children);
 
@@ -22,88 +22,91 @@ public class RingMenuLayoutTest
     // ---------------------------------------------------------------- which button where
 
     [Fact]
-    public void UpToSix_AllGetAButton_OverThePlaceFirst_AndNoMore()
+    public void UpToFive_AllGetAButton_InTheOrderGiven_AndNoMore()
     {
-        var items = new[] { Action("a"), Action("b"), Action("c") };
+        var items = new[] { Action("a"), Action("b", priority: 9), Action("c") };
 
         var ring = RingMenuLayout.Arrange(items);
 
-        Assert.Equal(new[] { RingSlot.Top, RingSlot.UpperRight, RingSlot.UpperLeft }, ring.Places.Select(p => p.Slot));
+        Assert.Equal(new[] { "a", "b", "c" }, ring.Places.Select(p => p.Item.Text));
+        Assert.Equal(new[] { RingSlot.UpperLeft, RingSlot.Top, RingSlot.UpperRight }, ring.Places.Select(p => p.Slot));
         Assert.Empty(ring.Overflow);
         Assert.Null(ring.MoreSlot);
-    }
 
-    [Fact]
-    public void AnActionAskingForTheLeft_StandsAtTheLeftEnd_AndTheOthersTakeTheFreePlaces()
-    {
-        var delete = Action("delete", slot: RingSlot.Left, danger: true);
-
-        var ring = RingMenuLayout.Arrange(new[] { Action("a"), delete, Action("b") });
-
-        // three buttons side by side over the place
-        Assert.Equal(RingSlot.UpperLeft, ring.SlotOf(delete));
-        Assert.Equal(new[] { RingSlot.Top, RingSlot.UpperLeft, RingSlot.UpperRight }, ring.Places.Select(p => p.Slot));
+        Assert.Null(RingMenuLayout.Arrange(Enumerable.Range(0, 5).Select(i => Action($"a{i}")).ToArray()).MoreSlot);
     }
 
     [Theory]
+    [InlineData(1)]
     [InlineData(2)]
     [InlineData(3)]
     [InlineData(4)]
     [InlineData(5)]
-    public void TheButtons_StandSideBySide_WithNoEmptyPlaceBetween_LeftAndRightAtTheEnds(int count)
+    public void TheButtons_StandSideBySide_TheSameOnBothSidesOfTheTop(int count)
     {
-        var delete = Action("delete", slot: RingSlot.Left, danger: true);
-        var coordinates = Action("coordinates", slot: RingSlot.Right);
+        var ring = RingMenuLayout.Arrange(Enumerable.Range(0, count).Select(i => Action($"a{i}")).ToArray());
 
-        var items = new[] { delete, coordinates }.Concat(Enumerable.Range(0, count - 2).Select(i => Action($"a{i}"))).ToArray();
+        // from the top, in degrees: to the left below zero
+        var fromTop = ring.Places.Select(p => RingMenuLayout.AngleOf(p.Slot, count) - 270).Select(a => a < -180 ? a + 360 : a).ToList();
+
+        Assert.Equal(0, fromTop.Sum(), 6);
+
+        // 45° from one to the next, from left to right
+        for (var i = 1; i < fromTop.Count; i++)
+            Assert.Equal(45, fromTop[i] - fromTop[i - 1], 6);
+    }
+
+    [Fact]
+    public void FourButtons_StandAsTheOlderRingOfFour()
+    {
+        var geometry = RingMenuLayout.Place(new Point(400, 300), Map, isRightToLeft: false, buttonCount: 4);
+
+        var ring = RingMenuLayout.Arrange(Enumerable.Range(0, 4).Select(i => Action($"a{i}")).ToArray());
+
+        var at = ring.Places.Select(p => geometry.OffsetOf(p.Slot)).ToList();
+
+        // two on each side of the place, the outer ones lower, all over it
+        Assert.Equal(-at[0].X, at[3].X, 6);
+        Assert.Equal(-at[1].X, at[2].X, 6);
+        Assert.Equal(at[0].Y, at[3].Y, 6);
+        Assert.Equal(at[1].Y, at[2].Y, 6);
+        Assert.True(at[1].Y < at[0].Y && at[0].Y < 0);
+    }
+
+    [Fact]
+    public void MoreThanFive_TheFourOfHighestPriorityKeepAButton_InTheOrderGiven_TheRestAreUnderMore()
+    {
+        var priorities = new[] { 5, 4, 0, 0, 0, 0, 10, 11 };
+
+        var items = priorities.Select((p, i) => Action($"a{i}", priority: p)).ToArray();
 
         var ring = RingMenuLayout.Arrange(items);
 
-        var arc = new[] { RingSlot.Left, RingSlot.UpperLeft, RingSlot.Top, RingSlot.UpperRight, RingSlot.Right };
+        Assert.Equal(new[] { "a0", "a1", "a6", "a7" }, ring.Places.Select(p => p.Item.Text));
+        Assert.Equal(new[] { "a2", "a3", "a4", "a5" }, ring.Overflow.Select(i => i.Text));
 
-        var used = ring.Places.Select(p => Array.IndexOf(arc, p.Slot)).OrderBy(i => i).ToList();
-
-        Assert.DoesNotContain(-1, used);
-        Assert.Equal(used.Count - 1, used[^1] - used[0]);
-        Assert.Equal(used[0], Array.IndexOf(arc, ring.SlotOf(delete)!.Value));
-        Assert.Equal(used[^1], Array.IndexOf(arc, ring.SlotOf(coordinates)!.Value));
+        // "More" at the right end of the five
+        Assert.Equal(new[] { RingSlot.Left, RingSlot.UpperLeft, RingSlot.Top, RingSlot.UpperRight }, ring.Places.Select(p => p.Slot));
+        Assert.Equal(RingSlot.Right, ring.MoreSlot);
     }
 
     [Fact]
-    public void TwoAskingForOnePlace_TheFirstGetsIt()
+    public void TwoOfOnePriority_AreNotParted_TheRingThenHasSix_AllOnTheArc()
     {
-        var first = Action("first", slot: RingSlot.Left);
-        var second = Action("second", slot: RingSlot.Left);
+        // delete, continue line, extend to edge, show and copy coordinates, move, rotate
+        var priorities = new[] { 100, 90, 85, 50, 40, 80, 80 };
 
-        var ring = RingMenuLayout.Arrange(new[] { first, second });
-
-        // two buttons: the left end is the top place
-        Assert.Equal(RingSlot.Top, ring.SlotOf(first));
-        Assert.Equal(RingSlot.UpperRight, ring.SlotOf(second));
-    }
-
-    [Fact]
-    public void MoreThanSix_TheFiveOfHighestPriorityStay_TheRestGoUnderMore_InTheirOrder()
-    {
-        var items = Enumerable.Range(0, 8).Select(i => Action($"a{i}", priority: i is 6 or 7 ? 10 : 0)).ToArray();
+        var items = priorities.Select((p, i) => Action($"a{i}", priority: p)).ToArray();
 
         var ring = RingMenuLayout.Arrange(items);
 
-        Assert.Equal(new[] { "a6", "a7", "a0", "a1", "a2" }, ring.Places.Select(p => p.Item.Text));
-        Assert.Equal(new[] { "a3", "a4", "a5" }, ring.Overflow.Select(i => i.Text));
+        Assert.Equal(new[] { "a0", "a1", "a2", "a5", "a6" }, ring.Places.Select(p => p.Item.Text));
+        Assert.Equal(new[] { "a3", "a4" }, ring.Overflow.Select(i => i.Text));
+        Assert.Equal(RingSlot.Bottom, ring.MoreSlot);
 
-        Assert.NotNull(ring.MoreSlot);
-        Assert.DoesNotContain(ring.MoreSlot!.Value, ring.Places.Select(p => p.Slot));
-        Assert.Equal(6, ring.Places.Select(p => p.Slot).Append(ring.MoreSlot.Value).Distinct().Count());
-    }
-
-    [Fact]
-    public void ExactlySix_NeedNoMore()
-    {
-        var ring = RingMenuLayout.Arrange(Enumerable.Range(0, 6).Select(i => Action($"a{i}")).ToArray());
-
-        Assert.Equal(6, ring.Places.Count);
-        Assert.Null(ring.MoreSlot);
+        // the sixth is not under the place: it follows the right one down the arc, as far below level as the first
+        Assert.Equal(22.5, RingMenuLayout.AngleOf(RingSlot.Bottom, 6), 6);
+        Assert.Equal(157.5, RingMenuLayout.AngleOf(RingSlot.Left, 6), 6);
     }
 
     // ---------------------------------------------------------------- an open group

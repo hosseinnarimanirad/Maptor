@@ -33,10 +33,8 @@ public class EditMenuFilterTest
         {
             Id = "move",
             Priority = 49,
-            Slot = RingSlot.Bottom,
             IsDanger = true,
             StartsGroup = true,
-            OpensOnClick = true,
         };
 
         var onlyAdvanced = new EditMenuItem("more", null, new[] { Item("offset", advanced: true) }) { Id = "more" };
@@ -50,7 +48,7 @@ public class EditMenuFilterTest
         var move = result[1];
 
         Assert.Equal(new[] { "move.move" }, move.Children.Select(i => i.Id));
-        Assert.Equal(("move", "icon", 49, RingSlot.Bottom, true, true, true), (move.Text, move.Icon, move.Priority, move.Slot!.Value, move.IsDanger, move.StartsGroup, move.OpensOnClick));
+        Assert.Equal(("move", "icon", 49, true, true), (move.Text, move.Icon, move.Priority, move.IsDanger, move.StartsGroup));
 
         // a group with nothing taken out is the same object
         Assert.Same(untouched, result[2]);
@@ -157,20 +155,21 @@ public class EditMenuFilterTest
     // the name of the delete action is its text, in the language of the run
     private static string[] Ids(IEnumerable<EditMenuItem> items) => items.Select(i => i.IsDanger ? "delete" : i.Id).ToArray();
 
-    [Fact]
-    public void TheRingOfALineVertex_HasTheSplitsUnderMore_AndTheListHasThemAsLines() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    [Theory]
+    [InlineData(EditMenuKind.Ring)]
+    [InlineData(EditMenuKind.List)]
+    public void TheMenuOfALineVertex_GivesTheRingDeleteSplitAndTheCoordinates_TheRestIsUnderMore(EditMenuKind kind) => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
     {
-        var ring = MenuOnAVertexOfALine(_ => true, EditMenuKind.Ring).Items;
+        var items = MenuOnAVertexOfALine(_ => true, kind).Items;
 
-        // no room for the coordinates beside delete, reshape, move, rotate and "More": they are under "More" too
-        Assert.Equal(new[] { "delete", "edit.reshape", "edit.move", "edit.rotate", "edit.vertex.more" }, Ids(ring));
-        Assert.Equal(new[] { "edit.split.parts", "edit.split.features", "edit.coordinates.display", "edit.coordinates.copy" }, Ids(ring[^1].Children));
-        Assert.True(ring[^1].OpensOnClick);
+        // the same actions in the same order, whichever way they are shown
+        Assert.Equal(new[] { "delete", "edit.split", "edit.reshape", "edit.move", "edit.rotate", "edit.coordinates.display", "edit.coordinates.copy" }, Ids(items));
 
-        var list = MenuOnAVertexOfALine(_ => true, EditMenuKind.List).Items;
+        var ring = RingMenuLayout.Arrange(items);
 
-        Assert.Equal(new[] { "edit.split", "delete", "edit.reshape", "edit.move", "edit.rotate", "edit.coordinates.display", "edit.coordinates.copy" }, Ids(list));
-        Assert.True(list[^2].StartsGroup);
+        Assert.Equal(new[] { "delete", "edit.split", "edit.coordinates.display", "edit.coordinates.copy" }, Ids(ring.Places.Select(p => p.Item)));
+        Assert.Equal(new[] { "edit.reshape", "edit.move", "edit.rotate" }, Ids(ring.Overflow));
+        Assert.Equal(RingSlot.Right, ring.MoreSlot);
     });
 
     [Theory]
@@ -181,6 +180,19 @@ public class EditMenuFilterTest
         var simple = MenuOnAVertexOfALine(c => c != MapCapability.AdvancedEditTools, kind).Items;
 
         Assert.Equal(new[] { "delete", "edit.move", "edit.coordinates.display", "edit.coordinates.copy" }, Ids(simple));
+
+        // four actions: a button each, no "More"
+        Assert.Null(RingMenuLayout.Arrange(simple).MoreSlot);
+    });
+
+    [Fact]
+    public void TheEdgeOfAPolygon_GivesTheRingAddPointCutReshapeAndMove_RotateAndOffsetAreUnderMore() => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        var ring = RingMenuLayout.Arrange(MenuOnTheEdge(_ => true, EditMenuKind.Ring)!.Items);
+
+        Assert.Equal(4, ring.Places.Count);
+        Assert.Equal(new[] { "edit.cut", "edit.reshape", "edit.move" }, Ids(ring.Places.Skip(1).Select(p => p.Item)));
+        Assert.Equal(new[] { "edit.rotate", "edit.offset.move" }, Ids(ring.Overflow));
     });
 
     [Theory]
@@ -202,8 +214,8 @@ public class EditMenuFilterTest
         Assert.Contains(simple, i => i.Id == "edit.coordinates.copy");
         Assert.Contains(simple, i => i.IsDanger);
 
-        // with the advanced ones gone the ring has room for the coordinates: no "More" holding only them
-        Assert.DoesNotContain(simple, i => i.Id == "edit.vertex.more");
+        // with the advanced ones gone every action has a button: no "More"
+        Assert.Null(RingMenuLayout.Arrange(simpleMenu.Items).MoreSlot);
     });
 
     [Theory]
@@ -225,7 +237,7 @@ public class EditMenuFilterTest
         var simple = Flat(MenuOnTheEdge(c => c != MapCapability.AdvancedEditTools, kind)!.Items).ToList();
 
         Assert.DoesNotContain(simple, i => i.IsAdvanced);
-        Assert.DoesNotContain(simple, i => i.Id.StartsWith("edit.cut") || i.Id.StartsWith("edit.split") || i.Id.StartsWith("edit.offset") || i.Id.StartsWith("edit.rotate") || i.Id == "edit.reshape" || i.Id == "edit.edge.more");
+        Assert.DoesNotContain(simple, i => i.Id.StartsWith("edit.cut") || i.Id.StartsWith("edit.split") || i.Id.StartsWith("edit.offset") || i.Id.StartsWith("edit.rotate") || i.Id == "edit.reshape");
 
         // adding a point and moving the part stay
         Assert.Contains(simple, i => i.Id == "edit.move.move");

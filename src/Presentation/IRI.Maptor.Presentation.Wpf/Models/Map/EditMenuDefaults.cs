@@ -18,7 +18,7 @@ public sealed class EditMenuDefaults
     /// <summary>What a click on the group runs; null when every action of it removes something (or it has none).</summary>
     public EditMenuItem? DefaultOf(EditMenuItem group)
     {
-        if (!group.HasChildren || group.OpensOnClick)
+        if (!group.HasChildren)
             return null;
 
         if (_last.TryGetValue(group.Id, out var id) && group.Children.FirstOrDefault(c => c.Id == id && CanBeDefault(c)) is { } used)

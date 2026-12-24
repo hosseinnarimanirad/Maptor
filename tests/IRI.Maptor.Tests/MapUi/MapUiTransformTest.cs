@@ -120,18 +120,15 @@ public class MapUiTransformTest
             host.MoveTo(new WpfPoint(600, 400));
             host.RightClick();
 
-            // Move at the bottom of the ring, Rotate at its upper left
-            var centre = EditMenuCheck.Centre(host);
-            var move = EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_move);
-            var rotate = EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_rotate);
+            // move and rotate are used less in GIS work: lines of the menu of "More", after reshape
+            Assert.Equal(new[] { Resources.mapPanel_edit_reshape, Resources.mapPanel_edit_move, Resources.mapPanel_edit_rotate }, EditMenuCheck.UnderMore(host));
 
-            Assert.True(move.Y > centre.Y + 30 && Math.Abs(move.X - centre.X) < 4, $"Move is at {move}, the ring at {centre}");
-            Assert.True(rotate.X < centre.X - 15 && rotate.Y < centre.Y - 15, $"Rotate is at {rotate}, the ring at {centre}");
+            // the line "Move" opens its ways beside it: the move itself, and the copies
+            EditMenuCheck.Reveal(host, ById(host, "edit.move.move"));
 
             host.Snapshot("move-ring");
 
-            // a click on the group runs the move
-            host.Click(move);
+            EditMenuCheck.Click(host, ById(host, "edit.move.move"));
             host.Pump(400);
 
             Assert.Equal(EditSketchKind.Move, host.Map.EditSketchOnMap);
@@ -213,7 +210,7 @@ public class MapUiTransformTest
             host.MoveTo(new WpfPoint(600, 400));
             host.RightClick();
 
-            EditMenuCheck.Click(host, Resources.mapPanel_edit_rotate);
+            EditMenuCheck.Click(host, ById(host, "edit.rotate.middle"));
             host.Pump(400);
 
             Assert.Equal(EditSketchKind.Rotate, host.Map.EditSketchOnMap);

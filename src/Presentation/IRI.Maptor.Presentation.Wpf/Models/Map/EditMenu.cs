@@ -20,7 +20,7 @@ public sealed class EditMenuItem
     /// <summary>
     /// An action that groups others. In the ring its button runs the group's default (<see cref="EditMenuDefaults"/>:
     /// the one used last, else the first that removes nothing) and resting the pointer on it shows the others; in the
-    /// list it opens them beside it.
+    /// list, and in the menu of "More", it opens them beside it.
     /// </summary>
     public EditMenuItem(string text, string? icon, IReadOnlyList<EditMenuItem> children)
     {
@@ -51,34 +51,21 @@ public sealed class EditMenuItem
     /// <summary>An action that removes something: shown in the colour of danger, and never a group's default.</summary>
     public bool IsDanger { get; init; }
 
-    /// <summary>A divider is drawn above this line (in the list).</summary>
+    /// <summary>A divider is drawn above this line (in the list, and in the menu of "More").</summary>
     public bool StartsGroup { get; init; }
 
     /// <summary>
-    /// Which actions keep a button when the ring has more than it can show: the higher first, equal ones in the order
-    /// given; the others go under "More".
+    /// How much the action matters: when the ring has more actions than buttons, the higher ones keep a button and
+    /// the others are in the menu of "More". The order of the actions is the order they are given in, whatever
+    /// their priority.
     /// </summary>
     public int Priority { get; init; }
-
-    /// <summary>The place of the action on the ring wherever it is offered, so the hand learns it; null for the next free one.</summary>
-    public RingSlot? Slot { get; init; }
-
-    /// <summary>
-    /// A group that only opens (as "More"): a click shows its actions instead of running one, so it has no default.
-    /// </summary>
-    public bool OpensOnClick { get; init; }
 
     /// <summary>
     /// An action beyond the everyday ones (split, cut, reshape, trim and extend, join, offset, rotate, copy): left
     /// out where the advanced edit tools are not offered (<see cref="EditMenuFilter"/>).
     /// </summary>
     public bool IsAdvanced { get; init; }
-
-    /// <summary>
-    /// On the ring the action is two clicks away, in the group "More" (a group so marked gives its actions to it);
-    /// the list shows it as any other. For what is used less and changes the parts of the geometry.
-    /// </summary>
-    public bool IsUnderMore { get; init; }
 
     /// <summary>The same group with other actions in it.</summary>
     public EditMenuItem WithChildren(IReadOnlyList<EditMenuItem> children)
@@ -88,16 +75,14 @@ public sealed class EditMenuItem
             IsDanger = IsDanger,
             StartsGroup = StartsGroup,
             Priority = Priority,
-            Slot = Slot,
-            OpensOnClick = OpensOnClick,
             IsAdvanced = IsAdvanced,
-            IsUnderMore = IsUnderMore,
         };
 }
 
 /// <summary>
 /// The six places of a button around the clicked place: an arc over it, as the older ring had (left, upper left,
-/// top, upper right, right), and one under it for a sixth action. Mirrored in a right-to-left language.
+/// top, upper right, right), and one more (under the place for the actions of an open group; after the right one,
+/// down the arc, in a menu of six buttons). Mirrored in a right-to-left language.
 /// </summary>
 public enum RingSlot
 {
@@ -150,7 +135,7 @@ public sealed class EditMenu
 
     public string CancelText { get; init; } = string.Empty;
 
-    /// <summary>The name of the button that shows what did not fit on the ring.</summary>
+    /// <summary>The name of the button that opens the menu of the actions that have no button on the ring.</summary>
     public string MoreText { get; init; } = string.Empty;
 
     /// <summary>Ends the edit and keeps it; null when the menu has no Finish and Cancel.</summary>

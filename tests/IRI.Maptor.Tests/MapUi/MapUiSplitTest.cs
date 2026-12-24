@@ -111,7 +111,7 @@ public class MapUiSplitTest
             host.MoveTo(new WpfPoint(400, 250));
             host.RightClick();
 
-            // it changes the parts of the line: two clicks, under "More"
+            // it changes the parts of the line and is used less: a line of the menu of "More"
             Assert.DoesNotContain(Resources.mapPanel_edit_joinHere, EditMenuCheck.Texts(host));
             Assert.Contains(Resources.mapPanel_edit_more, EditMenuCheck.Texts(host));
 
@@ -147,9 +147,9 @@ public class MapUiSplitTest
             host.RightClick();
 
             // an edit that may not split: add point and reshape (a new stretch of the line), then what every edge
-            // has since: move, rotate, and the offsets under "More". No split.
+            // has: move, rotate and the offsets. Five actions, a button each, no "More". No split.
             Assert.Equal(
-                new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_reshape, Resources.mapPanel_edit_move, Resources.mapPanel_edit_rotate, Resources.mapPanel_edit_more },
+                new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_reshape, Resources.mapPanel_edit_move, Resources.mapPanel_edit_rotate, Resources.mapPanel_currentPart_offset },
                 EditMenuCheck.Texts(host));
 
             Assert.DoesNotContain(Resources.mapPanel_edit_split, EditMenuCheck.Texts(host));
@@ -169,14 +169,12 @@ public class MapUiSplitTest
             // the ring: no Finish and Cancel; it stands on the point of the edge, which it marks
             var ring = EditMenuCheck.Ring(host);
 
-            // add point, split and reshape, then move, rotate and "More" (the offsets): six, all on the ring
+            // six actions for five buttons: add point, split, reshape and move keep theirs; rotate and the offsets,
+            // used least, are in the menu of "More"
             var offered = EditMenuCheck.Texts(host);
 
-            Assert.Equal(new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_split, Resources.mapPanel_edit_reshape }, offered.Take(3));
-            Assert.Equal(6, offered.Length);
-            Assert.Contains(Resources.mapPanel_edit_move, offered);
-            Assert.Contains(Resources.mapPanel_edit_rotate, offered);
-            Assert.Contains(Resources.mapPanel_edit_more, offered);
+            Assert.Equal(new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_split, Resources.mapPanel_edit_reshape, Resources.mapPanel_edit_move, Resources.mapPanel_edit_more }, offered);
+            Assert.Equal(new[] { Resources.mapPanel_edit_rotate, Resources.mapPanel_currentPart_offset }, EditMenuCheck.UnderMore(host));
             Assert.True(ring.ShowsMarker);
             Assert.False(ring.Geometry.IsFan);
 
@@ -273,7 +271,7 @@ public class MapUiSplitTest
 
         MapUiHost.Run(host =>
         {
-            // a corner, so the menu of the vertex has the splits (under "More")
+            // a corner, so the vertex does not also have "position on line"
             var editing = StartEdit(host, canSplit: true, new WpfPoint(200, 300), new WpfPoint(400, 250), new WpfPoint(600, 300));
 
             host.MoveTo(new WpfPoint(402, 252));
@@ -291,19 +289,20 @@ public class MapUiSplitTest
 
             var texts = EditMenuCheck.Texts(host);
 
-            // delete, reshape, move, rotate and "More": with move and rotate the ring has no room left for the two
-            // coordinate buttons, which are under "More" here, so that every action of the ring has a button and
-            // "More" is never put into a list of what did not fit
-            Assert.Contains(Resources.mapPanel_currentPoint_delete, texts);
-            Assert.Contains(Resources.mapPanel_edit_move, texts);
-            Assert.Contains(Resources.mapPanel_edit_rotate, texts);
-            Assert.Contains(Resources.mapPanel_edit_more, texts);
-            Assert.DoesNotContain(Resources.mapPanel_currentPoint_displayCoordinate, texts);
-            Assert.DoesNotContain(Resources.mapPanel_currentPoint_copyCoordinate, texts);
-            Assert.True(texts.Length <= 6, $"more actions than the ring has places: {string.Join(", ", texts)}");
-            Assert.Null(ring.Arrangement.MoreSlot);
-            Assert.DoesNotContain(Resources.mapPanel_edit_split, texts);
+            // the everyday ones have a button: delete, split here, show and copy coordinates; reshape, move and
+            // rotate, used less, are lines of the menu of "More"
+            Assert.Equal(
+                new[] { Resources.mapPanel_currentPoint_delete, Resources.mapPanel_edit_split, Resources.mapPanel_currentPoint_displayCoordinate, Resources.mapPanel_currentPoint_copyCoordinate, Resources.mapPanel_edit_more },
+                texts);
+            Assert.Equal(new[] { Resources.mapPanel_edit_reshape, Resources.mapPanel_edit_move, Resources.mapPanel_edit_rotate }, EditMenuCheck.UnderMore(host));
             Assert.DoesNotContain(Resources.mapPanel_edit_finish, texts);
+
+            // five buttons: the same on both sides of the vertex, the middle one straight over it
+            var places = texts.Select(t => EditMenuCheck.CentreOf(host, t)).ToList();
+
+            Assert.InRange(places[2].X, centre.X - 0.5, centre.X + 0.5);
+            Assert.InRange(places[0].X + places[4].X, 2 * centre.X - 1, 2 * centre.X + 1);
+            Assert.InRange(places[1].X + places[3].X, 2 * centre.X - 1, 2 * centre.X + 1);
 
             var xs = texts.Select(t => EditMenuCheck.CentreOf(host, t).X).ToList();
 
@@ -312,8 +311,8 @@ public class MapUiSplitTest
 
             host.Snapshot("ring-vertex");
 
-            // passing over "More" does not open it; resting on it does
-            var onMore = EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_more);
+            // passing over "split here" does not open it; resting on it does
+            var onMore = EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_split);
 
             host.MoveTo(onMore);
             host.Pump(100);
@@ -322,13 +321,11 @@ public class MapUiSplitTest
 
             host.Pump(700);
 
-            Assert.Equal(Resources.mapPanel_edit_more, ring.OpenGroup?.Text);
+            Assert.Equal(Resources.mapPanel_edit_split, ring.OpenGroup?.Text);
             Assert.NotNull(ring.ButtonOf(EditMenuCheck.Item(host, Resources.mapPanel_edit_splitIntoParts)));
             Assert.NotNull(ring.ButtonOf(EditMenuCheck.Item(host, Resources.mapPanel_edit_splitIntoFeatures)));
-            Assert.NotNull(ring.ButtonOf(EditMenuCheck.Item(host, Resources.mapPanel_currentPoint_displayCoordinate)));
-            Assert.NotNull(ring.ButtonOf(EditMenuCheck.Item(host, Resources.mapPanel_currentPoint_copyCoordinate)));
 
-            host.Snapshot("ring-vertex-more");
+            host.Snapshot("ring-vertex-split");
 
             // the pointer leaves the ring: the group closes, the ring stays
             host.MoveTo(new WpfPoint(centre.X + 160, centre.Y + 160));
@@ -357,7 +354,7 @@ public class MapUiSplitTest
             Assert.Null(host.Map.RingMenuOnMap);
             Assert.NotNull(host.Map.CurrentEditingLayer);
 
-            // a click on "More" opens it at once and runs nothing; then "into features" with a click
+            // a click on "More" opens its menu of names beside the ring and runs nothing; Esc closes the menu first
             host.MoveTo(new WpfPoint(402, 252));
             host.RightClick();
 
@@ -366,8 +363,34 @@ public class MapUiSplitTest
             EditMenuCheck.Click(host, Resources.mapPanel_edit_more);
             host.Pump(300);
 
-            Assert.Equal(Resources.mapPanel_edit_more, ring.OpenGroup?.Text);
+            Assert.NotNull(ring.MoreList);
+            Assert.Null(ring.OpenGroup);
+            Assert.Equal(new[] { Resources.mapPanel_edit_reshape, Resources.mapPanel_edit_move, Resources.mapPanel_edit_rotate }, ring.MoreList!.Menu.Items.Select(i => i.Text));
             Assert.Equal(1, host.Map.CurrentEditingLayer!.PartCount);
+
+            host.Snapshot("ring-vertex-more");
+
+            host.Press(Key.Escape);
+            host.Pump(200);
+
+            Assert.Null(ring.MoreList);
+            Assert.NotNull(host.Map.RingMenuOnMap);
+
+            // a line of the menu, with the real mouse: reshape starts its line
+            EditMenuCheck.Click(host, Resources.mapPanel_edit_reshape);
+            host.Pump(400);
+
+            Assert.Null(host.Map.RingMenuOnMap);
+            Assert.NotNull(host.Map.EditSketchOnMap);
+
+            host.Press(Key.Escape);
+            host.Pump(300);
+
+            Assert.Null(host.Map.EditSketchOnMap);
+
+            // and "into features" from its group on the ring, with a click
+            host.MoveTo(new WpfPoint(402, 252));
+            host.RightClick();
 
             EditMenuCheck.Click(host, Resources.mapPanel_edit_splitIntoFeatures);
             host.Pump(400);
@@ -556,14 +579,14 @@ public class MapUiSplitTest
         {
             var editing = StartEdit(host, canSplit: true, new WpfPoint(200, 300), new WpfPoint(400, 300), new WpfPoint(600, 300));
 
-            // the vertex in the middle lies on the straight line between its neighbours: five options, with
-            // "position on line" among them and the splits under "More"
+            // the vertex in the middle lies on the straight line between its neighbours: "position on line" is
+            // offered, as a line of the menu of "More"
             host.MoveTo(new WpfPoint(400, 300));
             host.RightClick();
 
             var texts = EditMenuCheck.Texts(host);
 
-            // under "More", with the splits
+            // under "More"
             Assert.DoesNotContain(Resources.mapPanel_currentPoint_positionOnLine, texts);
             Assert.Contains(Resources.mapPanel_edit_more, texts);
             Assert.NotNull(EditMenuCheck.Item(host, Resources.mapPanel_currentPoint_positionOnLine));

@@ -114,13 +114,17 @@ public class MapUiShapesTest
             host.RightClick();
 
             Assert.Contains(Resources.mapPanel_edit_cutPolygon, EditMenuCheck.Texts(host));
-            Assert.Contains(Resources.mapPanel_edit_reshape, EditMenuCheck.Texts(host));
+            Assert.NotNull(EditMenuCheck.Item(host, Resources.mapPanel_edit_reshape));
 
-            // the cut is the top button of the ring, as in the mock-up
+            // add point, cut polygon, reshape, move and "More": the cut is the second button, up and to the left
+            Assert.Equal(
+                new[] { Resources.map_draw_addPoint, Resources.mapPanel_edit_cutPolygon, Resources.mapPanel_edit_reshape, Resources.mapPanel_edit_move, Resources.mapPanel_edit_more },
+                EditMenuCheck.Texts(host));
+
             var cut = EditMenuCheck.CentreOf(host, Resources.mapPanel_edit_cutPolygon);
             var centre = EditMenuCheck.Centre(host);
 
-            Assert.True(cut.Y < centre.Y - 30 && System.Math.Abs(cut.X - centre.X) < 4, $"Cut polygon is at {cut}, the ring at {centre}");
+            Assert.True(cut.Y < centre.Y - 30 && cut.X < centre.X - 30, $"Cut polygon is at {cut}, the ring at {centre}");
 
             // resting on it shows its two ways
             host.MoveTo(cut);
@@ -188,7 +192,7 @@ public class MapUiShapesTest
             host.RightClick();
 
             Assert.Contains(Resources.mapPanel_edit_cutPolygon, EditMenuCheck.Texts(host));
-            Assert.Contains(Resources.mapPanel_edit_reshape, EditMenuCheck.Texts(host));
+            Assert.NotNull(EditMenuCheck.Item(host, Resources.mapPanel_edit_reshape));
 
             host.Snapshot("corner-ring");
 
@@ -280,7 +284,7 @@ public class MapUiShapesTest
             host.MoveTo(new WpfPoint(400, 300));
             host.RightClick();
 
-            Assert.Contains(Resources.mapPanel_edit_reshape, EditMenuCheck.Texts(host));
+            Assert.NotNull(EditMenuCheck.Item(host, Resources.mapPanel_edit_reshape));
 
             host.Snapshot("line-vertex-ring");
 

@@ -339,7 +339,7 @@
                 <!-- ============ RING MENU ============ -->
                 <TextBlock Text="Ring menu" Style="{StaticResource IRI.Maptor.Styles.TextBlock.SectionHeader}" />
                 <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.Note}" TextWrapping="Wrap"
-                           Text="The right-click menu of an edit (RingMenuView), with made-up actions. Right-click the stage: a click on a button with a corner mark runs its default (the one used last); rest the pointer on it to see the others. Eight actions do not fit in six buttons, so the last one is More. Right-click near an edge of the stage to see the fan." />
+                           Text="The right-click menu of an edit (RingMenuView), with made-up actions. Right-click the stage: a click on a button with a corner mark runs its default (the one used last); rest the pointer on it to see the others. Eight actions for five buttons: the four that matter most keep one, and More opens the rest as a menu of names. Right-click near an edge of the stage to see the fan." />
                 <Border Margin="0,8,0,4" CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Surface}" ClipToBounds="True">
                     <Canvas x:Name="ringStage" Height="300" Background="#4A5D3A" ClipToBounds="True"
                             MouseRightButtonUp="OnRingStageRightClick" MouseLeftButtonDown="OnRingStageClick" />

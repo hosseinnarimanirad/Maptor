@@ -96,11 +96,12 @@ public class MapUiOffsetTest
             host.MoveTo(new WpfPoint(400, 303));
             host.RightClick();
 
-            // two clicks: under More
-            Assert.Contains(Resources.mapPanel_edit_more, EditMenuCheck.Texts(host));
+            // used least: "Offset" is the last action (a button when the ring has room, else a line of the menu of
+            // "More") and holds its three ways
             Assert.DoesNotContain(Resources.mapPanel_edit_offsetCopy, EditMenuCheck.Texts(host));
+            Assert.Equal(3, EditMenuCheck.Item(host, Resources.mapPanel_currentPart_offset).Children.Count);
 
-            EditMenuCheck.Click(host, Resources.mapPanel_edit_more);
+            EditMenuCheck.Reveal(host, EditMenuCheck.Item(host, Resources.mapPanel_edit_offsetCopy));
             host.Pump(400);
 
             host.Snapshot("offset-more");
@@ -222,13 +223,12 @@ public class MapUiOffsetTest
         {
             var editing = StartEdit(host, Square(host));
 
-            // a polygon has no copy: under More only the offset itself
+            // a polygon has no copy: the offset itself is a line of the menu of "More", after rotate, with no ways to choose
             host.MoveTo(new WpfPoint(400, 153));
             host.RightClick();
 
-            var more = EditMenuCheck.Item(host, Resources.mapPanel_edit_more);
-
-            Assert.Equal(new[] { Resources.mapPanel_edit_offset }, more.Children.Select(c => c.Text).ToArray());
+            Assert.Equal(new[] { Resources.mapPanel_edit_rotate, Resources.mapPanel_edit_offset }, EditMenuCheck.UnderMore(host));
+            Assert.False(EditMenuCheck.Item(host, Resources.mapPanel_edit_offset).HasChildren);
 
             host.Press(Key.Escape);
             host.Pump(200);
