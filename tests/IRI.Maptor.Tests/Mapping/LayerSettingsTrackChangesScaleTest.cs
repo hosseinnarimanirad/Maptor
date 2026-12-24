@@ -97,12 +97,11 @@ public class LayerSettingsTrackChangesScaleTest
         Assert.Equal(Count, tab.Changes.Count);
         Assert.Equal(Count, tab.UpdatedCount);
 
-        var follow = Time("one more edit", () =>
-        {
-            Assert.True(source.UpdateGeometry(features[0], Line(1, 0.75)));
+        // The edit itself is the source's and is only written out: a geometry update works out the extent of the
+        // whole set again, about 0.3 s here and over a second while other tests run. The tab's part is the reload.
+        Time("one more edit (the source)", () => Assert.True(source.UpdateGeometry(features[0], Line(1, 0.75))));
 
-            tab.Reload();
-        });
+        var follow = Time("following it (the tab)", () => tab.Reload());
 
         Assert.Equal(Count, tab.Changes.Count);
 
