@@ -77,6 +77,94 @@ public class MapUiTransformTest
 
     private static EditableFeatureLayer Layer(MapUiHost host) => host.Map.CurrentEditingLayer!;
 
+    [Fact]
+    public void InPersian_MoreIsTheLeftEnd_ItsMenuOpensAwayFromTheRing_AndKeepsItsPlaceWhenALineOpensItsLines()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        var localization = IRI.Maptor.Presentation.Core.Localization.LocalizationManager.Instance;
+
+        var previous = localization.CurrentCulture;
+
+        localization.SetCulture(CultureInfo.GetCultureInfo("fa-IR"));
+
+        try
+        {
+            MapUiHost.Run(host =>
+            {
+                var editing = StartEdit(host, Square(host));
+
+                host.MoveTo(new WpfPoint(600, 400));
+                host.RightClick();
+
+                var ring = EditMenuCheck.Ring(host);
+
+                // mirrored: delete at the right end, "More" at the left end
+                var centre = EditMenuCheck.Centre(host);
+                var more = EditMenuCheck.CentreOf(host, ring.Menu.MoreText);
+                var delete = EditMenuCheck.CentreOf(host, ring.Arrangement.Places[0].Item);
+
+                Assert.True(more.X < centre.X - 30 && delete.X > centre.X + 30, $"More is at {more}, delete at {delete}, the ring at {centre}");
+
+                host.Snapshot("rtl-ring");
+
+                host.Click(more);
+                host.WaitFor(() => ring.MoreList is not null, "the menu of More did not open");
+                host.Pump(300);
+
+                var list = ring.MoreList!;
+
+                var line = list.RowOf(ById(host, "edit.move"))!;
+
+                // on the map, from its left edge to its right one (a mirrored element has its own origin on the right)
+                (double Left, double Right, double Top) On(System.Windows.FrameworkElement element)
+                {
+                    var a = element.TranslatePoint(new WpfPoint(0, 0), host.Map);
+                    var b = element.TranslatePoint(new WpfPoint(element.ActualWidth, 0), host.Map);
+
+                    return (Math.Min(a.X, b.X), Math.Max(a.X, b.X), a.Y);
+                }
+
+                // beside "More", on the side away from the ring
+                var before = On(line);
+
+                Assert.True(before.Right < more.X - 15, $"the menu is at {before.Left:0}..{before.Right:0}, More at {more.X:0}");
+
+                host.Snapshot("rtl-more");
+
+                // the line "Move" opens its lines further from the ring; the menu itself stays where it was
+                EditMenuCheck.Reveal(host, ById(host, "edit.move.move"));
+                host.Pump(300);
+
+                var after = On(line);
+
+                Assert.True(Math.Abs(after.Left - before.Left) <= 1 && Math.Abs(after.Top - before.Top) <= 1, $"the menu moved from {before} to {after} when its line opened");
+
+                var childAt = On(list.RowOf(ById(host, "edit.move.move"))!);
+
+                Assert.True(childAt.Left >= 0 && childAt.Right <= host.Map.ActualWidth, $"the opened lines are at {childAt.Left:0}..{childAt.Right:0}, off the map");
+                Assert.True(childAt.Right <= after.Left + 1, $"the opened lines at {childAt.Left:0}..{childAt.Right:0} are not on the far side of the menu at {after.Left:0}..{after.Right:0}");
+
+                host.Snapshot("rtl-more-lines");
+
+                EditMenuCheck.Click(host, ById(host, "edit.move.move"));
+                host.Pump(400);
+
+                Assert.Equal(EditSketchKind.Move, host.Map.EditSketchOnMap);
+
+                host.Press(Key.Escape);
+                host.Pump(300);
+
+                CancelEdit(host, editing);
+            }, Plain);
+        }
+        finally
+        {
+            localization.SetCulture(previous);
+        }
+    }
+
     // an action of the ring by its id, also one a group holds
     private static EditMenuItem ById(MapUiHost host, string id)
     {

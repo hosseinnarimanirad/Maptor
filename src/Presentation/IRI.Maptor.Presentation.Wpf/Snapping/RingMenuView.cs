@@ -231,8 +231,26 @@ public sealed class RingMenuView : Canvas
 
         // a line that holds others opens them beside the list, away from the ring: the list stands where they have
         // room on the map too (they are about as wide as the list)
-        if (_mapSize.Width > 0 && !_isRightToLeft && arrangement.Overflow.Any(i => i.HasChildren))
-            left = Math.Max(-_centre.X, Math.Min(left, _mapSize.Width - _centre.X - 2 * list.DesiredSize.Width - 4));
+        var width = list.DesiredSize.Width;
+
+        var holdsLines = _mapSize.Width > 0 && arrangement.Overflow.Any(i => i.HasChildren);
+
+        if (_isRightToLeft)
+        {
+            // mirrored, the lines open on the left and the list grows that way: its right edge is what stays
+            var right = left + width;
+
+            if (holdsLines)
+                right = Math.Min(_mapSize.Width - _centre.X, Math.Max(right, 2 * width + 4 - _centre.X));
+
+            left = right - width;
+
+            list.SizeChanged += (s, e) => SetLeft(list, right - e.NewSize.Width);
+        }
+        else if (holdsLines)
+        {
+            left = Math.Max(-_centre.X, Math.Min(left, _mapSize.Width - _centre.X - 2 * width - 4));
+        }
 
         var top = at.Y - ButtonSize / 2;
 
