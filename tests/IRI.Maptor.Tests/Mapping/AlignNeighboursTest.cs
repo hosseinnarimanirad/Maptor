@@ -144,6 +144,36 @@ public class AlignNeighboursTest
     }
 
     [Fact]
+    public void ALook_SaysWhatAClickWouldDo_AndPicksNothing()
+    {
+        var (_, source, features) = CreateTable();
+
+        var session = new AlignSession(source, features[ReferenceId]);
+
+        var west = session.PeekAtAsync(new Point(-5, 5)).Result;
+
+        Assert.Same(features[WestId], west.Feature);
+        Assert.Equal(AlignPick.Picked, west.Click);
+
+        // across the alley and inside the reference: the polygon and why it would not be picked
+        Assert.Equal((features[AlleyId], AlignPick.NothingToAlign), session.PeekAtAsync(new Point(5, 15)).Result);
+        Assert.Equal((features[CoveredId], AlignPick.WouldVanish), session.PeekAtAsync(new Point(6, 5)).Result);
+
+        // the reference itself, empty ground
+        Assert.Equal((null, AlignPick.NoPolygon), session.PeekAtAsync(new Point(5, 1)).Result);
+        Assert.Equal((null, AlignPick.NoPolygon), session.PeekAtAsync(new Point(50, 50)).Result);
+
+        Assert.Empty(session.Picked);
+
+        // once picked, a look elsewhere in the same polygon says the next click unpicks it, and after that picks again
+        Assert.Equal(AlignPick.Picked, session.ToggleAtAsync(new Point(-5, 5)).Result);
+        Assert.Equal((features[WestId], AlignPick.Unpicked), session.PeekAtAsync(new Point(-6, 4)).Result);
+
+        Assert.Equal(AlignPick.Unpicked, session.ToggleAtAsync(new Point(-5, 5)).Result);
+        Assert.Equal((features[WestId], AlignPick.Picked), session.PeekAtAsync(new Point(-6, 4)).Result);
+    }
+
+    [Fact]
     public void APolygonTheReferenceWouldCutInPieces_IsNotPicked()
     {
         var (_, source, features) = CreateTable();

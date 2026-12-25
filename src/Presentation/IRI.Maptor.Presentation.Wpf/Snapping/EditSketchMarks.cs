@@ -25,6 +25,8 @@ public sealed class EditSketchMarks
 
     private readonly List<Path> _areas = new();
 
+    private readonly List<Path> _outlines = new();
+
     public EditSketchMarks(Canvas overlay)
     {
         _overlay = overlay;
@@ -105,12 +107,53 @@ public sealed class EditSketchMarks
 
     public void HideAreas() => ShowAreas([]);
 
+    /// <summary>Draws the outlines of shapes, with no fill: each a set of rings with its colour, its thickness and whether it is dashed.</summary>
+    public void ShowOutlines(IReadOnlyList<(IReadOnlyList<IReadOnlyList<Point>> Rings, Color Colour, double Thickness, bool Dashed)> outlines)
+    {
+        while (_outlines.Count < outlines.Count)
+        {
+            var path = new Path { IsHitTestVisible = false, StrokeLineJoin = PenLineJoin.Round };
+
+            // under the line being drawn
+            _overlay.Children.Insert(0, path);
+
+            _outlines.Add(path);
+        }
+
+        for (int i = 0; i < _outlines.Count; i++)
+        {
+            if (i >= outlines.Count)
+            {
+                _outlines[i].Visibility = Visibility.Collapsed;
+
+                continue;
+            }
+
+            var (rings, colour, thickness, dashed) = outlines[i];
+
+            var geometry = new PathGeometry();
+
+            foreach (var ring in rings.Where(r => r.Count >= 2))
+                geometry.Figures.Add(new PathFigure(ring[0], new[] { new PolyLineSegment(ring.Skip(1), true) }, true));
+
+            _outlines[i].Data = geometry;
+            _outlines[i].Stroke = new SolidColorBrush(colour);
+            _outlines[i].StrokeThickness = thickness;
+            _outlines[i].StrokeDashArray = dashed ? new DoubleCollection { 3, 2 } : null;
+            _outlines[i].Visibility = Visibility.Visible;
+        }
+
+        OutlineCount = outlines.Count;
+    }
+
     public void Hide()
     {
         _placed.Visibility = Visibility.Collapsed;
         _band.Visibility = Visibility.Collapsed;
 
         HideAreas();
+
+        ShowOutlines([]);
 
         PlacedCount = 0;
     }
@@ -120,4 +163,7 @@ public sealed class EditSketchMarks
 
     /// <summary>How many areas are tinted; for tests.</summary>
     public int AreaCount { get; private set; }
+
+    /// <summary>How many outlines are drawn; for tests.</summary>
+    public int OutlineCount { get; private set; }
 }

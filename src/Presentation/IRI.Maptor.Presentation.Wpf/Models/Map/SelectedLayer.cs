@@ -1609,14 +1609,24 @@ public class SelectedLayer : Notifier
 
         try
         {
-            var session = await RequestPickNeighboursAsync!.Invoke(HighlightedFeatures!.First());
+            // the table's own selection is taken off the map while neighbours are picked, so only the chosen
+            // polygon and the picks show; it comes back however the picking ends
+            if (ShowSelectedOnMap && RequestFeaturesChangedAsync is not null)
+                await RequestFeaturesChangedAsync.Invoke(Enumerable.Empty<Feature<Point>>(), null);
 
-            if (session is null || AlignNeighbours(session) == 0)
-                return;
+            try
+            {
+                var session = await RequestPickNeighboursAsync!.Invoke(HighlightedFeatures!.First());
 
-            RequestRefreshLayer?.Invoke(layer);
+                if (session is not null && AlignNeighbours(session) > 0)
+                    RequestRefreshLayer?.Invoke(layer);
+            }
+            finally
+            {
+                await RefreshSelectedFeaturesOnMap(GetSelectedFeatures(), layer?.DefaultSymbology?.StrokeThickness);
 
-            await RefreshSelectedFeaturesOnMap(GetSelectedFeatures(), layer?.DefaultSymbology?.StrokeThickness);
+                await RefreshHighlightedFeaturesOnMap(HighlightedFeatures);
+            }
         }
         catch (DomainException ex)
         {

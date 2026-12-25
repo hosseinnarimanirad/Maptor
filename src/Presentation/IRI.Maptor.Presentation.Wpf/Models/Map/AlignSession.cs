@@ -65,6 +65,9 @@ public sealed class AlignSession
 
     private readonly List<AlignedNeighbour> _picked = new();
 
+    // what the last look found, kept while the pointer stays inside that polygon: no read of the layer per move
+    private (Feature<Point> Feature, AlignPick Click)? _peeked;
+
     /// <param name="source">The layer's features (Web Mercator).</param>
     /// <param name="reference">The polygon the others are made to fit.</param>
     public AlignSession(IVectorDataSource source, Feature<Point> reference)
@@ -107,20 +110,48 @@ public sealed class AlignSession
     /// </summary>
     public async Task<AlignPick> ToggleAtAsync(Point mapPoint)
     {
+        _peeked = null;
+
+        var (feature, click, alignment) = await FindAtAsync(mapPoint);
+
+        if (click == AlignPick.Unpicked)
+            _picked.RemoveAll(p => p.Feature.Id == feature!.Id);
+
+        else if (click == AlignPick.Picked)
+            _picked.Add(new AlignedNeighbour(feature!, alignment!));
+
+        return click;
+    }
+
+    /// <summary>
+    /// What lies at <paramref name="mapPoint"/> (Web Mercator) and what a click there would do, with nothing
+    /// changed: the polygon (null when there is none) and the answer <see cref="ToggleAtAsync"/> would give.
+    /// </summary>
+    public async Task<(Feature<Point>? Feature, AlignPick Click)> PeekAtAsync(Point mapPoint)
+    {
+        if (_peeked is { } last && TopologyUtility.IsPointInPolygon(last.Feature.TheGeometry, mapPoint))
+            return last;
+
+        var (feature, click, _) = await FindAtAsync(mapPoint);
+
+        _peeked = feature is null ? null : (feature, click);
+
+        return (feature, click);
+    }
+
+    // the polygon a click at the place is about, what the click would do, and its new shape when it would be picked
+    private async Task<(Feature<Point>? Feature, AlignPick Click, PolygonAlignment<Point>? Alignment)> FindAtAsync(Point mapPoint)
+    {
         var around = new BoundingBox(mapPoint, Tolerance).AsGeometry<Point>(Reference.TheGeometry.Srid);
 
         var under = (await OthersAsync(around)).Where(f => TopologyUtility.IsPointInPolygon(f.TheGeometry, mapPoint)).ToList();
 
         if (under.Count == 0)
-            return AlignPick.NoPolygon;
+            return (null, AlignPick.NoPolygon, null);
 
         // a click on a picked polygon unpicks it, also where another polygon lies under the same place
         if (under.FirstOrDefault(IsPicked) is { } picked)
-        {
-            _picked.RemoveAll(p => p.Feature.Id == picked.Id);
-
-            return AlignPick.Unpicked;
-        }
+            return (picked, AlignPick.Unpicked, null);
 
         var refusal = AlignPick.NothingToAlign;
 
@@ -131,8 +162,7 @@ public sealed class AlignSession
             switch (alignment.Outcome)
             {
                 case PolygonAlignOutcome.Aligned:
-                    _picked.Add(new AlignedNeighbour(feature, alignment));
-                    return AlignPick.Picked;
+                    return (feature, AlignPick.Picked, alignment);
 
                 case PolygonAlignOutcome.Vanishes:
                     refusal = AlignPick.WouldVanish;
@@ -144,7 +174,7 @@ public sealed class AlignSession
             }
         }
 
-        return refusal;
+        return (under[0], refusal, null);
     }
 
     private bool IsPicked(Feature<Point> feature) => _picked.Any(p => p.Feature.Id == feature.Id);

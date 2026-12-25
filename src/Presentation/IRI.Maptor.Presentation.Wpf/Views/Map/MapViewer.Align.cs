@@ -15,13 +15,19 @@ namespace IRI.Maptor.Presentation.Wpf.Controls;
 // Align neighbours (step 7 of the edit tools, 2026-12-14): after a polygon was edited, the user says which polygons
 // of its layer are its neighbours by clicking them, and each is made to fit it. Which polygons are picked and what
 // each becomes is the session's (AlignSession, PolygonAlign); writing them is the attribute table's
-// (SelectedLayer.AlignNeighbours). Here the clicks are taken and the picks are shown: a picked polygon outlined in
-// its new shape, what it gives up red, the pockets it takes green. A click picks or unpicks, a drag still pans,
-// Enter applies, Esc or a right click leaves with nothing changed. It runs as the merge of drawings does
-// (PickDrawingsToMerge).
+// (SelectedLayer.AlignNeighbours). Here the clicks are taken and the picks are shown: the chosen polygon outlined in
+// the colour of an edit's line, a picked polygon outlined thick in its new shape, what it gives up red, the pockets
+// it takes green. The polygon under the pointer is outlined dashed before any click, grey with the reason beside
+// the pointer when it cannot be aligned. A click picks or unpicks, a drag still pans, Enter applies, Esc or a right
+// click leaves with nothing changed. It runs as the merge of drawings does (PickDrawingsToMerge).
 public partial class MapViewer
 {
-    private static readonly Color PickedColour = Color.FromRgb(0x1F, 0x29, 0x37);
+    private static readonly Color PickedColour = Color.FromRgb(0x25, 0x63, 0xEB);
+
+    private static readonly Color RefusedColour = Color.FromRgb(0x6B, 0x72, 0x80);
+
+    // the pointer rests this long before the layer is asked what lies under it
+    private static readonly TimeSpan AlignHoverRest = TimeSpan.FromMilliseconds(80);
 
     private AlignSession? _align;
 
@@ -32,6 +38,17 @@ public partial class MapViewer
     private EditSketchMarks? _alignMarks;
 
     private MapNote? _alignNote;
+
+    // the polygon under the pointer and what a click on it would do
+    private (IRI.Maptor.Core.Spatial.Primitives.Feature<IRI.Maptor.Core.Common.Primitives.Point> Feature, AlignPick Click)? _alignLit;
+
+    // where the pointer went since the last look, and whether a look is on its way
+    private Point? _alignHoverAt;
+
+    private bool _alignLooking;
+
+    /// <summary>The polygon under the pointer while neighbours are picked, and what a click on it would do; for tests.</summary>
+    public (IRI.Maptor.Core.Spatial.Primitives.Feature<IRI.Maptor.Core.Common.Primitives.Point> Feature, AlignPick Click)? AlignLitOnMap => _alignLit;
 
     /// <summary>The picks of the align the user is clicking polygons for, else null; for tests.</summary>
     public AlignSession? AlignOnMap => _align;
@@ -96,6 +113,8 @@ public partial class MapViewer
 
         _align = null;
         _alignPressedAt = null;
+        _alignLit = null;
+        _alignHoverAt = null;
 
         var ended = _alignEnded;
 
@@ -118,10 +137,21 @@ public partial class MapViewer
 
         var areas = new List<(IReadOnlyList<IReadOnlyList<Point>> Rings, Color Colour, bool Outlined)>();
 
+        // the polygon the others are made to fit, then every pick, then the polygon under the pointer
+        var outlines = new List<(IReadOnlyList<IReadOnlyList<Point>> Rings, Color Colour, double Thickness, bool Dashed)>
+        {
+            (ScreenRings(session.Reference.TheGeometry), EditSketchMarks.LineColour, 3, false),
+        };
+
         foreach (var pick in session.Picked)
         {
             if (pick.Alignment.Result is { } shape)
-                areas.Add((ScreenRings(shape), PickedColour, true));
+            {
+                var rings = ScreenRings(shape);
+
+                areas.Add((rings, PickedColour, false));
+                outlines.Add((rings, PickedColour, 3, false));
+            }
 
             if (pick.Alignment.Lost is { } lost)
                 areas.Add((ScreenRings(lost), RemovedColour, true));
@@ -130,7 +160,73 @@ public partial class MapViewer
                 areas.Add((ScreenRings(pocket), AddedColour, true));
         }
 
+        if (_alignLit is { } lit)
+            outlines.Add((ScreenRings(lit.Feature.TheGeometry), AlignRefusalKey(lit.Click) is null ? PickedColour : RefusedColour, 2, true));
+
         _alignMarks?.ShowAreas(areas);
+        _alignMarks?.ShowOutlines(outlines);
+    }
+
+    // why a click on a polygon picks nothing, as the key of the note; null when it picks or unpicks
+    private static string? AlignRefusalKey(AlignPick click) => click switch
+    {
+        AlignPick.NothingToAlign => "map_align_nothing",
+        AlignPick.WouldVanish => "map_align_vanishes",
+        AlignPick.WouldSplit => "map_align_splits",
+        _ => null,
+    };
+
+    // Asks what lies under the pointer once it rests, one look at a time, the last place winning; the polygon is
+    // then outlined and, when a click would pick nothing, the reason is said beside the pointer before the click.
+    private async void LookUnderPointer(Point at)
+    {
+        _alignHoverAt = at;
+
+        if (_alignLooking)
+            return;
+
+        _alignLooking = true;
+
+        try
+        {
+            while (_alignHoverAt is { } place && _align is { } session && this.viewTransform is not null)
+            {
+                await Task.Delay(AlignHoverRest);
+
+                // moved on meanwhile: wait for it to rest
+                if (_alignHoverAt != place)
+                    continue;
+
+                _alignHoverAt = null;
+
+                var (feature, click) = await session.PeekAtAsync(ScreenToMap(place).AsPoint());
+
+                if (!ReferenceEquals(_align, session))
+                    return;
+
+                var before = _alignLit;
+
+                _alignLit = feature is null ? null : (feature, click);
+
+                ShowAlign();
+
+                if (ReferenceEquals(before?.Feature, feature) && before?.Click == _alignLit?.Click)
+                    continue;
+
+                if (AlignRefusalKey(click) is { } key)
+                    ShowAlignHint(key);
+                else
+                    _pointerHint?.Hide();
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Align look failed: {ex}");
+        }
+        finally
+        {
+            _alignLooking = false;
+        }
     }
 
     private void ShowAlignHint(string key)
@@ -145,6 +241,8 @@ public partial class MapViewer
     {
         if (e.LeftButton == MouseButtonState.Pressed || e.MiddleButton == MouseButtonState.Pressed)
             ShowAlign();
+        else
+            LookUnderPointer(e.GetPosition(this.mapView));
     }
 
     private void Align_LeftDown(object sender, MouseButtonEventArgs e) => _alignPressedAt = e.GetPosition(this.mapView);
@@ -170,26 +268,15 @@ public partial class MapViewer
             if (!ReferenceEquals(_align, session))
                 return;
 
-            switch (outcome)
-            {
-                case AlignPick.NothingToAlign:
-                    ShowAlignHint("map_align_nothing");
-                    break;
-
-                case AlignPick.WouldVanish:
-                    ShowAlignHint("map_align_vanishes");
-                    break;
-
-                case AlignPick.WouldSplit:
-                    ShowAlignHint("map_align_splits");
-                    break;
-
-                default:
-                    _pointerHint?.Hide();
-                    break;
-            }
+            if (AlignRefusalKey(outcome) is { } key)
+                ShowAlignHint(key);
+            else
+                _pointerHint?.Hide();
 
             ShowAlign();
+
+            // what a second click here would do has changed
+            LookUnderPointer(at);
         }
         catch (Exception ex)
         {

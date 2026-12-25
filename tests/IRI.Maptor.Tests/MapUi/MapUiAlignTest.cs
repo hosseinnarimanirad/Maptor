@@ -87,6 +87,15 @@ public class MapUiAlignTest
 
             host.Snapshot("align-start");
 
+            // the pointer over the west parcel: it is outlined before any click (the reference, the pick and it)
+            host.MoveTo(new WpfPoint(250, 250));
+            host.WaitFor(() => host.Map.AlignLitOnMap is { Click: AlignPick.Picked }, "the parcel under the pointer was not lit");
+
+            Assert.Equal(west.Id, host.Map.AlignLitOnMap!.Value.Feature.Id);
+            Assert.Equal(3, host.Map.AlignMarksOnMap.OutlineCount);
+
+            host.Snapshot("align-hover");
+
             // a click on the west parcel picks it, with the pocket it takes
             host.Click(new WpfPoint(250, 250));
             host.WaitFor(() => session.Picked.Count == 2, "the west parcel was not picked");
@@ -140,6 +149,7 @@ public class MapUiAlignTest
             Assert.Null(host.Map.AlignOnMap);
             Assert.False(host.Map.AlignNoteOnMap.IsShown);
             Assert.Equal(0, host.Map.AlignMarksOnMap.AreaCount);
+            Assert.Equal(0, host.Map.AlignMarksOnMap.OutlineCount);
         });
     }
 
