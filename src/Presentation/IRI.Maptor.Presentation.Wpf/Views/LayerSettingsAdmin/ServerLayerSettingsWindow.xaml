@@ -39,11 +39,11 @@
                                   ShowTertiary="True"
                                   TertiaryCommand="{Binding RevertCommand}"
                                   TertiaryText="{Binding [serverLayerSettings_revert], Source={StaticResource Localization}}"
-                                  TertiaryIconKind="Undo"
+                                  TertiaryIcon="Undo"
                                   SecondaryText="{Binding [common_close], Source={StaticResource Localization}}"
-                                  SecondaryIconKind="Close"
+                                  SecondaryIcon="CloseDialog"
                                   PrimaryCommand="{Binding SaveCommand}"
                                   PrimaryText="{Binding [common_save], Source={StaticResource Localization}}"
-                                  PrimaryIconKind="ContentSave"/>
+                                  PrimaryIcon="SaveChanges"/>
     </Grid>
 </mahApp:MetroWindow>

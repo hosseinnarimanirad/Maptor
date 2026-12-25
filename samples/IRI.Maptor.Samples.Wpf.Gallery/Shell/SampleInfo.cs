@@ -1,12 +1,12 @@
 using System;
 using System.Windows.Controls;
-using MahApps.Metro.IconPacks;
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 
 namespace IRI.Maptor.Samples.Wpf.Gallery.Shell;
 
 /// <summary>One entry in the gallery: where it is, what it shows, and how to create its view.</summary>
 public sealed class SampleInfo(string category, string title, string description, string folder, Func<UserControl> createView,
-                               PackIconMaterialKind icon = PackIconMaterialKind.MapOutline)
+                               MaptorIconKind icon = MaptorIconKind.MapDisplay)
 {
     private UserControl? _view;
 
@@ -16,7 +16,7 @@ public sealed class SampleInfo(string category, string title, string description
     public string Title { get; } = title;
 
     /// <summary>Shown beside the title in the navigation list and the header.</summary>
-    public PackIconMaterialKind Icon { get; } = icon;
+    public MaptorIconKind Icon { get; } = icon;
 
     /// <summary>One or two sentences shown above the sample.</summary>
     public string Description { get; } = description;

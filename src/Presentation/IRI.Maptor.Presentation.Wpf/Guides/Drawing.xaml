@@ -1,6 +1,6 @@
 <FlowDocument xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+              xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
               xmlns:controls="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls">
 
     <!--Guide of drawing, snapping and editing on the map, English (the neutral page; Drawing.fa.xaml is the Persian one). Opened by the graduation cap of the sketch bar (SketchBarView) through GuideWindow. Keep the two pages in step by hand: same headings, rows and figures (DrawingGuideTest checks it). Every claim must match MapViewer's draw/edit keys, MapSnapper, MapDrawingAids and EditableFeatureLayer.-->
@@ -31,7 +31,7 @@
     </Section>
 
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Snapping</Paragraph>
-    <Paragraph>With snapping on, a point placed near an existing feature jumps exactly onto it. A marker shows what was found, and a label beside it names the kind and the layer. The magnet <InlineUIContainer BaselineAlignment="Center"><iconPacks:PackIconMaterial Kind="MagnetOn" Width="13" Height="13" Foreground="{DynamicResource MahApps.Brushes.Accent}"/></InlineUIContainer> in the bar turns snapping on and off; the arrow <InlineUIContainer BaselineAlignment="Center"><iconPacks:PackIconMaterial Kind="ChevronDown" Width="13" Height="13" Foreground="{DynamicResource MahApps.Brushes.Accent}"/></InlineUIContainer> beside it chooses what to snap to.</Paragraph>
+    <Paragraph>With snapping on, a point placed near an existing feature jumps exactly onto it. A marker shows what was found, and a label beside it names the kind and the layer. The magnet <InlineUIContainer BaselineAlignment="Center"><solid:MaptorIcon Kind="SnapToFeatures" Width="13" Height="13" Foreground="{DynamicResource MahApps.Brushes.Accent}"/></InlineUIContainer> in the bar turns snapping on and off; the arrow <InlineUIContainer BaselineAlignment="Center"><solid:MaptorIcon Kind="ExpandSectionOrMenu" Width="13" Height="13" Foreground="{DynamicResource MahApps.Brushes.Accent}"/></InlineUIContainer> beside it chooses what to snap to.</Paragraph>
     <Table>
         <Table.Columns>
             <TableColumn Width="270"/>
@@ -67,11 +67,11 @@
     <Paragraph>When two candidates are in reach, the order above decides: a line end before a vertex, a vertex before an intersection, then the midpoint, then the edge. Each kind can be switched off in the menu.</Paragraph>
     <Paragraph>Snapping looks only at the layers ticked under <Bold>Layers to snap to</Bold>; <Bold>Drawings</Bold> stands for your own drawings. When the view holds too many features, the menu says so: zoom in.</Paragraph>
     <Section Style="{StaticResource IRI.Maptor.Styles.Guide.Note}">
-        <Paragraph>The lightbulb <InlineUIContainer BaselineAlignment="Center"><iconPacks:PackIconMaterial Kind="LightbulbOnOutline" Width="13" Height="13" Foreground="{DynamicResource MahApps.Brushes.Accent}"/></InlineUIContainer> at the top of the snapping menu repeats the keys of this page in a few lines.</Paragraph>
+        <Paragraph>The lightbulb <InlineUIContainer BaselineAlignment="Center"><solid:MaptorIcon Kind="ShowTips" Width="13" Height="13" Foreground="{DynamicResource MahApps.Brushes.Accent}"/></InlineUIContainer> at the top of the snapping menu repeats the keys of this page in a few lines.</Paragraph>
     </Section>
 
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Subheading}">Trace along edges</Paragraph>
-    <Paragraph>With <Bold>Trace</Bold> <InlineUIContainer BaselineAlignment="Center"><iconPacks:PackIconMaterial Kind="VectorPolyline" Width="13" Height="13" Foreground="{DynamicResource MahApps.Brushes.Accent}"/></InlineUIContainer> on (beside the magnet, or the key <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">T</Span>), a click on an edge after a point on an edge places all the points along the edges between the two, instead of one straight segment: a parcel's side is followed corner by corner. While the pointer is on an edge the way is drawn broad, with the number of points it would add.</Paragraph>
+    <Paragraph>With <Bold>Trace</Bold> <InlineUIContainer BaselineAlignment="Center"><solid:MaptorIcon Kind="PolylineFeature" Width="13" Height="13" Foreground="{DynamicResource MahApps.Brushes.Accent}"/></InlineUIContainer> on (beside the magnet, or the key <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">T</Span>), a click on an edge after a point on an edge places all the points along the edges between the two, instead of one straight segment: a parcel's side is followed corner by corner. While the pointer is on an edge the way is drawn broad, with the number of points it would add.</Paragraph>
     <Paragraph>The shorter way is taken; <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Tab</Span> takes the other way round. Hold <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Ctrl</Span> for one straight segment. <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Backspace</Span> (or <Span Style="{StaticResource IRI.Maptor.Styles.Guide.Latin}">Ctrl+Z</Span>) takes a traced stretch back whole. Trace follows the layers and drawings ticked under <Bold>Layers to snap to</Bold>, even with snapping off, and the finished parts of the shape itself; it works while drawing, while continuing a line and in a line drawn in an edit (cut, reshape, hole, part). With guides or a typed value in force, before the view's features are loaded, or for a way of more than 2,000 points, the click draws straight as usual.</Paragraph>
 
     <Paragraph Style="{StaticResource IRI.Maptor.Styles.Guide.Heading}">Guide lines</Paragraph>

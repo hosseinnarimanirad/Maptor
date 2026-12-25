@@ -8,7 +8,6 @@ using IRI.Maptor.Presentation.Wpf.Cartography.Symbologies;
 using IRI.Maptor.Presentation.Wpf.Helpers;
 using System.Windows.Media;
 using IRI.Maptor.Core.Ogc;
-using MahApps.Metro.IconPacks;
 using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.Common.Primitives;
 using System.Globalization;
@@ -415,7 +414,7 @@ public static class SldExtensions
         {
             WellKnownMark.x => System.Windows.Media.Geometry.Parse("M90 390l120-120 130 120 30-30-130-120 130-120-30-30-130 120-120-120-30 30 120 120-120 120 30 30z"),
             WellKnownMark.circle => null,
-            WellKnownMark.star => System.Windows.Media.Geometry.Parse(new PackIconMaterial() { Kind = PackIconMaterialKind.Star, Height = height, Width = width }.Data),
+            WellKnownMark.star => System.Windows.Media.Geometry.Parse("M12,2 L14.95,8.35 22,9.25 16.8,14.1 18.2,21 12,17.6 5.8,21 7.2,14.1 2,9.25 9.05,8.35 Z"),
             WellKnownMark.triangle => System.Windows.Media.Geometry.Parse("M192 704h640l-320-448z"),
             WellKnownMark.square => System.Windows.Media.Geometry.Parse("M10,14V10H14V14H10Z"),
             _ => null

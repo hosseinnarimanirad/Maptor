@@ -1,7 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.DelaunayVoronoi.DelaunayVoronoiSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
@@ -22,7 +22,7 @@
 
                 <Button Click="OnGenerate" Style="{StaticResource SampleToolButton}" ToolTip="Make new random points and triangulate them">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="Refresh" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="RefreshList" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Generate" />
                     </StackPanel>
                 </Button>

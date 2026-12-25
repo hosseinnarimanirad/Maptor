@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"                              
-        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+        xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
         xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.Security"
         xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
         xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls" x:Name="root">
@@ -28,7 +28,7 @@
                     <ColumnDefinition Width="32"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <iconPacks:PackIconPhosphorIcons Kind="UserCircleFill" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"/> 
+                <solid:MaptorIcon Kind="Username" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBox Grid.Column="1"
                          Style="{StaticResource IRI.Maptor.Styles.TextBox.Large}"
                          mahApp:TextBoxHelper.Watermark="{Binding [common_username], Source={StaticResource Localization}}"
@@ -43,7 +43,7 @@
                     <ColumnDefinition Width="32"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <iconPacks:PackIconPhosphorIcons Kind="PasswordFill" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="Password" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <PasswordBox x:Name="key" Grid.Column="1"
                              Style="{StaticResource IRI.Maptor.Styles.Security.PasswordBox}"
                              mahApp:TextBoxHelper.Watermark="{Binding [common_password], Source={StaticResource Localization}}"/>
@@ -58,7 +58,7 @@
                 </Grid.ColumnDefinitions>
                 <Viewbox Width="32" HorizontalAlignment="Center">
                     <StackPanel Grid.Column="0">
-                        <iconPacks:PackIconPhosphorIcons Kind="PasswordFill" Style="{StaticResource IRI.Maptor.Styles.Security.IconConfirmRow}"/>
+                        <solid:MaptorIcon Kind="Password" Style="{StaticResource IRI.Maptor.Styles.Security.IconConfirmRow}"/>
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.Security.PathText}"
                                    Text="{Binding [common_confirm], Source={StaticResource Localization}}"/>
                     </StackPanel>

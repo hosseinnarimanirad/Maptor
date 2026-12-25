@@ -1,9 +1,9 @@
 <mahApp:MetroWindow x:Class="IRI.Maptor.Presentation.Wpf.Controls.Dialogs.FileGdbDatasetPickerDialogView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
     xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
-    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
     xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
     xmlns:dialogs="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.Dialogs"
 
@@ -41,7 +41,7 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <iconPacks:PackIconMaterial Kind="FolderOpenOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="AddGeodatabase" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBlock Grid.Column="1" VerticalAlignment="Center" Margin="4,0" TextTrimming="CharacterEllipsis"
                            Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}"
                            Text="{Binding GeodatabaseName}" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
@@ -117,12 +117,12 @@
             <dialogs:SrsChoiceView DataContext="{Binding SrsChoice}"/>
         </StackPanel>
 
-        <dialogs:DialogFooterView Grid.Row="3"
+        <dialogs:DialogFooterView SecondaryIcon="CloseDialog" Grid.Row="3"
                                   StatusText="{Binding StatusText}"
                                   SecondaryText="{Binding [common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CancelCommand}"
                                   PrimaryText="{Binding [dialog_fileGdbPicker_add], Source={StaticResource Localization}}"
-                                  PrimaryIconKind="Plus"
+                                  PrimaryIcon="AddToMap"
                                   PrimaryCommand="{Binding AddCommand}"/>
     </Grid>
 </mahApp:MetroWindow>

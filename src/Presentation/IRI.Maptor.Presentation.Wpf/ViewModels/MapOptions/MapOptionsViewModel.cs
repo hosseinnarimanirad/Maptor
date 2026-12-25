@@ -1,4 +1,5 @@
 using System;
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Common.Abstractions;
@@ -37,17 +38,44 @@ public class MapOptionsViewModel : Notifier, ILocatable
 
     #region Symbols
 
+    // A built-in glyph and a caller-provided geometry are mutually exclusive in each slot.
+
+    private MaptorIconKind _rightIcon;
+    public MaptorIconKind RightIcon
+    {
+        get => _rightIcon;
+        set
+        {
+            if (value != MaptorIconKind.None) RightSymbol = null;
+            _rightIcon = value;
+            RaisePropertyChanged();
+        }
+    }
+
     private string? _rightSymbol;
     public string? RightSymbol
     {
         get { return _rightSymbol; }
         set
         {
+            if (value != null) RightIcon = MaptorIconKind.None;
             _rightSymbol = value;
             RaisePropertyChanged();
         }
     }
 
+
+    private MaptorIconKind _leftIcon;
+    public MaptorIconKind LeftIcon
+    {
+        get => _leftIcon;
+        set
+        {
+            if (value != MaptorIconKind.None) LeftSymbol = null;
+            _leftIcon = value;
+            RaisePropertyChanged();
+        }
+    }
 
     private string? _leftSymbol;
     public string? LeftSymbol
@@ -55,11 +83,24 @@ public class MapOptionsViewModel : Notifier, ILocatable
         get { return _leftSymbol; }
         set
         {
+            if (value != null) LeftIcon = MaptorIconKind.None;
             _leftSymbol = value;
             RaisePropertyChanged();
         }
     }
 
+
+    private MaptorIconKind _middleIcon;
+    public MaptorIconKind MiddleIcon
+    {
+        get => _middleIcon;
+        set
+        {
+            if (value != MaptorIconKind.None) MiddleSymbol = null;
+            _middleIcon = value;
+            RaisePropertyChanged();
+        }
+    }
 
     private string? _middleSymbol;
     public string? MiddleSymbol
@@ -67,11 +108,24 @@ public class MapOptionsViewModel : Notifier, ILocatable
         get { return _middleSymbol; }
         set
         {
+            if (value != null) MiddleIcon = MaptorIconKind.None;
             _middleSymbol = value;
             RaisePropertyChanged();
         }
     }
 
+
+    private MaptorIconKind _upperRightIcon;
+    public MaptorIconKind UpperRightIcon
+    {
+        get => _upperRightIcon;
+        set
+        {
+            if (value != MaptorIconKind.None) UpperRightSymbol = null;
+            _upperRightIcon = value;
+            RaisePropertyChanged();
+        }
+    }
 
     private string? _upperRightSymbol;
     public string? UpperRightSymbol
@@ -79,11 +133,24 @@ public class MapOptionsViewModel : Notifier, ILocatable
         get { return _upperRightSymbol; }
         set
         {
+            if (value != null) UpperRightIcon = MaptorIconKind.None;
             _upperRightSymbol = value;
             RaisePropertyChanged();
         }
     }
 
+
+    private MaptorIconKind _upperLeftIcon;
+    public MaptorIconKind UpperLeftIcon
+    {
+        get => _upperLeftIcon;
+        set
+        {
+            if (value != MaptorIconKind.None) UpperLeftSymbol = null;
+            _upperLeftIcon = value;
+            RaisePropertyChanged();
+        }
+    }
 
     private string? _upperLeftSymbol;
     public string? UpperLeftSymbol
@@ -91,6 +158,7 @@ public class MapOptionsViewModel : Notifier, ILocatable
         get { return _upperLeftSymbol; }
         set
         {
+            if (value != null) UpperLeftIcon = MaptorIconKind.None;
             _upperLeftSymbol = value;
             RaisePropertyChanged();
         }

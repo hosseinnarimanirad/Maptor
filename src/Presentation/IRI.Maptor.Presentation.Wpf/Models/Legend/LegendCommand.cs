@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using MahApps.Metro.IconPacks;
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 
 using IRI.Maptor.Extensions;
 using IRI.Maptor.Core.Common.Enums;
@@ -15,7 +15,6 @@ using IRI.Maptor.Core.Spatial.GeoJsonFormat;
 
 using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;
-using System.Globalization;
 using DocumentFormat.OpenXml.Drawing.Charts;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Core.Layers;
@@ -35,6 +34,14 @@ public class LegendCommand : LegendCommandBase
     }
 
     #region Defaults for ILayer
+
+    public static LegendCommand Create(ILayer layer, Action action, MaptorIconKind icon, string tooltipResourceKey) =>
+        new LegendCommand(tooltipResourceKey)
+        {
+            IconKind = icon,
+            Command = new RelayCommand(param => action()),
+            Layer = layer
+        };
 
     public static LegendCommand Create(ILayer layer, Action action, string markup, string tooltipResourceKey)
     {
@@ -57,7 +64,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_general_zoomToExtent))
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.StretchToPageOutline }.Data,
+            IconKind = MaptorIconKind.ZoomToExtent,
             Layer = layer,
         };
 
@@ -78,7 +85,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_legendItem_remove))
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.TrashCanOutline }.Data,
+            IconKind = MaptorIconKind.Delete,
             Layer = layer,
         };
 
@@ -92,9 +99,12 @@ public class LegendCommand : LegendCommandBase
 
     public static ILegendCommand CreateShowSymbologyView(ILayer layer, Action showSymbologyViewAction)
     {
-        var pathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.Cart }.Data;
-
-        return Create(layer, showSymbologyViewAction, pathMarkup, nameof(Resources.cmd_legendItem_showSymbology));
+        return new LegendCommand(nameof(Resources.cmd_legendItem_showSymbology))
+        {
+            IconKind = MaptorIconKind.Symbology,
+            Command = new RelayCommand(_ => showSymbologyViewAction()),
+            Layer = layer,
+        };
     }
 
     #endregion
@@ -107,7 +117,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_legendItem_clearSelected))
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.SelectionRemove }.Data,
+            IconKind = MaptorIconKind.ClearSelection,
             Layer = layer,
             IsCommandVisible = false,
         };
@@ -131,7 +141,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_legendItem_selectByDrawing))
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.SelectionSearch }.Data,
+            IconKind = MaptorIconKind.SelectByDrawing,
             Layer = layer,
         };
 
@@ -179,7 +189,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_legendItem_showAttributes))
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.TableLarge }.Data,
+            IconKind = MaptorIconKind.AttributeTable,
             Layer = layer,
         };
 
@@ -235,7 +245,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_legendItem_exportAsPng))
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.Image }.Data,
+            IconKind = MaptorIconKind.ExportAsPng,
             Layer = layer,
         };
 
@@ -263,13 +273,9 @@ public class LegendCommand : LegendCommandBase
     public static Func<MapViewModelBase, ILayer, ILegendCommand> CreateExportAsShapefileFunc = (presenter, layer) => CreateExportAsShapefile(presenter, layer as VectorLayer);
     public static ILegendCommand CreateExportAsShapefile(MapViewModelBase map, VectorLayer layer)
     {
-        var resource = System.Windows.Application.Current?.FindResource("shp");
-
-        var geometry = resource as System.Windows.Media.Geometry;
-
         var result = new LegendCommand(nameof(Resources.cmd_legendItem_exportAsShapefile))
         {
-            PathMarkup = geometry?.ToString(CultureInfo.InvariantCulture),// IRI.Maptor.Presentation.Wpf.Assets.ShapeStrings.Others.shapefile,
+            IconKind = MaptorIconKind.ShpFormat,
             Layer = layer,
         };
 
@@ -296,13 +302,9 @@ public class LegendCommand : LegendCommandBase
     public static Func<MapViewModelBase, ILayer, ILegendCommand> CreateExportAsGeoJsonFunc = (presenter, layer) => CreateExportAsGeoJson(presenter, layer as VectorLayer);
     public static ILegendCommand CreateExportAsGeoJson(MapViewModelBase map, VectorLayer layer)
     {
-        var resource = System.Windows.Application.Current?.FindResource("json");
-
-        var geometry = resource as System.Windows.Media.Geometry;
-
         var result = new LegendCommand(nameof(Resources.cmd_legendItem_exportAsGeoJson))
         {
-            PathMarkup = geometry?.ToString(CultureInfo.InvariantCulture),// IRI.Maptor.Presentation.Wpf.Assets.ShapeStrings.Others.json,
+            IconKind = MaptorIconKind.JsonFormat,
             Layer = layer,
         };
 
@@ -335,7 +337,7 @@ public class LegendCommand : LegendCommandBase
     //{
     //    var result = new LegendCommand(nameof(Resources.cmd_legend_moveUp))
     //    {
-    //        PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.Image }.Data,
+    //        IconKind = MaptorIconKind.ExportAsPng,
     //        Layer = layer,
     //    };
 
@@ -389,7 +391,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_remove))
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.TrashCanOutline }.Data,
+            IconKind = MaptorIconKind.Delete,
             Layer = layer,
 
         };
@@ -410,7 +412,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_edit))
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.VectorSquareEdit }.Data, // the edit-geometry symbol (also the feature table edit button)
+            IconKind = MaptorIconKind.EditGeometry, // the edit-geometry symbol (also the feature table edit button)
             Layer = layer,
         };
 
@@ -498,7 +500,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_mergeWith))
         {
-            PathMarkup = EditIcons.JoinHere,
+            IconKind = MaptorIconKind.JoinHere,
             Layer = layer,
             IsCommandVisible = MapViewModelBase.IsMergeableDrawing(layer),
         };
@@ -518,13 +520,9 @@ public class LegendCommand : LegendCommandBase
     // *******************************************
     public static ILegendCommand CreateExportDrawingItemLayerAsShapefile(MapViewModelBase map, DrawingItemLayer layer)
     {
-        var resource = System.Windows.Application.Current?.FindResource("shp");
-
-        var geometry = resource as System.Windows.Media.Geometry;
-
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_exportAsShapefile))
         {
-            PathMarkup = geometry?.ToString(CultureInfo.InvariantCulture),// IRI.Maptor.Presentation.Wpf.Assets.ShapeStrings.Others.shapefile,
+            IconKind = MaptorIconKind.ShpFormat,
             Layer = layer,
         };
 
@@ -573,13 +571,9 @@ public class LegendCommand : LegendCommandBase
     // *******************************************
     public static ILegendCommand CreateExportDrawingItemLayerAsGeoJson(MapViewModelBase map, DrawingItemLayer layer)
     {
-        var resource = System.Windows.Application.Current?.FindResource("json");
-
-        var geometry = resource as System.Windows.Media.Geometry;
-
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_exportAsGeoJson))
         {
-            PathMarkup = geometry?.ToString(CultureInfo.InvariantCulture),// IRI.Maptor.Presentation.Wpf.Assets.ShapeStrings.Others.json,
+            IconKind = MaptorIconKind.JsonFormat,
             Layer = layer,
         };
 
@@ -625,14 +619,9 @@ public class LegendCommand : LegendCommandBase
     // *******************************************
     public static ILegendCommand CreateExportDrawingItemLayerAsCsv(MapViewModelBase map, DrawingItemLayer layer)
     {
-        var resource = System.Windows.Application.Current?.FindResource("csv");
-
-        var geometry = resource as System.Windows.Media.Geometry;
-
-
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_exportAsCsv))
         {
-            PathMarkup = geometry!.ToString(CultureInfo.InvariantCulture),//IRI.Maptor.Presentation.Wpf.Assets.ShapeStrings.Others.json,
+            IconKind = MaptorIconKind.CsvFormat,
             Layer = layer,
         };
 
@@ -695,14 +684,9 @@ public class LegendCommand : LegendCommandBase
     // *******************************************
     public static ILegendCommand CreateExportDrawingItemLayerAsDxf(MapViewModelBase map, DrawingItemLayer layer)
     {
-        var resource = System.Windows.Application.Current?.FindResource("dxf");
-
-        var geometry = resource as System.Windows.Media.Geometry;
-
-
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_exportAsDxf))
         {
-            PathMarkup = geometry!.ToString(CultureInfo.InvariantCulture),//IRI.Maptor.Presentation.Wpf.Assets.ShapeStrings.Others.json,
+            IconKind = MaptorIconKind.DxfFormat,
             Layer = layer,
         };
 
@@ -750,7 +734,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_exportAsPng))
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.Image }.Data,
+            IconKind = MaptorIconKind.ExportAsPng,
             Layer = layer,
         };
 
@@ -786,7 +770,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_exteriorRing))
         {
-            PathMarkup = IRI.Maptor.Presentation.Wpf.Assets.ShapeStrings.SegoePrint.exteriorRing,
+            IconKind = MaptorIconKind.GetExteriorRing,
             Layer = layer,
         };
 
@@ -816,7 +800,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_envelope))
         {
-            PathMarkup = IRI.Maptor.Presentation.Wpf.Assets.ShapeStrings.SegoePrint.envelope,
+            IconKind = MaptorIconKind.BoundingBox,
             Layer = layer,
         };
 
@@ -846,7 +830,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_convexHull))
         {
-            PathMarkup = IRI.Maptor.Presentation.Wpf.Assets.ShapeStrings.SegoePrint.convexHull,
+            IconKind = MaptorIconKind.ConvexHull,
             Layer = layer,
         };
 
@@ -876,7 +860,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_boundary))
         {
-            PathMarkup = IRI.Maptor.Presentation.Wpf.Assets.ShapeStrings.SegoePrint.boundary,
+            IconKind = MaptorIconKind.GetBoundary,
             Layer = layer,
         };
 
@@ -902,7 +886,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_breakIntoGeometries))
         {
-            PathMarkup = IRI.Maptor.Presentation.Wpf.Assets.ShapeStrings.SegoePrint.extractGeometries,
+            IconKind = MaptorIconKind.ExtractGeometries,
             Layer = layer,
         };
 
@@ -934,7 +918,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_breakIntoPoints))
         {
-            PathMarkup = IRI.Maptor.Presentation.Wpf.Assets.ShapeStrings.SegoePrint.extractPoints,
+            IconKind = MaptorIconKind.ExtractPoints,
             Layer = layer,
         };
 
@@ -961,7 +945,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand(nameof(Resources.cmd_drawingLegendItem_duplicateFeature))
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.ContentCopy }.Data,
+            IconKind = MaptorIconKind.DuplicateDrawing,
             Layer = layer,
         };
 
@@ -989,7 +973,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand()
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.FlagTriangle }.Data,
+            IconKind = MaptorIconKind.SimplifyGeometry,
             Layer = layer,
             ToolTipResourceKey = "ساده‌سازی روش زاویه",
         };
@@ -1018,7 +1002,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand()
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.FlagTriangle }.Data,
+            IconKind = MaptorIconKind.SimplifyGeometry,
             Layer = layer,
             ToolTipResourceKey = "ساده‌سازی روش مساحت",
         };
@@ -1047,7 +1031,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand()
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.FlagTriangle }.Data,
+            IconKind = MaptorIconKind.SimplifyGeometry,
             Layer = layer,
             ToolTipResourceKey = "ساده‌سازی روش ویزوال",
         };
@@ -1074,7 +1058,7 @@ public class LegendCommand : LegendCommandBase
     {
         var result = new LegendCommand()
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.FlagTriangle }.Data,
+            IconKind = MaptorIconKind.SimplifyGeometry,
             Layer = layer,
             ToolTipResourceKey = "ساده‌سازی روش داگلاس",
         };

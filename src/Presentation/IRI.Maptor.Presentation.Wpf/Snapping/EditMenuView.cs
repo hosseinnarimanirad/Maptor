@@ -1,4 +1,5 @@
 using System;
+using IRI.Maptor.Presentation.Wpf.Controls;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -191,9 +192,9 @@ public sealed class EditMenuView : StackPanel
         if (item.HasChildren)
         {
             // points the way the lines open: mirrored with the menu in a right-to-left language
-            var arrow = new Path { Data = Geometry.Parse("M0,0 L4,3.5 L0,7 Z"), Width = 4, Height = 7, Stretch = Stretch.Fill, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
+            var arrow = new MaptorIcon { Kind = MaptorIconKind.OpenSubmenu, Width = 10, Height = 10, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
 
-            arrow.SetResourceReference(Shape.FillProperty, MutedBrush);
+            arrow.SetResourceReference(MaptorIcon.ForegroundProperty, MutedBrush);
 
             DockPanel.SetDock(arrow, Dock.Right);
 
@@ -201,12 +202,15 @@ public sealed class EditMenuView : StackPanel
         }
 
         // the icon keeps its place when a line has none, so the names line up
-        var icon = new Path { Width = 14, Height = 14, Stretch = Stretch.Uniform, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0), FlowDirection = FlowDirection.LeftToRight };
+        FrameworkElement icon = item.IconKind != MaptorIconKind.None
+            ? new MaptorIcon { Kind = item.IconKind }
+            : new Path { Data = string.IsNullOrEmpty(item.Icon) ? null : Geometry.Parse(item.Icon),
+                         Stretch = Stretch.Uniform, FlowDirection = FlowDirection.LeftToRight };
 
-        if (!string.IsNullOrEmpty(item.Icon))
-            icon.Data = Geometry.Parse(item.Icon);
-
-        icon.SetResourceReference(Shape.FillProperty, ink);
+        icon.Width = icon.Height = 14;
+        icon.VerticalAlignment = VerticalAlignment.Center;
+        icon.Margin = new Thickness(0, 0, 8, 0);
+        icon.SetResourceReference(icon is MaptorIcon ? MaptorIcon.ForegroundProperty : Shape.FillProperty, ink);
 
         DockPanel.SetDock(icon, Dock.Left);
 

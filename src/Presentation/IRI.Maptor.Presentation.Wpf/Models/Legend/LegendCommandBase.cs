@@ -1,3 +1,4 @@
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 using IRI.Maptor.Presentation.Core.Localization;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Core.Layers;
@@ -37,6 +38,8 @@ public abstract class LegendCommandBase : Notifier, ILegendCommand
         }
     }
 
+
+    public MaptorIconKind IconKind { get; init; }
 
     private string _pathMarkup;
     public string PathMarkup

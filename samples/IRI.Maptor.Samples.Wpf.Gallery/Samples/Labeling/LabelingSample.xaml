@@ -1,7 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.Labeling.LabelingSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:models="clr-namespace:IRI.Maptor.Presentation.Wpf.Models;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
@@ -21,35 +21,35 @@
                 <Button x:Name="overlapButton" Click="OnOption" Style="{StaticResource SampleToolButton}"
                         ToolTip="A label is left out when its place is taken; off: every label is drawn, over the others">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="SelectCompare" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="CompareOnMap" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Avoid overlaps" />
                     </StackPanel>
                 </Button>
                 <Button x:Name="autoButton" Click="OnOption" Style="{StaticResource SampleToolButton}"
                         ToolTip="Cities: the side of the point that is free; off: always to the right, left out when that is taken">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="AutoFix" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="FixGeometry" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Best position" />
                     </StackPanel>
                 </Button>
                 <Button x:Name="priorityButton" Click="OnOption" Style="{StaticResource SampleToolButton}"
                         ToolTip="The larger city wins a contested place; off: larger features first">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="SortNumericDescending" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="SortedDescending" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Big cities first" />
                     </StackPanel>
                 </Button>
                 <Button x:Name="followButton" Click="OnOption" Style="{StaticResource SampleToolButton}"
                         ToolTip="Route names follow the line; off: level, on the middle of the line">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="VectorCurve" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="ReshapeEdge" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Along lines" />
                     </StackPanel>
                 </Button>
                 <Button x:Name="haloButton" Click="OnOption" Style="{StaticResource SampleToolButton}"
                         ToolTip="An outline around the letters, so they stay readable over the imagery">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="FormatColorHighlight" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="TextColor" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Halo" />
                     </StackPanel>
                 </Button>

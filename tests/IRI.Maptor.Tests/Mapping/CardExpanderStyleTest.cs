@@ -6,7 +6,7 @@ using System.Windows.Controls.Primitives;
 
 using IRI.Maptor.Tests.Common;
 
-using MahApps.Metro.IconPacks;
+using IRI.Maptor.Presentation.Wpf.Controls;
 
 namespace IRI.Maptor.Tests.Mapping;
 
@@ -19,13 +19,13 @@ namespace IRI.Maptor.Tests.Mapping;
 public class CardExpanderStyleTest
 {
     [Theory]
-    [InlineData(ExpandDirection.Down, false, PackIconMaterialKind.ChevronDown)]
-    [InlineData(ExpandDirection.Down, true, PackIconMaterialKind.ChevronUp)]
-    [InlineData(ExpandDirection.Up, false, PackIconMaterialKind.ChevronUp)]
-    [InlineData(ExpandDirection.Up, true, PackIconMaterialKind.ChevronDown)]
-    [InlineData(ExpandDirection.Right, true, PackIconMaterialKind.ChevronDoubleLeft)]
-    [InlineData(ExpandDirection.Right, false, PackIconMaterialKind.ChevronDoubleRight)]
-    public void Card_ChevronFollowsDirectionAndState(ExpandDirection direction, bool isExpanded, PackIconMaterialKind expected)
+    [InlineData(ExpandDirection.Down, false, MaptorIconKind.ExpandSectionOrMenu)]
+    [InlineData(ExpandDirection.Down, true, MaptorIconKind.CollapseSection)]
+    [InlineData(ExpandDirection.Up, false, MaptorIconKind.CollapseSection)]
+    [InlineData(ExpandDirection.Up, true, MaptorIconKind.ExpandSectionOrMenu)]
+    [InlineData(ExpandDirection.Right, true, MaptorIconKind.FirstPage)]
+    [InlineData(ExpandDirection.Right, false, MaptorIconKind.LastPage)]
+    public void Card_ChevronFollowsDirectionAndState(ExpandDirection direction, bool isExpanded, MaptorIconKind expected)
     {
         WpfTestHost.Run(() =>
         {
@@ -81,9 +81,9 @@ public class CardExpanderStyleTest
     /// reading start (left in this left-to-right test); hidden, to the map.
     /// </summary>
     [Theory]
-    [InlineData(true, PackIconMaterialKind.ChevronLeft)]
-    [InlineData(false, PackIconMaterialKind.ChevronRight)]
-    public void PanelEdgeTab_ChevronFollowsTheState(bool isChecked, PackIconMaterialKind expected)
+    [InlineData(true, MaptorIconKind.PageBack)]
+    [InlineData(false, MaptorIconKind.PageForward)]
+    public void PanelEdgeTab_ChevronFollowsTheState(bool isChecked, MaptorIconKind expected)
     {
         WpfTestHost.Run(() =>
         {
@@ -98,7 +98,7 @@ public class CardExpanderStyleTest
             host.Arrange(new Rect(0, 0, 300, 300));
             host.UpdateLayout();
 
-            var icon = (PackIconMaterial)tab.Template.FindName("icon", tab);
+            var icon = (MaptorIcon)tab.Template.FindName("icon", tab);
             Assert.Equal(expected, icon.Kind);
         });
     }
@@ -267,7 +267,7 @@ public class CardExpanderStyleTest
         var styles = LoadStyles();
 
         var header = new StackPanel { Orientation = Orientation.Horizontal };
-        header.Children.Add(new PackIconPhosphorIcons { Style = (Style)styles["IRI.Maptor.Styles.PackIconPhosphorIcons.CardHeader"] });
+        header.Children.Add(new MaptorIcon { Style = (Style)styles["IRI.Maptor.Styles.MaptorIcon.CardHeader"] });
         header.Children.Add(new TextBlock { Text = "Layers", Style = (Style)styles["IRI.Maptor.Styles.TextBlock.CardHeaderTitle"] });
         header.Children.Add(new TextBlock { Text = "(3)", Style = (Style)styles["IRI.Maptor.Styles.TextBlock.CardHeaderCount"] });
 
@@ -292,10 +292,10 @@ public class CardExpanderStyleTest
         return expander;
     }
 
-    private static PackIconMaterial FindChevron(Expander expander)
+    private static MaptorIcon FindChevron(Expander expander)
     {
         var toggle = (ToggleButton)expander.Template.FindName("headerToggle", expander);
         toggle.ApplyTemplate();
-        return (PackIconMaterial)toggle.Template.FindName("chevron", toggle);
+        return (MaptorIcon)toggle.Template.FindName("chevron", toggle);
     }
 }

@@ -6,7 +6,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              xmlns:models="clr-namespace:IRI.Maptor.Presentation.Wpf.Models.LayerSettingsAdmin"
              xmlns:viewModels="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.LayerSettingsAdmin"
@@ -74,7 +74,7 @@
                 <Setter Property="FlowDirection" Value="LeftToRight"/>
             </Style>
 
-            <Style x:Key="menuIcon" TargetType="iconPacks:PackIconMaterial">
+            <Style x:Key="menuIcon" TargetType="solid:MaptorIcon">
                 <Setter Property="Width" Value="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"/>
                 <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"/>
                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
@@ -149,7 +149,7 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <iconPacks:PackIconMaterial x:Name="icon" Grid.Column="0" Kind="LayersOutline"
+                    <solid:MaptorIcon x:Name="icon" Grid.Column="0" Kind="LayerOverlay"
                                                 Width="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
                                                 Height="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
                                                 Foreground="{DynamicResource MahApps.Brushes.Accent}"
@@ -161,21 +161,21 @@
                                TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
 
                     <!--Live layers carry a small marker so the admin sees the mode at a glance-->
-                    <iconPacks:PackIconMaterial Grid.Column="2" Kind="AccessPointNetwork"
-                                                Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.Indicator}"
+                    <solid:MaptorIcon Grid.Column="2" Kind="LiveConnection"
+                                                Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.Indicator}"
                                                 Foreground="{DynamicResource MahApps.Brushes.Gray3}"
                                                 Margin="6,0,0,0"
                                                 ToolTip="{Binding [serverLayerSettings_badge_live], Source={StaticResource Localization}}"
                                                 Visibility="{Binding IsLiveMode, Converter={StaticResource boolToVisibilityConverter}}"/>
 
-                    <iconPacks:PackIconMaterial Grid.Column="3" Kind="AlertCircle"
-                                                Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.Indicator}"
+                    <solid:MaptorIcon Grid.Column="3" Kind="Warning"
+                                                Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.Indicator}"
                                                 Foreground="{DynamicResource IRI.Maptor.Brushes.Invalid}"
                                                 Margin="6,0,0,0"
                                                 Visibility="{Binding HasErrors, Converter={StaticResource boolToVisibilityConverter}}"/>
 
-                    <iconPacks:PackIconMaterial Grid.Column="4" Kind="Pencil"
-                                                Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.Indicator}"
+                    <solid:MaptorIcon Grid.Column="4" Kind="Edit"
+                                                Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.Indicator}"
                                                 Foreground="{DynamicResource MahApps.Brushes.Accent}"
                                                 Margin="6,0,0,0"
                                                 ToolTip="{Binding [serverLayerSettings_badge_unsaved], Source={StaticResource Localization}}"
@@ -183,7 +183,7 @@
                 </Grid>
                 <HierarchicalDataTemplate.Triggers>
                     <DataTrigger Binding="{Binding IsGroup}" Value="True">
-                        <Setter TargetName="icon" Property="Kind" Value="FolderOutline"/>
+                        <Setter TargetName="icon" Property="Kind" Value="LayerGroup"/>
                         <Setter TargetName="title" Property="FontWeight" Value="SemiBold"/>
                     </DataTrigger>
                     <DataTrigger Binding="{Binding IsActive}" Value="False">
@@ -220,20 +220,20 @@
                 </Style>
             </Border.Style>
             <DockPanel>
-                <iconPacks:PackIconMaterial DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,8,0">
-                    <iconPacks:PackIconMaterial.Style>
-                        <Style TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.Indicator}">
-                            <Setter Property="Kind" Value="CheckCircle"/>
+                <solid:MaptorIcon DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,8,0">
+                    <solid:MaptorIcon.Style>
+                        <Style TargetType="solid:MaptorIcon" BasedOn="{StaticResource IRI.Maptor.Styles.MaptorIcon.Indicator}">
+                            <Setter Property="Kind" Value="SuccessStatus"/>
                             <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Valid}"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding ResultIsError}" Value="True">
-                                    <Setter Property="Kind" Value="AlertCircle"/>
+                                    <Setter Property="Kind" Value="Warning"/>
                                     <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Invalid}"/>
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
-                    </iconPacks:PackIconMaterial.Style>
-                </iconPacks:PackIconMaterial>
+                    </solid:MaptorIcon.Style>
+                </solid:MaptorIcon>
                 <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}" Text="{Binding ResultMessage}" TextWrapping="Wrap"/>
             </DockPanel>
         </Border>
@@ -241,14 +241,14 @@
         <!--the list could not be read-->
         <StackPanel Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center"
                     Visibility="{Binding HasLoadError, Converter={StaticResource boolToVisibilityConverter}}">
-            <iconPacks:PackIconMaterial Kind="CloudAlertOutline" Width="40" Height="40" HorizontalAlignment="Center"
+            <solid:MaptorIcon Kind="ServerUnavailable" Width="40" Height="40" HorizontalAlignment="Center"
                                         Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.EmptyState}" Text="{Binding LoadError}"
                        TextWrapping="Wrap" MaxWidth="460" TextAlignment="Center"/>
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.Secondary}" Command="{Binding ReloadCommand}"
                     HorizontalAlignment="Center" Margin="0,8,0,0">
                 <StackPanel Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="Refresh" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                    <solid:MaptorIcon Kind="ReloadData" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}" Text="{Binding [serverLayerSettings_retry], Source={StaticResource Localization}}"/>
                 </StackPanel>
             </Button>
@@ -279,13 +279,13 @@
                                     Command="{Binding ExportImportModelCommand}"
                                     ToolTip="{Binding [serverLayerSettings_importModel_exportTip], Source={StaticResource Localization}}"
                                     AutomationProperties.Name="{Binding [serverLayerSettings_importModel_export], Source={StaticResource Localization}}">
-                                <iconPacks:PackIconMaterial Kind="DatabaseExportOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                                <solid:MaptorIcon Kind="ExportImportModel" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                             </Button>
                             <Button DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
                                     Command="{Binding ReloadCommand}"
                                     ToolTip="{Binding [serverLayerSettings_reload], Source={StaticResource Localization}}"
                                     AutomationProperties.Name="{Binding [serverLayerSettings_reload], Source={StaticResource Localization}}">
-                                <iconPacks:PackIconMaterial Kind="Refresh" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                                <solid:MaptorIcon Kind="ReloadData" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                             </Button>
                             <TextBox x:Name="filterBox"
                                      Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal}"
@@ -318,26 +318,26 @@
                         <TreeView.ContextMenu>
                             <ContextMenu>
                                 <MenuItem Header="{Binding [serverLayerSettings_cmd_moveUp], Source={StaticResource Localization}}" Command="{Binding MoveUpCommand}" InputGestureText="Alt+Up">
-                                    <MenuItem.Icon><iconPacks:PackIconMaterial Kind="ArrowUp" Style="{StaticResource menuIcon}"/></MenuItem.Icon>
+                                    <MenuItem.Icon><solid:MaptorIcon Kind="MoveUp" Style="{StaticResource menuIcon}"/></MenuItem.Icon>
                                 </MenuItem>
                                 <MenuItem Header="{Binding [serverLayerSettings_cmd_moveDown], Source={StaticResource Localization}}" Command="{Binding MoveDownCommand}" InputGestureText="Alt+Down">
-                                    <MenuItem.Icon><iconPacks:PackIconMaterial Kind="ArrowDown" Style="{StaticResource menuIcon}"/></MenuItem.Icon>
+                                    <MenuItem.Icon><solid:MaptorIcon Kind="MoveDown" Style="{StaticResource menuIcon}"/></MenuItem.Icon>
                                 </MenuItem>
                                 <MenuItem Header="{Binding [serverLayerSettings_cmd_moveTo], Source={StaticResource Localization}}"
                                           ItemsSource="{Binding MoveTargets}" ItemContainerStyle="{StaticResource moveTargetItem}"
                                           IsEnabled="{Binding SelectedItem.IsLayer, FallbackValue=False}">
-                                    <MenuItem.Icon><iconPacks:PackIconMaterial Kind="FolderMoveOutline" Style="{StaticResource menuIcon}"/></MenuItem.Icon>
+                                    <MenuItem.Icon><solid:MaptorIcon Kind="MoveToGroup" Style="{StaticResource menuIcon}"/></MenuItem.Icon>
                                 </MenuItem>
                                 <Separator/>
                                 <MenuItem Header="{Binding [serverLayerSettings_cmd_rename], Source={StaticResource Localization}}" Command="{Binding RenameCommand}" InputGestureText="F2">
-                                    <MenuItem.Icon><iconPacks:PackIconMaterial Kind="RenameBox" Style="{StaticResource menuIcon}"/></MenuItem.Icon>
+                                    <MenuItem.Icon><solid:MaptorIcon Kind="Rename" Style="{StaticResource menuIcon}"/></MenuItem.Icon>
                                 </MenuItem>
                                 <MenuItem Header="{Binding [serverLayerSettings_cmd_newGroup], Source={StaticResource Localization}}" Command="{Binding NewGroupCommand}">
-                                    <MenuItem.Icon><iconPacks:PackIconMaterial Kind="FolderPlusOutline" Style="{StaticResource menuIcon}"/></MenuItem.Icon>
+                                    <MenuItem.Icon><solid:MaptorIcon Kind="NewGroup" Style="{StaticResource menuIcon}"/></MenuItem.Icon>
                                 </MenuItem>
                                 <MenuItem Header="{Binding [serverLayerSettings_cmd_deleteGroup], Source={StaticResource Localization}}" Command="{Binding DeleteGroupCommand}" InputGestureText="Del"
                                           Visibility="{Binding SelectedItem.IsGroup, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}">
-                                    <MenuItem.Icon><iconPacks:PackIconMaterial Kind="DeleteOutline" Style="{StaticResource menuIcon}"/></MenuItem.Icon>
+                                    <MenuItem.Icon><solid:MaptorIcon Kind="DeleteGroup" Style="{StaticResource menuIcon}"/></MenuItem.Icon>
                                 </MenuItem>
                             </ContextMenu>
                         </TreeView.ContextMenu>
@@ -356,24 +356,24 @@
                             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" Command="{Binding NewGroupCommand}"
                                     ToolTip="{Binding [serverLayerSettings_cmd_newGroup], Source={StaticResource Localization}}"
                                     AutomationProperties.Name="{Binding [serverLayerSettings_cmd_newGroup], Source={StaticResource Localization}}">
-                                <iconPacks:PackIconMaterial Kind="FolderPlusOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                                <solid:MaptorIcon Kind="NewGroup" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                             </Button>
                             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,6"/>
                             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" Command="{Binding MoveUpCommand}"
                                     ToolTip="{Binding [serverLayerSettings_cmd_moveUp], Source={StaticResource Localization}}"
                                     AutomationProperties.Name="{Binding [serverLayerSettings_cmd_moveUp], Source={StaticResource Localization}}">
-                                <iconPacks:PackIconMaterial Kind="ArrowUp" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                                <solid:MaptorIcon Kind="MoveUp" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                             </Button>
                             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" Command="{Binding MoveDownCommand}"
                                     ToolTip="{Binding [serverLayerSettings_cmd_moveDown], Source={StaticResource Localization}}"
                                     AutomationProperties.Name="{Binding [serverLayerSettings_cmd_moveDown], Source={StaticResource Localization}}">
-                                <iconPacks:PackIconMaterial Kind="ArrowDown" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                                <solid:MaptorIcon Kind="MoveDown" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                             </Button>
                             <Button x:Name="moveToButton" Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" Click="OnMoveToButtonClick"
                                     IsEnabled="{Binding SelectedItem.IsLayer, FallbackValue=False}"
                                     ToolTip="{Binding [serverLayerSettings_cmd_moveTo], Source={StaticResource Localization}}"
                                     AutomationProperties.Name="{Binding [serverLayerSettings_cmd_moveTo], Source={StaticResource Localization}}">
-                                <iconPacks:PackIconMaterial Kind="FolderMoveOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                                <solid:MaptorIcon Kind="MoveToGroup" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                                 <Button.ContextMenu>
                                     <ContextMenu ItemsSource="{Binding MoveTargets}" ItemContainerStyle="{StaticResource moveTargetItem}"/>
                                 </Button.ContextMenu>
@@ -392,7 +392,7 @@
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>
-                                <iconPacks:PackIconMaterial Kind="DeleteOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                                <solid:MaptorIcon Kind="DeleteGroup" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                             </Button>
                         </StackPanel>
                     </Border>
@@ -439,21 +439,21 @@
                                     </Border>
                                 </StackPanel>
 
-                                <iconPacks:PackIconMaterial DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,8,0"
+                                <solid:MaptorIcon DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,8,0"
                                                             Width="{StaticResource IRI.Maptor.Styles.Size.Icon.Field}"
                                                             Height="{StaticResource IRI.Maptor.Styles.Size.Icon.Field}"
                                                             Foreground="{DynamicResource MahApps.Brushes.Accent}">
-                                    <iconPacks:PackIconMaterial.Style>
-                                        <Style TargetType="iconPacks:PackIconMaterial">
-                                            <Setter Property="Kind" Value="LayersOutline"/>
+                                    <solid:MaptorIcon.Style>
+                                        <Style TargetType="solid:MaptorIcon">
+                                            <Setter Property="Kind" Value="LayerOverlay"/>
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsGroup}" Value="True">
-                                                    <Setter Property="Kind" Value="FolderOutline"/>
+                                                    <Setter Property="Kind" Value="LayerGroup"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
-                                    </iconPacks:PackIconMaterial.Style>
-                                </iconPacks:PackIconMaterial>
+                                    </solid:MaptorIcon.Style>
+                                </solid:MaptorIcon>
 
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" Margin="0"
@@ -482,7 +482,7 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" Margin="0,1">
-                                            <iconPacks:PackIconMaterial Kind="AlertCircleOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.Indicator}"
+                                            <solid:MaptorIcon Kind="NeedsAttention" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.Indicator}"
                                                                         Foreground="{DynamicResource IRI.Maptor.Brushes.Invalid}" Margin="0,0,6,0" VerticalAlignment="Center"/>
                                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}" Text="{Binding}" TextWrapping="Wrap"/>
                                         </StackPanel>
@@ -761,39 +761,39 @@
                                                                 </WrapPanel.Resources>
                                                                 <Button Command="{Binding DataContext.AddStyleCommand, ElementName=root}">
                                                                     <StackPanel Orientation="Horizontal">
-                                                                        <iconPacks:PackIconMaterial Kind="Plus" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                                                        <solid:MaptorIcon Kind="AddPointOrFeature" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                                                                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}" Text="{Binding [layerStyles_add], Source={StaticResource Localization}}"/>
                                                                     </StackPanel>
                                                                 </Button>
                                                                 <Button Command="{Binding DataContext.CopyStyleCommand, ElementName=root}">
                                                                     <StackPanel Orientation="Horizontal">
-                                                                        <iconPacks:PackIconMaterial Kind="ContentCopy" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                                                        <solid:MaptorIcon Kind="Copy" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                                                                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}" Text="{Binding [layerStyles_copy], Source={StaticResource Localization}}"/>
                                                                     </StackPanel>
                                                                 </Button>
                                                                 <Button Command="{Binding DataContext.EditSldCommand, ElementName=root}">
                                                                     <StackPanel Orientation="Horizontal">
-                                                                        <iconPacks:PackIconMaterial Kind="Palette" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                                                        <solid:MaptorIcon Kind="EditStyle" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                                                                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}" Text="{Binding [layerStyles_edit], Source={StaticResource Localization}}"/>
                                                                     </StackPanel>
                                                                 </Button>
                                                                 <Button Command="{Binding DataContext.SetDefaultStyleCommand, ElementName=root}">
                                                                     <StackPanel Orientation="Horizontal">
-                                                                        <iconPacks:PackIconMaterial Kind="Star" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                                                        <solid:MaptorIcon Kind="DefaultStyle" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                                                                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}" Text="{Binding [layerStyles_setDefault], Source={StaticResource Localization}}"/>
                                                                     </StackPanel>
                                                                 </Button>
                                                                 <Button Command="{Binding DataContext.MoveStyleUpCommand, ElementName=root}"
                                                                         ToolTip="{Binding [layerStyles_moveUp], Source={StaticResource Localization}}">
-                                                                    <iconPacks:PackIconMaterial Kind="ArrowUp" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                                                    <solid:MaptorIcon Kind="MoveUp" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                                                                 </Button>
                                                                 <Button Command="{Binding DataContext.MoveStyleDownCommand, ElementName=root}"
                                                                         ToolTip="{Binding [layerStyles_moveDown], Source={StaticResource Localization}}">
-                                                                    <iconPacks:PackIconMaterial Kind="ArrowDown" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                                                    <solid:MaptorIcon Kind="MoveDown" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                                                                 </Button>
                                                                 <Button Command="{Binding DataContext.RemoveStyleCommand, ElementName=root}">
                                                                     <StackPanel Orientation="Horizontal">
-                                                                        <iconPacks:PackIconMaterial Kind="TrashCanOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                                                        <solid:MaptorIcon Kind="DeleteLayer" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                                                                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}" Text="{Binding [layerStyles_delete], Source={StaticResource Localization}}"/>
                                                                     </StackPanel>
                                                                 </Button>
@@ -988,7 +988,7 @@
                                                 AutomationProperties.AutomationId="layerLiveRecommended"
                                                 Visibility="{Binding IsLiveRecommended, Converter={StaticResource boolToVisibilityConverter}}">
                                             <DockPanel>
-                                                <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="InformationOutline" Margin="0,0,8,0" VerticalAlignment="Top"
+                                                <solid:MaptorIcon DockPanel.Dock="Left" Kind="Information" Margin="0,0,8,0" VerticalAlignment="Top"
                                                                             Width="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
                                                                             Height="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
                                                                             Foreground="{DynamicResource MahApps.Brushes.Accent}"/>

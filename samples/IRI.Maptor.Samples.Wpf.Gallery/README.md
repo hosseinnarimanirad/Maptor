@@ -84,8 +84,8 @@ dotnet run --project samples/IRI.Maptor.Samples.Wpf.Gallery -- --sample Snapping
 ## Adding a page
 
 1. Create `Samples/<Name>/<Name>Sample.xaml` (+ `.xaml.cs`) and `Samples/<Name>/README.md`.
-2. Add one `new(...)` line to `Shell/SampleCatalog.cs` with the category, title, description, folder and a `PackIconMaterialKind` icon.
-3. Put commands in `<Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}"><StackPanel Orientation="Horizontal">…`, each a `Button` with `Style="{StaticResource SampleToolButton}"` holding a `PackIconMaterial` (`SampleToolIcon`) and a `TextBlock` (the Edit geometry page shows the pattern). Combo boxes use `IRI.Maptor.Styles.ComboBox.Small.Latin` in a tool strip and `IRI.Maptor.Styles.ComboBox.Normal` elsewhere.
+2. Add one `new(...)` line to `Shell/SampleCatalog.cs` with the category, title, description, folder and a `MaptorIconKind` icon.
+3. Put commands in `<Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}"><StackPanel Orientation="Horizontal">…`, each a `Button` with `Style="{StaticResource SampleToolButton}"` holding a `MaptorIcon` (`SampleToolIcon`) and a `TextBlock` (the Edit geometry page shows the pattern). Combo boxes use `IRI.Maptor.Styles.ComboBox.Small.Latin` in a tool strip and `IRI.Maptor.Styles.ComboBox.Normal` elsewhere.
 
 ---
 [Back to the samples index](../README.md)

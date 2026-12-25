@@ -4,7 +4,6 @@
     xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
     xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
     xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
-    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
     xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
     xmlns:presenters="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.CoordinateEditor"
     x:Name="root"
@@ -31,7 +30,7 @@
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.All.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
-            <Style TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+            <Style TargetType="maptor:MaptorIcon" BasedOn="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
 
             <!--the summary: "label value" pairs on one line; what does not fit is cut at the end-->
             <Style x:Key="GeometryStatLabel" TargetType="TextBlock"
@@ -85,7 +84,7 @@
                 </Setter>
             </Style>
 
-            <Style x:Key="headerToggleIcon" TargetType="iconPacks:PackIconMaterial">
+            <Style x:Key="headerToggleIcon" TargetType="maptor:MaptorIcon">
                 <Setter Property="Width" Value="13"/>
                 <Setter Property="Height" Value="13"/>
                 <Setter Property="Margin" Value="0,0,5,0"/>
@@ -143,7 +142,7 @@
                         <ToggleButton x:Name="formatToggle" DockPanel.Dock="Right" Style="{StaticResource headerToggle}"
                                       ToolTip="{Binding [geometryDetails_format], Source={StaticResource Localization}}">
                             <StackPanel Orientation="Horizontal">
-                                <iconPacks:PackIconMaterial Kind="CodeBraces" Style="{StaticResource headerToggleIcon}"/>
+                                <maptor:MaptorIcon Kind="FormatGeometry" Style="{StaticResource headerToggleIcon}"/>
                                 <TextBlock Text="{Binding [geometryDetails_format], Source={StaticResource Localization}}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </ToggleButton>
@@ -161,7 +160,7 @@
                                                 ToolTip="{Binding [geometryDetails_copy], Source={StaticResource Localization}}"
                                                 AutomationProperties.Name="{Binding [geometryDetails_copy], Source={StaticResource Localization}}"
                                                 Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}">
-                                            <iconPacks:PackIconMaterial Kind="ContentCopy"/>
+                                            <maptor:MaptorIcon Kind="Copy"/>
                                         </Button>
                                         <ComboBox DockPanel.Dock="Left" ItemsSource="{Binding AvailableFormats}"
                                                   Style="{StaticResource IRI.Maptor.Styles.ComboBox.Small.Latin}"
@@ -201,7 +200,7 @@
                                       ToolTip="{Binding [geometryDetails_problems_title], Source={StaticResource Localization}}"
                                       AutomationProperties.Name="{Binding [geometryDetails_problems_title], Source={StaticResource Localization}}">
                             <StackPanel Orientation="Horizontal">
-                                <iconPacks:PackIconMaterial Kind="AlertCircleOutline" Style="{StaticResource headerToggleIcon}"
+                                <maptor:MaptorIcon Kind="NeedsAttention" Style="{StaticResource headerToggleIcon}"
                                                             Foreground="{DynamicResource IRI.Maptor.Brushes.Invalid}"/>
                                 <TextBlock Text="{Binding Problems.Count}" FontWeight="SemiBold" VerticalAlignment="Center"
                                            Foreground="{DynamicResource IRI.Maptor.Brushes.Invalid}"/>
@@ -261,7 +260,7 @@
                                 </TextBlock>
                             </ToggleButton.ToolTip>
                             <StackPanel Orientation="Horizontal">
-                                <iconPacks:PackIconMaterial Kind="{Binding SrsViewModel.SelectedSrsType, Converter={StaticResource srsTypeToIconConverter}}"
+                                <maptor:MaptorIcon Kind="{Binding SrsViewModel.SelectedSrsType, Converter={StaticResource srsTypeToIconConverter}}"
                                                             Style="{StaticResource headerToggleIcon}"/>
                                 <!--"DD · WGS 84", "UTM 39 · WGS 84", "Web Mercator"; the whole name is the tooltip-->
                                 <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight">
@@ -275,7 +274,7 @@
                                         <Run Text="{Binding SrsViewModel.SelectedEllipsoid.Name, Mode=OneWay}"/>
                                     </TextBlock>
                                 </StackPanel>
-                                <iconPacks:PackIconMaterial Kind="ChevronDown" Width="10" Height="10" Margin="5,0,0,0" VerticalAlignment="Center"
+                                <maptor:MaptorIcon Kind="ExpandSectionOrMenu" Width="10" Height="10" Margin="5,0,0,0" VerticalAlignment="Center"
                                                             Style="{x:Null}" Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
                             </StackPanel>
                         </ToggleButton>
@@ -298,7 +297,7 @@
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate>
                                                     <StackPanel Orientation="Horizontal">
-                                                        <iconPacks:PackIconMaterial Kind="{Binding Converter={StaticResource srsTypeToIconConverter}}"
+                                                        <maptor:MaptorIcon Kind="{Binding Converter={StaticResource srsTypeToIconConverter}}"
                                                                                     Width="16" Height="16" Margin="0,0,4,0" VerticalAlignment="Center"/>
                                                         <TextBlock Text="{Binding Converter={StaticResource srsTypeToDescriptionConverter}}" VerticalAlignment="Center"/>
                                                     </StackPanel>
@@ -347,8 +346,8 @@
 
                         <Separator DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="6,8"/>
 
-                        <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="VectorPolygon"
-                                                    Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CardHeader}"
+                        <maptor:MaptorIcon DockPanel.Dock="Left" Kind="PolygonFeature"
+                                                    Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CardHeader}"
                                                     ToolTip="{Binding [geometryDetails_title], Source={StaticResource Localization}}"/>
 
                         <!--the summary; area and length follow a vertex while it is dragged-->
@@ -357,7 +356,7 @@
                                 no ID); given by whoever started the edit (MapViewModelBase.EditAsync)-->
                             <StackPanel Orientation="Horizontal" Margin="0,0,14,0"
                                         Visibility="{Binding Subject.HasLayerName, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Collapsed}">
-                                <iconPacks:PackIconMaterial Kind="Layers" Width="12" Height="12" VerticalAlignment="Center" Margin="0,0,4,0"
+                                <maptor:MaptorIcon Kind="LayerName" Width="12" Height="12" VerticalAlignment="Center" Margin="0,0,4,0"
                                                             Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
                                 <TextBlock Style="{StaticResource GeometryStatValue}" Margin="0" MaxWidth="220" TextTrimming="CharacterEllipsis"
                                            Text="{Binding Subject.LayerName, Mode=OneWay}" ToolTip="{Binding Subject.LayerName, Mode=OneWay}"/>

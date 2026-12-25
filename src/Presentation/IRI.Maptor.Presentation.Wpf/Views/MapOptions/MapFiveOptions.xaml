@@ -1,6 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Presentation.Wpf.Controls.MapOptions.MapFiveOptions"
                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                 xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
                 Width="150" Height="130" Loaded="UserControl_Loaded">
     <UserControl.Resources>
@@ -16,23 +17,38 @@
         <Ellipse Width="8" Height="8" Opacity=".6" Fill="{DynamicResource MahApps.Brushes.Highlight}" Margin="0" Stroke="White" StrokeThickness="2"/>
 
         <Button Name="rightButton" Style="{StaticResource IRI.Maptor.Styles.Button.MapOption}" Command="{Binding RightCommand}" ToolTip="{Binding RightToolTip}" >
-            <Path Style="{StaticResource IRI.Maptor.Styles.Path.MapOption}" Data="{Binding RightSymbol}"/>
+            <Grid>
+                <Path Style="{StaticResource IRI.Maptor.Styles.Path.MapOption}" Data="{Binding RightSymbol}"/>
+                <maptor:MaptorIcon Kind="{Binding RightIcon}" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.MapOption}"/>
+            </Grid>
         </Button>
 
         <Button Name="upperRightButton" Style="{StaticResource IRI.Maptor.Styles.Button.MapOption}" Command="{Binding UpperRightCommand}" ToolTip="{Binding UpperRightToolTip}" >
-            <Path Style="{StaticResource IRI.Maptor.Styles.Path.MapOption}" Data="{Binding UpperRightSymbol}"/>
+            <Grid>
+                <Path Style="{StaticResource IRI.Maptor.Styles.Path.MapOption}" Data="{Binding UpperRightSymbol}"/>
+                <maptor:MaptorIcon Kind="{Binding UpperRightIcon}" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.MapOption}"/>
+            </Grid>
         </Button>
 
         <Button Name="middleButton" Style="{StaticResource IRI.Maptor.Styles.Button.MapOption}" Command="{Binding MiddleCommand}" ToolTip="{Binding MiddleToolTip}" >
-            <Path Style="{StaticResource IRI.Maptor.Styles.Path.MapOption}" Data="{Binding MiddleSymbol}"/>
+            <Grid>
+                <Path Style="{StaticResource IRI.Maptor.Styles.Path.MapOption}" Data="{Binding MiddleSymbol}"/>
+                <maptor:MaptorIcon Kind="{Binding MiddleIcon}" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.MapOption}"/>
+            </Grid>
         </Button>
 
         <Button Name="upperLeftButton" Style="{StaticResource IRI.Maptor.Styles.Button.MapOption}" Command="{Binding UpperLeftCommand}" ToolTip="{Binding UpperLeftToolTip}" >
-            <Path Style="{StaticResource IRI.Maptor.Styles.Path.MapOption}" Data="{Binding UpperLeftSymbol}"/>
+            <Grid>
+                <Path Style="{StaticResource IRI.Maptor.Styles.Path.MapOption}" Data="{Binding UpperLeftSymbol}"/>
+                <maptor:MaptorIcon Kind="{Binding UpperLeftIcon}" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.MapOption}"/>
+            </Grid>
         </Button>
 
         <Button Name="leftButton" Style="{StaticResource IRI.Maptor.Styles.Button.MapOption}" Command="{Binding LeftCommand}" ToolTip="{Binding LeftToolTip}" >
-            <Path Style="{StaticResource IRI.Maptor.Styles.Path.MapOption}" Data="{Binding LeftSymbol}"/>
+            <Grid>
+                <Path Style="{StaticResource IRI.Maptor.Styles.Path.MapOption}" Data="{Binding LeftSymbol}"/>
+                <maptor:MaptorIcon Kind="{Binding LeftIcon}" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.MapOption}"/>
+            </Grid>
         </Button>
     </Grid>
 </UserControl>

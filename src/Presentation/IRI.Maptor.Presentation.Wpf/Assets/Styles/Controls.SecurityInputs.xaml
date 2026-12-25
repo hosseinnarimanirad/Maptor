@@ -1,7 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
-                    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+                    xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                     xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
                     xmlns:behaviors="clr-namespace:IRI.Maptor.Presentation.Wpf.Behaviors">
 
@@ -14,8 +14,7 @@
 
         The generic parts went to their proper homes:
           - securityIconPhosphor / securityIconMaterial are gone; use
-            IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment and
-            IRI.Maptor.Styles.PackIconMaterial.FieldAdornment in Controls.Misc.xaml.
+            IRI.Maptor.Styles.MaptorIcon.FieldAdornment in Controls.Misc.xaml.
           - myErrorTemplate is gone; it had zero references anywhere in the repository.
 
         This dictionary is deliberately NOT merged into Controls.All.xaml. FieldGroup below binds
@@ -135,7 +134,7 @@
                                         </Border>
                                     </ControlTemplate>
                                 </ToggleButton.Template>
-                                <iconPacks:PackIconMaterial x:Name="revealIcon" Kind="EyeOutline" Width="16" Height="16"
+                                <solid:MaptorIcon x:Name="revealIcon" Kind="ShowPassword" Width="16" Height="16"
                                                             Foreground="{DynamicResource IRI.Maptor.Brushes.Muted}"/>
                             </ToggleButton>
                         </Grid>
@@ -144,7 +143,7 @@
                         <StackPanel x:Name="PART_CapsLockWarning" Grid.Row="1"
                                     Orientation="Horizontal" HorizontalAlignment="Center" Margin="4,0,4,4"
                                     Visibility="Collapsed">
-                            <iconPacks:PackIconMaterial Kind="AppleKeyboardCaps" Width="12" Height="12" VerticalAlignment="Center"
+                            <solid:MaptorIcon Kind="CapsLockOn" Width="12" Height="12" VerticalAlignment="Center"
                                                         Margin="0,0,4,0" Foreground="{DynamicResource IRI.Maptor.Brushes.Warning}"/>
                             <TextBlock Text="{Binding [common_capsLockWarning], Source={StaticResource Localization}}"
                                        FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"
@@ -168,7 +167,7 @@
                         <Trigger Property="behaviors:PasswordBoxAssist.IsRevealed" Value="True">
                             <Setter TargetName="PART_ContentHost" Property="Visibility" Value="Hidden"/>
                             <Setter TargetName="PART_RevealedText" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="revealIcon" Property="Kind" Value="EyeOffOutline"/>
+                            <Setter TargetName="revealIcon" Property="Kind" Value="HidePassword"/>
                             <Setter TargetName="PART_RevealToggle" Property="ToolTip" Value="{Binding [common_hidePassword], Source={StaticResource Localization}}"/>
                             <Setter TargetName="PART_RevealToggle" Property="AutomationProperties.Name" Value="{Binding [common_hidePassword], Source={StaticResource Localization}}"/>
                         </Trigger>
@@ -222,8 +221,8 @@
 
     <!--Adornment icon on a confirm row, which sits tighter to the field above it.
         Was x:Key="securityIconPhosphorConfirmRow".-->
-    <Style x:Key="IRI.Maptor.Styles.Security.IconConfirmRow" TargetType="iconPacks:PackIconPhosphorIcons"
-           BasedOn="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}">
+    <Style x:Key="IRI.Maptor.Styles.Security.IconConfirmRow" TargetType="solid:MaptorIcon"
+           BasedOn="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}">
         <Setter Property="Margin" Value="4,4,4,0"/>
     </Style>
 

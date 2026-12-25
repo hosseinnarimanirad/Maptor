@@ -1,5 +1,4 @@
 ﻿using IRI.Maptor.Presentation.Wpf.ViewModels;
-using MahApps.Metro.IconPacks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -42,15 +41,14 @@ public partial class MultiSelectItem : UserControl
         DependencyProperty.Register(nameof(PathSize), typeof(int), typeof(MultiSelectItem), new PropertyMetadata(16));
 
 
-    public PackIconMaterialKind PathKind
+    public MaptorIconKind PathKind
     {
-        get { return (PackIconMaterialKind)GetValue(PathKindProperty); }
+        get { return (MaptorIconKind)GetValue(PathKindProperty); }
         set { SetValue(PathKindProperty, value); }
     }
 
-    // Using a DependencyProperty as the backing store for PathData.  This enables animation, styling, binding, etc...
     public static readonly DependencyProperty PathKindProperty =
-        DependencyProperty.Register(nameof(PathKind), typeof(PackIconMaterialKind), typeof(MultiSelectItem), new PropertyMetadata(PackIconMaterialKind.Plus));
+        DependencyProperty.Register(nameof(PathKind), typeof(MaptorIconKind), typeof(MultiSelectItem), new PropertyMetadata(MaptorIconKind.AddItem));
 
 
 

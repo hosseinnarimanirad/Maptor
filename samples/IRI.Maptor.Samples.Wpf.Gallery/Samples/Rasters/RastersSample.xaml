@@ -1,7 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.Rasters.RastersSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
     <DockPanel>
@@ -9,7 +9,7 @@
             <StackPanel Orientation="Horizontal">
                 <Button Click="OnBuiltInGrid" Style="{StaticResource SampleToolButton}" ToolTip="A made-up elevation grid over the sample town, shaded">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="Terrain" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="RasterSymbol" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Elevation grid" />
                     </StackPanel>
                 </Button>
@@ -31,7 +31,7 @@
                 </Button>
 
                 <Button Click="OnClear" Style="{StaticResource SampleToolButton}" ToolTip="Remove the added layers">
-                    <iconPacks:PackIconMaterial Kind="DeleteOutline" Style="{StaticResource SampleToolIcon}" />
+                    <solid:MaptorIcon Kind="Delete" Style="{StaticResource SampleToolIcon}" />
                 </Button>
 
                 <TextBlock x:Name="status" Style="{StaticResource SampleHint}" VerticalAlignment="Center" />

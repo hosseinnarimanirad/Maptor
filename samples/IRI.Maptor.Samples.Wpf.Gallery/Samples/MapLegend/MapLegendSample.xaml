@@ -1,7 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.MapLegend.MapLegendSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
     <DockPanel>
@@ -10,19 +10,19 @@
                 <TextBlock Text="Add" Style="{StaticResource SampleToolGroupLabel}" />
                 <Button Command="{Binding AddShapefileCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Add a shapefile from disk">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="FileImportOutline" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="ImportData" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Shapefile…" />
                     </StackPanel>
                 </Button>
                 <Button Command="{Binding AddGeoJSONfileCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Add a GeoJSON file from disk">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="CodeJson" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="JsonStructure" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="GeoJSON…" />
                     </StackPanel>
                 </Button>
                 <Button Click="OnAddSampleLayer" Style="{StaticResource SampleToolButton}" ToolTip="Add a generated layer">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="LayersPlus" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="AddData" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Sample layer" />
                     </StackPanel>
                 </Button>
@@ -31,7 +31,7 @@
 
                 <Button Command="{Binding ClearAllCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Remove every layer">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="TrashCanOutline" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="ClearVectorLayers" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Clear all" />
                     </StackPanel>
                 </Button>
@@ -43,7 +43,7 @@
             <Expander IsExpanded="True" Style="{StaticResource IRI.Maptor.Styles.Expander.Card}">
                 <Expander.Header>
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconPhosphorIcons Kind="StackFill" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.CardHeader}" />
+                        <solid:MaptorIcon Kind="Layers" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CardHeader}" />
                         <TextBlock Text="Layers" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderTitle}" />
                         <TextBlock Text="{Binding LegendViewModel.TotalLayerCount, StringFormat='({0})'}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderCount}" />
                     </StackPanel>

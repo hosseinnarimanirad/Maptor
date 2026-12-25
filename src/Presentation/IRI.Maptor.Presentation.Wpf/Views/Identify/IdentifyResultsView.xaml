@@ -5,7 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              xmlns:attributes="clr-namespace:IRI.Maptor.Core.Common.Attributes;assembly=IRI.Maptor.Core.Common"
              xmlns:identify="clr-namespace:IRI.Maptor.Presentation.Wpf.Models.Identify"
@@ -61,7 +61,7 @@
                         </Path>
                     </Viewbox>
 
-                    <iconPacks:PackIconMaterial Kind="Draw"
+                    <solid:MaptorIcon Kind="FreehandDrawing"
                                                 Width="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
                                                 Height="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
                                                 HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -194,10 +194,10 @@
                 <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
             </Style>
 
-            <Style x:Key="toolbarIcon" TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+            <Style x:Key="toolbarIcon" TargetType="solid:MaptorIcon" BasedOn="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
 
             <!--geometry strip tile: accent icon on the leading side, the muted name above, the value below
-                it, larger and bold. Header = name, Content = value text, Tag = PackIconMaterialKind.
+                it, larger and bold. Header = name, Content = value text, Tag = MaptorIconKind.
                 The value is LTR (number then unit) and gets Persian digits in Persian through
                 localizedNumberConverter at the binding, so the digits are in the string itself, as the
                 rest of the codebase does (see MessageBoxView).-->
@@ -218,7 +218,7 @@
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
 
-                                <iconPacks:PackIconMaterial Grid.RowSpan="2"
+                                <solid:MaptorIcon Grid.RowSpan="2"
                                                             Kind="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
                                                             Width="18" Height="18"
                                                             Margin="0,0,8,0"
@@ -269,9 +269,9 @@
                        VerticalAlignment="Center"
                        Margin="0,0,16,0"/>
 
-            <iconPacks:PackIconMaterial Grid.Column="1"
-                                        Kind="MapMarkerOutline"
-                                        Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.Indicator}"
+            <solid:MaptorIcon Grid.Column="1"
+                                        Kind="PointFeature"
+                                        Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.Indicator}"
                                         VerticalAlignment="Center"
                                         Margin="0,0,4,0"/>
             <TextBlock Grid.Column="2"
@@ -374,27 +374,27 @@
                                             Command="{Binding ZoomToCommand}"
                                             ToolTip="{Binding [identify_zoomTo], Source={StaticResource Localization}}"
                                             AutomationProperties.Name="{Binding [identify_zoomTo], Source={StaticResource Localization}}">
-                                        <iconPacks:PackIconMaterial Kind="MagnifyExpand" Style="{StaticResource toolbarIcon}"/>
+                                        <solid:MaptorIcon Kind="ZoomToExtent" Style="{StaticResource toolbarIcon}"/>
                                     </Button>
                                     <!--centres the map on the feature at the current scale, like the feature table's pan-->
                                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
                                             Command="{Binding PanToCommand}"
                                             ToolTip="{Binding [featureTable_panToFeature], Source={StaticResource Localization}}"
                                             AutomationProperties.Name="{Binding [featureTable_panToFeature], Source={StaticResource Localization}}">
-                                        <iconPacks:PackIconMaterial Kind="HandBackRight" Style="{StaticResource toolbarIcon}"/>
+                                        <solid:MaptorIcon Kind="Pan" Style="{StaticResource toolbarIcon}"/>
                                     </Button>
                                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
                                             Command="{Binding CopyIdCommand}"
                                             ToolTip="{Binding [identify_copyId], Source={StaticResource Localization}}"
                                             AutomationProperties.Name="{Binding [identify_copyId], Source={StaticResource Localization}}">
-                                        <iconPacks:PackIconMaterial Kind="ContentCopy" Style="{StaticResource toolbarIcon}"/>
+                                        <solid:MaptorIcon Kind="Copy" Style="{StaticResource toolbarIcon}"/>
                                     </Button>
                                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
                                             Command="{Binding ShowInAttributeTableCommand}"
                                             Visibility="{Binding CanShowInAttributeTable, Converter={StaticResource boolToVisibilityConverter}}"
                                             ToolTip="{Binding [identify_showInTable], Source={StaticResource Localization}}"
                                             AutomationProperties.Name="{Binding [identify_showInTable], Source={StaticResource Localization}}">
-                                        <iconPacks:PackIconMaterial Kind="TableArrowRight" Style="{StaticResource toolbarIcon}"/>
+                                        <solid:MaptorIcon Kind="ShowInTable" Style="{StaticResource toolbarIcon}"/>
                                     </Button>
 
                                     <!--the layer's own buttons for this feature (VectorLayer.IdentifyFeatureActions):
@@ -415,9 +415,12 @@
                                                             ToolTip="{Binding ToolTip}"
                                                             ToolTipService.ShowOnDisabled="True"
                                                             AutomationProperties.Name="{Binding Text}">
-                                                        <Path Data="{Binding PathMarkup}" Stretch="Uniform" FlowDirection="LeftToRight"
-                                                              Width="18" Height="18" Margin="4"
-                                                              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                                                        <Grid>
+                                                            <solid:MaptorIcon Kind="{Binding IconKind}" Style="{StaticResource toolbarIcon}"/>
+                                                            <Path Data="{Binding PathMarkup}" Stretch="Uniform" FlowDirection="LeftToRight"
+                                                                  Width="18" Height="18" Margin="4"
+                                                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                                                        </Grid>
                                                     </Button>
 
                                                     <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-3,-3,0"
@@ -490,32 +493,32 @@
                                       Visibility="{Binding HasMeasures, Converter={StaticResource boolToVisibilityConverter}}"/>
                             <WrapPanel Orientation="Horizontal">
                                 <HeaderedContentControl Style="{StaticResource geometryFact}"
-                                                        Tag="{x:Static iconPacks:PackIconMaterialKind.VectorPolyline}"
+                                                        Tag="{x:Static solid:MaptorIconKind.MeasureLength}"
                                                         Header="{Binding [identify_geometry_length], Source={StaticResource Localization}}"
                                                         Content="{Binding GeometryLengthText}"
                                                         Visibility="{Binding SelectedFeature.GeometrySummary.ShowLength, Converter={StaticResource boolToVisibilityConverter}}"/>
                                 <HeaderedContentControl Style="{StaticResource geometryFact}"
-                                                        Tag="{x:Static iconPacks:PackIconMaterialKind.VectorSquare}"
+                                                        Tag="{x:Static solid:MaptorIconKind.MeasureArea}"
                                                         Header="{Binding [identify_geometry_area], Source={StaticResource Localization}}"
                                                         Content="{Binding GeometryAreaText}"
                                                         Visibility="{Binding SelectedFeature.GeometrySummary.ShowArea, Converter={StaticResource boolToVisibilityConverter}}"/>
                                 <HeaderedContentControl Style="{StaticResource geometryFact}"
-                                                        Tag="{x:Static iconPacks:PackIconMaterialKind.VectorPolygon}"
+                                                        Tag="{x:Static solid:MaptorIconKind.PolygonFeature}"
                                                         Header="{Binding [identify_geometry_perimeter], Source={StaticResource Localization}}"
                                                         Content="{Binding GeometryPerimeterText}"
                                                         Visibility="{Binding SelectedFeature.GeometrySummary.ShowPerimeter, Converter={StaticResource boolToVisibilityConverter}}"/>
                                 <HeaderedContentControl Style="{StaticResource geometryFact}"
-                                                        Tag="{x:Static iconPacks:PackIconMaterialKind.ScatterPlotOutline}"
+                                                        Tag="{x:Static solid:MaptorIconKind.PointCount}"
                                                         Header="{Binding [identify_geometry_points], Source={StaticResource Localization}}"
                                                         Content="{Binding SelectedFeature.GeometrySummary.NumberOfPoints, Converter={StaticResource localizedNumberConverter}}"
                                                         Visibility="{Binding SelectedFeature.GeometrySummary.ShowPoints, Converter={StaticResource boolToVisibilityConverter}}"/>
                                 <HeaderedContentControl Style="{StaticResource geometryFact}"
-                                                        Tag="{x:Static iconPacks:PackIconMaterialKind.VectorUnion}"
+                                                        Tag="{x:Static solid:MaptorIconKind.GeometryParts}"
                                                         Header="{Binding [identify_geometry_parts], Source={StaticResource Localization}}"
                                                         Content="{Binding SelectedFeature.GeometrySummary.NumberOfParts, Converter={StaticResource localizedNumberConverter}}"
                                                         Visibility="{Binding SelectedFeature.GeometrySummary.ShowParts, Converter={StaticResource boolToVisibilityConverter}}"/>
                                 <HeaderedContentControl Style="{StaticResource geometryFact}"
-                                                        Tag="{x:Static iconPacks:PackIconMaterialKind.VectorDifference}"
+                                                        Tag="{x:Static solid:MaptorIconKind.PolygonHoles}"
                                                         Header="{Binding [identify_geometry_holes], Source={StaticResource Localization}}"
                                                         Content="{Binding SelectedFeature.GeometrySummary.NumberOfHoles, Converter={StaticResource localizedNumberConverter}}"
                                                         Visibility="{Binding SelectedFeature.GeometrySummary.ShowHoles, Converter={StaticResource boolToVisibilityConverter}}"/>
@@ -573,21 +576,21 @@
                                             Command="{Binding ZoomToCommand}"
                                             ToolTip="{Binding [identify_zoomTo], Source={StaticResource Localization}}"
                                             AutomationProperties.Name="{Binding [identify_zoomTo], Source={StaticResource Localization}}">
-                                        <iconPacks:PackIconMaterial Kind="MagnifyExpand" Style="{StaticResource toolbarIcon}"/>
+                                        <solid:MaptorIcon Kind="ZoomToExtent" Style="{StaticResource toolbarIcon}"/>
                                     </Button>
                                     <!--centres the map on the layer's found features, scale unchanged-->
                                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
                                             Command="{Binding PanToCommand}"
                                             ToolTip="{Binding [featureTable_panToFeature], Source={StaticResource Localization}}"
                                             AutomationProperties.Name="{Binding [featureTable_panToFeature], Source={StaticResource Localization}}">
-                                        <iconPacks:PackIconMaterial Kind="HandBackRight" Style="{StaticResource toolbarIcon}"/>
+                                        <solid:MaptorIcon Kind="Pan" Style="{StaticResource toolbarIcon}"/>
                                     </Button>
                                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
                                             Command="{Binding ShowInAttributeTableCommand}"
                                             Visibility="{Binding CanShowInAttributeTable, Converter={StaticResource boolToVisibilityConverter}}"
                                             ToolTip="{Binding [identify_showInTable], Source={StaticResource Localization}}"
                                             AutomationProperties.Name="{Binding [identify_showInTable], Source={StaticResource Localization}}">
-                                        <iconPacks:PackIconMaterial Kind="TableArrowRight" Style="{StaticResource toolbarIcon}"/>
+                                        <solid:MaptorIcon Kind="ShowInTable" Style="{StaticResource toolbarIcon}"/>
                                     </Button>
                                 </StackPanel>
 

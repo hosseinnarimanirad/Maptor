@@ -15,9 +15,6 @@
     <PackageVersion Include="Fluent.Ribbon" Version="9.0.4" />
 
     <PackageVersion Include="MahApps.Metro" Version="2.4.11" />
-    <PackageVersion Include="MahApps.Metro.IconPacks.Modern" Version="6.1.0" />
-    <PackageVersion Include="MahApps.Metro.IconPacks.Material" Version="6.1.0" />
-    <PackageVersion Include="MahApps.Metro.IconPacks.PhosphorIcons" Version="6.1.0"/>
 
     <PackageVersion Include="MudBlazor" Version="9.8.0" />
 

@@ -1,7 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.Localization.LocalizationSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              Loaded="OnLoaded">
@@ -23,31 +23,31 @@
                 <!-- Resource keys come from IRI.Maptor.Presentation.Core/Properties/Resources.resx -->
                 <Button Command="{Binding FullExtentCommand}" Style="{StaticResource SampleToolButton}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="ArrowExpandAll" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="MoveByOffset" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="{Binding [cmd_general_fullExtent], Source={StaticResource Localization}}" />
                     </StackPanel>
                 </Button>
                 <Button Command="{Binding GoToCommand}" Style="{StaticResource SampleToolButton}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="CrosshairsGps" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="GoToCoordinates" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="{Binding [cmd_general_goTo], Source={StaticResource Localization}}" />
                     </StackPanel>
                 </Button>
                 <Button Command="{Binding MeasureLengthCommand}" Style="{StaticResource SampleToolButton}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="Ruler" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="MeasureLength" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="{Binding [cmd_general_measureLength], Source={StaticResource Localization}}" />
                     </StackPanel>
                 </Button>
                 <Button Command="{Binding MeasureAreaCommand}" Style="{StaticResource SampleToolButton}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="RulerSquare" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="Measurement" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="{Binding [cmd_general_measureArea], Source={StaticResource Localization}}" />
                     </StackPanel>
                 </Button>
                 <Button Command="{Binding DrawPolygonCommand}" Tag="{Binding IsDrawPolygonMode}" Style="{StaticResource SampleToolButton}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="VectorPolygon" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="PolygonFeature" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="{Binding [cmd_general_drawPolygon], Source={StaticResource Localization}}" />
                     </StackPanel>
                 </Button>
@@ -60,7 +60,7 @@
                 <Expander IsExpanded="True" Style="{StaticResource IRI.Maptor.Styles.Expander.Card}" Margin="{StaticResource IRI.Maptor.Styles.Thickness.StackGap}">
                     <Expander.Header>
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="Map" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CardHeader}" />
+                            <solid:MaptorIcon Kind="MapDisplay" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CardHeader}" />
                             <TextBlock Text="{Binding [common_header_baseMaps], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderTitle}" />
                         </StackPanel>
                     </Expander.Header>
@@ -71,7 +71,7 @@
                 <Expander IsExpanded="True" Style="{StaticResource IRI.Maptor.Styles.Expander.Card}" Margin="{StaticResource IRI.Maptor.Styles.Thickness.StackGap}">
                     <Expander.Header>
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconPhosphorIcons Kind="MapPinPlusFill" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.CardHeader}" />
+                            <solid:MaptorIcon Kind="AddPoint" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CardHeader}" />
                             <TextBlock Text="{Binding [common_header_drawingLegend], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderTitle}" />
                         </StackPanel>
                     </Expander.Header>
@@ -81,7 +81,7 @@
             <Expander IsExpanded="True" Style="{StaticResource IRI.Maptor.Styles.Expander.Card}">
                     <Expander.Header>
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconPhosphorIcons Kind="StackFill" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.CardHeader}" />
+                            <solid:MaptorIcon Kind="Layers" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CardHeader}" />
                             <TextBlock Text="{Binding [common_header_layerLegend], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardHeaderTitle}" />
                         </StackPanel>
                     </Expander.Header>

@@ -2,7 +2,7 @@
                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
-                    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+                    xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                     xmlns:model="clr-namespace:IRI.Maptor.Presentation.Wpf.Models.Legend"
                     xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
                     xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
@@ -66,21 +66,37 @@
                 </Style>
             </ToggleButton.Style>-->
 
-            <Path Stretch="Uniform" Width="18" Height="18" FlowDirection="LeftToRight" Margin="0"
-                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton, Mode=FindAncestor}}" >
-                <Path.Style>
-                    <Style TargetType="{x:Type Path}" >
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton, Mode=FindAncestor}}" Value="True">
-                                <Setter Property="Data" Value="{Binding PathMarkup}"/>
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton, Mode=FindAncestor}}" Value="False">
-                                <Setter Property="Data" Value="{Binding NotSelectedPathMarkup}"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Path.Style>
-            </Path>
+            <Grid>
+                        <solid:MaptorIcon Width="18" Height="18" Margin="0"
+                                          Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}">
+                            <solid:MaptorIcon.Style>
+                                <Style TargetType="solid:MaptorIcon">
+                                    <Setter Property="Kind" Value="{Binding IconKind}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="False">
+                                            <Setter Property="Kind" Value="{Binding NotSelectedIconKind}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </solid:MaptorIcon.Style>
+                        </solid:MaptorIcon>
+                        <!--Callers may still supply a custom path.-->
+                        <Path Stretch="Uniform" Width="18" Height="18" FlowDirection="LeftToRight" Margin="0"
+                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton, Mode=FindAncestor}}" >
+                    <Path.Style>
+                        <Style TargetType="{x:Type Path}" >
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton, Mode=FindAncestor}}" Value="True">
+                                    <Setter Property="Data" Value="{Binding PathMarkup}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton, Mode=FindAncestor}}" Value="False">
+                                    <Setter Property="Data" Value="{Binding NotSelectedPathMarkup}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Path.Style>
+                </Path>
+                    </Grid>
         </ToggleButton>
     </DataTemplate>
     <DataTemplate DataType="{x:Type model:LegendCommand}">
@@ -90,7 +106,10 @@
                 IsEnabled="{Binding IsEnabled}" 
                 ToolTip="{Binding ToolTip}"
                 Visibility="{Binding IsCommandVisible, Converter={StaticResource boolToVisibilityConverter}}">
-            <Path Data="{Binding PathMarkup}" Style="{StaticResource circleButtonPath}"/>
+            <Grid>
+                    <solid:MaptorIcon Kind="{Binding IconKind}" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                    <Path Data="{Binding PathMarkup}" Style="{StaticResource circleButtonPath}"/>
+                </Grid>
         </Button>
     </DataTemplate>
 
@@ -122,9 +141,8 @@
                             <Setter.Value>
                                 <ControlTemplate TargetType="Button">
                                     <Border Background="{TemplateBinding Background}">
-                                        <iconPacks:PackIconMaterial Kind="ChevronUp"
+                                        <solid:MaptorIcon Kind="CollapseSection"
                                                          Margin="{TemplateBinding Margin}"
-                                                         Padding="{TemplateBinding Padding}"
                                                          Width="{TemplateBinding Width}"
                                                          Height="{TemplateBinding Height}"
                                                          Foreground="{TemplateBinding Foreground}"/>
@@ -159,9 +177,8 @@
                             <Setter.Value>
                                 <ControlTemplate TargetType="Button">
                                     <Border Background="{TemplateBinding Background}" Margin="0" Padding="0">
-                                        <iconPacks:PackIconMaterial Kind="ChevronDown"
+                                        <solid:MaptorIcon Kind="ExpandSectionOrMenu"
                                                          Margin="{TemplateBinding Margin}"
-                                                         Padding="{TemplateBinding Padding}"
                                                          Width="{TemplateBinding Width}"
                                                          Height="{TemplateBinding Height}"
                                                          Foreground="{TemplateBinding Foreground}"/>
@@ -218,23 +235,23 @@
                         <Setter Property="Control.Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="ToggleButton">
-                                    <iconPacks:PackIconMaterial VerticalAlignment="Center">
-                                        <iconPacks:PackIconMaterial.Style>
-                                            <Style TargetType="iconPacks:PackIconMaterial">
-                                                <Setter Property="Kind" Value="Eye" />
+                                    <solid:MaptorIcon VerticalAlignment="Center">
+                                        <solid:MaptorIcon.Style>
+                                            <Style TargetType="solid:MaptorIcon">
+                                                <Setter Property="Kind" Value="ShowLayer" />
                                                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
                                                 <Setter Property="Background" Value="Transparent"/>
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding ElementName=GroupVisibility, Path=IsChecked}" Value="True">
-                                                        <Setter Property="Kind" Value="EyeOff" />
+                                                        <Setter Property="Kind" Value="HideLayer" />
                                                     </DataTrigger>
                                                     <Trigger Property="IsMouseOver" Value="True">
                                                         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Highlight}"/>
                                                     </Trigger>
                                                 </Style.Triggers>
                                             </Style>
-                                        </iconPacks:PackIconMaterial.Style>
-                                    </iconPacks:PackIconMaterial>
+                                        </solid:MaptorIcon.Style>
+                                    </solid:MaptorIcon>
                                 </ControlTemplate>
                             </Setter.Value>
                         </Setter>
@@ -296,26 +313,26 @@
                     Command="{Binding SaveChangesCommand}"
                     ToolTip="{Binding [legend_pendingChanges_save], Source={StaticResource Localization}}">
                         <Viewbox Margin="4">
-                            <iconPacks:PackIconMaterial Kind="ContentSave" Foreground="White" FlowDirection="LeftToRight"/>
+                            <solid:MaptorIcon Kind="SaveLayer" Foreground="White" FlowDirection="LeftToRight"/>
                         </Viewbox>
                     </Button>
                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"   
                     Command="{Binding UndoAllChangesCommand}"
                     ToolTip="{Binding [legend_pendingChanges_undo], Source={StaticResource Localization}}">
                         <Viewbox Margin="4">
-                            <iconPacks:PackIconMaterial Kind="UndoVariant" Foreground="White" FlowDirection="LeftToRight"/>
+                            <solid:MaptorIcon Kind="UndoChanges" Foreground="White" FlowDirection="LeftToRight"/>
                         </Viewbox>
                     </Button>
                 </StackPanel>
                 <Separator Grid.Row="1" Grid.ColumnSpan="3" Visibility="Collapsed"/>
                 <!--new features-->
-                <iconPacks:PackIconMaterial Grid.Row="2" Grid.Column="0" Width="10" Height="10" VerticalAlignment="Center" Margin="0,0,4,0"
+                <solid:MaptorIcon Grid.Row="2" Grid.Column="0" Width="10" Height="10" VerticalAlignment="Center" Margin="0,0,4,0"
                                         Foreground="{Binding Source={x:Static enums:FeatureStatus.New}, Converter={StaticResource featureStatusToBrushConverter}}"
                                         Visibility="{Binding NumberOfAddedFeatures, Converter={StaticResource intGreaterThanIntParameterToVisibilityConverter}, ConverterParameter=0}">
-                    <iconPacks:PackIconMaterial.Kind>
+                    <solid:MaptorIcon.Kind>
                         <Binding Source="{x:Static enums:FeatureStatus.New}" Converter="{StaticResource featureStatusToMaterialIconConverter}"/>
-                    </iconPacks:PackIconMaterial.Kind>
-                </iconPacks:PackIconMaterial>
+                    </solid:MaptorIcon.Kind>
+                </solid:MaptorIcon>
                 <TextBlock Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,2,0"
                         Text="{Binding [legend_pendingChanges_added], Source={StaticResource Localization}, Mode=OneWay}"
                         Foreground="{Binding Source={x:Static enums:FeatureStatus.New}, Converter={StaticResource featureStatusToBrushConverter}}"
@@ -326,13 +343,13 @@
                         Visibility="{Binding NumberOfAddedFeatures, Converter={StaticResource intGreaterThanIntParameterToVisibilityConverter}, ConverterParameter=0}"/>
 
                 <!--removed features-->
-                <iconPacks:PackIconMaterial Grid.Row="3" Grid.Column="0" Width="10" Height="10" VerticalAlignment="Center" Margin="0,0,4,0"
+                <solid:MaptorIcon Grid.Row="3" Grid.Column="0" Width="10" Height="10" VerticalAlignment="Center" Margin="0,0,4,0"
                                         Foreground="{Binding Source={x:Static enums:FeatureStatus.Removed}, Converter={StaticResource featureStatusToBrushConverter}}"
                                         Visibility="{Binding NumberOfDeletedFeatures, Converter={StaticResource intGreaterThanIntParameterToVisibilityConverter}, ConverterParameter=0}">
-                    <iconPacks:PackIconMaterial.Kind>
+                    <solid:MaptorIcon.Kind>
                         <Binding Source="{x:Static enums:FeatureStatus.Removed}" Converter="{StaticResource featureStatusToMaterialIconConverter}"/>
-                    </iconPacks:PackIconMaterial.Kind>
-                </iconPacks:PackIconMaterial>
+                    </solid:MaptorIcon.Kind>
+                </solid:MaptorIcon>
                 <TextBlock Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,2,0"
                         Text="{Binding [legend_pendingChanges_deleted], Source={StaticResource Localization}, Mode=OneWay}"
                         Foreground="{Binding Source={x:Static enums:FeatureStatus.Removed}, Converter={StaticResource featureStatusToBrushConverter}}"
@@ -343,13 +360,13 @@
                         Visibility="{Binding NumberOfDeletedFeatures, Converter={StaticResource intGreaterThanIntParameterToVisibilityConverter}, ConverterParameter=0}"/>
 
                 <!--updated features-->
-                <iconPacks:PackIconMaterial Grid.Row="4" Grid.Column="0" Width="10" Height="10" VerticalAlignment="Center" Margin="0,0,4,0"
+                <solid:MaptorIcon Grid.Row="4" Grid.Column="0" Width="10" Height="10" VerticalAlignment="Center" Margin="0,0,4,0"
                                         Foreground="{Binding Source={x:Static enums:FeatureStatus.Updated}, Converter={StaticResource featureStatusToBrushConverter}}"
                                         Visibility="{Binding NumberOfUpdatedFeatures, Converter={StaticResource intGreaterThanIntParameterToVisibilityConverter}, ConverterParameter=0}">
-                    <iconPacks:PackIconMaterial.Kind>
+                    <solid:MaptorIcon.Kind>
                         <Binding Source="{x:Static enums:FeatureStatus.Updated}" Converter="{StaticResource featureStatusToMaterialIconConverter}"/>
-                    </iconPacks:PackIconMaterial.Kind>
-                </iconPacks:PackIconMaterial>
+                    </solid:MaptorIcon.Kind>
+                </solid:MaptorIcon>
                 <TextBlock Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,2,0"
                         Text="{Binding [legend_pendingChanges_updated], Source={StaticResource Localization}, Mode=OneWay}"
                         Foreground="{Binding Source={x:Static enums:FeatureStatus.Updated}, Converter={StaticResource featureStatusToBrushConverter}}"
@@ -377,7 +394,7 @@
                             Command="{Binding ExportSymbologyLegendCommand}"
                             ToolTip="Export legend as PNG">
                         <Viewbox Margin="4">
-                            <iconPacks:PackIconMaterial Kind="ContentSaveOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                            <solid:MaptorIcon Kind="ExportAsPng" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                         </Viewbox>
                     </Button>
                     <TextBlock Text="{Binding LayerName}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
@@ -491,9 +508,8 @@
                                     <ControlTemplate TargetType="Button">
                                         <Border Background="{TemplateBinding Background}">
                                             <Viewbox>
-                                                <iconPacks:PackIconMaterial Kind="DotsVertical"
+                                                <solid:MaptorIcon Kind="MoreOptions"
                                                                  Margin="2"
-                                                                 Padding="{TemplateBinding Padding}"
                                                                  Width="{TemplateBinding Width}"
                                                                  Height="{TemplateBinding Height}"
                                                                  Foreground="{TemplateBinding Foreground}"/>
@@ -546,9 +562,8 @@
                                 <Setter.Value>
                                     <ControlTemplate TargetType="Button">
                                         <Border Background="{TemplateBinding Background}">
-                                            <iconPacks:PackIconMaterial Kind="ChevronUp"
+                                            <solid:MaptorIcon Kind="CollapseSection"
                                                                 Margin="{TemplateBinding Margin}"
-                                                                Padding="{TemplateBinding Padding}"
                                                                 Width="{TemplateBinding Width}"
                                                                 Height="{TemplateBinding Height}"
                                                                 Foreground="{TemplateBinding Foreground}"/>
@@ -583,9 +598,8 @@
                                 <Setter.Value>
                                     <ControlTemplate TargetType="Button">
                                         <Border Background="{TemplateBinding Background}" Margin="0" Padding="0">
-                                            <iconPacks:PackIconMaterial Kind="ChevronDown"
+                                            <solid:MaptorIcon Kind="ExpandSectionOrMenu"
                                                                 Margin="{TemplateBinding Margin}"
-                                                                Padding="{TemplateBinding Padding}"
                                                                 Width="{TemplateBinding Width}"
                                                                 Height="{TemplateBinding Height}"
                                                                 Foreground="{TemplateBinding Foreground}"/>
@@ -605,7 +619,6 @@
                                 </Trigger>
                             </Style.Triggers>
                         </Style>
-
 
                     </StackPanel.Resources>
                     <StackPanel DockPanel.Dock="Right" Background="{x:Null}" >
@@ -641,48 +654,33 @@
                 </CheckBox>
 
                 <!--loading layer #1: also while a Live layer downloads the view's features-->
-                <iconPacks:PackIconPhosphorIcons DockPanel.Dock="Left" Kind="SpinnerGapBold" Spin="True" Width="18" Height="18"                    
-                    VerticalAlignment="Center"
+                <solid:MaptorIcon DockPanel.Dock="Left" Kind="LoadingLayer" Width="18" Height="18"
+                    VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"
                     Foreground="{DynamicResource MahApps.Brushes.Accent}" Margin="2,0"
                     Visibility="{Binding ShowLoadingIndicator, Converter={StaticResource boolToVisibilityConverter}, ConverterParameter=True}">
-
-                    <!--<iconPacks:PackIconPhosphorIcons.RenderTransform>
-                <RotateTransform Angle="0"/>
-            </iconPacks:PackIconPhosphorIcons.RenderTransform>
-            <iconPacks:PackIconPhosphorIcons.Style>
-                <Style TargetType="iconPacks:PackIconPhosphorIcons">
-                    <Setter Property="Opacity" Value="0"/>
-                    <Setter Property="Visibility" Value="Visible"/>
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding IsBusy}" Value="False">
-                            <Setter Property="Visibility" Value="Visible"/>
-                            <DataTrigger.EnterActions>
-                                <BeginStoryboard>
-                                    <Storyboard> 
-                                        <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                         From="0" To="1"
-                                         Duration="0:0:0.3">
-                                            <DoubleAnimation.EasingFunction>
-                                                <QuadraticEase EasingMode="EaseOut"/>
-                                            </DoubleAnimation.EasingFunction>
-                                        </DoubleAnimation>
-
-                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.Angle"
-                                         From="0" To="360"
-                                         Duration="0:0:1.5"
-                                         RepeatBehavior="Forever">
-                                            <DoubleAnimation.EasingFunction>
-                                                <CircleEase EasingMode="EaseIn"/>
-                                            </DoubleAnimation.EasingFunction>
-                                        </DoubleAnimation>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </DataTrigger.EnterActions>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </iconPacks:PackIconPhosphorIcons.Style>-->
-                </iconPacks:PackIconPhosphorIcons>
+                    <solid:MaptorIcon.Style>
+                        <Style TargetType="solid:MaptorIcon">
+                            <Setter Property="RenderTransform">
+                                <Setter.Value><RotateTransform/></Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsVisible" Value="True">
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard x:Name="spin">
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                                 From="0" To="360" Duration="0:0:1" RepeatBehavior="Forever"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <RemoveStoryboard BeginStoryboardName="spin"/>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </solid:MaptorIcon.Style>
+                </solid:MaptorIcon>
 
                 <!--loading layer #2-->
                 <mahApp:ProgressRing DockPanel.Dock="Left" Width="18" Height="18"  IsLarge="True"
@@ -692,21 +690,20 @@
                 <!--Visibility="{Binding IsBusy, Converter={StaticResource boolToVisibilityConverter}, ConverterParameter=True}"/>-->
 
                 <!--locked layer (not in scale range layer)-->
-                <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="Lock" Width="18" Height="18"
+                <solid:MaptorIcon DockPanel.Dock="Left" Kind="Locked" Width="18" Height="18"
                                             VerticalAlignment="Center"
                                             Foreground="{DynamicResource MahApps.Brushes.Badged.Background.Disabled}" Margin="2,0"
                                          >
                     <!--Visibility="{Binding IsInScaleRange, Converter={StaticResource boolToVisibilityConverter}, ConverterParameter=False}"-->
-                    <iconPacks:PackIconMaterial.Visibility>
+                    <solid:MaptorIcon.Visibility>
                         <MultiBinding Converter="{StaticResource multiBooleanToVisibilityConverter}">
                             <Binding Path="HideLoadingIndicator"/>
                             <Binding Path="IsNotInScaleRange"/>
                         </MultiBinding>
-                    </iconPacks:PackIconMaterial.Visibility>
+                    </solid:MaptorIcon.Visibility>
 
-                </iconPacks:PackIconMaterial>
+                </solid:MaptorIcon>
 
-                <!--visibility toggle button with Eye and EyeOff iconPacks-->
                 <ToggleButton Name="Expander" DockPanel.Dock="Left" ClickMode="Press" Margin="2,0" Padding="0" Cursor="Hand"
                         IsChecked="{Binding Visibility, Mode=TwoWay, Converter={StaticResource visibilityToBoolConverter}}"                            
                         IsEnabled="{Binding IsInScaleRange}"
@@ -719,23 +716,23 @@
                             <Setter Property="Control.Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="ToggleButton">
-                                        <iconPacks:PackIconMaterial VerticalAlignment="Center">
-                                            <iconPacks:PackIconMaterial.Style>
-                                                <Style TargetType="iconPacks:PackIconMaterial">
-                                                    <Setter Property="Kind" Value="Eye" />
+                                        <solid:MaptorIcon VerticalAlignment="Center">
+                                            <solid:MaptorIcon.Style>
+                                                <Style TargetType="solid:MaptorIcon">
+                                                    <Setter Property="Kind" Value="ShowLayer" />
                                                     <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
                                                     <Setter Property="Background" Value="Transparent"/>
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding ElementName=Expander, Path=IsChecked}" Value="True">
-                                                            <Setter Property="Kind" Value="EyeOff" />
+                                                            <Setter Property="Kind" Value="HideLayer" />
                                                         </DataTrigger>
                                                         <Trigger Property="IsMouseOver" Value="True">
                                                             <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Highlight}"/>
                                                         </Trigger>
                                                     </Style.Triggers>
                                                 </Style>
-                                            </iconPacks:PackIconMaterial.Style>
-                                        </iconPacks:PackIconMaterial>
+                                            </solid:MaptorIcon.Style>
+                                        </solid:MaptorIcon>
                                     </ControlTemplate>
                                 </Setter.Value>
                             </Setter>
@@ -743,8 +740,8 @@
                     </ToggleButton.Style>
                 </ToggleButton>
 
-                <iconPacks:PackIconMaterial DockPanel.Dock="Left" Margin="0,0,2,0" Width="18" Height="18" VerticalAlignment="Center"  
-                                    Kind="FormatTitle" Padding="2"
+                <solid:MaptorIcon DockPanel.Dock="Left" Margin="0,0,2,0" Width="14" Height="14" VerticalAlignment="Center"
+                                    Kind="LayerLabels"
                                     Foreground="{DynamicResource MahApps.Brushes.Accent}"
                                     Visibility="{Binding IsTextLayer, Converter={StaticResource boolToVisibilityConverter}}"/>
 
@@ -822,7 +819,7 @@
                 <!--versioned-layer marker: on these layers Save opens a review session
                     instead of writing to live, which is otherwise invisible until after
                     the fact. Collapsed for every ordinary layer.-->
-                <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="SourceBranch"
+                <solid:MaptorIcon DockPanel.Dock="Left" Kind="LayerVersioned"
                     Width="11" Height="11" Margin="3,0,0,0" VerticalAlignment="Center"
                     Foreground="{DynamicResource MahApps.Brushes.Accent}"
                     ToolTip="{Binding [versioning_layer_badgeTooltip], Source={StaticResource Localization}}"
@@ -837,7 +834,7 @@
 
                 <!--Live layer: too many features in part of the view, only some are drawn there.
                     After the title, away from the controls; Background makes the whole icon hoverable.-->
-                <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="ProgressAlert" Width="16" Height="16"
+                <solid:MaptorIcon DockPanel.Dock="Left" Kind="OnlySomeFeaturesDrawn" Width="16" Height="16"
                                             VerticalAlignment="Center" Margin="4,0" Background="Transparent"
                                             Foreground="{DynamicResource MahApps.Brushes.Accent}"
                                             ToolTip="{Binding [legend_item_zoomInToSeeAllFeatures], Source={StaticResource Localization}}"
@@ -893,7 +890,7 @@
                 </MultiBinding>
             </Button.Visibility>-->
                     <Viewbox Margin="4">
-                        <iconPacks:PackIconMaterial Kind="Refresh" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                        <solid:MaptorIcon Kind="ReloadData" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                     </Viewbox>
                 </Button>
 
@@ -903,7 +900,7 @@
                         ToolTip="{Binding [legend_pendingChanges_save], Source={StaticResource Localization}}"
                         Visibility="{Binding HasPendingChanges, Converter={StaticResource boolToVisibilityConverter}}">
                     <Viewbox Margin="4">
-                        <iconPacks:PackIconMaterial Kind="ContentSave" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                        <solid:MaptorIcon Kind="SaveLayer" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                     </Viewbox>
                 </Button>
 
@@ -912,16 +909,16 @@
                         ToolTip="{Binding [legend_pendingChanges_undo], Source={StaticResource Localization}}"
                         Visibility="{Binding HasPendingChanges, Converter={StaticResource boolToVisibilityConverter}}">
                     <Viewbox Margin="4">
-                        <iconPacks:PackIconMaterial Kind="UndoVariant" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                        <solid:MaptorIcon Kind="UndoChanges" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                     </Viewbox>
                 </Button>
 
                 <!--<Path Width="18" Height="18" Data="M 2,16 L 6,8 L 12,12 L 16,4" Fill="Transparent" Stroke="Black" FlowDirection="LeftToRight"/>-->
-                <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="Pencil" Width="16" Height="16" x:Name="pendingChangesTag"
+                <solid:MaptorIcon DockPanel.Dock="Left" Kind="Edit" Width="16" Height="16" x:Name="pendingChangesTag"
                                     Background="Transparent"
                                     Visibility="{Binding HasPendingChanges, Converter={StaticResource boolToVisibilityConverter}}">
-                    <iconPacks:PackIconMaterial.Style>
-                        <Style TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource {x:Type iconPacks:PackIconMaterial}}">
+                    <solid:MaptorIcon.Style>
+                        <Style TargetType="solid:MaptorIcon" BasedOn="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}">
                             <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
                             <Setter Property="VerticalAlignment" Value="Center"/>
                             <Setter Property="Margin" Value="4,0"/>
@@ -931,8 +928,8 @@
                                 </Trigger>
                             </Style.Triggers>
                         </Style>
-                    </iconPacks:PackIconMaterial.Style>
-                </iconPacks:PackIconMaterial>
+                    </solid:MaptorIcon.Style>
+                </solid:MaptorIcon>
 
                 <!--pending changes popup-->
                 <Popup x:Name="pendingChangesPopup" StaysOpen="True" Placement="Right" MinHeight="30" 
@@ -972,23 +969,23 @@
                             <Setter Property="Control.Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="ToggleButton">
-                                        <iconPacks:PackIconMaterial VerticalAlignment="Center" Margin="0">
-                                            <iconPacks:PackIconMaterial.Style>
-                                                <Style TargetType="iconPacks:PackIconMaterial">
-                                                    <Setter Property="Kind" Value="PaletteOutline" />
+                                        <solid:MaptorIcon VerticalAlignment="Center" Margin="0">
+                                            <solid:MaptorIcon.Style>
+                                                <Style TargetType="solid:MaptorIcon">
+                                                    <Setter Property="Kind" Value="EditLayerStyle" />
                                                     <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
                                                     <Setter Property="Background" Value="Transparent"/>
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding ElementName=palette, Path=IsChecked}" Value="True">
-                                                            <Setter Property="Kind" Value="Palette" />
+                                                            <Setter Property="Kind" Value="EditStyle" />
                                                         </DataTrigger>
                                                         <Trigger Property="IsMouseOver" Value="True">
                                                             <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Highlight}"/>
                                                         </Trigger>
                                                     </Style.Triggers>
                                                 </Style>
-                                            </iconPacks:PackIconMaterial.Style>
-                                        </iconPacks:PackIconMaterial>
+                                            </solid:MaptorIcon.Style>
+                                        </solid:MaptorIcon>
                                     </ControlTemplate>
                                 </Setter.Value>
                             </Setter>

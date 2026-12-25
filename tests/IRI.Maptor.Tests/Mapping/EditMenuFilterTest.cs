@@ -1,4 +1,5 @@
 ﻿using System;
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Input;
@@ -243,4 +244,30 @@ public class EditMenuFilterTest
         Assert.Contains(simple, i => i.Id == "edit.move.move");
         Assert.True(simple.Count(i => i.Run is not null) >= 2);
     });
+
+    [Theory]
+    [InlineData(EditMenuKind.Ring)]
+    [InlineData(EditMenuKind.List)]
+    public void BuiltInIconsRemainDistinctAndSurviveFiltering(EditMenuKind kind) => EditableFeatureLayerEditTest.RunWithOwnStyles(() =>
+    {
+        var items = MenuOnAVertexOfALine(_ => true, kind).Items;
+        var actions = Flat(items).ToList();
+        Assert.All(actions, a => Assert.NotEqual(MaptorIconKind.None, a.IconKind));
+        Assert.Equal(MaptorIconKind.CopyCoordinates, actions.Single(a => a.Id == "edit.coordinates.copy").IconKind);
+        Assert.Equal(MaptorIconKind.CopyAsPart, actions.Single(a => a.Id == "edit.move.copyPart").IconKind);
+        Assert.Equal(MaptorIconKind.SplitIntoParts, actions.Single(a => a.Id == "edit.split.parts").IconKind);
+        var simple = EditMenuFilter.WithoutAdvanced(items);
+        Assert.Equal(MaptorIconKind.Move, simple.Single(a => a.Id == "edit.move").IconKind);
+    });
+
+    [Fact]
+    public void MapSlotAcceptsEitherAnIconOrACustomPath()
+    {
+        var options = new IRI.Maptor.Presentation.Wpf.ViewModels.MapOptionsViewModel("", "", "", "M0 0L1 1", null, null);
+        options.RightIcon = MaptorIconKind.CopyCoordinates;
+        Assert.Null(options.RightSymbol);
+        options.RightSymbol = "M0 0L2 2";
+        Assert.Equal(MaptorIconKind.None, options.RightIcon);
+        Assert.Equal("M0 0L2 2", options.RightSymbol);
+    }
 }

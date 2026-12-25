@@ -1,4 +1,5 @@
 using System;
+using IRI.Maptor.Presentation.Wpf.Controls;
 using System.Globalization;
 using System.Windows.Data;
 using IRI.Maptor.Presentation.Wpf.ViewModels.CoordinateEditor;
@@ -10,6 +11,10 @@ public class SrsTypeToIconConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
+        if (targetType == typeof(MaptorIconKind))
+            return value is CoordinateDisplayMode.GeodeticDecimal or CoordinateDisplayMode.GeodeticDms
+                ? MaptorIconKind.DataCatalog : MaptorIconKind.MapDisplay;
+
         if (value is CoordinateDisplayMode srsType)
         {
             // Map icon for map projections (UTM, WebMercator)

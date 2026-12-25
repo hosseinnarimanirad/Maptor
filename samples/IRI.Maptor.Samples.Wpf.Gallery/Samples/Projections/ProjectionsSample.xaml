@@ -1,7 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.Projections.ProjectionsSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:models="clr-namespace:IRI.Maptor.Presentation.Wpf.Models;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
@@ -22,42 +22,42 @@
                 <Button x:Name="webMercatorButton" Click="OnProjection" Style="{StaticResource SampleToolButton}"
                         ToolTip="The map's own projection: conformal, and areas grow towards the poles">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="Earth" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="FullExtent" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Web Mercator" />
                     </StackPanel>
                 </Button>
                 <Button x:Name="utmButton" Click="OnProjection" Style="{StaticResource SampleToolButton}"
                         ToolTip="Transverse Mercator, each place in its own 6° zone">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="Grid" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="MapGrids" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="UTM" />
                     </StackPanel>
                 </Button>
                 <Button x:Name="laeaButton" Click="OnProjection" Style="{StaticResource SampleToolButton}"
                         ToolTip="Lambert azimuthal equal-area for Europe (EPSG:3035)">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="EqualBox" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="ScaleValue" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="LAEA Europe" />
                     </StackPanel>
                 </Button>
                 <Button x:Name="polarButton" Click="OnProjection" Style="{StaticResource SampleToolButton}"
                         ToolTip="Polar stereographic north (EPSG:3413)">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="Snowflake" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="UtmNorth" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Polar stereographic" />
                     </StackPanel>
                 </Button>
                 <Button x:Name="rdButton" Click="OnProjection" Style="{StaticResource SampleToolButton}"
                         ToolTip="Oblique stereographic of the Netherlands (EPSG:28992)">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="MapMarkerRadiusOutline" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="WithinDistance" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="RD New" />
                     </StackPanel>
                 </Button>
                 <Button x:Name="swissButton" Click="OnProjection" Style="{StaticResource SampleToolButton}"
                         ToolTip="Oblique Mercator of Switzerland (EPSG:2056)">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="VectorLine" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="PositionOnLine" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Swiss LV95" />
                     </StackPanel>
                 </Button>

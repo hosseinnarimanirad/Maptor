@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+                    xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers">
 
     <ResourceDictionary.MergedDictionaries>
@@ -153,7 +153,7 @@
                                   Command="{x:Static ScrollBar.LineLeftCommand}"
                                   CommandTarget="{Binding ElementName=PART_HeaderScroll}">
                         <Viewbox Width="12">
-                            <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronPrevious}"/>
+                            <solid:MaptorIcon Kind="PreviousPage" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                         </Viewbox>
                     </RepeatButton>
 
@@ -173,7 +173,7 @@
                                   Command="{x:Static ScrollBar.LineRightCommand}"
                                   CommandTarget="{Binding ElementName=PART_HeaderScroll}">
                         <Viewbox Width="12">
-                            <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronNext}"/>
+                            <solid:MaptorIcon Kind="NextPage" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                         </Viewbox>
                     </RepeatButton>
                 </Grid>
@@ -234,7 +234,7 @@
                               Command="{x:Static ScrollBar.LineLeftCommand}"
                               CommandTarget="{Binding ElementName=PART_HeaderScroll}">
                     <Viewbox Width="12">
-                        <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronPrevious}"/>
+                        <solid:MaptorIcon Kind="PreviousPage" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                     </Viewbox>
                 </RepeatButton>
 
@@ -251,7 +251,7 @@
                               Command="{x:Static ScrollBar.LineRightCommand}"
                               CommandTarget="{Binding ElementName=PART_HeaderScroll}">
                     <Viewbox Width="12">
-                        <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronNext}"/>
+                        <solid:MaptorIcon Kind="NextPage" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                     </Viewbox>
                 </RepeatButton>
             </Grid>

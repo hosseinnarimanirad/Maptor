@@ -7,7 +7,7 @@
                 xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
                 xmlns:maptorJab="clr-namespace:IRI.Maptor.Presentation.Wpf"
                 xmlns:maptorJabCore="clr-namespace:IRI.Maptor.Presentation.Core;assembly=IRI.Maptor.Presentation.Core"
-                xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+                xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                 xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core" >
     <UserControl.Resources>
         <ResourceDictionary>
@@ -38,7 +38,7 @@
         <!--layer name-->
         <Border Grid.Row="0" Style="{StaticResource IRI.Maptor.Styles.Border.Card}"  >
             <StackPanel Orientation="Horizontal">
-                <iconPacks:PackIconMaterial Kind="Layers" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="LayerName" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBlock Text="{Binding [layerSettings_general_layerName], Source={StaticResource Localization}}"/>
                 <TextBox Grid.Column="1" BorderThickness="0" MinWidth="150"
                          Text="{Binding LayerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -50,13 +50,13 @@
         <!--source address-->
         <Border Grid.Row="1" Style="{StaticResource IRI.Maptor.Styles.Border.Card}" >
             <DockPanel LastChildFill="True">
-                <iconPacks:PackIconMaterial Kind="Layers" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="LayerName" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBlock DockPanel.Dock="Left" Text="{Binding [layerSettings_general_sourceAddress], Source={StaticResource Localization}}" Width="Auto"/>
                 <Button DockPanel.Dock="Right"
                         Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Primary}"
                         Visibility="Collapsed">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="FolderOpen" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"  />
+                        <solid:MaptorIcon Kind="OpenData" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"  />
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                    Text="{Binding [common_browseFolder], Source={StaticResource Localization}}"/>
                     </StackPanel>
@@ -69,13 +69,13 @@
         <!--source type-->
         <Border Grid.Row="2" Style="{StaticResource IRI.Maptor.Styles.Border.Card}" >
             <DockPanel LastChildFill="True">
-                <iconPacks:PackIconMaterial Kind="Layers" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="LayerName" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBlock DockPanel.Dock="Left" Text="{Binding [layerSettings_general_sourceType], Source={StaticResource Localization}}" />
                 <Button DockPanel.Dock="Right"
                         Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Primary}"
                         Command="{Binding ReloadDataCommand}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="Refresh" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"  />
+                        <solid:MaptorIcon Kind="ReloadData" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"  />
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                    Text="{Binding [legend_item_reloadData], Source={StaticResource Localization}}"/>
                     </StackPanel>
@@ -83,16 +83,15 @@
                 <TextBlock Text="{Binding DataSource.DataSourceKind}" HorizontalAlignment="Left"/>
             </DockPanel>
         </Border>
-  
+
         <!--feature type-->
         <Border Grid.Row="3" Style="{StaticResource IRI.Maptor.Styles.Border.Card}">
             <DockPanel LastChildFill="False">
-                <iconPacks:PackIconPhosphorIcons Kind="ShapesLight" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"
+                <solid:MaptorIcon Kind="GeometryType" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"
                                   ToolTip="{Binding [dialog_csvTsvOpen_geometryType],Source={StaticResource Localization}}"/>
                 <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [layerSettings_general_featureType], Source={StaticResource Localization}}"/>
                 <!--<TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SpatialModelMode, Mode=OneWay}"/>-->
-                <!--<iconPacks:PackIconPhosphorIcons Kind="ShapesLight" Grid.Column="3" VerticalAlignment="Center"
-                                                    ToolTip="{Binding [dialog_csvTsvOpen_geometryType],Source={StaticResource Localization}}"/>-->
+
                 <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Right">
                     <StackPanel.Resources>
                         <Style TargetType="Ellipse" x:Key="ModeHighlightEllipse">
@@ -128,7 +127,7 @@
                             same selected/deselected swap. It was a flat Foreground="White", which
                             on the pale deselected fill was all but invisible in light theme.
                             Same Tag and same trigger, so the two can never disagree.-->
-                        <Style TargetType="iconPacks:PackIconPhosphorIcons" x:Key="ModeGlyph">
+                        <Style TargetType="solid:MaptorIcon" x:Key="ModeGlyph">
                             <Setter Property="VerticalAlignment" Value="Center"/>
                             <Setter Property="HorizontalAlignment" Value="Center"/>
                             <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
@@ -149,7 +148,7 @@
                     <Grid>
                         <Ellipse Style="{StaticResource ModeHighlightEllipse}"
                                     Tag="{x:Static maptorJabCore:SpatialModelMode.Polygon}"/>
-                        <iconPacks:PackIconPhosphorIcons Kind="Polygon" Style="{StaticResource ModeGlyph}"
+                        <solid:MaptorIcon Kind="PolygonData" Style="{StaticResource ModeGlyph}"
                                           Tag="{x:Static maptorJabCore:SpatialModelMode.Polygon}"/>
                     </Grid>
 
@@ -157,7 +156,7 @@
                     <Grid>
                         <Ellipse Style="{StaticResource ModeHighlightEllipse}"
                                     Tag="{x:Static maptorJabCore:SpatialModelMode.Polyline}"/>
-                        <iconPacks:PackIconPhosphorIcons Kind="LineSegments" Style="{StaticResource ModeGlyph}"
+                        <solid:MaptorIcon Kind="PolylineData" Style="{StaticResource ModeGlyph}"
                                           Tag="{x:Static maptorJabCore:SpatialModelMode.Polyline}"/>
                     </Grid>
 
@@ -165,21 +164,17 @@
                     <Grid>
                         <Ellipse Style="{StaticResource ModeHighlightEllipse}"
                                     Tag="{x:Static maptorJabCore:SpatialModelMode.Point}"/>
-                        <Viewbox>
-                            <iconPacks:PackIconPhosphorIcons Kind="DotOutlineThin" Style="{StaticResource ModeGlyph}"
-                                          Tag="{x:Static maptorJabCore:SpatialModelMode.Point}"
-                                          Margin="20" Padding="0"/>
-                        </Viewbox>
+                        <solid:MaptorIcon Kind="PointData" Style="{StaticResource ModeGlyph}"
+                                          Tag="{x:Static maptorJabCore:SpatialModelMode.Point}"/>
                     </Grid>
                 </StackPanel>
             </DockPanel>
         </Border>
 
-
         <!--opacity-->
         <Border Grid.Row="4" Style="{StaticResource IRI.Maptor.Styles.Border.Card}">
             <DockPanel >
-                <iconPacks:PackIconMaterial Kind="SquareOpacity" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}" />
+                <solid:MaptorIcon Kind="Opacity" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}" />
                 <TextBlock DockPanel.Dock="Left" Text="{Binding [layerSettings_general_opacity], Source={StaticResource Localization}}"/>
                 <TextBlock DockPanel.Dock="Right" Text="{Binding Opacity, StringFormat=P0}" Width="40"/>
                 <Slider Margin="10,4" Cursor="Hand"
@@ -216,8 +211,8 @@
                 </Style>
             </Border.Resources>
             <DockPanel>
-                <iconPacks:PackIconMaterial Kind="InformationOutline" VerticalAlignment="Top"
-                                            Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="Information" VerticalAlignment="Top"
+                                            Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <StackPanel>
                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" Width="Auto"
                                Foreground="{DynamicResource MahApps.Brushes.Text}"

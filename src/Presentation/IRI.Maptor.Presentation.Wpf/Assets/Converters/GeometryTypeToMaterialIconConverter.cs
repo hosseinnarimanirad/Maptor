@@ -2,7 +2,7 @@
 using System.Globalization;
 using System.Windows.Data;
 using IRI.Maptor.Core.Common.Enums;
-using MahApps.Metro.IconPacks;
+using IRI.Maptor.Presentation.Wpf.Controls;
 
 namespace IRI.Maptor.Presentation.Wpf.Converters;
 
@@ -14,19 +14,19 @@ public class GeometryTypeToMaterialIconConverter : IValueConverter
         {
             return geometryType switch
             {
-                GeometryType.Point => PackIconMaterialKind.VectorPoint,
-                GeometryType.MultiPoint => PackIconMaterialKind.VectorPoint,
+                GeometryType.Point => MaptorIconKind.PointFeature,
+                GeometryType.MultiPoint => MaptorIconKind.PointFeature,
 
-                GeometryType.LineString => PackIconMaterialKind.VectorPolyline,
-                GeometryType.MultiLineString => PackIconMaterialKind.VectorPolyline,
+                GeometryType.LineString => MaptorIconKind.PolylineFeature,
+                GeometryType.MultiLineString => MaptorIconKind.PolylineFeature,
 
-                GeometryType.Polygon => PackIconMaterialKind.VectorSquare,
-                GeometryType.MultiPolygon => PackIconMaterialKind.VectorSquare,
+                GeometryType.Polygon => MaptorIconKind.PolygonFeature,
+                GeometryType.MultiPolygon => MaptorIconKind.PolygonFeature,
 
-                _ => PackIconMaterialKind.Null// Default fallback
+                _ => MaptorIconKind.None// Default fallback
             };
         }
-        return PackIconMaterialKind.Null; // Default fallback
+        return MaptorIconKind.None; // Default fallback
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

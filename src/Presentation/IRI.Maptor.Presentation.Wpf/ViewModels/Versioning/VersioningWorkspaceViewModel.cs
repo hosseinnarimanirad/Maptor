@@ -39,8 +39,8 @@ public class VersioningPageViewModel : Notifier
 
     public VersioningPageKind Kind { get; }
 
-    /// <summary>The page's icon, the same as on the ribbon button that opens it.</summary>
-    public MahApps.Metro.IconPacks.PackIconMaterialKind Icon => VersioningPageIcons.For(Kind);
+    /// <summary>The glyph in the workspace navigation list.</summary>
+    public Controls.MaptorIconKind IconKind => VersioningPageIcons.For(Kind);
 
     public string Title { get; }
 

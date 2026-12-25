@@ -7,7 +7,7 @@ using IRI.Maptor.Presentation.Wpf.Controls.Versioning;
 using IRI.Maptor.Presentation.Wpf.ViewModels.Versioning;
 using IRI.Maptor.Tests.Common;
 using IRI.Maptor.Tests.Versioning.Scenarios;
-using MahApps.Metro.IconPacks;
+using IRI.Maptor.Presentation.Wpf.Controls;
 
 namespace IRI.Maptor.Tests.Versioning;
 
@@ -60,11 +60,16 @@ public class VersioningWorkspaceTest
             var window = await VersioningUi.ShowAsync(new VersioningWorkspaceView(), workspace);
 
             // one icon per page, none left at the placeholder
-            var icons = VersioningUi.Descendants<PackIconMaterial>(window)
+            var icons = VersioningUi.Descendants<MaptorIcon>(window)
                 .Where(i => i.TemplatedParent is ContentPresenter { Content: VersioningPageViewModel })
                 .ToList();
             Assert.Equal(7, icons.Count);
-            Assert.DoesNotContain(icons, i => i.Kind == PackIconMaterialKind.FileOutline);
+            Assert.Equal(new[]
+            {
+                MaptorIconKind.Notifications, MaptorIconKind.MyPendingProposals, MaptorIconKind.MySessions,
+                MaptorIconKind.WorkspaceReview, MaptorIconKind.ApproveAndCommit, MaptorIconKind.History,
+                MaptorIconKind.VersioningReports
+            }, icons.Select(i => i.Kind));
 
             // a page's view is built the first time the page is shown
             Assert.False(VersioningUi.Descendants<ReviewQueueView>(window).Any());

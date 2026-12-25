@@ -3,7 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
@@ -54,9 +53,11 @@
                                         Source="{Binding GuideSource, ElementName=root}"
                                         Title="{Binding Title, ElementName=root}"
                                         Visibility="{Binding GuideSource, ElementName=root, Converter={StaticResource stringNotNullOrEmptyToVisibilityConverter}}"/>
-                    <!--shown only when IconKind is set (code-behind)-->
-                    <iconPacks:PackIconMaterial x:Name="headerIcon" DockPanel.Dock="Left" Visibility="Collapsed"
-                                                Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CardHeader}"/>
+                    <maptor:MaptorIcon x:Name="solidHeaderIcon" DockPanel.Dock="Left" Visibility="Collapsed"
+                                       Width="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
+                                       Height="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"
+                                       Margin="0,0,8,0" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource MahApps.Brushes.Accent}"/>
                     <TextBlock Text="{Binding Title, ElementName=root}"
                                Style="{StaticResource IRI.Maptor.Styles.TextBlock}"
                                FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Body}" FontWeight="SemiBold"

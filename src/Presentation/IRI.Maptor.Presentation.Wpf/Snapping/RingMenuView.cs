@@ -16,7 +16,7 @@ using IRI.Maptor.Presentation.Core.Localization;
 using IRI.Maptor.Presentation.Wpf.ViewModels;
 using IRI.Maptor.Presentation.Wpf.Models;
 
-using MahApps.Metro.IconPacks;
+using IRI.Maptor.Presentation.Wpf.Controls;
 
 namespace IRI.Maptor.Presentation.Wpf.Snapping;
 
@@ -394,19 +394,19 @@ public sealed class RingMenuView : Canvas
 
     // a round button of the older ring (IRI.Maptor.Styles.Button.MapOption): flat, filled, a white rim, a white icon
     // in the middle. Removing actions are red; an open group is white with the icon in the accent colour.
-    private Button MakeButton(string? icon, RingSlot slot, bool isDanger, bool isOpen, bool isGroup)
+    private Button MakeButton(MaptorIconKind kind, string? icon, RingSlot slot, bool isDanger, bool isOpen, bool isGroup)
     {
         var content = new Grid();
 
-        var path = new Path { Style = (Style)Resources[PathStyleKey] };
-
-        if (!string.IsNullOrEmpty(icon))
-            path.Data = System.Windows.Media.Geometry.Parse(icon);
+        FrameworkElement symbol = kind != MaptorIconKind.None
+            ? new MaptorIcon { Kind = kind, Size = MaptorIconSize.Medium, Width = 20, Height = 20, Foreground = Brushes.White }
+            : new Path { Style = (Style)Resources[PathStyleKey],
+                         Data = string.IsNullOrEmpty(icon) ? null : System.Windows.Media.Geometry.Parse(icon) };
 
         if (isOpen)
-            path.SetResourceReference(Shape.FillProperty, AccentBrush);
+            symbol.SetResourceReference(symbol is MaptorIcon ? MaptorIcon.ForegroundProperty : Shape.FillProperty, AccentBrush);
 
-        content.Children.Add(path);
+        content.Children.Add(symbol);
 
         var at = Geometry.OffsetOf(slot);
 
@@ -443,21 +443,19 @@ public sealed class RingMenuView : Canvas
     {
         var angle = at.LengthSquared > 0 ? Math.Atan2(at.Y, at.X) * 180 / Math.PI : 0;
 
-        var chevron = new Path
+        var chevron = new MaptorIcon
         {
-            Data = System.Windows.Media.Geometry.Parse("M0,0 L3.5,3.5 L0,7"),
-            StrokeThickness = 1.8,
-            StrokeStartLineCap = PenLineCap.Round,
-            StrokeEndLineCap = PenLineCap.Round,
-            StrokeLineJoin = PenLineJoin.Round,
+            Kind = MaptorIconKind.OpenSubmenu,
+            Width = 9,
+            Height = 9,
+            FlowDirection = FlowDirection.LeftToRight,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(1.5, 0, 0, 0),
-            RenderTransformOrigin = new Point(0.3, 0.5),
+            RenderTransformOrigin = new Point(0.5, 0.5),
             RenderTransform = new RotateTransform(angle),
         };
 
-        chevron.SetResourceReference(Shape.StrokeProperty, AccentBrush);
+        chevron.SetResourceReference(MaptorIcon.ForegroundProperty, AccentBrush);
 
         var disc = new Border
         {
@@ -485,7 +483,7 @@ public sealed class RingMenuView : Canvas
 
     private Button AddButton(EditMenuItem item, RingSlot slot, bool isOpen)
     {
-        var button = MakeButton(item.Icon, slot, item.IsDanger, isOpen, item.HasChildren);
+        var button = MakeButton(item.IconKind, item.Icon, slot, item.IsDanger, isOpen, item.HasChildren);
 
         button.MouseEnter += (s, e) =>
         {
@@ -511,7 +509,7 @@ public sealed class RingMenuView : Canvas
 
     private Button AddMore(RingSlot slot)
     {
-        var button = MakeButton(MapOptionsIcon.FromMaterial(PackIconMaterialKind.DotsHorizontal), slot, isDanger: false, isOpen: false, isGroup: false);
+        var button = MakeButton(MaptorIconKind.MoreEditingTools, null, slot, isDanger: false, isOpen: false, isGroup: false);
 
         var text = string.IsNullOrEmpty(Menu.MoreText) ? "…" : Menu.MoreText;
 

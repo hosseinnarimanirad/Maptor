@@ -5,7 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
              xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
              xmlns:viewModels="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.LayerSettings"
              xmlns:local="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.LayerSettings"
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
@@ -59,7 +59,7 @@
                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Primary}" Margin="0"
                             Command="{Binding CheckCommand}">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="ShapePolygonPlus" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                            <solid:MaptorIcon Kind="DrawPolygon" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                        Text="{Binding [layerSettings_geometry_check], Source={StaticResource Localization}}"/>
                         </StackPanel>
@@ -76,13 +76,13 @@
         <!--limits: live layer (loaded features only), no editing-->
         <StackPanel Grid.Row="2" Margin="8,2">
             <DockPanel Margin="0,2" Visibility="{Binding IsLiveLayer, Converter={StaticResource boolToVisibilityConverter}}">
-                <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="CloudOutline" Width="14" Height="14" Margin="0,0,6,0"
+                <solid:MaptorIcon DockPanel.Dock="Left" Kind="LayerOnline" Width="14" Height="14" Margin="0,0,6,0"
                                             VerticalAlignment="Center" Foreground="{DynamicResource IRI.Maptor.Brushes.Warning}"/>
                 <TextBlock Style="{StaticResource Geometry.Note}"
                            Text="{Binding [layerSettings_geometry_liveNote], Source={StaticResource Localization}}"/>
             </DockPanel>
             <DockPanel Margin="0,2" Visibility="{Binding HasNotEditableReason, Converter={StaticResource boolToVisibilityConverter}}">
-                <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="PencilOff" Width="14" Height="14" Margin="0,0,6,0"
+                <solid:MaptorIcon DockPanel.Dock="Left" Kind="EditingUnavailable" Width="14" Height="14" Margin="0,0,6,0"
                                             VerticalAlignment="Center" Foreground="{DynamicResource IRI.Maptor.Brushes.Muted}"/>
                 <TextBlock Style="{StaticResource Geometry.Note}" Text="{Binding NotEditableReason}"/>
             </DockPanel>
@@ -98,20 +98,20 @@
                 Visibility="{Binding HasResult, Converter={StaticResource boolToVisibilityConverter}}">
             <StackPanel>
                 <DockPanel>
-                    <iconPacks:PackIconMaterial DockPanel.Dock="Left" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center">
-                        <iconPacks:PackIconMaterial.Style>
-                            <Style TargetType="iconPacks:PackIconMaterial">
-                                <Setter Property="Kind" Value="AlertOutline"/>
+                    <solid:MaptorIcon DockPanel.Dock="Left" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <solid:MaptorIcon.Style>
+                            <Style TargetType="solid:MaptorIcon">
+                                <Setter Property="Kind" Value="LayerWarning"/>
                                 <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Warning}"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding IsClean}" Value="True">
-                                        <Setter Property="Kind" Value="CheckCircleOutline"/>
+                                        <Setter Property="Kind" Value="Success"/>
                                         <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Valid}"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </iconPacks:PackIconMaterial.Style>
-                    </iconPacks:PackIconMaterial>
+                        </solid:MaptorIcon.Style>
+                    </solid:MaptorIcon>
                     <TextBlock Text="{Binding Summary}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                 </DockPanel>
                 <ItemsControl ItemsSource="{Binding Groups}" Margin="24,4,0,0" Focusable="False">
@@ -138,7 +138,7 @@
                            Visibility="{Binding OrientationNote, Converter={StaticResource stringNotNullOrEmptyToVisibilityConverter}}"/>
                 <!--the layer was edited after the check-->
                 <DockPanel Margin="24,4,0,0" Visibility="{Binding IsStale, Converter={StaticResource boolToVisibilityConverter}}">
-                    <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="Refresh" Width="14" Height="14" Margin="0,0,6,0"
+                    <solid:MaptorIcon DockPanel.Dock="Left" Kind="ReloadData" Width="14" Height="14" Margin="0,0,6,0"
                                                 VerticalAlignment="Center" Foreground="{DynamicResource IRI.Maptor.Brushes.Warning}"/>
                     <TextBlock Style="{StaticResource Geometry.Note}"
                                Text="{Binding [layerSettings_geometry_stale], Source={StaticResource Localization}}"/>
@@ -164,20 +164,20 @@
                     <MenuItem Command="{Binding ShowInTableCommand}"
                               Header="{Binding [layerSettings_common_showInTable], Source={StaticResource Localization}}">
                         <MenuItem.Icon>
-                            <iconPacks:PackIconMaterial Kind="TableArrowRight" Width="14" Height="14"/>
+                            <solid:MaptorIcon Kind="ShowInTable" Width="14" Height="14"/>
                         </MenuItem.Icon>
                     </MenuItem>
                     <Separator/>
                     <MenuItem Command="{Binding FixSelectedCommand}"
                               Header="{Binding [layerSettings_geometry_fix], Source={StaticResource Localization}}">
                         <MenuItem.Icon>
-                            <iconPacks:PackIconMaterial Kind="AutoFix" Width="14" Height="14"/>
+                            <solid:MaptorIcon Kind="FixGeometry" Width="14" Height="14"/>
                         </MenuItem.Icon>
                     </MenuItem>
                     <MenuItem Command="{Binding DeleteSelectedCommand}"
                               Header="{Binding [layerSettings_geometry_delete], Source={StaticResource Localization}}">
                         <MenuItem.Icon>
-                            <iconPacks:PackIconMaterial Kind="DeleteOutline" Width="14" Height="14"/>
+                            <solid:MaptorIcon Kind="DeleteFeature" Width="14" Height="14"/>
                         </MenuItem.Icon>
                     </MenuItem>
                 </ContextMenu>
@@ -231,7 +231,7 @@
                     <Binding Path="IsBusy" Converter="{StaticResource notConverter}"/>
                 </MultiBinding>
             </StackPanel.Visibility>
-            <iconPacks:PackIconMaterial Kind="ShapePolygonPlus" Width="40" Height="40" HorizontalAlignment="Center"
+            <solid:MaptorIcon Kind="DrawPolygon" Width="40" Height="40" HorizontalAlignment="Center"
                                         Foreground="{DynamicResource MahApps.Brushes.Gray7}"/>
             <TextBlock Margin="0,8,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                        Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
@@ -245,7 +245,7 @@
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0,0,8,0"
                         Command="{Binding ShowInTableCommand}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="TableArrowRight" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                        <solid:MaptorIcon Kind="ShowInTable" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                    Text="{Binding [layerSettings_common_showInTable], Source={StaticResource Localization}}"/>
                     </StackPanel>
@@ -253,7 +253,7 @@
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0,0,8,0"
                         Command="{Binding DeleteSelectedCommand}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="DeleteOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                        <solid:MaptorIcon Kind="DeleteFeature" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                    Text="{Binding [layerSettings_geometry_delete], Source={StaticResource Localization}}"/>
                     </StackPanel>
@@ -261,7 +261,7 @@
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0,0,8,0"
                         Command="{Binding FixSelectedCommand}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="AutoFix" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                        <solid:MaptorIcon Kind="FixGeometry" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                    Text="{Binding [layerSettings_geometry_fix], Source={StaticResource Localization}}"/>
                     </StackPanel>
@@ -269,7 +269,7 @@
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0,0,8,0"
                         Command="{Binding FixAllCommand}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="AutoFix" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                        <solid:MaptorIcon Kind="FixGeometry" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                    Text="{Binding [layerSettings_geometry_fixAll], Source={StaticResource Localization}}"/>
                     </StackPanel>
@@ -277,7 +277,7 @@
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Primary}" Margin="0"
                         Command="{Binding SaveCommand}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="ContentSave" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                        <solid:MaptorIcon Kind="SaveChanges" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                    Text="{Binding [common_save], Source={StaticResource Localization}}"/>
                     </StackPanel>

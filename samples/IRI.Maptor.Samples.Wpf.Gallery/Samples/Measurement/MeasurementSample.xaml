@@ -1,7 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.Measurement.MeasurementSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
     <DockPanel>
@@ -10,13 +10,13 @@
                 <TextBlock Text="Measure" Style="{StaticResource SampleToolGroupLabel}" />
                 <Button Command="{Binding MeasureLengthCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Measure a length">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="Ruler" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="MeasureLength" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Length" />
                     </StackPanel>
                 </Button>
                 <Button Command="{Binding MeasureAreaCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Measure an area">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="RulerSquare" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="Measurement" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Area" />
                     </StackPanel>
                 </Button>
@@ -25,7 +25,7 @@
 
                 <Button Command="{Binding PanCommand}" Style="{StaticResource SampleToolButton}" ToolTip="Leave the measuring tool and move the map">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="HandBackRight" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="Pan" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Pan" />
                     </StackPanel>
                 </Button>

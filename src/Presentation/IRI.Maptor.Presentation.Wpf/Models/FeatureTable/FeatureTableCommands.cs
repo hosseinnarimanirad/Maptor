@@ -1,4 +1,5 @@
 ﻿using System;
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 using System.Linq;
 using System.Collections.Generic;
 
@@ -33,11 +34,9 @@ public static class FeatureTableCommands
 
     public static FeatureTableCommand CreateZoomToExtentCommand(MapViewModelBase map)
     {
-        var markup = new MahApps.Metro.IconPacks.PackIconMaterial() { Kind = MahApps.Metro.IconPacks.PackIconMaterialKind.MagnifyExpand }.Data;
-
         var result = new FeatureTableCommand()
         {
-            PathMarkup = markup,
+            IconKind = MaptorIconKind.ZoomToExtent,
             //Layer = layer.AssociatedLayer,
             ToolTip = "محدودهٔ عارضه"
         };
@@ -62,11 +61,9 @@ public static class FeatureTableCommands
     // Centres the map on the selected features and keeps the current scale.
     public static FeatureTableCommand CreatePanToCommand(MapViewModelBase map)
     {
-        var markup = new MahApps.Metro.IconPacks.PackIconMaterial() { Kind = MahApps.Metro.IconPacks.PackIconMaterialKind.HandBackRight }.Data;
-
         var result = new FeatureTableCommand()
         {
-            PathMarkup = markup,
+            IconKind = MaptorIconKind.Pan,
             ToolTip = LocalizationManager.Instance["featureTable_panToFeature"]
         };
 
@@ -110,11 +107,9 @@ public static class FeatureTableCommands
 
     public static FeatureTableCommand CreateExportToExcelCommand(MapViewModelBase map)
     {
-        var markup = new MahApps.Metro.IconPacks.PackIconMaterial() { Kind = MahApps.Metro.IconPacks.PackIconMaterialKind.MicrosoftExcel }.Data;
-
         var result = new FeatureTableCommand()
         {
-            PathMarkup = markup,
+            IconKind = MaptorIconKind.ExportToExcel,
             //Layer = layer.AssociatedLayer,
             ToolTip = "خروجی اکسل"
         };
@@ -205,11 +200,9 @@ public static class FeatureTableCommands
     public static FeatureTableCommand CreateExportAsDrawingLayersCommand(MapViewModelBase map)
     {
         // MapPinPlusFill is the drawing items symbol (legend title and every "to drawings" command)
-        var markup = new MahApps.Metro.IconPacks.PackIconPhosphorIcons() { Kind = MahApps.Metro.IconPacks.PackIconPhosphorIconsKind.MapPinPlusFill }.Data;
-
         var result = new FeatureTableCommand()
         {
-            PathMarkup = markup,
+            IconKind = MaptorIconKind.AddToDrawings,
             //Layer = layer.AssociatedLayer,
             ToolTip = "انتقال به ترسیم‌ها"
         };
@@ -241,11 +234,9 @@ public static class FeatureTableCommands
 
     public static FeatureTableCommand CreateBufferCommand(MapViewModelBase map)
     {
-        var markup = new MahApps.Metro.IconPacks.PackIconMaterial() { Kind = MahApps.Metro.IconPacks.PackIconMaterialKind.DeathlyHallows }.Data;
-
         var result = new FeatureTableCommand()
         {
-            PathMarkup = markup,
+            IconKind = MaptorIconKind.BufferZone,
             ToolTip = "بافر"
         };
 

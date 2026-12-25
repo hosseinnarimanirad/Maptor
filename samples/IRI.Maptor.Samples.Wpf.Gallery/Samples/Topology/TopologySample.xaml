@@ -1,7 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.Topology.TopologySample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:models="clr-namespace:IRI.Maptor.Presentation.Wpf.Models;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
@@ -27,14 +27,14 @@
                     <Button x:Name="rulesButton" Click="OnRules" Tag="{Binding IsOpen, ElementName=rulesPanel}" Style="{StaticResource SampleToolButton}"
                             ToolTip="Choose the rules to check, and their distances">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="TuneVariant" Style="{StaticResource SampleToolIcon}" />
+                            <solid:MaptorIcon Kind="TopologyRules" Style="{StaticResource SampleToolIcon}" />
                             <TextBlock Text="Rules" />
                         </StackPanel>
                     </Button>
                     <Button x:Name="checkButton" Click="OnCheck" Tag="{Binding IsOpen, ElementName=checkPanel}" Style="{StaticResource SampleToolButton}"
                             ToolTip="Check the layers against the rules that are switched on">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="CheckDecagram" Style="{StaticResource SampleToolIcon}" />
+                            <solid:MaptorIcon Kind="CheckTopology" Style="{StaticResource SampleToolIcon}" />
                             <TextBlock Text="Check" />
                         </StackPanel>
                     </Button>
@@ -42,7 +42,7 @@
                             ToolTip="The issues the last check found, and a fix for each"
                             IsEnabled="False">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="FormatListChecks" Style="{StaticResource SampleToolIcon}" />
+                            <solid:MaptorIcon Kind="TopologyIssues" Style="{StaticResource SampleToolIcon}" />
                             <TextBlock Text="Issues" />
                         </StackPanel>
                     </Button>
@@ -52,7 +52,7 @@
                     <Button x:Name="overlayButton" Click="OnShowOnMap" Tag="True" Style="{StaticResource SampleToolButton}"
                             ToolTip="Draw the issues on the map, coloured by how serious they are">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="MapMarkerAlertOutline" Style="{StaticResource SampleToolIcon}" />
+                            <solid:MaptorIcon Kind="ShowIssueOnMap" Style="{StaticResource SampleToolIcon}" />
                             <TextBlock Text="Show on map" />
                         </StackPanel>
                     </Button>
@@ -62,7 +62,7 @@
                     <Button x:Name="startOverButton" Click="OnStartOver" Style="{StaticResource SampleToolButton}"
                             ToolTip="Put the mistakes back and forget the last check">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="Restart" Style="{StaticResource SampleToolIcon}" />
+                            <solid:MaptorIcon Kind="UndoChanges" Style="{StaticResource SampleToolIcon}" />
                             <TextBlock Text="Start over" />
                         </StackPanel>
                     </Button>
@@ -107,15 +107,15 @@
             <!-- ============================== the panels ============================== -->
             <!-- Maptor's own panels and views, as an application hosts them. Each is a direct child of the grid: a panel
                  measures the widest it may be against its parent. -->
-            <maptor:MapSidePanel x:Name="rulesPanel" Grid.Column="1" Grid.RowSpan="2" PreferredWidth="380" IconKind="TuneVariant"
+            <maptor:MapSidePanel x:Name="rulesPanel" Grid.Column="1" Grid.RowSpan="2" PreferredWidth="380" SolidIcon="TopologyRules"
                                  Title="{Binding [topology_panel_rulesTitle], Source={StaticResource Localization}}">
                 <maptor:TopologyRulesPanelView />
             </maptor:MapSidePanel>
-            <maptor:MapSidePanel x:Name="checkPanel" Grid.Column="1" Grid.RowSpan="2" PreferredWidth="380" IconKind="CheckDecagram"
+            <maptor:MapSidePanel x:Name="checkPanel" Grid.Column="1" Grid.RowSpan="2" PreferredWidth="380" SolidIcon="CheckTopology"
                                  Title="{Binding [topology_panel_checkTitle], Source={StaticResource Localization}}">
                 <maptor:TopologyCheckPanelView />
             </maptor:MapSidePanel>
-            <maptor:MapSidePanel x:Name="issuesPanel" Grid.Column="1" Grid.RowSpan="2" PreferredWidth="380" IconKind="FormatListChecks"
+            <maptor:MapSidePanel x:Name="issuesPanel" Grid.Column="1" Grid.RowSpan="2" PreferredWidth="380" SolidIcon="TopologyIssues"
                                  ScrollsContent="False"
                                  Title="{Binding [topology_panel_issuesTitle], Source={StaticResource Localization}}">
                 <maptor:TopologyIssuesPanelView />

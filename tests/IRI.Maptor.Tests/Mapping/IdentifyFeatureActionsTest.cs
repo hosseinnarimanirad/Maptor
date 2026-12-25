@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
+using IRI.Maptor.Presentation.Wpf.Controls;
 using IRI.Maptor.Presentation.Wpf.Layers;
 using IRI.Maptor.Presentation.Wpf.Models.Identify;
 using IRI.Maptor.Presentation.Wpf.ViewModels.Identify;
@@ -38,6 +39,29 @@ public class IdentifyFeatureActionsTest
         var feature = Geometry<Point>.Create(x, y, SridHelper.WebMercator).AsFeature();
         feature.Id = id;
         return feature;
+    }
+
+    [Theory]
+    [InlineData(MaptorIconKind.None, null, false)]
+    [InlineData(MaptorIconKind.None, "M0,0 L1,1", true)]
+    [InlineData(MaptorIconKind.History, null, true)]
+    [InlineData(MaptorIconKind.TowerImages, "M0,0 L1,1", true)]
+    public void LayerActionsUseOneIconSource(MaptorIconKind kind, string? path, bool visible)
+    {
+        WpfTestHost.Run(() =>
+        {
+            var action = new IdentifyFeatureAction
+            {
+                Text = "Layer action",
+                IconKind = kind,
+                PathMarkup = path,
+                ExecuteAsync = (_, _) => Task.CompletedTask
+            };
+            var item = new IdentifyFeatureActionItem(action, CreateLayer("towers"), NewFeature(3), CancellationToken.None);
+            Assert.Equal(visible, item.HasIcon);
+            Assert.Equal(kind, item.IconKind);
+            Assert.Equal(kind == MaptorIconKind.None ? path : null, item.PathMarkup);
+        });
     }
 
     [Fact]

@@ -1,8 +1,8 @@
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 using System;
 using System.Linq;
 
 using IRI.Maptor.Presentation.Core.Localization;
-using MahApps.Metro.IconPacks;
 using IRI.Maptor.Presentation.Wpf.ViewModels;
 using IRI.Maptor.Presentation.Wpf.Events;
 using IRI.Maptor.Presentation.Wpf.Layers;
@@ -24,6 +24,8 @@ public class LegendToggleCommand : LegendCommandBase
         }
     }
 
+
+    public MaptorIconKind NotSelectedIconKind { get; init; }
 
     private string _notSelectedPathMarkup;
     public string NotSelectedPathMarkup
@@ -51,8 +53,8 @@ public class LegendToggleCommand : LegendCommandBase
     {
         LegendToggleCommand result = new LegendToggleCommand
         {
-            PathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.FormatTitle }.Data,
-            NotSelectedPathMarkup = new PackIconMaterial() { Kind = PackIconMaterialKind.FormatStrikethrough}.Data,
+            IconKind = MaptorIconKind.LayerLabels,
+            NotSelectedIconKind = MaptorIconKind.LayerLabelsOff,
             ToolTipResourceKey = nameof(IRI.Maptor.Presentation.Core.Properties.Resources.cmd_legendItem_toggleLayerLabel),
             Layer = layer,
             //IsSelected = layer.Labels?.IsOn == true

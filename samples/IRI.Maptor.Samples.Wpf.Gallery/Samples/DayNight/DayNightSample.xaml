@@ -1,7 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.DayNight.DayNightSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:local="clr-namespace:IRI.Maptor.Samples.Wpf.Gallery.Samples.DayNight"
              xmlns:shell="clr-namespace:IRI.Maptor.Samples.Wpf.Gallery.Shell"
@@ -39,7 +39,7 @@
                 Effect="{StaticResource IRI.Maptor.Effects.Elevation.Floating}">
             <StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                    <iconPacks:PackIconMaterial Kind="WeatherNight" Width="16" Height="16" VerticalAlignment="Center"
+                    <solid:MaptorIcon Kind="Night" Width="16" Height="16" VerticalAlignment="Center"
                                                 Foreground="{StaticResource NightBrush}" Margin="0,0,8,0" />
                     <TextBlock Text="Day and night" FontWeight="SemiBold" Style="{StaticResource LegendText}"
                                FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Body}" />
@@ -101,7 +101,7 @@
                 BorderBrush="{StaticResource IRI.Maptor.Brushes.OnMap.Border}" BorderThickness="1" CornerRadius="16"
                 Effect="{StaticResource IRI.Maptor.Effects.Elevation.Floating}" IsHitTestVisible="False">
             <StackPanel Orientation="Horizontal">
-                <iconPacks:PackIconMaterial Kind="CursorDefaultClickOutline" Width="14" Height="14" VerticalAlignment="Center"
+                <solid:MaptorIcon Kind="PickOnMap" Width="14" Height="14" VerticalAlignment="Center"
                                             Foreground="{StaticResource IRI.Maptor.Brushes.OnMap.Text}" Margin="0,0,8,0" />
                 <TextBlock Style="{StaticResource LegendText}" Text="Click the map for sunrise, sunset and twilight times" />
             </StackPanel>

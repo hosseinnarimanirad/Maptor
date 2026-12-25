@@ -5,7 +5,6 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using MahApps.Metro.IconPacks;
 
 namespace CursorGenerator;
 
@@ -408,57 +407,17 @@ internal static class CursorSet
         return (ops, hot, hot);
     }
 
-    // ── Hands (Phosphor Icons, MIT: https://github.com/phosphor-icons/core) ──
-    // White body (the *Fill variant) under the black outline (the Light variant), on Phosphor's
-    // 256-unit grid. Both hands share one scale and the same centre line and bottom, so switching
-    // between them on mouse down/up does not make the cursor jump.
-    // 2026-11-28 (the user's choice, "more CAD-like"): a smaller hand (about 16 x 19 px at 100 %, was
-    // 19 x 23) with a line of about 1 px (the Light weight; the regular one gave 1.8 px and a heavy look).
-
+    // Hand silhouettes share their baseline and palm hotspot on the 32-unit cursor grid.
     private static (List<Op>, int, int) Hand(int size, bool grabbing)
     {
         double s = size / 32.0;
-
-        const double k = 0.092;                       // Phosphor unit -> design unit
-        const double left = 8.0, top = 6.0;           // where the open hand's box (24,16) lands
-
-        // open hand box: x 24..192, y 16..224; the grabbing hand box: x 40..176, y 64..176,
-        // centred on the same x (108); its bottom is moved down to the open hand's bottom (+48)
-        double dy = grabbing ? 48 : 0;
-
-        var transform = new TransformGroup();
-        transform.Children.Add(new TranslateTransform(-24, -16 + dy));
-        transform.Children.Add(new ScaleTransform(k, k));
-        transform.Children.Add(new TranslateTransform(left, top));
-        transform.Children.Add(new ScaleTransform(s, s));
-        transform.Freeze();
-
-        var body = Icon(grabbing ? PackIconPhosphorIconsKind.HandGrabbingFill : PackIconPhosphorIconsKind.HandFill, transform);
-        var outline = Icon(grabbing ? PackIconPhosphorIconsKind.HandGrabbingLight : PackIconPhosphorIconsKind.HandLight, transform);
-
-        var ops = new List<Op>
-        {
-            new(body, Ink.White, null),
-            new(outline, Ink.Black, null),
-        };
-
-        // palm centre, (108, 150) on the Phosphor grid
-        int hotX = (int)Math.Round(((108 - 24) * k + left) * s);
-        int hotY = (int)Math.Round(((150 - 16) * k + top) * s);
-
-        return (ops, hotX, hotY);
-    }
-
-    private static Geometry Icon(PackIconPhosphorIconsKind kind, Transform transform)
-    {
-        var data = new PackIconPhosphorIcons { Kind = kind }.Data
-            ?? throw new InvalidOperationException($"No path data for {kind}.");
-
-        var geometry = Geometry.Parse(data).Clone();
-        geometry.Transform = transform;
-        geometry.Freeze();
-
-        return geometry;
+        const string open = "M11 22 L8 16 Q7 13 9.5 14 L12 17 V9 A1.4 1.4 0 0 1 14.8 9 V14 V7.5 A1.4 1.4 0 0 1 17.6 7.5 V14 V9 A1.4 1.4 0 0 1 20.4 9 V15 V11 A1.4 1.4 0 0 1 23.2 11 V18 Q23 21 21 23 V25 H13 V24 Z";
+        const string closed = "M11 21 L9.5 18 Q9 15 12 16 V14 A1.4 1.4 0 0 1 14.8 14 V16 V13 A1.4 1.4 0 0 1 17.6 13 V16 V14 A1.4 1.4 0 0 1 20.4 14 V17 V15 A1.3 1.3 0 0 1 23 15 V19 Q23 21 21 23 V25 H13 V23 Z";
+        var hand = Geometry.Parse(grabbing ? closed : open).Clone();
+        hand.Transform = new ScaleTransform(s, s);
+        hand.Freeze();
+        var ops = new List<Op> { new(hand, Ink.White, Ink.Pen(Ink.Black, s)) };
+        return (ops, (int)Math.Round(15.728 * s), (int)Math.Round(18.328 * s));
     }
 }
 

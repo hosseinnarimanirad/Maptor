@@ -3,7 +3,7 @@
                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                 xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
                 xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
-                xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+                xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                 xmlns:controls="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                 xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core" >
     <UserControl.Resources>
@@ -50,7 +50,7 @@
             <!--the user's own changes on top of the active style-->
             <Border DockPanel.Dock="Bottom" Style="{StaticResource IRI.Maptor.Styles.Border.Card}">
                 <DockPanel>
-                    <iconPacks:PackIconMaterial Kind="Brush" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}"/>
+                    <solid:MaptorIcon Kind="StyleBrush" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                     <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center">
                         <WrapPanel.Resources>
                             <Style TargetType="Button" BasedOn="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}">
@@ -60,20 +60,20 @@
                         <Button Command="{Binding QuickEditCommand}"
                                 Visibility="{Binding CanQuickEdit, Converter={StaticResource boolToVisibilityConverter}}">
                             <StackPanel Orientation="Horizontal">
-                                <iconPacks:PackIconMaterial Kind="Palette" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                <solid:MaptorIcon Kind="EditStyle" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                                 <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}" Text="{Binding [layerStyles_tab_quickEdit], Source={StaticResource Localization}}"/>
                             </StackPanel>
                         </Button>
                         <Button Command="{Binding AdvancedEditCommand}">
                             <StackPanel Orientation="Horizontal">
-                                <iconPacks:PackIconMaterial Kind="CodeTags" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                <solid:MaptorIcon Kind="EditStyleXml" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                                 <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}" Text="{Binding [layerStyles_tab_editInSld], Source={StaticResource Localization}}"/>
                             </StackPanel>
                         </Button>
                         <Button Command="{Binding ResetCommand}" ToolTipService.ShowOnDisabled="True"
                                 ToolTip="{Binding [layerStyles_tab_restoreTip], Source={StaticResource Localization}}">
                             <StackPanel Orientation="Horizontal">
-                                <iconPacks:PackIconMaterial Kind="Restore" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                <solid:MaptorIcon Kind="ResetStyle" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                                 <TextBlock>
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock" BasedOn="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}">
@@ -136,10 +136,10 @@
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
                                     <DockPanel>
-                                        <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="CheckCircle" Width="14" Height="14" Margin="0,0,6,0"
+                                        <solid:MaptorIcon DockPanel.Dock="Left" Kind="SuccessStatus" Width="14" Height="14" Margin="0,0,6,0"
                                                                     VerticalAlignment="Center" Foreground="{DynamicResource MahApps.Brushes.Accent}">
-                                            <iconPacks:PackIconMaterial.Style>
-                                                <Style TargetType="iconPacks:PackIconMaterial">
+                                            <solid:MaptorIcon.Style>
+                                                <Style TargetType="solid:MaptorIcon">
                                                     <Setter Property="Visibility" Value="Hidden"/>
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsActive}" Value="True">
@@ -147,17 +147,17 @@
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
-                                            </iconPacks:PackIconMaterial.Style>
-                                        </iconPacks:PackIconMaterial>
+                                            </solid:MaptorIcon.Style>
+                                        </solid:MaptorIcon>
                                         <StackPanel>
                                             <DockPanel>
                                                 <!--changed by this user (kept in the project)-->
-                                                <iconPacks:PackIconMaterial DockPanel.Dock="Right" Kind="Pencil" Width="12" Height="12" Margin="6,0,0,0"
+                                                <solid:MaptorIcon DockPanel.Dock="Right" Kind="Edit" Width="12" Height="12" Margin="6,0,0,0"
                                                                             VerticalAlignment="Center" Background="Transparent"
                                                                             ToolTip="{Binding [layerStyles_tab_changedMark], Source={StaticResource Localization}}"
                                                                             Visibility="{Binding IsUserChanged, Converter={StaticResource boolToVisibilityConverter}}">
-                                                    <iconPacks:PackIconMaterial.Style>
-                                                        <Style TargetType="iconPacks:PackIconMaterial">
+                                                    <solid:MaptorIcon.Style>
+                                                        <Style TargetType="solid:MaptorIcon">
                                                             <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
                                                             <Style.Triggers>
                                                                 <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
@@ -165,8 +165,8 @@
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
-                                                    </iconPacks:PackIconMaterial.Style>
-                                                </iconPacks:PackIconMaterial>
+                                                    </solid:MaptorIcon.Style>
+                                                </solid:MaptorIcon>
                                                 <!--the style users start on (as in the admin window)-->
                                                 <Border DockPanel.Dock="Right" CornerRadius="3" Padding="6,1" Margin="6,0,0,0" VerticalAlignment="Center"
                                                         Background="{DynamicResource MahApps.Brushes.Accent3}"
@@ -219,7 +219,7 @@
                             <Button DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}" Margin="4,0,0,6"
                                     Command="{Binding ExportLegendCommand}"
                                     ToolTip="{Binding [layerStyles_tab_exportLegend], Source={StaticResource Localization}}">
-                                <iconPacks:PackIconMaterial Kind="ImageOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                                <solid:MaptorIcon Kind="RasterSymbol" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                             </Button>
                             <TextBlock Style="{StaticResource Symbology.PanelTitle}" Text="{Binding LegendTitle}" TextTrimming="CharacterEllipsis"/>
                         </DockPanel>

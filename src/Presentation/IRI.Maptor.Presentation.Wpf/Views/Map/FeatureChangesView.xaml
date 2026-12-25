@@ -1,10 +1,11 @@
 ﻿<UserControl x:Class="IRI.Maptor.Presentation.Wpf.Controls.FeatureChangesView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+
             xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              xmlns:enums="clr-namespace:IRI.Maptor.Core.Common.Enums;assembly=IRI.Maptor.Core.Common"
              mc:Ignorable="d"
@@ -16,7 +17,7 @@
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.All.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
-            <Style TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+            <Style TargetType="solid:MaptorIcon" BasedOn="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
         </ResourceDictionary>
     </UserControl.Resources>
     <StackPanel Margin="4">
@@ -24,7 +25,7 @@
         <GroupBox Margin="0,0,0,8" Padding="4">
             <GroupBox.Header>
                 <StackPanel Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="{Binding Status, Converter={StaticResource featureStatusToMaterialIconConverter}}"
+                    <solid:MaptorIcon Kind="{Binding Status, Converter={StaticResource featureStatusToMaterialIconConverter}}"
                                                 Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,8,0"
                                                 Foreground="{Binding Status, Converter={StaticResource featureStatusToBrushConverter}}"/>
                     <TextBlock Text="{Binding [featureChanges_title], Source={StaticResource Localization}}"
@@ -44,7 +45,7 @@
                 </Grid.RowDefinitions>
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [featureChanges_status], Source={StaticResource Localization}, StringFormat='{}{0}:'}" Margin="0,0,8,4"/>
                 <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,4">
-                    <iconPacks:PackIconMaterial Kind="{Binding Status, Converter={StaticResource featureStatusToMaterialIconConverter}}"
+                    <solid:MaptorIcon Kind="{Binding Status, Converter={StaticResource featureStatusToMaterialIconConverter}}"
                                                 Width="12" Height="12" VerticalAlignment="Center" Margin="0,0,4,0"
                                                 Foreground="{Binding Status, Converter={StaticResource featureStatusToBrushConverter}}"/>
                     <TextBlock Text="{Binding Status}" VerticalAlignment="Center"/>
@@ -111,22 +112,22 @@
                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" Command="{Binding ZoomToCurrentGeometryCommand}"
                             ToolTip="{Binding [featureChanges_zoomToCurrent], Source={StaticResource Localization}}"
                             AutomationProperties.Name="{Binding [featureChanges_zoomToCurrent], Source={StaticResource Localization}}" Margin="0,0,4,0">
-                        <iconPacks:PackIconMaterial Kind="MagnifyExpand"/>
+                        <solid:MaptorIcon Kind="ZoomToExtent"/>
                     </Button>
                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" Command="{Binding ZoomToOldGeometryCommand}"
                             ToolTip="{Binding [featureChanges_zoomToOld], Source={StaticResource Localization}}"
                             AutomationProperties.Name="{Binding [featureChanges_zoomToOld], Source={StaticResource Localization}}" Margin="0,0,4,0">
-                        <iconPacks:PackIconMaterial Kind="History"/>
+                        <solid:MaptorIcon Kind="History"/>
                     </Button>
                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" Command="{Binding ZoomToBothGeometriesCommand}"
                             ToolTip="{Binding [featureChanges_zoomToBoth], Source={StaticResource Localization}}"
                             AutomationProperties.Name="{Binding [featureChanges_zoomToBoth], Source={StaticResource Localization}}" Margin="0,0,4,0">
-                        <iconPacks:PackIconMaterial Kind="ArrowExpandAll"/>
+                        <solid:MaptorIcon Kind="ZoomToBoth"/>
                     </Button>
                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" Command="{Binding CompareGeometriesCommand}"
                             ToolTip="{Binding [featureChanges_compareOnMap], Source={StaticResource Localization}}"
                             AutomationProperties.Name="{Binding [featureChanges_compareOnMap], Source={StaticResource Localization}}">
-                        <iconPacks:PackIconMaterial Kind="Compare"/>
+                        <solid:MaptorIcon Kind="CompareOnMap"/>
                     </Button>
                 </StackPanel>
                 <Grid>
@@ -155,7 +156,7 @@
                     <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding GeometryOldAreaLabel, TargetNullValue='-'}" Margin="0,0,0,4"/>
                     <TextBlock Grid.Row="2" Grid.Column="0" FontWeight="Bold" Text="{Binding [featureChanges_areaNew], Source={StaticResource Localization}, StringFormat='{}{0}:'}" Margin="0,0,8,4"/>
                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding GeometryNewAreaLabel, TargetNullValue='-'}" Margin="0,0,0,4"/>
-                    
+
                     <TextBlock Grid.Row="1" Grid.Column="2" FontWeight="Bold" Text="{Binding [featureChanges_lengthOld], Source={StaticResource Localization}, StringFormat='{}{0}:'}" Margin="0,0,8,4"/>
                     <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding GeometryOldLengthLabel, TargetNullValue='-'}" Margin="0,0,0,4"/>
                     <TextBlock Grid.Row="2" Grid.Column="2" FontWeight="Bold" Text="{Binding [featureChanges_lengthNew], Source={StaticResource Localization}, StringFormat='{}{0}:'}" Margin="0,0,8,4"/>
@@ -174,9 +175,9 @@
                         <TextBlock Text="{Binding GeometryOldWkt, TargetNullValue='-'}" HorizontalAlignment="Stretch" Background="{DynamicResource MahApps.Brushes.Gray10}"
                                     TextWrapping="Wrap" Padding="4" MaxWidth="700" Margin="0,0,0,4" FontFamily="Consolas" FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"/>
                     </ScrollViewer>
-                    
+
                     <Separator Grid.Row="8" Grid.ColumnSpan="4"/>
-                    
+
                     <TextBlock Grid.Row="9" Grid.Column="0" Text="{Binding [featureChanges_wktNew], Source={StaticResource Localization}, StringFormat='{}{0}:'}" Margin="0,0,8,4" VerticalAlignment="Top"/>
                     <ScrollViewer Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="4" FlowDirection="LeftToRight" 
                  VerticalScrollBarVisibility="Auto" MaxHeight="50" Margin="0" HorizontalAlignment="Stretch">

@@ -1,11 +1,11 @@
 <maptor:MapMarker x:Class="IRI.Maptor.Presentation.Wpf.Controls.MapMarkers.TextboxMarker"
                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
                   xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                      xmlns:local="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.Map"
                      xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
-                     xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
                     xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
                     xmlns:converters="clr-namespace:IRI.Maptor.Presentation.Wpf.Converters"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib"
@@ -115,9 +115,9 @@
                                     </Style.Triggers>
                                 </Style>
                             </Border.Style>
-                            <iconPacks:PackIconMaterial Kind="DotsHorizontal" HorizontalAlignment="Center">
-                                <iconPacks:PackIconMaterial.Style>
-                                    <Style TargetType="iconPacks:PackIconMaterial">
+                            <solid:MaptorIcon Kind="MoreOptions" HorizontalAlignment="Center">
+                                <solid:MaptorIcon.Style>
+                                    <Style TargetType="solid:MaptorIcon">
                                         <!-- contrasts with the Box frame colour; theme highlight (null) gets white -->
                                         <Setter Property="Foreground" Value="{Binding SelectedBackgroundChoice.ColorValue, Converter={StaticResource colorToContrastBrushConverter}}"/>
                                         <Style.Triggers>
@@ -126,8 +126,8 @@
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </iconPacks:PackIconMaterial.Style>
-                            </iconPacks:PackIconMaterial>
+                                </solid:MaptorIcon.Style>
+                            </solid:MaptorIcon>
                         </Border>
                     </Border>
                     <!-- Halo second pass: a glow around the TextBox's own glow (one Effect per element)
@@ -265,7 +265,7 @@
                         <Thumb.Template>
                             <ControlTemplate TargetType="Thumb">
                                 <Border CornerRadius="9" Background="{DynamicResource IRI.Maptor.Brushes.OnMap.HandleFill}" BorderBrush="{DynamicResource MahApps.Brushes.Highlight}" BorderThickness="1.5">
-                                    <iconPacks:PackIconMaterial Kind="RotateRight" Width="10" Height="10" Foreground="{DynamicResource MahApps.Brushes.Highlight}"
+                                    <solid:MaptorIcon Kind="RotateAboutCenter" Width="10" Height="10" Foreground="{DynamicResource MahApps.Brushes.Highlight}"
                                                                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </ControlTemplate>
@@ -294,10 +294,10 @@
                             Style="{StaticResource IRI.Maptor.Styles.ComboBox.Small.Latin}"
                             SelectedItem="{Binding Formatting_FontSize, Mode=TwoWay}"/>
                         <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight}" Margin="0,0,2,0" Command="{Binding IncreaseFontSizeCommand}" ToolTip="{Binding [textMarker_tooltip_increaseFontSize], Source={StaticResource Localization}}">
-                            <iconPacks:PackIconMaterial Kind="FormatFontSizeIncrease" Width="12" Height="12"/>
+                            <solid:MaptorIcon Kind="IncreaseFontSize" Width="12" Height="12"/>
                         </Button>
                         <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight}" Margin="0,0,2,0" Command="{Binding DecreaseFontSizeCommand}" ToolTip="{Binding [textMarker_tooltip_decreaseFontSize], Source={StaticResource Localization}}">
-                            <iconPacks:PackIconMaterial Kind="FormatFontSizeDecrease" Width="12" Height="12"/>
+                            <solid:MaptorIcon Kind="DecreaseFontSize" Width="12" Height="12"/>
                         </Button>
 
                         <!-- Rotation: the angle in degrees, clockwise (the arrows step 15°), and upright again;
@@ -308,7 +308,7 @@
                                               Value="{Binding Formatting_Rotation, Mode=TwoWay}"
                                               ToolTip="{Binding [textMarker_tooltip_rotation], Source={StaticResource Localization}}"/>
                         <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight}" Margin="0,0,2,0" Command="{Binding ResetRotationCommand}" ToolTip="{Binding [textMarker_tooltip_resetRotation], Source={StaticResource Localization}}">
-                            <iconPacks:PackIconMaterial Kind="FormatTextRotationNone" Width="12" Height="12"/>
+                            <solid:MaptorIcon Kind="KeepTextUpright" Width="12" Height="12"/>
                         </Button>
                         <Separator Margin="4,0" VerticalAlignment="Stretch"/>
 
@@ -321,7 +321,7 @@
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <iconPacks:PackIconMaterial Kind="FormatColorText" Width="16" Height="16" Margin="0,0,4,0" VerticalAlignment="Center"
+                                        <solid:MaptorIcon Kind="TextColor" Width="16" Height="16" Margin="0,0,4,0" VerticalAlignment="Center"
                                                                     Foreground="{Binding ColorValue, Converter={StaticResource colorToBrushConverter}}"/>
                                         <TextBlock VerticalAlignment="Center">
                                             <TextBlock.Text>
@@ -381,15 +381,15 @@
                         <!-- Text style -->
                         <ToggleButton Margin="0,0,2,0" ToolTip="{Binding [textMarker_tooltip_bold], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}"
                                       IsChecked="{Binding Formatting_IsBold, Mode=TwoWay}">
-                            <iconPacks:PackIconMaterial Kind="FormatBold"/>
+                            <solid:MaptorIcon Kind="Bold"/>
                         </ToggleButton>
                         <ToggleButton Margin="0,0,2,0" ToolTip="{Binding [textMarker_tooltip_italic], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}"
                                       IsChecked="{Binding Formatting_IsItalic, Mode=TwoWay}">
-                            <iconPacks:PackIconMaterial Kind="FormatItalic"/>
+                            <solid:MaptorIcon Kind="Italic"/>
                         </ToggleButton>
                         <ToggleButton Margin="0,0,2,0" ToolTip="{Binding [textMarker_tooltip_underline], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}"
                                       IsChecked="{Binding Formatting_IsUnderline, Mode=TwoWay}">
-                            <iconPacks:PackIconMaterial Kind="FormatUnderline"/>
+                            <solid:MaptorIcon Kind="Underline"/>
                         </ToggleButton>
 
                         <!-- Alignment -->
@@ -397,53 +397,53 @@
                         <!-- on-screen alignment: the view model maps it onto TextAlignment, which WPF mirrors under RTL -->
                         <ToggleButton x:Name="alignLeftButton" Margin="2,0,2,0" ToolTip="{Binding [textMarker_tooltip_alignLeft], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}"
                                       IsChecked="{Binding Formatting_LeftAligned, Mode=TwoWay}">
-                            <iconPacks:PackIconMaterial Kind="FormatAlignLeft"/>
+                            <solid:MaptorIcon Kind="AlignLeft"/>
                         </ToggleButton>
                         <ToggleButton x:Name="alignCenterButton" Margin="0,0,2,0" ToolTip="{Binding [textMarker_tooltip_alignCenter], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}"
                                       IsChecked="{Binding Formatting_CenterAligned, Mode=TwoWay}">
-                            <iconPacks:PackIconMaterial Kind="FormatAlignCenter"/>
+                            <solid:MaptorIcon Kind="AlignCenter"/>
                         </ToggleButton>
                         <ToggleButton x:Name="alignRightButton" Margin="0,0,2,0" ToolTip="{Binding [textMarker_tooltip_alignRight], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}"
                                       IsChecked="{Binding Formatting_RightAligned, Mode=TwoWay}">
-                            <iconPacks:PackIconMaterial Kind="FormatAlignRight"/>
+                            <solid:MaptorIcon Kind="AlignRight"/>
                         </ToggleButton>
 
                         <!-- RTL / LTR -->
                         <Separator Margin="4,0" VerticalAlignment="Stretch"/>
                         <ToggleButton x:Name="ltrButton" Margin="0,0,2,0" ToolTip="{Binding [textMarker_tooltip_leftToRight], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}"
                                       IsChecked="{Binding Formatting_IsLeftToRight, Mode=TwoWay}">
-                            <iconPacks:PackIconMaterial Kind="FormatPilcrowArrowRight" FlowDirection="LeftToRight"/>
+                            <solid:MaptorIcon Kind="LeftToRight" FlowDirection="LeftToRight"/>
                         </ToggleButton>
                         <ToggleButton x:Name="rtlButton" Margin="2,0,2,0" ToolTip="{Binding [textMarker_tooltip_rightToLeft], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}"
                                       IsChecked="{Binding Formatting_IsRightToLeft, Mode=TwoWay}">
-                            <iconPacks:PackIconMaterial Kind="FormatPilcrowArrowLeft" FlowDirection="LeftToRight"/>
+                            <solid:MaptorIcon Kind="RightToLeft" FlowDirection="LeftToRight"/>
                         </ToggleButton>
 
                         <!-- Frame: Box / Plain / Halo -->
                         <Separator Margin="4,0" VerticalAlignment="Stretch"/>
                         <ToggleButton x:Name="boxFrameButton" Margin="0,0,2,0" ToolTip="{Binding [textMarker_tooltip_frameBox], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}"
                                       IsChecked="{Binding Formatting_IsBoxFrame, Mode=TwoWay}">
-                            <iconPacks:PackIconMaterial Kind="TextBoxOutline"/>
+                            <solid:MaptorIcon Kind="BoxedText"/>
                         </ToggleButton>
                         <ToggleButton x:Name="plainFrameButton" Margin="0,0,2,0" ToolTip="{Binding [textMarker_tooltip_framePlain], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}"
                                       IsChecked="{Binding Formatting_IsPlainFrame, Mode=TwoWay}">
-                            <iconPacks:PackIconMaterial Kind="FormatText"/>
+                            <solid:MaptorIcon Kind="PlainText"/>
                         </ToggleButton>
                         <ToggleButton x:Name="haloFrameButton" Margin="0,0,2,0" ToolTip="{Binding [textMarker_tooltip_frameHalo], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight}"
                                       IsChecked="{Binding Formatting_IsHaloFrame, Mode=TwoWay}">
-                            <iconPacks:PackIconMaterial Kind="TextShadow"/>
+                            <solid:MaptorIcon Kind="TextHalo"/>
                         </ToggleButton>
 
                         <!-- Text actions: copy & delete -->
                         <Separator Margin="4,0" VerticalAlignment="Stretch"/>
                         <Button Margin="0,0,2,0" ToolTip="{Binding [textMarker_tooltip_erase], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight}" Command="{Binding ClearTextCommand}">
-                            <iconPacks:PackIconMaterial Kind="Eraser"/>
+                            <solid:MaptorIcon Kind="EraseText"/>
                         </Button>
                         <Button Margin="0,0,2,0" ToolTip="{Binding [textMarker_tooltip_copyText], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight}" Command="{Binding CopyTextCommand}">
-                            <iconPacks:PackIconMaterial Kind="ContentCopy"/>
+                            <solid:MaptorIcon Kind="Copy"/>
                         </Button>
                         <Button Margin="0,0,0,0" ToolTip="{Binding [textMarker_tooltip_delete], Source={StaticResource Localization}}" Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight}" Command="{Binding DeleteCommand}">
-                            <iconPacks:PackIconMaterial Kind="TrashCanOutline"/>
+                            <solid:MaptorIcon Kind="Delete"/>
                         </Button>
                     </StackPanel>
                 </StackPanel>

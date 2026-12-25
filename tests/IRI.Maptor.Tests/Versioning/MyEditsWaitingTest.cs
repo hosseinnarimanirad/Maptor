@@ -94,9 +94,9 @@ public class MyEditsWaitingTest
     public void EveryPage_HasItsIcon_AndTheRibbonUsesTheSameOne()
     {
         foreach (var kind in Enum.GetValues<VersioningPageKind>())
-            Assert.NotEqual(MahApps.Metro.IconPacks.PackIconMaterialKind.FileOutline, VersioningPageIcons.For(kind));
+            Assert.NotEqual(IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind.None, VersioningPageIcons.For(kind));
 
-        Assert.Equal(MahApps.Metro.IconPacks.PackIconMaterialKind.ClipboardTextClockOutline, VersioningPageIcons.MySessions);
-        Assert.Equal(MahApps.Metro.IconPacks.PackIconMaterialKind.ClipboardCheckOutline, VersioningPageIcons.Review);
+        Assert.Equal(IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind.MySessions, VersioningPageIcons.For(VersioningPageKind.MySessions));
+        Assert.Equal(IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind.WorkspaceReview, VersioningPageIcons.For(VersioningPageKind.Review));
     }
 }

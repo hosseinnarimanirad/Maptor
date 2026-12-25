@@ -1,6 +1,5 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
                     xmlns:controls="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls">
 
     <!--Remaining controls and glyph roles the system had no token for.-->
@@ -227,23 +226,14 @@
         other two roles that kept being written as raw Width/Height: a status dot in a list row,
         and the muted icon in a form field's adornment column.-->
 
-    <Style x:Key="IRI.Maptor.Styles.PackIconMaterial.Indicator" TargetType="iconPacks:PackIconMaterial">
+    <Style x:Key="IRI.Maptor.Styles.MaptorIcon.Indicator" TargetType="controls:MaptorIcon">
         <Setter Property="Width" Value="{StaticResource IRI.Maptor.Styles.Size.Icon.Indicator}"/>
         <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Icon.Indicator}"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Margin" Value="0,0,4,0"/>
     </Style>
 
-    <Style x:Key="IRI.Maptor.Styles.PackIconMaterial.FieldAdornment" TargetType="iconPacks:PackIconMaterial">
-        <Setter Property="Width" Value="{StaticResource IRI.Maptor.Styles.Size.Icon.Field}"/>
-        <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Icon.Field}"/>
-        <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Muted}"/>
-        <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Margin" Value="4"/>
-    </Style>
-
-    <Style x:Key="IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment" TargetType="iconPacks:PackIconPhosphorIcons">
+    <Style x:Key="IRI.Maptor.Styles.MaptorIcon.FieldAdornment" TargetType="controls:MaptorIcon">
         <Setter Property="Width" Value="{StaticResource IRI.Maptor.Styles.Size.Icon.Field}"/>
         <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Icon.Field}"/>
         <Setter Property="Foreground" Value="{DynamicResource IRI.Maptor.Brushes.Muted}"/>

@@ -7746,9 +7746,9 @@ public partial class MapViewer : NotifiableUserControl
             return null;
 
         return RingOf(
-            new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_cancel, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CloseThick), () => editing.CancelEditingCommand.Execute(null)) { Id = "edit.cancel", IsDanger = true },
+            new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_cancel, MaptorIconKind.CancelDrawingOrEdit, () => editing.CancelEditingCommand.Execute(null)) { Id = "edit.cancel", IsDanger = true },
             guide,
-            new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_finish, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CheckBold), () => editing.FinishEditing()) { Id = "edit.finish" });
+            new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.mapPanel_edit_finish, MaptorIconKind.FinishDrawingOrEdit, () => editing.FinishEditing()) { Id = "edit.finish" });
     }
 
     /// <summary>
@@ -7761,20 +7761,20 @@ public partial class MapViewer : NotifiableUserControl
     {
         var items = new List<EditMenuItem>
         {
-            new(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_cancelDrawing, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CloseThick), CancelDrawing) { Id = "draw.cancel", IsDanger = true },
+            new(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_cancelDrawing, MaptorIconKind.CancelDrawingOrEdit, CancelDrawing) { Id = "draw.cancel", IsDanger = true },
         };
 
         if (_drawPhaseGesture is not null)
-            items.Add(new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_removeLastPoint, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.VectorPolylineMinus), TakeBackLastDrawingPoint) { Id = "draw.removeLastPoint" });
+            items.Add(new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_removeLastPoint, MaptorIconKind.RemoveLastPoint, TakeBackLastDrawingPoint) { Id = "draw.removeLastPoint" });
 
         if (GuideEdgeItem(mapPoint, showAtOnce: false) is { } guide)
             items.Add(guide);
 
         if (_presenter.CanFinishDrawingPart)
-            items.Add(new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_finishDrawingPart, MapOptionsIcon.FromPhosphorIcons(MahApps.Metro.IconPacks.PackIconPhosphorIconsKind.CirclesThreePlusFill), FinishDrawingPart) { Id = "draw.finishPart" });
+            items.Add(new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_finishDrawingPart, MaptorIconKind.FinishPart, FinishDrawingPart) { Id = "draw.finishPart" });
 
         if (_presenter.CanFinishNewDrawing)
-            items.Add(new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_finishDrawing, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CheckBold), FinishDrawing) { Id = "draw.finish" });
+            items.Add(new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_finishDrawing, MaptorIconKind.FinishDrawingOrEdit, FinishDrawing) { Id = "draw.finish" });
 
         return RingOf(items.ToArray());
     }
@@ -7815,8 +7815,8 @@ public partial class MapViewer : NotifiableUserControl
         }
 
         return isNew
-            ? new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_guidesFromEdge, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.AngleRight), Run) { Id = "guide.fromEdge" }
-            : new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_removeGuideEdge, MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.VectorPolylineRemove), Run) { Id = "guide.remove" };
+            ? new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_guidesFromEdge, MaptorIconKind.GuidesFromThisLine, Run) { Id = "guide.fromEdge" }
+            : new EditMenuItem(IRI.Maptor.Presentation.Core.Properties.Resources.map_draw_removeGuideEdge, MaptorIconKind.RemoveGuideEdge, Run) { Id = "guide.remove" };
     }
 
 

@@ -4,7 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
              xmlns:viewModels="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.LayerSettings"
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              d:DataContext="{d:DesignInstance Type=viewModels:LayerSettingsBusyState, IsDesignTimeCreatable=False}"
@@ -28,7 +28,7 @@
                 Command="{Binding CancelCommand}"
                 Visibility="{Binding CanCancel, Converter={StaticResource boolToVisibilityConverter}}">
             <StackPanel Orientation="Horizontal">
-                <iconPacks:PackIconMaterial Kind="Close" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                <solid:MaptorIcon Kind="CloseDialog" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                 <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                            Text="{Binding [common_cancel], Source={StaticResource Localization}}"/>
             </StackPanel>

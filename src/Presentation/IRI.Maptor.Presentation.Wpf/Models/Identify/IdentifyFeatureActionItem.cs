@@ -1,4 +1,5 @@
 using System;
+using IRI.Maptor.Presentation.Wpf.Controls;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -41,9 +42,11 @@ public class IdentifyFeatureActionItem : Notifier
 
     public Feature<Point> Feature { get; }
 
-    public string? PathMarkup => Action.PathMarkup;
+    public MaptorIconKind IconKind => Action.IconKind;
 
-    public bool HasIcon => !string.IsNullOrEmpty(Action.PathMarkup);
+    public string? PathMarkup => IconKind == MaptorIconKind.None ? Action.PathMarkup : null;
+
+    public bool HasIcon => IconKind != MaptorIconKind.None || !string.IsNullOrEmpty(Action.PathMarkup);
 
     public ICommand Command { get; }
 

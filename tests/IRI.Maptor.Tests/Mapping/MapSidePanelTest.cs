@@ -10,7 +10,6 @@ using IRI.Maptor.Presentation.Wpf.Controls;
 using IRI.Maptor.Presentation.Wpf.Helpers;
 using IRI.Maptor.Tests.Common;
 
-using MahApps.Metro.IconPacks;
 
 namespace IRI.Maptor.Tests.Mapping;
 
@@ -28,15 +27,15 @@ public class MapSidePanelTest
         {
             var panel = BuildPanel(out _);
 
-            var icon = Assert.IsType<PackIconMaterial>(panel.FindName("headerIcon"));
-            Assert.Equal(Visibility.Collapsed, icon.Visibility);
+            var solid = Assert.IsType<MaptorIcon>(panel.FindName("solidHeaderIcon"));
+            Assert.Equal(Visibility.Collapsed, solid.Visibility);
+            panel.SolidIcon = MaptorIconKind.SpanAnalysis;
+            Assert.Equal(MaptorIconKind.SpanAnalysis, solid.Kind);
+            Assert.Equal(Visibility.Visible, solid.Visibility);
 
-            panel.IconKind = PackIconMaterialKind.TransmissionTower;
-            Assert.Equal(Visibility.Visible, icon.Visibility);
-            Assert.Equal(PackIconMaterialKind.TransmissionTower, icon.Kind);
+            panel.SolidIcon = MaptorIconKind.None;
+            Assert.Equal(Visibility.Collapsed, solid.Visibility);
 
-            panel.IconKind = PackIconMaterialKind.None;
-            Assert.Equal(Visibility.Collapsed, icon.Visibility);
         });
     }
 

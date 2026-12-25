@@ -1,9 +1,9 @@
 ﻿<mahApp:MetroWindow x:Class="IRI.Maptor.Presentation.Wpf.Controls.Dialogs.CsvTsvOpenDialogView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
     xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
-    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
     xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
     xmlns:dialogs="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.Dialogs"
     xmlns:maptorEnums="clr-namespace:IRI.Maptor.Core.Common.Enums;assembly=IRI.Maptor.Core.Common"
@@ -46,7 +46,7 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <iconPacks:PackIconMaterial Kind="File" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="DataFile" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBox Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.TextBox.Normal.En}"
                          mahApp:TextBoxHelper.Watermark="{Binding [common_fileWatermark], Source={StaticResource Localization}}"
                          Text="{Binding FilePath, Mode=OneWay}" IsReadOnly="True"/>
@@ -55,7 +55,7 @@
                         AutomationProperties.Name="{Binding [common_browse], Source={StaticResource Localization}}"
                         Command="{Binding BrowseCommand}"
                         Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}">
-                    <iconPacks:PackIconMaterial Kind="FileSearchOutline"/>
+                    <solid:MaptorIcon Kind="BrowseForFile"/>
                 </Button>
                 <Button Grid.Column="3"
                          ToolTip="{Binding [common_removeFile], Source={StaticResource Localization}}"
@@ -63,7 +63,7 @@
                          Command="{Binding RemoveFileCommand}"
                          Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
                          >
-                    <iconPacks:PackIconMaterial Kind="FileRemoveOutline"/>
+                    <solid:MaptorIcon Kind="RemoveFile"/>
                 </Button>
 
             </Grid>
@@ -79,7 +79,7 @@
                     <ColumnDefinition Width="32"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <iconPacks:PackIconPhosphorIcons Kind="FileText" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="TextFile" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="4">
                     <RadioButton Content="{Binding [dialog_csvTsvOpen_formatCsv], Source={StaticResource Localization}}"
                                  IsChecked="{Binding IsCsv, Mode=TwoWay}"
@@ -88,28 +88,26 @@
                                  IsChecked="{Binding IsCsv, Mode=TwoWay, Converter={StaticResource notConverter}}"
                                  Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form.Latin}" />
                 </StackPanel>
-                <iconPacks:PackIconPhosphorIcons Kind="ShapesLight" Grid.Column="3" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"
+                <solid:MaptorIcon Kind="GeometryType" Grid.Column="3" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"
                                                  ToolTip="{Binding [dialog_csvTsvOpen_geometryType],Source={StaticResource Localization}}"/>
                 <StackPanel Grid.Column="4" Orientation="Horizontal" >
                     <RadioButton GroupName="T" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}"
                                 IsChecked="{Binding SelectedGeometryMode, Converter={StaticResource enumToBoolConverter}, ConverterParameter={x:Static maptorEnums:GeometryType.Polygon}}"
                                 ToolTip="{Binding [common_geometryType_polygon], Source={StaticResource Localization}}"
                                 AutomationProperties.Name="{Binding [common_geometryType_polygon], Source={StaticResource Localization}}">
-                        <iconPacks:PackIconPhosphorIcons Kind="Polygon"/>
+                        <solid:MaptorIcon Kind="PolygonData"/>
                     </RadioButton>
                     <RadioButton GroupName="T" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}"
                                  IsChecked="{Binding SelectedGeometryMode, Converter={StaticResource enumToBoolConverter}, ConverterParameter={x:Static maptorEnums:GeometryType.LineString}}"
                                  ToolTip="{Binding [common_geometryType_polyline], Source={StaticResource Localization}}"
                                  AutomationProperties.Name="{Binding [common_geometryType_polyline], Source={StaticResource Localization}}">
-                        <iconPacks:PackIconPhosphorIcons Kind="LineSegments"/>
+                        <solid:MaptorIcon Kind="PolylineData"/>
                     </RadioButton>
                     <RadioButton GroupName="T" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat}"
                                  IsChecked="{Binding SelectedGeometryMode, Converter={StaticResource enumToBoolConverter}, ConverterParameter={x:Static maptorEnums:GeometryType.Point}}"
                                  ToolTip="{Binding [common_geometryType_point], Source={StaticResource Localization}}"
                                  AutomationProperties.Name="{Binding [common_geometryType_point], Source={StaticResource Localization}}">
-                        <Viewbox>
-                            <iconPacks:PackIconPhosphorIcons Kind="DotOutlineThin" Margin="20" Padding="0"/>
-                        </Viewbox>
+                        <solid:MaptorIcon Kind="PointData"/>
                     </RadioButton>
                 </StackPanel>
             </Grid>
@@ -122,7 +120,7 @@
                     <ColumnDefinition Width="32"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <iconPacks:PackIconPhosphorIcons Kind="Globe" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="SpatialReference" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <ComboBox Grid.Column="1"
                           ItemsSource="{Binding AvailableSrsOptions}"
                           DisplayMemberPath="DisplayName"
@@ -141,7 +139,7 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <iconPacks:PackIconPhosphorIcons Kind="MapTrifoldFill" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="UtmZone" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <mahApp:NumericUpDown Grid.Column="1" Minimum="1" Maximum="60"
                                         mahApp:ControlsHelper.CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}"
                                         Value="{Binding UtmZone, Mode=TwoWay}"
@@ -173,7 +171,7 @@
         <!-- Options: X,Y vs Y,X -->
         <Border Grid.Row="4" Style="{StaticResource IRI.Maptor.Styles.Border.Card}">
             <StackPanel Orientation="Horizontal">
-                <iconPacks:PackIconPhosphorIcons Kind="ListNumbers" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="CoordinateOrder" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBlock Text="{Binding [common_xyOrder], Source={StaticResource Localization}}"
                             VerticalAlignment="Center" Margin="8,0,0,0" FontWeight="Bold"/>
                 <CheckBox Content="{Binding [common_eastingFirst], Source={StaticResource Localization}}"
@@ -216,12 +214,12 @@
         </TextBlock>
 
         <!-- Buttons -->
-        <dialogs:DialogFooterView Grid.Row="7"
+        <dialogs:DialogFooterView SecondaryIcon="CloseDialog" Grid.Row="7"
                                   StatusText="{Binding ValidationMessage}"
                                   SecondaryText="{Binding [common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CancelCommand}"
                                   PrimaryText="{Binding [common_open], Source={StaticResource Localization}}"
-                                  PrimaryIconKind="FolderOpen"
+                                  PrimaryIcon="OpenData"
                                   PrimaryCommand="{Binding OpenCommand}"/>
     </Grid>
 </mahApp:MetroWindow>

@@ -4,7 +4,6 @@
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:converters="clr-namespace:IRI.Maptor.Presentation.Wpf.Converters"
@@ -19,7 +18,7 @@
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.All.xaml"/>
                 <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/IRI.Maptor.Fonts.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-            <Style TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+            <Style TargetType="maptor:MaptorIcon" BasedOn="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
 
             <converters:DistanceAzimuthConverter x:Key="distanceAzimuthConverter"/>
             <converters:LocalizedFormatConverter x:Key="localizedFormatConverter"/>
@@ -57,7 +56,7 @@
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="dot" CornerRadius="8" Background="{DynamicResource MahApps.Brushes.Accent}"
                                     BorderBrush="{DynamicResource MahApps.Brushes.ThemeBackground}" BorderThickness="1">
-                                <iconPacks:PackIconMaterial Kind="Plus" Width="8" Height="8" Margin="0"
+                                <maptor:MaptorIcon Kind="AddPointOrFeature" Width="8" Height="8" Margin="0"
                                                             HorizontalAlignment="Center" VerticalAlignment="Center"
                                                             Foreground="{DynamicResource MahApps.Brushes.IdealForeground}"/>
                             </Border>
@@ -176,7 +175,7 @@
                                            FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Caption}"
                                            Foreground="{DynamicResource MahApps.Brushes.Gray3}"
                                            Text="{Binding PointCount, Converter={StaticResource localizedNumberConverter}}"/>
-                                <iconPacks:PackIconMaterial x:Name="invalidMark" DockPanel.Dock="Right" Kind="AlertCircleOutline"
+                                <maptor:MaptorIcon x:Name="invalidMark" DockPanel.Dock="Right" Kind="NeedsAttention"
                                                             Width="12" Height="12" VerticalAlignment="Center" Margin="6,0,0,0"
                                                             Foreground="{DynamicResource IRI.Maptor.Brushes.Invalid}"
                                                             ToolTip="{Binding [geometryDetails_parts_invalid], Source={StaticResource Localization}}"
@@ -192,7 +191,7 @@
                                         VerticalAlignment="Center" Margin="0,0,6,0"
                                         Background="{Binding PieceBrushKey, Converter={StaticResource resourceKeyToBrushConverter}}"
                                         Visibility="{Binding IsPiece, Converter={StaticResource boolToVisibilityConverter}}"/>
-                                <iconPacks:PackIconMaterial x:Name="kindIcon" Kind="VectorPolyline"
+                                <maptor:MaptorIcon x:Name="kindIcon" Kind="PolylineFeature"
                                                             Width="12" Height="12" VerticalAlignment="Center" Margin="0,0,6,0"
                                                             Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
                                 <TextBlock x:Name="title" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
@@ -207,7 +206,7 @@
                             </DockPanel>
                             <DataTemplate.Triggers>
                                 <DataTrigger Binding="{Binding Kind}" Value="Polygon">
-                                    <Setter TargetName="kindIcon" Property="Kind" Value="VectorPolygon"/>
+                                    <Setter TargetName="kindIcon" Property="Kind" Value="PolygonFeature"/>
                                     <Setter TargetName="title" Property="FontWeight" Value="SemiBold"/>
                                     <Setter TargetName="title" Property="Text">
                                         <Setter.Value>
@@ -218,11 +217,11 @@
                                     </Setter>
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding Kind}" Value="OuterRing">
-                                    <Setter TargetName="kindIcon" Property="Kind" Value="VectorSquare"/>
+                                    <Setter TargetName="kindIcon" Property="Kind" Value="Rectangle"/>
                                     <Setter TargetName="title" Property="Text" Value="{Binding [geometryDetails_tree_outerRing], Source={StaticResource Localization}}"/>
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding Kind}" Value="Hole">
-                                    <Setter TargetName="kindIcon" Property="Kind" Value="CircleOutline"/>
+                                    <Setter TargetName="kindIcon" Property="Kind" Value="Circle"/>
                                     <Setter TargetName="title" Property="Text">
                                         <Setter.Value>
                                             <MultiBinding Converter="{StaticResource localizedFormatConverter}" ConverterParameter="geometryDetails_tree_hole">
@@ -490,13 +489,13 @@
                     AutomationProperties.Name="{Binding [geometryDetails_polygon_add], Source={StaticResource Localization}}"
                     Visibility="{Binding IsRingBase, Converter={StaticResource boolToVisibilityConverter}}"
                     Command="{Binding AddPolygonCommand}">
-                <iconPacks:PackIconMaterial Kind="ShapePolygonPlus"/>
+                <maptor:MaptorIcon Kind="DrawPolygon"/>
             </Button>
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     ToolTip="{Binding [mapPanel_currentPart_add], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [mapPanel_currentPart_add], Source={StaticResource Localization}}"
                     Command="{Binding AddPartCommand}">
-                <iconPacks:PackIconMaterial Kind="VectorSquarePlus"/>
+                <maptor:MaptorIcon Kind="AddNewPart"/>
             </Button>
             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
             <Button Command="{Binding ZoomToSelectedPartNodeCommand}">
@@ -512,7 +511,7 @@
                         </Style.Triggers>
                     </Style>
                 </Button.Style>
-                <iconPacks:PackIconMaterial Kind="MagnifyExpand"/>
+                <maptor:MaptorIcon Kind="FullExtent"/>
             </Button>
             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
             <Button Command="{Binding DeleteSelectedPartNodeCommand}">
@@ -528,7 +527,7 @@
                         </Style.Triggers>
                     </Style>
                 </Button.Style>
-                <iconPacks:PackIconMaterial Kind="TrashCanOutline"/>
+                <maptor:MaptorIcon Kind="Delete"/>
             </Button>
             <!--the selected part of a line: make it a feature of its own; or, when it is a new feature already,
                 keep the ID here | put it back into the feature that keeps the ID-->
@@ -551,7 +550,7 @@
             <ToggleButton x:Name="toolsToggle" Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat.Compact}"
                           ToolTip="{Binding [geometryDetails_tools], Source={StaticResource Localization}}"
                           AutomationProperties.Name="{Binding [geometryDetails_tools], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Kind="DotsVertical"/>
+                <maptor:MaptorIcon Kind="MoreOptions"/>
             </ToggleButton>
             <Popup x:Name="toolsPopup" IsOpen="{Binding IsChecked, ElementName=toolsToggle}"
                    PlacementTarget="{Binding ElementName=toolsToggle}" Placement="Top"
@@ -567,19 +566,19 @@
 
                         <Button Style="{StaticResource toolRowButton}" Command="{Binding ReverseCommand}">
                             <StackPanel Orientation="Horizontal">
-                                <iconPacks:PackIconMaterial Kind="SwapHorizontal" Width="14" Height="14" Margin="0,0,8,0" Style="{x:Null}" VerticalAlignment="Center"/>
+                                <maptor:MaptorIcon Kind="ReverseDirection" Width="14" Height="14" Margin="0,0,8,0" Style="{x:Null}" VerticalAlignment="Center"/>
                                 <TextBlock Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_reverse], Source={StaticResource Localization}}"/>
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource toolRowButton}" Command="{Binding SetFirstPointCommand}">
                             <StackPanel Orientation="Horizontal">
-                                <iconPacks:PackIconMaterial Kind="RayStartArrow" Width="14" Height="14" Margin="0,0,8,0" Style="{x:Null}" VerticalAlignment="Center"/>
+                                <maptor:MaptorIcon Kind="SetFirstPoint" Width="14" Height="14" Margin="0,0,8,0" Style="{x:Null}" VerticalAlignment="Center"/>
                                 <TextBlock Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_setFirstPoint], Source={StaticResource Localization}}" TextWrapping="Wrap" MaxWidth="200"/>
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource toolRowButton}" Command="{Binding RemoveRepeatedPointsCommand}">
                             <StackPanel Orientation="Horizontal">
-                                <iconPacks:PackIconMaterial Kind="LayersRemove" Width="14" Height="14" Margin="0,0,8,0" Style="{x:Null}" VerticalAlignment="Center"/>
+                                <maptor:MaptorIcon Kind="RemoveRepeatedPoints" Width="14" Height="14" Margin="0,0,8,0" Style="{x:Null}" VerticalAlignment="Center"/>
                                 <TextBlock Style="{StaticResource toolLabel}" Text="{Binding [geometryDetails_tools_removeRepeated], Source={StaticResource Localization}}"/>
                             </StackPanel>
                         </Button>
@@ -653,43 +652,33 @@
                     Command="{Binding UndoCommand}"
                     ToolTip="{Binding [geometryDetails_undo], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [geometryDetails_undo], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Kind="Undo"/>
+                <maptor:MaptorIcon Kind="Undo"/>
             </Button>
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding RedoCommand}"
                     ToolTip="{Binding [geometryDetails_redo], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [geometryDetails_redo], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Kind="Redo"/>
+                <maptor:MaptorIcon Kind="Redo"/>
             </Button>
             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
 
             <ToggleButton Style="{StaticResource IRI.Maptor.Styles.ToggleButton.CircleLight.Flat.Compact}" 
                          IsChecked="{Binding IsEditable, Mode=TwoWay}"
                          ToolTip="{Binding [geometryDetails_currentPoint_edit], Source={StaticResource Localization}}" Visibility="Collapsed" >
-                <iconPacks:PackIconMaterial Kind="Pencil"/>
+                <maptor:MaptorIcon Kind="Edit"/>
             </ToggleButton>
 
-            <!--<Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleDark.Flat}" 
-                    Command="{Binding InsertPointBeforeSelectedCommand}"
-                    ToolTip="{Binding [geometryDetails_currentPoint_insert], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Kind="ListAdd"/>
-            </Button>-->
-            <!--<Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleDark.Flat}" 
-                    Command="{Binding AddPointCommand}"
-                    ToolTip="{Binding [geometryDetails_currentPoint_add], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Kind="Add"/>
-            </Button>-->
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                       Command="{Binding GoToFirstPointCommand}"
                       ToolTip="{Binding [geometryDetails_currentPoint_goToFirstPoint], Source={StaticResource Localization}}"
                       AutomationProperties.Name="{Binding [geometryDetails_currentPoint_goToFirstPoint], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronDoublePrevious}"/>
+                <maptor:MaptorIcon Kind="FirstPage"/>
             </Button>
 
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                       Command="{Binding GoToPreviousPointCommand}"
                       ToolTip="{Binding [geometryDetails_currentPoint_goToPreviousPoint], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronPrevious}"/>
+                <maptor:MaptorIcon Kind="PreviousPage"/>
             </Button>
             <TextBlock VerticalAlignment="Center"
                         TextBlock.TextAlignment="Right" Margin="4,0"
@@ -704,13 +693,13 @@
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
           Command="{Binding GoToNextPointCommand}"
           ToolTip="{Binding [geometryDetails_currentPoint_goToNextPoint], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronNext}"/>
+                <maptor:MaptorIcon Kind="NextPage"/>
             </Button>
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                      Command="{Binding GoToLastPointCommand}"
                      ToolTip="{Binding [geometryDetails_currentPoint_goToLastPoint], Source={StaticResource Localization}}"
                      AutomationProperties.Name="{Binding [geometryDetails_currentPoint_goToLastPoint], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronDoubleNext}"/>
+                <maptor:MaptorIcon Kind="LastPage"/>
             </Button>
 
             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
@@ -719,28 +708,28 @@
                     Command="{Binding ZoomToCurrentPointCommand}"
                     IsEnabled="{Binding SelectedPoint, Converter={StaticResource notNullToBoolConverter}}"
                     ToolTip="{Binding [geometryDetails_currentPoint_zoomToPoint], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Kind="MagnifyExpand"/>
+                <maptor:MaptorIcon Kind="FullExtent"/>
             </Button>
             <!--the key is named "zoom" but its text is "Pan to Point"-->
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding PanToCurrentPointCommand}"
                     IsEnabled="{Binding SelectedPoint, Converter={StaticResource notNullToBoolConverter}}"
                     ToolTip="{Binding [geometryDetails_currentPoint_zoom], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Kind="HandBackRight"/>
+                <maptor:MaptorIcon Kind="Pan"/>
             </Button>
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding CopyCurrentPointCommand}"
                     CommandParameter="{Binding SrsViewModel.SelectedSrsType}"
                     IsEnabled="{Binding SelectedPoint, Converter={StaticResource notNullToBoolConverter}}"
                     ToolTip="{Binding [geometryDetails_currentPoint_copyCoordinate], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Kind="ContentCopy"/>
+                <maptor:MaptorIcon Kind="Copy"/>
             </Button>
             <!--every row, as a table a spreadsheet takes-->
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding CopyRowsCommand}"
                     ToolTip="{Binding [geometryDetails_copyRows], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [geometryDetails_copyRows], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Kind="TableArrowRight"/>
+                <maptor:MaptorIcon Kind="ShowInTable"/>
             </Button>
 
             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
@@ -751,13 +740,13 @@
                     Command="{Binding InsertPointBeforeCommand}"
                     ToolTip="{Binding [geometryDetails_currentPoint_insertBefore], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [geometryDetails_currentPoint_insertBefore], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Kind="TableRowPlusBefore"/>
+                <maptor:MaptorIcon Kind="InsertPointBefore"/>
             </Button>
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat.Compact}"
                     Command="{Binding InsertPointAfterCommand}"
                     ToolTip="{Binding [geometryDetails_currentPoint_insertAfter], Source={StaticResource Localization}}"
                     AutomationProperties.Name="{Binding [geometryDetails_currentPoint_insertAfter], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Kind="TableRowPlusAfter"/>
+                <maptor:MaptorIcon Kind="InsertPointAfter"/>
             </Button>
 
             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"/>
@@ -766,7 +755,7 @@
                     Command="{Binding DeleteCurrentPointCommand}"
                     IsEnabled="{Binding SelectedPoint, Converter={StaticResource notNullToBoolConverter}}"
                     ToolTip="{Binding [geometryDetails_currentPoint_delete], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Kind="TrashCanOutline"/>
+                <maptor:MaptorIcon Kind="Delete"/>
             </Button>
         </StackPanel>
 

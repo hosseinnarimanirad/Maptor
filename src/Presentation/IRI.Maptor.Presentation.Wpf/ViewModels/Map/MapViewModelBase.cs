@@ -1,4 +1,5 @@
 ﻿using System;
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -4831,8 +4832,8 @@ public abstract class MapViewModelBase : ViewModelBase
         var previous = localization["cmd_general_previousExtent"];
         var next = localization["cmd_general_nextExtent"];
 
-        options.LeftSymbol = MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.ArrowLeftBold);
-        options.RightSymbol = MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.ArrowRightBold);
+        options.LeftIcon = MaptorIconKind.PreviousExtent;
+        options.RightIcon = MaptorIconKind.NextExtent;
 
         options.LeftToolTip = localization.IsRightToLeft ? next : previous;
         options.RightToolTip = localization.IsRightToLeft ? previous : next;

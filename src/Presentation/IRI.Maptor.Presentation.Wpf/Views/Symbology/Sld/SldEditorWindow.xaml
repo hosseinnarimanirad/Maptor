@@ -1,13 +1,13 @@
 <maptor:LocalizedMetroWindow x:Class="IRI.Maptor.Presentation.Wpf.Controls.Symbology.Sld.SldEditorWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
         xmlns:sldViews="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.Symbology.Sld"
         xmlns:dialogs="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.Dialogs"
-        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
         xmlns:vm="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.Symbology"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:SldEditorViewModel}"
@@ -59,14 +59,14 @@
                     <!--the whole-style panels first, so they sit next to the title-->
                     <ToggleButton Style="{StaticResource headerToggle}" IsChecked="{Binding IsStylePanelOpen}">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="TagTextOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                            <solid:MaptorIcon Kind="StyleNameAndDescription" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}"
                                        Text="{Binding [sldEditor_style_panel], Source={StaticResource Localization}}"/>
                         </StackPanel>
                     </ToggleButton>
                     <ToggleButton Style="{StaticResource headerToggle}" IsChecked="{Binding IsXmlPanelOpen}">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="CodeTags" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                            <solid:MaptorIcon Kind="EditStyleXml" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}"
                                        Text="{Binding [sldEditor_common_xmlPreview], Source={StaticResource Localization}}"/>
                         </StackPanel>
@@ -76,7 +76,7 @@
                     <Button Style="{StaticResource headerButton}" Command="{Binding ImportSldCommand}"
                             ToolTip="{Binding [sldEditor_common_importTooltip], Source={StaticResource Localization}}">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="FolderOpenOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                            <solid:MaptorIcon Kind="OpenStyle" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}"
                                        Text="{Binding [sldEditor_common_import], Source={StaticResource Localization}}"/>
                         </StackPanel>
@@ -84,7 +84,7 @@
                     <Button Style="{StaticResource headerButton}" Command="{Binding ExportSldCommand}"
                             ToolTip="{Binding [sldEditor_common_exportTooltip], Source={StaticResource Localization}}">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="ContentSaveOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                            <solid:MaptorIcon Kind="SaveStyle" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}"
                                        Text="{Binding [sldEditor_common_export], Source={StaticResource Localization}}"/>
                         </StackPanel>
@@ -94,7 +94,7 @@
                     <Button Style="{StaticResource headerButton}" Command="{Binding ResetToDefaultCommand}"
                             Visibility="{Binding ShowResetOption, Converter={StaticResource boolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="Restore" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent.Small}"/>
+                            <solid:MaptorIcon Kind="ResetStyle" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent.Small}"/>
                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent.Small}"
                                        Text="{Binding [dialog_symbology_resetToDefault], Source={StaticResource Localization}}"/>
                         </StackPanel>
@@ -105,7 +105,7 @@
                                         Title="{Binding [sldEditor_tab_symbology], Source={StaticResource Localization}}"/>
                 </StackPanel>
 
-                <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="PaletteOutline" VerticalAlignment="Center" Margin="0,0,10,0"
+                <solid:MaptorIcon DockPanel.Dock="Left" Kind="EditLayerStyle" VerticalAlignment="Center" Margin="0,0,10,0"
                                             Width="{StaticResource IRI.Maptor.Styles.Size.Icon.Field}"
                                             Height="{StaticResource IRI.Maptor.Styles.Size.Icon.Field}"
                                             Foreground="{DynamicResource MahApps.Brushes.Accent}"/>
@@ -120,15 +120,15 @@
         <sldViews:SldEditorView x:Name="editor" Grid.Row="1"/>
 
         <!--footer: [Apply][Cancel][OK]-->
-        <dialogs:DialogFooterView Grid.Row="2"
+        <dialogs:DialogFooterView SecondaryIcon="CloseDialog" Grid.Row="2"
                                   ShowTertiary="True"
                                   TertiaryText="{Binding [common_apply], Source={StaticResource Localization}}"
-                                  TertiaryIconKind="Check"
+                                  TertiaryIcon="Checked"
                                   TertiaryCommand="{Binding ApplyCommand}"
                                   SecondaryText="{Binding [common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CancelCommand}"
                                   PrimaryText="{Binding [common_ok], Source={StaticResource Localization}}"
-                                  PrimaryIconKind="CheckBold"
+                                  PrimaryIcon="Checked"
                                   PrimaryCommand="{Binding OkCommand}"/>
     </Grid>
 </maptor:LocalizedMetroWindow>

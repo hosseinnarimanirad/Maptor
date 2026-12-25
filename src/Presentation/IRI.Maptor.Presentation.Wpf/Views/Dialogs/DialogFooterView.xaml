@@ -2,7 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
              Name="root">
 
     <UserControl.Resources>
@@ -26,8 +26,7 @@
                     IsEnabled="{Binding IsTertiaryEnabled, ElementName=root}"
                     Visibility="{Binding ShowTertiary, ElementName=root, Converter={StaticResource boolToVisibilityConverter}}">
                 <StackPanel Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="{Binding TertiaryIconKind, ElementName=root}"
-                                                Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                    <solid:MaptorIcon Kind="{Binding TertiaryIcon, ElementName=root}" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                Text="{Binding TertiaryText, ElementName=root}"/>
                 </StackPanel>
@@ -41,8 +40,7 @@
                     IsCancel="{Binding ShowSecondary, ElementName=root}"
                     Visibility="{Binding ShowSecondary, ElementName=root, Converter={StaticResource boolToVisibilityConverter}}">
                 <StackPanel Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="{Binding SecondaryIconKind, ElementName=root}"
-                                                Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                    <solid:MaptorIcon Kind="{Binding SecondaryIcon, ElementName=root}" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                Text="{Binding SecondaryText, ElementName=root}"/>
                 </StackPanel>
@@ -56,8 +54,7 @@
                     IsEnabled="{Binding IsPrimaryEnabled, ElementName=root}"
                     CommandParameter="{Binding PrimaryCommandParameter, ElementName=root}">
                 <StackPanel Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="{Binding PrimaryIconKind, ElementName=root}"
-                                                Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                    <solid:MaptorIcon Kind="{Binding PrimaryIcon, ElementName=root}" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                Text="{Binding PrimaryText, ElementName=root}"/>
                 </StackPanel>

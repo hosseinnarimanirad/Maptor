@@ -10,7 +10,7 @@ using IRI.Maptor.Core.Satellite.Passes;
 using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Wpf.ViewModels;
-using MahApps.Metro.IconPacks;
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 using Point = IRI.Maptor.Core.Common.Primitives.Point;
 
 namespace IRI.Maptor.Samples.Wpf.Gallery.Samples.SatellitePosition;
@@ -317,7 +317,7 @@ public partial class SatellitePositionSample
                 ? string.Format(inv, "{0:P0}", pass.CoveredFraction ?? 0).Replace(" ", "")
                 : string.Format(inv, "{0:F0}°", pass.PeakElevation);
 
-            SunIcon = pass.IsDaylight ? PackIconMaterialKind.WhiteBalanceSunny : PackIconMaterialKind.WeatherNight;
+            SunIcon = pass.IsDaylight ? MaptorIconKind.Daylight : MaptorIconKind.Night;
 
             SunText = string.Format(inv, "Sun {0:F0}° at the peak: {1}", pass.SunElevation, pass.IsDaylight ? "daylight" : "dark");
 
@@ -333,7 +333,7 @@ public partial class SatellitePositionSample
         /// <summary>The highest elevation, or the share of the region imaged.</summary>
         public string Value { get; }
 
-        public PackIconMaterialKind SunIcon { get; }
+        public MaptorIconKind SunIcon { get; }
 
         public string SunText { get; }
 

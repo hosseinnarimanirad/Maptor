@@ -14,9 +14,4 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
 
-  <ItemGroup>
-    <!--source of the open / grabbing hand shapes (Phosphor Icons, MIT)-->
-    <PackageReference Include="MahApps.Metro.IconPacks.PhosphorIcons" />
-  </ItemGroup>
-
 </Project>

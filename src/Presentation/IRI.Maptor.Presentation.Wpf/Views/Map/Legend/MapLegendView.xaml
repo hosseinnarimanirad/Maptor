@@ -4,7 +4,7 @@
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"  
             xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
-            xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+            xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
             xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
             xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
             xmlns:sta="clr-namespace:IRI.Maptor.Core.Common.Enums;assembly=IRI.Maptor.Core.Common"
@@ -21,7 +21,7 @@
 
             <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
 
-            <Style TargetType="{x:Type iconPacks:PackIconMaterial}" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+            <Style TargetType="{x:Type solid:MaptorIcon}" BasedOn="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             <Style TargetType="{x:Type Path}" BasedOn="{StaticResource circleButtonPath}"/>
 
             <!--<Style x:Key="filterTextBox" TargetType="{x:Type TextBox}" BasedOn="{StaticResource MahApps.Styles.TextBox}">
@@ -143,7 +143,7 @@
 
             <!--import-layer popup row: one per way in (a file, or pasted text); the format is worked out
                 from the data, so there is no row per format any more. Tag carries the row's
-                PackIconMaterialKind. Content is the caption + a secondary line (importMenuDetail).-->
+                MaptorIconKind. Content is the caption + a secondary line (importMenuDetail).-->
             <Style x:Key="importMenuItem" TargetType="Button">
                 <Setter Property="Background" Value="Transparent"/>
                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
@@ -157,7 +157,7 @@
                         <ControlTemplate TargetType="Button">
                             <Border Background="{TemplateBinding Background}" CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}" Padding="6,5" Margin="0,1">
                                 <DockPanel>
-                                    <iconPacks:PackIconMaterial DockPanel.Dock="Left" VerticalAlignment="Top" Margin="0,2,0,0"
+                                    <solid:MaptorIcon DockPanel.Dock="Left" VerticalAlignment="Top" Margin="0,2,0,0"
                                                                 Width="18" Height="18"
                                                                 Kind="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
                                                                 Foreground="{TemplateBinding Foreground}"/>
@@ -213,7 +213,7 @@
                         <ControlTemplate TargetType="ToggleButton">
                             <Border Background="{TemplateBinding Background}" CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}" Padding="6,3" Margin="0,1">
                                 <DockPanel>
-                                    <iconPacks:PackIconMaterial x:Name="check" DockPanel.Dock="Left" Kind="CheckboxBlankOutline"
+                                    <solid:MaptorIcon x:Name="check" DockPanel.Dock="Left" Kind="LayerTypeExcluded"
                                                                 Width="16" Height="16" Margin="0" VerticalAlignment="Center"
                                                                 Foreground="{TemplateBinding Foreground}"/>
                                     <Border x:Name="chip" DockPanel.Dock="Left" Margin="8,0,0,0" VerticalAlignment="Center"
@@ -227,7 +227,7 @@
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsChecked" Value="True">
-                                    <Setter TargetName="check" Property="Kind" Value="CheckboxMarked"/>
+                                    <Setter TargetName="check" Property="Kind" Value="LayerTypeIncluded"/>
                                 </Trigger>
                                 <Trigger Property="IsChecked" Value="False">
                                     <Setter TargetName="chip" Property="Opacity" Value=".35"/>
@@ -387,7 +387,7 @@
                     IsEnabled="{Binding LegendViewModel.HasActiveFilter, ElementName=root}"
                     ToolTip="{Binding [legend_filter_clear], Source={StaticResource Localization}}"
                     VerticalAlignment="Center" >
-                    <iconPacks:PackIconMaterial Kind="FilterOff"/>
+                    <solid:MaptorIcon Kind="ClearFilters"/>
                 </Button>
                 <!--outline funnel while nothing is hidden; filled accent funnel on an accent tint while the
                     layer-type filter hides layers (the open/hover states of the template still win)-->
@@ -404,18 +404,18 @@
                             </Style.Triggers>
                         </Style>
                     </ToggleButton.Style>
-                    <iconPacks:PackIconMaterial>
-                        <iconPacks:PackIconMaterial.Style>
-                            <Style TargetType="iconPacks:PackIconMaterial" BasedOn="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}">
-                                <Setter Property="Kind" Value="FilterOutline"/>
+                    <solid:MaptorIcon>
+                        <solid:MaptorIcon.Style>
+                            <Style TargetType="solid:MaptorIcon" BasedOn="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}">
+                                <Setter Property="Kind" Value="FilterByLayerType"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding LegendViewModel.IsDataSourceKindFilterActive, ElementName=root}" Value="True">
-                                        <Setter Property="Kind" Value="Filter"/>
+                                        <Setter Property="Kind" Value="LayerFilterActive"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </iconPacks:PackIconMaterial.Style>
-                    </iconPacks:PackIconMaterial>
+                        </solid:MaptorIcon.Style>
+                    </solid:MaptorIcon>
                 </ToggleButton>
                 <!--number of layer types that have layers but are filtered out; only shown while > 0.
                     Not hit-testable: it sits over the button and must not swallow its clicks.-->
@@ -497,7 +497,7 @@
                               Style="{StaticResource IRI.Maptor.Styles.ToggleButton.PanelGhost}"
                               VerticalAlignment="Center" Margin="0"
                               ToolTip="{Binding [cmd_legend_importLayer], Source={StaticResource Localization}}">
-                    <iconPacks:PackIconMaterial Kind="LayersPlus"/>
+                    <solid:MaptorIcon Kind="ImportLayer"/>
                 </ToggleButton>
                 <!--IsOpen="{Binding IsChecked, ElementName=importLayerToggle}"-->
                 <Popup IsOpen="{Binding IsChecked, ElementName=importLayerToggle}"
@@ -515,7 +515,7 @@
                         </Border.Effect>
                         <!--three ways in, as in the ribbon: a file of any supported format, pasted text, or a file geodatabase (a folder)-->
                         <StackPanel>
-                            <Button Style="{StaticResource importMenuItem}" Tag="{x:Static iconPacks:PackIconMaterialKind.FilePlusOutline}"
+                            <Button Style="{StaticResource importMenuItem}" Tag="{x:Static solid:MaptorIconKind.AddData}"
                                     Command="{Binding AddDataFromFileCommand}"
                                     AutomationProperties.Name="{Binding [cmd_legend_addData], Source={StaticResource Localization}}">
                                 <StackPanel>
@@ -523,7 +523,7 @@
                                     <TextBlock Style="{StaticResource importMenuDetail}" Text="SHP  KML  KMZ  GPX  GPKG  DXF  GeoJSON  TopoJSON  Esri JSON  CSV  TSV"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource importMenuItem}" Tag="{x:Static iconPacks:PackIconMaterialKind.ContentPaste}"
+                            <Button Style="{StaticResource importMenuItem}" Tag="{x:Static solid:MaptorIconKind.PasteData}"
                                     Command="{Binding PasteDataCommand}"
                                     AutomationProperties.Name="{Binding [cmd_legend_pasteData], Source={StaticResource Localization}}">
                                 <StackPanel>
@@ -531,7 +531,7 @@
                                     <TextBlock Style="{StaticResource importMenuDetail}" Text="GeoJSON  TopoJSON  Esri JSON  KML  CSV  TSV"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource importMenuItem}" Tag="{x:Static iconPacks:PackIconMaterialKind.FolderOpenOutline}"
+                            <Button Style="{StaticResource importMenuItem}" Tag="{x:Static solid:MaptorIconKind.AddGeodatabase}"
                                     Command="{Binding AddFileGeodatabaseCommand}"
                                     AutomationProperties.Name="{Binding [cmd_legend_addFileGdb], Source={StaticResource Localization}}">
                                 <StackPanel>
@@ -591,20 +591,13 @@
                                                             <ControlTemplate TargetType="ToggleButton">
                                                                 <Grid Width="16" Height="16" Background="Transparent" Cursor="Hand">
                                                                     <Viewbox Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                                                        <Path Fill="{DynamicResource MahApps.Brushes.Accent}" Name="ExpandPath">
-                                                                            <Path.Data>
-                                                                                <PathGeometry Figures="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
-                                                                            </Path.Data>
-                                                                            <Path.RenderTransform>
-                                                                                <!--<RotateTransform Angle="135" CenterX="3" CenterY="3" />-->
-                                                                                <RotateTransform Angle="0" CenterX="0" CenterY="0" />
-                                                                            </Path.RenderTransform>
-                                                                        </Path>
+                                                                        <solid:MaptorIcon Kind="ExpandLegendGroup" Width="24" Height="24"
+                                                                                       Foreground="{DynamicResource MahApps.Brushes.Accent}" Name="ExpandPath"/>
                                                                     </Viewbox>
                                                                 </Grid>
                                                                 <ControlTemplate.Triggers>
                                                                     <Trigger Property="UIElement.IsMouseOver" Value="True">
-                                                                        <Setter TargetName="ExpandPath" Property="Shape.Stroke" Value="{DynamicResource MahApps.Brushes.Highlight}" />
+                                                                        <Setter TargetName="ExpandPath" Property="Foreground" Value="{DynamicResource MahApps.Brushes.Highlight}" />
                                                                         <!--<Setter TargetName="ExpandPath" Property="Shape.Fill" Value="#00FFFFFF" />-->
                                                                     </Trigger>
                                                                     <Trigger Property="ToggleButton.IsChecked" Value="True">
@@ -614,7 +607,7 @@
                                                                             </Setter.Value>
                                                                         </Setter>
                                                                         <!--<Setter TargetName="ExpandPath" Property="Shape.Fill" Value="#FF595959" />-->
-                                                                        <!--<Setter TargetName="ExpandPath" Property="Shape.Stroke" Value="#FF262626" />-->
+                                                                        <!--<Setter TargetName="ExpandPath" Property="Foreground" Value="#FF262626" />-->
                                                                     </Trigger>
                                                                 </ControlTemplate.Triggers>
                                                             </ControlTemplate>

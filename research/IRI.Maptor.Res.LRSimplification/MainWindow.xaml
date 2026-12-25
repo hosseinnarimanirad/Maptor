@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+        xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
         xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Wpf.Localization;assembly=IRI.Maptor.Presentation.Wpf"
         xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls" 
         xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"    
@@ -82,7 +82,7 @@
 
                         <Button Grid.Row="0" Grid.Column="0" Command="{Binding OpenCommand}" Padding="8,2" ToolTip="Open one polyline or polygon (GeoJSON, WGS 84)">
                             <StackPanel Orientation="Horizontal">
-                                <iconPacks:PackIconMaterial Kind="FolderOpenOutline" Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <solid:MaptorIcon Kind="OpenData" Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                 <TextBlock Text="Open feature" Margin="0"/>
                             </StackPanel>
                         </Button>
@@ -102,7 +102,7 @@
                         <Button Grid.Row="2" Grid.ColumnSpan="2" Command="{Binding RunCommand}" HorizontalAlignment="Stretch" Padding="8,4"
                                 ToolTip="LRS (no threshold) and RDP, BOPW, NOPW, CTR, RW with a 1-px tolerance at the chosen LoD">
                             <StackPanel Orientation="Horizontal">
-                                <iconPacks:PackIconMaterial Kind="Play" Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <solid:MaptorIcon Kind="Play" Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                 <TextBlock Text="Simplify with LRS and the five baselines" Margin="0" FontWeight="SemiBold"/>
                             </StackPanel>
                         </Button>
@@ -199,7 +199,7 @@
                         <!--<TextBlock Grid.Row="4" Text="Model Features"/>-->
                         <maptor:MultiSelectItem Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Title="{Binding [lr_training_modelFeatures], Source={StaticResource Localization}}"
                                                         IsMultiSelectEnabled="True" DataContext="{Binding SelectedFeatures}"
-                                                        PathSize="10" PathKind="Plus" FlowDirection="LeftToRight"/>
+                                                        PathSize="10" PathKind="AddItem" FlowDirection="LeftToRight"/>
                         <TextBlock Grid.Row="5" Text="{Binding [lr_training_parameters], Source={StaticResource Localization}}" />
                         <TextBox Grid.Row="5" Grid.Column="1"  IsReadOnly="True" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
                                  Text="{Binding CurrentItem.CurrentLRParameters, Mode=OneWay}" TextWrapping="Wrap" MinHeight="105" Margin="4"/>
@@ -263,7 +263,7 @@
                             <ColumnDefinition Width="32"/>
                             <ColumnDefinition/>
                         </Grid.ColumnDefinitions>
-                        <iconPacks:PackIconMaterial Kind="Translate" Width="24" Foreground="Gray" Margin="4" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        <solid:MaptorIcon Kind="Language" Width="24" Height="24" Foreground="Gray" Margin="4" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                         <ComboBox Grid.Column="1"                                   
                                   ItemsSource="{Binding LanguageSelector.AvailableLanguages}"
                                   SelectedValue="{Binding LanguageSelector.SelectedLanguage, Mode=TwoWay}"

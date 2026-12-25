@@ -102,9 +102,9 @@ public class ApplicationPresenter : MapViewModelBase
                 this.AddDrawingItem(simplified, $"{layer.LayerName} simplified by logistic-{this.LogisticGeometrySimplification.Title}-{this.NearestGoogleZoomLevel}");
             });
 
-            var markup = new MahApps.Metro.IconPacks.PackIconMaterial() { Kind = MahApps.Metro.IconPacks.PackIconMaterialKind.Flash }.Data;
+            var icon = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind.SimplifyGeometry;
 
-            return LegendCommand.Create(layer, action, markup, "ساده‌سازی لجستیک");
+            return LegendCommand.Create(layer, action, icon, "ساده‌سازی لجستیک");
         });
 
 
@@ -121,9 +121,9 @@ public class ApplicationPresenter : MapViewModelBase
                 this.AddDrawingItem(simplified, $"{layer.LayerName} simplified by LRSv4-{this.NearestGoogleZoomLevel}", VisualParameters.GetStroke("#DE36A1"));
             });
 
-            var markup = new MahApps.Metro.IconPacks.PackIconMaterial() { Kind = MahApps.Metro.IconPacks.PackIconMaterialKind.Flash }.Data;
+            var icon = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind.SimplifyGeometry;
 
-            return LegendCommand.Create(layer, action, markup, "LRSv4");
+            return LegendCommand.Create(layer, action, icon, "LRSv4");
         });
 
 
@@ -145,9 +145,9 @@ public class ApplicationPresenter : MapViewModelBase
 
             });
 
-            var markup = new MahApps.Metro.IconPacks.PackIconMaterial() { Kind = MahApps.Metro.IconPacks.PackIconMaterialKind.Flash}.Data;
+            var icon = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind.SimplifyGeometry;
 
-            return LegendCommand.Create(layer, action, markup, "LRSv7");
+            return LegendCommand.Create(layer, action, icon, "LRSv7");
         });
 
 
@@ -201,9 +201,9 @@ public class ApplicationPresenter : MapViewModelBase
 
             });
 
-            var markup = new MahApps.Metro.IconPacks.PackIconMaterial() { Kind = MahApps.Metro.IconPacks.PackIconMaterialKind.Flash }.Data;
+            var icon = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind.SimplifyGeometry;
 
-            return LegendCommand.Create(layer, action, markup, "ALL");
+            return LegendCommand.Create(layer, action, icon, "ALL");
         });
 
         this.DrawingItemCommands.Add(layer =>
@@ -233,9 +233,9 @@ public class ApplicationPresenter : MapViewModelBase
                 //await ExportMapAsPngAsync(null, mapBoundingBox);
             });
 
-            var markup = new MahApps.Metro.IconPacks.PackIconMaterial() { Kind = MahApps.Metro.IconPacks.PackIconMaterialKind.Printer }.Data;
+            var icon = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind.PrintCurrentView;
 
-            return LegendCommand.Create(layer, action, markup, "Print 128");
+            return LegendCommand.Create(layer, action, icon, "Print 128");
         });
     }
 

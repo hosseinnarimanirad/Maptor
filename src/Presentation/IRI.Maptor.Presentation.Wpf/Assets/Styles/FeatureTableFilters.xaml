@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+                    xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                     xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
                     xmlns:filters="clr-namespace:IRI.Maptor.Presentation.Wpf.Models.Filters"
                     xmlns:converters="clr-namespace:IRI.Maptor.Presentation.Wpf.Converters"
@@ -39,20 +39,20 @@
                               Template="{StaticResource IRI.Maptor.Templates.ToggleButton.FeatureTableFilter}"
                               IsChecked="{Binding IsPopupOpen, Mode=TwoWay}"
                               ToolTip="{Binding [featureTable_filter_filter], Source={x:Static localization:LocalizationManager.Instance}}">
-                    <iconPacks:PackIconMaterial Width="10" Height="10">
-                        <iconPacks:PackIconMaterial.Style>
-                            <Style TargetType="iconPacks:PackIconMaterial">
-                                <Setter Property="Kind" Value="FilterOutline"/>
+                    <solid:MaptorIcon Width="10" Height="10">
+                        <solid:MaptorIcon.Style>
+                            <Style TargetType="solid:MaptorIcon">
+                                <Setter Property="Kind" Value="ColumnFilter"/>
                                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray4}"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding IsActive}" Value="True">
-                                        <Setter Property="Kind" Value="Filter"/>
+                                        <Setter Property="Kind" Value="FilterColumn"/>
                                         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </iconPacks:PackIconMaterial.Style>
-                    </iconPacks:PackIconMaterial>
+                        </solid:MaptorIcon.Style>
+                    </solid:MaptorIcon>
                 </ToggleButton>
                 <Popup IsOpen="{Binding IsChecked, ElementName=filterToggle}"
                        PlacementTarget="{Binding ElementName=filterToggle}"
@@ -67,25 +67,25 @@
                     </Border>
                 </Popup>
             </Grid>
-            <iconPacks:PackIconMaterial DockPanel.Dock="Right" Width="10" Height="10"
+            <solid:MaptorIcon DockPanel.Dock="Right" Width="10" Height="10"
                                         VerticalAlignment="Center" Margin="2,0">
-                <iconPacks:PackIconMaterial.Style>
-                    <Style TargetType="iconPacks:PackIconMaterial">
+                <solid:MaptorIcon.Style>
+                    <Style TargetType="solid:MaptorIcon">
                         <Setter Property="Visibility" Value="Collapsed"/>
                         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding IsSortedAscending}" Value="True">
                                 <Setter Property="Visibility" Value="Visible"/>
-                                <Setter Property="Kind" Value="MenuUp"/>
+                                <Setter Property="Kind" Value="SortedAscending"/>
                             </DataTrigger>
                             <DataTrigger Binding="{Binding IsSortedDescending}" Value="True">
                                 <Setter Property="Visibility" Value="Visible"/>
-                                <Setter Property="Kind" Value="MenuDown"/>
+                                <Setter Property="Kind" Value="SortedDescending"/>
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
-                </iconPacks:PackIconMaterial.Style>
-            </iconPacks:PackIconMaterial>
+                </solid:MaptorIcon.Style>
+            </solid:MaptorIcon>
             <Border Background="Transparent" Cursor="Hand"
                     ToolTip="{Binding [featureTable_sort_toggle], Source={x:Static localization:LocalizationManager.Instance}}">
                 <Border.InputBindings>
@@ -108,17 +108,17 @@
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
                         Command="{Binding SelectAllCommand}"
                         ToolTip="{Binding [featureTable_filter_selectAllValues], Source={x:Static localization:LocalizationManager.Instance}}">
-                    <iconPacks:PackIconMaterial Kind="SelectAll" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                    <solid:MaptorIcon Kind="SelectAll" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                 </Button>
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
                         Command="{Binding ClearAllCommand}"
                         ToolTip="{Binding [featureTable_filter_clearAllValues], Source={x:Static localization:LocalizationManager.Instance}}">
-                    <iconPacks:PackIconMaterial Kind="SelectionRemove" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                    <solid:MaptorIcon Kind="DeselectAll" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                 </Button>
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}"
                         Command="{Binding ClearCommand}"
                         ToolTip="{Binding [featureTable_filter_clear], Source={x:Static localization:LocalizationManager.Instance}}">
-                    <iconPacks:PackIconMaterial Kind="FilterOff" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                    <solid:MaptorIcon Kind="ClearFilter" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                 </Button>
             </StackPanel>
             <Separator/>
@@ -175,7 +175,7 @@
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" HorizontalAlignment="Center"
                     Command="{Binding ClearCommand}"
                     ToolTip="{Binding [featureTable_filter_clear], Source={x:Static localization:LocalizationManager.Instance}}">
-                <iconPacks:PackIconMaterial Kind="FilterOff" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                <solid:MaptorIcon Kind="ClearFilter" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
         </StackPanel>
     </DataTemplate>
@@ -192,7 +192,7 @@
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" HorizontalAlignment="Center"
                     Command="{Binding ClearCommand}"
                     ToolTip="{Binding [featureTable_filter_clear], Source={x:Static localization:LocalizationManager.Instance}}">
-                <iconPacks:PackIconMaterial Kind="FilterOff" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                <solid:MaptorIcon Kind="ClearFilter" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
         </StackPanel>
     </DataTemplate>

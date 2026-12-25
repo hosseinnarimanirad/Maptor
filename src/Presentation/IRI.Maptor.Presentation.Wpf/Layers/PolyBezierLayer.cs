@@ -1,4 +1,5 @@
 using System;
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 using System.Linq;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -253,9 +254,12 @@ public class PolyBezierLayer : SymbolizableLayer
             leftToolTip: string.Empty,
             middleToolTip: string.Empty,
 
-            rightSymbol: MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.ContentCopy),
-            leftSymbol: MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.Plus),
-            middleSymbol: MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.TrashCanOutline));
+            rightSymbol: null, leftSymbol: null, middleSymbol: null)
+        {
+            RightIcon = MaptorIconKind.CopyCoordinates,
+            LeftIcon = MaptorIconKind.AddPoint,
+            MiddleIcon = MaptorIconKind.DeleteVertex,
+        };
 
         presenter.RightCommandAction = i =>
         {
@@ -498,9 +502,11 @@ public class PolyBezierLayer : SymbolizableLayer
             leftToolTip: string.Empty,
             middleToolTip: string.Empty,
 
-            rightSymbol: MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.City),
-            leftSymbol: MapOptionsIcon.FromMaterial(MahApps.Metro.IconPacks.PackIconMaterialKind.CheckBold),
-            middleSymbol: null);
+            rightSymbol: null, leftSymbol: null, middleSymbol: null)
+        {
+            RightIcon = MaptorIconKind.ToggleSymbolsAlongCurve,
+            LeftIcon = MaptorIconKind.FinishDrawingOrEdit,
+        };
 
         presenter.RightCommandAction = i =>
         {

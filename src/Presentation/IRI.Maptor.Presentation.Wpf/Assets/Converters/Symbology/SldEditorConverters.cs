@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Windows.Data;
 using System.Windows.Media;
 
-using MahApps.Metro.IconPacks;
+using IRI.Maptor.Presentation.Wpf.Controls;
 using WellKnownMark = IRI.Maptor.Core.Ogc.SLD.WellKnownMark;
 
 namespace IRI.Maptor.Presentation.Wpf.Converters;
@@ -65,12 +65,12 @@ public class SymbolizerTypeToIconConverter : IValueConverter
     {
         return value as string switch
         {
-            "Point" => PackIconMaterialKind.MapMarkerOutline,
-            "Line" => PackIconMaterialKind.VectorPolyline,
-            "Polygon" => PackIconMaterialKind.FormatColorFill,
-            "Text" => PackIconMaterialKind.FormatText,
-            "Raster" => PackIconMaterialKind.ImageOutline,
-            _ => PackIconMaterialKind.ShapeOutline
+            "Point" => MaptorIconKind.PointSymbol,
+            "Line" => MaptorIconKind.PolylineFeature,
+            "Polygon" => MaptorIconKind.PolygonFill,
+            "Text" => MaptorIconKind.PlainText,
+            "Raster" => MaptorIconKind.RasterSymbol,
+            _ => MaptorIconKind.OtherSymbolType
         };
     }
 

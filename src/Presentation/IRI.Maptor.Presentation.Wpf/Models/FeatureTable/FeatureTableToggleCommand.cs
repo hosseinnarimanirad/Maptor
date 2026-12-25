@@ -1,4 +1,5 @@
-﻿using IRI.Maptor.Presentation.Core;
+﻿using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
+using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Core.Layers;
 
 namespace IRI.Maptor.Presentation.Wpf.Models;
@@ -17,6 +18,8 @@ public class FeatureTableToggleCommand : Notifier, IFeatureTableCommand
         }
     }
 
+    public MaptorIconKind IconKind { get; init; }
+
     private string _pathMarkup;
 
     public string PathMarkup
@@ -28,6 +31,8 @@ public class FeatureTableToggleCommand : Notifier, IFeatureTableCommand
             RaisePropertyChanged();
         }
     }
+
+    public MaptorIconKind NotCheckedIconKind { get; init; }
 
     private string _notCheckedPathMarkup;
 

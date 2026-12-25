@@ -710,16 +710,12 @@ public class DefaultDialogService : IDialogService
         if (string.IsNullOrWhiteSpace(message))
             throw new ArgumentException("Message cannot be null or empty.", nameof(message));
 
-        var markup = new MahApps.Metro.IconPacks.PackIconMaterial() { Kind = MahApps.Metro.IconPacks.PackIconMaterialKind.InformationSymbol }.Data;
-        var okPath = new MahApps.Metro.IconPacks.PackIconMaterial() { Kind = MahApps.Metro.IconPacks.PackIconMaterialKind.CheckBold }.Data;
-
         DialogViewModel viewModel = new(true)
         {
             Message = message,
             Title = title ?? LocalizationManager.Instance[nameof(IRI.Maptor.Presentation.Core.Properties.Resources.dialog_showMessage_title)],
             IsTwoOptionsMode = false,
-            IconPathMarkup = pathMarkup ?? markup,
-            FirstOptionPathMarkup = okPath
+            IconPathMarkup = pathMarkup
         };
 
         MessageBoxView dialog = new MessageBoxView();

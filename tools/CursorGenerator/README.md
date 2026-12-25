@@ -35,8 +35,7 @@ hands are small (about 16 x 19 px at 100 %) with a line of about 1 px, so they s
 crosshair is built in whole pixels so its 1 px lines stay sharp, and each draw/measure tool adds a
 small badge in the lower-right corner.
 
-The hand shapes come from [Phosphor Icons](https://github.com/phosphor-icons/core) (MIT), read from the
-`MahApps.Metro.IconPacks.PhosphorIcons` package the library already uses.
+Both hand outlines are defined in the generator on a shared 32-unit grid.
 
 A new file must also be added to `IRI.Maptor.Presentation.Wpf.csproj` (both the `None Remove` and the
 `Resource` list). This tool is deliberately not in `IRI.Maptor.sln`.

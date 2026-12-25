@@ -12,7 +12,7 @@ using IRI.Maptor.Presentation.Wpf.ViewModels;
 using IRI.Maptor.Presentation.Wpf.Helpers;
 using IRI.Maptor.Presentation.Wpf.Models;
 using IRI.Maptor.Presentation.Wpf.Snapping;
-using MahApps.Metro.IconPacks;
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 
 namespace IRI.Maptor.Samples.Wpf.Gallery.Samples.ThemeAndControls;
 
@@ -132,40 +132,38 @@ public partial class ThemeAndControlsSample : UserControl
 
         ringStage.Children.Add(vertex);
 
-        EditMenuItem Action(string text, string? icon, int priority = 0, bool danger = false) =>
+        EditMenuItem Action(string text, MaptorIconKind icon, int priority = 0, bool danger = false) =>
             new(text, icon, () => ringStageStatus.Text = $"Ran: {text}") { Id = "demo." + text, Priority = priority, IsDanger = danger };
-
-        static string? Icon(PackIconMaterialKind kind) => MapOptionsIcon.FromMaterial(kind);
 
         // eight, in the order they are shown: the four of highest priority get a button, the others are lines of
         // the menu of More
         var items = new List<EditMenuItem>
         {
-            Action("Delete point", Icon(PackIconMaterialKind.TrashCanOutline), priority: 100, danger: true),
-            Action("Continue line", Icon(PackIconMaterialKind.VectorPolylinePlus), priority: 90),
+            Action("Delete point", MaptorIconKind.DeleteVertex, priority: 100, danger: true),
+            Action("Continue line", MaptorIconKind.ContinueLine, priority: 90),
 
-            new("Split here", EditIcons.SplitHere, new[]
+            new("Split here", MaptorIconKind.SplitHere, new[]
             {
-                Action("Split into parts", EditIcons.SplitIntoParts),
-                Action("Split into features", EditIcons.SplitIntoFeatures),
+                Action("Split into parts", MaptorIconKind.SplitIntoParts),
+                Action("Split into features", MaptorIconKind.SplitIntoFeatures),
             }) { Id = "demo.split", Priority = 70 },
 
-            new("Move", Icon(PackIconMaterialKind.CursorMove), new[]
+            new("Move", MaptorIconKind.Move, new[]
             {
-                Action("Move by distance and angle", Icon(PackIconMaterialKind.ArrowExpandAll)),
-                Action("Move to typed coordinates", Icon(PackIconMaterialKind.Crosshairs)),
-                Action("Move onto a line", Icon(PackIconMaterialKind.VectorLine)),
+                Action("Move by distance and angle", MaptorIconKind.MoveByOffset),
+                Action("Move to typed coordinates", MaptorIconKind.GoToCoordinates),
+                Action("Move onto a line", MaptorIconKind.PositionOnLine),
             }) { Id = "demo.move", Priority = 50, StartsGroup = true },
 
-            new("Coordinates", Icon(PackIconMaterialKind.AxisArrowInfo), new[]
+            new("Coordinates", MaptorIconKind.ShowCoordinates, new[]
             {
-                Action("Display coordinates", Icon(PackIconMaterialKind.AxisArrowInfo)),
-                Action("Copy coordinates", Icon(PackIconMaterialKind.ContentCopy)),
+                Action("Display coordinates", MaptorIconKind.ShowCoordinates),
+                Action("Copy coordinates", MaptorIconKind.CopyCoordinates),
             }) { Id = "demo.coordinates", Priority = 80 },
 
-            Action("Make right angle", Icon(PackIconMaterialKind.AngleRight)),
-            Action("Fillet corner", Icon(PackIconMaterialKind.VectorCurve)),
-            Action("Chamfer corner", Icon(PackIconMaterialKind.VectorPolyline)),
+            Action("Make right angle", MaptorIconKind.SnapPerpendicular),
+            Action("Fillet corner", MaptorIconKind.ReshapeEdge),
+            Action("Chamfer corner", MaptorIconKind.PolylineFeature),
         };
 
         var menu = new EditMenu(items) { Kind = EditMenuKind.Ring, MoreText = "More" };

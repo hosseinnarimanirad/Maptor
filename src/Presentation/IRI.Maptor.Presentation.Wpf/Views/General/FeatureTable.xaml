@@ -2,7 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers" 
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
              xmlns:model="clr-namespace:IRI.Maptor.Presentation.Wpf.Models"
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
              xmlns:local ="clr-namespace:IRI.Maptor.Presentation.Wpf.Behaviors"
@@ -38,7 +38,7 @@
                         <ControlTemplate TargetType="Button">
                             <Border Background="{TemplateBinding Background}" CornerRadius="{StaticResource IRI.Maptor.Styles.CornerRadius.Small}" Padding="6,4" Margin="0,1">
                                 <DockPanel>
-                                    <iconPacks:PackIconMaterial DockPanel.Dock="Left" VerticalAlignment="Center" Width="14" Height="14"
+                                    <solid:MaptorIcon DockPanel.Dock="Left" VerticalAlignment="Center" Width="14" Height="14"
                                                                 Kind="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
                                                                 Foreground="{TemplateBinding Foreground}"/>
                                     <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
@@ -95,21 +95,37 @@
                             </Style.Triggers>
                         </Style>
                     </ToggleButton.Style>-->
-                    <Path Stretch="Uniform" Width="18" Height="18" FlowDirection="LeftToRight" Margin="0"
-                          Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton, Mode=FindAncestor}}" >
-                        <Path.Style>
-                            <Style TargetType="{x:Type Path}" >
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton, Mode=FindAncestor}}" Value="True">
-                                        <Setter Property="Data" Value="{Binding PathMarkup}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton, Mode=FindAncestor}}" Value="False">
-                                        <Setter Property="Data" Value="{Binding NotCheckedPathMarkup}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Path.Style>
-                    </Path>
+                    <Grid>
+                        <solid:MaptorIcon Width="18" Height="18" Margin="0"
+                                          Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}">
+                            <solid:MaptorIcon.Style>
+                                <Style TargetType="solid:MaptorIcon">
+                                    <Setter Property="Kind" Value="{Binding IconKind}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="False">
+                                            <Setter Property="Kind" Value="{Binding NotCheckedIconKind}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </solid:MaptorIcon.Style>
+                        </solid:MaptorIcon>
+                        <!--Callers may still supply a custom path.-->
+                        <Path Stretch="Uniform" Width="18" Height="18" FlowDirection="LeftToRight" Margin="0"
+                              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton, Mode=FindAncestor}}" >
+                            <Path.Style>
+                                <Style TargetType="{x:Type Path}" >
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton, Mode=FindAncestor}}" Value="True">
+                                            <Setter Property="Data" Value="{Binding PathMarkup}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton, Mode=FindAncestor}}" Value="False">
+                                            <Setter Property="Data" Value="{Binding NotCheckedPathMarkup}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Path.Style>
+                        </Path>
+                    </Grid>
                 </ToggleButton>
             </DataTemplate>
             <DataTemplate DataType="{x:Type model:FeatureTableCommand}">
@@ -118,8 +134,11 @@
                         CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource AncestorType=UserControl, Mode=FindAncestor} }" 
                         ToolTip="{Binding ToolTip}"
                         Visibility="{Binding IsCommandVisible, Converter={StaticResource boolToVisibilityConverter}}">
-                        <Path Data="{Binding PathMarkup}" Fill="White" Stretch="Uniform" FlowDirection="LeftToRight" Margin="0"
+                        <Grid>
+                    <solid:MaptorIcon Kind="{Binding IconKind}" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                    <Path Data="{Binding PathMarkup}" Fill="White" Stretch="Uniform" FlowDirection="LeftToRight" Margin="0"
                               Width="18" Height="18" />
+                </Grid>
                 </Button> 
             </DataTemplate>
         </ResourceDictionary>
@@ -171,13 +190,13 @@
             <DataGrid.RowHeaderTemplate>
                 <DataTemplate>
                     <Border DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=DataGridRow}}">
-                        <iconPacks:PackIconMaterial Kind="{Binding Status, Converter={StaticResource featureStatusToMaterialIconConverter}}"
+                        <solid:MaptorIcon Kind="{Binding Status, Converter={StaticResource featureStatusToMaterialIconConverter}}"
                                                     Width="10" Height="10" VerticalAlignment="Center" HorizontalAlignment="Center"
                                                     Visibility="{Binding Status, Converter={StaticResource featureStatusToRowIconVisibilityConverter}}"
                                                     ToolTip="{Binding LastAddOrUpdate, Converter={StaticResource utcDateTimeToLocalTimeConverter}, Mode=OneWay}"
                                                     Background="Transparent">
-                            <iconPacks:PackIconMaterial.Style>
-                                <Style TargetType="iconPacks:PackIconMaterial">
+                            <solid:MaptorIcon.Style>
+                                <Style TargetType="solid:MaptorIcon">
                                     <Setter Property="Foreground" Value="{Binding Status, Converter={StaticResource featureStatusToBrushConverter}}"/>
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=DataGridRow}}" Value="True">
@@ -185,8 +204,8 @@
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
-                            </iconPacks:PackIconMaterial.Style>
-                        </iconPacks:PackIconMaterial>
+                            </solid:MaptorIcon.Style>
+                        </solid:MaptorIcon>
                     </Border>
                 </DataTemplate>
             </DataGrid.RowHeaderTemplate>
@@ -245,7 +264,7 @@
                         Command="{Binding FilterManager.ClearAllFiltersCommand}"
                         ToolTip="{Binding [featureTable_filter_clearAll], Source={StaticResource Localization}}"
                         Visibility="{Binding FilterManager.HasActiveFilter, Converter={StaticResource boolToVisibilityConverter}}">
-                    <iconPacks:PackIconMaterial Kind="FilterOff" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                    <solid:MaptorIcon Kind="ClearFilters" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                 </Button>
 
                 <!-- while edits are pending: the toggle lists only the unsaved rows (a Live table's totals do not count them) -->
@@ -254,7 +273,7 @@
                               IsChecked="{Binding ShowUnsavedChangesOnly, Mode=TwoWay}"
                               ToolTip="{Binding [featureTable_showUnsavedChanges], Source={StaticResource Localization}}"
                               Visibility="{Binding ShowUnsavedChangesNote, Converter={StaticResource boolToVisibilityConverter}}">
-                    <iconPacks:PackIconMaterial Kind="PencilOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                    <solid:MaptorIcon Kind="UnsavedEdits" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
                 </ToggleButton>
                 <TextBlock VerticalAlignment="Center" FontFamily="{StaticResource iranSans}"
                            Margin="4,0"
@@ -268,12 +287,12 @@
             <Button Style="{StaticResource FeatureTable.Button}"
                    Command="{Binding GoToFirstPageCommand}"
                    ToolTip="{Binding [featureTable_goToFirstPage], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronDoublePrevious}"/>
+                <solid:MaptorIcon Kind="FirstPage" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
             <Button Style="{StaticResource FeatureTable.Button}"
                    Command="{Binding GoToPreviousPageCommand}"
                    ToolTip="{Binding [geometryDetails_currentPoint_goToPreviousPage], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronPrevious}"/>
+                <solid:MaptorIcon Kind="PreviousPage" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
             <TextBlock VerticalAlignment="Center" Margin="4,0" FontFamily="{StaticResource iranSans}">
                 <TextBlock.Text>
@@ -286,12 +305,12 @@
             <Button Style="{StaticResource FeatureTable.Button}"
                     Command="{Binding GoToNextPageCommand}"
                     ToolTip="{Binding [geometryDetails_currentPoint_goToNextPage], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronNext}"/>
+                <solid:MaptorIcon Kind="NextPage" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
             <Button Style="{StaticResource FeatureTable.Button}"
                     Command="{Binding GoToLastPageCommand}"
                     ToolTip="{Binding [featureTable_goToLastPage], Source={StaticResource Localization}}">
-                <iconPacks:PackIconMaterial Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronDoubleNext}"/>
+                <solid:MaptorIcon Kind="LastPage" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
             <ComboBox ItemsSource="{Binding AvailablePageSizes}"
                       SelectedItem="{Binding SelectedPageSize, Mode=TwoWay}"
@@ -322,7 +341,7 @@
                         <Binding Path="AsksGeometryType" Converter="{StaticResource notConverter}"/>
                     </MultiBinding>
                 </Button.Visibility>
-                <iconPacks:PackIconMaterial Kind="Plus" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                <solid:MaptorIcon Kind="AddPointOrFeature" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
             <ToggleButton x:Name="addKindToggle"
                           Style="{StaticResource FeatureTable.ToggleButton}"
@@ -333,7 +352,7 @@
                         <Binding Path="AsksGeometryType"/>
                     </MultiBinding>
                 </ToggleButton.Visibility>
-                <iconPacks:PackIconMaterial Kind="Plus" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                <solid:MaptorIcon Kind="AddPointOrFeature" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </ToggleButton>
             <Popup IsOpen="{Binding IsChecked, ElementName=addKindToggle}"
                    PlacementTarget="{Binding ElementName=addKindToggle}"
@@ -346,13 +365,13 @@
                         <StaticResource ResourceKey="IRI.Maptor.Effects.Elevation.Floating"/>
                     </Border.Effect>
                     <StackPanel>
-                        <Button Style="{StaticResource FeatureTable.KindMenuItem}" Tag="{x:Static iconPacks:PackIconMaterialKind.VectorPoint}"
+                        <Button Style="{StaticResource FeatureTable.KindMenuItem}" Tag="{x:Static solid:MaptorIconKind.PointFeature}"
                                 Command="{Binding AddCommand}" CommandParameter="{x:Static geometryEnums:GeometryType.Point}"
                                 Content="{Binding [common_geometryType_point], Source={StaticResource Localization}}"/>
-                        <Button Style="{StaticResource FeatureTable.KindMenuItem}" Tag="{x:Static iconPacks:PackIconMaterialKind.VectorPolyline}"
+                        <Button Style="{StaticResource FeatureTable.KindMenuItem}" Tag="{x:Static solid:MaptorIconKind.PolylineFeature}"
                                 Command="{Binding AddCommand}" CommandParameter="{x:Static geometryEnums:GeometryType.LineString}"
                                 Content="{Binding [common_geometryType_polyline], Source={StaticResource Localization}}"/>
-                        <Button Style="{StaticResource FeatureTable.KindMenuItem}" Tag="{x:Static iconPacks:PackIconMaterialKind.VectorPolygon}"
+                        <Button Style="{StaticResource FeatureTable.KindMenuItem}" Tag="{x:Static solid:MaptorIconKind.PolygonFeature}"
                                 Command="{Binding AddCommand}" CommandParameter="{x:Static geometryEnums:GeometryType.Polygon}"
                                 Content="{Binding [common_geometryType_polygon], Source={StaticResource Localization}}"/>
                     </StackPanel>
@@ -364,7 +383,7 @@
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}"
                     Padding="0">
                 <!--VectorSquareEdit is the edit-geometry symbol (also the drawing legend item Edit)-->
-                <iconPacks:PackIconMaterial Kind="VectorSquareEdit" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                <solid:MaptorIcon Kind="EditGeometry" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
             <Button Command="{Binding SeparatePartsCommand}"
                     Style="{StaticResource FeatureTable.Button}"
@@ -372,7 +391,7 @@
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}"
                     Padding="0">
                 <!--the parts of one multi-part feature become features of their own-->
-                <iconPacks:PackIconMaterial Kind="Ungroup" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                <solid:MaptorIcon Kind="SeparateParts" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
             <Button Command="{Binding MergeCommand}"
                     Style="{StaticResource FeatureTable.Button}"
@@ -380,7 +399,7 @@
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}"
                     Padding="0">
                 <!--the chosen line features become one: the first chosen keeps its ID and attributes, the others are deleted-->
-                <iconPacks:PackIconMaterial Kind="Group" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                <solid:MaptorIcon Kind="MergeFeatures" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
             <Button Command="{Binding AlignNeighboursCommand}"
                     Style="{StaticResource FeatureTable.Button}"
@@ -388,25 +407,25 @@
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}"
                     Padding="0">
                 <!--neighbours clicked on the map are made to fit the chosen polygon, which stays as it is-->
-                <iconPacks:PackIconMaterial Kind="VectorIntersection" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                <solid:MaptorIcon Kind="AlignNeighbours" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
             <Button Command="{Binding UndoChangesCommand}"
                     Style="{StaticResource FeatureTable.Button}"
                     ToolTip="{Binding [featureTable_undo], Source={StaticResource Localization}}"
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}">
-                <iconPacks:PackIconMaterial Kind="UndoVariant" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                <solid:MaptorIcon Kind="UndoChanges" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
             <Button Command="{Binding SaveChangesCommand}"
                     Style="{StaticResource FeatureTable.Button}"
                     ToolTip="{Binding [featureTable_saveChanges], Source={StaticResource Localization}}"
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}">
-                <iconPacks:PackIconMaterial Kind="ContentSave" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                <solid:MaptorIcon Kind="SaveChanges" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
             <Button Command="{Binding ViewChangesCommand}"
                     Style="{StaticResource FeatureTable.Button}"
                     ToolTip="{Binding [featureChanges_viewChanges], Source={StaticResource Localization}}"
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}">
-                <iconPacks:PackIconMaterial Kind="History" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                <solid:MaptorIcon Kind="History" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
 
             <Separator Style="{StaticResource IRI.Maptor.Styles.Separator.Vertical}" Margin="4,5"
@@ -416,7 +435,7 @@
                     Style="{StaticResource FeatureTable.DangerButton}"
                     ToolTip="{Binding [featureTable_delete], Source={StaticResource Localization}}"
                     Visibility="{Binding ElementName=root, Path=CanUserEditGeometry, Converter={StaticResource boolToVisibilityConverter}}">
-                <iconPacks:PackIconMaterial Kind="TrashCanOutline" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CircleLightButtonContent}"/>
+                <solid:MaptorIcon Kind="DeleteFeature" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CircleLightButtonContent}"/>
             </Button>
         </DockPanel>
     </Grid>

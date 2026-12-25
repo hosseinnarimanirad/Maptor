@@ -2,7 +2,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-using MahApps.Metro.IconPacks;
 
 namespace IRI.Maptor.Presentation.Wpf.Controls.Dialogs;
 
@@ -48,14 +47,14 @@ public partial class DialogFooterView : UserControl
         DependencyProperty.Register(nameof(PrimaryText), typeof(string), typeof(DialogFooterView), new PropertyMetadata(null));
 
 
-    public PackIconMaterialKind PrimaryIconKind
+    public MaptorIconKind PrimaryIcon
     {
-        get { return (PackIconMaterialKind)GetValue(PrimaryIconKindProperty); }
-        set { SetValue(PrimaryIconKindProperty, value); }
+        get => (MaptorIconKind)GetValue(PrimaryIconProperty);
+        set => SetValue(PrimaryIconProperty, value);
     }
 
-    public static readonly DependencyProperty PrimaryIconKindProperty =
-        DependencyProperty.Register(nameof(PrimaryIconKind), typeof(PackIconMaterialKind), typeof(DialogFooterView), new PropertyMetadata(PackIconMaterialKind.CheckBold));
+    public static readonly DependencyProperty PrimaryIconProperty =
+        DependencyProperty.Register(nameof(PrimaryIcon), typeof(MaptorIconKind), typeof(DialogFooterView), new PropertyMetadata(MaptorIconKind.Checked));
 
 
     public ICommand? SecondaryCommand
@@ -78,14 +77,14 @@ public partial class DialogFooterView : UserControl
         DependencyProperty.Register(nameof(SecondaryText), typeof(string), typeof(DialogFooterView), new PropertyMetadata(null));
 
 
-    public PackIconMaterialKind SecondaryIconKind
+    public MaptorIconKind SecondaryIcon
     {
-        get { return (PackIconMaterialKind)GetValue(SecondaryIconKindProperty); }
-        set { SetValue(SecondaryIconKindProperty, value); }
+        get => (MaptorIconKind)GetValue(SecondaryIconProperty);
+        set => SetValue(SecondaryIconProperty, value);
     }
 
-    public static readonly DependencyProperty SecondaryIconKindProperty =
-        DependencyProperty.Register(nameof(SecondaryIconKind), typeof(PackIconMaterialKind), typeof(DialogFooterView), new PropertyMetadata(PackIconMaterialKind.CloseThick));
+    public static readonly DependencyProperty SecondaryIconProperty =
+        DependencyProperty.Register(nameof(SecondaryIcon), typeof(MaptorIconKind), typeof(DialogFooterView), new PropertyMetadata(MaptorIconKind.CloseDialog));
 
 
     public ICommand? TertiaryCommand
@@ -108,14 +107,14 @@ public partial class DialogFooterView : UserControl
         DependencyProperty.Register(nameof(TertiaryText), typeof(string), typeof(DialogFooterView), new PropertyMetadata(null));
 
 
-    public PackIconMaterialKind TertiaryIconKind
+    public MaptorIconKind TertiaryIcon
     {
-        get { return (PackIconMaterialKind)GetValue(TertiaryIconKindProperty); }
-        set { SetValue(TertiaryIconKindProperty, value); }
+        get => (MaptorIconKind)GetValue(TertiaryIconProperty);
+        set => SetValue(TertiaryIconProperty, value);
     }
 
-    public static readonly DependencyProperty TertiaryIconKindProperty =
-        DependencyProperty.Register(nameof(TertiaryIconKind), typeof(PackIconMaterialKind), typeof(DialogFooterView), new PropertyMetadata(PackIconMaterialKind.Check));
+    public static readonly DependencyProperty TertiaryIconProperty =
+        DependencyProperty.Register(nameof(TertiaryIcon), typeof(MaptorIconKind), typeof(DialogFooterView), new PropertyMetadata(MaptorIconKind.Checked));
 
 
     /// <summary>

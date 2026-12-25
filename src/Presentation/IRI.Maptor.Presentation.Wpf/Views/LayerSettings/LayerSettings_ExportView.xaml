@@ -5,7 +5,7 @@
                 xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
                 xmlns:maptorDsKind="clr-namespace:IRI.Maptor.Core.Common.Enums;assembly=IRI.Maptor.Core.Common"
                 xmlns:maptorCore="clr-namespace:IRI.Maptor.Presentation.Core;assembly=IRI.Maptor.Presentation.Core" 
-                xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+                xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                 xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core" >
     <UserControl.Resources>
         <ResourceDictionary>
@@ -34,7 +34,7 @@
         <Border Grid.Row="0" Style="{StaticResource IRI.Maptor.Styles.Border.Card}">
             <!--wraps: ten formats do not fit on one line of a narrow window-->
             <WrapPanel Orientation="Horizontal">
-                <iconPacks:PackIconMaterial Kind="File" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="DataFile" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBlock Text="{Binding [dialog_export_outputFileFormat], Source={StaticResource Localization}}" FontWeight="Bold" VerticalAlignment="Center" Margin="4"/>
                 <RadioButton GroupName="A" Content="SHP" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form.Latin}"
                              IsChecked="{Binding SelectedDataSourceKind, Converter={StaticResource enumToBoolConverter}, ConverterParameter={x:Static maptorDsKind:DataSourceKind.Shapefile}}" />
@@ -62,7 +62,7 @@
         <!--what to export-->
         <Border Grid.Row="1" Style="{StaticResource IRI.Maptor.Styles.Border.Card}">
             <StackPanel Orientation="Horizontal">
-                <iconPacks:PackIconMaterial Kind="SelectMarker" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="SelectFeatures" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBlock Text="{Binding [dialog_export_exportModeTitle], Source={StaticResource Localization}}" FontWeight="Bold" VerticalAlignment="Center" Margin="4"/>
                 <RadioButton GroupName="B"
                              Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form}"
@@ -84,7 +84,7 @@
         <Border Grid.Row="2" Style="{StaticResource IRI.Maptor.Styles.Border.Card}">
             <StackPanel Orientation="Horizontal">
 
-                <iconPacks:PackIconPhosphorIcons DockPanel.Dock="Left" Kind="Globe" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"/>
+                <solid:MaptorIcon DockPanel.Dock="Left" Kind="SpatialReference" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBlock Text="{Binding [dialog_export_sourceSrs], Source={StaticResource Localization}, StringFormat={}{0}:}" FontWeight="Bold" VerticalAlignment="Center" Margin="4"/>
 
                 <TextBlock Text="{Binding SourceLayerSrs.DisplayName}"
@@ -97,7 +97,7 @@
         <Border Grid.Row="3" Style="{StaticResource IRI.Maptor.Styles.Border.Card}"
                 Visibility="{Binding ShowSrsOptions, Converter={StaticResource boolToVisibilityConverter}}">
             <DockPanel>
-                <iconPacks:PackIconPhosphorIcons DockPanel.Dock="Left" Kind="Globe" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"/>
+                <solid:MaptorIcon DockPanel.Dock="Left" Kind="SpatialReference" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBlock Text="{Binding [dialog_export_targetSrs], Source={StaticResource Localization}, StringFormat={}{0}:}" FontWeight="Bold" VerticalAlignment="Center" Margin="4"/>
 
                 <mahApp:ToggleSwitch DockPanel.Dock="Left" Style="{StaticResource IRI.Maptor.Styles.ToggleSwitch.Normal}"
@@ -123,7 +123,7 @@
                 </MultiBinding>
             </Border.Visibility>
             <DockPanel>
-                <iconPacks:PackIconPhosphorIcons DockPanel.Dock="Left" Kind="MapTrifoldFill" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"/>
+                <solid:MaptorIcon DockPanel.Dock="Left" Kind="UtmZone" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBlock DockPanel.Dock="Left" Text="{Binding [srs_utmZone_full], Source={StaticResource Localization}, StringFormat='{}{0}:'}"
                            />
 
@@ -157,7 +157,7 @@
         <Border Grid.Row="5" Style="{StaticResource IRI.Maptor.Styles.Border.Card}"
                 Visibility="{Binding ShowXYOrderOptions, Converter={StaticResource boolToVisibilityConverter}}">
             <StackPanel Orientation="Horizontal">
-                <iconPacks:PackIconPhosphorIcons Kind="ListNumbers" Style="{StaticResource IRI.Maptor.Styles.PackIconPhosphorIcons.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="CoordinateOrder" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBlock Text="{Binding [common_xyOrder], Source={StaticResource Localization}}"
                          VerticalAlignment="Center" Margin="8,0,0,0" FontWeight="Bold"/>
                 <CheckBox Content="{Binding [common_eastingFirst], Source={StaticResource Localization}}"
@@ -175,7 +175,7 @@
                 Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Primary}"
                 Command="{Binding ExportCommand}">
             <StackPanel Orientation="Horizontal">
-                <iconPacks:PackIconMaterial Kind="FileExport" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}" />
+                <solid:MaptorIcon Kind="Export" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}" />
                 <TextBlock Text="{Binding [common_export], Source={StaticResource Localization}}"
                            Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"/>
             </StackPanel>

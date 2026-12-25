@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using IRI.Maptor.Core.Astronomy.Solar;
-using MahApps.Metro.IconPacks;
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 using Point = IRI.Maptor.Core.Common.Primitives.Point;
 
 namespace IRI.Maptor.Samples.Wpf.Gallery.Samples.DayNight;
@@ -159,13 +159,13 @@ public partial class SunInfoPanel : UserControl
 
     private void ShowPhase(SolarPhase phase)
     {
-        (string text, string background, string foreground, PackIconMaterialKind icon) = phase switch
+        (string text, string background, string foreground, MaptorIconKind icon) = phase switch
         {
-            SolarPhase.Day => ("Daylight", "#FEF3C7", "#92400E", PackIconMaterialKind.WeatherSunny),
-            SolarPhase.CivilTwilight => ("Civil twilight", "#E0E7FF", "#3730A3", PackIconMaterialKind.WeatherSunset),
-            SolarPhase.NauticalTwilight => ("Nautical twilight", "#C7D2FE", "#312E81", PackIconMaterialKind.WeatherNightPartlyCloudy),
-            SolarPhase.AstronomicalTwilight => ("Astronomical twilight", "#3730A3", "#E0E7FF", PackIconMaterialKind.StarOutline),
-            _ => ("Night", "#0B1A3A", "#E0E7FF", PackIconMaterialKind.WeatherNight),
+            SolarPhase.Day => ("Daylight", "#FEF3C7", "#92400E", MaptorIconKind.Daylight),
+            SolarPhase.CivilTwilight => ("Civil twilight", "#E0E7FF", "#3730A3", MaptorIconKind.Twilight),
+            SolarPhase.NauticalTwilight => ("Nautical twilight", "#C7D2FE", "#312E81", MaptorIconKind.Twilight),
+            SolarPhase.AstronomicalTwilight => ("Astronomical twilight", "#3730A3", "#E0E7FF", MaptorIconKind.Twilight),
+            _ => ("Night", "#0B1A3A", "#E0E7FF", MaptorIconKind.Night),
         };
 
         phaseChip.Background = Brush(background);

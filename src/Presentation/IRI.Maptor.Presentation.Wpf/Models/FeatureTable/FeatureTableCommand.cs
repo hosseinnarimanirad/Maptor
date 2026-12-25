@@ -1,4 +1,5 @@
-﻿using IRI.Maptor.Presentation.Core;
+﻿using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
+using IRI.Maptor.Presentation.Core;
 
 namespace IRI.Maptor.Presentation.Wpf.Models;
 
@@ -16,6 +17,8 @@ public class FeatureTableCommand : Notifier, IFeatureTableCommand
         }
     }
 
+
+    public MaptorIconKind IconKind { get; init; }
 
     private string _pathMarkup;
     public string PathMarkup

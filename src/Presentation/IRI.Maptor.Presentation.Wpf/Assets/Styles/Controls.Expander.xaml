@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+                    xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                     xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
                     xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers">
 
@@ -38,16 +38,16 @@
                                         <Border x:Name="headerRoot" Background="Transparent"
                                                 Padding="12,7" MinHeight="{StaticResource IRI.Maptor.Styles.Size.Control.Large}">
                                             <DockPanel>
-                                                <iconPacks:PackIconMaterial x:Name="chevron" DockPanel.Dock="Right"
-                                                                            Kind="ChevronDown" Width="12" Height="12"
+                                                <solid:MaptorIcon x:Name="chevron" DockPanel.Dock="Right"
+                                                                            Kind="ExpandSectionOrMenu" Width="12" Height="12"
                                                                             Margin="8,0,0,0"
                                                                             VerticalAlignment="Center"
                                                                             RenderTransformOrigin="0.5,0.5"
                                                                             Foreground="{DynamicResource MahApps.Brushes.Gray3}">
-                                                    <iconPacks:PackIconMaterial.RenderTransform>
+                                                    <solid:MaptorIcon.RenderTransform>
                                                         <RotateTransform Angle="0"/>
-                                                    </iconPacks:PackIconMaterial.RenderTransform>
-                                                </iconPacks:PackIconMaterial>
+                                                    </solid:MaptorIcon.RenderTransform>
+                                                </solid:MaptorIcon>
 
                                                 <!--the ToggleButton's own content; the Header is
                                                     pulled in below, outside this template-->
@@ -98,40 +98,7 @@
         <Setter Property="Padding" Value="10,8"/>
     </Style>
 
-    <!--=====================================================================================
-        Card panels (main-layout polish, 2026-11-10)
-
-        Expander.Card is a docked panel of the main window (legend, attribute table): a light
-        surface with a header row (icon, title, count, chevron), the same family as MapSidePanel.
-        (2026-11-11: the lighter Expander.CardSection for sections inside a card, and the old
-        accent-bar Expander.Panel, were removed once the legend became two cards.)
-
-        ExpandDirection says which way the panel grows, and so where the chevron points:
-          Down   content opens below the header (chevron down when closed, up when open)
-          Up     a panel at the bottom of the window that grows upward (attribute table):
-                 the header stays on top, chevron up when closed, down when open
-          Right  a side panel that folds towards the reading start (legend): open, the header
-                 is a normal row with a double chevron pointing to the reading start; closed,
-                 the whole card becomes a narrow rail with the chevron on top and the header
-                 turned 90 degrees, so pass the header unrotated.
-        Left is treated as Down.
-
-        Header content: PackIconPhosphorIcons.CardHeader, the title (TextBlock.CardHeaderTitle,
-        or plain text: the header row sets the size and weight), then TextBlock.CardHeaderCount.
-        ======================================================================================-->
-
-    <!--chevrons of the header row; only Kind differs, size and colour come from the template-->
-    <Style x:Key="IRI.Maptor.Styles.PackIconMaterial.CardChevron.Down" TargetType="iconPacks:PackIconMaterial">
-        <Setter Property="Kind" Value="ChevronDown"/>
-    </Style>
-
-    <Style x:Key="IRI.Maptor.Styles.PackIconMaterial.CardChevron.Up" TargetType="iconPacks:PackIconMaterial">
-        <Setter Property="Kind" Value="ChevronUp"/>
-    </Style>
-
-    <!--The header row of Expander.Card. The chevron's Kind is never set in the template: a template
-        value outranks a style trigger, and the double chevrons swap Kind with the flow direction in
-        their style. The template triggers swap the chevron's Style instead.-->
+    <!--MaptorIcon mirrors directional chevrons with the reading direction.-->
     <Style x:Key="IRI.Maptor.Styles.ToggleButton.CardHeader" TargetType="{x:Type ToggleButton}">
         <Setter Property="Cursor" Value="Hand"/>
         <!--a light accent tint (ThemeHelper.ApplyAccentTints), so the header reads as a header and
@@ -159,11 +126,11 @@
                             Padding="{TemplateBinding Padding}"
                             CornerRadius="{TemplateBinding mahApp:ControlsHelper.CornerRadius}">
                         <DockPanel>
-                            <iconPacks:PackIconMaterial x:Name="chevron" DockPanel.Dock="Right"
+                            <solid:MaptorIcon x:Name="chevron" DockPanel.Dock="Right"
                                                         Width="12" Height="12" Margin="8,0,0,0"
                                                         VerticalAlignment="Center" HorizontalAlignment="Center"
                                                         Foreground="{DynamicResource MahApps.Brushes.Gray3}"
-                                                        Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CardChevron.Down}"/>
+                                                        Kind="ExpandSectionOrMenu"/>
                             <ContentPresenter x:Name="content" VerticalAlignment="Center" RecognizesAccessKey="True"
                                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
                         </DockPanel>
@@ -177,24 +144,24 @@
 
                         <!--Down: open points up-->
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="chevron" Property="Style" Value="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CardChevron.Up}"/>
+                            <Setter TargetName="chevron" Property="Kind" Value="CollapseSection"/>
                         </Trigger>
 
                         <!--Up: closed points up, open points down-->
                         <DataTrigger Binding="{Binding ExpandDirection, RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="Up">
-                            <Setter TargetName="chevron" Property="Style" Value="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CardChevron.Up}"/>
+                            <Setter TargetName="chevron" Property="Kind" Value="CollapseSection"/>
                         </DataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding ExpandDirection, RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="Up"/>
                                 <Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="True"/>
                             </MultiDataTrigger.Conditions>
-                            <Setter TargetName="chevron" Property="Style" Value="{StaticResource IRI.Maptor.Styles.PackIconMaterial.CardChevron.Down}"/>
+                            <Setter TargetName="chevron" Property="Kind" Value="ExpandSectionOrMenu"/>
                         </MultiDataTrigger>
 
                         <!--Right, open: a normal row; the chevron points to the reading start (fold away)-->
                         <DataTrigger Binding="{Binding ExpandDirection, RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="Right">
-                            <Setter TargetName="chevron" Property="Style" Value="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronDoublePrevious.Plain}"/>
+                            <Setter TargetName="chevron" Property="Kind" Value="FirstPage"/>
                         </DataTrigger>
                         <!--Right, closed: the rail. Chevron on top pointing to the map (unfold),
                             header turned to read along the rail.-->
@@ -203,7 +170,7 @@
                                 <Condition Binding="{Binding ExpandDirection, RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="Right"/>
                                 <Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="False"/>
                             </MultiDataTrigger.Conditions>
-                            <Setter TargetName="chevron" Property="Style" Value="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ChevronDoubleNext.Plain}"/>
+                            <Setter TargetName="chevron" Property="Kind" Value="LastPage"/>
                             <Setter TargetName="chevron" Property="DockPanel.Dock" Value="Top"/>
                             <Setter TargetName="chevron" Property="Margin" Value="0,0,0,10"/>
                             <Setter TargetName="content" Property="VerticalAlignment" Value="Top"/>
@@ -299,24 +266,13 @@
     </Style>
 
     <!--Header pieces for Expander.Card and the MapSidePanel header-->
-    <Style x:Key="IRI.Maptor.Styles.PackIconPhosphorIcons.CardHeader" TargetType="iconPacks:PackIconPhosphorIcons">
-        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
-        <Setter Property="Width" Value="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"/>
-        <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"/>
-        <Setter Property="Margin" Value="0,0,8,0"/>
-        <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="FlowDirection" Value="LeftToRight"/>
-    </Style>
 
-    <!--the same, for a Material icon: MapSidePanel shows the Material icon of the ribbon command
-        that opens it-->
-    <Style x:Key="IRI.Maptor.Styles.PackIconMaterial.CardHeader" TargetType="iconPacks:PackIconMaterial">
+    <Style x:Key="IRI.Maptor.Styles.MaptorIcon.CardHeader" TargetType="solid:MaptorIcon">
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}"/>
         <Setter Property="Width" Value="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"/>
         <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Icon.Small}"/>
         <Setter Property="Margin" Value="0,0,8,0"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="FlowDirection" Value="LeftToRight"/>
     </Style>
 
     <!--the title: takes size and weight from the header row, keeps the base style's Persian font-->

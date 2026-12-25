@@ -4,7 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
              xmlns:viewModels="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.LayerSettings"
              xmlns:local="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.LayerSettings"
              xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
@@ -104,20 +104,20 @@
                     <MenuItem Command="{Binding ViewChangesCommand}"
                               Header="{Binding [featureChanges_viewChanges], Source={StaticResource Localization}}">
                         <MenuItem.Icon>
-                            <iconPacks:PackIconMaterial Kind="History" Width="14" Height="14"/>
+                            <solid:MaptorIcon Kind="History" Width="14" Height="14"/>
                         </MenuItem.Icon>
                     </MenuItem>
                     <MenuItem Command="{Binding ShowInTableCommand}"
                               Header="{Binding [layerSettings_common_showInTable], Source={StaticResource Localization}}">
                         <MenuItem.Icon>
-                            <iconPacks:PackIconMaterial Kind="TableArrowRight" Width="14" Height="14"/>
+                            <solid:MaptorIcon Kind="ShowInTable" Width="14" Height="14"/>
                         </MenuItem.Icon>
                     </MenuItem>
                     <Separator/>
                     <MenuItem Command="{Binding UndoSelectedCommand}"
                               Header="{Binding [layerSettings_trackChanges_undoSelected], Source={StaticResource Localization}}">
                         <MenuItem.Icon>
-                            <iconPacks:PackIconMaterial Kind="Undo" Width="14" Height="14"/>
+                            <solid:MaptorIcon Kind="Undo" Width="14" Height="14"/>
                         </MenuItem.Icon>
                     </MenuItem>
                 </ContextMenu>
@@ -127,10 +127,10 @@
                 <DataGridTemplateColumn Width="28" CanUserResize="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate DataType="{x:Type viewModels:PendingChangeRow}">
-                            <iconPacks:PackIconMaterial Width="10" Height="10" VerticalAlignment="Center" HorizontalAlignment="Center"
+                            <solid:MaptorIcon Width="10" Height="10" VerticalAlignment="Center" HorizontalAlignment="Center"
                                                         Kind="{Binding Status, Converter={StaticResource featureStatusToMaterialIconConverter}}">
-                                <iconPacks:PackIconMaterial.Style>
-                                    <Style TargetType="iconPacks:PackIconMaterial">
+                                <solid:MaptorIcon.Style>
+                                    <Style TargetType="solid:MaptorIcon">
                                         <Setter Property="Foreground" Value="{Binding Status, Converter={StaticResource featureStatusToBrushConverter}}"/>
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=DataGridRow}}" Value="True">
@@ -138,8 +138,8 @@
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </iconPacks:PackIconMaterial.Style>
-                            </iconPacks:PackIconMaterial>
+                                </solid:MaptorIcon.Style>
+                            </solid:MaptorIcon>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -181,7 +181,7 @@
         <!--nothing unsaved-->
         <StackPanel Grid.Row="3" Margin="16,24" HorizontalAlignment="Center" VerticalAlignment="Center"
                     Visibility="{Binding IsEmpty, Converter={StaticResource boolToVisibilityConverter}}">
-            <iconPacks:PackIconMaterial Kind="CheckCircleOutline" Width="40" Height="40" HorizontalAlignment="Center"
+            <solid:MaptorIcon Kind="Success" Width="40" Height="40" HorizontalAlignment="Center"
                                         Foreground="{DynamicResource MahApps.Brushes.Gray7}"/>
             <TextBlock Margin="0,8,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                        Style="{StaticResource IRI.Maptor.Styles.TextBlock.Caption}"
@@ -194,7 +194,7 @@
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0,0,8,0"
                     Command="{Binding ViewChangesCommand}">
                 <StackPanel Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="History" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                    <solid:MaptorIcon Kind="History" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                Text="{Binding [featureChanges_viewChanges], Source={StaticResource Localization}}"/>
                 </StackPanel>
@@ -202,7 +202,7 @@
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0"
                     Command="{Binding ShowInTableCommand}">
                 <StackPanel Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="TableArrowRight" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                    <solid:MaptorIcon Kind="ShowInTable" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                     <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                Text="{Binding [layerSettings_common_showInTable], Source={StaticResource Localization}}"/>
                 </StackPanel>
@@ -215,7 +215,7 @@
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0,0,8,0"
                         Command="{Binding UndoSelectedCommand}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="Undo" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                        <solid:MaptorIcon Kind="Undo" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                    Text="{Binding [layerSettings_trackChanges_undoSelected], Source={StaticResource Localization}}"/>
                     </StackPanel>
@@ -223,7 +223,7 @@
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Secondary}" Margin="0,0,8,0"
                         Command="{Binding UndoAllCommand}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="UndoVariant" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                        <solid:MaptorIcon Kind="UndoChanges" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                    Text="{Binding [layerSettings_trackChanges_undoAll], Source={StaticResource Localization}}"/>
                     </StackPanel>
@@ -231,7 +231,7 @@
                 <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Primary}" Margin="0"
                         Command="{Binding SaveCommand}">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="ContentSave" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                        <solid:MaptorIcon Kind="SaveChanges" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                    Text="{Binding [common_save], Source={StaticResource Localization}}"/>
                     </StackPanel>

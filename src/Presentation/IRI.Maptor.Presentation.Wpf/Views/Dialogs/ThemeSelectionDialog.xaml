@@ -4,7 +4,7 @@
     xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
     xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
     xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core"
     xmlns:dialogs="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls.Dialogs"
@@ -88,7 +88,7 @@
                                         BorderThickness="1"
                                         BorderBrush="{Binding AccentColor}"
                                         Background="{DynamicResource MahApps.Brushes.ThemeBackground}">
-                                    <iconPacks:PackIconMaterial Kind="Check" Width="9" Height="9"
+                                    <solid:MaptorIcon Kind="Checked" Width="9" Height="9"
                                                                 HorizontalAlignment="Center" VerticalAlignment="Center"
                                                                 Foreground="{Binding AccentColor}"/>
                                 </Border>
@@ -189,10 +189,11 @@
         </Border>
 
         <dialogs:DialogFooterView Grid.Row="2"
+                                  SecondaryIcon="CloseDialog"
                                   SecondaryText="{Binding [common_cancel], Source={StaticResource Localization}}"
                                   SecondaryCommand="{Binding CancelCommand}"
                                   PrimaryText="{Binding [common_save], Source={StaticResource Localization}}"
-                                  PrimaryIconKind="ContentSave"
+                                  PrimaryIcon="SaveChanges"
                                   PrimaryCommand="{Binding SaveCommand}"/>
     </Grid>
 </mahApp:MetroWindow>

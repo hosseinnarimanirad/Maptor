@@ -1,7 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.OpenFile.OpenFileSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded">
     <DockPanel>
@@ -13,7 +13,7 @@
 
                 <Button Click="OnAddBuiltIn" Style="{StaticResource SampleToolButton}" ToolTip="Add the sample town written in this format">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="Plus" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="AddItem" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Add" />
                     </StackPanel>
                 </Button>
@@ -22,14 +22,14 @@
 
                 <Button Click="OnOpenFile" Style="{StaticResource SampleToolButton}" ToolTip="Pick any supported file; you can also drop one on the map">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="FolderOpenOutline" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="OpenData" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Open file…" />
                     </StackPanel>
                 </Button>
 
                 <Button Click="OnClear" Style="{StaticResource SampleToolButton}" ToolTip="Remove the added layers">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="DeleteOutline" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="Delete" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Clear" />
                     </StackPanel>
                 </Button>

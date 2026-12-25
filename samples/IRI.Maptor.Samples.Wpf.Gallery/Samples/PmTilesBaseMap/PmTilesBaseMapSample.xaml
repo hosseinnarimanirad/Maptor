@@ -1,7 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.PmTilesBaseMap.PmTilesBaseMapSample"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Loaded="OnLoaded" Unloaded="OnUnloaded">
     <DockPanel>
@@ -11,21 +11,21 @@
 
                 <Button Click="OnFromFile" Style="{StaticResource SampleToolButton}" ToolTip="The archive read from the disk">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="FileOutline" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="DataFile" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="From the file" />
                     </StackPanel>
                 </Button>
 
                 <Button Click="OnFromServer" Style="{StaticResource SampleToolButton}" ToolTip="The same archive from a small web server on this computer, read with range requests, as from IIS on a LAN">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="ServerNetwork" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="ServerConnection" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="From http://localhost" />
                     </StackPanel>
                 </Button>
 
                 <Button x:Name="swapButton" Click="OnSwap" IsEnabled="False" Style="{StaticResource SampleToolButton}" ToolTip="Replace the file on the server with one of other colours; the map reads the new file without restarting">
                     <StackPanel Orientation="Horizontal">
-                        <iconPacks:PackIconMaterial Kind="SwapHorizontal" Style="{StaticResource SampleToolIcon}" />
+                        <solid:MaptorIcon Kind="CoordinateOrder" Style="{StaticResource SampleToolIcon}" />
                         <TextBlock Text="Swap the server's file" />
                     </StackPanel>
                 </Button>

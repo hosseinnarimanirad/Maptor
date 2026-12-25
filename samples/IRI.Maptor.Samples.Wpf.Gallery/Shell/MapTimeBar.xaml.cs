@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using IRI.Maptor.Presentation.Core.Models;
-using MahApps.Metro.IconPacks;
+using MaptorIconKind = IRI.Maptor.Presentation.Wpf.Controls.MaptorIconKind;
 
 namespace IRI.Maptor.Samples.Wpf.Gallery.Shell;
 
@@ -142,7 +142,7 @@ public partial class MapTimeBar : UserControl
         liveToggle.IsChecked = _clock.IsLive;
         playToggle.IsChecked = _clock.IsPlaying;
 
-        playIcon.Kind = _clock.IsPlaying ? PackIconMaterialKind.PauseCircleOutline : PackIconMaterialKind.PlayCircleOutline;
+        playIcon.Kind = _clock.IsPlaying ? MaptorIconKind.Pause : MaptorIconKind.Play;
         playText.Text = _clock.IsPlaying ? "Pause" : "Play";
 
         _updatingControls = false;

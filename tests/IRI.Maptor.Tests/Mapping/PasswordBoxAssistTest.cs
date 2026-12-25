@@ -6,6 +6,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 
 using IRI.Maptor.Presentation.Wpf.Behaviors;
+using IRI.Maptor.Presentation.Wpf.Controls;
 using IRI.Maptor.Presentation.Wpf.Controls.Dialogs;
 using IRI.Maptor.Presentation.Wpf.Helpers;
 using IRI.Maptor.Presentation.Wpf.ViewModels.Dialogs;
@@ -125,13 +126,17 @@ public class PasswordBoxAssistTest
             var (window, box) = Show();
             var revealed = Part<TextBox>(box, "PART_RevealedText");
 
+            var icon = Part<MaptorIcon>(box, "revealIcon");
+            Assert.Equal(MaptorIconKind.ShowPassword, icon.Kind);
             box.Password = "abc123";
             PasswordBoxAssist.SetIsRevealed(box, true);
             Pump();
 
+            Assert.Equal(MaptorIconKind.HidePassword, icon.Kind);
             PasswordBoxAssist.SetIsRevealed(box, false);
             Pump();
 
+            Assert.Equal(MaptorIconKind.ShowPassword, icon.Kind);
             Assert.Equal(string.Empty, revealed.Text);
             Assert.Equal(Visibility.Collapsed, revealed.Visibility);
             Assert.Equal("abc123", box.Password);

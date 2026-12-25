@@ -6,7 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-using MahApps.Metro.IconPacks;
+using IRI.Maptor.Presentation.Wpf.Controls;
 
 using IRI.Maptor.Presentation.Core.Localization;
 using IRI.Maptor.Presentation.Wpf.Helpers;
@@ -91,7 +91,7 @@ public sealed class PositionBox : Border
 
         var otherEndContent = new StackPanel { Orientation = Orientation.Horizontal };
 
-        otherEndContent.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.SwapHorizontal, Width = 13, Height = 13, VerticalAlignment = VerticalAlignment.Center });
+        otherEndContent.Children.Add(new MaptorIcon { Kind = MaptorIconKind.ReverseDirection, Width = 13, Height = 13, VerticalAlignment = VerticalAlignment.Center });
         otherEndContent.Children.Add(_otherEndText);
 
         // the frame, the buttons of Maptor and the keys of the box: as every box typed in on the map
@@ -132,21 +132,11 @@ public sealed class PositionBox : Border
         if (canSplit)
         {
             // the two ways to cut: the line stays one feature and gains a part, or its two sides become two features
-            Button SplitButton(string icon, string text, bool intoFeatures)
+            Button SplitButton(MaptorIconKind icon, string text, bool intoFeatures)
             {
                 var content = new StackPanel { Orientation = Orientation.Horizontal };
 
-                var symbol = new System.Windows.Shapes.Path
-                {
-                    Data = System.Windows.Media.Geometry.Parse(icon),
-                    Width = 14,
-                    Height = 14,
-                    Stretch = System.Windows.Media.Stretch.Uniform,
-                    VerticalAlignment = VerticalAlignment.Center,
-                    FlowDirection = FlowDirection.LeftToRight,
-                };
-
-                symbol.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, TextBrush);
+                var symbol = new MaptorIcon { Kind = icon, Width = 14, Height = 14, VerticalAlignment = VerticalAlignment.Center };
 
                 content.Children.Add(symbol);
                 content.Children.Add(new TextBlock { Text = text, Margin = new Thickness(5, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
@@ -167,8 +157,8 @@ public sealed class PositionBox : Border
 
             _split = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
 
-            _split.Children.Add(SplitButton(EditIcons.SplitIntoParts, localization["mapPanel_edit_splitIntoParts"], intoFeatures: false));
-            _split.Children.Add(SplitButton(EditIcons.SplitIntoFeatures, localization["mapPanel_edit_splitIntoFeatures"], intoFeatures: true));
+            _split.Children.Add(SplitButton(MaptorIconKind.SplitIntoParts, localization["mapPanel_edit_splitIntoParts"], intoFeatures: false));
+            _split.Children.Add(SplitButton(MaptorIconKind.SplitIntoFeatures, localization["mapPanel_edit_splitIntoFeatures"], intoFeatures: true));
 
             rows.Children.Add(_split);
         }

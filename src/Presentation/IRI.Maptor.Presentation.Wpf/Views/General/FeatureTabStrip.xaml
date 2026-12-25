@@ -2,7 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
              x:Name="root">
     <!-- The tabs of the open attribute tables, without the tables: one pill per entry of the map view
          model's SelectedLayers, the chosen one being CurrentLayer. FeatureTabControl shows it above its
@@ -59,7 +59,7 @@
                         <Viewbox>
                             <!--follows the button, which follows the pill: dark on an unselected
                                 tab, light on the selected accent fill, red on hover-->
-                            <iconPacks:PackIconMaterial Kind="CloseThick"
+                            <solid:MaptorIcon Kind="CloseTable"
                                 Foreground="{Binding RelativeSource={RelativeSource AncestorType={x:Type Button}}, Path=Foreground}"/>
                         </Viewbox>
                     </Button>

@@ -1,12 +1,12 @@
 ﻿<UserControl x:Class="IRI.Maptor.Presentation.Wpf.Controls.MultiSelectItem"
             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
             xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
-            mc:Ignorable="d"  
-            xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+            mc:Ignorable="d"
             FlowDirection="RightToLeft" >
     <Grid>
         <Grid.Resources>
@@ -154,16 +154,9 @@
         </ComboBox>
 
         <Button Grid.Column="2" Command="{Binding AddCommand}">
-            <iconPacks:PackIconMaterial
-                Kind="{Binding PathKind, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}}"
-                Width="{Binding Path=PathSize, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}}" 
-                Height="{Binding Path=PathSize, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}}"
-                Foreground="{Binding Path=Foreground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Button}}"/>
-            <!--<Path Data="{Binding Path=PathData, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}}" Stretch="Uniform"
-                  Width="{Binding Path=PathSize, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}}" 
-                  Height="{Binding Path=PathSize, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}}"
-                  Fill="{Binding Path=Foreground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Button}}" 
-                  Stroke="{Binding Path=Foreground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Button}}"/>-->
+            <solid:MaptorIcon Kind="{Binding PathKind, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                              Width="{Binding PathSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                              Height="{Binding PathSize, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
         </Button>
 
         <RadioButton Padding="2" Grid.Column="3" Content="و" Style="{StaticResource {x:Type ToggleButton}}" 

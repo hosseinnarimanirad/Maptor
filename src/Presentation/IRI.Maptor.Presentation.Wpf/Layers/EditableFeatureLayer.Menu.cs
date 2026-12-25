@@ -1,4 +1,5 @@
 using System;
+using IRI.Maptor.Presentation.Wpf.Controls;
 using System.Linq;
 using System.Windows;
 using System.Windows.Media;
@@ -30,7 +31,6 @@ using IRI.Maptor.Presentation.Core.Localization;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Core.Models;
 using IRI.Maptor.Presentation.Core.Data;
-using MahApps.Metro.IconPacks;
 using Texts = IRI.Maptor.Presentation.Core.Properties.Resources;
 
 namespace IRI.Maptor.Presentation.Wpf.Layers;
@@ -43,8 +43,6 @@ public partial class EditableFeatureLayer
 {
     /// <summary>Asks the map to show the menu where the right click was.</summary>
     public Action<EditMenu, MouseButtonEventArgs>? RequestEditMenu;
-
-    private static string? Icon(PackIconMaterialKind kind) => MapOptionsIcon.FromMaterial(kind);
 
     // How much each action matters: the ring has few buttons and gives them to the highest (the rest are in the menu
     // of "More"). What removes, then what the place is for (continue line, add point; extend and trim when the map
@@ -87,17 +85,17 @@ public partial class EditableFeatureLayer
             ? string.Format(System.Globalization.CultureInfo.CurrentCulture, Texts.mapPanel_selection_deleteCount, SelectedVertexCount)
             : Texts.mapPanel_currentPoint_delete;
 
-        items.Add(new EditMenuItem(deleteText, Icon(PackIconMaterialKind.TrashCanOutline), () => { if (deletesSelection) DeleteSelectedVertices(); else TryDeleteVertex(locateable); })
+        items.Add(new EditMenuItem(deleteText, deletesSelection ? MaptorIconKind.DeleteSelectedVertices : MaptorIconKind.DeleteVertex, () => { if (deletesSelection) DeleteSelectedVertices(); else TryDeleteVertex(locateable); })
         {
             IsDanger = true,
             Priority = DeletePriority,
         });
 
         if (isLineEnd && RequestContinueLine is { } continueLine)
-            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_continueLine, Icon(PackIconMaterialKind.VectorPolylinePlus), () => continueLine(locateable)) { Priority = PlacePriority });
+            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_continueLine, MaptorIconKind.ContinueLine, () => continueLine(locateable)) { Priority = PlacePriority });
 
         if (extension is not null)
-            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_extendToEdge, Icon(PackIconMaterialKind.RayStartArrow), () => TryExtendToEdge(locateable, extension)) { Priority = ToEdgePriority, IsAdvanced = true });
+            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_extendToEdge, MaptorIconKind.ExtendToEdge, () => TryExtendToEdge(locateable, extension)) { Priority = ToEdgePriority, IsAdvanced = true });
 
         if (!isLineEnd && CanSplitAt(locateable))
             items.Add(SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(locateable, intoFeatures))));
@@ -111,10 +109,10 @@ public partial class EditableFeatureLayer
 
         // where two parts meet end to end: join them
         if (CanJoinAt(locateable))
-            items.Add(new EditMenuItem(Texts.mapPanel_edit_joinHere, EditIcons.JoinHere, () => TryJoinAt(locateable)) { Id = "edit.join.here", Priority = PartsPriority, IsAdvanced = true });
+            items.Add(new EditMenuItem(Texts.mapPanel_edit_joinHere, MaptorIconKind.JoinHere, () => TryJoinAt(locateable)) { Id = "edit.join.here", Priority = PartsPriority, IsAdvanced = true });
 
         if (!isLineEnd && IsOnStraightLine(locateable) && RequestPositionOnLine is { } position)
-            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_positionOnLine, Icon(PackIconMaterialKind.Ruler), () => position(locateable)) { Id = "edit.position.line", Priority = PartsPriority, IsAdvanced = true });
+            items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_positionOnLine, MaptorIconKind.PositionOnLine, () => position(locateable)) { Id = "edit.position.line", Priority = PartsPriority, IsAdvanced = true });
 
         if (CanReshape && (HasArea || !isLineEnd))
             items.Add(ReshapeItem(here));
@@ -127,8 +125,8 @@ public partial class EditableFeatureLayer
         }
 
         // the two have one priority, so the ring never shows one without the other
-        items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_displayCoordinate, Icon(PackIconMaterialKind.AxisArrowInfo), () => ToggleCoordinateLabel(point, locateable)) { Id = "edit.coordinates.display", Priority = CoordinatesPriority, StartsGroup = true });
-        items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_copyCoordinate, Icon(PackIconMaterialKind.ContentCopy), () => CopyCoordinate(point)) { Id = "edit.coordinates.copy", Priority = CoordinatesPriority });
+        items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_displayCoordinate, MaptorIconKind.ShowCoordinates, () => ToggleCoordinateLabel(point, locateable)) { Id = "edit.coordinates.display", Priority = CoordinatesPriority, StartsGroup = true });
+        items.Add(new EditMenuItem(Texts.mapPanel_currentPoint_copyCoordinate, MaptorIconKind.CopyCoordinates, () => CopyCoordinate(point)) { Id = "edit.coordinates.copy", Priority = CoordinatesPriority });
 
         // a sketch is ended by its own keys and clicks, not from here; the ring is not for ending an edit either.
         // The ring stands around the vertex, which shows the place itself.
@@ -162,7 +160,7 @@ public partial class EditableFeatureLayer
             // on the edge of a hole: take it away (the polygon is filled there)
             if (CanDrawInEdit && IsHole(edge.Part))
             {
-                items.Add(new EditMenuItem(Texts.mapPanel_edit_deleteHole, Icon(PackIconMaterialKind.VectorSquareRemove), () => TryDeleteHole(edge.Part))
+                items.Add(new EditMenuItem(Texts.mapPanel_edit_deleteHole, MaptorIconKind.DeleteHole, () => TryDeleteHole(edge.Part))
                 {
                     Id = "edit.hole.delete",
                     IsDanger = true,
@@ -172,14 +170,14 @@ public partial class EditableFeatureLayer
 
             // on the edge at the place the menu was opened for; the new point can be placed by a distance along
             // the line straight away
-            items.Add(new EditMenuItem(Texts.map_draw_addPoint, Icon(PackIconMaterialKind.VectorPointPlus), () =>
+            items.Add(new EditMenuItem(Texts.map_draw_addPoint, MaptorIconKind.AddPoint, () =>
             {
                 if (InsertVertex(edge, edge.Point) is { } added)
                     RequestPositionOnLine?.Invoke(added);
             }) { Priority = PlacePriority });
 
             if (trim is not null)
-                items.Add(new EditMenuItem(Texts.mapPanel_edit_trimToEdge, Icon(PackIconMaterialKind.ContentCut), () => TryTrimToEdge(edge, trim)) { Priority = ToEdgePriority, IsAdvanced = true });
+                items.Add(new EditMenuItem(Texts.mapPanel_edit_trimToEdge, MaptorIconKind.TrimToEdge, () => TryTrimToEdge(edge, trim)) { Priority = ToEdgePriority, IsAdvanced = true });
 
             if (CanSplitAt(edge))
                 items.Add(SplitItem(intoFeatures => SplitWhenSure(() => TrySplitAt(edge, intoFeatures))));
@@ -205,17 +203,17 @@ public partial class EditableFeatureLayer
                 var offsets = new List<EditMenuItem>();
 
                 if (CanOffsetCopyIntoParts)
-                    offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopy, Icon(PackIconMaterialKind.ContentDuplicate), () => BeginEditSketch(EditSketchKind.OffsetCopy, edge.Point)) { Id = "edit.offset.copy", IsAdvanced = true, Priority = OffsetPriority });
+                    offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopy, MaptorIconKind.OffsetCopyPart, () => BeginEditSketch(EditSketchKind.OffsetCopy, edge.Point)) { Id = "edit.offset.copy", IsAdvanced = true, Priority = OffsetPriority });
 
                 if (CanOffsetCopyIntoFeatures)
-                    offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopyIntoFeatures, EditIcons.SplitIntoFeatures, () => BeginEditSketch(EditSketchKind.OffsetCopyIntoFeatures, edge.Point)) { Id = "edit.offset.copyFeature", IsAdvanced = true, Priority = OffsetPriority });
+                    offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offsetCopyIntoFeatures, MaptorIconKind.OffsetCopyAsAFeature, () => BeginEditSketch(EditSketchKind.OffsetCopyIntoFeatures, edge.Point)) { Id = "edit.offset.copyFeature", IsAdvanced = true, Priority = OffsetPriority });
 
-                offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offset, Icon(PackIconMaterialKind.ArrowExpandHorizontal), () => BeginEditSketch(EditSketchKind.OffsetMove, edge.Point)) { Id = "edit.offset.move", IsAdvanced = true, Priority = OffsetPriority });
+                offsets.Add(new EditMenuItem(Texts.mapPanel_edit_offset, MaptorIconKind.OffsetMove, () => BeginEditSketch(EditSketchKind.OffsetMove, edge.Point)) { Id = "edit.offset.move", IsAdvanced = true, Priority = OffsetPriority });
 
                 // one line that opens its ways, as move and rotate; a polygon has only the one way
                 items.Add(offsets.Count == 1
                     ? offsets[0]
-                    : new EditMenuItem(Texts.mapPanel_currentPart_offset, Icon(PackIconMaterialKind.ArrowExpandHorizontal), offsets) { Id = "edit.offset", IsAdvanced = true, Priority = OffsetPriority });
+                    : new EditMenuItem(Texts.mapPanel_currentPart_offset, MaptorIconKind.OffsetMove, offsets) { Id = "edit.offset", IsAdvanced = true, Priority = OffsetPriority });
             }
         }
 
@@ -259,10 +257,10 @@ public partial class EditableFeatureLayer
     // "split here" groups the two ways to cut: the line stays one feature and gains a part, or its two sides become
     // two features. On the ring a click runs the one used last (into parts at first).
     private static EditMenuItem SplitItem(Action<bool> split)
-        => new(Texts.mapPanel_edit_split, EditIcons.SplitHere, new[]
+        => new(Texts.mapPanel_edit_split, MaptorIconKind.SplitHere, new[]
         {
-            new EditMenuItem(Texts.mapPanel_edit_splitIntoParts, EditIcons.SplitIntoParts, () => split(false)) { Id = "edit.split.parts" },
-            new EditMenuItem(Texts.mapPanel_edit_splitIntoFeatures, EditIcons.SplitIntoFeatures, () => split(true)) { Id = "edit.split.features" },
+            new EditMenuItem(Texts.mapPanel_edit_splitIntoParts, MaptorIconKind.SplitIntoParts, () => split(false)) { Id = "edit.split.parts" },
+            new EditMenuItem(Texts.mapPanel_edit_splitIntoFeatures, MaptorIconKind.SplitIntoFeatures, () => split(true)) { Id = "edit.split.features" },
         })
         {
             Id = "edit.split",
@@ -272,10 +270,10 @@ public partial class EditableFeatureLayer
 
     // "cut polygon" groups its two ways, as "split here" does: the pieces stay parts of one feature, or become features
     private EditMenuItem CutItem(Point start)
-        => new(Texts.mapPanel_edit_cutPolygon, EditIcons.CutPolygon, new[]
+        => new(Texts.mapPanel_edit_cutPolygon, MaptorIconKind.CutPolygon, new[]
         {
-            new EditMenuItem(Texts.mapPanel_edit_cutIntoParts, EditIcons.SplitIntoParts, () => BeginEditSketch(EditSketchKind.Cut, start)) { Id = "edit.cut.parts" },
-            new EditMenuItem(Texts.mapPanel_edit_cutIntoFeatures, EditIcons.SplitIntoFeatures, () => BeginEditSketch(EditSketchKind.CutIntoFeatures, start)) { Id = "edit.cut.features" },
+            new EditMenuItem(Texts.mapPanel_edit_cutIntoParts, MaptorIconKind.CutIntoParts, () => BeginEditSketch(EditSketchKind.Cut, start)) { Id = "edit.cut.parts" },
+            new EditMenuItem(Texts.mapPanel_edit_cutIntoFeatures, MaptorIconKind.CutIntoFeatures, () => BeginEditSketch(EditSketchKind.CutIntoFeatures, start)) { Id = "edit.cut.features" },
         })
         {
             Id = "edit.cut",
@@ -289,14 +287,14 @@ public partial class EditableFeatureLayer
     {
         var kinds = new List<EditMenuItem>
         {
-            new(Texts.mapPanel_edit_move, Icon(PackIconMaterialKind.CursorMove), () => BeginEditSketch(EditSketchKind.Move, start)) { Id = "edit.move.move" },
-            new(Texts.mapPanel_edit_copyAsPart, Icon(PackIconMaterialKind.ContentDuplicate), () => BeginEditSketch(EditSketchKind.Copy, start)) { Id = "edit.move.copyPart", IsAdvanced = true },
+            new(Texts.mapPanel_edit_move, MaptorIconKind.Move, () => BeginEditSketch(EditSketchKind.Move, start)) { Id = "edit.move.move" },
+            new(Texts.mapPanel_edit_copyAsPart, MaptorIconKind.CopyAsPart, () => BeginEditSketch(EditSketchKind.Copy, start)) { Id = "edit.move.copyPart", IsAdvanced = true },
         };
 
         if (CanCopyIntoFeatures)
-            kinds.Add(new EditMenuItem(Texts.mapPanel_edit_copyAsFeature, EditIcons.SplitIntoFeatures, () => BeginEditSketch(EditSketchKind.CopyIntoFeatures, start)) { Id = "edit.move.copyFeature", IsAdvanced = true });
+            kinds.Add(new EditMenuItem(Texts.mapPanel_edit_copyAsFeature, MaptorIconKind.CopyAsFeature, () => BeginEditSketch(EditSketchKind.CopyIntoFeatures, start)) { Id = "edit.move.copyFeature", IsAdvanced = true });
 
-        return new EditMenuItem(Texts.mapPanel_edit_move, Icon(PackIconMaterialKind.CursorMove), kinds)
+        return new EditMenuItem(Texts.mapPanel_edit_move, MaptorIconKind.Move, kinds)
         {
             Id = "edit.move",
             Priority = MovePriority,
@@ -306,10 +304,10 @@ public partial class EditableFeatureLayer
 
     // "rotate" groups its two pivots: the middle of the part, or this place
     private EditMenuItem RotateItem(Point start)
-        => new(Texts.mapPanel_edit_rotate, Icon(PackIconMaterialKind.RotateRight), new[]
+        => new(Texts.mapPanel_edit_rotate, MaptorIconKind.RotateAboutCenter, new[]
         {
-            new EditMenuItem(Texts.mapPanel_edit_rotate, Icon(PackIconMaterialKind.RotateRight), () => BeginEditSketch(EditSketchKind.Rotate, start)) { Id = "edit.rotate.middle" },
-            new EditMenuItem(Texts.mapPanel_edit_rotateAround, Icon(PackIconMaterialKind.Rotate3dVariant), () => BeginEditSketch(EditSketchKind.RotateAround, start)) { Id = "edit.rotate.here" },
+            new EditMenuItem(Texts.mapPanel_edit_rotate, MaptorIconKind.RotateAboutCenter, () => BeginEditSketch(EditSketchKind.Rotate, start)) { Id = "edit.rotate.middle" },
+            new EditMenuItem(Texts.mapPanel_edit_rotateAround, MaptorIconKind.RotateAboutChosenPoint, () => BeginEditSketch(EditSketchKind.RotateAround, start)) { Id = "edit.rotate.here" },
         })
         {
             Id = "edit.rotate",
@@ -319,7 +317,7 @@ public partial class EditableFeatureLayer
 
     // a new stretch of the line or the outline, drawn from here
     private EditMenuItem ReshapeItem(Point start)
-        => new(Texts.mapPanel_edit_reshape, EditIcons.Reshape, () => BeginEditSketch(EditSketchKind.Reshape, start))
+        => new(Texts.mapPanel_edit_reshape, MaptorIconKind.ReshapeEdge, () => BeginEditSketch(EditSketchKind.Reshape, start))
         {
             Id = "edit.reshape",
             Priority = ReshapePriority,

@@ -1,4 +1,5 @@
 using System;
+using IRI.Maptor.Presentation.Wpf.Controls;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -25,6 +26,8 @@ public class IdentifyFeatureAction
     public required string Text { get; init; }
 
     public string? ToolTip { get; init; }
+
+    public MaptorIconKind IconKind { get; init; }
 
     /// <summary>Icon geometry as path markup, as in <see cref="IFeatureTableCommand.PathMarkup"/>; optional.</summary>
     public string? PathMarkup { get; init; }

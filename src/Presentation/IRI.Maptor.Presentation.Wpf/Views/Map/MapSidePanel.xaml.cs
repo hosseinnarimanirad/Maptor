@@ -8,7 +8,6 @@ using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
 
-using MahApps.Metro.IconPacks;
 
 namespace IRI.Maptor.Presentation.Wpf.Controls;
 
@@ -50,18 +49,15 @@ public partial class MapSidePanel : NotifiableUserControl
         set => SetValue(TitleProperty, value);
     }
 
-    public static readonly DependencyProperty IconKindProperty = DependencyProperty.Register(
-        nameof(IconKind), typeof(PackIconMaterialKind), typeof(MapSidePanel),
-        new PropertyMetadata(PackIconMaterialKind.None, (d, e) => ((MapSidePanel)d).UpdateIcon()));
+    public static readonly DependencyProperty SolidIconProperty = DependencyProperty.Register(
+        nameof(SolidIcon), typeof(MaptorIconKind), typeof(MapSidePanel),
+        new PropertyMetadata(MaptorIconKind.None, (d, e) => ((MapSidePanel)d).UpdateIcon()));
 
-    /// <summary>
-    /// The icon before the title; none while <see cref="PackIconMaterialKind.None"/>. A Material icon, so it can be
-    /// the same as on the ribbon command that opens the panel.
-    /// </summary>
-    public PackIconMaterialKind IconKind
+    /// <summary>The optional glyph beside the panel title.</summary>
+    public MaptorIconKind SolidIcon
     {
-        get => (PackIconMaterialKind)GetValue(IconKindProperty);
-        set => SetValue(IconKindProperty, value);
+        get => (MaptorIconKind)GetValue(SolidIconProperty);
+        set => SetValue(SolidIconProperty, value);
     }
 
     public static readonly DependencyProperty GuideSourceProperty = DependencyProperty.Register(
@@ -268,19 +264,12 @@ public partial class MapSidePanel : NotifiableUserControl
 
     private void UpdateIcon()
     {
-        // called from the constructor before InitializeComponent has run only if a style sets IconKind
-        if (headerIcon is null)
+        // called from the constructor before InitializeComponent has run only if a style sets SolidIcon
+        if (solidHeaderIcon is null)
             return;
 
-        if (IconKind != PackIconMaterialKind.None)
-        {
-            headerIcon.Kind = IconKind;
-            headerIcon.Visibility = Visibility.Visible;
-        }
-        else
-        {
-            headerIcon.Visibility = Visibility.Collapsed;
-        }
+        solidHeaderIcon.Kind = SolidIcon;
+        solidHeaderIcon.Visibility = SolidIcon == MaptorIconKind.None ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void CloseButton_Click(object sender, RoutedEventArgs e) => this.IsOpen = false;

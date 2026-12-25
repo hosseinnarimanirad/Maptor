@@ -1,4 +1,5 @@
 using System;
+using IRI.Maptor.Presentation.Wpf.Controls;
 using System.Collections.Generic;
 
 namespace IRI.Maptor.Presentation.Wpf.Models;
@@ -9,6 +10,15 @@ namespace IRI.Maptor.Presentation.Wpf.Models;
 /// </summary>
 public sealed class EditMenuItem
 {
+    public EditMenuItem(string text, MaptorIconKind icon, Action run)
+        : this(text, null, run) => IconKind = icon;
+
+    public EditMenuItem(string text, MaptorIconKind icon, IReadOnlyList<EditMenuItem> children)
+        : this(text, null, children) => IconKind = icon;
+
+    /// <summary>A built-in action glyph. None leaves the optional custom path in control.</summary>
+    public MaptorIconKind IconKind { get; private init; }
+
     public EditMenuItem(string text, string? icon, Action run)
     {
         Text = text;
@@ -71,6 +81,7 @@ public sealed class EditMenuItem
     public EditMenuItem WithChildren(IReadOnlyList<EditMenuItem> children)
         => new(Text, Icon, children)
         {
+            IconKind = IconKind,
             Id = Id,
             IsDanger = IsDanger,
             StartsGroup = StartsGroup,

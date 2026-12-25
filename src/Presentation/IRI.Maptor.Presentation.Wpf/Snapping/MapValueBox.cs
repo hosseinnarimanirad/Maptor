@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-using MahApps.Metro.IconPacks;
+using IRI.Maptor.Presentation.Wpf.Controls;
 
 using IRI.Maptor.Presentation.Core.Localization;
 
@@ -50,7 +50,7 @@ public sealed class MapValueBox : Border
         {
             var content = new StackPanel { Orientation = Orientation.Horizontal };
 
-            content.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.SwapVertical, Width = 13, Height = 13, VerticalAlignment = VerticalAlignment.Center });
+            content.Children.Add(new MaptorIcon { Kind = MaptorIconKind.SwitchOffsetSide, Width = 13, Height = 13, VerticalAlignment = VerticalAlignment.Center });
             content.Children.Add(new TextBlock { Text = buttonText, Margin = new Thickness(5, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
 
             var button = new Button

@@ -96,7 +96,6 @@ public class DataSourceKindToGeometryConverter : IValueConverter
 
     //private static Geometry GetFallbackGeometry()
     //{
-    //    ////var data = new PackIconMaterial() { Kind = PackIconMaterialKind.StretchToPageOutline }.Data;
 
     //    ////return Geometry.Parse(data);
 

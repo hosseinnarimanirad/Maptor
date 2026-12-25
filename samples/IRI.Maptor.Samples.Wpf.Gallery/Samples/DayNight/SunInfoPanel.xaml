@@ -1,7 +1,7 @@
 <UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.DayNight.SunInfoPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf"
              Width="316">
     <UserControl.Resources>
         <Style x:Key="RowLabel" TargetType="TextBlock">
@@ -46,9 +46,9 @@
             <DockPanel>
                 <Button DockPanel.Dock="Right" Style="{StaticResource IRI.Maptor.Styles.Button.IconSquare}"
                         Click="OnClose" ToolTip="Close (Esc)" AutomationProperties.Name="Close">
-                    <iconPacks:PackIconMaterial Kind="Close" Width="12" Height="12" />
+                    <solid:MaptorIcon Kind="CloseDialog" Width="12" Height="12" />
                 </Button>
-                <iconPacks:PackIconMaterial Kind="MapMarkerOutline" Width="16" Height="16" VerticalAlignment="Center"
+                <solid:MaptorIcon Kind="PickOnMap" Width="16" Height="16" VerticalAlignment="Center"
                                             Foreground="{DynamicResource MahApps.Brushes.Accent}" Margin="0,0,8,0" />
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="Sun at this place" FontWeight="SemiBold"
@@ -61,7 +61,7 @@
             <!-- Right now -->
             <Border x:Name="phaseChip" HorizontalAlignment="Left" Margin="0,10,0,0" Padding="10,3" CornerRadius="11">
                 <StackPanel Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial x:Name="phaseIcon" Width="13" Height="13" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <solid:MaptorIcon x:Name="phaseIcon" Width="13" Height="13" VerticalAlignment="Center" Margin="0,0,6,0" />
                     <TextBlock x:Name="phaseText" FontWeight="SemiBold" VerticalAlignment="Center"
                                FontSize="{StaticResource IRI.Maptor.Styles.Size.Text.Small}" />
                 </StackPanel>

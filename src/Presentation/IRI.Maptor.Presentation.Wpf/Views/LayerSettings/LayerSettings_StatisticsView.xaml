@@ -3,7 +3,7 @@
                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                 xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
                 xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
-                xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+                xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
                 xmlns:sys="clr-namespace:System;assembly=mscorlib"
                 xmlns:viewModels="clr-namespace:IRI.Maptor.Presentation.Wpf.ViewModels.LayerSettings"
                 xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core" >
@@ -141,7 +141,7 @@
                     </Grid.ColumnDefinitions>
                     <DockPanel Grid.Column="0" Margin="8,0">
                         <!--a value the field's domain does not allow-->
-                        <iconPacks:PackIconMaterial x:Name="outOfDomain" DockPanel.Dock="Left" Kind="AlertOutline" Width="13" Height="13"
+                        <solid:MaptorIcon x:Name="outOfDomain" DockPanel.Dock="Left" Kind="LayerWarning" Width="13" Height="13"
                                                     Margin="0,0,6,0" VerticalAlignment="Center" Visibility="Collapsed"
                                                     Foreground="{DynamicResource IRI.Maptor.Brushes.Warning}"
                                                     ToolTip="{Binding [layerSettings_statistics_outOfDomainTooltip], Source={StaticResource Localization}}"/>
@@ -206,8 +206,8 @@
         <Border Grid.Row="0" Margin="4" Style="{StaticResource IRI.Maptor.Styles.Border.Banner.Accent}"
                 Visibility="{Binding IsLiveLayer, Converter={StaticResource boolToVisibilityConverter}}">
             <DockPanel>
-                <iconPacks:PackIconMaterial Kind="CloudOutline" Foreground="{DynamicResource MahApps.Brushes.Accent}"
-                                            Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.FieldAdornment}"/>
+                <solid:MaptorIcon Kind="LayerOnline" Foreground="{DynamicResource MahApps.Brushes.Accent}"
+                                            Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.FieldAdornment}"/>
                 <TextBlock TextWrapping="Wrap" Text="{Binding [layerSettings_statistics_liveOnServer], Source={StaticResource Localization}}"/>
             </DockPanel>
         </Border>
@@ -267,7 +267,7 @@
                 <!--geometry mode has no input: say what it measures instead-->
                 <DockPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center"
                            Visibility="{Binding IsGeometryMode, Converter={StaticResource boolToVisibilityConverter}}">
-                    <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="RulerSquare" Width="16" Height="16" Margin="0,0,8,0"
+                    <solid:MaptorIcon DockPanel.Dock="Left" Kind="SpanLength" Width="16" Height="16" Margin="0,0,8,0"
                                                 VerticalAlignment="Center" Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
                     <TextBlock TextWrapping="Wrap" Style="{StaticResource Statistics.Caption}"
                                Text="{Binding [layerSettings_statistics_geometryHint], Source={StaticResource Localization}}"/>
@@ -294,7 +294,7 @@
                             Command="{Binding CancelCommand}"
                             Visibility="{Binding IsBusy, Converter={StaticResource boolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="Close" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                            <solid:MaptorIcon Kind="CloseDialog" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                        Text="{Binding [common_cancel], Source={StaticResource Localization}}"/>
                         </StackPanel>
@@ -302,7 +302,7 @@
                     <Button Style="{StaticResource IRI.Maptor.Styles.Button.Dialogs.Primary}" Margin="0"
                             Command="{Binding ComputeCommand}">
                         <StackPanel Orientation="Horizontal">
-                            <iconPacks:PackIconMaterial Kind="Calculator" Style="{StaticResource IRI.Maptor.Styles.PackIconMaterial.ButtonContent}"/>
+                            <solid:MaptorIcon Kind="Calculate" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.ButtonContent}"/>
                             <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.ButtonContent}"
                                        Text="{Binding [layerSettings_statistics_compute], Source={StaticResource Localization}}"/>
                         </StackPanel>
@@ -325,7 +325,7 @@
                     <Binding Path="CanCompute"/>
                 </MultiBinding>
             </StackPanel.Visibility>
-            <iconPacks:PackIconMaterial Kind="ChartBoxOutline" Width="40" Height="40" HorizontalAlignment="Center"
+            <solid:MaptorIcon Kind="LayerStatistics" Width="40" Height="40" HorizontalAlignment="Center"
                                         Foreground="{DynamicResource MahApps.Brushes.Gray7}"/>
             <TextBlock Margin="0,8,0,0" Style="{StaticResource IRI.Maptor.Styles.TextBlock.EmptyState}"
                        Text="{Binding [layerSettings_statistics_emptyState], Source={StaticResource Localization}}"/>
@@ -539,7 +539,7 @@
 
             <DockPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="8,2"
                        Visibility="{Binding ResultNote, Converter={StaticResource stringNotNullOrEmptyToVisibilityConverter}}">
-                <iconPacks:PackIconMaterial DockPanel.Dock="Left" Kind="InformationOutline" Width="14" Height="14" Margin="0,0,6,0"
+                <solid:MaptorIcon DockPanel.Dock="Left" Kind="Information" Width="14" Height="14" Margin="0,0,6,0"
                                             VerticalAlignment="Center" Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
                 <TextBlock TextWrapping="Wrap" Style="{StaticResource Statistics.Caption}" Text="{Binding ResultNote}"/>
             </DockPanel>

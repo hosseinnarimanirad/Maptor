@@ -232,7 +232,7 @@ The components follow MVVM pattern:
 - `IRI.Maptor.Core.Ogc` - SLD data model
 - `IRI.Maptor.Presentation.Wpf` - Base classes and utilities
 - `MahApps.Metro` - UI controls (ColorPicker, NumericUpDown, etc.)
-- `MahApps.Metro.IconPacks.Modern` - Icons
+- `MaptorIcon` - Icons
 
 ## Future enhancements
 
