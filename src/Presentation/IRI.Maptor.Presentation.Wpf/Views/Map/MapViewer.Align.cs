@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -19,7 +20,8 @@ namespace IRI.Maptor.Presentation.Wpf.Controls;
 // the colour of an edit's line, a picked polygon outlined thick in its new shape, what it gives up red, the pockets
 // it takes green. The polygon under the pointer is outlined dashed before any click, grey with the reason beside
 // the pointer when it cannot be aligned. A click picks or unpicks, a drag still pans, Enter applies, Esc or a right
-// click leaves with nothing changed. It runs as the merge of drawings does (PickDrawingsToMerge).
+// click leaves with nothing changed; the bar at the top of the map (MapPickBar) says how many are picked and has
+// Apply and Cancel for the same. It runs as the merge of drawings does (PickDrawingsToMerge).
 public partial class MapViewer
 {
     private static readonly Color PickedColour = Color.FromRgb(0x25, 0x63, 0xEB);
@@ -37,7 +39,7 @@ public partial class MapViewer
 
     private EditSketchMarks? _alignMarks;
 
-    private MapNote? _alignNote;
+    private MapPickBar? _alignBar;
 
     // the polygon under the pointer and what a click on it would do
     private (IRI.Maptor.Core.Spatial.Primitives.Feature<IRI.Maptor.Core.Common.Primitives.Point> Feature, AlignPick Click)? _alignLit;
@@ -56,8 +58,8 @@ public partial class MapViewer
     /// <summary>The areas of the picked polygons, on the map; for tests.</summary>
     public EditSketchMarks? AlignMarksOnMap => _alignMarks;
 
-    /// <summary>The note of the align at the top of the map; for tests.</summary>
-    public MapNote? AlignNoteOnMap => _alignNote;
+    /// <summary>The bar of the align at the top of the map while neighbours are picked, else null; for tests.</summary>
+    public MapPickBar? AlignBarOnMap => _alignBar;
 
     /// <summary>The note beside the pointer (why a click did nothing); for tests.</summary>
     public PointerHint? PointerHintOnMap => _pointerHint;
@@ -71,7 +73,21 @@ public partial class MapViewer
         _alignEnded = new TaskCompletionSource<bool>();
 
         _alignMarks ??= new EditSketchMarks(mapOverlay);
-        _alignNote ??= new MapNote(mapOverlay);
+
+        var localization = LocalizationManager.Instance;
+
+        // on the menus' canvas: the marks' canvas takes no mouse input
+        var bar = new MapPickBar(localization["featureTable_alignNeighbours"], localization["common_apply"], localization["common_cancel"])
+        {
+            Applied = () => EndAlign(apply: _align is { Picked.Count: > 0 }),
+            Cancelled = () => EndAlign(apply: false),
+        };
+
+        bar.RenderTransform = bar.DragOffset;
+
+        this.menuOverlay.Children.Add(bar);
+
+        _alignBar = bar;
 
         PreviewMouseMove += Align_MouseMove;
         PreviewMouseLeftButtonDown += Align_LeftDown;
@@ -108,8 +124,14 @@ public partial class MapViewer
         OnMapStatusChanged -= Align_StatusChanged;
 
         _alignMarks?.Hide();
-        _alignNote?.Hide();
         _pointerHint?.Hide();
+
+        if (_alignBar is { } bar)
+        {
+            _alignBar = null;
+
+            this.menuOverlay.Children.Remove(bar);
+        }
 
         _align = null;
         _alignPressedAt = null;
@@ -123,7 +145,7 @@ public partial class MapViewer
         ended?.TrySetResult(apply);
     }
 
-    // the note with the number of picks, and every pick: its new outline, what it loses, what it gains
+    // the bar with the number of picks, the chosen polygon, and every pick: its new outline, what it loses, what it gains
     private void ShowAlign()
     {
         if (_align is not { } session || this.viewTransform is null)
@@ -131,9 +153,18 @@ public partial class MapViewer
 
         var localization = LocalizationManager.Instance;
 
-        _alignNote?.Show(
-            string.Format(System.Globalization.CultureInfo.CurrentCulture, localization["map_align_note"], session.Picked.Count),
-            localization.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight);
+        if (_alignBar is { } bar)
+        {
+            bar.Show(
+                string.Format(System.Globalization.CultureInfo.CurrentCulture, localization["map_align_note"], session.Picked.Count),
+                canApply: session.Picked.Count > 0);
+
+            // at the top middle, on whole pixels: its text stays sharp
+            bar.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+
+            Canvas.SetLeft(bar, Math.Round(Math.Max(4, (this.menuOverlay.ActualWidth - bar.DesiredSize.Width) / 2)));
+            Canvas.SetTop(bar, 10);
+        }
 
         var areas = new List<(IReadOnlyList<IReadOnlyList<Point>> Rings, Color Colour, bool Outlined)>();
 
@@ -241,11 +272,15 @@ public partial class MapViewer
     {
         if (e.LeftButton == MouseButtonState.Pressed || e.MiddleButton == MouseButtonState.Pressed)
             ShowAlign();
-        else
+        else if (!IsOnAlignBar(e))
             LookUnderPointer(e.GetPosition(this.mapView));
     }
 
-    private void Align_LeftDown(object sender, MouseButtonEventArgs e) => _alignPressedAt = e.GetPosition(this.mapView);
+    // a press or a move on the bar is the bar's: it picks nothing on the map under it
+    private bool IsOnAlignBar(RoutedEventArgs e)
+        => _alignBar is { } bar && e.OriginalSource is Visual source && (ReferenceEquals(source, bar) || bar.IsAncestorOf(source));
+
+    private void Align_LeftDown(object sender, MouseButtonEventArgs e) => _alignPressedAt = IsOnAlignBar(e) ? null : e.GetPosition(this.mapView);
 
     // a click, not the end of a pan: picks or unpicks the polygon under it. The button is left to the map, so a pan
     // ends as usual

@@ -5513,7 +5513,7 @@
     <value>Qonşuları uyğunlaşdır</value>
   </data>
   <data name="map_align_note" xml:space="preserve">
-    <value>Qonşuları uyğunlaşdır: poliqonu seçmək və ya seçimi ləğv etmək üçün klikləyin · {0} seçilib · Enter tətbiq edir · Esc ləğv edir</value>
+    <value>Poliqonu seçmək və ya seçimi ləğv etmək üçün klikləyin · {0} seçilib</value>
   </data>
   <data name="map_align_nothing" xml:space="preserve">
     <value>Burada uyğunlaşdırılası heç nə yoxdur</value>

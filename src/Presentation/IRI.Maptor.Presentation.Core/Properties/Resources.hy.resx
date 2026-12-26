@@ -5513,7 +5513,7 @@
     <value>Հավասարեցնել հարևանները</value>
   </data>
   <data name="map_align_note" xml:space="preserve">
-    <value>Հավասարեցնել հարևանները՝ սեղմեք բազմանկյունը՝ ընտրելու կամ ընտրությունը հանելու համար · ընտրված՝ {0} · Enter՝ կիրառել · Esc՝ չեղարկել</value>
+    <value>Սեղմեք բազմանկյունը՝ ընտրելու կամ ընտրությունը հանելու համար · ընտրված՝ {0}</value>
   </data>
   <data name="map_align_nothing" xml:space="preserve">
     <value>Այստեղ հավասարեցնելու բան չկա</value>

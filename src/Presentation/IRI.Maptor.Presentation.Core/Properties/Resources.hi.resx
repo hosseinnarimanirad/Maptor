@@ -5513,7 +5513,7 @@
     <value>पड़ोसियों को मिलाएँ</value>
   </data>
   <data name="map_align_note" xml:space="preserve">
-    <value>पड़ोसियों को मिलाएँ: बहुभुज को चुनने या हटाने के लिए क्लिक करें · {0} चुने गए · Enter से लागू · Esc से रद्द</value>
+    <value>बहुभुज को चुनने या हटाने के लिए क्लिक करें · {0} चुने गए</value>
   </data>
   <data name="map_align_nothing" xml:space="preserve">
     <value>यहाँ मिलाने के लिए कुछ नहीं है</value>

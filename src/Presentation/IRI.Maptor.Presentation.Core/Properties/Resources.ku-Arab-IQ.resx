@@ -5513,7 +5513,7 @@
     <value>ڕێککردنی دراوسێکان</value>
   </data>
   <data name="map_align_note" xml:space="preserve">
-    <value>ڕێککردنی دراوسێکان: کلیک لە فرەگۆشەیەک بکە بۆ هەڵبژاردن یان لابردنی · {0} هەڵبژێردراو · Enter جێبەجێی دەکات · Esc هەڵدەوەشێنێتەوە</value>
+    <value>کلیک لە فرەگۆشەیەک بکە بۆ هەڵبژاردن یان لابردنی · {0} هەڵبژێردراو</value>
   </data>
   <data name="map_align_nothing" xml:space="preserve">
     <value>لێرە هیچ شتێک نییە بۆ ڕێککردن</value>

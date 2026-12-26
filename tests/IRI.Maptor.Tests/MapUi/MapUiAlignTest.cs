@@ -83,7 +83,7 @@ public class MapUiAlignTest
             // the parcel that overlaps the reference is picked already: its outline and what it loses
             Assert.Equal(east.Id, Assert.Single(session.Picked).Feature.Id);
             Assert.Equal(2, host.Map.AlignMarksOnMap!.AreaCount);
-            Assert.Equal(string.Format(CultureInfo.CurrentCulture, Resources.map_align_note, 1), host.Map.AlignNoteOnMap!.Text);
+            Assert.Equal(string.Format(CultureInfo.CurrentCulture, Resources.map_align_note, 1), host.Map.AlignBarOnMap!.Note);
 
             host.Snapshot("align-start");
 
@@ -103,7 +103,7 @@ public class MapUiAlignTest
             Assert.Equal(west.Id, session.Picked[1].Feature.Id);
             Assert.Single(session.Picked[1].Alignment.Gained);
             Assert.Equal(4, host.Map.AlignMarksOnMap.AreaCount);
-            Assert.Equal(string.Format(CultureInfo.CurrentCulture, Resources.map_align_note, 2), host.Map.AlignNoteOnMap.Text);
+            Assert.Equal(string.Format(CultureInfo.CurrentCulture, Resources.map_align_note, 2), host.Map.AlignBarOnMap.Note);
 
             host.Snapshot("align-picked");
 
@@ -147,9 +147,72 @@ public class MapUiAlignTest
             Assert.Same(session, picks);
             Assert.Equal(2, picks!.Picked.Count);
             Assert.Null(host.Map.AlignOnMap);
-            Assert.False(host.Map.AlignNoteOnMap.IsShown);
+            Assert.Null(host.Map.AlignBarOnMap);
             Assert.Equal(0, host.Map.AlignMarksOnMap.AreaCount);
             Assert.Equal(0, host.Map.AlignMarksOnMap.OutlineCount);
+        });
+    }
+
+    [Fact]
+    public void TheBarsButtons_CancelAndApply_AndApplyNeedsAPick()
+    {
+        if (!MapUiHost.IsEnabled)
+            return;
+
+        MapUiHost.Run(host =>
+        {
+            WpfPoint Centre(System.Windows.FrameworkElement element)
+                => element.TranslatePoint(new WpfPoint(element.ActualWidth / 2, element.ActualHeight / 2), host.Map);
+
+            var (layer, reference, east, _) = AddParcels(host);
+
+            var picking = host.ViewModel.PickNeighboursToAlignAsync(layer, reference);
+
+            host.WaitFor(() => host.Map.AlignBarOnMap is { IsLoaded: true }, "the bar is not on the map");
+
+            var bar = host.Map.AlignBarOnMap!;
+
+            // one parcel is picked from the start, so there is something to apply
+            Assert.True(bar.CanApply);
+
+            host.Snapshot("align-bar");
+
+            host.Click(Centre(bar.CancelButton));
+
+            Assert.Null(host.Await(picking, "Cancel did not end the picking"));
+            Assert.Null(host.Map.AlignBarOnMap);
+
+            picking = host.ViewModel.PickNeighboursToAlignAsync(layer, reference);
+
+            host.WaitFor(() => host.Map.AlignBarOnMap is { IsLoaded: true }, "the bar is not on the map again");
+
+            bar = host.Map.AlignBarOnMap!;
+
+            var session = host.Map.AlignOnMap!;
+
+            // with the only pick unpicked there is nothing to apply: a click on Apply changes nothing
+            host.Click(new WpfPoint(450, 250));
+            host.WaitFor(() => session.Picked.Count == 0, "the east parcel was not unpicked");
+
+            Assert.False(bar.CanApply);
+
+            host.Click(Centre(bar.ApplyButton));
+            host.Pump(200);
+
+            Assert.Same(session, host.Map.AlignOnMap);
+            Assert.Empty(session.Picked);
+
+            host.Click(new WpfPoint(450, 250));
+            host.WaitFor(() => session.Picked.Count == 1, "the east parcel was not picked again");
+
+            Assert.True(bar.CanApply);
+
+            host.Click(Centre(bar.ApplyButton));
+
+            var picks = host.Await(picking, "Apply did not end the picking");
+
+            Assert.Equal(east.Id, Assert.Single(picks!.Picked).Feature.Id);
+            Assert.Null(host.Map.AlignBarOnMap);
         });
     }
 
@@ -180,7 +243,7 @@ public class MapUiAlignTest
             host.RightClick();
 
             Assert.Null(host.Await(picking, "a right click did not end the picking"));
-            Assert.False(host.Map.AlignNoteOnMap!.IsShown);
+            Assert.Null(host.Map.AlignBarOnMap);
 
             // a click now picks nothing: the map is at rest
             host.Click(new WpfPoint(250, 250));

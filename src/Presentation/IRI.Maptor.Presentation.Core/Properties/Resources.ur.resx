@@ -5513,7 +5513,7 @@
     <value>ہمسایوں کو ہم سرحد کریں</value>
   </data>
   <data name="map_align_note" xml:space="preserve">
-    <value>ہمسایوں کو ہم سرحد کریں: کثیرالاضلاع کو چننے یا ہٹانے کے لیے کلک کریں · {0} منتخب · Enter لاگو کرتا ہے · Esc منسوخ</value>
+    <value>کثیرالاضلاع کو چننے یا ہٹانے کے لیے کلک کریں · {0} منتخب</value>
   </data>
   <data name="map_align_nothing" xml:space="preserve">
     <value>یہاں ہم سرحد کرنے کو کچھ نہیں</value>

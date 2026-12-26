@@ -5513,7 +5513,7 @@
     <value>محاذاة الجيران</value>
   </data>
   <data name="map_align_note" xml:space="preserve">
-    <value>محاذاة الجيران: انقر على مضلع لاختياره أو إلغاء اختياره · المختار: {0} · Enter للتطبيق · Esc للإلغاء</value>
+    <value>انقر على مضلع لاختياره أو إلغاء اختياره · المختار: {0}</value>
   </data>
   <data name="map_align_nothing" xml:space="preserve">
     <value>لا شيء للمحاذاة هنا</value>

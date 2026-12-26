@@ -9,22 +9,24 @@ using IRI.Maptor.Presentation.Wpf.Helpers;
 namespace IRI.Maptor.Presentation.Wpf.Snapping;
 
 /// <summary>
-/// The look and the drag shared by the small boxes typed in on the map (<see cref="PositionBox"/>,
-/// <see cref="MapValueBox"/>): the opaque frame, a row of a name, a field and what follows it, Maptor's button at the
+/// The look and the drag shared by the small boxes on the map that take the mouse (<see cref="PositionBox"/>,
+/// <see cref="MapValueBox"/>, <see cref="MapPickBar"/>): the opaque frame, a row of a name, a field and what follows it, Maptor's button at the
 /// height of the rows, the hint under the rows, and dragging the box by its background. It holds no values.
 /// </summary>
 internal static class MapBoxChrome
 {
     public const double RowHeight = 26;
 
-    private const string TextBrush = "IRI.Maptor.Brushes.OnMap.Text";
-    private const string MutedBrush = "IRI.Maptor.Brushes.Muted";
+    public const string TextBrush = "IRI.Maptor.Brushes.OnMap.Text";
+    public const string MutedBrush = "IRI.Maptor.Brushes.Muted";
     private const string SolidSurfaceBrush = "IRI.Maptor.Brushes.OnMap.HandleFill";
     private const string FieldBorderBrush = "IRI.Maptor.Brushes.Surface.Border";
 
     private static readonly Uri ButtonStyles = new("pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.Button.xaml");
 
     private const string ButtonStyleKey = "IRI.Maptor.Styles.Button.Secondary";
+
+    private const string PrimaryButtonStyleKey = "IRI.Maptor.Styles.Button.Primary";
 
     /// <summary>The frame of a box and what it owns of the keyboard: opaque, sharp, and Enter and the like are its own while the focus is in it.</summary>
     public static void Frame(Border box)
@@ -48,10 +50,10 @@ internal static class MapBoxChrome
         MapKeyScope.SetIsOwnScope(box, true);
     }
 
-    /// <summary>A Maptor button at the height of the rows.</summary>
-    public static void Styled(Button button)
+    /// <summary>A Maptor button at the height of the rows; the primary one is the button that ends the step.</summary>
+    public static void Styled(Button button, bool isPrimary = false)
     {
-        button.SetResourceReference(FrameworkElement.StyleProperty, ButtonStyleKey);
+        button.SetResourceReference(FrameworkElement.StyleProperty, isPrimary ? PrimaryButtonStyleKey : ButtonStyleKey);
 
         button.Height = RowHeight;
         button.MinHeight = RowHeight;

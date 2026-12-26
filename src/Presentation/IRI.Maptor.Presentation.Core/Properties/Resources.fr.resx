@@ -5513,7 +5513,7 @@
     <value>Aligner les voisins</value>
   </data>
   <data name="map_align_note" xml:space="preserve">
-    <value>Aligner les voisins : cliquez sur un polygone pour le choisir ou le retirer · {0} choisis · Entrée applique · Échap annule</value>
+    <value>Cliquez sur un polygone pour le choisir ou le retirer · {0} choisis</value>
   </data>
   <data name="map_align_nothing" xml:space="preserve">
     <value>Rien à aligner ici</value>

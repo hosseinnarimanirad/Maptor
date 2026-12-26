@@ -5513,7 +5513,7 @@
     <value>Выровнять соседей</value>
   </data>
   <data name="map_align_note" xml:space="preserve">
-    <value>Выровнять соседей: щёлкните полигон, чтобы выбрать его или снять выбор · выбрано: {0} · Enter применяет · Esc отменяет</value>
+    <value>Щёлкните полигон, чтобы выбрать его или снять выбор · выбрано: {0}</value>
   </data>
   <data name="map_align_nothing" xml:space="preserve">
     <value>Здесь нечего выравнивать</value>

@@ -10591,7 +10591,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Align neighbours: click a polygon to pick or unpick it · {0} picked · Enter applies · Esc cancels.
+        ///   Looks up a localized string similar to Click a polygon to pick or unpick it · {0} picked.
         /// </summary>
         public static string map_align_note {
             get {

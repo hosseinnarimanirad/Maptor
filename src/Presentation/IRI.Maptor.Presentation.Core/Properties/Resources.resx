@@ -5664,7 +5664,7 @@
     <value>Align neighbours</value>
   </data>
   <data name="map_align_note" xml:space="preserve">
-    <value>Align neighbours: click a polygon to pick or unpick it · {0} picked · Enter applies · Esc cancels</value>
+    <value>Click a polygon to pick or unpick it · {0} picked</value>
   </data>
   <data name="map_align_nothing" xml:space="preserve">
     <value>Nothing to align here</value>

@@ -5513,7 +5513,7 @@
     <value>Komşuları hizala</value>
   </data>
   <data name="map_align_note" xml:space="preserve">
-    <value>Komşuları hizala: seçmek veya seçimi kaldırmak için bir poligona tıklayın · {0} seçildi · Enter uygular · Esc iptal eder</value>
+    <value>Seçmek veya seçimi kaldırmak için bir poligona tıklayın · {0} seçildi</value>
   </data>
   <data name="map_align_nothing" xml:space="preserve">
     <value>Burada hizalanacak bir şey yok</value>
