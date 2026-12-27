@@ -19,6 +19,9 @@
         <Setter Property="Height" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Default}"/>
         <Setter Property="MinHeight" Value="{StaticResource IRI.Maptor.Styles.Size.Control.Default}"/>
         <Setter Property="MinWidth" Value="100" />
+        <!--no padding above and below: the height is fixed and the text centred, and a line of IRANSans
+            (about 24 px at size 14) was cut by the MahApps padding-->
+        <Setter Property="Padding" Value="10,0"/>
 
         <Setter Property="Cursor" Value="Hand"/>
 
@@ -244,7 +247,7 @@
            BasedOn="{StaticResource IRI.Maptor.Styles.Button.Primary}">
 
         <Setter Property="Margin" Value="0 4 8 8"/>
-        <Setter Property="Padding" Value="8 3"/>
+        <Setter Property="Padding" Value="8 0"/>
     </Style>
 
     <Style x:Key="IRI.Maptor.Styles.Button.Dialogs.Secondary"
@@ -252,7 +255,7 @@
            BasedOn="{StaticResource IRI.Maptor.Styles.Button.Secondary}">
 
         <Setter Property="Margin" Value="0 4 8 8"/>
-        <Setter Property="Padding" Value="8 3"/>
+        <Setter Property="Padding" Value="8 0"/>
     </Style>
 
     <!--Button.Dialogs.Primary.Circle / Secondary.Circle removed 2026-11-11 (compact review, Step 4): no users.
