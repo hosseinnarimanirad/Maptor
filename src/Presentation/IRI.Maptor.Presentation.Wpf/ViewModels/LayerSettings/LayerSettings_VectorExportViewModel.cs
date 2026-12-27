@@ -149,7 +149,8 @@ public class LayerSettings_VectorExportViewModel : ViewModelBase
 
     public bool ShowXYOrderOptions => SelectedDataSourceKind == DataSourceKind.GeoJson;
 
-    private bool _isLongitudeFirst;
+    // the order the GeoJSON standard asks for, and the import's default: other programs read a Y,X file far from its place
+    private bool _isLongitudeFirst = true;
     /// <summary>
     /// True = X,Y (longitude,latitude) order; False = Y,X.
     /// </summary>
