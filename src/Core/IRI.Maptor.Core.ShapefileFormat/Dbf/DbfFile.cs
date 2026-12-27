@@ -769,7 +769,8 @@ public static class DbfFile
             {
                 case string property:
                     // گرفتن بیش‌ترین طول
-                    var maxLength = (byte)dictionaries.Select(f => f[propertyName]?.ToString()).Max(val => val == null ? 0 : val.Length);
+                    // at least 1: a field of length 0 (every value is an empty string) is not valid in a dbf
+                    var maxLength = (byte)Math.Clamp(dictionaries.Select(f => f[propertyName]?.ToString()).Max(val => val == null ? 0 : val.Length), 1, 255);
 
                     typeMap = new ObjectToDbfTypeMap<Dictionary<string, object>>(DbfFieldDescriptors.GetStringField(propertyName, maxLength), mapFunc);
                     break;

@@ -79,6 +79,6 @@ public static class DbfFieldDescriptors
 
     public static DbfFieldDescriptor GetDateField(string fieldName)
     {
-        return new DbfFieldDescriptor(fieldName, (char)DbfFieldType.DateTime, dateLength, 0);
+        return new DbfFieldDescriptor(fieldName, (char)DbfFieldType.Date, dateLength, 0);
     }
 }

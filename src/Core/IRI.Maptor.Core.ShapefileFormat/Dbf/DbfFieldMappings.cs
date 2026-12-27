@@ -181,6 +181,9 @@ public static class DbfFieldMappings
 
         if (value == null)
         {
+            // a dbf writes "no value" as spaces; zero bytes in a date field cannot be read back
+            Array.Fill(result, (byte)' ');
+
             return result;
         }
 
