@@ -389,7 +389,7 @@ public class GdiBitmapRenderStrategy : RenderStrategy
         }
     }
 
-    private void AddPolygonRing(Drawing.Graphics graphics, Geometry<Point> ring, Drawing.Pen pen, Drawing.Brush brush)
+    private static Drawing.PointF[] GetRingPoints(Geometry<Point> ring)
     {
         int numberOfPoints = ring.NumberOfPoints;
 
@@ -402,28 +402,42 @@ public class GdiBitmapRenderStrategy : RenderStrategy
             points[i] = new Drawing.PointF((float)parsedPoint.X, (float)parsedPoint.Y);
         }
 
-        // Fill first, then outline — the other way round the fill paints over
-        // the inner half of the stroke.
-        if (brush != null)
-        {
-            graphics.FillPolygon(brush, points);
-        }
-
-        if (pen != null)
-        {
-            graphics.DrawPolygon(pen, points);
-        }
+        return points;
     }
 
     private void AddPolygon(Drawing.Graphics graphics, Geometry<Point> polygon, Drawing.Pen pen, Drawing.Brush brush)
     {
         int numberOfRings = polygon.NumberOfGeometries;
 
+        var rings = new Drawing.PointF[numberOfRings][];
+
         for (int i = 0; i < numberOfRings; i++)
         {
-            var ring = polygon.Geometries[i];
+            rings[i] = GetRingPoints(polygon.Geometries[i]);
+        }
 
-            AddPolygonRing(graphics, ring, pen, brush);
+        // Fill first, then outline — the other way round the fill paints over
+        // the inner half of the stroke.
+        if (brush != null)
+        {
+            // All rings in one even-odd path: filled one by one, the holes are painted too.
+            using var path = new Drawing.Drawing2D.GraphicsPath(Drawing.Drawing2D.FillMode.Alternate);
+
+            // the callers have checked the polygon: every ring has at least three points
+            foreach (var ring in rings)
+            {
+                path.AddPolygon(ring);
+            }
+
+            graphics.FillPath(brush, path);
+        }
+
+        if (pen != null)
+        {
+            foreach (var ring in rings)
+            {
+                graphics.DrawPolygon(pen, ring);
+            }
         }
     }
 

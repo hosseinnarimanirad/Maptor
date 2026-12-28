@@ -5,6 +5,7 @@ using System.Windows.Media;
 using System.Collections.Generic;
 
 using IRI.Maptor.Extensions;
+using IRI.Maptor.Core.Spatial.Analysis;
 using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.Common.Abstractions;
 using WpfPoint = System.Windows.Point;
@@ -96,7 +97,7 @@ public static class StreamGeometryRenderer
         return 0;
     }
 
-    private static void AddLineString<T>(StreamGeometryContext context, Geometry<T> lineString, /*Func<WpfPoint, WpfPoint> transform,*/ bool isClosed)
+    private static void AddLineString<T>(StreamGeometryContext context, Geometry<T> lineString, /*Func<WpfPoint, WpfPoint> transform,*/ bool isClosed, bool isReversed = false)
         where T : IPoint, new()
     {
         if (lineString.IsNullOrEmpty())
@@ -104,11 +105,11 @@ public static class StreamGeometryRenderer
 
         int numberOfPoints = lineString.NumberOfPoints;
 
-        context.BeginFigure(/*transform*/lineString.Points[0].AsWpfPoint(), isFilled: true, isClosed: isClosed);
+        context.BeginFigure(/*transform*/lineString.Points[isReversed ? numberOfPoints - 1 : 0].AsWpfPoint(), isFilled: true, isClosed: isClosed);
 
         for (int i = 1; i < numberOfPoints; i++)
         {
-            var point = /*transform*/lineString.Points[i].AsWpfPoint();
+            var point = /*transform*/lineString.Points[isReversed ? numberOfPoints - 1 - i : i].AsWpfPoint();
 
             context.LineTo(point, isStroked: true, isSmoothJoin: false);
         }
@@ -138,9 +139,18 @@ public static class StreamGeometryRenderer
         //    AddLineString(context, polygon.STInteriorRingN(i), transform, true);
         //}
 
-        for (int i = 0; i < polygon.NumberOfGeometries; i++)
+        int numberOfRings = polygon.NumberOfGeometries;
+
+        // The fill rule is Nonzero, so that overlapping parts of a multipolygon stay filled. It leaves a
+        // hole empty only when the hole runs against the outer ring; one that runs with it is turned here.
+        bool isOuterClockwise = numberOfRings > 1 && SpatialUtility.IsClockwise(polygon.Geometries[0].Points);
+
+        for (int i = 0; i < numberOfRings; i++)
         {
-            AddLineString(context, polygon.Geometries[i], /*transform, */true);
+            bool runsWithOuterRing = i > 0
+                && SpatialUtility.IsClockwise(polygon.Geometries[i].Points) == isOuterClockwise;
+
+            AddLineString(context, polygon.Geometries[i], /*transform, */true, isReversed: runsWithOuterRing);
         }
 
     }
