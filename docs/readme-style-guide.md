@@ -216,6 +216,7 @@ Excluded (never touch): `src/Infrastructure/IRI.Maptor.Infrastructure.WindowsBas
 | `src/Core/IRI.Maptor.Core.GsmGprs/README.md` | C |
 | `src/Core/IRI.Maptor.Core.MachineLearning/README.md` | C |
 | `src/Core/IRI.Maptor.Core.Ogc/README.md` | C |
+| `src/Core/IRI.Maptor.Core.Office/README.md` | C |
 | `src/Core/IRI.Maptor.Core.Pdf/README.md` | C |
 | `src/Core/IRI.Maptor.Core.Persistence/README.md` | C |
 | `src/Core/IRI.Maptor.Core.Security/README.md` | C |
