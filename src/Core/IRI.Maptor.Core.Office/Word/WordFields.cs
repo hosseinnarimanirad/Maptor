@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Xml;
 
 using DocumentFormat.OpenXml;
@@ -18,6 +19,12 @@ namespace IRI.Maptor.Core.Office.Word;
 /// </summary>
 public static class WordFields
 {
+    private const string RightToLeft = @"\p{IsHebrew}\p{IsArabic}\p{IsArabicPresentationForms-A}\p{IsArabicPresentationForms-B}";
+
+    /// <summary>From a left-to-right letter to the last such letter or digit before right-to-left text.</summary>
+    private static readonly Regex LeftToRightPart = new(
+        @"[\p{L}-[" + RightToLeft + "]]([^" + RightToLeft + @"]*[\p{L}\p{Nd}-[" + RightToLeft + "]])?");
+
     /// <summary>Every field name in the document, each once.</summary>
     public static List<string> Names(WordprocessingDocument document) =>
         Roots(document).SelectMany(r => r.Descendants<Tag>()).Select(t => t.Val?.Value).OfType<string>().Distinct().ToList();
@@ -45,15 +52,53 @@ public static class WordFields
             foreach (var run in runs.Skip(1))
                 run.Remove();
 
-            var properties = runs[0].RunProperties?.CloneNode(true);
+            var format = runs[0].RunProperties;
 
-            runs[0].RemoveAllChildren();
+            foreach (var (text, isRightToLeft) in Parts(Clean(value)))
+            {
+                var run = new Run();
 
-            if (properties is not null)
-                runs[0].AppendChild(properties);
+                if (format is not null)
+                    run.RunProperties = (RunProperties)format.CloneNode(true);
 
-            runs[0].AppendChild(new Text(Clean(value)) { Space = SpaceProcessingModeValues.Preserve });
+                if (isRightToLeft is bool rtl)
+                    (run.RunProperties ??= new RunProperties()).RightToLeftText = rtl ? new RightToLeftText() : null;
+
+                run.AppendChild(new Text(text) { Space = SpaceProcessingModeValues.Preserve });
+
+                runs[0].InsertBeforeSelf(run);
+            }
+
+            runs[0].Remove();
         }
+    }
+
+    /// <summary>
+    /// Word lays out a run in one direction, so text that mixes both (a Latin number in a Persian sentence) needs a run for
+    /// each part, or its parts come in the wrong order. Other text is one part in the field's own direction (null).
+    /// </summary>
+    private static List<(string Text, bool? IsRightToLeft)> Parts(string text)
+    {
+        var parts = new List<(string, bool?)>();
+
+        if (Regex.IsMatch(text, $"[{RightToLeft}]"))
+        {
+            int start = 0;
+
+            foreach (Match match in LeftToRightPart.Matches(text))
+            {
+                if (match.Index > start)
+                    parts.Add((text[start..match.Index], true));
+
+                parts.Add((match.Value, false));
+                start = match.Index + match.Length;
+            }
+
+            if (start > 0 && start < text.Length)
+                parts.Add((text[start..], true));
+        }
+
+        return parts.Count > 0 ? parts : new List<(string, bool?)> { (text, null) };
     }
 
     /// <summary>

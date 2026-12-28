@@ -53,6 +53,29 @@ public class WordFieldsTest
         Assert.Empty(new OpenXmlValidator().Validate(saved).Select(e => e.Description + " " + e.Path?.XPath));
     }
 
+    [Theory]
+    [InlineData("A-1 پلاک B-2", "A-1|< پلاک |B-2")]
+    [InlineData("مزرعه (Farm 7)", "<مزرعه (|Farm 7|<)")]
+    [InlineData("مزرعه ۷ - 12", "مزرعه ۷ - 12")]
+    [InlineData("Farm 7 (east)", "Farm 7 (east)")]
+    public void TextInTwoDirections_HasARunForEach(string value, string expected)
+    {
+        using var stream = new MemoryStream();
+
+        CreateForm(stream);
+
+        using var document = WordprocessingDocument.Open(stream, true);
+
+        WordFields.SetText(document, "name", value);
+
+        var runs = document.MainDocumentPart!.Document.Descendants<SdtRun>().First().Descendants<Run>().ToList();
+
+        // "<" marks a right-to-left run
+        Assert.Equal(expected, string.Join('|', runs.Select(r => (r.RunProperties!.RightToLeftText is null ? null : "<") + r.InnerText)));
+        Assert.All(runs, r => Assert.NotNull(r.RunProperties!.Bold));
+        Assert.Empty(new OpenXmlValidator().Validate(document).Select(e => e.Description));
+    }
+
     [Fact]
     public void ZeroRows_TakeTheRowOut_AndATableCanBeRemoved()
     {
