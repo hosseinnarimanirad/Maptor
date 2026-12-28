@@ -16,6 +16,7 @@ dotnet add package IRI.Maptor.Core.Office
 - `WordEdit.SetValue`: fills a table cell. Highlighted example text in the form is replaced and gives the value its formatting; a cell with only a label gets the value after it
 - `WordEdit.RemoveLeftoverExamples`: takes out every example that got no value
 - `WordEdit.ReplacePicture` / `ReplacePictureInItsBox`: puts a PNG or JPEG in place of the form's picture, at a given size or as large as fits, its proportions kept
+- `WordFields`: fills a form by names instead. A value goes in every content control with that tag, in the body, headers and footers; a table row can be repeated for a list, a paragraph or table taken out, and a picture found by its name
 - Row heights, column widths and grid columns (`SetHeight`, `SetWidth`, `SetGrid`), and runs that copy the form's formatting (`PlainProperties`, `WithSize`, `NewRun`)
 
 ## Usage

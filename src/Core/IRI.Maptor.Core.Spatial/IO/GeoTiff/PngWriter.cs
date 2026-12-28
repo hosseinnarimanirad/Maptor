@@ -16,7 +16,15 @@ public static class PngWriter
         Func<int, byte[]> getRowData)
     {
         using var stream = new FileStream(filePath, FileMode.Create, FileAccess.Write);
-        using var writer = new BinaryWriter(stream);
+
+        WritePng(stream, width, height, bitsPerPixel, samplesPerPixel, getRowData);
+    }
+
+    /// <summary>Writes the image to <paramref name="stream"/>, which stays open.</summary>
+    public static void WritePng(Stream stream, int width, int height, int bitsPerPixel, int samplesPerPixel,
+        Func<int, byte[]> getRowData)
+    {
+        using var writer = new BinaryWriter(stream, System.Text.Encoding.UTF8, leaveOpen: true);
 
         // Write PNG signature
         writer.Write(PngSignature);
