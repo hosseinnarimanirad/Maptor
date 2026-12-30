@@ -5,6 +5,7 @@ using IRI.Maptor.Core.FileGdb.Enums;
 using IRI.Maptor.Core.Persistence.DataSources;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Core.Localization;
+using IRI.Maptor.Presentation.Wpf.ViewModels.Dialogs;
 
 namespace IRI.Maptor.Presentation.Wpf.Models.FileGdb;
 
@@ -13,7 +14,7 @@ namespace IRI.Maptor.Presentation.Wpf.Models.FileGdb;
 /// picker's coordinate-system choice, and whether it is ticked. Built off the UI thread: reading the row count reads
 /// the table's header.
 /// </summary>
-public class FileGdbDatasetPickerItem : Notifier
+public class FileGdbDatasetPickerItem : Notifier, ITickListItem
 {
     private bool _isSelected;
 

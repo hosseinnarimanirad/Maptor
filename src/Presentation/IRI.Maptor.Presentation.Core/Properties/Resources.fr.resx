@@ -5926,4 +5926,19 @@
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Vous pouvez voir ce réglage, mais votre compte ne peut pas le modifier.</value>
   </data>
+  <data name="dialog_cadExport_title" xml:space="preserve">
+    <value>Exporter vers la CAO (DXF)</value>
+  </data>
+  <data name="dialog_cadExport_hint" xml:space="preserve">
+    <value>Chaque couche cochée devient un calque du dessin, avec ses couleurs de la carte. Les étiquettes visibles sur la carte sont incluses, à la taille de l'échelle actuelle (1:{0:N0}). Les attributs ne sont pas exportés.</value>
+  </data>
+  <data name="dialog_cadExport_notAllowed" xml:space="preserve">
+    <value>L'exportation de cette couche n'est pas autorisée.</value>
+  </data>
+  <data name="ribbon_vector_exportCad" xml:space="preserve">
+    <value>Exporter vers la CAO</value>
+  </data>
+  <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
+    <value>Écrire des couches de la carte dans un seul fichier DXF pour AutoCAD et les autres logiciels de CAO.</value>
+  </data>
 </root>

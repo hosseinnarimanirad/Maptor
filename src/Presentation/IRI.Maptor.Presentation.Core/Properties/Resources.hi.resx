@@ -5926,4 +5926,19 @@
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>आप यह सेटिंग देख सकते हैं, पर आपका खाता इसे बदल नहीं सकता।</value>
   </data>
+  <data name="dialog_cadExport_title" xml:space="preserve">
+    <value>CAD में निर्यात (DXF)</value>
+  </data>
+  <data name="dialog_cadExport_hint" xml:space="preserve">
+    <value>हर चुनी गई परत अपने मानचित्र के रंगों के साथ ड्रॉइंग की एक परत बनती है। मानचित्र पर दिख रहे लेबल वर्तमान पैमाने (1:{0:N0}) के आकार में शामिल होते हैं। एट्रिब्यूट निर्यात नहीं होते।</value>
+  </data>
+  <data name="dialog_cadExport_notAllowed" xml:space="preserve">
+    <value>इस परत को निर्यात करने की अनुमति नहीं है।</value>
+  </data>
+  <data name="ribbon_vector_exportCad" xml:space="preserve">
+    <value>CAD में निर्यात</value>
+  </data>
+  <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
+    <value>मानचित्र की परतों को AutoCAD और अन्य CAD प्रोग्रामों के लिए एक DXF फ़ाइल में लिखें।</value>
+  </data>
 </root>

@@ -965,6 +965,18 @@ public class DefaultDialogService : IDialogService
             vm => ((FileGdbDatasetPickerViewModel)vm).RequestClose = () => dialog.Close());
     }
 
+    public Task<bool?> ShowCadExportDialogAsync(CadExportDialogViewModel viewModel, object? ownerWindow = null)
+    {
+        var dialog = new CadExportDialogView();
+
+        return ShowCustomDialogAsync(
+            ownerWindow,
+            dialog,
+            viewModel,
+            vm => ((CadExportDialogViewModel)vm).DialogResult,
+            vm => ((CadExportDialogViewModel)vm).RequestClose = () => dialog.Close());
+    }
+
     public Task<DataCatalogDialogViewModel.DataCatalogDialogResult?> ShowDataCatalogAsync(DataCatalogDialogViewModel viewModel, object? ownerWindow = null)
     {
         var dialog = new DataCatalogDialogView();

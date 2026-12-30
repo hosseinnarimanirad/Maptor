@@ -5926,4 +5926,19 @@
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>يمكنك رؤية هذا الإعداد، لكن حسابك لا يستطيع تغييره.</value>
   </data>
+  <data name="dialog_cadExport_title" xml:space="preserve">
+    <value>تصدير إلى CAD ‏(DXF)</value>
+  </data>
+  <data name="dialog_cadExport_hint" xml:space="preserve">
+    <value>تصبح كل طبقة محددة طبقة في الرسم بألوانها على الخريطة. تُضاف التسميات الظاهرة على الخريطة بحجم يناسب المقياس الحالي (1:{0:N0}). لا تُصدَّر البيانات الوصفية.</value>
+  </data>
+  <data name="dialog_cadExport_notAllowed" xml:space="preserve">
+    <value>تصدير هذه الطبقة غير مسموح.</value>
+  </data>
+  <data name="ribbon_vector_exportCad" xml:space="preserve">
+    <value>تصدير إلى CAD</value>
+  </data>
+  <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
+    <value>كتابة طبقات الخريطة في ملف DXF واحد لبرنامج AutoCAD وبرامج CAD الأخرى.</value>
+  </data>
 </root>

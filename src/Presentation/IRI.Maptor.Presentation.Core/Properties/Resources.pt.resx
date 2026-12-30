@@ -5926,4 +5926,19 @@
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Pode ver esta definição, mas a sua conta não a pode alterar.</value>
   </data>
+  <data name="dialog_cadExport_title" xml:space="preserve">
+    <value>Exportar para CAD (DXF)</value>
+  </data>
+  <data name="dialog_cadExport_hint" xml:space="preserve">
+    <value>Cada camada marcada torna-se uma camada do desenho, com as suas cores do mapa. Os rótulos visíveis no mapa são incluídos, com o tamanho da escala atual (1:{0:N0}). Os atributos não são exportados.</value>
+  </data>
+  <data name="dialog_cadExport_notAllowed" xml:space="preserve">
+    <value>Não é permitido exportar esta camada.</value>
+  </data>
+  <data name="ribbon_vector_exportCad" xml:space="preserve">
+    <value>Exportar para CAD</value>
+  </data>
+  <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
+    <value>Gravar camadas do mapa num único arquivo DXF para o AutoCAD e outros programas CAD.</value>
+  </data>
 </root>

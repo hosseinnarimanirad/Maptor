@@ -5926,4 +5926,19 @@
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Bu parametri görə bilərsiniz, lakin hesabınız onu dəyişə bilməz.</value>
   </data>
+  <data name="dialog_cadExport_title" xml:space="preserve">
+    <value>CAD-ə ixrac (DXF)</value>
+  </data>
+  <data name="dialog_cadExport_hint" xml:space="preserve">
+    <value>Hər seçilmiş qat xəritədəki rəngləri ilə çertyojda bir qat olur. Xəritədə görünən yazılar cari miqyasa (1:{0:N0}) uyğun ölçüdə əlavə edilir. Atributlar ixrac edilmir.</value>
+  </data>
+  <data name="dialog_cadExport_notAllowed" xml:space="preserve">
+    <value>Bu qatın ixracına icazə verilmir.</value>
+  </data>
+  <data name="ribbon_vector_exportCad" xml:space="preserve">
+    <value>CAD-ə ixrac</value>
+  </data>
+  <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
+    <value>Xəritə qatlarını AutoCAD və digər CAD proqramları üçün bir DXF faylına yazın.</value>
+  </data>
 </root>

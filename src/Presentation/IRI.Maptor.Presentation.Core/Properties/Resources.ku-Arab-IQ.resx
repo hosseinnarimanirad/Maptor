@@ -5926,4 +5926,19 @@
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>دەتوانیت ئەم ڕێکخستنە ببینیت، بەڵام هەژمارەکەت ناتوانێت بیگۆڕێت.</value>
   </data>
+  <data name="dialog_cadExport_title" xml:space="preserve">
+    <value>هەناردەکردن بۆ CAD ‏(DXF)</value>
+  </data>
+  <data name="dialog_cadExport_hint" xml:space="preserve">
+    <value>هەر چینێکی هەڵبژێردراو بە ڕەنگەکانی نەخشە دەبێتە چینێکی وێنەکە. ئەو نیشانانەی لەسەر نەخشە دیارن بە قەبارەی گونجاو لەگەڵ پێوەری ئێستا (1:{0:N0}) زیاد دەکرێن. تایبەتمەندییەکان هەناردە ناکرێن.</value>
+  </data>
+  <data name="dialog_cadExport_notAllowed" xml:space="preserve">
+    <value>هەناردەکردنی ئەم چینە ڕێگەپێدراو نییە.</value>
+  </data>
+  <data name="ribbon_vector_exportCad" xml:space="preserve">
+    <value>هەناردەکردن بۆ CAD</value>
+  </data>
+  <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
+    <value>نووسینی چینەکانی نەخشە لە یەک فایلی DXF بۆ AutoCAD و بەرنامەکانی تری CAD.</value>
+  </data>
 </root>

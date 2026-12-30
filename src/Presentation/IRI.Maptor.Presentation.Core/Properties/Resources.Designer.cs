@@ -1906,6 +1906,51 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Export to CAD (DXF).
+        /// </summary>
+        public static string dialog_cadExport_title {
+            get {
+                return ResourceManager.GetString("dialog_cadExport_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Each ticked layer becomes a layer of the drawing, in its map colors. Labels shown on the map are included, sized for the current scale (1:{0:N0}). Attributes are not exported..
+        /// </summary>
+        public static string dialog_cadExport_hint {
+            get {
+                return ResourceManager.GetString("dialog_cadExport_hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exporting this layer is not allowed..
+        /// </summary>
+        public static string dialog_cadExport_notAllowed {
+            get {
+                return ResourceManager.GetString("dialog_cadExport_notAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export to CAD.
+        /// </summary>
+        public static string ribbon_vector_exportCad {
+            get {
+                return ResourceManager.GetString("ribbon_vector_exportCad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Write layers of the map into one DXF file for AutoCAD and other CAD programs..
+        /// </summary>
+        public static string ribbon_vector_exportCadTooltip {
+            get {
+                return ResourceManager.GetString("ribbon_vector_exportCadTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add layers from a file geodatabase.
         /// </summary>
         public static string dialog_fileGdbPicker_title {

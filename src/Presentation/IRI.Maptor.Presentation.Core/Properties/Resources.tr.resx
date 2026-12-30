@@ -5926,4 +5926,19 @@
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Bu ayarı görebilirsiniz, ancak hesabınız onu değiştiremez.</value>
   </data>
+  <data name="dialog_cadExport_title" xml:space="preserve">
+    <value>CAD'e aktar (DXF)</value>
+  </data>
+  <data name="dialog_cadExport_hint" xml:space="preserve">
+    <value>İşaretlenen her katman, haritadaki renkleriyle çizimin bir katmanı olur. Haritada görünen etiketler geçerli ölçeğe (1:{0:N0}) uygun boyutta eklenir. Öznitelikler aktarılmaz.</value>
+  </data>
+  <data name="dialog_cadExport_notAllowed" xml:space="preserve">
+    <value>Bu katmanın dışa aktarılmasına izin verilmiyor.</value>
+  </data>
+  <data name="ribbon_vector_exportCad" xml:space="preserve">
+    <value>CAD'e aktar</value>
+  </data>
+  <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
+    <value>Harita katmanlarını AutoCAD ve diğer CAD programları için tek bir DXF dosyasına yazın.</value>
+  </data>
 </root>

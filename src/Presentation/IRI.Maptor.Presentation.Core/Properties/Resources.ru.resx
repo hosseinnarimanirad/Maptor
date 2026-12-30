@@ -5926,4 +5926,19 @@
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Вы видите эту настройку, но ваша учётная запись не может её изменить.</value>
   </data>
+  <data name="dialog_cadExport_title" xml:space="preserve">
+    <value>Экспорт в САПР (DXF)</value>
+  </data>
+  <data name="dialog_cadExport_hint" xml:space="preserve">
+    <value>Каждый отмеченный слой становится слоем чертежа с цветами карты. Подписи, видимые на карте, включаются в размере для текущего масштаба (1:{0:N0}). Атрибуты не экспортируются.</value>
+  </data>
+  <data name="dialog_cadExport_notAllowed" xml:space="preserve">
+    <value>Экспорт этого слоя не разрешён.</value>
+  </data>
+  <data name="ribbon_vector_exportCad" xml:space="preserve">
+    <value>Экспорт в САПР</value>
+  </data>
+  <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
+    <value>Записать слои карты в один файл DXF для AutoCAD и других программ САПР.</value>
+  </data>
 </root>

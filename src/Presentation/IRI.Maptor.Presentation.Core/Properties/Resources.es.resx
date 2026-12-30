@@ -5926,4 +5926,19 @@
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Puede ver este ajuste, pero su cuenta no puede cambiarlo.</value>
   </data>
+  <data name="dialog_cadExport_title" xml:space="preserve">
+    <value>Exportar a CAD (DXF)</value>
+  </data>
+  <data name="dialog_cadExport_hint" xml:space="preserve">
+    <value>Cada capa marcada se convierte en una capa del dibujo, con sus colores del mapa. Las etiquetas visibles en el mapa se incluyen con el tamaño de la escala actual (1:{0:N0}). Los atributos no se exportan.</value>
+  </data>
+  <data name="dialog_cadExport_notAllowed" xml:space="preserve">
+    <value>No se permite exportar esta capa.</value>
+  </data>
+  <data name="ribbon_vector_exportCad" xml:space="preserve">
+    <value>Exportar a CAD</value>
+  </data>
+  <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
+    <value>Escribir capas del mapa en un solo archivo DXF para AutoCAD y otros programas CAD.</value>
+  </data>
 </root>

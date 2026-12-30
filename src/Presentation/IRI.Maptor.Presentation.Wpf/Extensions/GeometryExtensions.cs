@@ -211,7 +211,7 @@ public static class GeometryExtensions
     /// <summary>
     /// Converts VisualParameters to DxfColorInfo
     /// </summary>
-    private static DxfColorInfo? ToDxfColorInfo(this VisualParameters visualParameters)
+    internal static DxfColorInfo? ToDxfColorInfo(this VisualParameters visualParameters)
     {
         if (visualParameters == null)
             return null;
@@ -228,26 +228,8 @@ public static class GeometryExtensions
     /// </summary>
     private static DxfColorInfo? CreateDxfColorInfo(Brush? stroke, Brush? fill, double strokeThickness, double opacity)
     {
-        RgbColor? strokeColor = null;
-        RgbColor? fillColor = null;
-
-        if (stroke != null)
-        {
-            var color = stroke.AsSolidColor();
-            if (color.HasValue)
-            {
-                strokeColor = new RgbColor(color.Value.R, color.Value.G, color.Value.B, color.Value.A);
-            }
-        }
-
-        if (fill != null)
-        {
-            var color = fill.AsSolidColor();
-            if (color.HasValue)
-            {
-                fillColor = new RgbColor(color.Value.R, color.Value.G, color.Value.B, color.Value.A);
-            }
-        }
+        var strokeColor = stroke.ToRgbColor();
+        var fillColor = fill.ToRgbColor();
 
         // Only return colorInfo if at least one color is specified
         if (strokeColor == null && fillColor == null)
@@ -255,6 +237,10 @@ public static class GeometryExtensions
 
         return new DxfColorInfo(strokeColor, fillColor, strokeThickness, opacity);
     }
+
+    /// <summary>The brush's color; null when it is not a solid one.</summary>
+    internal static RgbColor? ToRgbColor(this Brush? brush)
+        => brush?.AsSolidColor() is { } color ? new RgbColor(color.R, color.G, color.B, color.A) : null;
 
     #endregion
 }

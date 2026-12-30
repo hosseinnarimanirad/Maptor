@@ -5926,4 +5926,19 @@
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>آپ یہ ترتیب دیکھ سکتے ہیں، لیکن آپ کا اکاؤنٹ اسے تبدیل نہیں کر سکتا۔</value>
   </data>
+  <data name="dialog_cadExport_title" xml:space="preserve">
+    <value>CAD میں برآمد (DXF)</value>
+  </data>
+  <data name="dialog_cadExport_hint" xml:space="preserve">
+    <value>ہر منتخب پرت اپنے نقشے کے رنگوں کے ساتھ ڈرائنگ کی ایک پرت بنتی ہے۔ نقشے پر نظر آنے والے لیبل موجودہ پیمانے (1:{0:N0}) کے مطابق سائز میں شامل ہوتے ہیں۔ اوصاف برآمد نہیں ہوتے۔</value>
+  </data>
+  <data name="dialog_cadExport_notAllowed" xml:space="preserve">
+    <value>اس پرت کو برآمد کرنے کی اجازت نہیں ہے۔</value>
+  </data>
+  <data name="ribbon_vector_exportCad" xml:space="preserve">
+    <value>CAD میں برآمد</value>
+  </data>
+  <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
+    <value>نقشے کی پرتوں کو AutoCAD اور دیگر CAD پروگراموں کے لیے ایک DXF فائل میں لکھیں۔</value>
+  </data>
 </root>

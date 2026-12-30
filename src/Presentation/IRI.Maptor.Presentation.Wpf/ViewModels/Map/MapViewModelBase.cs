@@ -5225,6 +5225,47 @@ public abstract class MapViewModelBase : ViewModelBase
         //}
     }
 
+    /// <summary>
+    /// "Export to CAD": the layers the user ticks, written into one DXF file (<see cref="MapDxfExporter"/>).
+    /// </summary>
+    public virtual async Task ExportToCadAsync(object owner)
+    {
+        try
+        {
+            // as the map is now: the labels are sized for it
+            var mapScale = MapScale;
+            var pixelSize = RequestScreenDistanceMapDistance(1);
+
+            var viewModel = new Dialogs.CadExportDialogViewModel(GetSnappableVectorLayers(Layers), mapScale, CurrentExtent.Center);
+
+            if (await DialogService.ShowCadExportDialogAsync(viewModel, owner) != true)
+                return;
+
+            var layers = viewModel.SelectedLayers;
+
+            var fileName = await DialogService.ShowSaveFileDialogAsync(DataSourceKind.Dxf, owner, layers.Count == 1 ? layers[0].LayerName : null);
+
+            if (string.IsNullOrWhiteSpace(fileName))
+                return;
+
+            IsBusy = true;
+
+            await MapDxfExporter.WriteAsync(layers, SridHelper.AsSrsBase(viewModel.SrsChoice.EffectiveSrid), mapScale, pixelSize, fileName);
+
+            IsBusy = false;
+
+            await DialogService.ShowMessage_DoneSuccessfully(owner);
+        }
+        catch (Exception ex)
+        {
+            await ShowExceptionMessageAsync(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
     // Last-used print dialog selections, kept for the session so the dialog reopens pre-filled.
     private PrintToPdfDialogOptions? _lastPrintToPdfOptions;
 
@@ -8553,6 +8594,11 @@ public abstract class MapViewModelBase : ViewModelBase
     private RelayCommand? _addDataFromFileCommand;
     /// <summary>One command for every vector file format; the format is worked out from the file.</summary>
     public RelayCommand AddDataFromFileCommand => _addDataFromFileCommand ??= new RelayCommand(async param => await AddDataFromFile(param));
+
+
+    private RelayCommand? _exportToCadCommand;
+    /// <summary>Layers of the map into one DXF file.</summary>
+    public RelayCommand ExportToCadCommand => _exportToCadCommand ??= new RelayCommand(async param => await ExportToCadAsync(param));
 
 
     private RelayCommand? _pasteDataCommand;

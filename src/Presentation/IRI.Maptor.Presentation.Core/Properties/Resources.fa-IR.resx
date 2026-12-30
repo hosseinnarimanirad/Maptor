@@ -5985,4 +5985,19 @@
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>این تنظیم فقط نمایش داده می‌شود و حساب کاربری شما اجازه تغییر آن را ندارد.</value>
   </data>
+  <data name="dialog_cadExport_title" xml:space="preserve">
+    <value>خروجی به CAD ‏(DXF)</value>
+  </data>
+  <data name="dialog_cadExport_hint" xml:space="preserve">
+    <value>هر لایهٔ انتخاب‌شده با رنگ‌های نقشه یک لایه در فایل CAD می‌شود. برچسب‌هایی که روی نقشه دیده می‌شوند، با اندازهٔ متناسب با مقیاس کنونی (1:{0:N0}) در فایل می‌آیند. اطلاعات توصیفی در خروجی نیست.</value>
+  </data>
+  <data name="dialog_cadExport_notAllowed" xml:space="preserve">
+    <value>خروجی گرفتن از این لایه مجاز نیست.</value>
+  </data>
+  <data name="ribbon_vector_exportCad" xml:space="preserve">
+    <value>خروجی به CAD</value>
+  </data>
+  <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
+    <value>نوشتن لایه‌های نقشه در یک فایل DXF برای AutoCAD و دیگر برنامه‌های CAD.</value>
+  </data>
 </root>

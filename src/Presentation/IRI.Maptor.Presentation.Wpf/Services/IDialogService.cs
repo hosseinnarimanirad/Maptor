@@ -158,6 +158,12 @@ public interface IDialogService
     Task<(System.Collections.Generic.IReadOnlyList<IRI.Maptor.Core.FileGdb.FileGdbDataset> Datasets, int? FallbackSrid)?> ShowFileGdbDatasetPickerAsync(FileGdbDatasetPickerViewModel viewModel, object? ownerWindow = null);
 
     /// <summary>
+    /// The "export to CAD" window; <paramref name="viewModel"/> holds what the user chose.
+    /// </summary>
+    /// <returns>True for Export, null when the user cancels.</returns>
+    Task<bool?> ShowCadExportDialogAsync(CadExportDialogViewModel viewModel, object? ownerWindow = null);
+
+    /// <summary>
     /// The data catalog: the open data sources of <paramref name="viewModel"/>, to read about and to pick one from.
     /// </summary>
     /// <returns>What the user asked to put on the map, or null when the dialog was only closed.</returns>

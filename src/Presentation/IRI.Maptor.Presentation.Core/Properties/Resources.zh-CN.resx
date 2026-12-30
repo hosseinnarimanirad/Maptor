@@ -5926,4 +5926,19 @@
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>您可以查看此设置，但您的帐户无法更改它。</value>
   </data>
+  <data name="dialog_cadExport_title" xml:space="preserve">
+    <value>导出到 CAD (DXF)</value>
+  </data>
+  <data name="dialog_cadExport_hint" xml:space="preserve">
+    <value>每个勾选的图层成为图形中的一个图层，并使用其地图颜色。地图上显示的标注按当前比例尺 (1:{0:N0}) 的大小导出。不导出属性。</value>
+  </data>
+  <data name="dialog_cadExport_notAllowed" xml:space="preserve">
+    <value>不允许导出此图层。</value>
+  </data>
+  <data name="ribbon_vector_exportCad" xml:space="preserve">
+    <value>导出到 CAD</value>
+  </data>
+  <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
+    <value>将地图图层写入一个 DXF 文件，供 AutoCAD 和其他 CAD 程序使用。</value>
+  </data>
 </root>
