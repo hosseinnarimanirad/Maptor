@@ -1,0 +1,221 @@
+<UserControl x:Class="IRI.Maptor.Presentation.Wpf.Controls.MapSettingsCardsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="clr-namespace:IRI.Maptor.Presentation.Wpf.Helpers"
+             xmlns:mahApp="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:solid="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls"
+             xmlns:localization="clr-namespace:IRI.Maptor.Presentation.Core.Localization;assembly=IRI.Maptor.Presentation.Core">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/IRI.Maptor.Converters.xaml"/>
+                <helpers:SharedResourceDictionary Source="pack://application:,,,/IRI.Maptor.Presentation.Wpf;component/Assets/Styles/Controls.All.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <ObjectDataProvider x:Key="Localization" ObjectInstance="{x:Static localization:LocalizationManager.Instance}"/>
+
+            <Style x:Key="SettingsNumericRow" TargetType="StackPanel">
+                <Setter Property="Orientation" Value="Horizontal"/>
+                <Setter Property="Margin" Value="0,2"/>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!--identify-->
+        <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <solid:MaptorIcon DockPanel.Dock="Left" Kind="Identify" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CardHeader}"/>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" Margin="0"
+                               Text="{Binding [settings_identifyHeader], Source={StaticResource Localization}}"/>
+                </DockPanel>
+
+                <mahApp:ToggleSwitch Style="{StaticResource IRI.Maptor.Styles.ToggleSwitch.Normal}"
+                     OnContent="{Binding [settings_identify_includeInvisibleLayers], Source={StaticResource Localization}}"
+                     OffContent="{Binding [settings_identify_excludeInvisibleLayers], Source={StaticResource Localization}}"
+                     IsOn="{Binding MapSettings.Identify_IncludeInvisibleLayers}"/>
+
+                <mahApp:ToggleSwitch Style="{StaticResource IRI.Maptor.Styles.ToggleSwitch.Normal}"
+                     OnContent="{Binding [settings_identify_includeOutOfScaleLayers], Source={StaticResource Localization}}"
+                     OffContent="{Binding [settings_identify_excludeOutOfScaleLayers], Source={StaticResource Localization}}"
+                     IsOn="{Binding MapSettings.Identify_IncludeNotInScaleRangeLayers}"/>
+
+                <StackPanel Style="{StaticResource SettingsNumericRow}">
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [settings_identify_radiusLabel], Source={StaticResource Localization}}"/>
+                    <mahApp:NumericUpDown Minimum="5" Maximum="14"
+                                          Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"
+                                          Value="{Binding MapSettings.Identify_SelectionTolerance}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!--snapping; snap kinds are in the sketch bar's snapping popup-->
+        <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <solid:MaptorIcon DockPanel.Dock="Left" Kind="Snapping" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CardHeader}"/>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" Margin="0"
+                               Text="{Binding [sketchBar_snapping_settingsHeader], Source={StaticResource Localization}}"/>
+                </DockPanel>
+
+                <StackPanel Style="{StaticResource SettingsNumericRow}">
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [sketchBar_snapping_toleranceLabel], Source={StaticResource Localization}}"/>
+                    <mahApp:NumericUpDown Minimum="5" Maximum="25"
+                                          Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"
+                                          Value="{Binding MapSettings.Snapping_TolerancePixels}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- editing: the user's choice between the simple and the advanced editor (IMapSettings.IsSimpleMode) -->
+        <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <solid:MaptorIcon DockPanel.Dock="Left" Kind="EditGeometry"
+                                                Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CardHeader}"/>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" Margin="0"
+                               Text="{Binding [settings_editingHeader], Source={StaticResource Localization}}"/>
+                </DockPanel>
+
+                <mahApp:ToggleSwitch Style="{StaticResource IRI.Maptor.Styles.ToggleSwitch.Normal}"
+                                     Content="{Binding [settings_editing_advancedTools], Source={StaticResource Localization}}"
+                                     IsOn="{Binding MapSettings.IsSimpleMode, Converter={StaticResource notConverter}}"/>
+
+                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}"
+                           Text="{Binding [settings_editing_advancedToolsHint], Source={StaticResource Localization}}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- map display -->
+        <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <solid:MaptorIcon DockPanel.Dock="Left" Kind="MapDisplay"
+                                                Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CardHeader}"/>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" Margin="0"
+                               Text="{Binding [settings_mapDisplayHeader], Source={StaticResource Localization}}"/>
+                </DockPanel>
+
+                <mahApp:ToggleSwitch Style="{StaticResource IRI.Maptor.Styles.ToggleSwitch.Normal}"
+                                     Content="{Binding [settings_mapDisplay_showTileBorder], Source={StaticResource Localization}}"
+                                     IsOn="{Binding MapSettings.ShowTileBorder}"/>
+
+                <mahApp:ToggleSwitch Style="{StaticResource IRI.Maptor.Styles.ToggleSwitch.Normal}"
+                                     Content="{Binding [settings_mapDisplay_gridInnerValues], Source={StaticResource Localization}}"
+                                     IsOn="{Binding MapSettings.Grid_ShowInnerValues}"/>
+
+                <mahApp:ToggleSwitch Style="{StaticResource IRI.Maptor.Styles.ToggleSwitch.Normal}"
+                                     Content="{Binding [settings_mapDisplay_gridTicks], Source={StaticResource Localization}}"
+                                     IsOn="{Binding MapSettings.Grid_ShowGraticuleTicks}"/>
+
+                <mahApp:ToggleSwitch Style="{StaticResource IRI.Maptor.Styles.ToggleSwitch.Normal}"
+                                     Content="{Binding [settings_mapDisplay_gridLabelSubdivisions], Source={StaticResource Localization}}"
+                                     IsOn="{Binding MapSettings.Grid_LabelSubdivisions}"/>
+
+                <mahApp:ToggleSwitch Style="{StaticResource IRI.Maptor.Styles.ToggleSwitch.Normal}"
+                                     Content="{Binding [settings_mapDisplay_gridVerticalSideValues], Source={StaticResource Localization}}"
+                                     IsOn="{Binding MapSettings.Grid_TurnSideValues}"/>
+            </StackPanel>
+        </Border>
+
+        <!--zoom-->
+        <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <solid:MaptorIcon DockPanel.Dock="Left" Kind="ZoomIn" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CardHeader}"/>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" Margin="0"
+                               Text="{Binding [settings_zoomHeader], Source={StaticResource Localization}}"/>
+                </DockPanel>
+
+                <StackPanel Style="{StaticResource SettingsNumericRow}">
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [settings_zoom_stepsPerLevel], Source={StaticResource Localization}}"/>
+                    <mahApp:NumericUpDown Minimum="1" Maximum="8"
+                                          Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"
+                                          Value="{Binding MapSettings.ZoomStepsPerGoogleLevel}"/>
+                </StackPanel>
+
+                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}"
+                           Text="{Binding [settings_zoom_stepsPerLevelHint], Source={StaticResource Localization}}"/>
+            </StackPanel>
+        </Border>
+
+        <!--copy coordinate-->
+        <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <solid:MaptorIcon DockPanel.Dock="Left" Kind="CopyCoordinates" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CardHeader}"/>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" Margin="0"
+                               Text="{Binding [settings_copyCoordinateHeader], Source={StaticResource Localization}}"/>
+                </DockPanel>
+
+                <mahApp:ToggleSwitch Style="{StaticResource IRI.Maptor.Styles.ToggleSwitch.Normal}"
+                    OnContent="{Binding [settings_clipboard_isLatitudeFirst], Source={StaticResource Localization}}"
+                    OffContent="{Binding [settings_clipboard_isLongitudeFirst], Source={StaticResource Localization}}"
+                    IsOn="{Binding MapSettings.Clipboard_IsLatitudeFirst}"/>
+
+                <StackPanel Style="{StaticResource SettingsNumericRow}">
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [settings_clipboard_latLongPrecision], Source={StaticResource Localization}}"/>
+                    <mahApp:NumericUpDown Minimum="0" Maximum="8"
+                                          Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"
+                                          Value="{Binding MapSettings.Clipboard_LatLongPrecision}"/>
+                </StackPanel>
+
+                <StackPanel Style="{StaticResource SettingsNumericRow}">
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}"
+                               Text="{Binding [settings_clipboard_xyPrecision], Source={StaticResource Localization}}"/>
+                    <mahApp:NumericUpDown Minimum="0" Maximum="8"
+                                          Style="{StaticResource IRI.Maptor.Styles.NumericUpDown.Small}"
+                                          Value="{Binding MapSettings.Clipboard_XyPrecision}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!--attribute table: its tabs, and the calendar and time zone of the date columns in its Excel export-->
+        <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <solid:MaptorIcon DockPanel.Dock="Left" Kind="AttributeTable" Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.CardHeader}"/>
+                    <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" Margin="0"
+                               Text="{Binding [common_header_attributeTable], Source={StaticResource Localization}}"/>
+                </DockPanel>
+
+                <mahApp:ToggleSwitch Style="{StaticResource IRI.Maptor.Styles.ToggleSwitch.Normal}"
+                                     Content="{Binding [featureTable_useMultiRowTabs], Source={StaticResource Localization}}"
+                                     IsOn="{Binding GeneralSettings.FeatureTable_UseMultiRowTabs}"/>
+
+                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldValue}" Margin="0,8,0,0"
+                           Text="{Binding [featureTable_exportDates], Source={StaticResource Localization}}"/>
+
+                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}" Margin="0,6,0,2"
+                           Text="{Binding [featureTable_exportDates_calendar], Source={StaticResource Localization}}"/>
+                <WrapPanel>
+                    <RadioButton GroupName="exportCalendar" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form}"
+                                 Content="{Binding [featureTable_exportDates_persian], Source={StaticResource Localization}}"
+                                 IsChecked="{Binding GeneralSettings.FeatureTable_ExportCalendar, Converter={StaticResource enumToBoolConverter}, ConverterParameter=Persian}"/>
+                    <RadioButton GroupName="exportCalendar" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form}"
+                                 Content="{Binding [featureTable_exportDates_gregorian], Source={StaticResource Localization}}"
+                                 IsChecked="{Binding GeneralSettings.FeatureTable_ExportCalendar, Converter={StaticResource enumToBoolConverter}, ConverterParameter=Gregorian}"/>
+                </WrapPanel>
+
+                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}" Margin="0,6,0,2"
+                           Text="{Binding [featureTable_exportDates_timeZone], Source={StaticResource Localization}}"/>
+                <WrapPanel>
+                    <RadioButton GroupName="exportTimeZone" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form}"
+                                 Content="{Binding [featureTable_exportDates_iran], Source={StaticResource Localization}}"
+                                 IsChecked="{Binding GeneralSettings.FeatureTable_ExportTimeZone, Converter={StaticResource enumToBoolConverter}, ConverterParameter=Iran}"/>
+                    <RadioButton GroupName="exportTimeZone" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form}"
+                                 Content="{Binding [featureTable_exportDates_utc], Source={StaticResource Localization}}"
+                                 IsChecked="{Binding GeneralSettings.FeatureTable_ExportTimeZone, Converter={StaticResource enumToBoolConverter}, ConverterParameter=Utc}"/>
+                    <RadioButton GroupName="exportTimeZone" Style="{StaticResource IRI.Maptor.Styles.RadioButton.Form}"
+                                 Content="{Binding [featureTable_exportDates_local], Source={StaticResource Localization}}"
+                                 IsChecked="{Binding GeneralSettings.FeatureTable_ExportTimeZone, Converter={StaticResource enumToBoolConverter}, ConverterParameter=Local}"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
