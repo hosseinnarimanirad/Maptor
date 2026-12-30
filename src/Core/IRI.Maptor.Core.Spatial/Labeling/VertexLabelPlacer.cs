@@ -19,7 +19,15 @@ public sealed class VertexLabelPlacer
     private static readonly double[] _turns = { 0, 20, -20, 40, -40, 60, -60, 85, -85 };
 
     /// <summary>Further from the vertex, in label heights, in the order tried.</summary>
-    private static readonly double[] _steps = { 0, 0.5, 1, 1.5 };
+    private static readonly double[] _nearSteps = { 0, 0.5, 1, 1.5 };
+
+    /// <summary>With a leader line, when no place is free nearer.</summary>
+    private static readonly double[] _farSteps = { 2, 3, 4, 5, 6 };
+
+    /// <summary>A label further than this from its vertex has a leader, in label heights.</summary>
+    private const double LeaderFrom = 1;
+
+    private const double LeaderThickness = 4;
 
     private readonly BoundingBox _view;
 
@@ -29,25 +37,33 @@ public sealed class VertexLabelPlacer
     /// <summary>Lines: a label may lie on them, but only when nowhere else is free.</summary>
     private readonly LabelCollisionIndex _outlines;
 
+    /// <summary>What a leader does not cross: the texts and the other leaders. The vertices are looked at by themselves.</summary>
+    private readonly LabelCollisionIndex _texts;
+
     /// <summary>A label should be this many times nearer to its own vertex than to any other, or it is read as the other's.</summary>
     private const double Nearer = 1.25;
 
-    private readonly List<Point> _vertices = new();
+    private readonly List<(Point Place, double Size)> _vertices = new();
 
     public VertexLabelPlacer(double viewWidth, double viewHeight)
     {
         _taken = new LabelCollisionIndex(viewWidth, viewHeight);
         _outlines = new LabelCollisionIndex(viewWidth, viewHeight);
+        _texts = new LabelCollisionIndex(viewWidth, viewHeight);
         _view = new BoundingBox(0, 0, viewWidth, viewHeight);
     }
 
     /// <summary>Keeps labels off a text or symbol.</summary>
-    public void Keep(BoundingBox box) => _taken.Add(box);
+    public void Keep(BoundingBox box)
+    {
+        _taken.Add(box);
+        _texts.Add(box);
+    }
 
     /// <summary>Keeps labels off a vertex's symbol, and the other vertices' labels from being read as its own.</summary>
     public void KeepVertex(Point vertex, double size)
     {
-        _vertices.Add(vertex);
+        _vertices.Add((vertex, size));
         _taken.Add(new BoundingBox(vertex, size, size));
     }
 
@@ -55,7 +71,7 @@ public sealed class VertexLabelPlacer
     public void KeepBand(Point from, Point to, double thickness)
     {
         foreach (var box in Band(from, to, thickness))
-            _taken.Add(box);
+            Keep(box);
     }
 
     /// <summary>Asks labels to stay off a line, when there is room elsewhere. The line should be cut to the picture first.</summary>
@@ -77,19 +93,33 @@ public sealed class VertexLabelPlacer
         return true;
     }
 
-    /// <summary>The middle of the label, whose room is then taken.</summary>
+    /// <summary>
+    /// The middle of the label, whose room is then taken, and the leader line to draw when the label is away from its
+    /// vertex or could be read as another's.
+    /// </summary>
     /// <param name="outward">A direction of any length, as <see cref="Outward"/> gives it.</param>
-    /// <param name="gap">Free room between the vertex and the label.</param>
-    public Point Place(Point vertex, Point outward, double width, double height, double gap)
+    /// <param name="radius">Of the vertex's dot.</param>
+    /// <param name="gap">Free room between the dot and the label.</param>
+    public (Point Position, (Point Start, Point End)? Leader) Place(Point vertex, Point outward, double width, double height, double radius, double gap)
     {
+        gap += radius;
+
         var place = Find(vertex, outward, width, height, gap, true, true)
             ?? Find(vertex, outward, width, height, gap, false, true)
+            ?? FindFar(vertex, outward, width, height, radius, gap, true)
+            ?? FindFar(vertex, outward, width, height, radius, gap, false)
             ?? Find(vertex, outward, width, height, gap, false, false)
             ?? Inside(Beside(vertex, outward, 0, width, height, gap), width, height);
 
-        _taken.Add(new BoundingBox(place, width, height));
+        Keep(new BoundingBox(place, width, height));
 
-        return place;
+        var reach = Math.Sqrt(SquaredDistance(vertex, place)) - Reach(vertex, place, width, height) - gap;
+        var leader = reach >= LeaderFrom * height - 1e-6 || !IsNearest(vertex, place) ? CrowdedVertexLabels.Leader(vertex, place, width, height, radius) : null;
+
+        if (leader is { } line)
+            KeepBand(line.Start, line.End, LeaderThickness);
+
+        return (place, leader);
     }
 
     /// <summary>The direction out of the ring at one of its vertices, of length 1; the ring may turn either way.</summary>
@@ -119,15 +149,13 @@ public sealed class VertexLabelPlacer
 
     private Point? Find(Point vertex, Point outward, double width, double height, double gap, bool avoidLines, bool isNearest)
     {
-        foreach (var step in _steps)
+        foreach (var step in _nearSteps)
         {
             foreach (var turn in _turns)
             {
                 var place = Beside(vertex, outward, turn, width, height, gap + step * height);
-                var box = new BoundingBox(place, width, height);
 
-                if (box.XMin >= _view.XMin && box.YMin >= _view.YMin && box.XMax <= _view.XMax && box.YMax <= _view.YMax
-                    && _taken.IsFree(box) && (!avoidLines || _outlines.IsFree(box)) && (!isNearest || IsNearest(vertex, place)))
+                if (IsFree(place, width, height, avoidLines) && (!isNearest || IsNearest(vertex, place)))
                     return place;
             }
         }
@@ -135,11 +163,54 @@ public sealed class VertexLabelPlacer
         return null;
     }
 
+    /// <summary>A place that a leader reaches without crossing a text, another leader or another vertex.</summary>
+    private Point? FindFar(Point vertex, Point outward, double width, double height, double radius, double gap, bool avoidLines)
+    {
+        foreach (var step in _farSteps)
+        {
+            foreach (var turn in _turns)
+            {
+                var place = Beside(vertex, outward, turn, width, height, gap + step * height);
+
+                if (IsFree(place, width, height, avoidLines)
+                    && CrowdedVertexLabels.Leader(vertex, place, width, height, radius) is { } leader && IsLeaderFree(vertex, leader.Start, leader.End))
+                    return place;
+            }
+        }
+
+        return null;
+    }
+
+    private bool IsFree(Point place, double width, double height, bool avoidLines)
+    {
+        var box = new BoundingBox(place, width, height);
+
+        return box.XMin >= _view.XMin && box.YMin >= _view.YMin && box.XMax <= _view.XMax && box.YMax <= _view.YMax
+            && _taken.IsFree(box) && (!avoidLines || _outlines.IsFree(box));
+    }
+
+    private bool IsLeaderFree(Point vertex, Point start, Point end)
+    {
+        foreach (var box in Band(start, end, LeaderThickness))
+        {
+            if (!_texts.IsFree(box))
+                return false;
+
+            foreach (var (other, size) in _vertices)
+            {
+                if (SquaredDistance(other, vertex) > 1 && SquaredDistance(other, new Point((box.XMin + box.XMax) / 2, (box.YMin + box.YMax) / 2)) < size * size / 4)
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
     private bool IsNearest(Point vertex, Point place)
     {
         var own = SquaredDistance(vertex, place) * Nearer * Nearer;
 
-        foreach (var other in _vertices)
+        foreach (var (other, _) in _vertices)
         {
             // two shapes may share a vertex
             if (SquaredDistance(other, vertex) > 1 && SquaredDistance(other, place) < own)
@@ -157,11 +228,19 @@ public sealed class VertexLabelPlacer
         double x = Math.Cos(angle), y = Math.Sin(angle);
 
         // the nearest side of the label's box is a gap away, whatever the direction
-        var distance = gap + Math.Min(
-            Math.Abs(x) > 1e-9 ? width / 2 / Math.Abs(x) : double.MaxValue,
-            Math.Abs(y) > 1e-9 ? height / 2 / Math.Abs(y) : double.MaxValue);
+        var distance = gap + Reach(new Point(0, 0), new Point(x, y), width, height);
 
         return new Point(vertex.X + x * distance, vertex.Y + y * distance);
+    }
+
+    /// <summary>From the middle of a label's box to its side, towards the vertex.</summary>
+    private static double Reach(Point vertex, Point place, double width, double height)
+    {
+        var direction = Unit(vertex, place);
+
+        return Math.Min(
+            Math.Abs(direction.X) > 1e-9 ? width / 2 / Math.Abs(direction.X) : double.MaxValue,
+            Math.Abs(direction.Y) > 1e-9 ? height / 2 / Math.Abs(direction.Y) : double.MaxValue);
     }
 
     private Point Inside(Point place, double width, double height) => new(
