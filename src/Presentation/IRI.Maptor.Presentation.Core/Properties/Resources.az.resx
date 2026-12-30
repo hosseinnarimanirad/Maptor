@@ -5941,4 +5941,8 @@
   <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
     <value>Xəritə qatlarını AutoCAD və digər CAD proqramları üçün bir DXF faylına yazın.</value>
   </data>
+  <data name="message_cadExport_offerAfterSave" xml:space="preserve">
+    <value>Dəyişikliklər yalnız xəritədə saxlanıldı. Orijinal çertyoj faylı dəyişdirilmədi.
+İndi yeni DXF faylına ixrac edilsin?</value>
+  </data>
 </root>

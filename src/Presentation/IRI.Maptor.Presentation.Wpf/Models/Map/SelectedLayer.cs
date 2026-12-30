@@ -155,6 +155,9 @@ public class SelectedLayer : Notifier
     /// <summary>Asked before a save that has changes to send; false cancels it (a versioned layer's submission).</summary>
     public Func<Task<bool>>? RequestConfirmSaveAsync { get; set; }
 
+    /// <summary>Tells the user what a save did when that is not "done"; false when the usual message is right.</summary>
+    public Func<Task<bool>>? RequestShowSaveNoteAsync { get; set; }
+
     #endregion
 
 
@@ -1378,7 +1381,8 @@ public class SelectedLayer : Notifier
                 }
             });
 
-            await this._dialogService?.ShowMessage_DoneSuccessfully();
+            if (RequestShowSaveNoteAsync is null || !await RequestShowSaveNoteAsync())
+                await this._dialogService?.ShowMessage_DoneSuccessfully();
         }
         catch (DomainException ex)
         {

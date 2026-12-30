@@ -6092,4 +6092,8 @@
   <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
     <value>Write layers of the map into one DXF file for AutoCAD and other CAD programs.</value>
   </data>
+  <data name="message_cadExport_offerAfterSave" xml:space="preserve">
+    <value>The changes are kept on the map only. The original drawing file was not changed.
+Export to a new DXF file now?</value>
+  </data>
 </root>

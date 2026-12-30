@@ -5941,4 +5941,8 @@
   <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
     <value>将地图图层写入一个 DXF 文件，供 AutoCAD 和其他 CAD 程序使用。</value>
   </data>
+  <data name="message_cadExport_offerAfterSave" xml:space="preserve">
+    <value>更改仅保留在地图上。原始图形文件未被更改。
+现在导出到新的 DXF 文件吗？</value>
+  </data>
 </root>

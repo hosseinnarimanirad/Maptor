@@ -239,6 +239,8 @@ public sealed class CadExportTest : IDisposable
 
         public bool? Answer { get; set; } = true;
 
+        public bool? OfferAnswer { get; set; }
+
         public List<string> Calls { get; } = new();
 
         protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
@@ -248,6 +250,7 @@ public sealed class CadExportTest : IDisposable
             return targetMethod.Name switch
             {
                 nameof(IDialogService.ShowCadExportDialogAsync) => Task.FromResult(Answer),
+                nameof(IDialogService.ShowYesNoDialogAsync) => Task.FromResult(OfferAnswer),
                 nameof(IDialogService.ShowSaveFileDialogAsync) => Task.FromResult(FileName),
                 _ => Task.CompletedTask,
             };
@@ -263,14 +266,7 @@ public sealed class CadExportTest : IDisposable
         var dialogs = (ExportDialogs)(object)service;
         (dialogs.FileName, dialogs.Answer) = (_file, answer);
 
-        var map = new TestMap
-        {
-            DialogService = service,
-            RequestMapScale = () => Scale,
-            RequestScreenDistanceMapDistance = d => d * PixelSize,
-            RequestCurrentExtent = () => new BoundingBox(1500000, 6800000, 1500100, 6800100),
-        };
-        map.Layers = [Layer("Parcels", [Style(null, Brushes.Red)], Feature(Square, "a"))];
+        var map = Map(service, Layer("Parcels", [Style(null, Brushes.Red)], Feature(Square, "a")));
 
         await map.ExportToCadAsync(null!);
 
@@ -279,6 +275,46 @@ public sealed class CadExportTest : IDisposable
         Assert.Equal(answer == true, File.Exists(_file));
         Assert.Equal(answer == true, dialogs.Calls.Contains(nameof(IDialogService.ShowMessage_DoneSuccessfully)));
     }
+
+    /// <summary>A drawing's file is never written, so its save says so and offers the export; any other layer's is just done.</summary>
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(true, true, false)]
+    [InlineData(true, false, true)]
+    [InlineData(false, true, false)]
+    public async Task SavingADrawing_SaysTheFileIsUnchanged_AndOffersTheExport(bool isDrawing, bool fromLegend, bool accept)
+    {
+        var service = DispatchProxy.Create<IDialogService, ExportDialogs>();
+        var dialogs = (ExportDialogs)(object)service;
+        (dialogs.FileName, dialogs.OfferAnswer) = (_file, accept);
+
+        var features = new List<Feature<Point>> { Feature(Square, "a"), Feature(Square, "b") };
+        MemoryDataSource source = isDrawing ? DxfDataSource.Create("plan.dxf", features, _utm.Srid) : new MemoryDataSource(features);
+        var layer = new VectorLayer("Plan", source, [Style(null, Brushes.Red)], LayerType.VectorLayer, RenderMode.Default, RasterizationMethod.GdiPlus, ScaleInterval.All);
+
+        var map = Map(service, layer);
+        source.Remove(features[0]);
+
+        // the legend's save, or the one of Layer Settings
+        var save = typeof(MapViewModelBase).GetMethod("HandleRequestSaveChanges", BindingFlags.NonPublic | BindingFlags.Instance)!;
+        await (fromLegend ? (Task)save.Invoke(map, [layer])! : map.SaveLayerChangesAsync(layer));
+
+        Assert.False(source.HasPendingChanges);
+        Assert.Equal(isDrawing, dialogs.Calls.Contains(nameof(IDialogService.ShowYesNoDialogAsync)));
+        Assert.Equal(accept, File.Exists(_file));
+
+        // once: for the other layer's save, or for the export
+        Assert.Equal(!isDrawing || accept ? 1 : 0, dialogs.Calls.Count(c => c == nameof(IDialogService.ShowMessage_DoneSuccessfully)));
+    }
+
+    private static TestMap Map(IDialogService service, VectorLayer layer) => new()
+    {
+        DialogService = service,
+        RequestMapScale = () => Scale,
+        RequestScreenDistanceMapDistance = d => d * PixelSize,
+        RequestCurrentExtent = () => new BoundingBox(1500000, 6800000, 1500100, 6800100),
+        Layers = [layer],
+    };
 
     private sealed class TestMap : MapViewModelBase { }
 }

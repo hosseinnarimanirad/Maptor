@@ -2273,6 +2273,7 @@ public abstract class MapViewModelBase : ViewModelBase
 
             // every save through the table (its button, the legend, Layer Settings) asks what the legend asks
             selectedLayer.RequestConfirmSaveAsync = () => ConfirmVersionedSubmissionAsync(selectedLayer.AssociatedLayer);
+            selectedLayer.RequestShowSaveNoteAsync = () => OfferCadExportAsync(selectedLayer.AssociatedLayer);
 
             //selectedLayer.PropertyChanged += (s, e) =>
             //{
@@ -2550,6 +2551,8 @@ public abstract class MapViewModelBase : ViewModelBase
                 return;
 
             await editable.SaveChangesAsync();
+
+            await OfferCadExportAsync(layer);
         }
 
         Refresh(isNewExtent: true);
@@ -4130,7 +4133,8 @@ public abstract class MapViewModelBase : ViewModelBase
                 if (dataSource != null)
                     await dataSource.SaveChangesAsync();
 
-                await DialogService.ShowMessage_DoneSuccessfully();
+                if (!await OfferCadExportAsync(layer))
+                    await DialogService.ShowMessage_DoneSuccessfully();
             }
         }
         catch (DomainException ex)
@@ -5228,7 +5232,7 @@ public abstract class MapViewModelBase : ViewModelBase
     /// <summary>
     /// "Export to CAD": the layers the user ticks, written into one DXF file (<see cref="MapDxfExporter"/>).
     /// </summary>
-    public virtual async Task ExportToCadAsync(object owner)
+    public virtual async Task ExportToCadAsync(object? owner)
     {
         try
         {
@@ -5264,6 +5268,21 @@ public abstract class MapViewModelBase : ViewModelBase
         {
             IsBusy = false;
         }
+    }
+
+    /// <summary>
+    /// After a save of a DXF or DWG layer, whose file is never written: says so and offers "export to CAD".
+    /// False, with nothing shown, for any other layer.
+    /// </summary>
+    private async Task<bool> OfferCadExportAsync(ILayer layer)
+    {
+        if (layer?.DataSource?.DataSourceKind is not (DataSourceKind.Dxf or DataSourceKind.Dwg))
+            return false;
+
+        if (await DialogService.ShowYesNoDialogAsync(LocalizationManager.Instance["message_cadExport_offerAfterSave"]) == true)
+            await ExportToCadAsync(null);
+
+        return true;
     }
 
     // Last-used print dialog selections, kept for the session so the dialog reopens pre-filled.

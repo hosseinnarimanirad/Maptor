@@ -5941,4 +5941,8 @@
   <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
     <value>Escribir capas del mapa en un solo archivo DXF para AutoCAD y otros programas CAD.</value>
   </data>
+  <data name="message_cadExport_offerAfterSave" xml:space="preserve">
+    <value>Los cambios se conservan solo en el mapa. El archivo de dibujo original no se ha modificado.
+¿Exportar ahora a un nuevo archivo DXF?</value>
+  </data>
 </root>

@@ -1906,6 +1906,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The changes are kept on the map only. The original drawing file was not changed..
+        /// </summary>
+        public static string message_cadExport_offerAfterSave {
+            get {
+                return ResourceManager.GetString("message_cadExport_offerAfterSave", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Export to CAD (DXF).
         /// </summary>
         public static string dialog_cadExport_title {

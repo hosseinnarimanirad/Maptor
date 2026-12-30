@@ -5941,4 +5941,8 @@
   <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
     <value>Écrire des couches de la carte dans un seul fichier DXF pour AutoCAD et les autres logiciels de CAO.</value>
   </data>
+  <data name="message_cadExport_offerAfterSave" xml:space="preserve">
+    <value>Les modifications sont conservées uniquement sur la carte. Le fichier de dessin d'origine n'a pas été modifié.
+Exporter maintenant vers un nouveau fichier DXF ?</value>
+  </data>
 </root>

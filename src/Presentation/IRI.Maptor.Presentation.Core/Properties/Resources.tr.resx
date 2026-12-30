@@ -5941,4 +5941,8 @@
   <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
     <value>Harita katmanlarını AutoCAD ve diğer CAD programları için tek bir DXF dosyasına yazın.</value>
   </data>
+  <data name="message_cadExport_offerAfterSave" xml:space="preserve">
+    <value>Değişiklikler yalnızca haritada tutuldu. Özgün çizim dosyası değiştirilmedi.
+Şimdi yeni bir DXF dosyasına aktarılsın mı?</value>
+  </data>
 </root>

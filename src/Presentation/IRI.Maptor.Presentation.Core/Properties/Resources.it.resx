@@ -5941,4 +5941,8 @@
   <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
     <value>Scrivere i livelli della mappa in un unico file DXF per AutoCAD e altri programmi CAD.</value>
   </data>
+  <data name="message_cadExport_offerAfterSave" xml:space="preserve">
+    <value>Le modifiche sono conservate solo sulla mappa. Il file di disegno originale non è stato modificato.
+Esportare ora in un nuovo file DXF?</value>
+  </data>
 </root>

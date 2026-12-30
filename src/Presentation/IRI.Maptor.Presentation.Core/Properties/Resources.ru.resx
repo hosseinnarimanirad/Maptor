@@ -5941,4 +5941,8 @@
   <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
     <value>Записать слои карты в один файл DXF для AutoCAD и других программ САПР.</value>
   </data>
+  <data name="message_cadExport_offerAfterSave" xml:space="preserve">
+    <value>Изменения сохранены только на карте. Исходный файл чертежа не изменён.
+Экспортировать сейчас в новый файл DXF?</value>
+  </data>
 </root>

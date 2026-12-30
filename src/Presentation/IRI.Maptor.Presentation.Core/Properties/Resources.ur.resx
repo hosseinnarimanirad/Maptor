@@ -5941,4 +5941,8 @@
   <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
     <value>نقشے کی پرتوں کو AutoCAD اور دیگر CAD پروگراموں کے لیے ایک DXF فائل میں لکھیں۔</value>
   </data>
+  <data name="message_cadExport_offerAfterSave" xml:space="preserve">
+    <value>تبدیلیاں صرف نقشے پر رکھی گئی ہیں۔ اصل ڈرائنگ فائل تبدیل نہیں ہوئی۔
+کیا ابھی نئی DXF فائل میں برآمد کریں؟</value>
+  </data>
 </root>

@@ -5941,4 +5941,8 @@
   <data name="ribbon_vector_exportCadTooltip" xml:space="preserve">
     <value>كتابة طبقات الخريطة في ملف DXF واحد لبرنامج AutoCAD وبرامج CAD الأخرى.</value>
   </data>
+  <data name="message_cadExport_offerAfterSave" xml:space="preserve">
+    <value>حُفظت التغييرات على الخريطة فقط، ولم يتغير ملف الرسم الأصلي.
+هل تريد التصدير الآن إلى ملف DXF جديد؟</value>
+  </data>
 </root>
