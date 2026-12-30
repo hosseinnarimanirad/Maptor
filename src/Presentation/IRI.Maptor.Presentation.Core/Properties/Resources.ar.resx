@@ -5945,4 +5945,25 @@
     <value>حُفظت التغييرات على الخريطة فقط، ولم يتغير ملف الرسم الأصلي.
 هل تريد التصدير الآن إلى ملف DXF جديد؟</value>
   </data>
+  <data name="control_calendar_today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="control_calendar_previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="control_calendar_next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="control_calendar_chooseMonth" xml:space="preserve">
+    <value>اختيار شهر أو سنة</value>
+  </data>
+  <data name="control_datePicker_open" xml:space="preserve">
+    <value>فتح التقويم</value>
+  </data>
+  <data name="control_datePicker_clear" xml:space="preserve">
+    <value>مسح التاريخ</value>
+  </data>
+  <data name="control_datePicker_invalid" xml:space="preserve">
+    <value>لا يمكن استخدام هذا التاريخ هنا. مثال: {0}</value>
+  </data>
 </root>

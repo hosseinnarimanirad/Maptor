@@ -5945,4 +5945,25 @@
     <value>Değişiklikler yalnızca haritada tutuldu. Özgün çizim dosyası değiştirilmedi.
 Şimdi yeni bir DXF dosyasına aktarılsın mı?</value>
   </data>
+  <data name="control_calendar_today" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="control_calendar_previous" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
+  <data name="control_calendar_next" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="control_calendar_chooseMonth" xml:space="preserve">
+    <value>Ay veya yıl seç</value>
+  </data>
+  <data name="control_datePicker_open" xml:space="preserve">
+    <value>Takvimi aç</value>
+  </data>
+  <data name="control_datePicker_clear" xml:space="preserve">
+    <value>Tarihi temizle</value>
+  </data>
+  <data name="control_datePicker_invalid" xml:space="preserve">
+    <value>Bu tarih burada kullanılamaz. Örnek: {0}</value>
+  </data>
 </root>

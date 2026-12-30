@@ -17600,5 +17600,68 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("serverLayerSettings_hint_versioningReadOnly", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Today.
+        /// </summary>
+        public static string control_calendar_today {
+            get {
+                return ResourceManager.GetString("control_calendar_today", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Previous.
+        /// </summary>
+        public static string control_calendar_previous {
+            get {
+                return ResourceManager.GetString("control_calendar_previous", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next.
+        /// </summary>
+        public static string control_calendar_next {
+            get {
+                return ResourceManager.GetString("control_calendar_next", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a month or year.
+        /// </summary>
+        public static string control_calendar_chooseMonth {
+            get {
+                return ResourceManager.GetString("control_calendar_chooseMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open the calendar.
+        /// </summary>
+        public static string control_datePicker_open {
+            get {
+                return ResourceManager.GetString("control_datePicker_open", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear the date.
+        /// </summary>
+        public static string control_datePicker_clear {
+            get {
+                return ResourceManager.GetString("control_datePicker_clear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is not a date that can be used here. Example: {0}.
+        /// </summary>
+        public static string control_datePicker_invalid {
+            get {
+                return ResourceManager.GetString("control_datePicker_invalid", resourceCulture);
+            }
+        }
     }
 }

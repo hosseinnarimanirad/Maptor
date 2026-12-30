@@ -6,6 +6,7 @@ using IRI.Maptor.Samples.Wpf.Gallery.Samples.ConvertExport;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.OpenFile;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.Rasters;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.PmTilesBaseMap;
+using IRI.Maptor.Samples.Wpf.Gallery.Samples.DatePickers;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.DayNight;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.DelaunayVoronoi;
 using IRI.Maptor.Samples.Wpf.Gallery.Samples.DrawingLegend;
@@ -126,6 +127,10 @@ public static class SampleCatalog
         new("UI", "Theme and controls",
             "Every Maptor style token on one page, over a live accent + light/dark switch. Flip Dark and watch the status palette, pills and banners move; the over-map chrome deliberately does not.",
             "ThemeAndControls", () => new ThemeAndControlsSample(), MaptorIconKind.Appearance),
+
+        new("UI", "Date picker and calendar",
+            "A date box and a calendar in the calendar of the UI language: Jalali in Persian, Gregorian in the others. Type a date or choose one; the value is a plain DateTime in every language.",
+            "DatePickers", () => new DatePickerSample(), MaptorIconKind.History),
 
         new("UI", "Localization and right-to-left",
             "Switch the UI language at run time; Maptor controls and your own localized bindings follow, including right-to-left flow.",

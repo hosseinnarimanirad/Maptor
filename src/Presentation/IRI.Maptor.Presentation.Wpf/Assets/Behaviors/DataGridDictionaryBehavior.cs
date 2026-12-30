@@ -5,6 +5,7 @@ using System.Windows.Data;
 using System.Windows.Controls;
 
 using IRI.Maptor.Extensions;
+using IRI.Maptor.Presentation.Wpf.Controls;
 using IRI.Maptor.Presentation.Wpf.Helpers;
 using IRI.Maptor.Presentation.Wpf.Converters;
 using IRI.Maptor.Presentation.Wpf.Models;
@@ -216,13 +217,15 @@ public static class DataGridDictionaryBehavior
         return template;
     }
 
-    // Helper for DatePicker editing template
+    // Helper for the date editing template: a cell shows its date in the language's calendar and is edited in it
     private static DataTemplate CreateDateEditingTemplate(string bindingPath)
     {
         var template = new DataTemplate();
 
-        var factory = new FrameworkElementFactory(typeof(DatePicker));
-        factory.SetBinding(DatePicker.SelectedDateProperty, new Binding(bindingPath)
+        var factory = new FrameworkElementFactory(typeof(MaptorDatePicker));
+        factory.SetResourceReference(FrameworkElement.StyleProperty, "IRI.Maptor.Styles.MaptorDatePicker.Small");
+        factory.SetValue(FrameworkElement.MarginProperty, new Thickness(0));
+        factory.SetBinding(MaptorDatePicker.SelectedDateProperty, new Binding(bindingPath)
         {
             Mode = BindingMode.TwoWay,
             UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged

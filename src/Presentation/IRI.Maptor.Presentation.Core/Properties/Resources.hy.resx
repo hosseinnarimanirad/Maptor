@@ -5945,4 +5945,25 @@
     <value>Փոփոխությունները պահպանվել են միայն քարտեզում։ Գծագրի սկզբնական ֆայլը չի փոխվել։
 Արտահանե՞լ հիմա նոր DXF ֆայլ։</value>
   </data>
+  <data name="control_calendar_today" xml:space="preserve">
+    <value>Այսօր</value>
+  </data>
+  <data name="control_calendar_previous" xml:space="preserve">
+    <value>Նախորդը</value>
+  </data>
+  <data name="control_calendar_next" xml:space="preserve">
+    <value>Հաջորդը</value>
+  </data>
+  <data name="control_calendar_chooseMonth" xml:space="preserve">
+    <value>Ընտրել ամիս կամ տարի</value>
+  </data>
+  <data name="control_datePicker_open" xml:space="preserve">
+    <value>Բացել օրացույցը</value>
+  </data>
+  <data name="control_datePicker_clear" xml:space="preserve">
+    <value>Մաքրել ամսաթիվը</value>
+  </data>
+  <data name="control_datePicker_invalid" xml:space="preserve">
+    <value>Այս ամսաթիվը չի կարող օգտագործվել այստեղ։ Օրինակ՝ {0}</value>
+  </data>
 </root>

@@ -5945,4 +5945,25 @@
     <value>परिवर्तन केवल मानचित्र पर रखे गए हैं। मूल ड्रॉइंग फ़ाइल नहीं बदली गई।
 क्या अभी नई DXF फ़ाइल में निर्यात करें?</value>
   </data>
+  <data name="control_calendar_today" xml:space="preserve">
+    <value>आज</value>
+  </data>
+  <data name="control_calendar_previous" xml:space="preserve">
+    <value>पिछला</value>
+  </data>
+  <data name="control_calendar_next" xml:space="preserve">
+    <value>अगला</value>
+  </data>
+  <data name="control_calendar_chooseMonth" xml:space="preserve">
+    <value>महीना या वर्ष चुनें</value>
+  </data>
+  <data name="control_datePicker_open" xml:space="preserve">
+    <value>कैलेंडर खोलें</value>
+  </data>
+  <data name="control_datePicker_clear" xml:space="preserve">
+    <value>तारीख साफ़ करें</value>
+  </data>
+  <data name="control_datePicker_invalid" xml:space="preserve">
+    <value>यह तारीख यहाँ उपयोग नहीं की जा सकती। उदाहरण: {0}</value>
+  </data>
 </root>

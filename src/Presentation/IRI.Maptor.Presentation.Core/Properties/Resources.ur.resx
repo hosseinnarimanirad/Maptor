@@ -5945,4 +5945,25 @@
     <value>تبدیلیاں صرف نقشے پر رکھی گئی ہیں۔ اصل ڈرائنگ فائل تبدیل نہیں ہوئی۔
 کیا ابھی نئی DXF فائل میں برآمد کریں؟</value>
   </data>
+  <data name="control_calendar_today" xml:space="preserve">
+    <value>آج</value>
+  </data>
+  <data name="control_calendar_previous" xml:space="preserve">
+    <value>پچھلا</value>
+  </data>
+  <data name="control_calendar_next" xml:space="preserve">
+    <value>اگلا</value>
+  </data>
+  <data name="control_calendar_chooseMonth" xml:space="preserve">
+    <value>مہینہ یا سال منتخب کریں</value>
+  </data>
+  <data name="control_datePicker_open" xml:space="preserve">
+    <value>کیلنڈر کھولیں</value>
+  </data>
+  <data name="control_datePicker_clear" xml:space="preserve">
+    <value>تاریخ صاف کریں</value>
+  </data>
+  <data name="control_datePicker_invalid" xml:space="preserve">
+    <value>یہ تاریخ یہاں استعمال نہیں ہو سکتی۔ مثال: {0}</value>
+  </data>
 </root>

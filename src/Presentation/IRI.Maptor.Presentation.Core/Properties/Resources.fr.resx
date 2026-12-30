@@ -5945,4 +5945,25 @@
     <value>Les modifications sont conservées uniquement sur la carte. Le fichier de dessin d'origine n'a pas été modifié.
 Exporter maintenant vers un nouveau fichier DXF ?</value>
   </data>
+  <data name="control_calendar_today" xml:space="preserve">
+    <value>Aujourd'hui</value>
+  </data>
+  <data name="control_calendar_previous" xml:space="preserve">
+    <value>Précédent</value>
+  </data>
+  <data name="control_calendar_next" xml:space="preserve">
+    <value>Suivant</value>
+  </data>
+  <data name="control_calendar_chooseMonth" xml:space="preserve">
+    <value>Choisir un mois ou une année</value>
+  </data>
+  <data name="control_datePicker_open" xml:space="preserve">
+    <value>Ouvrir le calendrier</value>
+  </data>
+  <data name="control_datePicker_clear" xml:space="preserve">
+    <value>Effacer la date</value>
+  </data>
+  <data name="control_datePicker_invalid" xml:space="preserve">
+    <value>Cette date ne peut pas être utilisée ici. Exemple : {0}</value>
+  </data>
 </root>

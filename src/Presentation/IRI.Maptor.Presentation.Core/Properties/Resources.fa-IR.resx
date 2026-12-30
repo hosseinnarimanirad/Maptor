@@ -6004,4 +6004,25 @@
     <value>تغییرات فقط روی نقشه نگه داشته شد و فایل اصلی تغییر نکرد.
 اکنون در یک فایل DXF جدید خروجی گرفته شود؟</value>
   </data>
+  <data name="control_calendar_today" xml:space="preserve">
+    <value>امروز</value>
+  </data>
+  <data name="control_calendar_previous" xml:space="preserve">
+    <value>قبلی</value>
+  </data>
+  <data name="control_calendar_next" xml:space="preserve">
+    <value>بعدی</value>
+  </data>
+  <data name="control_calendar_chooseMonth" xml:space="preserve">
+    <value>انتخاب ماه یا سال</value>
+  </data>
+  <data name="control_datePicker_open" xml:space="preserve">
+    <value>باز کردن تقویم</value>
+  </data>
+  <data name="control_datePicker_clear" xml:space="preserve">
+    <value>پاک کردن تاریخ</value>
+  </data>
+  <data name="control_datePicker_invalid" xml:space="preserve">
+    <value>این تاریخ در اینجا قابل استفاده نیست. نمونه: {0}</value>
+  </data>
 </root>

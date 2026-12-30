@@ -185,10 +185,10 @@
         <StackPanel MinWidth="190">
             <TextBlock Text="{Binding [featureTable_filter_from], Source={x:Static localization:LocalizationManager.Instance}}"
                        Margin="2,2,2,0"/>
-            <DatePicker SelectedDate="{Binding FromDate, Mode=TwoWay}" Margin="2" FlowDirection="LeftToRight"/>
+            <solid:MaptorDatePicker SelectedDate="{Binding FromDate, Mode=TwoWay}" Margin="2"/>
             <TextBlock Text="{Binding [featureTable_filter_to], Source={x:Static localization:LocalizationManager.Instance}}"
                        Margin="2,2,2,0"/>
-            <DatePicker SelectedDate="{Binding ToDate, Mode=TwoWay}" Margin="2" FlowDirection="LeftToRight"/>
+            <solid:MaptorDatePicker SelectedDate="{Binding ToDate, Mode=TwoWay}" Margin="2"/>
             <Button Style="{StaticResource IRI.Maptor.Styles.Button.CircleLight.Flat}" HorizontalAlignment="Center"
                     Command="{Binding ClearCommand}"
                     ToolTip="{Binding [featureTable_filter_clear], Source={x:Static localization:LocalizationManager.Instance}}">

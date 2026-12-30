@@ -123,9 +123,9 @@
 
             <!-- Date and clock modes -->
             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                <DatePicker x:Name="datePicker" Width="130" VerticalAlignment="Center"
-                            Style="{StaticResource IRI.Maptor.Styles.DatePicker.Small}"
-                            ToolTip="Date (UTC)" SelectedDateChanged="OnDateChanged" />
+                <solid:MaptorDatePicker x:Name="datePicker" Width="130" VerticalAlignment="Center" AllowsNoDate="False"
+                                        Style="{StaticResource IRI.Maptor.Styles.MaptorDatePicker.Small}"
+                                        ToolTip="Date (UTC)" SelectedDateChanged="OnDateChanged" />
 
                 <Button Margin="8,0,0,0" Style="{StaticResource IRI.Maptor.Styles.Button.Secondary.Small}"
                         Click="OnNow" ToolTip="Jump to the current time" AutomationProperties.Name="Now">

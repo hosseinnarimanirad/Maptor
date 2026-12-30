@@ -5945,4 +5945,25 @@
     <value>更改仅保留在地图上。原始图形文件未被更改。
 现在导出到新的 DXF 文件吗？</value>
   </data>
+  <data name="control_calendar_today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="control_calendar_previous" xml:space="preserve">
+    <value>上一页</value>
+  </data>
+  <data name="control_calendar_next" xml:space="preserve">
+    <value>下一页</value>
+  </data>
+  <data name="control_calendar_chooseMonth" xml:space="preserve">
+    <value>选择月份或年份</value>
+  </data>
+  <data name="control_datePicker_open" xml:space="preserve">
+    <value>打开日历</value>
+  </data>
+  <data name="control_datePicker_clear" xml:space="preserve">
+    <value>清除日期</value>
+  </data>
+  <data name="control_datePicker_invalid" xml:space="preserve">
+    <value>此处不能使用该日期。示例：{0}</value>
+  </data>
 </root>

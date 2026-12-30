@@ -5945,4 +5945,25 @@
     <value>Dəyişikliklər yalnız xəritədə saxlanıldı. Orijinal çertyoj faylı dəyişdirilmədi.
 İndi yeni DXF faylına ixrac edilsin?</value>
   </data>
+  <data name="control_calendar_today" xml:space="preserve">
+    <value>Bu gün</value>
+  </data>
+  <data name="control_calendar_previous" xml:space="preserve">
+    <value>Əvvəlki</value>
+  </data>
+  <data name="control_calendar_next" xml:space="preserve">
+    <value>Növbəti</value>
+  </data>
+  <data name="control_calendar_chooseMonth" xml:space="preserve">
+    <value>Ay və ya il seçin</value>
+  </data>
+  <data name="control_datePicker_open" xml:space="preserve">
+    <value>Təqvimi aç</value>
+  </data>
+  <data name="control_datePicker_clear" xml:space="preserve">
+    <value>Tarixi təmizlə</value>
+  </data>
+  <data name="control_datePicker_invalid" xml:space="preserve">
+    <value>Bu tarix burada istifadə edilə bilməz. Nümunə: {0}</value>
+  </data>
 </root>

@@ -5945,4 +5945,25 @@
     <value>Изменения сохранены только на карте. Исходный файл чертежа не изменён.
 Экспортировать сейчас в новый файл DXF?</value>
   </data>
+  <data name="control_calendar_today" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="control_calendar_previous" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="control_calendar_next" xml:space="preserve">
+    <value>Вперёд</value>
+  </data>
+  <data name="control_calendar_chooseMonth" xml:space="preserve">
+    <value>Выбрать месяц или год</value>
+  </data>
+  <data name="control_datePicker_open" xml:space="preserve">
+    <value>Открыть календарь</value>
+  </data>
+  <data name="control_datePicker_clear" xml:space="preserve">
+    <value>Очистить дату</value>
+  </data>
+  <data name="control_datePicker_invalid" xml:space="preserve">
+    <value>Эту дату нельзя использовать здесь. Пример: {0}</value>
+  </data>
 </root>

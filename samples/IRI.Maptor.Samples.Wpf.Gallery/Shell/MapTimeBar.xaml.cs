@@ -191,7 +191,7 @@ public partial class MapTimeBar : UserControl
         _clock.Time = new DateTime(time.Year, month, day, 0, 0, 0, DateTimeKind.Utc) + time.TimeOfDay;
     }
 
-    private void OnDateChanged(object? sender, SelectionChangedEventArgs e)
+    private void OnDateChanged(object? sender, EventArgs e)
     {
         if (!_updatingControls && _clock is not null)
             _clock.Time = ComposeTime();

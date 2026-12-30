@@ -33,6 +33,7 @@ with a README that explains it and links to the source.
 | Day and night | [Samples/DayNight](Samples/DayNight/README.md) | `DayNightDataSource` + `DayNightLayers` twilight overlay, `MapClock` + `MapClockBinding` (live / play / fixed time), `Sun.GetSolarDay` at a clicked place |
 | Satellite positions | [Samples/SatellitePosition](Samples/SatellitePosition/README.md) | `TleReader`/`OmmJsonReader`, `Sgp4Propagator`, `SatellitesDataSource` (track, footprint, swath), `SatelliteLayers` (click to choose), `PassFinder` (visible / imaged passes over a region), deep space (GPS, Galileo, geostationary), `ElementStore` + CelesTrak groups, `MapTimeBar` |
 | Theme and controls | [Samples/ThemeAndControls](Samples/ThemeAndControls/README.md) | Every design-system token over a live accent + light/dark switch; `ThemeHelper`, `FollowWindowsMode` |
+| Date picker and calendar | [Samples/DatePickers](Samples/DatePickers/README.md) | `MaptorDatePicker`, `MaptorCalendar`: Jalali in Persian, Gregorian in the other languages; limits, typing and keys |
 | Localization and right-to-left | [Samples/Localization](Samples/Localization/README.md) | `LanguageCombo`, `LocalizationManager` bindings, `FlowDirection` |
 
 ## How a page is built

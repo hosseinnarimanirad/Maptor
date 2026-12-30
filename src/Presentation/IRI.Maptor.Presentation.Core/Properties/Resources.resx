@@ -6096,4 +6096,25 @@
     <value>The changes are kept on the map only. The original drawing file was not changed.
 Export to a new DXF file now?</value>
   </data>
+  <data name="control_calendar_today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="control_calendar_previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="control_calendar_next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="control_calendar_chooseMonth" xml:space="preserve">
+    <value>Choose a month or year</value>
+  </data>
+  <data name="control_datePicker_open" xml:space="preserve">
+    <value>Open the calendar</value>
+  </data>
+  <data name="control_datePicker_clear" xml:space="preserve">
+    <value>Clear the date</value>
+  </data>
+  <data name="control_datePicker_invalid" xml:space="preserve">
+    <value>This is not a date that can be used here. Example: {0}</value>
+  </data>
 </root>

@@ -5945,4 +5945,25 @@
     <value>گۆڕانکارییەکان تەنها لەسەر نەخشە هێڵرانەوە. فایلی وێنەی سەرەکی نەگۆڕدرا.
 ئێستا هەناردە بکرێت بۆ فایلێکی DXF ی نوێ؟</value>
   </data>
+  <data name="control_calendar_today" xml:space="preserve">
+    <value>ئەمڕۆ</value>
+  </data>
+  <data name="control_calendar_previous" xml:space="preserve">
+    <value>پێشوو</value>
+  </data>
+  <data name="control_calendar_next" xml:space="preserve">
+    <value>دواتر</value>
+  </data>
+  <data name="control_calendar_chooseMonth" xml:space="preserve">
+    <value>هەڵبژاردنی مانگ یان ساڵ</value>
+  </data>
+  <data name="control_datePicker_open" xml:space="preserve">
+    <value>کردنەوەی ڕۆژژمێر</value>
+  </data>
+  <data name="control_datePicker_clear" xml:space="preserve">
+    <value>سڕینەوەی بەروار</value>
+  </data>
+  <data name="control_datePicker_invalid" xml:space="preserve">
+    <value>ئەم بەروارە لێرە بەکارناهێنرێت. نموونە: {0}</value>
+  </data>
 </root>

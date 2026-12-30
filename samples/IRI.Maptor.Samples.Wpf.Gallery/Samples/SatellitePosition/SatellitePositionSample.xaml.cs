@@ -24,6 +24,7 @@ using IRI.Maptor.Presentation.Wpf.Layers;
 using IRI.Maptor.Presentation.Wpf.Models;
 using IRI.Maptor.Presentation.Wpf.ViewModels;
 using IRI.Maptor.Samples.Wpf.Gallery.Shell;
+using MaptorCalendar = IRI.Maptor.Presentation.Wpf.Controls.MaptorCalendar;
 
 namespace IRI.Maptor.Samples.Wpf.Gallery.Samples.SatellitePosition;
 
@@ -152,7 +153,7 @@ public partial class SatellitePositionSample : UserControl
         if (e.Key != Key.Space || _clock is null)
             return;
 
-        if (Keyboard.FocusedElement is TextBox or ComboBox or ComboBoxItem or ButtonBase or DatePicker or ListBoxItem)
+        if (Keyboard.FocusedElement is TextBox or ComboBox or ComboBoxItem or ButtonBase or MaptorCalendar or ListBoxItem)
             return;
 
         _clock.IsPlaying = !_clock.IsPlaying;

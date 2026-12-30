@@ -1,0 +1,75 @@
+<UserControl x:Class="IRI.Maptor.Samples.Wpf.Gallery.Samples.DatePickers.DatePickerSample"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:maptor="clr-namespace:IRI.Maptor.Presentation.Wpf.Controls;assembly=IRI.Maptor.Presentation.Wpf">
+
+    <!-- The explanations are in English, so the page stays left to right; the date controls turn themselves. -->
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Margin="0,0,0,6" Style="{StaticResource SampleToolCard}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Language" Style="{StaticResource SampleToolGroupLabel}" />
+                <!-- Persian shows the Jalali calendar, every other language the Gregorian one -->
+                <maptor:LanguageCombo x:Name="languageCombo" MinWidth="180" VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <WrapPanel>
+                <Border Style="{StaticResource SampleToolCard}" Padding="16,12" Margin="0,0,6,6" Width="400">
+                    <StackPanel>
+                        <TextBlock Text="MaptorDatePicker" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" />
+
+                        <Grid Style="{StaticResource IRI.Maptor.Styles.Grid.FieldRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Normal" Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}" />
+                            <!-- SelectedDate binds both ways by default; the calendar beside shares it -->
+                            <maptor:MaptorDatePicker x:Name="picker" Grid.Column="1" />
+                        </Grid>
+                        <Grid Style="{StaticResource IRI.Maptor.Styles.Grid.FieldRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Small" Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}" />
+                            <maptor:MaptorDatePicker Grid.Column="1" Style="{StaticResource IRI.Maptor.Styles.MaptorDatePicker.Small}"
+                                                     SelectedDate="{Binding SelectedDate, ElementName=picker}" />
+                        </Grid>
+                        <Grid Style="{StaticResource IRI.Maptor.Styles.Grid.FieldRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Next 30 days" Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}" />
+                            <!-- limits from code, and no × because the date is required -->
+                            <maptor:MaptorDatePicker x:Name="limitedPicker" Grid.Column="1" AllowsNoDate="False" />
+                        </Grid>
+                        <Grid Style="{StaticResource IRI.Maptor.Styles.Grid.FieldRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IRI.Maptor.Styles.GridLength.FieldLabelColumn}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Disabled" Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldLabel}" />
+                            <maptor:MaptorDatePicker Grid.Column="1" IsEnabled="False"
+                                                     SelectedDate="{Binding SelectedDate, ElementName=picker, Mode=OneWay}" />
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource SampleHint}"
+                                   Text="{Binding SelectedDate, ElementName=picker, StringFormat='SelectedDate in code: {0:yyyy-MM-dd}', TargetNullValue='SelectedDate in code: null'}" />
+                        <TextBlock Style="{StaticResource SampleHint}"
+                                   Text="Type a date and press Enter, or open the calendar with the arrow, F4 or Alt+Down. In the calendar: arrows, PageUp and PageDown (with Ctrl by a year), Home, End, Enter. Click the title to jump to a month or a year." />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SampleToolCard}" Padding="16,12" Margin="0,0,6,6" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="MaptorCalendar" Style="{StaticResource IRI.Maptor.Styles.TextBlock.CardTitle}" />
+                        <maptor:MaptorCalendar SelectedDate="{Binding SelectedDate, ElementName=picker}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>
