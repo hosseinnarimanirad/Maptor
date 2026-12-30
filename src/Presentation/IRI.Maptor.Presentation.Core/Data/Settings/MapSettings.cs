@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using IRI.Maptor.Core.Common.Primitives;
+using IRI.Maptor.Presentation.Core.Models.MapText;
 
 namespace IRI.Maptor.Presentation.Core.Data;
 
@@ -77,6 +78,8 @@ public class MapSettings : IMapSettings
 
     // advanced by default, so settings saved before this choice existed keep every tool
     public bool IsSimpleMode { get; set; }
+
+    public MapTextStyle? Text_LastStyle { get; set; }
 
 
     public static MapSettings Default = new MapSettings();

@@ -3216,7 +3216,11 @@ public abstract class MapViewModelBase : ViewModelBase
         {
             // the label's own Delete button and its empty-label removal go through RequestDelete
             foreach (var (_, viewModel) in item.GetTextLabels())
+            {
                 viewModel.RequestDelete = () => RemoveDrawingItem(item);
+
+                LastTextStyle.Watch(viewModel);
+            }
 
             return;
         }
@@ -4921,6 +4925,9 @@ public abstract class MapViewModelBase : ViewModelBase
 
     #region AddText
 
+    private LastTextStyle? _lastTextStyle;
+    private LastTextStyle LastTextStyle => _lastTextStyle ??= new LastTextStyle(() => MapSettings);
+
     protected async Task AddTextToMap()
     {
         try
@@ -4941,6 +4948,9 @@ public abstract class MapViewModelBase : ViewModelBase
     private async Task AddTextToMapAt(Point geodeticPoint)
     {
         TextboxMarkerViewModel viewModel = new TextboxMarkerViewModel() { LabelValue = string.Empty };
+
+        if (LastTextStyle.Current is { } style)
+            viewModel.ApplyStyle(style);
 
         var drawingItemLayer = DrawingItemLayer.CreateTextLayer("Text", viewModel, MapProjects.GeodeticWgs84ToWebMercator(geodeticPoint), focusTextBoxOnLoad: true);
 

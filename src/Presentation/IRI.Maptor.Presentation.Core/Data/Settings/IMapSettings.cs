@@ -1,4 +1,5 @@
 ﻿using IRI.Maptor.Core.Common.Primitives;
+using IRI.Maptor.Presentation.Core.Models.MapText;
 
 namespace IRI.Maptor.Presentation.Core.Data;
 
@@ -93,4 +94,9 @@ public interface IMapSettings
     /// tools, trace) are not offered. False is the advanced interface, with everything the application allows.
     /// </summary>
     bool IsSimpleMode { get; set; }
+
+    /// <summary>
+    /// The style the user last gave a text on the map; the next new text starts with it. Null: the built-in style.
+    /// </summary>
+    MapTextStyle? Text_LastStyle { get; set; }
 }

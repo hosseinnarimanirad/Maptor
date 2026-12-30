@@ -29,9 +29,9 @@ public enum MapTextAlignment
 
 /// <summary>
 /// The formatting of a text-on-map label as a plain DTO (no WPF types), so it can be
-/// serialized as is. Colours are #AARRGGBB strings.
+/// serialized as is. Colours are #AARRGGBB strings. A record, so two styles compare by value.
 /// </summary>
-public class MapTextStyle
+public record MapTextStyle
 {
     public MapTextFrame Frame { get; set; } = MapTextFrame.Box;
 

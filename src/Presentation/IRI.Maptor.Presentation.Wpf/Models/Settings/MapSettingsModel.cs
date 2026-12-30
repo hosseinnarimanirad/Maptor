@@ -1,6 +1,7 @@
 using System;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Core.Data;
+using IRI.Maptor.Presentation.Core.Models.MapText;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Core.Spatial.Model;
 
@@ -397,6 +398,16 @@ public class MapSettingsModel : Notifier, IMapSettings
         set
         {
             _settings.IsSimpleMode = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    public MapTextStyle? Text_LastStyle
+    {
+        get => _settings.Text_LastStyle;
+        set
+        {
+            _settings.Text_LastStyle = value;
             RaisePropertyChanged();
         }
     }
