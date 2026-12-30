@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
-using System.Windows.Threading;
 
 using IRI.Maptor.Core.Common.Services;
 using IRI.Maptor.Presentation.Core.Data;
@@ -40,56 +38,52 @@ public class LastTextStyleTest
         text.Formatting_TextWidth = 200;
     }
 
-    private static void Wait(int milliseconds)
-    {
-        var frame = new DispatcherFrame();
-        var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(milliseconds) };
-
-        timer.Tick += (_, _) => { timer.Stop(); frame.Continue = false; };
-        timer.Start();
-
-        Dispatcher.PushFrame(frame);
-    }
+    private static MapTextStyle WithoutPlacement(TextboxMarkerViewModel text) => text.ToStyle() with { Rotation = 0, Width = null };
 
     [Fact]
-    public void AChangedStyle_IsCurrentAtOnce_AndSavedOnceAfterAPause()
+    public void AChangedStyle_IsSavedInTheSettings_WithoutRotationAndWidth()
     {
         WpfTestHost.Run(() =>
         {
             var settings = new Presentation.Wpf.Models.Settings.MapSettingsModel(new MapSettings());
-            var saves = 0;
-            settings.PropertyChanged += (_, _) => saves++;
+            var changed = new List<string?>();
+            settings.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
 
             var last = new LastTextStyle(() => settings);
             var text = new TextboxMarkerViewModel();
 
             last.Watch(text);
-            Assert.Null(last.Current);
 
             Restyle(text);
 
-            Assert.Equal(text.ToStyle(), last.Current);
-            Assert.Equal(0, saves);
+            Assert.Equal(WithoutPlacement(text), last.Current);
+            Assert.Equal(WithoutPlacement(text), settings.Text_LastStyle);
+            Assert.Contains(nameof(IMapSettings.Text_LastStyle), changed);
 
-            Wait(800);
+            // turning and resizing save nothing
+            changed.Clear();
+            text.Formatting_Rotation = 75;
+            text.Formatting_TextWidth = 300;
 
-            Assert.Equal(1, saves);
-            Assert.Equal(text.ToStyle(), settings.Text_LastStyle);
+            Assert.Empty(changed);
         });
     }
 
     [Fact]
-    public void Typing_AndTheStyleATextCameWith_AreNotRemembered()
+    public void Typing_Placement_AndTheStyleATextCameWith_AreNotRemembered()
     {
         WpfTestHost.Run(() =>
         {
-            var last = new LastTextStyle(() => null);
+            var settings = new MapSettings();
+            var last = new LastTextStyle(() => settings);
             var text = new TextboxMarkerViewModel();
             Restyle(text);
 
             last.Watch(text);
 
             text.LabelValue = "text";
+            text.Formatting_Rotation = 75;
+            text.Formatting_TextWidth = 300;
             text.Formatting_FontSize = text.Formatting_FontSize;
 
             Assert.Null(last.Current);
@@ -101,7 +95,8 @@ public class LastTextStyleTest
     {
         WpfTestHost.Run(() =>
         {
-            var last = new LastTextStyle(() => null);
+            var settings = new MapSettings();
+            var last = new LastTextStyle(() => settings);
             var older = new TextboxMarkerViewModel();
             var newer = new TextboxMarkerViewModel();
 
@@ -151,7 +146,7 @@ public class LastTextStyleTest
         {
             WpfTestHost.EnsureMahAppsResources();
 
-            var saved = new MapTextStyle { FontFamilyName = "Arial", FontSize = 24, TextColor = "#FFFFFFFF", Rotation = 30 };
+            var saved = new MapTextStyle { FontFamilyName = "Arial", FontSize = 24, TextColor = "#FFFFFFFF" };
 
             var map = new TestMap();
             map.InitializeSettings(null, null, new MapSettings { Text_LastStyle = saved }, null);
@@ -167,6 +162,8 @@ public class LastTextStyleTest
             Assert.Equal(saved, first.ToStyle());
 
             first.Formatting_IsBold = true;
+            first.Formatting_Rotation = 30;
+            first.Formatting_TextWidth = 200;
 
             Assert.Equal(saved with { IsBold = true }, Add().ToStyle());
         });

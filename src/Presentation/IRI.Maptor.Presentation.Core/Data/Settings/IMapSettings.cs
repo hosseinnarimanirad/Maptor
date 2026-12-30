@@ -96,7 +96,8 @@ public interface IMapSettings
     bool IsSimpleMode { get; set; }
 
     /// <summary>
-    /// The style the user last gave a text on the map; the next new text starts with it. Null: the built-in style.
+    /// The style the user last gave a text on the map; the next new text starts with it. Its rotation
+    /// and width are not kept. Null: the built-in style.
     /// </summary>
     MapTextStyle? Text_LastStyle { get; set; }
 }
