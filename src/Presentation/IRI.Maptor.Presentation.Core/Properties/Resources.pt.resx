@@ -5809,6 +5809,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>A camada «{0}» não pode ser colocada sob controlo de versões: a sua tabela não tem o que o controlo de versões exige.</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>Não é possível desativar o versionamento desta camada: {0} competições ainda aguardam revisão ou aprovação.</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>Tabela alterada</value>
   </data>

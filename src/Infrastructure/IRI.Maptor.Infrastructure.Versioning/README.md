@@ -88,6 +88,12 @@ A layer is under versioning when its `VersionedLayer` row has `IsVersioningEnabl
 Every direct save asks `VersionedLayerGate` whether its layer is under versioning; if it is,
 the save is refused and the edit has to be submitted as a proposal.
 
+The supported way to change it is `VersionedLayerSwitch.SetAsync(context, layerKey, isEnabled)`, called from
+an endpoint that only an administrator may use. It refuses to switch a layer **on** when its table cannot be
+versioned, and **off** while proposals on it wait for review or approval, and it applies at once in the
+process it runs in. The rest of this section matters when the flag is changed any other way, or when several
+API processes share the database.
+
 The gate reads the list of enabled layers from the database and keeps it for **60 seconds**
 in each process, because it is asked on every save. So a change of the flag does not apply
 at once:
@@ -102,8 +108,8 @@ What to do:
 - If you change the flag in the database by hand, **restart the API** (or wait a minute, with
   no editor saving to that layer meanwhile). Switching on while editors are working is the
   case that matters: a save in that minute skips review.
-- If your own code changes the flag, call `VersionedLayerGate.InvalidateCache()` right after
-  the change. It clears the list of the process it runs in; other API processes still wait
+- If your own code changes the flag without `VersionedLayerSwitch`, call
+  `VersionedLayerGate.InvalidateCache()` right after the change. It clears the list of the process it runs in; other API processes still wait
   up to 60 seconds.
 
 When the list cannot be read (a timeout, a dropped connection), the gate does not open: it

@@ -5809,6 +5809,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>图层“{0}”无法纳入版本管理：其数据表不具备版本管理所需的内容。</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>无法关闭该图层的版本管理：仍有 {0} 个竞争等待审核或批准。</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>表已更改</value>
   </data>

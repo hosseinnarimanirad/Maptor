@@ -5809,6 +5809,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>Il layer «{0}» non può essere messo sotto versionamento: la sua tabella non ha ciò che il versionamento richiede.</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>Impossibile disattivare il versionamento per questo layer: {0} competizioni sono ancora in attesa di revisione o approvazione.</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>Tabella modificata</value>
   </data>

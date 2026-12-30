@@ -5809,6 +5809,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>«{0}» layı versiyalaşdırmaya alına bilməz: cədvəlində versiyalaşdırmanın tələb etdikləri yoxdur.</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>Bu lay üçün versiyalaşdırmanı söndürmək olmaz: {0} rəqabət hələ yoxlama və ya təsdiq gözləyir.</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>Cədvəl dəyişib</value>
   </data>

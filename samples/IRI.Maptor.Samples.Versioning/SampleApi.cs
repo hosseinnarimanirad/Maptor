@@ -264,6 +264,13 @@ public sealed class SampleApi : IAsyncDisposable
             return await VersioningQueryService.GetLayersAsync(db);
         });
 
+        // the sample has no administrator, so the approver holds the switch
+        versioning.MapPut("/Layers/{layerKey:guid}", async (HttpContext http, SampleVersioningContext db, Guid layerKey, SetLayerVersioningRequest request) =>
+        {
+            Caller(http, SampleRole.Approve);
+            return await VersionedLayerSwitch.SetAsync(db, layerKey, request.IsEnabled);
+        });
+
         // ---- editor
         versioning.MapPost("/Sessions", async (HttpContext http, SampleVersioningContext db, SessionSubmitDto submission) =>
         {

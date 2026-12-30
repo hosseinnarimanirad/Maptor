@@ -5960,6 +5960,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>Layer '{0}' cannot be put under versioning: its table does not have what versioning needs.</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>Versioning cannot be turned off for this layer: {0} competitions are still waiting for review or approval.</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>Table changed</value>
   </data>

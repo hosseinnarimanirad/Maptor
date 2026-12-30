@@ -31,6 +31,11 @@ public class VersioningException : DomainException
     public override string MessageResourceKey => $"{ResourceKeyPrefix}{Code}";
 
     public override object[]? MessageResourceParameters { get; }
+
+    /// <summary>How the API answers (the HTTP status); bad request unless the thrower says otherwise.</summary>
+    public ExceptionType ResultType { get; set; } = ExceptionType.BadRequest;
+
+    public override ExceptionType ApiExceptionResultType => ResultType;
 }
 
 /// <summary>

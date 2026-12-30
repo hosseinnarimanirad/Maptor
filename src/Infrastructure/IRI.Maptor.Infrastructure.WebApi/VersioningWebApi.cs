@@ -26,6 +26,24 @@ public static class VersioningWebApi
             : HttpTransport.GetAsync<List<VersionedLayerInfoDto>>(url, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
     }
 
+    /// <summary>PUT {baseUrl}/Versioning/Layers/{layerKey} — switch versioning on or off for a layer (an administrator's call).</summary>
+    public static Task<Response<VersionedLayerInfoDto>> SetLayerVersioningAsync(
+        string baseUrl,
+        Guid layerKey,
+        bool isEnabled,
+        string? bearerToken = null,
+        Dictionary<string, string>? headers = null,
+        HttpClient? httpClient = null,
+        CancellationToken cancellationToken = default)
+    {
+        var url = $"{baseUrl.TrimEnd('/')}/Versioning/Layers/{layerKey}";
+        var request = new SetLayerVersioningRequest { IsEnabled = isEnabled };
+
+        return httpClient is not null
+            ? HttpTransport.PutAsync<VersionedLayerInfoDto>(httpClient, url, request, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken)
+            : HttpTransport.PutAsync<VersionedLayerInfoDto>(url, request, bearer: bearerToken, headers: headers, cancellationToken: cancellationToken);
+    }
+
     /// <summary>POST {baseUrl}/Versioning/Sessions — submit a version session.</summary>
     public static Task<Response<SessionSubmitResultDto>> SubmitSessionAsync(
         string baseUrl,

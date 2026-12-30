@@ -5809,6 +5809,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>La couche « {0} » ne peut pas être mise sous versionnement : sa table n'a pas ce que le versionnement exige.</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>Le versionnement ne peut pas être désactivé pour cette couche : {0} compétitions attendent encore une révision ou une approbation.</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>Table modifiée</value>
   </data>

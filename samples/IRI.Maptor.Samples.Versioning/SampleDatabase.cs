@@ -3,6 +3,7 @@ using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.SpatialReferenceSystem;
 using IRI.Maptor.Core.Versioning;
 using IRI.Maptor.Infrastructure.Versioning;
+using IRI.Maptor.Infrastructure.Versioning.Services;
 using IRI.Maptor.Samples.Versioning.Model;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -70,23 +71,9 @@ public static class SampleDatabase
             },
             cancellationToken);
 
-        await SetVersioningEnabledAsync(context, nameof(WaterPipe), true, cancellationToken);
+        await VersionedLayerSwitch.SetAsync(context, WaterPipeLayerKey, true, cancellationToken);
 
         return connectionString;
-    }
-
-    /// <summary>Switches a registered layer on or off, the way an administrator would, and tells the write gate.</summary>
-    public static async Task SetVersioningEnabledAsync(
-        SampleVersioningContext context, string entityName, bool enabled, CancellationToken cancellationToken = default)
-    {
-        var layer = await context.Set<VersionedLayer>().SingleAsync(l => l.EntityName == entityName, cancellationToken);
-
-        layer.IsVersioningEnabled = enabled;
-        layer.EnabledAt = enabled ? DateTime.UtcNow : null;
-
-        await context.SaveChangesAsync(cancellationToken);
-
-        VersionedLayerGate.InvalidateCache();
     }
 
     public static async Task DropAsync(string databaseName, CancellationToken cancellationToken = default)

@@ -19,6 +19,12 @@ public class VersionedLayerInfoDto
     public bool IsVersioningEnabled { get; set; }
 }
 
+/// <summary>The body of "PUT Versioning/Layers/{layerKey}": the layer's switch as it should be.</summary>
+public class SetLayerVersioningRequest
+{
+    public bool IsEnabled { get; set; }
+}
+
 /// <summary>
 /// Own pending proposal with geometry, for the per-layer map overlay (doc 02 §5:
 /// the map shows live truth; own pending work is a separate on-demand overlay).

@@ -5809,6 +5809,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>Слой «{0}» нельзя поставить под версионирование: в его таблице нет того, что требуется для версионирования.</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>Нельзя отключить версионирование для этого слоя: {0} конкурсов ещё ожидают проверки или утверждения.</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>Таблица изменена</value>
   </data>

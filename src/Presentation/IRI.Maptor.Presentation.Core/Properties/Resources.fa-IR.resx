@@ -5868,6 +5868,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>لایه «{0}» را نمی‌توان زیر نسخه‌بندی برد: جدول آن آنچه نسخه‌بندی نیاز دارد را ندارد.</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>نسخه‌بندی این لایه را نمی‌توان خاموش کرد: {0} رقابت هنوز در انتظار بررسی یا تأیید است.</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>تغییر جدول</value>
   </data>

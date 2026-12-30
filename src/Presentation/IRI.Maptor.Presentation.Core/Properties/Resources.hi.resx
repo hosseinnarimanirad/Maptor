@@ -5809,6 +5809,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>लेयर «{0}» को संस्करण नियंत्रण में नहीं रखा जा सकता: इसकी तालिका में वह नहीं है जो संस्करण नियंत्रण को चाहिए।</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>इस परत के लिए संस्करण प्रबंधन बंद नहीं किया जा सकता: {0} प्रतिस्पर्धाएँ अभी समीक्षा या अनुमोदन की प्रतीक्षा में हैं।</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>तालिका बदली</value>
   </data>

@@ -17431,6 +17431,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Versioning cannot be turned off for this layer: {0} competitions are still waiting for review or approval..
+        /// </summary>
+        public static string message_error_versioningHasWaitingProposals {
+            get {
+                return ResourceManager.GetString("message_error_versioningHasWaitingProposals", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Table changed.
         /// </summary>
         public static string versioning_review_badgeSchemaChanged {

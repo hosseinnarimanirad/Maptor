@@ -5809,6 +5809,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>لیئر «{0}» کو ورژننگ کے تحت نہیں رکھا جا سکتا: اس کے جدول میں وہ نہیں جو ورژننگ کو درکار ہے۔</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>اس پرت کے لیے ورژننگ بند نہیں کی جا سکتی: {0} مقابلے ابھی جائزے یا منظوری کے منتظر ہیں۔</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>جدول بدل گئی</value>
   </data>

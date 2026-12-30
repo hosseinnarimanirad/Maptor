@@ -5809,6 +5809,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>La capa «{0}» no se puede poner bajo control de versiones: su tabla no tiene lo que el control de versiones necesita.</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>No se puede desactivar el control de versiones de esta capa: {0} competencias siguen pendientes de revisión o aprobación.</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>Tabla modificada</value>
   </data>

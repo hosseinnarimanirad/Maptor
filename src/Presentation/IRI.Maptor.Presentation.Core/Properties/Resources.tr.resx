@@ -5809,6 +5809,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>«{0}» katmanı sürümlemeye alınamaz: tablosunda sürümlemenin gerektirdikleri yok.</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>Bu katman için sürümleme kapatılamaz: {0} rekabet hâlâ inceleme veya onay bekliyor.</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>Tablo değişti</value>
   </data>

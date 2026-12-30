@@ -5809,6 +5809,9 @@
   <data name="message_error_versioningLayerNotVersionable" xml:space="preserve">
     <value>چینی «{0}» ناخرێتە ژێر وەشانبەندی: خشتەکەی ئەوەی وەشانبەندی پێویستی پێیەتی نییە.</value>
   </data>
+  <data name="message_error_versioningHasWaitingProposals" xml:space="preserve">
+    <value>ناتوانرێت وەشانبەندی بۆ ئەم چینە بکوژێنرێتەوە: {0} کێبڕکێ هێشتا چاوەڕێی پێداچوونەوە یان پەسەندکردنن.</value>
+  </data>
   <data name="versioning_review_badgeSchemaChanged" xml:space="preserve">
     <value>خشتە گۆڕاوە</value>
   </data>
