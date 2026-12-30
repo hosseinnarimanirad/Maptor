@@ -86,7 +86,7 @@ public enum DataSourceKind
     [Description("PMTiles"), DataSourceKindInfo(Category = Raster, FileFilter = "PMTiles archive|*.pmtiles")]
     PMTiles = 24,
 
-    // read only: 2004, 2010, 2013 and 2018 drawings
+    // read only: drawings of 2004 to 2018
     [Description("Dwg"), DataSourceKindInfo(Category = Vector, FileFilter = "AutoCAD Drawing (DWG)|*.dwg")]
     Dwg = 25,
 

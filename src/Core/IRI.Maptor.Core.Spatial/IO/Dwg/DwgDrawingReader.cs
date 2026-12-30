@@ -28,12 +28,12 @@ internal sealed class DwgDrawingReader
 
     public DwgDrawingReader(byte[] file)
     {
-        var container = Dwg2004Container.Open(file);
+        var container = DwgContainer.Open(file);
 
-        var objects = container.ReadSection(Dwg2004Container.ObjectsSection)
+        var objects = container.ReadSection(DwgContainer.ObjectsSection)
             ?? throw new InvalidDataException("The DWG file has no objects section.");
 
-        var handles = container.ReadSection(Dwg2004Container.HandlesSection)
+        var handles = container.ReadSection(DwgContainer.HandlesSection)
             ?? throw new InvalidDataException("The DWG file has no object map.");
 
         _map = DwgObjectMap.Read(handles);
@@ -444,13 +444,13 @@ internal static class DwgClasses
     /// Object type number → DXF name (WIPEOUT, IMAGE, ...). Empty when the section cannot be read:
     /// class-defined entities are then left out, the rest of the drawing is unaffected.
     /// </summary>
-    public static Dictionary<int, string> ReadNames(Dwg2004Container container)
+    public static Dictionary<int, string> ReadNames(DwgContainer container)
     {
         var result = new Dictionary<int, string>();
 
         try
         {
-            var section = container.ReadSection(Dwg2004Container.ClassesSection);
+            var section = container.ReadSection(DwgContainer.ClassesSection);
 
             if (section == null || section.Length < 24)
                 return result;

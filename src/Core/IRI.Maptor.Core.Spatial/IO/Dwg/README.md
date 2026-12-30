@@ -15,12 +15,12 @@ There is no DWG writer. To write a CAD file, use the DXF writer.
 | 2018 (also 2019 – 2026) | `AC1032` | Yes |
 | 2013 (also 2014 – 2017) | `AC1027` | Yes |
 | 2010 (also 2011, 2012) | `AC1024` | Yes |
-| 2007 (also 2008, 2009) | `AC1021` | No |
+| 2007 (also 2008, 2009) | `AC1021` | Yes |
 | 2004 (also 2005, 2006) | `AC1018` | Yes |
 | 2000 and older | `AC1015`, … | No |
 
 A version that is not supported throws `NotSupportedException` with a message that asks to save
-the drawing as 2010 or later, or as DXF. `DwgReader.IsSupported(bytes)` tells in advance.
+the drawing as 2004 or later, or as DXF. `DwgReader.IsSupported(bytes)` tells in advance.
 
 ## Reading
 
@@ -63,8 +63,10 @@ be read is left out and the rest of the drawing is still read.
 | Class | Job |
 |---|---|
 | `DwgReader` | The public entry: file or bytes in, geometries, features or a preview out |
-| `Dwg2004Container` | Opens the file: decrypts the header, reads the page map and the section map, puts a section's pages together |
-| `Dwg2004Decompressor` | Decompresses one page |
+| `DwgContainer` | Reads the version and picks the container for it |
+| `Dwg2004Container` | 2004, 2010, 2013 and 2018: decrypts the header, reads the page map and the section map, puts a section's pages together |
+| `Dwg2007Container` | The same job for 2007, which has a layout of its own |
+| `Dwg2004Decompressor`, `Dwg2007Decompressor` | Decompress one page |
 | `DwgBitReader` | Reads the bit codes (values that take a different number of bits depending on what they hold) |
 | `DwgObjectMap` | Where each object is, by handle |
 | `DwgObjectReader` | Opens one object: type, handle, data, texts, handles, and the data every entity shares (layer, colour, owner) |
@@ -82,23 +84,23 @@ The format follows the Open Design Alliance's "Open Design Specification for .dw
 
 ## Limitations
 
-- **2007 (`AC1021`) and 2000 or older are not read.** They use other file layouts.
+- **2000 or older is not read.** It uses another file layout.
 - **Read only.**
 - **Text of a 2004 drawing in a code page other than Latin** (Arabic, Cyrillic, …) needs
   `Encoding.RegisterProvider(CodePagesEncodingProvider.Instance)` in the application; without it
-  such text is read as Latin-1. From 2010 on, text is Unicode and needs nothing.
+  such text is read as Latin-1. From 2007 on, text is Unicode and needs nothing.
 - **Polyface meshes and polygon meshes** (POLYLINE variants) are skipped.
 - **A hatch boundary** gives the vertices of its polyline paths and line edges, with arc edges and
   bulged segments followed; ellipse edges and spline edges add no point (as in the DXF reader).
 - **Bulges** of an LWPOLYLINE are followed as arcs (as in the DXF reader); those of the vertices of an
   old-style 2D POLYLINE are not read yet, so its segments stay straight.
-- **Checksums are not verified**; a damaged file fails while reading or loses the damaged objects.
-- **Tested against drawings written by one CAD program** (DXF drawings converted to DWG 2004, 2010,
-  2013 and 2018, compared feature by feature with the DXF reader). Drawings saved by AutoCAD itself
+- **Checksums are not verified**, and the check bytes of a 2007 file are not used to repair it; a damaged file fails while reading or loses the damaged objects.
+- **Tested against drawings written by one CAD program** (DXF drawings converted to DWG 2004, 2007,
+  2010, 2013 and 2018, compared feature by feature with the DXF reader). Drawings saved by AutoCAD itself
   may hold objects in forms that were not seen in those tests.
 
 ## Tests
 
-`tests/IRI.Maptor.Tests/Dwg`: `DwgReaderTest` reads one made-up drawing in the four versions and
+`tests/IRI.Maptor.Tests/Dwg`: `DwgReaderTest` reads one made-up drawing in the five versions and
 compares it with the DXF reader's result for the same drawing (`Assets/DwgSamples.cs` holds the
 files); `DwgBitReaderTest` covers the bit codes.

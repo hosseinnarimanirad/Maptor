@@ -3,29 +3,13 @@ using System.Text;
 namespace IRI.Maptor.Core.Spatial.IO.Dwg;
 
 /// <summary>
-/// DWG format versions, by the number in the "AC10xx" tag at the start of the file.
-/// </summary>
-internal enum DwgVersion
-{
-    R2004 = 1018,
-    R2007 = 1021,
-    R2010 = 1024,
-    R2013 = 1027,
-    R2018 = 1032,
-}
-
-/// <summary>
 /// The file container shared by DWG 2004, 2010, 2013 and 2018: an encrypted file header, a page
 /// map (where every page is), a section map (which pages make up each named section) and
 /// compressed pages. Its one job is to hand out the bytes of a named section; it knows nothing
 /// of what the sections hold.
 /// </summary>
-internal sealed class Dwg2004Container
+internal sealed class Dwg2004Container : DwgContainer
 {
-    public const string ObjectsSection = "AcDb:AcDbObjects";
-    public const string HandlesSection = "AcDb:Handles";
-    public const string ClassesSection = "AcDb:Classes";
-
     private const int FileHeaderDataOffset = 0x80;
     private const int FileHeaderDataLength = 0x6C;
     private const int DataPageHeaderLength = 0x20;
@@ -39,20 +23,6 @@ internal sealed class Dwg2004Container
 
     private readonly Dictionary<string, Section> _sections = new(StringComparer.Ordinal);
 
-    public DwgVersion Version { get; }
-
-    /// <summary>
-    /// The DWG code page number of the drawing (30 = ANSI 1252, ...); the text encoding of 2004 files.
-    /// </summary>
-    public int CodePage { get; }
-
-    /// <summary>
-    /// The maintenance release of the version; some sections hold four more bytes when it is above 3.
-    /// </summary>
-    public int MaintenanceVersion { get; }
-
-    public IEnumerable<string> SectionNames => _sections.Keys;
-
     private sealed class Section
     {
         public long Size;
@@ -62,12 +32,9 @@ internal sealed class Dwg2004Container
         public List<(int PageNumber, int DataSize, long StartOffset)> Pages = new();
     }
 
-    private Dwg2004Container(byte[] file, DwgVersion version)
+    public Dwg2004Container(byte[] file, DwgVersion version) : base(file, version)
     {
         _file = file;
-        Version = version;
-        CodePage = BitConverter.ToInt16(file, 0x13);
-        MaintenanceVersion = file[0x0B];
 
         var header = DecryptFileHeader();
 
@@ -78,43 +45,7 @@ internal sealed class Dwg2004Container
         ReadSectionMap(sectionMapId);
     }
 
-    /// <summary>
-    /// Reads the version tag of a DWG file; null when the bytes are not a DWG file.
-    /// </summary>
-    public static int? ReadVersionNumber(byte[] file)
-    {
-        if (file.Length < 6 || file[0] != (byte)'A' || file[1] != (byte)'C')
-            return null;
-
-        return int.TryParse(Encoding.ASCII.GetString(file, 2, 4), out var number) ? number : null;
-    }
-
-    public static Dwg2004Container Open(byte[] file)
-    {
-        var number = ReadVersionNumber(file)
-            ?? throw new InvalidDataException("Not a DWG file.");
-
-        var version = number switch
-        {
-            1018 => DwgVersion.R2004,
-            1024 => DwgVersion.R2010,
-            1027 => DwgVersion.R2013,
-            1032 => DwgVersion.R2018,
-            1021 => throw new NotSupportedException("DWG 2007 (AC1021) files are not supported. Save the drawing as 2010 or later, or as DXF."),
-            < 1018 => throw new NotSupportedException($"DWG files older than 2004 (AC{number}) are not supported. Save the drawing as 2010 or later, or as DXF."),
-            _ => throw new NotSupportedException($"DWG version AC{number} is not supported."),
-        };
-
-        if (file.Length < 0x100)
-            throw new InvalidDataException("The DWG file is too short.");
-
-        return new Dwg2004Container(file, version);
-    }
-
-    /// <summary>
-    /// The decompressed bytes of a section, or null when the file has no such section.
-    /// </summary>
-    public byte[]? ReadSection(string name)
+    public override byte[]? ReadSection(string name)
     {
         if (!_sections.TryGetValue(name, out var section))
             return null;

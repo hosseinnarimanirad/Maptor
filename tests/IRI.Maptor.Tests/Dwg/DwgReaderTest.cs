@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using IRI.Maptor.Core.Common.Primitives;
@@ -19,6 +20,7 @@ public class DwgReaderTest
 
     [Theory]
     [InlineData("AC1018")] // 2004
+    [InlineData("AC1021")] // 2007
     [InlineData("AC1024")] // 2010
     [InlineData("AC1027")] // 2013
     [InlineData("AC1032")] // 2018
@@ -44,6 +46,7 @@ public class DwgReaderTest
 
     [Theory]
     [InlineData("AC1018")]
+    [InlineData("AC1021")]
     [InlineData("AC1032")]
     public void Read_GivesTheGeometriesOfTheFeatures(string version)
     {
@@ -56,7 +59,6 @@ public class DwgReaderTest
 
     [Theory]
     [InlineData("AC1015")] // 2000
-    [InlineData("AC1021")] // 2007
     [InlineData("AC1009")] // R12
     public void Read_VersionThatIsNotSupported_SaysSo(string version)
     {
@@ -65,6 +67,33 @@ public class DwgReaderTest
 
         Assert.False(DwgReader.IsSupported(file));
         Assert.Throws<NotSupportedException>(() => DwgReader.ReadFeatures(file, Srid));
+    }
+
+    /// <summary>
+    /// A 2007 file that is cut short or has damaged pages must fail with a clear exception or lose
+    /// objects, never hang or read outside the file.
+    /// </summary>
+    [Fact]
+    public void Read_Damaged2007File_FailsCleanly()
+    {
+        var file = DwgSamples.Dwg("AC1021");
+
+        Assert.Throws<InvalidDataException>(() => DwgReader.ReadFeatures(file.Take(0x300).ToArray(), Srid));
+        Assert.Throws<InvalidDataException>(() => DwgReader.ReadFeatures(file.Take(file.Length / 2).ToArray(), Srid));
+
+        var random = new Random(1);
+
+        for (int i = 0; i < 200; i++)
+        {
+            var damaged = (byte[])file.Clone();
+
+            for (int j = 0; j < 20; j++)
+                damaged[random.Next(0x80, damaged.Length)] = (byte)random.Next(256);
+
+            var error = Record.Exception(() => DwgReader.ReadFeatures(damaged, Srid));
+
+            Assert.True(error is null or InvalidDataException or NotSupportedException, error?.ToString());
+        }
     }
 
     [Fact]

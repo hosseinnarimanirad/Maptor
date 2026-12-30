@@ -10,7 +10,7 @@ namespace IRI.Maptor.Core.Spatial.IO.Dwg;
 /// <summary>
 /// DWG (AutoCAD drawing) reader: turns a .dwg file into the same geometries and features the
 /// <see cref="DxfReader"/> returns for the drawing saved as DXF. Read-only. Supported versions:
-/// 2004 (AC1018), 2010 (AC1024), 2013 (AC1027) and 2018 (AC1032); other versions throw
+/// 2004 (AC1018), 2007 (AC1021), 2010 (AC1024), 2013 (AC1027) and 2018 (AC1032); others throw
 /// <see cref="NotSupportedException"/>.
 /// </summary>
 public static class DwgReader
@@ -81,7 +81,7 @@ public static class DwgReader
     /// </summary>
     public static bool IsSupported(byte[] dwgContent)
     {
-        return Dwg2004Container.ReadVersionNumber(dwgContent) is 1018 or 1024 or 1027 or 1032;
+        return DwgContainer.IsSupported(dwgContent);
     }
 
     private static List<DxfFeature> ReadFeatures(DwgDrawingReader drawingReader, int srid)
