@@ -151,11 +151,15 @@ public sealed class AddDataFromFileTest : IDisposable
         Assert.False(isBusy);
     }
 
-    [Fact]
-    public void DwgDrawingBecomesLayersThatNeverWriteTheFile()
+    [Theory]
+    [InlineData("town.dwg", DataSourceKind.Dwg)]
+    [InlineData("town.dxf", DataSourceKind.Dxf)]
+    public void CadDrawingBecomesLayersThatNeverWriteTheFile(string fileName, DataSourceKind expectedKind)
     {
-        var path = Path.Combine(_folder, "town.dwg");
-        var file = IRI.Maptor.Tests.Assets.DwgSamples.Dwg("AC1032");
+        var path = Path.Combine(_folder, fileName);
+        var file = expectedKind == DataSourceKind.Dwg
+            ? IRI.Maptor.Tests.Assets.DwgSamples.Dwg("AC1032")
+            : System.Text.Encoding.UTF8.GetBytes(IRI.Maptor.Tests.Assets.DwgSamples.Dxf);
         File.WriteAllBytes(path, file);
 
         var dialogService = DispatchProxy.Create<IDialogService, DialogRecorder>();
@@ -182,18 +186,27 @@ public sealed class AddDataFromFileTest : IDisposable
 
             foreach (var layer in group.SubLayers.OfType<IRI.Maptor.Presentation.Wpf.Layers.VectorLayer>())
             {
-                var source = Assert.IsType<IRI.Maptor.Core.Persistence.DataSources.DwgDataSource>(layer.DataSource);
+                var source = Assert.IsAssignableFrom<IRI.Maptor.Core.Persistence.DataSources.MemoryDataSource>(layer.DataSource);
 
                 sourceKinds.Add(source.DataSourceKind);
 
-                // saving keeps the changes in memory: DWG is read only
-                source.SaveChangesAsync().GetAwaiter().GetResult();
+                var features = source.GetAsFeatureSetAsync(null).GetAwaiter().GetResult().Features;
+                int count = features.Count;
+
+                // saving keeps the changes in memory: each layer holds only a part of the drawing
+                source.Remove(features[0]);
+                Assert.True(source.HasPendingChanges);
+
+                System.Threading.Tasks.Task.Run(source.SaveChangesAsync).GetAwaiter().GetResult();
+
+                Assert.False(source.HasPendingChanges);
+                Assert.Equal(count - 1, source.GetAsFeatureSetAsync(null).GetAwaiter().GetResult().Features.Count);
             }
         });
 
         Assert.Empty(((DialogRecorder)(object)dialogService).Errors);
         Assert.NotEmpty(sourceKinds);
-        Assert.All(sourceKinds, kind => Assert.Equal(DataSourceKind.Dwg, kind));
+        Assert.All(sourceKinds, kind => Assert.Equal(expectedKind, kind));
         Assert.Equal(file, File.ReadAllBytes(path));
     }
 

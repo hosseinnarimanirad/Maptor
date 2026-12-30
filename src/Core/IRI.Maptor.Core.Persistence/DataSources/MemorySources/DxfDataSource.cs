@@ -1,19 +1,19 @@
 ﻿using System;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Collections.Generic;
 using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Spatial.Primitives;
 using IRI.Maptor.Core.Common.Primitives;
 using IRI.Maptor.Extensions;
-using IRI.Maptor.Core.Spatial.IO.Dxf;
-using IRI.Maptor.Core.SpatialReferenceSystem.MapProjections;
 using IRI.Maptor.Core.Persistence.Abstractions;
 using IRI.Maptor.Core.Persistence.Model;
-using System.Security.Cryptography;
 
 namespace IRI.Maptor.Core.Persistence.DataSources;
 
+/// <summary>
+/// A part of the features read from a DXF drawing (one source per geometry kind). Changes stay in
+/// memory and the file is never written: writing one part would drop the rest of the drawing.
+/// To make a DXF file, export the layer.
+/// </summary>
 public class DxfDataSource : MemoryDataSource
 {
     private readonly string _fileName;
@@ -39,27 +39,8 @@ public class DxfDataSource : MemoryDataSource
 
     public override string ToString() => $"{nameof(DxfDataSource)}";
 
-    public override async Task SaveChangesAsync()
-    {
-        var sourceSrs = SrsBase.Create(_sourceSrid);
-
-        if (sourceSrs is null)
-            return;
-
-        var features = _webMercatorFeatureSet.Features.Select(f => f.Project(sourceSrs)).ToList();
-
-        await DxfWriter.WriteToFileAsync(features.Select(f => f.TheGeometry), _fileName);
-
-        _webMercatorFeatureSet.ApplyChanges();
-
-        UpdateHasPendingChanges();
-
-        //return Task.CompletedTask;
-    }
-
     /// <summary>
-    /// Creates a KmlDataSource from the given file path and features.
-    /// Features should already be in Web Mercator.
+    /// Features should already be in Web Mercator; <paramref name="sourceSrid"/> is the drawing's own CRS.
     /// </summary>
     public static DxfDataSource Create(
         string fileName,
