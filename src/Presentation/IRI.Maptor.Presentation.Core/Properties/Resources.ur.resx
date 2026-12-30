@@ -2500,6 +2500,9 @@
   <data name="ribbon_settings_title" xml:space="preserve">
     <value>ترتیبات</value>
   </data>
+  <data name="ribbon_serverSettings_title" xml:space="preserve">
+    <value>سرور کی ترتیبات</value>
+  </data>
   <data name="ribbon_settings_map" xml:space="preserve">
     <value>نقشہ کی ترتیبات</value>
   </data>

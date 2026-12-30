@@ -2500,6 +2500,9 @@
   <data name="ribbon_settings_title" xml:space="preserve">
     <value>Ayarlar</value>
   </data>
+  <data name="ribbon_serverSettings_title" xml:space="preserve">
+    <value>Sunucu ayarları</value>
+  </data>
   <data name="ribbon_settings_map" xml:space="preserve">
     <value>Harita Ayarları</value>
   </data>

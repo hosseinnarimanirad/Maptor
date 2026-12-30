@@ -3542,6 +3542,9 @@
   <data name="ribbon_settings_title" xml:space="preserve">
     <value>Settings</value>
   </data>
+  <data name="ribbon_serverSettings_title" xml:space="preserve">
+    <value>Server settings</value>
+  </data>
   <data name="ribbon_settings_map" xml:space="preserve">
     <value>Map settings</value>
   </data>

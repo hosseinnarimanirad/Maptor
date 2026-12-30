@@ -2500,6 +2500,9 @@
   <data name="ribbon_settings_title" xml:space="preserve">
     <value>Կարգավորումներ</value>
   </data>
+  <data name="ribbon_serverSettings_title" xml:space="preserve">
+    <value>Սերվերի կարգավորումներ</value>
+  </data>
   <data name="ribbon_settings_map" xml:space="preserve">
     <value>Քարտեզի կարգավորումներ</value>
   </data>

@@ -8890,6 +8890,15 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Server settings.
+        /// </summary>
+        public static string ribbon_serverSettings_title {
+            get {
+                return ResourceManager.GetString("ribbon_serverSettings_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Settings.
         /// </summary>
         public static string ribbon_settings_title {

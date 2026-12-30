@@ -2500,6 +2500,9 @@
   <data name="ribbon_settings_title" xml:space="preserve">
     <value>सेटिंग्स</value>
   </data>
+  <data name="ribbon_serverSettings_title" xml:space="preserve">
+    <value>सर्वर सेटिंग्स</value>
+  </data>
   <data name="ribbon_settings_map" xml:space="preserve">
     <value>मानचित्र सेटिंग</value>
   </data>

@@ -2500,6 +2500,9 @@
   <data name="ribbon_settings_title" xml:space="preserve">
     <value>Ajustes</value>
   </data>
+  <data name="ribbon_serverSettings_title" xml:space="preserve">
+    <value>Configuración del servidor</value>
+  </data>
   <data name="ribbon_settings_map" xml:space="preserve">
     <value>Configuración del mapa</value>
   </data>

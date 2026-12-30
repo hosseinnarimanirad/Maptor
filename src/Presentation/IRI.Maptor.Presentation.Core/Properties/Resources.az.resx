@@ -2500,6 +2500,9 @@
   <data name="ribbon_settings_title" xml:space="preserve">
     <value>Parametrlər</value>
   </data>
+  <data name="ribbon_serverSettings_title" xml:space="preserve">
+    <value>Server parametrləri</value>
+  </data>
   <data name="ribbon_settings_map" xml:space="preserve">
     <value>Xəritə Parametrləri</value>
   </data>

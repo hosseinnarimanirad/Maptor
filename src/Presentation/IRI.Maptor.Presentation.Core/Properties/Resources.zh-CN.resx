@@ -2500,6 +2500,9 @@
   <data name="ribbon_settings_title" xml:space="preserve">
     <value>设置</value>
   </data>
+  <data name="ribbon_serverSettings_title" xml:space="preserve">
+    <value>服务器设置</value>
+  </data>
   <data name="ribbon_settings_map" xml:space="preserve">
     <value>地图设置</value>
   </data>

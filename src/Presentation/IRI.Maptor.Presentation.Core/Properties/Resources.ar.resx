@@ -2500,6 +2500,9 @@
   <data name="ribbon_settings_title" xml:space="preserve">
     <value>إعدادات</value>
   </data>
+  <data name="ribbon_serverSettings_title" xml:space="preserve">
+    <value>إعدادات الخادم</value>
+  </data>
   <data name="ribbon_settings_map" xml:space="preserve">
     <value>إعدادات الخريطة</value>
   </data>
