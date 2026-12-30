@@ -5918,10 +5918,10 @@
     <value>版本管理</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>将更改作为提案提交</value>
+    <value>为此图层启用版本管理</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>对此图层的更改经审核和批准后才会显示在地图上。</value>
+    <value>更改将作为提案提交，经审核和批准后才会显示在地图上。</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>您可以查看此设置，但您的帐户无法更改它。</value>

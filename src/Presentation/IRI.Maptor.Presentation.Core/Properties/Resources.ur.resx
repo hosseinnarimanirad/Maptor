@@ -5918,10 +5918,10 @@
     <value>ورژننگ</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>تبدیلیاں تجاویز کے طور پر درج کریں</value>
+    <value>اس پرت کے لیے ورژننگ فعال کریں</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>اس پرت کی تبدیلیاں جائزے اور منظوری کے بعد ہی نقشے پر آتی ہیں۔</value>
+    <value>تبدیلیاں تجاویز کے طور پر درج ہوتی ہیں اور جائزے اور منظوری کے بعد ہی نقشے پر آتی ہیں۔</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>آپ یہ ترتیب دیکھ سکتے ہیں، لیکن آپ کا اکاؤنٹ اسے تبدیل نہیں کر سکتا۔</value>

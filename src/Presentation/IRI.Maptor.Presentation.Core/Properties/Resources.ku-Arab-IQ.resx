@@ -5918,10 +5918,10 @@
     <value>وەشانبەندی</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>تۆمارکردنی گۆڕانکارییەکان وەک پێشنیار</value>
+    <value>چالاککردنی وەشانبەندی بۆ ئەم چینە</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>گۆڕانکارییەکانی ئەم چینە تەنها دوای پێداچوونەوە و پەسەندکردن دەگەنە نەخشە.</value>
+    <value>گۆڕانکارییەکان وەک پێشنیار تۆمار دەکرێن و تەنها دوای پێداچوونەوە و پەسەندکردن دەگەنە نەخشە.</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>دەتوانیت ئەم ڕێکخستنە ببینیت، بەڵام هەژمارەکەت ناتوانێت بیگۆڕێت.</value>

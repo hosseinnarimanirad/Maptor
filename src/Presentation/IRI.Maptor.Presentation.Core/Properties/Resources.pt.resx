@@ -5918,10 +5918,10 @@
     <value>Versionamento</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>Enviar as alterações como propostas</value>
+    <value>Ativar o versionamento para esta camada</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>As alterações desta camada só chegam ao mapa após revisão e aprovação.</value>
+    <value>As alterações são enviadas como propostas e só chegam ao mapa após revisão e aprovação.</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Pode ver esta definição, mas a sua conta não a pode alterar.</value>

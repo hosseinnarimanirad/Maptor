@@ -5977,10 +5977,10 @@
     <value>نسخه‌بندی</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>ثبت تغییرات به صورت پیشنهاد</value>
+    <value>فعال‌سازی نسخه‌بندی برای این لایه</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>تغییرات این لایه فقط پس از بررسی و تأیید روی نقشه اعمال می‌شود.</value>
+    <value>تغییرات به صورت پیشنهاد ثبت می‌شود و فقط پس از بررسی و تأیید روی نقشه اعمال می‌شود.</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>این تنظیم فقط نمایش داده می‌شود و حساب کاربری شما اجازه تغییر آن را ندارد.</value>

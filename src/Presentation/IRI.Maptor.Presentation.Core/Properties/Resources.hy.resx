@@ -5918,10 +5918,10 @@
     <value>Տարբերակավորում</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>Փոփոխությունները ներկայացնել որպես առաջարկներ</value>
+    <value>Միացնել տարբերակավորումը այս շերտի համար</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>Այս շերտի փոփոխությունները քարտեզին հասնում են միայն ստուգումից և հաստատումից հետո։</value>
+    <value>Փոփոխությունները ներկայացվում են որպես առաջարկներ և քարտեզին հասնում են միայն ստուգումից և հաստատումից հետո։</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Դուք կարող եք տեսնել այս կարգավորումը, բայց ձեր հաշիվը չի կարող փոխել այն։</value>

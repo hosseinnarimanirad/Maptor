@@ -5918,10 +5918,10 @@
     <value>Control de versiones</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>Enviar los cambios como propuestas</value>
+    <value>Activar el control de versiones para esta capa</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>Los cambios de esta capa llegan al mapa solo tras la revisión y la aprobación.</value>
+    <value>Los cambios se envían como propuestas y llegan al mapa solo tras la revisión y la aprobación.</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Puede ver este ajuste, pero su cuenta no puede cambiarlo.</value>

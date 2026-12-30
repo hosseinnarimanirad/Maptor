@@ -6069,10 +6069,10 @@
     <value>Versioning</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>Submit changes as proposals</value>
+    <value>Enable versioning for this layer</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>Changes to this layer reach the map only after review and approval.</value>
+    <value>Changes are submitted as proposals and reach the map only after review and approval.</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>You can see this setting, but your account cannot change it.</value>

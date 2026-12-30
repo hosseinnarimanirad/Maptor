@@ -5918,10 +5918,10 @@
     <value>Versionnement</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>Soumettre les modifications comme propositions</value>
+    <value>Activer le versionnement pour cette couche</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>Les modifications de cette couche n’atteignent la carte qu’après révision et approbation.</value>
+    <value>Les modifications sont soumises comme propositions et n’atteignent la carte qu’après révision et approbation.</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Vous pouvez voir ce réglage, mais votre compte ne peut pas le modifier.</value>

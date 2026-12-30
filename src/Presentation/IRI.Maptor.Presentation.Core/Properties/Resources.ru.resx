@@ -5918,10 +5918,10 @@
     <value>Версии</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>Отправлять изменения как предложения</value>
+    <value>Включить версии для этого слоя</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>Изменения этого слоя попадают на карту только после проверки и утверждения.</value>
+    <value>Изменения отправляются как предложения и попадают на карту только после проверки и утверждения.</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Вы видите эту настройку, но ваша учётная запись не может её изменить.</value>

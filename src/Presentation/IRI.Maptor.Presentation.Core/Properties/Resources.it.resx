@@ -5918,10 +5918,10 @@
     <value>Versioni</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>Invia le modifiche come proposte</value>
+    <value>Attiva le versioni per questo layer</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>Le modifiche a questo layer arrivano sulla mappa solo dopo revisione e approvazione.</value>
+    <value>Le modifiche vengono inviate come proposte e arrivano sulla mappa solo dopo revisione e approvazione.</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Puoi vedere questa impostazione, ma il tuo account non può modificarla.</value>

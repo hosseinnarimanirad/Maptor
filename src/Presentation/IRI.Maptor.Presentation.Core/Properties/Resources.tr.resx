@@ -5918,10 +5918,10 @@
     <value>Sürümleme</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>Değişiklikleri öneri olarak gönder</value>
+    <value>Bu katman için sürümlemeyi etkinleştir</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>Bu katmandaki değişiklikler haritaya yalnızca inceleme ve onaydan sonra yansır.</value>
+    <value>Değişiklikler öneri olarak gönderilir ve haritaya yalnızca inceleme ve onaydan sonra yansır.</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Bu ayarı görebilirsiniz, ancak hesabınız onu değiştiremez.</value>

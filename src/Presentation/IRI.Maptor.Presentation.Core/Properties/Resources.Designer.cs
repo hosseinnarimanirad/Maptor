@@ -17521,7 +17521,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Submit changes as proposals.
+        ///   Looks up a localized string similar to Enable versioning for this layer.
         /// </summary>
         public static string serverLayerSettings_field_versioned {
             get {
@@ -17530,7 +17530,7 @@ namespace IRI.Maptor.Presentation.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Changes to this layer reach the map only after review and approval.
+        ///   Looks up a localized string similar to Changes are submitted as proposals and reach the map only after review and approval.
         /// </summary>
         public static string serverLayerSettings_hint_versioned {
             get {

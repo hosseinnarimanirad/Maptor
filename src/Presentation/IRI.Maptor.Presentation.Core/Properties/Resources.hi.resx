@@ -5918,10 +5918,10 @@
     <value>संस्करण नियंत्रण</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>बदलाव प्रस्ताव के रूप में दर्ज करें</value>
+    <value>इस परत के लिए संस्करण नियंत्रण चालू करें</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>इस परत के बदलाव समीक्षा व अनुमोदन के बाद ही मानचित्र पर आते हैं।</value>
+    <value>बदलाव प्रस्ताव के रूप में दर्ज होते हैं और समीक्षा व अनुमोदन के बाद ही मानचित्र पर आते हैं।</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>आप यह सेटिंग देख सकते हैं, पर आपका खाता इसे बदल नहीं सकता।</value>

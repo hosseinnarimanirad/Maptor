@@ -5918,10 +5918,10 @@
     <value>Versiyalaşdırma</value>
   </data>
   <data name="serverLayerSettings_field_versioned" xml:space="preserve">
-    <value>Dəyişiklikləri təklif kimi göndər</value>
+    <value>Bu lay üçün versiyalaşdırmanı aktiv et</value>
   </data>
   <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
-    <value>Bu layın dəyişiklikləri xəritəyə yalnız yoxlama və təsdiqdən sonra düşür.</value>
+    <value>Dəyişikliklər təklif kimi göndərilir və xəritəyə yalnız yoxlama və təsdiqdən sonra düşür.</value>
   </data>
   <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
     <value>Bu parametri görə bilərsiniz, lakin hesabınız onu dəyişə bilməz.</value>
