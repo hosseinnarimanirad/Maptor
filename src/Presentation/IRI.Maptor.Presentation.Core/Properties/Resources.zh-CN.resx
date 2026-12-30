@@ -5914,4 +5914,16 @@
   <data name="map_draw_removeLastPoint" xml:space="preserve">
     <value>删除最后一个点</value>
   </data>
+  <data name="serverLayerSettings_section_versioning" xml:space="preserve">
+    <value>版本管理</value>
+  </data>
+  <data name="serverLayerSettings_field_versioned" xml:space="preserve">
+    <value>将更改作为提案提交</value>
+  </data>
+  <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
+    <value>对此图层的更改经审核和批准后才会显示在地图上。</value>
+  </data>
+  <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
+    <value>您可以查看此设置，但您的帐户无法更改它。</value>
+  </data>
 </root>

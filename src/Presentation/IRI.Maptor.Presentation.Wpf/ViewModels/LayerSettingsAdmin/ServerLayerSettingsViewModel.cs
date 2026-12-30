@@ -32,7 +32,8 @@ public record ServerLayerMoveTarget(string Title, ServerLayerSettingItem? Group,
 /// <summary>
 /// The layer-settings admin window: the server's TOC groups and layers as a tree, the selected row's
 /// editor, and Save for every change. Value edits and moves (order, group) stay local until Save, which
-/// sends the moves first (one order request) and then each edited row; every row keeps its own outcome.
+/// sends the moves first (one order request), then each edited row, then the changed versioning switches;
+/// every row keeps its own outcome.
 /// Creating and deleting a group go to the server at once: a new group needs its id before anything can
 /// be placed in it, and only an empty group can be deleted.
 /// The host reacts to <see cref="Saved"/> (reload the map's server layers).
@@ -43,11 +44,16 @@ public class ServerLayerSettingsViewModel : Notifier
 
     private readonly ILayerSettingsAdminService _service;
 
+    private readonly LayerVersioningFunctions? _versioning;
+
     private readonly List<ServerLayerSettingItem> _items = new();
 
-    public ServerLayerSettingsViewModel(ILayerSettingsAdminService service)
+    /// <param name="service">The server behind the window.</param>
+    /// <param name="versioning">The versioning registry's calls; null hides the versioning switch.</param>
+    public ServerLayerSettingsViewModel(ILayerSettingsAdminService service, LayerVersioningFunctions? versioning = null)
     {
         _service = service;
+        _versioning = versioning;
 
         SaveCommand = new RelayCommand(async _ => await SaveAsync(), _ => CanSave);
         RevertCommand = new RelayCommand(_ => RevertSelected(), _ => !IsBusy && SelectedItem is { IsDirty: true } or { HasServerMessage: true });
@@ -365,6 +371,8 @@ public class ServerLayerSettingsViewModel : Notifier
 
             Build(response.Value);
 
+            await LoadVersioningAsync();
+
             IsLoaded = true;
 
             Select(selectId is int id ? _items.FirstOrDefault(i => i.Id == id) : null);
@@ -376,6 +384,31 @@ public class ServerLayerSettingsViewModel : Notifier
         finally
         {
             IsBusy = false;
+        }
+    }
+
+    /// <summary>
+    /// Gives each layer its versioning switch, by table name. The other settings do not depend on it: when the
+    /// registry cannot be read the reason is shown and the window works without the switches.
+    /// </summary>
+    private async Task LoadVersioningAsync()
+    {
+        if (_versioning is null)
+            return;
+
+        try
+        {
+            var layers = (await _versioning.LoadLayersAsync()).ToLookup(l => l.TableName, StringComparer.OrdinalIgnoreCase);
+
+            foreach (var item in _items.Where(i => i.IsLayer && !string.IsNullOrEmpty(i.TableName)))
+            {
+                if (layers[item.TableName!].FirstOrDefault() is { } layer)
+                    item.AcceptVersioning(layer, canSwitch: _versioning.SetLayerVersioningAsync is not null);
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowResult(ex.Message, isError: true);
         }
     }
 
@@ -702,8 +735,8 @@ public class ServerLayerSettingsViewModel : Notifier
     #region Save
 
     /// <summary>
-    /// Saves the moves (one order request), then every row with edited values (one request each); returns
-    /// true when everything was saved.
+    /// Saves the moves (one order request), then every row with edited values and every changed versioning
+    /// switch (one request each); returns true when everything was saved.
     /// </summary>
     public async Task<bool> SaveAsync()
     {
@@ -714,8 +747,12 @@ public class ServerLayerSettingsViewModel : Notifier
         ResultMessage = null;
 
         var saved = new HashSet<ServerLayerSettingItem>();
-        var refused = 0;
+        var refused = new HashSet<ServerLayerSettingItem>();
         string? failure = null;
+
+        // the reasons of an earlier save; this one writes its own
+        foreach (var item in _items.Where(i => i.IsDirty))
+            item.ServerMessage = null;
 
         try
         {
@@ -770,8 +807,24 @@ public class ServerLayerSettingsViewModel : Notifier
                         break;
                     }
 
-                    refused++;
+                    refused.Add(item);
                     ApplyRefusal(item, response);
+                }
+            }
+
+            // 3. the versioning switches
+            if (failure is null)
+            {
+                foreach (var item in _items.Where(i => i.IsVersioningChanged).ToList())
+                {
+                    // another row of the same table has just been switched
+                    if (!item.IsVersioningChanged)
+                        continue;
+
+                    if (await SwitchVersioningAsync(item))
+                        saved.Add(item);
+                    else
+                        refused.Add(item);
                 }
             }
         }
@@ -790,17 +843,40 @@ public class ServerLayerSettingsViewModel : Notifier
         // a refused row keeps its edits; the tree shows every row where the server now has it
         Layout();
 
-        ResultIsError = failure is not null || refused > 0;
+        ResultIsError = failure is not null || refused.Count > 0;
 
         ResultMessage = failure is not null
             ? (saved.Count > 0 ? string.Format(Localization["serverLayerSettings_result_partial"], saved.Count, ChangedCount) + " " : string.Empty) + failure
-            : refused > 0
-                ? string.Format(Localization["serverLayerSettings_result_partial"], saved.Count, refused)
+            : refused.Count > 0
+                ? string.Format(Localization["serverLayerSettings_result_partial"], saved.Except(refused).Count(), refused.Count)
                 : string.Format(Localization["serverLayerSettings_result_saved"], saved.Count);
 
         RaiseSummary();
 
-        return failure is null && refused == 0;
+        return failure is null && refused.Count == 0;
+    }
+
+    /// <summary>
+    /// Sends one layer's versioning switch. A refusal (e.g. proposals still wait for review) is shown on the row,
+    /// after the reason its values were refused for, if any; the row keeps the choice.
+    /// </summary>
+    private async Task<bool> SwitchVersioningAsync(ServerLayerSettingItem item)
+    {
+        try
+        {
+            var layer = await _versioning!.SetLayerVersioningAsync!(item.VersioningLayerKey!.Value, item.IsVersioned);
+
+            foreach (var row in _items.Where(i => i.VersioningLayerKey == layer.LayerKey))
+                row.AcceptVersioning(layer, canSwitch: true);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            item.ServerMessage = item.HasServerMessage ? $"{item.ServerMessage} {ex.Message}" : ex.Message;
+
+            return false;
+        }
     }
 
     private static void ApplyRefusal(ServerLayerSettingItem item, LayerSettingsAdminResponse<LayerSettingAdminDto> response)

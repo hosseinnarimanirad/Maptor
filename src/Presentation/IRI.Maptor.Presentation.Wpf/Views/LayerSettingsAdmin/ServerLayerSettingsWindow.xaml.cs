@@ -24,7 +24,7 @@ using IRI.Maptor.Presentation.Wpf.ViewModels.Symbology;
 namespace IRI.Maptor.Presentation.Wpf.Controls.LayerSettingsAdmin;
 
 /// <summary>
-/// The layer-settings admin window. Open it with <see cref="ShowDialog(Window, ILayerSettingsAdminService, int?, IDialogService?, Action{IReadOnlyList{LayerSettingAdminDto}}?)"/>;
+/// The layer-settings admin window. Open it with <see cref="ShowDialog(Window, ILayerSettingsAdminService, int?, IDialogService?, Action{IReadOnlyList{LayerSettingAdminDto}}?, Func{int, ILayer?}?, LayerVersioningFunctions?)"/>;
 /// it reads the list itself, asks before closing with unsaved changes, and hosts the SLD editor.
 /// </summary>
 public partial class ServerLayerSettingsWindow : MetroWindow
@@ -62,7 +62,8 @@ public partial class ServerLayerSettingsWindow : MetroWindow
     /// <summary>
     /// Opens the window modally over <paramref name="owner"/>, on <paramref name="layerId"/> when given (the
     /// legend shortcut). <paramref name="onSaved"/> runs after every save, with every row as the server now
-    /// has it. Returns true when anything was saved.
+    /// has it. <paramref name="versioning"/> adds the versioning switch of each layer. Returns true when anything
+    /// was saved.
     /// </summary>
     public static bool ShowDialog(
         Window? owner,
@@ -70,9 +71,10 @@ public partial class ServerLayerSettingsWindow : MetroWindow
         int? layerId = null,
         IDialogService? dialogService = null,
         Action<IReadOnlyList<LayerSettingAdminDto>>? onSaved = null,
-        Func<int, ILayer?>? findMapLayer = null)
+        Func<int, ILayer?>? findMapLayer = null,
+        LayerVersioningFunctions? versioning = null)
     {
-        var viewModel = new ServerLayerSettingsViewModel(service);
+        var viewModel = new ServerLayerSettingsViewModel(service, versioning);
 
         if (onSaved is not null)
             viewModel.Saved += onSaved;

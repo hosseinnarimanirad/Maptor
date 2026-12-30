@@ -5914,4 +5914,16 @@
   <data name="map_draw_removeLastPoint" xml:space="preserve">
     <value>حذف آخر نقطة</value>
   </data>
+  <data name="serverLayerSettings_section_versioning" xml:space="preserve">
+    <value>إدارة الإصدارات</value>
+  </data>
+  <data name="serverLayerSettings_field_versioned" xml:space="preserve">
+    <value>تسجيل التغييرات كمقترحات</value>
+  </data>
+  <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
+    <value>لا تظهر تغييرات هذه الطبقة على الخريطة إلا بعد المراجعة والاعتماد.</value>
+  </data>
+  <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
+    <value>يمكنك رؤية هذا الإعداد، لكن حسابك لا يستطيع تغييره.</value>
+  </data>
 </root>

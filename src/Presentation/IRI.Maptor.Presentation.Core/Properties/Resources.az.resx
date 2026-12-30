@@ -5914,4 +5914,16 @@
   <data name="map_draw_removeLastPoint" xml:space="preserve">
     <value>Son nöqtəni sil</value>
   </data>
+  <data name="serverLayerSettings_section_versioning" xml:space="preserve">
+    <value>Versiyalaşdırma</value>
+  </data>
+  <data name="serverLayerSettings_field_versioned" xml:space="preserve">
+    <value>Dəyişiklikləri təklif kimi göndər</value>
+  </data>
+  <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
+    <value>Bu layın dəyişiklikləri xəritəyə yalnız yoxlama və təsdiqdən sonra düşür.</value>
+  </data>
+  <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
+    <value>Bu parametri görə bilərsiniz, lakin hesabınız onu dəyişə bilməz.</value>
+  </data>
 </root>

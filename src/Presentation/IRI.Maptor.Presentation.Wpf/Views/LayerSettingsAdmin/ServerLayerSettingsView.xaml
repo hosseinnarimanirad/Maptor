@@ -147,6 +147,7 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
                     <solid:MaptorIcon x:Name="icon" Grid.Column="0" Kind="LayerOverlay"
@@ -168,13 +169,21 @@
                                                 ToolTip="{Binding [serverLayerSettings_badge_live], Source={StaticResource Localization}}"
                                                 Visibility="{Binding IsLiveMode, Converter={StaticResource boolToVisibilityConverter}}"/>
 
-                    <solid:MaptorIcon Grid.Column="3" Kind="Warning"
+                    <!--and so do the layers whose changes are submitted as proposals-->
+                    <solid:MaptorIcon Grid.Column="3" Kind="VersionedLayers"
+                                                Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.Indicator}"
+                                                Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                                                Margin="6,0,0,0"
+                                                ToolTip="{Binding [serverLayerSettings_section_versioning], Source={StaticResource Localization}}"
+                                                Visibility="{Binding IsVersioned, Converter={StaticResource boolToVisibilityConverter}}"/>
+
+                    <solid:MaptorIcon Grid.Column="4" Kind="Warning"
                                                 Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.Indicator}"
                                                 Foreground="{DynamicResource IRI.Maptor.Brushes.Invalid}"
                                                 Margin="6,0,0,0"
                                                 Visibility="{Binding HasErrors, Converter={StaticResource boolToVisibilityConverter}}"/>
 
-                    <solid:MaptorIcon Grid.Column="4" Kind="Edit"
+                    <solid:MaptorIcon Grid.Column="5" Kind="Edit"
                                                 Style="{StaticResource IRI.Maptor.Styles.MaptorIcon.Indicator}"
                                                 Foreground="{DynamicResource MahApps.Brushes.Accent}"
                                                 Margin="6,0,0,0"
@@ -436,6 +445,10 @@
                                     <Border Style="{StaticResource IRI.Maptor.Styles.Pill}" Margin="4,0,0,0"
                                             Visibility="{Binding IsLiveMode, Converter={StaticResource boolToVisibilityConverter}}">
                                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.Pill.Text}" Text="{Binding [serverLayerSettings_badge_live], Source={StaticResource Localization}}"/>
+                                    </Border>
+                                    <Border Style="{StaticResource IRI.Maptor.Styles.Pill}" Margin="4,0,0,0"
+                                            Visibility="{Binding IsVersioned, Converter={StaticResource boolToVisibilityConverter}}">
+                                        <TextBlock Style="{StaticResource IRI.Maptor.Styles.Pill.Text}" Text="{Binding [serverLayerSettings_section_versioning], Source={StaticResource Localization}}"/>
                                     </Border>
                                 </StackPanel>
 
@@ -975,7 +988,7 @@
                                 </ScrollViewer>
                             </TabItem>
 
-                            <!--Loading: Cache or Live-->
+                            <!--Loading: Cache or Live, and whether changes are saved directly or as proposals-->
                             <TabItem Header="{Binding [serverLayerSettings_tab_loading], Source={StaticResource Localization}}"
                                      Visibility="{Binding IsLayer, Converter={StaticResource boolToVisibilityConverter}}">
                                 <ScrollViewer Style="{StaticResource tabScroll}">
@@ -1012,6 +1025,21 @@
                                                                    Text="{Binding [serverLayerSettings_mode_liveDescription], Source={StaticResource Localization}}"/>
                                                     </StackPanel>
                                                 </RadioButton>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource IRI.Maptor.Styles.Border.Section}"
+                                                AutomationProperties.AutomationId="layerVersioning"
+                                                Visibility="{Binding HasVersioning, Converter={StaticResource boolToVisibilityConverter}}">
+                                            <StackPanel>
+                                                <TextBlock Style="{StaticResource sectionTitle}" Text="{Binding [serverLayerSettings_section_versioning], Source={StaticResource Localization}}"/>
+                                                <CheckBox Style="{StaticResource formCheckBox}" IsChecked="{Binding IsVersioned}" IsEnabled="{Binding CanSwitchVersioning}"
+                                                          AutomationProperties.AutomationId="layerIsVersioned"
+                                                          Content="{Binding [serverLayerSettings_field_versioned], Source={StaticResource Localization}}"/>
+                                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}" Margin="32,0,4,4" TextWrapping="Wrap"
+                                                           Text="{Binding [serverLayerSettings_hint_versioned], Source={StaticResource Localization}}"/>
+                                                <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}" Margin="32,0,4,4" TextWrapping="Wrap"
+                                                           Text="{Binding [serverLayerSettings_hint_versioningReadOnly], Source={StaticResource Localization}}"
+                                                           Visibility="{Binding CanSwitchVersioning, Converter={StaticResource boolToInverseVisibilityConverter}}"/>
                                             </StackPanel>
                                         </Border>
                                         <TextBlock Style="{StaticResource IRI.Maptor.Styles.TextBlock.FieldHint}" TextWrapping="Wrap" Margin="4,0"

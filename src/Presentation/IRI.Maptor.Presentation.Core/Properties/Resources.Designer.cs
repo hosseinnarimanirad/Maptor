@@ -17510,5 +17510,41 @@ namespace IRI.Maptor.Presentation.Core.Properties {
                 return ResourceManager.GetString("versioning_review_colSession", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Versioning.
+        /// </summary>
+        public static string serverLayerSettings_section_versioning {
+            get {
+                return ResourceManager.GetString("serverLayerSettings_section_versioning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Submit changes as proposals.
+        /// </summary>
+        public static string serverLayerSettings_field_versioned {
+            get {
+                return ResourceManager.GetString("serverLayerSettings_field_versioned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes to this layer reach the map only after review and approval.
+        /// </summary>
+        public static string serverLayerSettings_hint_versioned {
+            get {
+                return ResourceManager.GetString("serverLayerSettings_hint_versioned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can see this setting, but your account cannot change it.
+        /// </summary>
+        public static string serverLayerSettings_hint_versioningReadOnly {
+            get {
+                return ResourceManager.GetString("serverLayerSettings_hint_versioningReadOnly", resourceCulture);
+            }
+        }
     }
 }

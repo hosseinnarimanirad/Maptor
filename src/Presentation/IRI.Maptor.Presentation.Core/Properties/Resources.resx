@@ -6065,4 +6065,16 @@
   <data name="map_draw_removeLastPoint" xml:space="preserve">
     <value>Remove last point</value>
   </data>
+  <data name="serverLayerSettings_section_versioning" xml:space="preserve">
+    <value>Versioning</value>
+  </data>
+  <data name="serverLayerSettings_field_versioned" xml:space="preserve">
+    <value>Submit changes as proposals</value>
+  </data>
+  <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
+    <value>Changes to this layer reach the map only after review and approval.</value>
+  </data>
+  <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
+    <value>You can see this setting, but your account cannot change it.</value>
+  </data>
 </root>

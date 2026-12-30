@@ -5914,4 +5914,16 @@
   <data name="map_draw_removeLastPoint" xml:space="preserve">
     <value>अंतिम बिंदु हटाएँ</value>
   </data>
+  <data name="serverLayerSettings_section_versioning" xml:space="preserve">
+    <value>संस्करण नियंत्रण</value>
+  </data>
+  <data name="serverLayerSettings_field_versioned" xml:space="preserve">
+    <value>बदलाव प्रस्ताव के रूप में दर्ज करें</value>
+  </data>
+  <data name="serverLayerSettings_hint_versioned" xml:space="preserve">
+    <value>इस परत के बदलाव समीक्षा व अनुमोदन के बाद ही मानचित्र पर आते हैं।</value>
+  </data>
+  <data name="serverLayerSettings_hint_versioningReadOnly" xml:space="preserve">
+    <value>आप यह सेटिंग देख सकते हैं, पर आपका खाता इसे बदल नहीं सकता।</value>
+  </data>
 </root>

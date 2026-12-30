@@ -11,6 +11,7 @@ using IRI.Maptor.Extensions;
 using IRI.Maptor.Core.Common.Enums;
 using IRI.Maptor.Core.Ogc.SLD;
 using IRI.Maptor.Core.Spatial.Dtos;
+using IRI.Maptor.Core.Versioning;
 using IRI.Maptor.Presentation.Core;
 using IRI.Maptor.Presentation.Core.Localization;
 using IRI.Maptor.Presentation.Wpf.Models.LayerSettings;
@@ -546,11 +547,54 @@ public class ServerLayerSettingItem : Notifier, INotifyDataErrorInfo
 
     #endregion
 
+    #region Versioning (its own registry on the server, not part of the layer's settings)
+
+    private VersionedLayerInfoDto? _versioning;
+
+    /// <summary>The layer is in the server's versioning registry; without it the switch is not shown.</summary>
+    public bool HasVersioning => _versioning is not null;
+
+    /// <summary>The layer's key in the versioning registry.</summary>
+    public Guid? VersioningLayerKey => _versioning?.LayerKey;
+
+    /// <summary>The user may switch it; otherwise it is only shown.</summary>
+    public bool CanSwitchVersioning { get; private set; }
+
+    private bool _isVersioned;
+
+    /// <summary>Changes to the layer are submitted as proposals instead of being saved directly.</summary>
+    public bool IsVersioned
+    {
+        get => _isVersioned;
+        set
+        {
+            if (Set(ref _isVersioned, value, validate: false))
+                UpdateDirty();
+        }
+    }
+
+    /// <summary>The switch differs from the server's; saved with a request of its own.</summary>
+    public bool IsVersioningChanged => _versioning is not null && _isVersioned != _versioning.IsVersioningEnabled;
+
+    /// <summary>The server's switch, after it was read or saved: it becomes the baseline.</summary>
+    internal void AcceptVersioning(VersionedLayerInfoDto layer, bool canSwitch)
+    {
+        _versioning = layer;
+        CanSwitchVersioning = canSwitch;
+        IsVersioned = layer.IsVersioningEnabled;
+
+        RaisePropertyChanged(nameof(HasVersioning));
+        RaisePropertyChanged(nameof(CanSwitchVersioning));
+        UpdateDirty();
+    }
+
+    #endregion
+
     #region State
 
     private bool _isDirty;
 
-    /// <summary>Differs from the copy last read from the server: its values (<see cref="HasValueChanges"/>), its place (<see cref="IsMoved"/>), or both.</summary>
+    /// <summary>Differs from the copy last read from the server: its values (<see cref="HasValueChanges"/>), its place (<see cref="IsMoved"/>) or its versioning switch (<see cref="IsVersioningChanged"/>).</summary>
     public bool IsDirty
     {
         get => _isDirty;
@@ -672,10 +716,11 @@ public class ServerLayerSettingItem : Notifier, INotifyDataErrorInfo
         RaisePropertyChanged(nameof(Caption));
     }
 
-    /// <summary>Back to the copy last read from the server, values and place.</summary>
+    /// <summary>Back to the copy last read from the server: values, place and versioning switch.</summary>
     public void Revert()
     {
         Load(_original);
+        IsVersioned = _versioning?.IsVersioningEnabled ?? false;
         ServerMessage = null;
     }
 
@@ -881,7 +926,7 @@ public class ServerLayerSettingItem : Notifier, INotifyDataErrorInfo
     private void UpdateDirty()
     {
         HasValueChanges = !IsSameAs(_original);
-        IsDirty = HasValueChanges || IsMoved;
+        IsDirty = HasValueChanges || IsMoved || IsVersioningChanged;
     }
 
     private static LayerSettingAdminDto Copy(LayerSettingAdminDto row) =>
