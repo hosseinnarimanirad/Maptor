@@ -11,7 +11,7 @@ namespace IRI.Maptor.Core.Spatial.IO.Dxf;
 /// <summary>
 /// DXF (Drawing Exchange Format) writer for Geometry types, fully compatible with ArcMap and AutoCAD.
 /// </summary>
-public class DxfWriter
+public partial class DxfWriter
 {
     private const string DXF_VERSION = "AC1015"; // AutoCAD 2000 format
 
@@ -32,7 +32,9 @@ public class DxfWriter
     private const string HANDLE_BLOCK_RECORD_TABLE = "1";
     private const string HANDLE_ENDBLK_PAPER_SPACE = "1C";
 
-    private static int _handleCounter = 0x100; // start after reserved handles
+    // starts after the reserved handles; one per thread, so that drawings can be written at the same time
+    [ThreadStatic]
+    private static int _handleCounter;
 
     public static void ResetHandleCounter()
     {
@@ -115,26 +117,7 @@ public class DxfWriter
         if (geometries == null)
             throw new ArgumentNullException(nameof(geometries));
 
-        ResetHandleCounter();
-        var sb = new StringBuilder();
-
-        var bbox = ComputeBoundingBox(geometries);
-        WriteHeader(sb, bbox);
-        //WriteClasses(sb);      
-        WriteTables(sb, bbox);
-        WriteBlocks(sb);
-
-        // Extract SRID from first non‑null geometry
-        int? srid = geometries.FirstOrDefault(g => g != null)?.Srid;
-        string? wkt = srid.HasValue ? SridHelper.AsSrsBase(srid.Value)?.AsEsriCrsWkt() : null;
-
-        // section order of the DXF reference: HEADER, TABLES, BLOCKS, ENTITIES, OBJECTS.
-        // GDAL (and so QGIS) refuses a file that has OBJECTS before ENTITIES.
-        WriteEntities(sb, geometries, colorInfo);
-        WriteObjects(sb, wkt);
-        WriteEndOfFile(sb);
-
-        return sb.ToString();
+        return Write(geometries, _ => colorInfo);
     }
 
     public static string Write(IEnumerable<Geometry<Point>> geometries, Func<Geometry<Point>, DxfColorInfo?> getColorInfo)
@@ -144,33 +127,56 @@ public class DxfWriter
         if (getColorInfo == null)
             throw new ArgumentNullException(nameof(getColorInfo));
 
-        ResetHandleCounter();
-        var sb = new StringBuilder();
-
-        var bbox = ComputeBoundingBox(geometries);
-        WriteHeader(sb, bbox);
-        //WriteClasses(sb);     
-        WriteTables(sb, bbox);
-        WriteBlocks(sb);
-
-        // Extract SRID from first non‑null geometry
+        // the coordinate system of the first geometry that is not null
         int? srid = geometries.FirstOrDefault(g => g != null)?.Srid;
+
+        return WriteDocument(geometries, srid, [], sb =>
+        {
+            foreach (var geometry in geometries)
+            {
+                if (geometry != null)
+                    WriteGeometryWithPointer(sb, geometry, getColorInfo(geometry), DefaultLayerName);
+            }
+        });
+    }
+
+    /// <summary>
+    /// Puts a drawing together. The tables and entities are written first, because the header names the
+    /// first handle they left free.
+    /// </summary>
+    private static string WriteDocument(IEnumerable<Geometry<Point>> extentOf, int? srid,
+        IReadOnlyList<(string Name, RgbColor? Color)> layers, Action<StringBuilder> writeEntities)
+    {
+        ResetHandleCounter();
+
+        var bbox = ComputeBoundingBox(extentOf);
         string? wkt = srid.HasValue ? SridHelper.AsSrsBase(srid.Value)?.AsEsriCrsWkt() : null;
 
         // section order of the DXF reference: HEADER, TABLES, BLOCKS, ENTITIES, OBJECTS.
         // GDAL (and so QGIS) refuses a file that has OBJECTS before ENTITIES.
-        WriteEntities(sb, geometries, getColorInfo);
-        WriteObjects(sb, wkt);
-        WriteEndOfFile(sb);
+        var body = new StringBuilder();
+        WriteTables(body, bbox, layers);
+        WriteBlocks(body);
 
-        return sb.ToString();
+        WriteCode(body, "0", "SECTION");
+        WriteCode(body, "2", "ENTITIES");
+        writeEntities(body);
+        WriteCode(body, "0", "ENDSEC");
+
+        WriteObjects(body, wkt);
+        WriteEndOfFile(body);
+
+        var header = new StringBuilder();
+        WriteHeader(header, bbox, nextHandle: GetNextHandle());
+
+        return header.Append(body).ToString();
     }
 
     // ----------------------------------------------------------------------
     // Header section with bounding box, HANDSEED, CODEPAGE
     // ----------------------------------------------------------------------
 
-    private static void WriteHeader(StringBuilder sb, BoundingBox? bbox)
+    private static void WriteHeader(StringBuilder sb, BoundingBox? bbox, string nextHandle)
     {
         sb.AppendLine("0");
         sb.AppendLine("SECTION");
@@ -185,7 +191,7 @@ public class DxfWriter
         sb.AppendLine("9");
         sb.AppendLine("$HANDSEED");
         sb.AppendLine("5");
-        sb.AppendLine("200");
+        sb.AppendLine(nextHandle);
 
         sb.AppendLine("9");
         sb.AppendLine("$DWGCODEPAGE");
@@ -303,7 +309,7 @@ public class DxfWriter
     // TABLES section – all required tables with correct 330 pointers
     // ----------------------------------------------------------------------
 
-    private static void WriteTables(StringBuilder sb, BoundingBox? bbox)
+    private static void WriteTables(StringBuilder sb, BoundingBox? bbox, IReadOnlyList<(string Name, RgbColor? Color)> layers)
     {
         sb.AppendLine("0");
         sb.AppendLine("SECTION");
@@ -470,7 +476,7 @@ public class DxfWriter
         sb.AppendLine("100");
         sb.AppendLine("AcDbSymbolTable");
         sb.AppendLine("70");
-        sb.AppendLine("1");
+        sb.AppendLine((layers.Count + 1).ToString(CultureInfo.InvariantCulture));
 
         sb.AppendLine("0");
         sb.AppendLine("LAYER");
@@ -499,6 +505,9 @@ public class DxfWriter
         sb.AppendLine("370");
         sb.AppendLine("-3");
 
+        foreach (var (name, color) in layers)
+            WriteLayerRecord(sb, name, color);
+
         sb.AppendLine("0");
         sb.AppendLine("ENDTAB");
 
@@ -512,7 +521,7 @@ public class DxfWriter
         sb.AppendLine("100");
         sb.AppendLine("AcDbSymbolTable");
         sb.AppendLine("70");
-        sb.AppendLine("1");
+        sb.AppendLine("2");
 
         sb.AppendLine("0");
         sb.AppendLine("STYLE");
@@ -542,6 +551,8 @@ public class DxfWriter
         sb.AppendLine("txt");
         sb.AppendLine("4");
         sb.AppendLine("");
+
+        WriteTextStyleRecord(sb);
 
         sb.AppendLine("0");
         sb.AppendLine("ENDTAB");
@@ -1384,44 +1395,7 @@ public class DxfWriter
     // ENTITIES section – main geometry output
     // ----------------------------------------------------------------------
 
-    private static void WriteEntities(StringBuilder sb, IEnumerable<Geometry<Point>> geometries, DxfColorInfo? globalColorInfo)
-    {
-        sb.AppendLine("0");
-        sb.AppendLine("SECTION");
-        sb.AppendLine("2");
-        sb.AppendLine("ENTITIES");
-
-        foreach (var geom in geometries)
-        {
-            if (geom != null)
-                WriteGeometryWithPointer(sb, geom, globalColorInfo);
-        }
-
-        sb.AppendLine("0");
-        sb.AppendLine("ENDSEC");
-    }
-
-    private static void WriteEntities(StringBuilder sb, IEnumerable<Geometry<Point>> geometries, Func<Geometry<Point>, DxfColorInfo?> getColorInfo)
-    {
-        sb.AppendLine("0");
-        sb.AppendLine("SECTION");
-        sb.AppendLine("2");
-        sb.AppendLine("ENTITIES");
-
-        foreach (var geom in geometries)
-        {
-            if (geom != null)
-            {
-                var colorInfo = getColorInfo(geom);
-                WriteGeometryWithPointer(sb, geom, colorInfo);
-            }
-        }
-
-        sb.AppendLine("0");
-        sb.AppendLine("ENDSEC");
-    }
-
-    private static void WriteGeometryWithPointer(StringBuilder sb, Geometry<Point> geometry, DxfColorInfo? colorInfo)
+    private static void WriteGeometryWithPointer(StringBuilder sb, Geometry<Point> geometry, DxfColorInfo? colorInfo, string layerName)
     {
         if (geometry == null || !geometry.HasAnyPoint())
             return;
@@ -1433,17 +1407,21 @@ public class DxfWriter
             geometry.Type == GeometryType.GeometryCollection)
         {
             foreach (var subGeom in geometry.Geometries)
-                WriteGeometryWithPointer(sb, subGeom, colorInfo);
+                WriteGeometryWithPointer(sb, subGeom, colorInfo, layerName);
             return;
         }
 
         if (geometry.Type == GeometryType.Polygon)
         {
-            WritePolygon(sb, geometry, colorInfo);
+            WritePolygon(sb, geometry, colorInfo, layerName);
             return;
         }
 
-        WriteEntityStart(sb, GetEntityTypeName(geometry), colorInfo);
+        // a line of one point has no body, and an entity without one makes the file unreadable
+        if (geometry.Type != GeometryType.Point && !(geometry.Points?.Count > 1))
+            return;
+
+        WriteEntityStart(sb, GetEntityTypeName(geometry), colorInfo, layerName);
 
         if (geometry.Type == GeometryType.Point)
             WritePointBody(sb, geometry, colorInfo);
@@ -1455,7 +1433,7 @@ public class DxfWriter
     /// Writes a polygon as one closed LWPOLYLINE per ring (a DXF polyline has no holes; the reader puts
     /// rings that lie inside another ring back as its holes), followed by one HATCH when it has a fill.
     /// </summary>
-    private static void WritePolygon(StringBuilder sb, Geometry<Point> geometry, DxfColorInfo? colorInfo)
+    private static void WritePolygon(StringBuilder sb, Geometry<Point> geometry, DxfColorInfo? colorInfo, string layerName)
     {
         if (geometry.Geometries == null || geometry.Geometries.Count == 0)
             return;
@@ -1470,17 +1448,17 @@ public class DxfWriter
             if (ring.Points == null || ring.Points.Count < 3)
                 continue;
 
-            WriteEntityStart(sb, "LWPOLYLINE", colorInfo);
+            WriteEntityStart(sb, "LWPOLYLINE", colorInfo, layerName);
 
             WriteRingBody(sb, ring, colorInfo);
         }
 
         if (colorInfo?.FillColor != null)
-            WriteHatchEntity(sb, geometry, colorInfo.FillColor.Value, colorInfo.Opacity);
+            WriteHatchEntity(sb, geometry, colorInfo.FillColor.Value, colorInfo.Opacity, layerName);
     }
 
     /// <summary>The codes every entity starts with: type, handle, owner, layer and stroke colour.</summary>
-    private static void WriteEntityStart(StringBuilder sb, string entityTypeName, DxfColorInfo? colorInfo)
+    private static void WriteEntityStart(StringBuilder sb, string entityTypeName, DxfColorInfo? colorInfo, string layerName)
     {
         string handle = GetNextHandle();
 
@@ -1493,7 +1471,7 @@ public class DxfWriter
         sb.AppendLine("100");
         sb.AppendLine("AcDbEntity");
         sb.AppendLine("8");
-        sb.AppendLine("0"); // layer name
+        sb.AppendLine(DxfEncoding.Encode(layerName));
 
         if (colorInfo?.StrokeColor != null)
             WriteColorCodes(sb, colorInfo.StrokeColor.Value, colorInfo.Opacity);
@@ -1576,7 +1554,7 @@ public class DxfWriter
     // HATCH entity (solid fill)
     // ----------------------------------------------------------------------
 
-    private static void WriteHatchEntity(StringBuilder sb, Geometry<Point> geometry, RgbColor fillColor, double opacity)
+    private static void WriteHatchEntity(StringBuilder sb, Geometry<Point> geometry, RgbColor fillColor, double opacity, string layerName)
     {
         if (geometry.Geometries == null || geometry.Geometries.Count == 0) return;
         var exterior = geometry.Geometries[0];
@@ -1591,7 +1569,7 @@ public class DxfWriter
         sb.AppendLine("100");
         sb.AppendLine("AcDbEntity");
         sb.AppendLine("8");
-        sb.AppendLine("0");
+        sb.AppendLine(DxfEncoding.Encode(layerName));
         WriteColorCodes(sb, fillColor, opacity);
         sb.AppendLine("100");
         sb.AppendLine("AcDbHatch");
@@ -1614,12 +1592,12 @@ public class DxfWriter
         sb.AppendLine("71");
         sb.AppendLine("0");
         sb.AppendLine("91");
-        sb.AppendLine(geometry.Geometries.Count.ToString());
+        sb.AppendLine((1 + geometry.Geometries.Skip(1).Count(IsHatchHole)).ToString(CultureInfo.InvariantCulture));
         WriteHatchBoundary(sb, exterior.Points, isOuter: true);
         for (int i = 1; i < geometry.Geometries.Count; i++)
         {
             var hole = geometry.Geometries[i];
-            if (hole.Points != null && hole.Points.Count > 0)
+            if (IsHatchHole(hole))
                 WriteHatchBoundary(sb, hole.Points, isOuter: false);
         }
         sb.AppendLine("75");
@@ -1632,16 +1610,19 @@ public class DxfWriter
         sb.AppendLine("0");
     }
 
+    private static bool IsHatchHole(Geometry<Point> ring) => ring.Points != null && ring.Points.Count >= 3;
+
+    /// <summary>A boundary path given as a closed polyline: its vertices, without bulges.</summary>
     private static void WriteHatchBoundary(StringBuilder sb, List<Point> points, bool isOuter)
     {
         var inv = CultureInfo.InvariantCulture;
         sb.AppendLine("92");
-        sb.AppendLine(isOuter ? "1" : "16");
-        sb.AppendLine("93");
-        sb.AppendLine("1");
+        sb.AppendLine(isOuter ? "3" : "18"); // 2 = polyline, with 1 = external or 16 = outermost
         sb.AppendLine("72");
-        sb.AppendLine("1");
-        sb.AppendLine("97");
+        sb.AppendLine("0"); // no bulges
+        sb.AppendLine("73");
+        sb.AppendLine("1"); // closed
+        sb.AppendLine("93");
         sb.AppendLine(points.Count.ToString());
         foreach (var pt in points)
         {
@@ -1666,7 +1647,7 @@ public class DxfWriter
         if (alpha < 255)
         {
             sb.AppendLine("440");
-            sb.AppendLine(alpha.ToString());
+            sb.AppendLine((0x02000000 | alpha).ToString(CultureInfo.InvariantCulture)); // the high byte says "a value of its own"
         }
     }
 

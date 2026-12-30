@@ -16,6 +16,7 @@ readers share the entity model, the geometry building and the feature building i
 | Read (DXF → geometries) | Yes | `DxfReader.Read`/`ReadFromFile`, preview via `GetPreviewAsync` |
 | Read with CAD context (layer/entity/color/annotation) | Yes | `DxfReader.ReadFeatures`/`ReadFeaturesFromFile` → `DxfFeature` |
 | Write (geometries → DXF) | Yes | `DxfWriter.Write`/`WriteToFile`/`WriteToFileAsync`, `ToDxf`/`SaveAsDxfAsync` extensions |
+| Several named layers with colors and texts | Yes (write) | `DxfWriter.Write(layers)` with `DxfLayer`, `DxfShape`, `DxfText` |
 | Styling (true color, transparency, line width) | Yes (write) | `DxfColorInfo`, `RgbColor` |
 | CRS embedding/detection (ESRI WKT) | Yes | `DxfWriter` (XRECORD), `DxfReader` (SRID auto-detection) |
 | WPF import dialog / brush-based export | Yes | `DxfOpenDialogView`, `GeometryExtensions` (Presentation.Wpf) |
@@ -191,6 +192,23 @@ string oneDxf  = DxfWriter.Write(polygon1, colorInfo);
 string manyDxf = DxfWriter.Write(geometries, colorInfo);
 ```
 
+### Writing several layers, with texts
+
+```csharp
+var parcels = new DxfLayer("Parcels", new RgbColor(200, 30, 40));
+parcels.Shapes.Add(new DxfShape(polygon1));                       // the layer's color
+parcels.Shapes.Add(new DxfShape(polygon2, new DxfColorInfo(       // its own colors
+    new RgbColor(0, 0, 0), new RgbColor(255, 255, 0), strokeThickness: 0)));
+parcels.Texts.Add(new DxfText(new Point(x, y), "Plot 12", height: 2.5, rotationDegrees: 30));
+
+await DxfWriter.WriteToFileAsync([parcels, roads], @"C:\output\map.dxf");
+```
+
+- All shapes must be in the same coordinate system; otherwise `ArgumentException`.
+- A character a CAD layer name cannot hold becomes `_`, and repeated names get a number.
+- A text is an `MTEXT` centred on its position, in Arial. Names and texts can be in any language: what
+  is not ASCII is written as `\U+XXXX`, which the reader turns back.
+
 ### From IRI.Maptor.Presentation.Wpf (WPF)
 
 ```csharp
@@ -251,7 +269,7 @@ public struct RgbColor
 Colors are emitted using DXF group codes:
 
 - **Group code 420** — true color (24-bit RGB): `(R << 16) | (G << 8) | B`
-- **Group code 440** — transparency (0–255): alpha channel adjusted by opacity
+- **Group code 440** — transparency: `0x02000000` + the alpha channel (0–255) adjusted by opacity
 - **Group code 43** — line width: stroke thickness for polylines
 
 Polygons are exported as one closed LWPOLYLINE per ring (outer ring and every hole, stroke color)
@@ -292,9 +310,9 @@ controls locked when the file carries a coordinate system), and a coordinate-sys
 
 ## Limitations
 
-- **Single layer on write.** The writer places all entities on the default layer `"0"`; there is
-  no multi-layer authoring. (On read, `ReadFeatures` reports each entity's DXF layer.)
-- **Geometry-only writing.** The writer emits only `POINT`, `LWPOLYLINE` and `HATCH`; text, curves
+- **The methods that take geometries write one layer**, the default layer `"0"`, without texts; use
+  `DxfLayer` for named layers and texts.
+- **Few entities on write.** The writer emits only `POINT`, `LWPOLYLINE`, `HATCH` and `MTEXT`; curves
   (`ARC`, `CIRCLE`, `ELLIPSE`, `SPLINE`) and blocks are read (see the table above) but never written.
 - **Arcs and curves are turned into line segments on read**; they do not round-trip as curves. A circle,
   an arc, an ellipse and a bulged polyline segment are followed within a ten-thousandth of the radius, not less than 0.001 and not more than 0.2 drawing units

@@ -81,7 +81,7 @@ public class DxfReader
             throw new FileNotFoundException("DXF file not found", filePath);
 
         var content = await File.ReadAllTextAsync(filePath);
-        var lines = content.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None);
+        var lines = DxfEncoding.Decode(content).Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None);
 
         var detectedSrid = ExtractSridFromDxf(lines);
 
@@ -131,7 +131,7 @@ public class DxfReader
         if (string.IsNullOrWhiteSpace(dxfContent))
             return [];
 
-        var lines = dxfContent.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None);
+        var lines = DxfEncoding.Decode(dxfContent).Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None);
 
         return ReadFeatures(lines, defaultSrid);
     }

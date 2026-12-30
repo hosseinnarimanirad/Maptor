@@ -55,6 +55,26 @@ public static class DxfAciColor
         return $"#{r:X2}{g:X2}{b:X2}";
     }
 
+    /// <summary>
+    /// The number (1-255) of the palette color nearest to an RGB color.
+    /// </summary>
+    public static int FromRgb(byte r, byte g, byte b)
+    {
+        int nearest = 7, smallest = int.MaxValue;
+
+        for (int aci = 1; aci <= 255; aci++)
+        {
+            var color = ToRgb(aci);
+            int dr = color.R - r, dg = color.G - g, db = color.B - b;
+            int distance = dr * dr + dg * dg + db * db;
+
+            if (distance < smallest)
+                (nearest, smallest) = (aci, distance);
+        }
+
+        return nearest;
+    }
+
     public static (byte R, byte G, byte B) ToRgb(int aci)
     {
         switch (aci)
